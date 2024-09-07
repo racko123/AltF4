@@ -6,7 +6,7 @@
 \author		Kok Rui Huang (ruihuang.kok@digipen.edu)
 \brief		This file contains the declarations for the memory leak detection system
 			for the application. It is designed to track and report memory allocations
-			that are not properly freed, helping to ensure that the application does not 
+			that are not properly freed, helping to ensure that the application does not
 			leak memory during execution.
 \log		07/09/24 - Created file
 */
@@ -32,7 +32,7 @@ namespace Engine
 	/**********************************************************************************/
 	/*!
 	\brief
-		The MemoryLeakDetector encapsulates the logic for detecting and dumping memory 
+		The MemoryLeakDetector encapsulates the logic for detecting and dumping memory
 		leaks by tracking memory allocations using the CRT memory functions.
 	*/
 	/**********************************************************************************/
@@ -42,7 +42,7 @@ namespace Engine
 			/**********************************************************************************/
 			/*!
 			\brief
-				Enables memory allocation tracking and sets up the program to automatically 
+				Enables memory allocation tracking and sets up the program to automatically
 				check for memory leaks at termination.
 			*/
 			/**********************************************************************************/
@@ -51,7 +51,7 @@ namespace Engine
 			/**********************************************************************************/
 			/*!
 			\brief
-				Compares the current memory state to the initial state to determine if any 
+				Compares the current memory state to the initial state to determine if any
 				memory leaks have occurred, and reports them to the console.
 			*/
 			/**********************************************************************************/

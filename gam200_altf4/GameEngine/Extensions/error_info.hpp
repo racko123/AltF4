@@ -4,7 +4,7 @@
 /*!
 \file       error_info.hpp
 \author     Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief      This file contains declarations for a simple error handling utility to manage 
+\brief      This file contains declarations for a simple error handling utility to manage
             and convey error information within the application.
 \log        07/09/24 - Created file
 */
@@ -24,6 +24,21 @@
 // Provides string stream classes (istringstream, ostringstream, stringstream) for 
 // input/output operations on strings
 #include <sstream>
+
+//===================//
+//  DEFINES
+//===================//
+
+/**********************************************************************************/
+/*!
+\brief
+    Throws an error with custom details including the file, function, and line number.
+
+\param[in] message (std::string const&)
+    The error message to be thrown.
+*/
+/**********************************************************************************/
+#define THROW_ERROR(message) throw ErrorInfo(message, __FILE__, __FUNCTION__, __LINE__)
 
 //===================//
 //  DECLARATIONS

@@ -4,8 +4,8 @@
 /*!
 \file       singleton.hpp
 \author     Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief      This file contains declarations and definitions for a singleton template for 
-            ensuring that only one instance of a class exists throughout the application 
+\brief      This file contains declarations and definitions for a singleton template for
+            ensuring that only one instance of a class exists throughout the application
             lifetime.
 \log        07/09/24 - Created file
 */

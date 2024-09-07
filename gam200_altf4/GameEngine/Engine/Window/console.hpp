@@ -70,17 +70,6 @@
 /**********************************************************************************/
 #define HANDLE_EXCEPTION(exception) Engine::Console::getInstance().handleError(exception)
 
-/**********************************************************************************/
-/*!
-\brief
-	Throws an error with custom details including the file, function, and line number.
-
-\param[in] message (std::string const&)
-	The error message to be thrown.
-*/
-/**********************************************************************************/
-#define THROW_ERROR(message) throw ErrorInfo(message, __FILE__, __FUNCTION__, __LINE__)
-
 //===================//
 //  DECLARATIONS
 //===================//
