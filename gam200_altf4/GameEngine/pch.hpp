@@ -115,4 +115,8 @@
 // within the application
 #include "Extensions/error_info.hpp"
 
+// Provides a container that manages a fixed-size bitset, allowing for activation and 
+// deactivation of elements based on their index.
+#include "Extensions/pool.hpp"
+
 #endif __PCH__

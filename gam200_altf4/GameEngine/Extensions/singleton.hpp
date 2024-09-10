@@ -61,4 +61,4 @@ T& Singleton<T>::getInstance()
     return instance;
 }
 
-#endif __TEMPLATES__
+#endif __SINGLETON__

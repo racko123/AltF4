@@ -27,4 +27,7 @@
 // Debug Console
 #include "Window/console.hpp"
 
-#endif
+// Object Manager
+#include "System/object_manager.hpp"
+
+#endif __ENGINE__

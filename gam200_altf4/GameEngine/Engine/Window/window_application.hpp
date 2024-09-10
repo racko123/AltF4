@@ -11,8 +11,8 @@
 //========================================================================================//
 
 // Header Guard
-#ifndef __WINDOWS__ 
-#define __WINDOWS__
+#ifndef __WINDOWS_APPLICATION__ 
+#define __WINDOWS_APPLICATION__
 
 //===================//
 //  HEADERS
@@ -126,11 +126,30 @@ namespace Engine
 
 			/**********************************************************************************/
 			/*!
-			\brief 
-				Runs the application, entering the main loop to process events.
+			\brief
+				Call this function at the start of frame.
 			*/
 			/**********************************************************************************/
-			void run();
+			void frameStart();
+
+			/**********************************************************************************/
+			/*!
+			\brief
+				Call this function at the end of frame.
+			*/
+			/**********************************************************************************/
+			void frameEnd();
+
+			/**********************************************************************************/
+			/*!
+			\brief 
+				Runs the application, entering the main loop to process events.
+
+			\return bool
+				True if the application is running, false if a quit event is triggered
+			*/
+			/**********************************************************************************/
+			bool run();
 
 			/**********************************************************************************/
 			/*!
@@ -139,6 +158,17 @@ namespace Engine
 			*/
 			/**********************************************************************************/
 			void terminate();
+
+			/**********************************************************************************/
+			/*!
+			\brief
+				Append the window title text.
+
+			\param[in] appendText (std::wstring const&)
+				The text to append onto the title.
+			*/
+			/**********************************************************************************/
+			void appendWindowTitle(std::wstring const& appendText);
 
 			/**********************************************************************************/
 			/*!
@@ -162,6 +192,28 @@ namespace Engine
 			/**********************************************************************************/
 			int getHeight() const;
 
+			/**********************************************************************************/
+			/*!
+			\brief
+				Gets the current frame rate of the application.
+
+			\return double
+				The frame rate of the application.
+			*/
+			/**********************************************************************************/
+			double getFrameRate() const;
+			
+			/**********************************************************************************/
+			/*!
+			\brief
+				Gets the current delta time of the application.
+
+			\return double
+				The delta time of the application.
+			*/
+			/**********************************************************************************/
+			double getDeltaTime() const;
+
 		private:
 			// Window class structure for registration
 			WNDCLASS windowClass;
@@ -171,7 +223,15 @@ namespace Engine
 			int width;
 			// The current height of the window
 			int height;
+			// The current frame rate of the application
+			double frameRate;
+			// The current delta time of the frame
+			double deltaTime;
+			// The time on the previous frame
+			std::chrono::high_resolution_clock::time_point lastFrameTime;
+			// Current app name
+			std::wstring windowName;
 	};
 }
 
-#endif
+#endif __WINDOWS_APPLICATION__

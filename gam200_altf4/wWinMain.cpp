@@ -16,6 +16,9 @@
 // Pre-compiled headers for engine
 #include "GameEngine/Engine/engine.hpp"
 
+// Default game state
+#include "GameState/default_game_state.hpp"
+
 //===================//
 //  DEFINITIONS
 //===================//
@@ -53,11 +56,25 @@ int WINAPI wWinMain(
 	// Run application
 	try
 	{
-		app.run();
+		DefaultGameState::load();
+		DefaultGameState::initialise();
+
+		// Windows Loop
+		// Unlimited frame rate
+		while (app.run() == true)
+		{
+			app.frameStart();
+			DefaultGameState::update();
+			DefaultGameState::draw();
+			app.frameEnd();
+		}
+
+		DefaultGameState::free();
+		DefaultGameState::unload();
 	}
 	catch (std::exception const& exception)
 	{
-		HANDLE_EXCEPTION(exception);	
+		HANDLE_EXCEPTION(exception);
 	}
 
 	// Clean resources

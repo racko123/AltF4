@@ -89,4 +89,4 @@ class ErrorInfo : public std::exception
         std::string errorMessage;
 };
 
-#endif __TEMPLATES__
+#endif __ERROR_INFO__

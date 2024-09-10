@@ -35,7 +35,7 @@
 	The message to be logged as a standard log message.
 */
 /**********************************************************************************/
-#define LOG(message) Engine::Console::getInstance().log(message)
+#define LOG(message) Engine::Console::getInstance().log(message);
 
 /**********************************************************************************/
 /*!
@@ -192,4 +192,4 @@ namespace Engine
 			LogLevel currentLevel;
 	};
 }
-#endif
+#endif __CONSOLE__

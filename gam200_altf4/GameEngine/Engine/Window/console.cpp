@@ -78,7 +78,7 @@ void Engine::Console::setLogLevel(LogLevel level)
 
 void Engine::Console::generateCrashReport(std::string const& errorMessage)
 {
-    std::ofstream crashReportFile("crash_report.txt");
+    std::ofstream crashReportFile("crash_report.txt", std::ios::app);
 
     if (crashReportFile.is_open() == false)
     {

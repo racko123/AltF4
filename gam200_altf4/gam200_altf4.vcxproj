@@ -147,19 +147,26 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameEngine\Engine\System\component_manager.hpp" />
     <ClCompile Include="GameEngine\Engine\Window\console.cpp" />
     <ClCompile Include="GameEngine\Engine\Window\memory_leak_detector.cpp" />
     <ClCompile Include="GameEngine\Engine\Window\window_application.cpp" />
     <ClCompile Include="GameEngine\Extensions\error_info.cpp" />
+    <ClCompile Include="GameState\default_game_state.cpp" />
     <ClCompile Include="wWinMain.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameEngine\Engine\System\component_pool.hpp" />
+    <ClInclude Include="GameEngine\Engine\System\entity_manager.hpp" />
+    <ClInclude Include="GameEngine\Engine\System\object_manager.hpp" />
     <ClInclude Include="GameEngine\Engine\Window\console.hpp" />
     <ClInclude Include="GameEngine\Engine\engine.hpp" />
     <ClInclude Include="GameEngine\Engine\Window\memory_leak_detector.hpp" />
     <ClInclude Include="GameEngine\Engine\Window\window_application.hpp" />
     <ClInclude Include="GameEngine\Extensions\error_info.hpp" />
+    <ClInclude Include="GameEngine\Extensions\pool.hpp" />
     <ClInclude Include="GameEngine\Extensions\singleton.hpp" />
+    <ClInclude Include="GameState\default_game_state.hpp" />
     <ClInclude Include="GameEngine\pch.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

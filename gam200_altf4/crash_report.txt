@@ -1,0 +1,21 @@
+====================================
+Crash Report: 10/09/2024 09:59:37
+Error Message: Target object is not active.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\GameEngine\Engine\System\object_manager.hpp
+Function: ObjectManager<1024>::createObjectInstance
+Line: 105
+====================================
+====================================
+Crash Report: 10/09/2024 10:00:40
+Error Message: Target object is not active.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\GameEngine\Engine\System\object_manager.hpp
+Function: ObjectManager<1024>::createObjectInstance
+Line: 105
+====================================
+====================================
+Crash Report: 10/09/2024 10:02:18
+Error Message: Target object is not active.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\GameEngine\Engine\System\object_manager.hpp
+Function: ObjectManager<1024>::createObjectInstance
+Line: 105
+====================================

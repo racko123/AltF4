@@ -81,6 +81,7 @@ bool Engine::WindowApplication::init(HINSTANCE hInstance, HINSTANCE hPrevInstanc
 
 	width = config.width;
 	height = config.height;
+	windowName = config.windowName;
 
 	// Setup window rect
 	RECT fullWinRect = { 0, 0, width, height };
@@ -128,35 +129,39 @@ bool Engine::WindowApplication::init(HINSTANCE hInstance, HINSTANCE hPrevInstanc
 	return true;
 }
 
-void Engine::WindowApplication::run()
+void Engine::WindowApplication::frameStart()
+{
+	lastFrameTime = std::chrono::high_resolution_clock::now();
+}
+
+void Engine::WindowApplication::frameEnd()
+{
+	std::chrono::high_resolution_clock::time_point currentFrameTime = std::chrono::high_resolution_clock::now();
+	std::chrono::duration<double> frameDuration = currentFrameTime - lastFrameTime;
+	deltaTime = frameDuration.count();
+	frameRate = 1.0 / deltaTime;
+}
+
+bool Engine::WindowApplication::run()
 {
 	MSG msg;
-	bool isRunning = true;
 
-	// Windows Loop
-	while (isRunning)
+	while (PeekMessage(&msg, NULL, 0U, 0U, PM_REMOVE))
 	{
-		while (PeekMessage(&msg, NULL, 0U, 0U, PM_REMOVE))
+		TranslateMessage(&msg);
+		DispatchMessage(&msg);
+
+		if (msg.message == WM_QUIT)
 		{
-			TranslateMessage(&msg);
-			DispatchMessage(&msg);
-
-			if (msg.message == WM_QUIT)
-			{
-				isRunning = false;
-			}
+			return false;
 		}
-
-		// Game Loop
-		// GameLoop();
 	}
+
+	return true;
 }
 
 void Engine::WindowApplication::terminate()
 {
-	// Clear resources
-	// ClearResources();
-
 	// Destroy window handle
 	if (windowHandle) 
 	{
@@ -168,6 +173,11 @@ void Engine::WindowApplication::terminate()
 	UnregisterClass(windowClass.lpszClassName, windowClass.hInstance);
 }
 
+void Engine::WindowApplication::appendWindowTitle(std::wstring const& appendText)
+{
+	SetWindowText(windowHandle, (windowName + appendText).c_str());
+}
+
 int Engine::WindowApplication::getWidth() const
 {
 	return width;
@@ -176,4 +186,14 @@ int Engine::WindowApplication::getWidth() const
 int Engine::WindowApplication::getHeight() const
 {
 	return height;
+}
+
+double Engine::WindowApplication::getFrameRate() const
+{
+	return frameRate;
+}
+
+double Engine::WindowApplication::getDeltaTime() const
+{
+	return deltaTime;
 }
