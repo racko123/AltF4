@@ -1,0 +1,250 @@
+/*========================================================================================//
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+//========================================================================================*/
+/*!
+\file       pool.hpp
+\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
+\brief      This file contains declarations and definitions for the pbject pool class
+            template. The object pool class is a container that initialise a set of objects 
+            rather than allocating and destroying them. This file also implements a pool
+            base class that object pool inherits from to allow different types of object
+            pool to be stored under the same vector using a unique pointer.
+\log        11/09/24 - Created file
+*/
+//========================================================================================//
+
+// Header Guard
+#ifndef __POOL__ 
+#define __POOL__
+
+//===================//
+//  HEADERS
+//===================//
+
+//===================//
+//  DECLARATIONS
+//===================//
+
+// Base class that Object Pool inherits from to allow different types of Object Pool to be 
+// stored under the same vector using a unique pointer.
+class Pool
+{
+    public:
+        // Default constructor for Pool class.
+        Pool() = default;
+
+        // Virtual destructor for Pool class.
+        virtual ~Pool() = default;
+
+        // Deleted pool copy operator.
+        Pool(Pool const&) = delete;
+
+        // Deleted pool copy assignment operator.
+        Pool& operator=(Pool const&) = delete;
+};
+
+// A class that contains a vector of set objects that can be reused rather than allocating 
+// and destroying them.
+template<typename T>
+class ObjectPool : public Pool
+{
+    public:
+        // Parameterised constructor for the object pool class to set a default size for the
+        // vector.
+        ObjectPool(size_t defaultSize);
+
+        // Destructor for object pool class.
+        ~ObjectPool();
+
+        // Resizes the object pool to the specified new size and returns true if successful.
+        bool resizePool(size_t newSize);
+
+        // Creates a new object and returns its index.
+        size_t createObject();
+
+        // Creates a object at specified index.
+        void createObjectAtIndex(size_t index);
+
+        // Destroys an object at the given index.
+        void destroyObject(size_t index);
+
+        // Marks an object at specified index. Marked objects will remain in the pool but will 
+        // not be considered active for updates in the system.
+        void markObject(size_t index);
+
+        // Returns true if the object at the given index is active.
+        bool isObjectActive(size_t index);
+
+        // Returns a reference to the object at the given index.
+        T& getObject(size_t index);
+
+        // Returns the size of the object pool.
+        size_t getPoolSize() const;
+
+        // Returns a const reference to all active object indexes.
+        std::vector<size_t> const& getAllActiveObjects() const;
+
+        // Resets the value of all objects.
+        void reset();
+
+        // Clears all objects from the pool.
+        void clear();
+
+    private:
+        // The vector containing a defined number of objects.
+        std::vector<T> poolObjects_;
+
+        // The vector containing statuses of each object pool.
+        std::vector<char> poolObjectStatus_;
+
+        // The vector containing active object pool via its index
+        std::vector<size_t> activePoolIndexes_;
+};
+
+//===================//
+//  DEFINITIONS
+//===================//
+
+template<typename T>
+ObjectPool<T>::ObjectPool(size_t defaultSize)
+    : poolObjects_(defaultSize), poolObjectStatus_(defaultSize, FALSE), activePoolIndexes_()
+{
+    activePoolIndexes_.reserve(defaultSize);
+}
+
+template<typename T>
+ObjectPool<T>::~ObjectPool()
+{
+    clear();
+}
+
+template<typename T>
+bool ObjectPool<T>::resizePool(size_t newSize)
+{
+    if (poolObjects_.size() >= newSize)
+    {
+        return false;
+    }
+
+    poolObjects_.resize(newSize);
+    poolObjectStatus_.resize(newSize);
+    activePoolIndexes_.reserve(newSize);
+
+    return true;
+}
+
+
+template<typename T>
+size_t ObjectPool<T>::createObject()
+{
+    for (size_t x = 0; x < poolObjectStatus_.size(); ++x)
+    {
+        if (poolObjectStatus_[x] == FALSE)
+        {
+            poolObjects_[x] = T();
+            poolObjectStatus_[x] = TRUE;
+            activePoolIndexes_.push_back(x);
+            return x;
+        }
+    }
+
+    THROW_ERROR("No available Objects left in the pool.");
+}
+
+template<typename T>
+void ObjectPool<T>::createObjectAtIndex(size_t index)
+{
+    if (poolObjectStatus_[index] == TRUE)
+    {
+        THROW_ERROR("Object is already assigned.");
+    }
+
+    poolObjects_[index] = T();
+    poolObjectStatus_[index] = TRUE;
+    activePoolIndexes_.push_back(index);
+}
+
+template<typename T>
+void ObjectPool<T>::destroyObject(size_t index)
+{
+    if (index >= poolObjectStatus_.size())
+    {
+        THROW_ERROR("Index is out of bounds.");
+    }
+
+    if (poolObjectStatus_[index] == false)
+    {
+        THROW_ERROR("Attempted to destroy an inactive Object.");
+    }
+
+    std::vector<size_t>::iterator it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), index);
+
+    if (it != activePoolIndexes_.end())
+    {
+        activePoolIndexes_.erase(it);
+    }
+
+    poolObjectStatus_[index] = false;
+}
+
+template<typename T>
+void ObjectPool<T>::markObject(size_t index)
+{
+    std::vector<size_t>::iterator it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), index);
+
+    if (it != activePoolIndexes_.end())
+    {
+        activePoolIndexes_.erase(it);
+    }
+}
+
+template<typename T>
+bool ObjectPool<T>::isObjectActive(size_t index)
+{
+    return poolObjectStatus_[index];
+}
+
+template<typename T>
+T& ObjectPool<T>::getObject(size_t index)
+{
+    if (index >= poolObjectStatus_.size())
+    {
+        THROW_ERROR("Index is out of bounds.");
+    }
+
+    return poolObjects_[index];
+}
+
+template<typename T>
+size_t ObjectPool<T>::getPoolSize() const
+{
+    return poolObjects_.size();
+}
+
+template<typename T>
+std::vector<size_t> const& ObjectPool<T>::getAllActiveObjects() const
+{
+    return activePoolIndexes_;
+}
+
+template<typename T>
+void ObjectPool<T>::reset()
+{
+    for (size_t x = 0; x < poolObjects_.size(); ++x)
+    {
+        poolObjects_[x] = T();
+        poolObjectStatus_[x] = false;
+    }
+
+    activePoolIndexes_.clear();
+}
+
+template<typename T>
+void ObjectPool<T>::clear()
+{
+    poolObjects_.clear();
+    poolObjectStatus_.clear();
+    activePoolIndexes_.clear();
+}
+
+#endif __POOL__

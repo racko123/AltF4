@@ -1,0 +1,93 @@
+/*========================================================================================//
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+//========================================================================================*/
+/*!
+\file		pch.hpp
+\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
+\brief		This file serves as the precompiled header for the project. It contains commonly 
+			used standard libraries and design patterns.
+\log		11/09/24 - Created file
+*/
+//========================================================================================//
+
+// Header Guard
+#ifndef __PCH__ 
+#define __PCH__
+
+//===================//
+//  WINDOWS
+//===================//
+
+// Provides Windows API definitions and functions.
+#include <windows.h>
+
+// Provides debug macros and functions for runtime check.
+#include <crtdbg.h>
+
+//===================//
+//  I/O STREAMS
+//===================//
+
+// Provides file stream classes for reading from and writing to files.
+#include <fstream>
+
+// Provides stream objects for standard input and output operations.
+#include <iostream>
+
+// Provides string stream classes input and output operations on strings.
+#include <sstream>
+
+//===================//
+//  DATA STRUCTURES
+//===================//
+
+// Provides the string class for manipulating an array of chars.
+#include <string>
+
+// Provides the vector class for dynamic array.
+#include <vector>
+
+//===================//
+//	ALGORITHMS
+//===================//
+
+// Provides a collection of functions for sorting, searching and manipulating ranges
+#include <algorithm>
+
+// Provides utilities to wrap functions
+#include <functional>
+
+// Provides utilities for random number generation
+#include <random>
+
+//===================//
+//	UTILITIES
+//===================//
+
+// Provides assert macro for debugging
+#include <cassert>
+
+// Provides common mathematical functions
+#include <cmath>
+
+// Provides the type_index class for type identification and comparison
+#include <typeindex>
+
+// Provides utilities for formatting output
+#include <iomanip>
+
+//===================//
+//	EXTENSIONS
+//===================//
+
+// Provides a class template to provide a single global access to an instance of the class.
+#include "singleton.hpp"
+
+// Provides a class that extends std::exception to include additional error context.
+#include "error_info.hpp"
+
+// Provides a template class to provide a defined number of elements that can be recycled 
+// without constantly allocating memory.
+#include "pool.hpp"
+
+#endif __PCH__

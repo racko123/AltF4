@@ -1,0 +1,126 @@
+/*========================================================================================//
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+//========================================================================================*/
+/*!
+\file       component_manager.hpp
+\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
+\brief      This file contains declarations for the ComponentManager class which manages 
+            component pools for different types of components in the entity-component 
+            system architecture.
+\log        11/09/24 - Created file
+*/
+//========================================================================================//
+
+// Header Guard
+#ifndef __COMPONENT_MANAGER__ 
+#define __COMPONENT_MANAGER__
+
+//===================//
+//  HEADERS
+//===================//
+
+// Pre-compiled header for standard libraries
+#include "../../../../Precompiled/pch.hpp"
+
+// Provide the component pool class
+#include "component_pool.hpp"
+
+//===================//
+//  DECLARATIONS
+//===================//
+
+namespace Engine
+{
+    // This class registers and manages component pools for different component types.
+    class ComponentManager
+    {
+        public:
+            // Parameterised constructor for component manager with default size for pools.
+            ComponentManager(size_t defaultSize);
+
+            // Registers a new component via its type index.
+            template<typename T>
+            void registerComponent();
+
+            // Returns a reference to the pool of components via its type index.
+            template<typename T>
+            ObjectPool<T>& getComponentPool();
+
+            // Copy all components from pools from the source index to the destination index
+            void copyAllComponentsOfIndex(size_t destination, size_t source);
+
+            // Mark all components from pools of a specific index. Marked components will remain 
+            // in the pool but will not be considered active for updates in the system.
+            void markAllComponentsOfIndex(size_t index);
+
+            // Remove all components from pools of a specific index.
+            void removeAllComponentsOfIndex(size_t index);
+
+            // Resizes all component pools to the specified new size.
+            void resizePools(size_t newSize);
+
+            // Return the size of the component pools.
+            size_t getComponentPoolSize();
+
+            // Returns the type of components registered.
+            std::vector<std::type_index> const& getComponentTypes() const;
+
+            // Resets all values of registered components.
+            void reset();
+
+            // Clears all registered components.
+            void clear();
+
+        protected:
+            // The size of the component pools.
+            size_t componentPoolSize_;
+
+            // Stores the types of components registered
+            std::vector<std::type_index> componentTypes_;
+
+            // Stores the pool of components mapped by their type index.
+            std::vector<std::pair<std::type_index, std::unique_ptr<Pool>>> componentPools_;
+    };
+}
+//===================//
+//  DEFINITIONS
+//===================//
+
+template<typename T>
+void Engine::ComponentManager::registerComponent()
+{
+    static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
+
+    std::type_index typeIndex = std::type_index(typeid(T));
+
+    for (std::pair<std::type_index, std::unique_ptr<Pool>> const& componentPool : componentPools_)
+    {
+        if (componentPool.first == typeIndex)
+        {
+            THROW_ERROR("Referenced component is already registered.");
+        }
+    }
+
+    componentTypes_.push_back(typeIndex);
+    componentPools_.emplace_back(typeIndex, std::make_unique<ObjectPool<T>>(componentPoolSize_));
+}
+
+template<typename T>
+ObjectPool<T>& Engine::ComponentManager::getComponentPool()
+{
+    static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
+
+    std::type_index typeIndex = std::type_index(typeid(T));
+
+    for (std::pair<std::type_index, std::unique_ptr<Pool>> const& componentPool : componentPools_)
+    {
+        if (componentPool.first == typeIndex)
+        {
+            return *static_cast<ObjectPool<T>*>(componentPool.second.get());
+        }
+    }
+
+    THROW_ERROR("Referenced component is not registered.");
+}
+
+#endif __COMPONENT_MANAGER__

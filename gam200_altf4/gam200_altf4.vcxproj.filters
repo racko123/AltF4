@@ -15,63 +15,75 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="GameEngine\Engine\Window\console.cpp">
+    <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="GameEngine\Engine\Window\window_application.cpp">
+    <ClCompile Include="Precompiled\error_info.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="GameEngine\Extensions\error_info.cpp">
+    <ClCompile Include="Window\Console\console.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="wWinMain.cpp">
+    <ClCompile Include="Window\Memory\memory_leak_detector.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="GameEngine\Engine\Window\memory_leak_detector.cpp">
+    <ClCompile Include="Window\Application\window_application.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="GameEngine\Engine\System\component_manager.hpp">
+    <ClCompile Include="Engine\Systems\system_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="GameState\default_game_state.cpp">
+    <ClCompile Include="Engine\Systems\Objects\Components\component_manager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="GameEngine\pch.hpp">
+    <ClInclude Include="Window\Application\window_application.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Engine\Window\console.hpp">
+    <ClInclude Include="Precompiled\singleton.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Engine\engine.hpp">
+    <ClInclude Include="Precompiled\error_info.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Engine\Window\window_application.hpp">
+    <ClInclude Include="Precompiled\pch.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Extensions\singleton.hpp">
+    <ClInclude Include="Precompiled\pool.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Extensions\error_info.hpp">
+    <ClInclude Include="Engine\core.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Engine\Window\memory_leak_detector.hpp">
+    <ClInclude Include="Window\Console\console.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Extensions\pool.hpp">
+    <ClInclude Include="Window\Memory\memory_leak_detector.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Engine\System\component_pool.hpp">
+    <ClInclude Include="game_loop.cpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\system.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameState\default_game_state.hpp">
+    <ClInclude Include="Engine\Systems\system_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Engine\System\entity_manager.hpp">
+    <ClInclude Include="Engine\Systems\Objects\Components\component_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="GameEngine\Engine\System\object_manager.hpp">
+    <ClInclude Include="Engine\Systems\Objects\Components\component.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\Objects\Components\component_pool.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
