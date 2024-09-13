@@ -83,14 +83,22 @@
 //	EXTENSIONS
 //===================//
 
-// Provides a class template to provide a single global access to an instance of the class.
-#include "singleton.hpp"
-
 // Provides a class that extends std::exception to include additional error context.
-#include "error_info.hpp"
+#include "Extensions/error_info.hpp"
+
+//===================//
+//	DESIGN PATTERNS
+//===================//
+
+// Provides a class template to provide a single global access to an instance of the class.
+#include "Patterns/singleton.hpp"
 
 // Provides a template class to provide a defined number of elements that can be recycled 
 // without constantly allocating memory.
-#include "pool.hpp"
+#include "Patterns/pool.hpp"
+
+//===================//
+//	MATH
+//===================//
 
 #endif __PCH__
