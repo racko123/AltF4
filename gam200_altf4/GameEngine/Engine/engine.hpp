@@ -27,9 +27,16 @@
 // Debug Console
 #include "Window/console.hpp"
 
+// Marco functions for calling OpenGL API
 #include <GL/glew.h>
+
+// OpenGL window managenebt, input Handling, OpenGL context management
 #include <GLFW/glfw3.h>
+
+// OpenGL maths library for Graphics
 #include <glm/glm.hpp>
 
+// Loading Textures
+#include <stb_image.h>
 
 #endif
