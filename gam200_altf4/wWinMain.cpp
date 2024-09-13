@@ -26,56 +26,89 @@ int WINAPI wWinMain(
 	_In_ LPWSTR lpCmdLine,
 	_In_ int nShowCmd)
 {
-	// Initialise console
-	Engine::Console::getInstance().init();
+//	// Initialise console
+//	Engine::Console::getInstance().init();
+//
+//	// Setup config file
+//	Engine::WindowApplication::Config config;
+//	if (!config.load(L"Assets/config.ini")) 
+//	{
+//		LOG("Using default configurations");
+//	}
+//
+//	// Create window application
+//	Engine::WindowApplication app;
+//	if (app.init(hInstance, hPrevInstance, lpCmdLine, nShowCmd, config) == false)
+//	{
+//		return 0;
+//	}
+//	LOG("Windows application created successfully");
+//
+//	// Enable memory leak detection (DEBUG MODE only)
+//#ifdef _DEBUG
+//	Engine::MemoryLeakDetector memoryLeakDetector;
+//	memoryLeakDetector.enableMemoryLeakDetection();
+//#endif	
 
-	// Setup config file
-	Engine::WindowApplication::Config config;
-	if (!config.load(L"Assets/config.ini")) 
-	{
-		LOG("Using default configurations");
+	// Initialize GLFW
+	if (!glfwInit()) {
+		std::cerr << "Failed to initialize GLFW" << std::endl;
+		return -1;
 	}
 
-	// Create window application
-	Engine::WindowApplication app;
-	if (app.init(hInstance, hPrevInstance, lpCmdLine, nShowCmd, config) == false)
-	{
-		return 0;
+	// Create a windowed mode window and its OpenGL context
+	GLFWwindow* ptr_window = glfwCreateWindow(800, 600, "GAM", NULL, NULL);
+	if (!ptr_window) {
+		std::cerr << "Failed to create GLFW window" << std::endl;
+		glfwTerminate();
+		return -1;
 	}
-	LOG("Windows application created successfully");
 
-	// Enable memory leak detection (DEBUG MODE only)
-#ifdef _DEBUG
-	Engine::MemoryLeakDetector memoryLeakDetector;
-	memoryLeakDetector.enableMemoryLeakDetection();
-#endif	
+	// Make the window's context current
+	glfwMakeContextCurrent(ptr_window);
+
+	// Set input mode
+	glfwSetInputMode(ptr_window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+
+	while (!glfwWindowShouldClose(ptr_window)) {
+		// Render here
+
+		// Swap front and back buffers
+		glfwSwapBuffers(ptr_window);
+
+		// Poll for and process events
+		glfwPollEvents();
+	}
+
+	glfwDestroyWindow(ptr_window);
+	glfwTerminate();
 
 	// Run application
-	try
-	{
-		app.run();
-	}
-	catch (std::exception const& exception)
-	{
-		HANDLE_EXCEPTION(exception);	
-	}
+	//try
+	//{
+	//	app.run();
+	//}
+	//catch (std::exception const& exception)
+	//{
+	//	HANDLE_EXCEPTION(exception);	
+	//}
 
-	// Clean resources
-	LOG("Clearing resources");
-	app.terminate();
-	LOG("Windows application terminated");
-
-	// Dump memory leaks (DEBUG MODE only)
-#ifdef _DEBUG
-	memoryLeakDetector.dumpMemoryLeaks();
-#endif
-
-	// End of program confirmation
-	std::cout << "Press enter to close window" << std::endl;
-	std::cin.get();
-
-	// Terminate console
-	Engine::Console::getInstance().terminate();
+//	// Clean resources
+//	LOG("Clearing resources");
+//	app.terminate();
+//	LOG("Windows application terminated");
+//
+//	// Dump memory leaks (DEBUG MODE only)
+//#ifdef _DEBUG
+//	memoryLeakDetector.dumpMemoryLeaks();
+//#endif
+//
+//	// End of program confirmation
+//	std::cout << "Press enter to close window" << std::endl;
+//	std::cin.get();
+//
+//	// Terminate console
+//	Engine::Console::getInstance().terminate();
 
 	return 0;
 }

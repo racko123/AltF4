@@ -27,4 +27,6 @@
 // Debug Console
 #include "Window/console.hpp"
 
+#include <GLFW/glfw3.h>
+
 #endif
