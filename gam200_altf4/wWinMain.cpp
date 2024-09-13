@@ -26,29 +26,29 @@ int WINAPI wWinMain(
 	_In_ LPWSTR lpCmdLine,
 	_In_ int nShowCmd)
 {
-//	// Initialise console
-//	Engine::Console::getInstance().init();
-//
-//	// Setup config file
-//	Engine::WindowApplication::Config config;
-//	if (!config.load(L"Assets/config.ini")) 
-//	{
-//		LOG("Using default configurations");
-//	}
-//
-//	// Create window application
-//	Engine::WindowApplication app;
-//	if (app.init(hInstance, hPrevInstance, lpCmdLine, nShowCmd, config) == false)
-//	{
-//		return 0;
-//	}
-//	LOG("Windows application created successfully");
-//
-//	// Enable memory leak detection (DEBUG MODE only)
-//#ifdef _DEBUG
-//	Engine::MemoryLeakDetector memoryLeakDetector;
-//	memoryLeakDetector.enableMemoryLeakDetection();
-//#endif	
+	// Initialise console
+	Engine::Console::getInstance().init();
+
+	// Setup config file
+	Engine::WindowApplication::Config config;
+	if (!config.load(L"Assets/config.ini")) 
+	{
+		LOG("Using default configurations");
+	}
+
+	// Create window application
+	Engine::WindowApplication app;
+	if (app.init(hInstance, hPrevInstance, lpCmdLine, nShowCmd, config) == false)
+	{
+		return 0;
+	}
+	LOG("Windows application created successfully");
+
+	// Enable memory leak detection (DEBUG MODE only)
+#ifdef _DEBUG
+	Engine::MemoryLeakDetector memoryLeakDetector;
+	memoryLeakDetector.enableMemoryLeakDetection();
+#endif	
 
 	// Initialize GLFW
 	if (!glfwInit()) {
@@ -73,7 +73,7 @@ int WINAPI wWinMain(
 	// Part 2: Initialize entry points to OpenGL functions and extensions
 	GLenum err = glewInit();
 	if (GLEW_OK != err) {
-		std::cerr << "Unable to initialize GLEW - error: "
+		std::cout << "Unable to initialize GLEW - error: "
 			<< glewGetErrorString(err) << " abort program" << std::endl;
 		return false;
 	}
@@ -82,7 +82,7 @@ int WINAPI wWinMain(
 		std::cout << "Driver supports OpenGL 4.5\n" << std::endl;
 	}
 	else {
-		std::cerr << "Warning: The driver may lack full compatibility with OpenGL 4.5, potentially limiting access to advanced features." << std::endl;
+		std::cout << "Warning: The driver may lack full compatibility with OpenGL 4.5, potentially limiting access to advanced features." << std::endl;
 	}
 
 	while (!glfwWindowShouldClose(ptr_window)) {
@@ -98,32 +98,32 @@ int WINAPI wWinMain(
 	glfwDestroyWindow(ptr_window);
 	glfwTerminate();
 
-	// Run application
-	//try
-	//{
-	//	app.run();
-	//}
-	//catch (std::exception const& exception)
-	//{
-	//	HANDLE_EXCEPTION(exception);	
-	//}
+	 //Run application
+	try
+	{
+		app.run();
+	}
+	catch (std::exception const& exception)
+	{
+		HANDLE_EXCEPTION(exception);	
+	}
 
-//	// Clean resources
-//	LOG("Clearing resources");
-//	app.terminate();
-//	LOG("Windows application terminated");
-//
-//	// Dump memory leaks (DEBUG MODE only)
-//#ifdef _DEBUG
-//	memoryLeakDetector.dumpMemoryLeaks();
-//#endif
-//
-//	// End of program confirmation
-//	std::cout << "Press enter to close window" << std::endl;
-//	std::cin.get();
-//
-//	// Terminate console
-//	Engine::Console::getInstance().terminate();
+	// Clean resources
+	LOG("Clearing resources");
+	app.terminate();
+	LOG("Windows application terminated");
+
+	// Dump memory leaks (DEBUG MODE only)
+#ifdef _DEBUG
+	memoryLeakDetector.dumpMemoryLeaks();
+#endif
+
+	// End of program confirmation
+	std::cout << "Press enter to close window" << std::endl;
+	std::cin.get();
+
+	// Terminate console
+	Engine::Console::getInstance().terminate();
 
 	return 0;
 }
