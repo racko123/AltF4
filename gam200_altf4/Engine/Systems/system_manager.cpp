@@ -21,30 +21,6 @@
 //  DEFINITION
 //===================//
 
-// void Engine::SystemManager::InitialiseSystems()
-// {
-// 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
-// 	{
-// 		system.second.get()->Initialise();
-// 	}
-// }
-
-// void Engine::SystemManager::UpdateSystems()
-// {
-// 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
-// 	{
-// 		system.second.get()->Update();
-// 	}
-// }
-
-// void Engine::SystemManager::TerminateSystems()
-// {
-// 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
-// 	{
-// 		system.second.get()->Terminate();
-// 	}
-// }
-
 void Engine::SystemManager::SendSystemMessageToAll(SystemMessageIdentifier messageId)
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)

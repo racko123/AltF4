@@ -10,16 +10,19 @@ namespace
 {
 	size_t const MAX_OBJECT_COUNT = 1024;
 
+	// MAIN DRIVERS
 	Engine::SystemManager systemManager;
 	Engine::ComponentManager componentManager(MAX_OBJECT_COUNT);
 	Engine::GameObjectManager gameObjectManager(componentManager, MAX_OBJECT_COUNT);
 
+	// COMPONENT EXAMPLE
 	class TestComponent : public Engine::Component
 	{
 		public:
 			float x{ 0 }, y{ 0 };
 	};
 
+	// SYSTEM EXAMPLE
 	class TestSystem : public Engine::System
 	{
 		public:
@@ -32,31 +35,43 @@ namespace
 
 static void StartGameLoop()
 {
+	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
+
+	// Register Components Sequentially
 	componentManager.RegisterComponent<TestComponent>();
 	
+	// Create a Prefab
 	Engine::GameObject prefab = gameObjectManager.CreateGameObject();
 	gameObjectManager.AddComponent<TestComponent>(prefab);
 	gameObjectManager.GetComponent<TestComponent>(prefab).x = 10.0f;
 	gameObjectManager.GetComponent<TestComponent>(prefab).y = 10.0f;
 	gameObjectManager.MarkGameObjectAsPrefab(prefab);
 
-	Engine::GameObject gameObj1 = gameObjectManager.CreateInstance(prefab);
+	// Instancing Game Objects
+	for (size_t x = 0; x < 5; ++x)
+	{
+		Engine::GameObject instance = gameObjectManager.CreateInstance(prefab);
+		gameObjectManager.GetComponent<TestComponent>(instance).x *= x;
+		gameObjectManager.GetComponent<TestComponent>(instance).y *= x;
+	}
 
-	Engine::GameObject gameObj2 = gameObjectManager.CreateInstance(prefab);
-	gameObjectManager.GetComponent<TestComponent>(gameObj2).y = 30.0f;
-	
+	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
+	
+	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 }
 
 static void UpdateGameLoop()
 {
+	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 }
 
 static void ExitGameLoop()
 {
+	// Access Active Game Objects
 	for (Engine::GameObject gameObject : gameObjectManager.GetAllActiveGameObjects())
 	{
 		std::cout << std::fixed << std::setprecision(2) <<
@@ -64,7 +79,10 @@ static void ExitGameLoop()
 			gameObjectManager.GetComponent<TestComponent>(gameObject).y << std::endl;
 	}
 	
+	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
+
+	// Clean Up
 	systemManager.Clear();
 	componentManager.Clear();
 	gameObjectManager.Clear();

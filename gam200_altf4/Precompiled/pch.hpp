@@ -19,10 +19,31 @@
 //===================//
 
 // Provides Windows API definitions and functions.
+#define WIN32_LEAN_AND_MEAN // added to prevent macro conflicts with opengl
 #include <windows.h>
 
 // Provides debug macros and functions for runtime check.
 #include <crtdbg.h>
+
+//===================//
+//  GRAPHICS
+//===================//
+
+// Marco functions for calling OpenGL API
+#include <GL/glew.h>
+
+// OpenGL window managenebt, input Handling, OpenGL context management
+#include <GLFW/glfw3.h>
+
+// OpenGL maths library for Graphics
+#include <glm/glm.hpp>
+
+//===================//
+//  ASSETS
+//===================//
+
+// Loading Textures
+#include <stb_image.h>
 
 //===================//
 //  I/O STREAMS
@@ -78,6 +99,9 @@
 
 // Provides utilities for formatting output
 #include <iomanip>
+
+// Provide time based utilities
+#include <chrono>
 
 //===================//
 //	EXTENSIONS

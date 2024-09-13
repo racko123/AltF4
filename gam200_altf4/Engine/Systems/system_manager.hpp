@@ -38,15 +38,6 @@ namespace Engine
 			template<typename T>
 			void RegisterSystem();
 
-			// Initialises all registered systems.
-			// void InitialiseSystems();
-
-			// Updates all registered systems.
-			// void UpdateSystems();
-
-			// Terminates all registered systems.
-			// void TerminateSystems();
-
 			// Sends an indexed meesage to all systems.
 			void SendSystemMessageToAll(SystemMessageIdentifier messageId);
 
