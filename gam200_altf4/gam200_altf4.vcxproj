@@ -151,7 +151,7 @@
     <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Precompiled\error_info.cpp" />
+    <ClCompile Include="Precompiled\Extensions\error_info.cpp" />
     <ClCompile Include="Window\Console\console.cpp" />
     <ClCompile Include="Window\Memory\memory_leak_detector.cpp" />
     <ClCompile Include="Window\Application\window_application.cpp" />
@@ -164,11 +164,10 @@
     <ClInclude Include="Engine\Systems\system.hpp" />
     <ClInclude Include="Engine\Systems\system_manager.hpp" />
     <ClInclude Include="game_loop.cpp" />
-    <ClInclude Include="game_loop.hpp" />
-    <ClInclude Include="Precompiled\error_info.hpp" />
+    <ClInclude Include="Precompiled\Extensions\error_info.hpp" />
     <ClInclude Include="Precompiled\pch.hpp" />
-    <ClInclude Include="Precompiled\pool.hpp" />
-    <ClInclude Include="Precompiled\singleton.hpp" />
+    <ClInclude Include="Precompiled\Patterns\pool.hpp" />
+    <ClInclude Include="Precompiled\Patterns\singleton.hpp" />
     <ClInclude Include="Window\Console\console.hpp" />
     <ClInclude Include="Window\Memory\memory_leak_detector.hpp" />
     <ClInclude Include="Window\Application\window_application.hpp" />

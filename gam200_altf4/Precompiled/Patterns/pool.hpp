@@ -41,6 +41,15 @@ class Pool
 
         // Deleted pool copy assignment operator.
         Pool& operator=(Pool const&) = delete;
+        
+        virtual size_t CreateObject() = 0;
+        virtual void MarkObject(size_t) = 0;
+        virtual void DestroyObject(size_t) = 0;
+        virtual void CreateObjectAtIndex(size_t) = 0;
+        virtual void CopyObject(size_t, size_t) = 0;
+        virtual bool ResizePool(size_t) = 0;
+        virtual void Reset() = 0;
+        virtual void Clear() = 0;
 };
 
 // A class that contains a vector of set objects that can be reused rather than allocating 
@@ -56,22 +65,9 @@ class ObjectPool : public Pool
         // Destructor for object pool class.
         ~ObjectPool();
 
-        // Resizes the object pool to the specified new size and returns true if successful.
-        bool ResizePool(size_t newSize);
-
         // Creates a new object and returns its index.
-        size_t CreateObject();
-
-        // Creates a object at specified index.
-        void CreateObjectAtIndex(size_t index);
-
-        // Destroys an object at the given index.
-        void DestroyObject(size_t index);
-
-        // Marks an object at specified index. Marked objects will remain in the pool but will 
-        // not be considered active for updates in the system.
-        void MarkObject(size_t index);
-
+        size_t CreateObject() override;
+        
         // Returns true if the object at the given index is active.
         bool IsObjectActive(size_t index);
 
@@ -84,11 +80,27 @@ class ObjectPool : public Pool
         // Returns a const reference to all active object indexes.
         std::vector<size_t> const& GetAllActiveObjectIndexes() const;
 
+        // Marks an object at specified index. Marked objects will remain in the pool but will 
+        // not be considered active for updates in the system.
+        void MarkObject(size_t index) override;
+        
+        // Destroys an object at the given index.
+        void DestroyObject(size_t index) override;
+
+        // Creates a object at specified index.
+        void CreateObjectAtIndex(size_t index) override;
+
+        // Copy object from a source to a destination.
+        void CopyObject(size_t destination, size_t source) override;
+
+        // Resizes the object pool to the specified new size and returns true if successful.
+        bool ResizePool(size_t newSize) override;
+
         // Resets the value of all objects.
-        void Reset();
+        void Reset() override;
 
         // Clears all objects from the pool.
-        void Clear();
+        void Clear() override;
 
     private:
         // The vector containing a defined number of objects.
@@ -119,22 +131,6 @@ ObjectPool<T>::~ObjectPool()
 }
 
 template<typename T>
-bool ObjectPool<T>::ResizePool(size_t newSize)
-{
-    if (poolObjects_.size() >= newSize)
-    {
-        return false;
-    }
-
-    poolObjects_.resize(newSize);
-    poolObjectStatus_.resize(newSize);
-    activePoolIndexes_.reserve(newSize);
-
-    return true;
-}
-
-
-template<typename T>
 size_t ObjectPool<T>::CreateObject()
 {
     for (size_t x = 0; x < poolObjectStatus_.size(); ++x)
@@ -149,53 +145,6 @@ size_t ObjectPool<T>::CreateObject()
     }
 
     THROW_ERROR("No available Objects left in the pool.");
-}
-
-template<typename T>
-void ObjectPool<T>::CreateObjectAtIndex(size_t index)
-{
-    if (poolObjectStatus_[index] == TRUE)
-    {
-        THROW_ERROR("Object is already assigned.");
-    }
-
-    poolObjects_[index] = T();
-    poolObjectStatus_[index] = TRUE;
-    activePoolIndexes_.push_back(index);
-}
-
-template<typename T>
-void ObjectPool<T>::DestroyObject(size_t index)
-{
-    if (index >= poolObjectStatus_.size())
-    {
-        THROW_ERROR("Index is out of bounds.");
-    }
-
-    if (poolObjectStatus_[index] == false)
-    {
-        THROW_ERROR("Attempted to destroy an inactive Object.");
-    }
-
-    std::vector<size_t>::iterator it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), index);
-
-    if (it != activePoolIndexes_.end())
-    {
-        activePoolIndexes_.erase(it);
-    }
-
-    poolObjectStatus_[index] = false;
-}
-
-template<typename T>
-void ObjectPool<T>::MarkObject(size_t index)
-{
-    std::vector<size_t>::iterator it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), index);
-
-    if (it != activePoolIndexes_.end())
-    {
-        activePoolIndexes_.erase(it);
-    }
 }
 
 template<typename T>
@@ -225,6 +174,80 @@ template<typename T>
 std::vector<size_t> const& ObjectPool<T>::GetAllActiveObjectIndexes() const
 {
     return activePoolIndexes_;
+}
+
+template<typename T>
+void ObjectPool<T>::MarkObject(size_t index)
+{
+    std::vector<size_t>::iterator it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), index);
+
+    if (it != activePoolIndexes_.end())
+    {
+        activePoolIndexes_.erase(it);
+    }
+}
+
+template<typename T>
+void ObjectPool<T>::DestroyObject(size_t index)
+{
+    if (index >= poolObjectStatus_.size())
+    {
+        THROW_ERROR("Index is out of bounds.");
+    }
+
+    if (poolObjectStatus_[index] == false)
+    {
+        THROW_ERROR("Attempted to destroy an inactive Object.");
+    }
+
+    std::vector<size_t>::iterator it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), index);
+
+    if (it != activePoolIndexes_.end())
+    {
+        activePoolIndexes_.erase(it);
+    }
+
+    poolObjectStatus_[index] = false;
+}
+
+template<typename T>
+void ObjectPool<T>::CreateObjectAtIndex(size_t index)
+{
+    if (poolObjectStatus_[index] == TRUE)
+    {
+        THROW_ERROR("Object is already assigned.");
+    }
+
+    poolObjects_[index] = T();
+    poolObjectStatus_[index] = TRUE;
+    activePoolIndexes_.push_back(index);
+}
+
+template<typename T>
+void ObjectPool<T>::CopyObject(size_t destination, size_t source)
+{
+    poolObjects_[destination] = poolObjects_[source];
+    poolObjectStatus_[destination] = poolObjectStatus_[source];
+
+    if (poolObjectStatus_[destination] == TRUE)
+    {
+        activePoolIndexes_.push_back(destination);
+    }
+}
+
+template<typename T>
+bool ObjectPool<T>::ResizePool(size_t newSize)
+{
+    if (poolObjects_.size() >= newSize)
+    {
+        return false;
+    }
+
+    poolObjects_.resize(newSize);
+    poolObjectStatus_.resize(newSize);
+    activePoolIndexes_.reserve(newSize);
+
+    return true;
 }
 
 template<typename T>

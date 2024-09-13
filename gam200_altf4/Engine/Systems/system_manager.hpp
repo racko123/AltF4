@@ -39,20 +39,30 @@ namespace Engine
 			void RegisterSystem();
 
 			// Initialises all registered systems.
-			void InitialiseSystems();
+			// void InitialiseSystems();
 
 			// Updates all registered systems.
-			void UpdateSystems();
+			// void UpdateSystems();
 
 			// Terminates all registered systems.
-			void TerminateSystems();
+			// void TerminateSystems();
+
+			// Sends an indexed meesage to all systems.
+			void SendSystemMessageToAll(SystemMessageIdentifier messageId);
 
 			// Sends a message to the system via its type index using a template typename T.
 			template<typename T>
 			void SendSystemMessage(std::string const& message);
 
+			// Sends an indexed message to the system via its type index using a template typename T.
+			template<typename T>
+			void SendSystemMessage(SystemMessageIdentifier messageId);
+
 			// Sends a message to the system via its name.
 			void SendSystemMessage(std::string const& systemName, std::string const& message);
+
+			// Sends an indexed message to the system via its name.
+			void SendSystemMessage(std::string const& systemName, SystemMessageIdentifier messageId);
 
 			// Clears all registered system.
 			void Clear();
@@ -104,4 +114,21 @@ void Engine::SystemManager::SendSystemMessage(std::string const& message)
 		}
 	}
 }
+
+template<typename T>
+void Engine::SystemManager::SendSystemMessage(SystemMessageIdentifier messageId)
+{
+	static_assert(std::is_base_of<System, T>::value, "T must be derived from System");
+
+	std::type_index typeIndex = std::type_index(typeid(T));
+
+	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
+	{
+		if (system.first == typeIndex)
+		{
+			system.second.get()->ReceiveSystemMessage(messageId);
+		}
+	}
+}
+
 #endif __SYSTEM_MANAGER__

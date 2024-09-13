@@ -27,6 +27,15 @@
 
 namespace Engine
 {
+	// A list of identifiers to call any system functions implemented in the interface. 
+	enum class SystemMessageIdentifier : char
+	{
+		Initialise,
+		Update,
+		Terminate,
+		PrintName
+	};
+
 	// A base class with a common interface for all systems in the engine
 	class System
 	{
@@ -47,7 +56,33 @@ namespace Engine
 			virtual void Terminate() = 0;
 
 			// Pure virtual function to receive messages from other systems
-			virtual void ReceiveSystemMessage(std::string const& message) = 0;
+			virtual void ReceiveSystemMessage(std::string const& message) 
+			{
+				UNREFERENCED_PARAMETER(message);
+			};
+
+			// Pure virtual function to receive messages from other systems
+			virtual void ReceiveSystemMessage(SystemMessageIdentifier messageId)
+			{
+				switch (messageId)
+				{
+					case SystemMessageIdentifier::Initialise:
+						Initialise();
+						break;
+
+					case SystemMessageIdentifier::Update:
+						Update();
+						break;
+
+					case SystemMessageIdentifier::Terminate:
+						Terminate();
+						break;
+
+					case SystemMessageIdentifier::PrintName:
+						std::cout << GetName() << std::endl;
+						break;
+				}
+			}
 
 			// Returns the unique type index for the system
 			std::type_index GetTypeIndex() const { return std::type_index(typeid(*this)); }

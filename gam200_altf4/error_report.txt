@@ -1,0 +1,12 @@
+====================================
+Error Message: Attempted to reference an inactive Object.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class `anonymous namespace'::TestComponent>::GetObjectReference
+Line: 229
+====================================
+====================================
+Error Message: Attempted to make a prefab of an inactive object.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::MarkGameObjectAsPrefab
+Line: 71
+====================================

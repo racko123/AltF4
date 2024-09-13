@@ -21,27 +21,35 @@
 //  DEFINITION
 //===================//
 
-void Engine::SystemManager::InitialiseSystems()
-{
-	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
-	{
-		system.second.get()->Initialise();
-	}
-}
+// void Engine::SystemManager::InitialiseSystems()
+// {
+// 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
+// 	{
+// 		system.second.get()->Initialise();
+// 	}
+// }
 
-void Engine::SystemManager::UpdateSystems()
-{
-	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
-	{
-		system.second.get()->Update();
-	}
-}
+// void Engine::SystemManager::UpdateSystems()
+// {
+// 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
+// 	{
+// 		system.second.get()->Update();
+// 	}
+// }
 
-void Engine::SystemManager::TerminateSystems()
+// void Engine::SystemManager::TerminateSystems()
+// {
+// 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
+// 	{
+// 		system.second.get()->Terminate();
+// 	}
+// }
+
+void Engine::SystemManager::SendSystemMessageToAll(SystemMessageIdentifier messageId)
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
 	{
-		system.second.get()->Terminate();
+		system.second.get()->ReceiveSystemMessage(messageId);
 	}
 }
 
@@ -59,6 +67,24 @@ void Engine::SystemManager::SendSystemMessage(std::string const& systemName, std
 		if (system.first == it->second)
 		{
 			system.second.get()->ReceiveSystemMessage(message);
+		}
+	}
+}
+
+void Engine::SystemManager::SendSystemMessage(std::string const& systemName, SystemMessageIdentifier messageId)
+{
+	auto it = systemNameToTypeMap_.find(systemName);
+
+	if (it == systemNameToTypeMap_.end())
+	{
+		THROW_ERROR(systemName + " is not registered in SystemManager.");
+	}
+
+	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
+	{
+		if (system.first == it->second)
+		{
+			system.second.get()->ReceiveSystemMessage(messageId);
 		}
 	}
 }

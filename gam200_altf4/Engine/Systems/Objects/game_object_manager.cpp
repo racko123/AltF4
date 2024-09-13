@@ -66,11 +66,12 @@ Engine::GameObject Engine::GameObjectManager::CreateInstance(GameObject source)
 void Engine::GameObjectManager::MarkGameObjectAsPrefab(GameObject gameObject)
 {
 	std::vector<size_t>::iterator it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), gameObject);
-	if (it != activeGameObjects_.end())
+	if (it == activeGameObjects_.end())
 	{
-		activeGameObjects_.erase(it);
+		THROW_ERROR("Attempted to make a prefab of an inactive object.");
 	}
 
+	activeGameObjects_.erase(it);
 	componentManager_.MarkAllComponentsAtIndex(gameObject);
 }
 

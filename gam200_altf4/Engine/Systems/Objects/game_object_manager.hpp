@@ -50,7 +50,7 @@ namespace Engine
 			// Creates a new instance of the specified game object.
 			GameObject CreateInstance(GameObject source);
 
-			// Marks the specified game object as a prefab. Marked gameobjects will remain 
+			// Marks the specified game object as a prefab. Marked game objects will remain 
 			// in the pool but will not be considered active for updates in the system.
 			void MarkGameObjectAsPrefab(GameObject gameObject);
 

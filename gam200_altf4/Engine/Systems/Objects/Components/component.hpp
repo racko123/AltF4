@@ -31,11 +31,14 @@ namespace Engine
 	class Component
 	{
 		public:
-			// Virtual destructor for component class
+			// Virtual destructor for component class.
 			virtual ~Component() = default;
 
 			// Returns the unique type index for the component
-			std::type_index GetTypeIndex() const { return std::type_index(typeid(*this)); }
+			std::type_index GetTypeIndex() const 
+			{ 
+				return std::type_index(typeid(*this)); 
+			}
 	};
 }
 #endif __COMPONENT__

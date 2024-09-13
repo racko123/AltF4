@@ -32,14 +32,7 @@ void Engine::ComponentManager::CopyAllComponentsAtIndex(size_t destination, size
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        ObjectPool<Component>& poolReference = *static_cast<ObjectPool<Component>*>(componentPool.second.get());
-
-        if (poolReference.IsObjectActive(source) == true)
-        {           
-            poolReference.CreateObjectAtIndex(destination);
-        }
-
-        poolReference.GetObjectReference(destination) = poolReference.GetObjectReference(source);
+        componentPool.second.get()->CopyObject(destination, source);
     }
 }
 
@@ -47,7 +40,7 @@ void Engine::ComponentManager::MarkAllComponentsAtIndex(size_t index)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->MarkObject(index);
+        componentPool.second.get()->MarkObject(index);
     }
 }
 
@@ -55,7 +48,7 @@ void Engine::ComponentManager::RemoveAllComponentsAtIndex(size_t index)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->DestroyObject(index);
+       componentPool.second.get()->DestroyObject(index);
     }
 }
 
@@ -63,7 +56,7 @@ void Engine::ComponentManager::ResizePools(size_t newSize)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->ResizePool(newSize);
+        componentPool.second.get()->ResizePool(newSize);
     }
 }
 
@@ -81,7 +74,7 @@ void Engine::ComponentManager::Reset()
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->Reset();
+        componentPool.second.get()->Reset();
     }
 }
 

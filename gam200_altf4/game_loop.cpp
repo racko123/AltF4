@@ -25,24 +25,8 @@ namespace
 		public:
 			TestSystem() : Engine::System("TestSystem") {}
 			void Initialise() override {}
-			void Update() override 
-			{ 
-				ObjectPool<TestComponent>& pool = componentManager.GetComponentPool<TestComponent>();
-				for (size_t index : pool.GetAllActiveObjectIndexes())
-				{
-					pool.GetObjectReference(index).x -= 0.1f;
-					pool.GetObjectReference(index).y += 0.1f;
-				}
-				
-			}
+			void Update() override {}
 			void Terminate() override {}
-			void ReceiveSystemMessage(std::string const& message) override 
-			{ 
-				if (message == "update")
-				{
-					Update();
-				}
-			}
 	};	
 }
 
@@ -53,22 +37,22 @@ static void StartGameLoop()
 	
 	Engine::GameObject prefab = gameObjectManager.CreateGameObject();
 	gameObjectManager.AddComponent<TestComponent>(prefab);
-	gameObjectManager.GetComponent<TestComponent>(prefab).x = 5.0f;
-	gameObjectManager.GetComponent<TestComponent>(prefab).y = 5.0f;
+	gameObjectManager.GetComponent<TestComponent>(prefab).x = 10.0f;
+	gameObjectManager.GetComponent<TestComponent>(prefab).y = 10.0f;
 	gameObjectManager.MarkGameObjectAsPrefab(prefab);
 
 	Engine::GameObject gameObj1 = gameObjectManager.CreateInstance(prefab);
-	gameObjectManager.GetComponent<TestComponent>(gameObj1).x = 20.0f;
 
 	Engine::GameObject gameObj2 = gameObjectManager.CreateInstance(prefab);
-	gameObjectManager.GetComponent<TestComponent>(gameObj2).y = 10.0f;
+	gameObjectManager.GetComponent<TestComponent>(gameObj2).y = 30.0f;
 	
-	systemManager.InitialiseSystems();
+	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
+	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 }
 
 static void UpdateGameLoop()
 {
-	systemManager.SendSystemMessage("TestSystem", "update");
+	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 }
 
 static void ExitGameLoop()
@@ -80,7 +64,7 @@ static void ExitGameLoop()
 			gameObjectManager.GetComponent<TestComponent>(gameObject).y << std::endl;
 	}
 	
-	systemManager.TerminateSystems();
+	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 	systemManager.Clear();
 	componentManager.Clear();
 	gameObjectManager.Clear();

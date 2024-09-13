@@ -18,7 +18,7 @@
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Precompiled\error_info.cpp">
+    <ClCompile Include="Precompiled\Extensions\error_info.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Window\Console\console.cpp">
@@ -44,16 +44,16 @@
     <ClInclude Include="Window\Application\window_application.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Precompiled\singleton.hpp">
+    <ClInclude Include="Precompiled\Patterns\singleton.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Precompiled\error_info.hpp">
+    <ClInclude Include="Precompiled\Extensions\error_info.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Precompiled\pch.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Precompiled\pool.hpp">
+    <ClInclude Include="Precompiled\Patterns\pool.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\core.hpp">
@@ -81,9 +81,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="game_loop.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
