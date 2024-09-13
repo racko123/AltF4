@@ -47,6 +47,9 @@
 // Provides the vector class for dynamic array.
 #include <vector>
 
+// Provides the unordered map class for look ups, insertions and deletions for key value pairs.
+#include <unordered_map>
+
 //===================//
 //	ALGORITHMS
 //===================//

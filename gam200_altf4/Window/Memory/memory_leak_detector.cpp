@@ -21,7 +21,7 @@
 //  DEFINITIONS
 //===================//
 
-void Window::MemoryLeakDetector::enableMemoryLeakDetection(bool enableReportHook)
+void Window::MemoryLeakDetector::EnableMemoryLeakDetection(bool enableReportHook)
 {
 	if (enableReportHook == true)
 	{
@@ -37,19 +37,19 @@ void Window::MemoryLeakDetector::enableMemoryLeakDetection(bool enableReportHook
 	std::cout << "Memory leak detection enabled" << std::endl;	
 }
 
-void Window::MemoryLeakDetector::captureInitialMemoryState()
+void Window::MemoryLeakDetector::CaptureInitialMemoryState()
 {
 	_CrtMemCheckpoint(&initialMemoryState_);
 	std::cout << "Initial memory state captured" << std::endl;
 }
 
-void Window::MemoryLeakDetector::captureCurrentMemoryState()
+void Window::MemoryLeakDetector::CaptureCurrentMemoryState()
 {
 	_CrtMemCheckpoint(&currentMemoryState_);
 	std::cout << "Final memory state captured" << std::endl;
 }
 
-void Window::MemoryLeakDetector::dumpMemoryLeaks()
+void Window::MemoryLeakDetector::DumpMemoryLeaks()
 {
 	_CrtMemState memoryStateDifference{};
 	

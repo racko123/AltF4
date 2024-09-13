@@ -25,7 +25,7 @@ class Singleton
 {
     public:
         // Returns an instance of the singleton class.
-        static T& getInstance();
+        static T& GetInstance();
         
         // Default constructor for the singleton class.
         Singleton() = default;
@@ -52,7 +52,7 @@ class Singleton
 //===================//
 
 template<typename T>
-T& Singleton<T>::getInstance()
+T& Singleton<T>::GetInstance()
 {
     static T instance;
     return instance;

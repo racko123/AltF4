@@ -42,49 +42,49 @@ namespace Engine
 			GameObjectManager(ComponentManager& componentManager, size_t defaultSize);
 
 			// Creates and returns a new game object identifier.
-			GameObject createGameObject();
+			GameObject CreateGameObject();
 
 			// Destroys the specified game object
-			void destroyGameObject(GameObject gameObject);
+			void DestroyGameObject(GameObject gameObject);
 
 			// Creates a new instance of the specified game object.
-			GameObject createInstance(GameObject source);
+			GameObject CreateInstance(GameObject source);
 
 			// Marks the specified game object as a prefab. Marked gameobjects will remain 
 			// in the pool but will not be considered active for updates in the system.
-			void markGameObjectAsPrefab(GameObject gameObject);
+			void MarkGameObjectAsPrefab(GameObject gameObject);
 
 			// Adds a specified component to the game object.
 			template<typename T>
-			T& addComponent(GameObject gameObject);
+			T& AddComponent(GameObject gameObject);
 
 			// Removes the specified component from the game object.
 			template<typename T>
-			void removeComponent(GameObject gameObject);
+			void RemoveComponent(GameObject gameObject);
 
 			// Checks if the game object has the specified component.
 			template<typename T>
-			bool hasComponent(GameObject gameObject);
+			bool IsComponentActive(GameObject gameObject);
 
 			// Returns a reference to the specified component from the game object.
 			template<typename T>
-			T& getComponent(GameObject gameObject);
+			T& GetComponent(GameObject gameObject);
 
 			// Copies the specified component from the source game object to the destination game object.
 			template<typename T>
-			void copyComponent(GameObject destination, GameObject source);
+			void CopyComponent(GameObject destination, GameObject source);
 
 			// Returns a constant reference to the list of all active game objects.
-			std::vector<GameObject> const& getAllActiveGameObjects() const;
+			std::vector<GameObject> const& GetAllActiveGameObjects() const;
 
 			// Resizes the pool of game objects and components to the specified new size.
-			bool resizePool(size_t newSize);
+			bool ResizePool(size_t newSize);
 
-			// Resets all objects.
-			void reset();
+			// Resets all game objects.
+			void Reset();
 
-			// Clears all objects.
-			void clear();
+			// Clears all game objects.
+			void Clear();
 
 		protected:
 			// Pool for storing game objects.
@@ -103,45 +103,45 @@ namespace Engine
 //===================//
 
 template<typename T>
-T& Engine::GameObjectManager::addComponent(GameObject gameObject)
+T& Engine::GameObjectManager::AddComponent(GameObject gameObject)
 {
 	static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
 
-	ObjectPool<T>& pool = componentManager_.getComponentPool<T>();
-	pool.createObjectAtIndex(gameObject);
-	return pool.getObject(gameObject);
+	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
+	pool.CreateObjectAtIndex(gameObject);
+	return pool.GetObjectReference(gameObject);
 }
 
 template<typename T>
-void Engine::GameObjectManager::removeComponent(GameObject gameObject)
+void Engine::GameObjectManager::RemoveComponent(GameObject gameObject)
 {
 	static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
 
-	ObjectPool<T>& pool = componentManager_.getComponentPool<T>();
-	pool.destroyObject(gameObject);
+	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
+	pool.DestroyObject(gameObject);
 }
 
 template<typename T>
-bool Engine::GameObjectManager::hasComponent(GameObject gameObject)
+bool Engine::GameObjectManager::IsComponentActive(GameObject gameObject)
 {
 	static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
 
-	ObjectPool<T>& pool = componentManager_.getComponentPool<T>();
-	return pool.isObjectActive(gameObject);
+	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
+	return pool.IsObjectActive(gameObject);
 }
 
 template<typename T>
-T& Engine::GameObjectManager::getComponent(GameObject gameObject)
+T& Engine::GameObjectManager::GetComponent(GameObject gameObject)
 {
-	ObjectPool<T>& pool = componentManager_.getComponentPool<T>();
-	return pool.getObject(gameObject);
+	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
+	return pool.GetObjectReference(gameObject);
 }
 
 template<typename T>
-void Engine::GameObjectManager::copyComponent(GameObject destination, GameObject source)
+void Engine::GameObjectManager::CopyComponent(GameObject destination, GameObject source)
 {
-	ObjectPool<T>& pool = componentManager_.getComponentPool<T>();
-	pool.getObject(destination) = pool.getObject(source);
+	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
+	pool.GetObjectReference(destination) = pool.GetObjectReference(source);
 }
 
 #endif __GAME_OBJECT_MANAGER__

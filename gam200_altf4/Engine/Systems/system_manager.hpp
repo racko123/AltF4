@@ -36,27 +36,33 @@ namespace Engine
 		public:
 			// Registers a new system via its type index.
 			template<typename T>
-			void registerSystem();
+			void RegisterSystem();
 
 			// Initialises all registered systems.
-			void initialiseSystems();
+			void InitialiseSystems();
 
 			// Updates all registered systems.
-			void updateSystems();
+			void UpdateSystems();
 
 			// Terminates all registered systems.
-			void terminateSystems();
+			void TerminateSystems();
 
-			// Sends a message to the system via its type index.
+			// Sends a message to the system via its type index using a template typename T.
 			template<typename T>
-			void sendMessage(std::string const& message);
+			void SendSystemMessage(std::string const& message);
+
+			// Sends a message to the system via its name.
+			void SendSystemMessage(std::string const& systemName, std::string const& message);
 
 			// Clears all registered system.
-			void clear();
+			void Clear();
 
 		private:
 			// Stores registered systems mapped by their type index.
 			std::vector<std::pair<std::type_index, std::unique_ptr<System>>> systems_;
+			
+			// Stores a string literal map to a std::type_index
+			std::unordered_map<std::string, std::type_index> systemNameToTypeMap_;
 	};
 }
 
@@ -65,7 +71,7 @@ namespace Engine
 //===================//
 
 template<typename T>
-void Engine::SystemManager::registerSystem()
+void Engine::SystemManager::RegisterSystem()
 {
 	static_assert(std::is_base_of<System, T>::value, "T must be derived from System");
 
@@ -78,12 +84,13 @@ void Engine::SystemManager::registerSystem()
 			THROW_ERROR("Referenced system is already registered.");
 		}
 	}
-
+	
 	systems_.emplace_back(typeIndex, std::make_unique<T>());
+	systemNameToTypeMap_.emplace(systems_.back().second.get()->GetName(), typeIndex);
 }
 
 template<typename T>
-void Engine::SystemManager::sendMessage(std::string const& message)
+void Engine::SystemManager::SendSystemMessage(std::string const& message)
 {
 	static_assert(std::is_base_of<System, T>::value, "T must be derived from System");
 
@@ -93,7 +100,7 @@ void Engine::SystemManager::sendMessage(std::string const& message)
 	{
 		if (system.first == typeIndex)
 		{
-			system.second.get()->receiveMessage(message);
+			system.second.get()->ReceiveSystemMessage(message);
 		}
 	}
 }

@@ -27,7 +27,7 @@ Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager,
 	activeGameObjects_.reserve(defaultSize);
 }
 
-Engine::GameObject Engine::GameObjectManager::createGameObject()
+Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 {
 	for (size_t x = poolMarker_; x < gameObjectPool_.size(); ++x)
 	{
@@ -43,9 +43,9 @@ Engine::GameObject Engine::GameObjectManager::createGameObject()
 	THROW_ERROR("No available game objects left in the pool.");
 }
 
-void Engine::GameObjectManager::destroyGameObject(GameObject gameObject)
+void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 {
-	componentManager_.removeAllComponentsOfIndex(gameObject);
+	componentManager_.RemoveAllComponentsAtIndex(gameObject);
 	gameObjectPool_[gameObject] = false;
 	poolMarker_ = gameObject;
 
@@ -56,14 +56,14 @@ void Engine::GameObjectManager::destroyGameObject(GameObject gameObject)
 	}
 }
 
-Engine::GameObject Engine::GameObjectManager::createInstance(GameObject source)
+Engine::GameObject Engine::GameObjectManager::CreateInstance(GameObject source)
 {
-	GameObject gameObject = createGameObject();
-	componentManager_.copyAllComponentsOfIndex(gameObject, source);
+	GameObject gameObject = CreateGameObject();
+	componentManager_.CopyAllComponentsAtIndex(gameObject, source);
 	return gameObject;
 }
 
-void Engine::GameObjectManager::markGameObjectAsPrefab(GameObject gameObject)
+void Engine::GameObjectManager::MarkGameObjectAsPrefab(GameObject gameObject)
 {
 	std::vector<size_t>::iterator it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), gameObject);
 	if (it != activeGameObjects_.end())
@@ -71,15 +71,15 @@ void Engine::GameObjectManager::markGameObjectAsPrefab(GameObject gameObject)
 		activeGameObjects_.erase(it);
 	}
 
-	componentManager_.markAllComponentsOfIndex(gameObject);
+	componentManager_.MarkAllComponentsAtIndex(gameObject);
 }
 
-std::vector<Engine::GameObject> const& Engine::GameObjectManager::getAllActiveGameObjects() const
+std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllActiveGameObjects() const
 {
 	return activeGameObjects_;
 }
 
-bool Engine::GameObjectManager::resizePool(size_t newSize)
+bool Engine::GameObjectManager::ResizePool(size_t newSize)
 {
 	if (gameObjectPool_.size() >= newSize)
 	{
@@ -88,17 +88,17 @@ bool Engine::GameObjectManager::resizePool(size_t newSize)
 
 	gameObjectPool_.resize(newSize);
 	activeGameObjects_.reserve(newSize);
-	componentManager_.resizePools(newSize);
+	componentManager_.ResizePools(newSize);
 	return true;
 }
 
-void Engine::GameObjectManager::reset()
+void Engine::GameObjectManager::Reset()
 {
 	poolMarker_ = 0;
 	activeGameObjects_.clear();
 }
 
-void Engine::GameObjectManager::clear()
+void Engine::GameObjectManager::Clear()
 {
 	poolMarker_ = 0;
 	activeGameObjects_.clear();

@@ -31,25 +31,25 @@ namespace Window
 	{
 		public:
 			// Loads configuration settings from path.
-			bool loadConfig(std::wstring const& filePath);
+			bool LoadConfig(std::wstring const& filePath);
 
 			// Initialises the window application with the given instance and command show.
-			bool initialise(HINSTANCE hInstance, int nCmdShow);
+			bool Initialise(HINSTANCE hInstance, int nCmdShow);
 
 			// Registers the window class with the specified instance.
-			ATOM registerClass(HINSTANCE hInstance);
+			ATOM RegisterWindowClass(HINSTANCE hInstance);
 
 			// Runs the main application loop.
-			bool run();
+			bool Run();
 
 			// Cleans up and terminates the window application.
-			void terminate();
+			void Terminate();
 
 			// Returns the width of the window.
-			int getWindowWidth() const;
+			int GetWindowWidth() const;
 
 			// Returns the height of the window.
-			int getWindowHeight() const;
+			int GetWindowHeight() const;
 
 		private:
 			// Handle to the application instance.

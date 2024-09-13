@@ -22,8 +22,8 @@
 // Pre-compiled header for standard libraries
 #include "../../../../Precompiled/pch.hpp"
 
-// Provide the component pool class
-#include "component_pool.hpp"
+// Provides the common interface for all components
+#include "component.hpp"
 
 //===================//
 //  DECLARATIONS
@@ -40,36 +40,36 @@ namespace Engine
 
             // Registers a new component via its type index.
             template<typename T>
-            void registerComponent();
+            void RegisterComponent();
 
             // Returns a reference to the pool of components via its type index.
             template<typename T>
-            ObjectPool<T>& getComponentPool();
+            ObjectPool<T>& GetComponentPool();
 
             // Copy all components from pools from the source index to the destination index
-            void copyAllComponentsOfIndex(size_t destination, size_t source);
+            void CopyAllComponentsAtIndex(size_t destination, size_t source);
 
             // Mark all components from pools of a specific index. Marked components will remain 
             // in the pool but will not be considered active for updates in the system.
-            void markAllComponentsOfIndex(size_t index);
+            void MarkAllComponentsAtIndex(size_t index);
 
             // Remove all components from pools of a specific index.
-            void removeAllComponentsOfIndex(size_t index);
+            void RemoveAllComponentsAtIndex(size_t index);
 
             // Resizes all component pools to the specified new size.
-            void resizePools(size_t newSize);
+            void ResizePools(size_t newSize);
 
             // Return the size of the component pools.
-            size_t getComponentPoolSize();
+            size_t GetComponentPoolSize();
 
             // Returns the type of components registered.
-            std::vector<std::type_index> const& getComponentTypes() const;
+            std::vector<std::type_index> const& GetComponentTypes() const;
 
             // Resets all values of registered components.
-            void reset();
+            void Reset();
 
             // Clears all registered components.
-            void clear();
+            void Clear();
 
         protected:
             // The size of the component pools.
@@ -87,7 +87,7 @@ namespace Engine
 //===================//
 
 template<typename T>
-void Engine::ComponentManager::registerComponent()
+void Engine::ComponentManager::RegisterComponent()
 {
     static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
 
@@ -106,7 +106,7 @@ void Engine::ComponentManager::registerComponent()
 }
 
 template<typename T>
-ObjectPool<T>& Engine::ComponentManager::getComponentPool()
+ObjectPool<T>& Engine::ComponentManager::GetComponentPool()
 {
     static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
 

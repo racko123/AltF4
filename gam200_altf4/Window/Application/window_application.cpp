@@ -62,7 +62,7 @@ namespace
     }
 }
 
-bool Window::WindowApplication::loadConfig(std::wstring const& configFilePath)
+bool Window::WindowApplication::LoadConfig(std::wstring const& configFilePath)
 {
     WCHAR fileHeader[]{ L"WindowSettings" };
     WCHAR buffer[256];
@@ -86,7 +86,7 @@ bool Window::WindowApplication::loadConfig(std::wstring const& configFilePath)
     return (windowClassName_ != L"DefaultWindowClass" && windowTitle_ != L"DefaultWindowApplication");
 }
 
-bool Window::WindowApplication::initialise(HINSTANCE hInstance, int nCmdShow)
+bool Window::WindowApplication::Initialise(HINSTANCE hInstance, int nCmdShow)
 {
     hInstance_ = hInstance;
 
@@ -117,7 +117,7 @@ bool Window::WindowApplication::initialise(HINSTANCE hInstance, int nCmdShow)
     return true;
 }
 
-ATOM Window::WindowApplication::registerClass(HINSTANCE hInstance)
+ATOM Window::WindowApplication::RegisterWindowClass(HINSTANCE hInstance)
 {
     WNDCLASSEXW wcex;
 
@@ -138,7 +138,7 @@ ATOM Window::WindowApplication::registerClass(HINSTANCE hInstance)
     return RegisterClassExW(&wcex);
 }
 
-bool Window::WindowApplication::run()
+bool Window::WindowApplication::Run()
 {
     while (PeekMessage(&windowMessage_, NULL, 0, 0, PM_REMOVE))
     {
@@ -154,7 +154,7 @@ bool Window::WindowApplication::run()
     return true;
 }
 
-void Window::WindowApplication::terminate()
+void Window::WindowApplication::Terminate()
 {
     // Destroy window handle
     if (windowHandle_)
@@ -167,12 +167,12 @@ void Window::WindowApplication::terminate()
     UnregisterClass(windowClassName_.c_str(), hInstance_);
 }
 
-int Window::WindowApplication::getWindowWidth() const
+int Window::WindowApplication::GetWindowWidth() const
 {
     return width_;
 }
 
-int Window::WindowApplication::getWindowHeight() const
+int Window::WindowApplication::GetWindowHeight() const
 {
     return height_;
 }

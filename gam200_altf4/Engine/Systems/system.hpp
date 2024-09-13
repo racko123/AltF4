@@ -32,31 +32,37 @@ namespace Engine
 	{
 		public:
 			// Default constructor for system class
-			System() = default;
+			System(std::string const& name) : name_(name) {}
 
 			// Virtual destructor to ensure derived classes are properly cleaned up
 			virtual ~System() = default;
 
 			// Pure virtual function for system initialisation
-			virtual void initialise() = 0;
+			virtual void Initialise() = 0;
 
 			// Pure virtual function for system update
-			virtual void update() = 0;
+			virtual void Update() = 0;
 
 			// Pure virtual function for system termination and clean up
-			virtual void terminate() = 0;
+			virtual void Terminate() = 0;
 
 			// Pure virtual function to receive messages from other systems
-			virtual void receiveMessage(std::string const& message) = 0;
+			virtual void ReceiveSystemMessage(std::string const& message) = 0;
 
 			// Returns the unique type index for the system
-			std::type_index getTypeIndex() const { return std::type_index(typeid(*this)); }
+			std::type_index GetTypeIndex() const { return std::type_index(typeid(*this)); }
+
+			// Returns the name of the system
+			std::string const& GetName() const { return name_; }
 
 			// Deleted copy contructor for the system class.
 			System(System const&) = delete;
 
 			// Deleted copy assignment constructor for the system class.
 			System& operator=(System const&) = delete;
+
+		private:
+			std::string const name_;
 	};
 }
 

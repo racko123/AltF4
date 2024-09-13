@@ -17,64 +17,71 @@ namespace
 	class TestComponent : public Engine::Component
 	{
 		public:
-			float x, y;
+			float x{ 0 }, y{ 0 };
 	};
 
 	class TestSystem : public Engine::System
 	{
 		public:
-			void initialise() override {}
-			void update() override 
+			TestSystem() : Engine::System("TestSystem") {}
+			void Initialise() override {}
+			void Update() override 
 			{ 
-				ObjectPool<TestComponent>& pool = componentManager.getComponentPool<TestComponent>();
-				for (size_t index : pool.getAllActiveObjects())
+				ObjectPool<TestComponent>& pool = componentManager.GetComponentPool<TestComponent>();
+				for (size_t index : pool.GetAllActiveObjectIndexes())
 				{
-					pool.getObject(index).x -= 0.1f;
-					pool.getObject(index).y += 0.1f;
+					pool.GetObjectReference(index).x -= 0.1f;
+					pool.GetObjectReference(index).y += 0.1f;
 				}
 				
 			}
-			void terminate() override {}
-			void receiveMessage(std::string const& message) override { UNREFERENCED_PARAMETER(message); }
+			void Terminate() override {}
+			void ReceiveSystemMessage(std::string const& message) override 
+			{ 
+				if (message == "update")
+				{
+					Update();
+				}
+			}
 	};	
 }
 
 static void StartGameLoop()
 {
-	systemManager.registerSystem<TestSystem>();
-	componentManager.registerComponent<TestComponent>();
+	systemManager.RegisterSystem<TestSystem>();
+	componentManager.RegisterComponent<TestComponent>();
 	
-	Engine::GameObject prefab = gameObjectManager.createGameObject();
-	gameObjectManager.addComponent<TestComponent>(prefab);
-	gameObjectManager.getComponent<TestComponent>(prefab).x = 5.0f;
-	gameObjectManager.getComponent<TestComponent>(prefab).y = 5.0f;
-	gameObjectManager.markGameObjectAsPrefab(prefab);
+	Engine::GameObject prefab = gameObjectManager.CreateGameObject();
+	gameObjectManager.AddComponent<TestComponent>(prefab);
+	gameObjectManager.GetComponent<TestComponent>(prefab).x = 5.0f;
+	gameObjectManager.GetComponent<TestComponent>(prefab).y = 5.0f;
+	gameObjectManager.MarkGameObjectAsPrefab(prefab);
 
-	Engine::GameObject gameObj1 = gameObjectManager.createInstance(prefab);
-	gameObjectManager.getComponent<TestComponent>(gameObj1).x = 20.0f;
+	Engine::GameObject gameObj1 = gameObjectManager.CreateInstance(prefab);
+	gameObjectManager.GetComponent<TestComponent>(gameObj1).x = 20.0f;
 
-	Engine::GameObject gameObj2 = gameObjectManager.createInstance(prefab);
-	gameObjectManager.getComponent<TestComponent>(gameObj2).y = 10.0f;
+	Engine::GameObject gameObj2 = gameObjectManager.CreateInstance(prefab);
+	gameObjectManager.GetComponent<TestComponent>(gameObj2).y = 10.0f;
 	
-	systemManager.initialiseSystems();
+	systemManager.InitialiseSystems();
 }
 
 static void UpdateGameLoop()
 {
-	systemManager.updateSystems();
+	systemManager.SendSystemMessage("TestSystem", "update");
 }
 
 static void ExitGameLoop()
 {
-	for (Engine::GameObject gameObject : gameObjectManager.getAllActiveGameObjects())
+	for (Engine::GameObject gameObject : gameObjectManager.GetAllActiveGameObjects())
 	{
 		std::cout << std::fixed << std::setprecision(2) <<
-			gameObjectManager.getComponent<TestComponent>(gameObject).x << ", " <<
-			gameObjectManager.getComponent<TestComponent>(gameObject).y << std::endl;
+			gameObjectManager.GetComponent<TestComponent>(gameObject).x << ", " <<
+			gameObjectManager.GetComponent<TestComponent>(gameObject).y << std::endl;
 	}
 	
-	systemManager.terminateSystems();
-	systemManager.clear();
-	componentManager.clear();
-	gameObjectManager.clear();
+	systemManager.TerminateSystems();
+	systemManager.Clear();
+	componentManager.Clear();
+	gameObjectManager.Clear();
 }

@@ -28,64 +28,64 @@ Engine::ComponentManager::ComponentManager(size_t defaultSize)
 
 }
 
-void Engine::ComponentManager::copyAllComponentsOfIndex(size_t destination, size_t source)
+void Engine::ComponentManager::CopyAllComponentsAtIndex(size_t destination, size_t source)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
         ObjectPool<Component>& poolReference = *static_cast<ObjectPool<Component>*>(componentPool.second.get());
 
-        if (poolReference.isObjectActive(source) == true)
+        if (poolReference.IsObjectActive(source) == true)
         {           
-            poolReference.createObjectAtIndex(destination);
+            poolReference.CreateObjectAtIndex(destination);
         }
 
-        poolReference.getObject(destination) = poolReference.getObject(source);
+        poolReference.GetObjectReference(destination) = poolReference.GetObjectReference(source);
     }
 }
 
-void Engine::ComponentManager::markAllComponentsOfIndex(size_t index)
+void Engine::ComponentManager::MarkAllComponentsAtIndex(size_t index)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->markObject(index);
+        static_cast<ObjectPool<Component>*>(componentPool.second.get())->MarkObject(index);
     }
 }
 
-void Engine::ComponentManager::removeAllComponentsOfIndex(size_t index)
+void Engine::ComponentManager::RemoveAllComponentsAtIndex(size_t index)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->destroyObject(index);
+        static_cast<ObjectPool<Component>*>(componentPool.second.get())->DestroyObject(index);
     }
 }
 
-void Engine::ComponentManager::resizePools(size_t newSize)
+void Engine::ComponentManager::ResizePools(size_t newSize)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->resizePool(newSize);
+        static_cast<ObjectPool<Component>*>(componentPool.second.get())->ResizePool(newSize);
     }
 }
 
-size_t Engine::ComponentManager::getComponentPoolSize()
+size_t Engine::ComponentManager::GetComponentPoolSize()
 {
     return componentPoolSize_;
 }
 
-std::vector<std::type_index> const& Engine::ComponentManager::getComponentTypes() const
+std::vector<std::type_index> const& Engine::ComponentManager::GetComponentTypes() const
 {
     return componentTypes_;
 }
 
-void Engine::ComponentManager::reset()
+void Engine::ComponentManager::Reset()
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        static_cast<ObjectPool<Component>*>(componentPool.second.get())->reset();
+        static_cast<ObjectPool<Component>*>(componentPool.second.get())->Reset();
     }
 }
 
-void Engine::ComponentManager::clear()
+void Engine::ComponentManager::Clear()
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {

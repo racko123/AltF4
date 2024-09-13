@@ -33,18 +33,19 @@ namespace Window
 	{
 		public:
 			// Enables memory allocation tracking and sets up the program to automatically
-			// check for memory leaks at termination.
-			void enableMemoryLeakDetection(bool enableReportHook = false);
+			// check for memory leaks at termination. Set report hook to true to redirect memory leak
+			// dumps to console, default is false.
+			void EnableMemoryLeakDetection(bool enableReportHook = false);
 
 			// Captures the initial memory state as the point for comparison.
-			void captureInitialMemoryState();
+			void CaptureInitialMemoryState();
 
 			// Captures the current memory state.
-			void captureCurrentMemoryState();
+			void CaptureCurrentMemoryState();
 
 			// Compares the current memory state to the initial state to determine if any
 			// memory leaks have occurred, and reports them to the console.
-			void dumpMemoryLeaks();
+			void DumpMemoryLeaks();
 
 		private:
 			// Stores the initial memory state as the point for comparison.

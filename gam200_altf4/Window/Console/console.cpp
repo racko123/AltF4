@@ -21,7 +21,7 @@
 //  DEFINITIONS
 //===================//
 
-bool Window::Console::initialise()
+bool Window::Console::Initialise()
 {
     if (AllocConsole() == false)
     {
@@ -35,18 +35,18 @@ bool Window::Console::initialise()
     return true;
 }
 
-void Window::Console::terminate()
+void Window::Console::Terminate()
 {
     FreeConsole();
 }
 
-void Window::Console::handleException(std::exception const& exception)
+void Window::Console::HandleException(std::exception const& exception)
 {
     std::cerr << "An exception is thrown, generating error report!" << std::endl;
-    generateErrorReport(exception.what());
+    GenerateErrorReport(exception.what());
 }
 
-void Window::Console::generateErrorReport(std::string const& errorMessage)
+void Window::Console::GenerateErrorReport(std::string const& errorMessage)
 {
     std::ofstream errorReportFile("error_report.txt", std::ios::app);
 

@@ -21,36 +21,55 @@
 //  DEFINITION
 //===================//
 
-void Engine::SystemManager::initialiseSystems()
+void Engine::SystemManager::InitialiseSystems()
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
 	{
-		system.second.get()->initialise();
+		system.second.get()->Initialise();
 	}
 }
 
-void Engine::SystemManager::updateSystems()
+void Engine::SystemManager::UpdateSystems()
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
 	{
-		system.second.get()->update();
+		system.second.get()->Update();
 	}
 }
 
-void Engine::SystemManager::terminateSystems()
+void Engine::SystemManager::TerminateSystems()
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
 	{
-		system.second.get()->terminate();
+		system.second.get()->Terminate();
 	}
 }
 
-void Engine::SystemManager::clear()
+void Engine::SystemManager::SendSystemMessage(std::string const& systemName, std::string const& message)
+{
+	auto it = systemNameToTypeMap_.find(systemName);
+
+	if (it == systemNameToTypeMap_.end())
+	{
+		THROW_ERROR(systemName + " is not registered in SystemManager.");
+	}
+
+	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
+	{
+		if (system.first == it->second)
+		{
+			system.second.get()->ReceiveSystemMessage(message);
+		}
+	}
+}
+
+void Engine::SystemManager::Clear()
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
 	{
 		system.second.reset();
 	}
 
+	systemNameToTypeMap_.clear();
 	systems_.clear();
 }

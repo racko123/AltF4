@@ -42,7 +42,7 @@ class ErrorInfo : public std::exception
     public:
         // Parameterised constructor for the ErrorInfo class that includes the file, 
         // function, and line information.
-        ErrorInfo(char const* message, char const* file, char const* function, int line);
+        ErrorInfo(std::string const& message, char const* file, char const* function, int line);
 
         // Returns an error message including file, function, and line information.
         char const* what() const override;

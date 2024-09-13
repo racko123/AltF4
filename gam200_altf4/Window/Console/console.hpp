@@ -32,16 +32,16 @@ namespace Window
 	{
 		public:
 			// Initialises the console and redirects the input and output streams
-			bool initialise();
+			bool Initialise();
 
 			// Cleans up and closes the console
-			void terminate();
+			void Terminate();
 
 			// Handles exception by logging the error message
-			void handleException(std::exception const& exception);
+			void HandleException(std::exception const& exception);
 
 			// Generates a error report to a file
-			void generateErrorReport(std::string const& errorMessage);
+			void GenerateErrorReport(std::string const& errorMessage);
 
 		private:
 			// Pointer to the console file stream

@@ -21,7 +21,7 @@
 //  DEFINTIONS
 //===================//
 
-ErrorInfo::ErrorInfo(char const* message, char const* file, char const* function, int line)
+ErrorInfo::ErrorInfo(std::string const& message, char const* file, char const* function, int line)
 {
     std::ostringstream exceptionString;
     exceptionString << message << std::endl;

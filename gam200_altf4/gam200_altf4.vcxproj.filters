@@ -80,10 +80,10 @@
     <ClInclude Include="Engine\Systems\Objects\Components\component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Objects\Components\component_pool.hpp">
+    <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp">
+    <ClInclude Include="game_loop.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

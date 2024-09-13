@@ -57,38 +57,38 @@ class ObjectPool : public Pool
         ~ObjectPool();
 
         // Resizes the object pool to the specified new size and returns true if successful.
-        bool resizePool(size_t newSize);
+        bool ResizePool(size_t newSize);
 
         // Creates a new object and returns its index.
-        size_t createObject();
+        size_t CreateObject();
 
         // Creates a object at specified index.
-        void createObjectAtIndex(size_t index);
+        void CreateObjectAtIndex(size_t index);
 
         // Destroys an object at the given index.
-        void destroyObject(size_t index);
+        void DestroyObject(size_t index);
 
         // Marks an object at specified index. Marked objects will remain in the pool but will 
         // not be considered active for updates in the system.
-        void markObject(size_t index);
+        void MarkObject(size_t index);
 
         // Returns true if the object at the given index is active.
-        bool isObjectActive(size_t index);
+        bool IsObjectActive(size_t index);
 
         // Returns a reference to the object at the given index.
-        T& getObject(size_t index);
+        T& GetObjectReference(size_t index);
 
         // Returns the size of the object pool.
-        size_t getPoolSize() const;
+        size_t GetPoolSize() const;
 
         // Returns a const reference to all active object indexes.
-        std::vector<size_t> const& getAllActiveObjects() const;
+        std::vector<size_t> const& GetAllActiveObjectIndexes() const;
 
         // Resets the value of all objects.
-        void reset();
+        void Reset();
 
         // Clears all objects from the pool.
-        void clear();
+        void Clear();
 
     private:
         // The vector containing a defined number of objects.
@@ -115,11 +115,11 @@ ObjectPool<T>::ObjectPool(size_t defaultSize)
 template<typename T>
 ObjectPool<T>::~ObjectPool()
 {
-    clear();
+    Clear();
 }
 
 template<typename T>
-bool ObjectPool<T>::resizePool(size_t newSize)
+bool ObjectPool<T>::ResizePool(size_t newSize)
 {
     if (poolObjects_.size() >= newSize)
     {
@@ -135,7 +135,7 @@ bool ObjectPool<T>::resizePool(size_t newSize)
 
 
 template<typename T>
-size_t ObjectPool<T>::createObject()
+size_t ObjectPool<T>::CreateObject()
 {
     for (size_t x = 0; x < poolObjectStatus_.size(); ++x)
     {
@@ -152,7 +152,7 @@ size_t ObjectPool<T>::createObject()
 }
 
 template<typename T>
-void ObjectPool<T>::createObjectAtIndex(size_t index)
+void ObjectPool<T>::CreateObjectAtIndex(size_t index)
 {
     if (poolObjectStatus_[index] == TRUE)
     {
@@ -165,7 +165,7 @@ void ObjectPool<T>::createObjectAtIndex(size_t index)
 }
 
 template<typename T>
-void ObjectPool<T>::destroyObject(size_t index)
+void ObjectPool<T>::DestroyObject(size_t index)
 {
     if (index >= poolObjectStatus_.size())
     {
@@ -188,7 +188,7 @@ void ObjectPool<T>::destroyObject(size_t index)
 }
 
 template<typename T>
-void ObjectPool<T>::markObject(size_t index)
+void ObjectPool<T>::MarkObject(size_t index)
 {
     std::vector<size_t>::iterator it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), index);
 
@@ -199,13 +199,13 @@ void ObjectPool<T>::markObject(size_t index)
 }
 
 template<typename T>
-bool ObjectPool<T>::isObjectActive(size_t index)
+bool ObjectPool<T>::IsObjectActive(size_t index)
 {
     return poolObjectStatus_[index];
 }
 
 template<typename T>
-T& ObjectPool<T>::getObject(size_t index)
+T& ObjectPool<T>::GetObjectReference(size_t index)
 {
     if (index >= poolObjectStatus_.size())
     {
@@ -216,19 +216,19 @@ T& ObjectPool<T>::getObject(size_t index)
 }
 
 template<typename T>
-size_t ObjectPool<T>::getPoolSize() const
+size_t ObjectPool<T>::GetPoolSize() const
 {
     return poolObjects_.size();
 }
 
 template<typename T>
-std::vector<size_t> const& ObjectPool<T>::getAllActiveObjects() const
+std::vector<size_t> const& ObjectPool<T>::GetAllActiveObjectIndexes() const
 {
     return activePoolIndexes_;
 }
 
 template<typename T>
-void ObjectPool<T>::reset()
+void ObjectPool<T>::Reset()
 {
     for (size_t x = 0; x < poolObjects_.size(); ++x)
     {
@@ -240,7 +240,7 @@ void ObjectPool<T>::reset()
 }
 
 template<typename T>
-void ObjectPool<T>::clear()
+void ObjectPool<T>::Clear()
 {
     poolObjects_.clear();
     poolObjectStatus_.clear();

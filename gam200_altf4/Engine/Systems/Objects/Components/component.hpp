@@ -35,7 +35,7 @@ namespace Engine
 			virtual ~Component() = default;
 
 			// Returns the unique type index for the component
-			std::type_index getTypeIndex() const { return std::type_index(typeid(*this)); }
+			std::type_index GetTypeIndex() const { return std::type_index(typeid(*this)); }
 	};
 }
 #endif __COMPONENT__

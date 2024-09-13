@@ -35,9 +35,9 @@ int WINAPI wWinMain(
 	// Initialise console
 	Window::Console console;
 
-	if (console.initialise() == false)
+	if (console.Initialise() == false)
 	{
-		console.generateErrorReport("Failed to initialise console!");
+		console.GenerateErrorReport("Failed to initialise console!");
 		return 0;
 	}
 	std::cout << "Console Initialised" << std::endl;
@@ -45,16 +45,16 @@ int WINAPI wWinMain(
 	// Initialise window application
 	Window::WindowApplication windowApplication;
 
-	if (windowApplication.loadConfig(L"Assets/config.ini") == false)
+	if (windowApplication.LoadConfig(L"Assets/config.ini") == false)
 	{
 		std::cout << "Using default configurations" << std::endl;
 	}
 	
-	windowApplication.registerClass(hInstance);
+	windowApplication.RegisterWindowClass(hInstance);
 
-	if (windowApplication.initialise(hInstance, nCmdShow) == false)
+	if (windowApplication.Initialise(hInstance, nCmdShow) == false)
 	{
-		console.generateErrorReport("Failed to create window application!");
+		console.GenerateErrorReport("Failed to create window application!");
 		return 0;
 	}
 
@@ -63,8 +63,7 @@ int WINAPI wWinMain(
 	// Enable memory leak detection (DEBUG MODE only)
 #ifdef _DEBUG
 	Window::MemoryLeakDetector memoryLeakDetector;
-	memoryLeakDetector.enableMemoryLeakDetection();
-	// memoryLeakDetector.captureInitialMemoryState();
+	memoryLeakDetector.EnableMemoryLeakDetection();
 #endif	
 
 	// Run application
@@ -72,35 +71,29 @@ int WINAPI wWinMain(
 	{
 		// TEMPORARY Game loop for debugging purposes
 		StartGameLoop();
-		while (windowApplication.run() == true)
+		while (windowApplication.Run() == true)
 		{
 			UpdateGameLoop();
 		}
 	}
 	catch (std::exception const& exception)
 	{
-		console.handleException(exception);
+		console.HandleException(exception);
 	}
 
 	ExitGameLoop();
 	
 	// Clean resources
 	std::cout << "Clearing resources..." << std::endl;
-	windowApplication.terminate();
+	windowApplication.Terminate();
 	std::cout << "Windows application terminated" << std::endl;;
-
-	// Dump memory leaks (DEBUG MODE only)
-#ifdef _DEBUG
-	// memoryLeakDetector.captureCurrentMemoryState();
-	// memoryLeakDetector.dumpMemoryLeaks();
-#endif
 
 	// End of program confirmation
 	std::cout << "Press enter to close window" << std::endl;
 	std::cin.get();
 
 	// Terminate console
-	console.terminate();
+	console.Terminate();
 
 	return 0;
 }
