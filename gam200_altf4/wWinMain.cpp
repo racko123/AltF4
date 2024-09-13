@@ -70,6 +70,21 @@ int WINAPI wWinMain(
 	// Set input mode
 	glfwSetInputMode(ptr_window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 
+	// Part 2: Initialize entry points to OpenGL functions and extensions
+	GLenum err = glewInit();
+	if (GLEW_OK != err) {
+		std::cerr << "Unable to initialize GLEW - error: "
+			<< glewGetErrorString(err) << " abort program" << std::endl;
+		return false;
+	}
+	if (GLEW_VERSION_4_5) {
+		std::cout << "Using glew version: " << glewGetString(GLEW_VERSION) << std::endl;
+		std::cout << "Driver supports OpenGL 4.5\n" << std::endl;
+	}
+	else {
+		std::cerr << "Warning: The driver may lack full compatibility with OpenGL 4.5, potentially limiting access to advanced features." << std::endl;
+	}
+
 	while (!glfwWindowShouldClose(ptr_window)) {
 		// Render here
 
