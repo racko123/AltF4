@@ -23,7 +23,7 @@
 /*                                                   objects with global scope
 ----------------------------------------------------------------------------- */
 // Declaration of the extern image
-extern std::unordered_map<std::string, GLuint> image;
+extern std::unordered_map<std::string, GLuint> textureImageMap;
 
 namespace Graphics {
 	void LoadTexure();

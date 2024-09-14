@@ -19,11 +19,11 @@
 #include "stb_image.h"
 
 
-std::unordered_map<std::string, GLuint> image{};
+std::unordered_map<std::string, GLuint> textureImageMap{};
 
 namespace Graphics {
-    void LoadResource() {
-        std::string image_path = std::filesystem::current_path().string() + "/../images";
+    void LoadTexure() {
+        std::string image_path = std::filesystem::current_path().string() + "/Assets/Textures";
         if (!std::filesystem::exists(image_path)) {
             std::cout << "Image path ERROR" << std::endl;
             std::exit(EXIT_FAILURE);
@@ -64,13 +64,13 @@ namespace Graphics {
             stbi_image_free(data);
 
             // Store texture in map
-            image[fileName] = texture;
+            textureImageMap[fileName] = texture;
         }
 
         std::cout << "IMAGE FILE NAME" << std::endl;
         // Print file under image folder 
-        for (const auto& [textureName, textureID] : image) {
-            std::cout << "Image Name: " << textureName << std::endl; //<< ", Texture ID: " << textureID << std::endl;
+        for (const auto& [textureName, textureID] : textureImageMap) {
+            std::cout << "Image Name: " << textureName << ", Texture ID: " << textureID << std::endl;
         }
     }
 }

@@ -37,4 +37,6 @@
 // Provides the class to manage game objects
 #include "Systems/Objects/game_object_manager.hpp"
 
+#include "Systems/Graphics/texture_loader.hpp"
+
 #endif __CORE__
