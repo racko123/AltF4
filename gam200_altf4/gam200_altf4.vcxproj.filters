@@ -33,7 +33,7 @@
     <ClCompile Include="Engine\Systems\system_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\Objects\Components\component_manager.cpp">
+    <ClCompile Include="Engine\Systems\Components\component_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp">
@@ -74,10 +74,10 @@
     <ClInclude Include="Engine\Systems\system_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Objects\Components\component_manager.hpp">
+    <ClInclude Include="Engine\Systems\Components\component_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Objects\Components\component.hpp">
+    <ClInclude Include="Engine\Systems\Components\component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp">

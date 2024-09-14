@@ -21,6 +21,9 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
+// Reference to the component manager
+#include "Components/component_manager.hpp"
+
 //===================//
 //  DECLARATION
 //===================//
@@ -41,7 +44,8 @@ namespace Engine
 	{
 		public:
 			// Default constructor for system class
-			System(std::string const& name) : name_(name), typeIndex_(std::type_index(typeid(*this))) {}
+			System(std::string const& name, ComponentManager& componentManager) 
+				: name_(name), componentManager_(componentManager), typeIndex_(std::type_index(typeid(*this))) {}
 
 			// Virtual destructor to ensure derived classes are properly cleaned up
 			virtual ~System() = default;
@@ -97,6 +101,9 @@ namespace Engine
 			System& operator=(System const&) = delete;
 
 		protected:
+			// Reference to the component manager.
+			ComponentManager& componentManager_;
+
 			// Name of the system
 			std::string const name_;
 

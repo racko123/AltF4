@@ -120,6 +120,7 @@
       <ConformanceMode>true</ConformanceMode>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -143,6 +144,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
       <ConformanceMode>true</ConformanceMode>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -159,7 +161,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Engine\Systems\Objects\Components\component_manager.cpp" />
+    <ClCompile Include="Engine\Systems\Components\component_manager.cpp" />
     <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
     <ClCompile Include="main.cpp" />
@@ -170,8 +172,8 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\core.hpp" />
-    <ClInclude Include="Engine\Systems\Objects\Components\component.hpp" />
-    <ClInclude Include="Engine\Systems\Objects\Components\component_manager.hpp" />
+    <ClInclude Include="Engine\Systems\Components\component.hpp" />
+    <ClInclude Include="Engine\Systems\Components\component_manager.hpp" />
     <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp" />
     <ClInclude Include="Engine\Systems\system.hpp" />
     <ClInclude Include="Engine\Systems\system_manager.hpp" />
