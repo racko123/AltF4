@@ -1,0 +1,80 @@
+/*========================================================================================//
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+//========================================================================================*/
+/* !
+@file    	ResourceLoader.cpp
+@author  	junkiat.lim@digipen.edu
+@brief    	This file contains the definition for the functions that
+            will automatically load images from the image folder
+@log		26/08/2024 - Created file
+*//*__________________________________________________________________________*/
+
+//===================//
+//  HEADERS
+//===================//
+#include "texture_loader.hpp"
+#include <filesystem>
+
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+
+
+std::unordered_map<std::string, GLuint> image{};
+
+namespace Graphics {
+    void LoadResource() {
+        std::string image_path = std::filesystem::current_path().string() + "/../images";
+        if (!std::filesystem::exists(image_path)) {
+            std::cout << "Image path ERROR" << std::endl;
+            std::exit(EXIT_FAILURE);
+        }
+
+        for (const auto& entry : std::filesystem::directory_iterator(image_path)) {
+            // Full file path 
+            std::string filePath = entry.path().string();
+            // Extract the filename without extension
+            std::string fileName = entry.path().stem().string();
+
+            stbi_set_flip_vertically_on_load(true); // tell stb_image.h to flip loaded texture's on the y-axis.
+            // Generate and bind texture
+            GLuint texture;
+            glGenTextures(1, &texture);
+            glBindTexture(GL_TEXTURE_2D, texture);
+
+            // Set texture wrapping parameters
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+            // Set texture filtering parameters
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+            // Load image, create texture and generate mipmaps
+            int width, height, nrChannels;
+            unsigned char* data = stbi_load(filePath.c_str(), &width, &height, &nrChannels, 0);
+            if (data) {
+                GLenum format = (nrChannels == 4) ? GL_RGBA : GL_RGB;
+                glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+                glGenerateMipmap(GL_TEXTURE_2D);
+            }
+            else {
+                std::cout << "Failed to load texture: " << fileName << std::endl;
+                std::exit(EXIT_FAILURE);
+            }
+            stbi_image_free(data);
+
+            // Store texture in map
+            image[fileName] = texture;
+        }
+
+        std::cout << "IMAGE FILE NAME" << std::endl;
+        // Print file under image folder 
+        for (const auto& [textureName, textureID] : image) {
+            std::cout << "Image Name: " << textureName << std::endl; //<< ", Texture ID: " << textureID << std::endl;
+        }
+    }
+}
+
+
+
+
