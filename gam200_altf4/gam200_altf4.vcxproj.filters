@@ -42,6 +42,9 @@
     <ClCompile Include="Precompiled\Math\vector2d.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Precompiled\Math\matrix3x3.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Window\Application\window_application.hpp">
@@ -87,6 +90,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Precompiled\Math\vector2d.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Precompiled\Math\matrix3x3.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
