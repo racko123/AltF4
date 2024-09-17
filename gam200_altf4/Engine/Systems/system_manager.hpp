@@ -34,6 +34,10 @@ namespace Engine
 	class SystemManager
 	{
 		public:
+			// Parameterised constructor for system manager to hold a reference to
+			// the component manager.
+			SystemManager(ComponentManager& componentManager);
+
 			// Registers a new system via its type index.
 			template<typename T>
 			void RegisterSystem();
@@ -59,6 +63,9 @@ namespace Engine
 			void Clear();
 
 		private:
+			// Reference to the component manager.
+			ComponentManager& componentManager_;
+
 			// Stores registered systems mapped by their type index.
 			std::vector<std::pair<std::type_index, std::unique_ptr<System>>> systems_;
 			
@@ -86,7 +93,7 @@ void Engine::SystemManager::RegisterSystem()
 		}
 	}
 	
-	systems_.emplace_back(typeIndex, std::make_unique<T>());
+	systems_.emplace_back(typeIndex, std::make_unique<T>(componentManager_));
 	systemNameToTypeMap_.emplace(systems_.back().second.get()->GetName(), typeIndex);
 }
 
