@@ -50,6 +50,7 @@ void Graphics::GraphicsSystem::InitialiseModel()
 		InitialiseTextureModel(texture_name, texture_unit, textureID);
 		++texture_unit;
 	}
+	InitialiseColorModel();
 }
 
 
@@ -116,26 +117,26 @@ void Graphics::GraphicsSystem::InitialiseTextureModel(std::string texture_name, 
 		tex_vtx.data()
 	);
 
-	// Set up the model mdl
-	Model mdl{};
+	// Set up the model model
+	Model model{};
 
 	// Set up the VAO, EBO and VBO
-	glCreateVertexArrays(1, &mdl.vaoid);
-	glEnableVertexArrayAttrib(mdl.vaoid, 0);
-	glVertexArrayVertexBuffer(mdl.vaoid, 0, vbo_hdl, position_data_offset, position_attribute_size);
-	glVertexArrayAttribFormat(mdl.vaoid, 0, 2, GL_FLOAT, GL_FALSE, 0);
-	glVertexArrayAttribBinding(mdl.vaoid, 0, 0);
+	glCreateVertexArrays(1, &model.vaoid);
+	glEnableVertexArrayAttrib(model.vaoid, 0);
+	glVertexArrayVertexBuffer(model.vaoid, 0, vbo_hdl, position_data_offset, position_attribute_size);
+	glVertexArrayAttribFormat(model.vaoid, 0, 2, GL_FLOAT, GL_FALSE, 0);
+	glVertexArrayAttribBinding(model.vaoid, 0, 0);
 
-	glEnableVertexArrayAttrib(mdl.vaoid, 1);
-	glVertexArrayVertexBuffer(mdl.vaoid, 1, vbo_hdl, texture_data_offset, texture_attribute_size);
-	glVertexArrayAttribFormat(mdl.vaoid, 1, 2, GL_FLOAT, GL_FALSE, 0);
-	glVertexArrayAttribBinding(mdl.vaoid, 1, 1);
+	glEnableVertexArrayAttrib(model.vaoid, 1);
+	glVertexArrayVertexBuffer(model.vaoid, 1, vbo_hdl, texture_data_offset, texture_attribute_size);
+	glVertexArrayAttribFormat(model.vaoid, 1, 2, GL_FLOAT, GL_FALSE, 0);
+	glVertexArrayAttribBinding(model.vaoid, 1, 1);
 	glBindVertexArray(0);
 
-	// Set the data member of mdl
-	mdl.primitive_type = GL_TRIANGLE_STRIP;
-	mdl.draw_cnt = static_cast<GLuint>(indices.size());			// number of vertices
-	mdl.primitive_cnt = 2;										// number of primitives
+	// Set the data member of model
+	model.primitive_type = GL_TRIANGLE_STRIP;
+	model.draw_cnt = static_cast<GLuint>(indices.size());			// number of vertices
+	model.primitive_cnt = 2;										// number of primitives
 
 	// EBO is needed as it is indexed based 
 	GLuint ebo_hdl;
@@ -143,20 +144,97 @@ void Graphics::GraphicsSystem::InitialiseTextureModel(std::string texture_name, 
 	glNamedBufferStorage
 	(
 		ebo_hdl,
-		sizeof(GLushort) * mdl.draw_cnt,
+		sizeof(GLushort) * model.draw_cnt,
 		reinterpret_cast<GLvoid*>(indices.data()),
 		GL_DYNAMIC_STORAGE_BIT
 	);
 
-	glVertexArrayElementBuffer(mdl.vaoid, ebo_hdl);
+	glVertexArrayElementBuffer(model.vaoid, ebo_hdl);
 	glBindVertexArray(0);
 
-	mdl.texture_ID = textureID;
-	mdl.texture_unit = texture_unit;
+	model.texture_ID = textureID;
+	model.texture_unit = texture_unit;
 	glBindTextureUnit(texture_unit, textureID);
-	mdl.shd_ref = 0;
+	model.shd_ref = 0;
 
-	models_[texture_name] = mdl;
+	models_[texture_name] = model;
+}
+
+
+void Graphics::GraphicsSystem::InitialiseColorModel()
+{
+		// Vertex position attributes
+	std::array<glm::vec2, 4> pos_vtx
+	{
+		glm::vec2(0.5f, -0.5f),                // btm right  0
+		glm::vec2(0.5f, 0.5f),                 // top right  1
+		glm::vec2(-0.5f, 0.5f),                // top left   2
+		glm::vec2(-0.5f, -0.5f)                // btm left   3
+	};
+
+	// Need indices for triangle strip
+	std::vector<GLushort> indices{ 2, 3, 1, 0 };
+
+	// Set up the VBO (vertex buffer object)
+	GLsizei position_data_offset = 0;
+	GLsizei position_attribute_size = sizeof(glm::vec2);
+	GLsizei position_data_size = position_attribute_size * static_cast<GLsizei>(pos_vtx.size());
+
+	// VBO handle
+	GLuint vbo_hdl;
+	glCreateBuffers(1, &vbo_hdl);
+	// Create storage for VBO
+	glNamedBufferStorage
+	(
+		vbo_hdl,
+		position_data_size,
+		nullptr,
+		GL_DYNAMIC_STORAGE_BIT
+	);
+
+	// Position data
+	glNamedBufferSubData
+	(
+		vbo_hdl,
+		position_data_offset,
+		position_data_size,
+		pos_vtx.data()
+	);
+
+	// Set up the model model
+	Model model{};
+
+	// Set up the VAO and VBO
+	glCreateVertexArrays(1, &model.vaoid);
+	glEnableVertexArrayAttrib(model.vaoid, 0);
+	glVertexArrayVertexBuffer(model.vaoid, 0, vbo_hdl, position_data_offset, position_attribute_size);
+	glVertexArrayAttribFormat(model.vaoid, 0, 2, GL_FLOAT, GL_FALSE, 0);
+	glVertexArrayAttribBinding(model.vaoid, 0, 0);
+	glBindVertexArray(0);
+
+	// Set the data member of model
+	model.primitive_type = GL_TRIANGLE_STRIP;
+	model.draw_cnt = static_cast<GLuint>(indices.size());           // number of vertices
+	model.primitive_cnt = 2;                                       // number of primitives
+
+	// EBO is needed as it is indexed based
+	GLuint ebo_hdl;
+	glCreateBuffers(1, &ebo_hdl);
+	glNamedBufferStorage
+	(
+		ebo_hdl,
+		sizeof(GLushort)* model.draw_cnt,
+		reinterpret_cast<GLvoid*>(indices.data()),
+		GL_DYNAMIC_STORAGE_BIT
+	);
+
+	glVertexArrayElementBuffer(model.vaoid, ebo_hdl);
+	glBindVertexArray(0);
+
+	model.shd_ref = 1; // Assuming you have a different shader program for color models
+
+	model.texture_unit = 0;
+	models_["Color"] = model;
 }
 
 

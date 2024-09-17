@@ -34,8 +34,9 @@ namespace Graphics
 	{
 		public:
 
+		//===================//
 		// Interface
-
+		//===================//
 		GraphicsSystem(Engine::ComponentManager& cm) 
 			: Engine::System("GraphicsSystem", cm) {}
 
@@ -46,10 +47,14 @@ namespace Graphics
 		// Pure virtual function for system termination and clean up
 		virtual void Terminate() override {};
 
+		// Initialise all texture and color model
 		void InitialiseModel();
+		// Helper function to initialise texture model
 		void InitialiseTextureModel(std::string texture_name, GLuint texture_unit, GLuint textureID);
+		// Helper function to initialose color model
+		void InitialiseColorModel();
 
-
+		// Model / Mesh 
 		struct Model 
 		{
 			GLenum primitive_type;
@@ -61,8 +66,13 @@ namespace Graphics
 			GLuint shd_ref;
 		};
 
+		//===================//
 		// Data Member
+		//===================//
+		
+		// Map container that holds all the model
 		std::unordered_map<std::string, Model> models_;
+
 	};
 
 

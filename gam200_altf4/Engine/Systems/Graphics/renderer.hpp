@@ -24,7 +24,15 @@
 //===================//
 //  DECLARATION
 //===================//
-using VPSS = std::vector<std::pair<std::string, std::string>>;
+using ShaderSourceFiles = std::pair<std::string, std::string>;
+
+enum ShaderType
+{
+	VERTEX_SHADER = GL_VERTEX_SHADER,
+	FRAGMENT_SHADER = GL_FRAGMENT_SHADER
+};
+
+
 namespace Graphics
 {
 	// Set the RGBA background color of window using floats
@@ -32,6 +40,22 @@ namespace Graphics
 
 	// Set the RGBA background color of window using int
 	void SetBackgroundColor(int, int, int, int);
+
+	void InitialiseShaderProgram(std::vector<ShaderSourceFiles> const&);
+
+	class Shader
+	{
+	public:
+
+		GLboolean CompileShaderFromFile(GLenum shader_type, std::string const& file_name);
+		std::string PrintErrorMessage();
+
+	private:
+		GLuint programHandle_ = 0;
+		GLboolean programLinked_ = GL_FALSE; // has the program successfully linked?
+		std::string errorMessage_; // log for OpenGL compiler and linker messages
+
+	};
 
 }
 
