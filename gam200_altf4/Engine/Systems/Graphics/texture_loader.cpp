@@ -12,11 +12,13 @@
 //===================//
 //  HEADERS
 //===================//
+#define STB_IMAGE_IMPLEMENTATION
 #include "texture_loader.hpp"
+// NEED TO DELETE THIS AFTER
 #include <filesystem>
 
-#define STB_IMAGE_IMPLEMENTATION
-#include "stb_image.h"
+
+
 
 
 std::unordered_map<std::string, GLuint> textureImageMap{};

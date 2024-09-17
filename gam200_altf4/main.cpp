@@ -60,7 +60,7 @@ int WINAPI wWinMain(
 
 	std::cout << "Windows application created successfully" << std::endl;
 
-	// CODE NEEDED TO WORK FOR TEXURE LOADER AS OPENGL NEED TO BE INITIALIZE
+	// //CODE NEEDED TO WORK FOR TEXURE LOADER AS OPENGL NEED TO BE INITIALIZE
 	//// Part 1
 	//if (!glfwInit()) {
 	//	std::cout << "GLFW init has failed - abort program!!!" << std::endl;
