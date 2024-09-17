@@ -40,5 +40,6 @@
 #include "Systems/Objects/game_object_manager.hpp"
 
 #include "Systems/Graphics/texture_loader.hpp"
+#include "Systems/Graphics/graphics_system.hpp"
 
 #endif __CORE__

@@ -57,6 +57,7 @@ static void StartGameLoop()
 {
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
+	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
 
 	// Register Components Sequentially
 	componentManager.RegisterComponent<TestComponent>();

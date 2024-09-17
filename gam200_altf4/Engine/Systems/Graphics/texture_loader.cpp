@@ -17,15 +17,19 @@
 
 std::unordered_map<std::string, GLuint> textureImageMap{};
 
-namespace Graphics {
-    void LoadTexure() {
+namespace Graphics 
+{
+    void LoadTexture() 
+    {
         std::string image_path = std::filesystem::current_path().string() + "/Assets/Textures";
-        if (!std::filesystem::exists(image_path)) {
+        if (!std::filesystem::exists(image_path)) 
+        {
             std::cout << "Image path ERROR" << std::endl;
             std::exit(EXIT_FAILURE);
         }
 
-        for (const auto& entry : std::filesystem::directory_iterator(image_path)) {
+        for (const auto& entry : std::filesystem::directory_iterator(image_path)) 
+        {
             // Full file path 
             std::string filePath = entry.path().string();
             // Extract the filename without extension
@@ -48,12 +52,14 @@ namespace Graphics {
             // Load image, create texture and generate mipmaps
             int width, height, nrChannels;
             unsigned char* data = stbi_load(filePath.c_str(), &width, &height, &nrChannels, 0);
-            if (data) {
+            if (data) 
+            {
                 GLenum format = (nrChannels == 4) ? GL_RGBA : GL_RGB;
                 glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
                 glGenerateMipmap(GL_TEXTURE_2D);
             }
-            else {
+            else 
+            {
                 std::cout << "Failed to load texture: " << fileName << std::endl;
                 std::exit(EXIT_FAILURE);
             }
@@ -62,10 +68,9 @@ namespace Graphics {
             // Store texture in map
             textureImageMap[fileName] = texture;
         }
-
-        std::cout << "IMAGE FILE NAME" << std::endl;
         // Print file under image folder 
-        for (const auto& [textureName, textureID] : textureImageMap) {
+        for (const auto& [textureName, textureID] : textureImageMap) 
+        {
             std::cout << "Image Name: " << textureName << ", Texture ID: " << textureID << std::endl;
         }
     }
