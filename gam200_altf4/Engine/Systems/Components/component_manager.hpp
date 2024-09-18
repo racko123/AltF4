@@ -38,13 +38,26 @@ namespace Engine
             // Parameterised constructor for component manager with default size for pools.
             ComponentManager(size_t defaultSize);
 
-            // Registers a new component via its type index.
+            // Registers a new component via its type index and name.
             template<typename T>
-            void RegisterComponent();
+            void RegisterComponent(std::string const& componentName);
 
             // Returns a reference to the pool of components via its type index.
             template<typename T>
             ObjectPool<T>& GetComponentPool();
+
+            // Returns true if component is already registered.
+            bool IsComponentRegistered(std::string const& componentName);
+
+            // Serialises component data with the associated index. Returns true if the component
+            // of the referenced name has data that can be serialised. The serialised data will
+            // be set in componentData.
+            bool SerialiseComponent(size_t index, std::string const& componentName, 
+                std::string& componentData);
+
+            // Deserialises component data into the its respective component pool.
+            void DeserialiseComponent(size_t index, std::string const& componentName, 
+                std::string const& componentData);
 
             // Copy all components from pools from the source index to the destination index
             void CopyAllComponentsAtIndex(size_t destination, size_t source);
@@ -67,11 +80,11 @@ namespace Engine
             template<typename T, typename U, typename Function>
             void UpdateComponents(Function&& function);
 
+            // Get all the names of components registered in the system.
+            std::vector<std::string> const& GetComponentTypeNames();
+
             // Return the size of the component pools.
             size_t GetComponentPoolSize();
-
-            // Returns the type of components registered.
-            std::vector<std::type_index> const& GetComponentTypes() const;
 
             // Resets all values of registered components.
             void Reset();
@@ -83,8 +96,8 @@ namespace Engine
             // The size of the component pools.
             size_t componentPoolSize_;
 
-            // Stores the types of components registered
-            std::vector<std::type_index> componentTypes_;
+            // Stores the names of components registered
+            std::vector<std::string> componentTypeNames_;
 
             // Stores the pool of components mapped by their type index.
             std::vector<std::pair<std::type_index, std::unique_ptr<Pool>>> componentPools_;
@@ -95,7 +108,7 @@ namespace Engine
 //===================//
 
 template<typename T>
-void Engine::ComponentManager::RegisterComponent()
+void Engine::ComponentManager::RegisterComponent(std::string const& componentName)
 {
     static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
 
@@ -109,8 +122,9 @@ void Engine::ComponentManager::RegisterComponent()
         }
     }
 
-    componentTypes_.push_back(typeIndex);
-    componentPools_.emplace_back(typeIndex, std::make_unique<ObjectPool<T>>(componentPoolSize_));
+    componentTypeNames_.push_back(componentName);
+    componentPools_.emplace_back(typeIndex, 
+        std::make_unique<ObjectPool<T>>(componentName, componentPoolSize_));
 }
 
 template<typename T>

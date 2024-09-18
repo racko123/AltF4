@@ -33,6 +33,26 @@ namespace Engine
 		public:
 			// Virtual destructor for component class.
 			virtual ~Component() = default;
+
+			// Pure virtual serializer for component class to 
+			// return a string with all its values.
+			// virtual std::string Serialize()
+			// {
+			// 	   std::ostringstream stream;
+			// 	   stream << std::endl;
+			// 	   return stream.str();
+			// }
+			virtual std::string Serialize() = 0;
+
+			// Pure virtual deserializer for component class to 
+			// take in a string and write the values.		
+			// virtual void Deserialize(std::string const& data)
+			// {
+			//     std::istringstream stream{ data };
+			//     char c;
+			//     stream >> c;
+			// }
+			virtual void Deserialize(std::string const& data) = 0;
 	};
 }
 #endif __COMPONENT__

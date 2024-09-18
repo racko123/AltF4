@@ -47,12 +47,25 @@ namespace Engine
 			// Destroys the specified game object
 			void DestroyGameObject(GameObject gameObject);
 
+			// Creates a new instance of the specified game object by name. This will
+			// search the prefab list for the game object source if available and return
+			// an new instance of that game object.
+			GameObject CreateInstanceByName(std::string const& name);
+
 			// Creates a new instance of the specified game object.
 			GameObject CreateInstance(GameObject source);
 
 			// Marks the specified game object as a prefab. Marked game objects will remain 
 			// in the pool but will not be considered active for updates in the system.
-			void MarkGameObjectAsPrefab(GameObject gameObject);
+			// Note that if you register a prefab with the same name, the previous prefab
+			// registered will be discarded. This may lead to unexpected results.
+			void RegisterPrefab(std::string const& name, GameObject gameObject);
+
+			// Returns true if prefab with that name is registered in the game object manager.
+			bool IsPrefabRegistered(std::string const& name);
+
+			// Name of the game object stored in the pool.
+			std::string const& GetObjectName(GameObject gameObject);
 
 			// Adds a specified component to the game object.
 			template<typename T>
@@ -88,13 +101,17 @@ namespace Engine
 
 		protected:
 			// Pool for storing game objects.
-			std::vector<GameObject> gameObjectPool_;
+			std::vector<char> gameObjectPool_;
+			// List of object names;
+			std::vector<std::string> gameObjectNames_;
 			// Marker for managing the current state of the object pool.
 			size_t poolMarker_;
 			// List of currently active game objects.
 			std::vector<GameObject> activeGameObjects_;
+			// Stores the list of prefabs
+			std::vector<std::pair<std::string, GameObject>> prefabList_;
 			// Reference to the component manager
-			ComponentManager& componentManager_;
+			ComponentManager& componentManager_;			
 	};
 }
 

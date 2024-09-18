@@ -10,19 +10,32 @@ namespace
 {
 	size_t const MAX_OBJECT_COUNT = 1024;
 
-	// MAIN DRIVERS
+	// Managers
 	Engine::ComponentManager componentManager(MAX_OBJECT_COUNT);
 	Engine::SystemManager systemManager(componentManager);
 	Engine::GameObjectManager gameObjectManager(componentManager, MAX_OBJECT_COUNT);
 
-	// COMPONENT EXAMPLE
+	#pragma region System & Component Example
 	class TestComponent : public Engine::Component
 	{
 		public:
 			float x{ 0 }, y{ 0 };
-	};
 
-	// SYSTEM EXAMPLE
+			virtual std::string Serialize() 
+			{
+				std::ostringstream stream;
+				stream << std::fixed << x << ' ';
+				stream << std::fixed << y << ' ';
+				return stream.str();
+			}
+
+			virtual void Deserialize(std::string const& data)
+			{
+				std::istringstream stream{ data };
+				stream >> x;
+				stream >> y;
+			}
+	};
 	class TestSystem : public Engine::System
 	{
 		public:
@@ -31,7 +44,11 @@ namespace
 			// Use componentManager otherwise.
 			TestSystem(Engine::ComponentManager& cm) 
 				: Engine::System("TestSystem", cm) {}
-			void Initialise() override {}
+			void Initialise() override 
+			{
+				// Register Test Component
+				componentManager.RegisterComponent<TestComponent>("TestComponent");
+			}
 			void Update() override
 			{
 				// Lambda implementation
@@ -42,7 +59,7 @@ namespace
 					});
 
 				// Static implementation
-				componentManager_.UpdateComponents<TestComponent>(UpdateTestComponent);
+				// componentManager_.UpdateComponents<TestComponent>(UpdateTestComponent);
 			}
 			static void UpdateTestComponent(TestComponent& component)
 			{
@@ -50,7 +67,104 @@ namespace
 				component.y += 5;
 			}
 			void Terminate() override {}
-	};	
+	};
+	#pragma endregion
+
+	#pragma region Serialisation Example
+	void SerialiseExample()
+	{
+		// Save Levels
+		std::string levelDirectory{ "Assets/Levels/" };
+		std::string levelName{ "TestLevelOutput" };
+		std::string levelFileExtension{ ".txt" };
+		std::fstream levelFile{ levelDirectory + levelName + levelFileExtension };
+
+		std::cout << "Saving Level..." << std::endl;
+
+		for (Engine::GameObject gameObject : gameObjectManager.GetAllActiveGameObjects())
+		{
+			std::cout << "===================================" << std::endl;
+			std::cout << "Object: " << gameObjectManager.GetObjectName(gameObject) << std::endl;
+			levelFile << gameObjectManager.GetObjectName(gameObject) << std::endl;
+
+			for (std::string const& componentName : componentManager.GetComponentTypeNames())
+			{
+				std::string componentData;
+				if (componentManager.SerialiseComponent(gameObject, componentName, componentData) == true)
+				{
+					levelFile << componentName << std::endl;
+					std::cout << "Component: " << componentName << std::endl;
+					levelFile << componentData << std::endl;
+					std::cout << "Data: " << componentData << std::endl;
+				}
+			}
+		}
+
+		std::cout << "===================================" << std::endl;
+		std::cout << "Level Saved" << std::endl;
+
+		levelFile.close();
+	}
+	void DeserialiseExample()
+	{
+		// Load Prefabs
+		std::string prefabDirectory{ "Assets/Prefabs/" };
+		std::string prefabName{ "TestObj" };
+		std::string prefabFileExtension{ ".txt" };
+
+		std::ifstream prefabFile{ prefabDirectory + prefabName + prefabFileExtension };
+
+		if (prefabFile.is_open() == false)
+		{
+			THROW_ERROR("Failed to load TestObj prefab.");
+		}
+
+		std::string line;
+		Engine::GameObject prefab = gameObjectManager.CreateGameObject();
+		while (std::getline(prefabFile, line))
+		{
+			if (componentManager.IsComponentRegistered(line) == true)
+			{
+				std::string componentName{ line };
+				std::getline(prefabFile, line);
+				componentManager.DeserialiseComponent(prefab, componentName, line);
+			}
+		}
+
+		gameObjectManager.RegisterPrefab(prefabName, prefab);
+
+		prefabFile.close();
+
+		// Load Levels
+		std::string levelDirectory{ "Assets/Levels/" };
+		std::string levelName{ "TestLevel" };
+		std::string levelFileExtension{ ".txt" };
+		std::ifstream levelFile{ levelDirectory + levelName + levelFileExtension };
+
+		if (levelFile.is_open() == false)
+		{
+			THROW_ERROR("Failed to load TestLevel level.");
+		}
+
+		Engine::GameObject objectRef{};
+		while (std::getline(levelFile, line))
+		{
+			if (gameObjectManager.IsPrefabRegistered(line) == true)
+			{
+				objectRef = gameObjectManager.CreateInstanceByName(line);
+			}
+
+			if (componentManager.IsComponentRegistered(line) == true)
+			{
+				std::string componentName{ line };
+				std::getline(levelFile, line);
+				componentManager.DeserialiseComponent(objectRef, componentName, line);
+			}
+		}
+
+		levelFile.close();
+	}
+	#pragma endregion
 }
 
 static void StartGameLoop()
@@ -58,27 +172,12 @@ static void StartGameLoop()
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
 
-	// Register Components Sequentially
-	componentManager.RegisterComponent<TestComponent>();
-	
-	// Create a Prefab
-	Engine::GameObject prefab = gameObjectManager.CreateGameObject();
-	gameObjectManager.AddComponent<TestComponent>(prefab);
-	gameObjectManager.GetComponent<TestComponent>(prefab).x = 10.0f;
-	gameObjectManager.GetComponent<TestComponent>(prefab).y = 10.0f;
-	gameObjectManager.MarkGameObjectAsPrefab(prefab);
-
-	// Instancing Game Objects
-	for (size_t x = 0; x < 5; ++x)
-	{
-		Engine::GameObject instance = gameObjectManager.CreateInstance(prefab);
-		gameObjectManager.GetComponent<TestComponent>(instance).x *= x;
-		gameObjectManager.GetComponent<TestComponent>(instance).y *= x;
-	}
-
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
-	
+
+	// Load Level
+	DeserialiseExample();
+
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 }
@@ -91,14 +190,9 @@ static void UpdateGameLoop()
 
 static void ExitGameLoop()
 {
-	// Access Active Game Objects
-	for (Engine::GameObject gameObject : gameObjectManager.GetAllActiveGameObjects())
-	{
-		std::cout << std::fixed << std::setprecision(2) <<
-			gameObjectManager.GetComponent<TestComponent>(gameObject).x << ", " <<
-			gameObjectManager.GetComponent<TestComponent>(gameObject).y << std::endl;
-	}
-	
+	// Save Level
+	SerialiseExample();
+
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 

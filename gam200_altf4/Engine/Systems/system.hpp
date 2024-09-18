@@ -60,12 +60,6 @@ namespace Engine
 			virtual void Terminate() = 0;
 
 			// Virtual function to receive messages from other systems
-			virtual void ReceiveSystemMessage(std::string const& message) 
-			{
-				UNREFERENCED_PARAMETER(message);
-			};
-
-			// Virtual function to receive messages from other systems
 			virtual void ReceiveSystemMessage(SystemMessageIdentifier messageId)
 			{
 				switch (messageId)
