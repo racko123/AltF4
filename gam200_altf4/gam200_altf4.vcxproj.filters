@@ -42,13 +42,13 @@
     <ClCompile Include="Engine\Systems\Graphics\texture_loader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\Components\texture_component.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Engine\Systems\Graphics\graphics_system.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Systems\Graphics\renderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Systems\Graphics\texture_component.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -98,7 +98,7 @@
     <ClInclude Include="Engine\Systems\Graphics\texture_loader.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Components\texture_component.hpp">
+    <ClInclude Include="Engine\Systems\Graphics\texture_component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Systems\Graphics\graphics_system.hpp">
@@ -107,5 +107,15 @@
     <ClInclude Include="Engine\Systems\Graphics\renderer.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Engine\Systems\Graphics\Shader\shader_color_fragment.frag" />
+    <None Include="Engine\Systems\Graphics\Shader\shader_color_vertex.vert" />
+    <None Include="Engine\Systems\Graphics\Shader\shader_texture_fragment.frag" />
+    <None Include="Engine\Systems\Graphics\Shader\shader_texture_vertex.vert" />
+    <None Include="Assets\Shaders\shader_color_fragment.frag" />
+    <None Include="Assets\Shaders\shader_color_vertex.vert" />
+    <None Include="Assets\Shaders\shader_texture_fragment.frag" />
+    <None Include="Assets\Shaders\shader_texture_vertex.vert" />
   </ItemGroup>
 </Project>

@@ -42,12 +42,14 @@ namespace Graphics
 	void SetBackgroundColor(int, int, int, int);
 
 	void InitialiseShaderProgram(std::vector<ShaderSourceFiles> const&);
-
+	
 	class Shader
 	{
 	public:
 
 		GLboolean CompileShaderFromFile(GLenum shader_type, std::string const& file_name);
+		GLboolean LinkShaderProgram();
+		GLboolean ValidateShaderProgram();
 		std::string PrintErrorMessage();
 
 	private:
@@ -57,6 +59,9 @@ namespace Graphics
 
 	};
 
+	extern std::vector<Shader> shaderProgramContainer;
+
+	
 }
 
 

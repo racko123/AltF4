@@ -21,7 +21,7 @@
 #include "../../../Precompiled/pch.hpp"
 
 // Provides the common interface for all components
-#include "component.hpp"
+#include "../Components/component.hpp"
 
 //===================//
 //  DECLARATIONS

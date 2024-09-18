@@ -35,7 +35,9 @@ namespace Graphics
             // Extract the filename without extension
             std::string fileName = entry.path().stem().string();
 
-            stbi_set_flip_vertically_on_load(true); // tell stb_image.h to flip loaded texture's on the y-axis.
+            // tell stb_image.h to flip loaded texture's on the y-axis.
+            stbi_set_flip_vertically_on_load(true); 
+
             // Generate and bind texture
             GLuint texture;
             glGenTextures(1, &texture);
@@ -63,11 +65,15 @@ namespace Graphics
                 std::cout << "Failed to load texture: " << fileName << std::endl;
                 std::exit(EXIT_FAILURE);
             }
+
+            // Free the data 
             stbi_image_free(data);
 
             // Store texture in map
             textureImageMap[fileName] = texture;
         }
+
+
         // Print file under image folder 
         for (const auto& [textureName, textureID] : textureImageMap) 
         {

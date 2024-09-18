@@ -21,9 +21,7 @@
 #include <array>
 #include "graphics_system.hpp"
 #include "renderer.hpp"
-#include "../Graphics/texture_loader.hpp"
-
-
+#include "texture_loader.hpp"
 
 //===================//
 //  DEFINITION
@@ -32,6 +30,31 @@
 void Graphics::GraphicsSystem::Initialise()
 {
 	Graphics::LoadTexture();
+
+
+	std::string test = std::filesystem::current_path().string() + "\\Assets\\Shaders\\shader_texture_vertex.vert";
+	std::string test1 = std::filesystem::current_path().string() + "\\Assets\\Shaders\\shader_texture_fragment.frag";
+
+
+	//std::string image_path = std::filesystem::current_path().string() + "/Assets/Shaders";
+	//for (const auto& entry : std::filesystem::directory_iterator(image_path))
+	//{
+	//	// Full file path 
+	//	std::string filePath = entry.path().string();
+	//	// Extract the filename without extension
+	//	std::string fileName = entry.path().stem().string();
+	//	std::ifstream input(filePath);
+	//}
+
+	std::vector<ShaderSourceFiles> shaderSourceFile
+	{
+		std::make_pair(test, test1),
+		std::make_pair("Shader/shader_color_vertex.vert", "Shader/shader_color_fragment.frag")
+	};
+	InitialiseShaderProgram(shaderSourceFile);
+
+
+
 	InitialiseModel();
 	SetBackgroundColor(1.0f, 0.0f, 0.0f, 0.0f);
 }

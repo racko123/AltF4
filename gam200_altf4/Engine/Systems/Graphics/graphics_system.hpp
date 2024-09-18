@@ -41,6 +41,7 @@ namespace Graphics
 			: Engine::System("GraphicsSystem", cm) {}
 
 		void Initialise() override;
+
 		// Pure virtual function for system update
 		virtual void Update() override;
 
@@ -72,7 +73,6 @@ namespace Graphics
 		
 		// Map container that holds all the model
 		std::unordered_map<std::string, Model> models_;
-
 	};
 
 
