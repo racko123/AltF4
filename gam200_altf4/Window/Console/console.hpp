@@ -7,6 +7,7 @@
 \brief		This file contains the declarations for the Console class, which provides a
             console for debug logging through std::cout and std::cerr.
 \log		11/09/24 - Created file
+			19/09/24 - Updated PrintFps() function
 */
 //========================================================================================//
 
@@ -42,6 +43,10 @@ namespace Window
 
 			// Generates a error report to a file
 			void GenerateErrorReport(std::string const& errorMessage);
+
+			// Function to print calculated FPS to console
+			// Use in game loop by calling console.PrintFps()
+			void PrintFps();
 
 		private:
 			// Pointer to the console file stream
