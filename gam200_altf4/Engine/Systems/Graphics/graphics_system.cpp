@@ -309,16 +309,29 @@ void Graphics::GraphicsSystem::UpdateTextureComponent(Component::TextureComponen
 		model_to_NDC_matrix[0][1], model_to_NDC_matrix[1][1], 0,
 		model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f
 	);
-	std::string text = textureComponent.shaderRef_;
-	shaderProgramContainer[textureComponent.shaderRef_].UseShaderProgram();
-	glBindVertexArray(models_[textureComponent.modelRef_].vaoid);
 
-	GLint uniform_var_loc1 =
-		glGetUniformLocation(shaderProgramContainer[textureComponent.shaderRef_].GetProgramHandle(), "uModel_to_NDC");
-	if (uniform_var_loc1 >= 0) {
-		glUniformMatrix3fv(uniform_var_loc1, 1, GL_FALSE, glm::value_ptr(mdl_to_ndc_xform));
+
+
+	Shader& componentShader = shaderProgramContainer[textureComponent.shaderRef_];
+	componentShader.UseShaderProgram();
+
+	Model& componentModel = models_[textureComponent.modelRef_];
+	glBindVertexArray(componentModel.vaoid);
+
+	GLint uniformVariableLocation = 
+		glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
+	if (uniformVariableLocation >= 0) 
+	{
+		glUniformMatrix3fv
+		(
+			uniformVariableLocation, 
+			1, 
+			GL_FALSE, 
+			glm::value_ptr(mdl_to_ndc_xform)
+		);
 	}
-	else {
+	else 
+	{
 		std::cout << "Uniform variable doesn't exist!!!\n";
 		std::exit(EXIT_FAILURE);
 	}
