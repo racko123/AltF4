@@ -21,11 +21,6 @@
 //===================//
 //  DEFINITION
 //===================//
-namespace Graphics
-{
-	std::vector<Shader> shaderProgramContainer;
-}
-
 
 namespace Graphics
 {
@@ -41,47 +36,41 @@ namespace Graphics
 		glClearColor(r / 255.f, g / 255.f, b / 255.f, a / 255.f);
 	}
 
-	void InitialiseShaderProgram(std::vector<ShaderSourceFiles> const& AllShaderSourceFiles)
+	Shader CreateShaderProgram(ShaderSourceFiles const& files)
 	{
+		Shader shaderProgram;
+
+		// Compile the vertex shader
+		if (!shaderProgram.CompileShaderFromFile(GL_VERTEX_SHADER, files.first)) 
 		{
-			for (ShaderSourceFiles const& files : AllShaderSourceFiles)
-			{
-				Shader shaderProgram;
-
-				// Compile the vertex shader
-				if (!shaderProgram.CompileShaderFromFile(GL_VERTEX_SHADER, files.first)) 
-				{
-					std::cout << "Vertex shader failed to compile: ";
-					std::cout << shaderProgram.PrintErrorMessage() << std::endl;
-					//std::exit(EXIT_FAILURE);
-				}
-
-				// Compile the fraagment shader
-				if (!shaderProgram.CompileShaderFromFile(GL_FRAGMENT_SHADER, files.second)) 
-				{
-					std::cout << "Fragment shader failed to compile: ";
-					std::cout << shaderProgram.PrintErrorMessage() << std::endl;
-					//std::exit(EXIT_FAILURE);
-				}
-
-				// Link the shader program
-				if (!shaderProgram.LinkShaderProgram())
-				{
-					std::cout << "Shader program failed to link!" << std::endl;
-					//std::exit(EXIT_FAILURE);
-				}
-
-				// Validate the shader program
-				if (!shaderProgram.ValidateShaderProgram())
-				{
-					std::cout << "Shader program failed to validate!" << std::endl;
-					//std::exit(EXIT_FAILURE);
-				}
-
-				shaderProgramContainer.push_back(shaderProgram);
-			}
+			std::cout << "Vertex shader failed to compile: ";
+			std::cout << shaderProgram.PrintErrorMessage() << std::endl;
+			std::exit(EXIT_FAILURE);
 		}
 
+		// Compile the fraagment shader
+		if (!shaderProgram.CompileShaderFromFile(GL_FRAGMENT_SHADER, files.second)) 
+		{
+			std::cout << "Fragment shader failed to compile: ";
+			std::cout << shaderProgram.PrintErrorMessage() << std::endl;
+			std::exit(EXIT_FAILURE);
+		}
+
+		// Link the shader program
+		if (!shaderProgram.LinkShaderProgram())
+		{
+			std::cout << "Shader program failed to link!" << std::endl;
+			std::exit(EXIT_FAILURE);
+		}
+
+		// Validate the shader program
+		if (!shaderProgram.ValidateShaderProgram())
+		{
+			std::cout << "Shader program failed to validate!" << std::endl;
+			std::exit(EXIT_FAILURE);
+		}
+
+		return shaderProgram;
 	}
 
 
@@ -212,6 +201,19 @@ namespace Graphics
 			return GL_FALSE;
 		}
 		return GL_TRUE;
+	}
+
+	void Shader::UseShaderProgram()
+	{
+		if (programHandle_ > 0 && programLinked_ == GL_TRUE)
+		{
+			glUseProgram(programHandle_);
+		}
+	}
+
+	GLuint Shader::GetProgramHandle() const
+	{
+		return programHandle_;
 	}
 }
 

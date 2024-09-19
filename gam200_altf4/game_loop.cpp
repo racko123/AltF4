@@ -61,16 +61,19 @@ static void StartGameLoop()
 
 	// Register Components Sequentially
 	componentManager.RegisterComponent<TestComponent>();
+	componentManager.RegisterComponent<Component::TextureComponent>();
 	
 	// Create a Prefab
 	Engine::GameObject prefab = gameObjectManager.CreateGameObject();
 	gameObjectManager.AddComponent<TestComponent>(prefab);
 	gameObjectManager.GetComponent<TestComponent>(prefab).x = 10.0f;
 	gameObjectManager.GetComponent<TestComponent>(prefab).y = 10.0f;
+	gameObjectManager.AddComponent<Component::TextureComponent>(prefab);
+	gameObjectManager.GetComponent<Component::TextureComponent>(prefab).init("shader_texture");
 	gameObjectManager.MarkGameObjectAsPrefab(prefab);
 
 	// Instancing Game Objects
-	for (size_t x = 0; x < 5; ++x)
+	for (size_t x = 0; x < 1; ++x)
 	{
 		Engine::GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TestComponent>(instance).x *= x;

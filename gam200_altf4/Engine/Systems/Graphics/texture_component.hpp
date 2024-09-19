@@ -3,9 +3,9 @@
 //========================================================================================*/
 /*!
 \file       texture_component.hpp
-\author     Lim Jun Kiat (junkiat.lim@digipen.edu)
-\brief      This file contains declarations for the texture component.
-\log        18/09/24 - Created file
+@author  	junkiat.lim@digipen.edu
+@brief    	This file contains the declaration for the texture component
+@log		18/09/24 - Created file
 */
 //========================================================================================//
 
@@ -26,13 +26,28 @@
 //===================//
 //  DECLARATIONS
 //===================//
+enum ShaderToUse
+{
+	TEXTURE = 0,
+	COLOR
+};
 
 namespace Component
 {
 	class TextureComponent : public Engine::Component
 	{
+	public:
+		//===================//
+		// Interface
+		//===================//
+		void init(const std::string& textureFileName, ShaderToUse shader = ShaderToUse::TEXTURE);
+
+	//private:
+		//===================//
+		// Data Member
+		//===================//
 		std::string modelRef_;
-		GLuint shaderRef_;
+		std::string shaderRef_;
 	};
 }
 

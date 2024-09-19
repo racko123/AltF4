@@ -23,6 +23,9 @@
 
 // Provides the system base class
 #include "../system.hpp"
+#include "renderer.hpp"
+#include "texture_loader.hpp"
+#include "texture_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -54,8 +57,12 @@ namespace Graphics
 		void InitialiseTextureModel(std::string texture_name, GLuint texture_unit, GLuint textureID);
 		// Helper function to initialose color model
 		void InitialiseColorModel();
+		// Initialise the shader program and store it in shaderProgramContainer
+		void InitialiseShaderProgram();
 
-		// Model / Mesh 
+		static void UpdateTextureComponent(Component::TextureComponent&);
+
+		// Model or Mesh 
 		struct Model 
 		{
 			GLenum primitive_type;
@@ -64,7 +71,6 @@ namespace Graphics
 			GLuint draw_cnt;
 			GLuint texture_ID;
 			GLuint texture_unit;
-			GLuint shd_ref;
 		};
 
 		//===================//
@@ -72,11 +78,11 @@ namespace Graphics
 		//===================//
 		
 		// Map container that holds all the model
-		std::unordered_map<std::string, Model> models_;
+		static std::unordered_map<std::string, Model> models_;
+
+		// Map container that holds all the shader program
+		static std::unordered_map<std::string, Shader> shaderProgramContainer;
 	};
-
-
-
 
 }
 

@@ -19,42 +19,23 @@
 
 // add std::array to pch
 #include <array>
+#include <glm/gtc/type_ptr.hpp>
 #include "graphics_system.hpp"
-#include "renderer.hpp"
-#include "texture_loader.hpp"
+
 
 //===================//
 //  DEFINITION
 //===================//
+namespace Graphics
+{
+	std::unordered_map<std::string, Graphics::GraphicsSystem::Model> Graphics::GraphicsSystem::models_;
+	std::unordered_map<std::string, Graphics::Shader> Graphics::GraphicsSystem::shaderProgramContainer;
+}
 
 void Graphics::GraphicsSystem::Initialise()
 {
 	Graphics::LoadTexture();
-
-
-	std::string test = std::filesystem::current_path().string() + "\\Assets\\Shaders\\shader_texture_vertex.vert";
-	std::string test1 = std::filesystem::current_path().string() + "\\Assets\\Shaders\\shader_texture_fragment.frag";
-
-
-	//std::string image_path = std::filesystem::current_path().string() + "/Assets/Shaders";
-	//for (const auto& entry : std::filesystem::directory_iterator(image_path))
-	//{
-	//	// Full file path 
-	//	std::string filePath = entry.path().string();
-	//	// Extract the filename without extension
-	//	std::string fileName = entry.path().stem().string();
-	//	std::ifstream input(filePath);
-	//}
-
-	std::vector<ShaderSourceFiles> shaderSourceFile
-	{
-		std::make_pair(test, test1),
-		std::make_pair("Shader/shader_color_vertex.vert", "Shader/shader_color_fragment.frag")
-	};
-	InitialiseShaderProgram(shaderSourceFile);
-
-
-
+	InitialiseShaderProgram();
 	InitialiseModel();
 	SetBackgroundColor(1.0f, 0.0f, 0.0f, 0.0f);
 }
@@ -62,6 +43,9 @@ void Graphics::GraphicsSystem::Initialise()
 void Graphics::GraphicsSystem::Update()
 {
 	glClear(GL_COLOR_BUFFER_BIT);
+	glViewport(0, 0, 800, 600);
+
+	componentManager_.UpdateComponents<Component::TextureComponent>(UpdateTextureComponent);
 }
 
 
@@ -178,7 +162,6 @@ void Graphics::GraphicsSystem::InitialiseTextureModel(std::string texture_name, 
 	model.texture_ID = textureID;
 	model.texture_unit = texture_unit;
 	glBindTextureUnit(texture_unit, textureID);
-	model.shd_ref = 0;
 
 	models_[texture_name] = model;
 }
@@ -254,10 +237,90 @@ void Graphics::GraphicsSystem::InitialiseColorModel()
 	glVertexArrayElementBuffer(model.vaoid, ebo_hdl);
 	glBindVertexArray(0);
 
-	model.shd_ref = 1; // Assuming you have a different shader program for color models
-
 	model.texture_unit = 0;
 	models_["Color"] = model;
 }
 
+
+void Graphics::GraphicsSystem::InitialiseShaderProgram()
+{
+	std::string imagePath = std::filesystem::current_path().string() + "/Assets/Shaders";
+	for (const auto& entry : std::filesystem::directory_iterator(imagePath))
+	{
+		// Full file path 
+		std::string filePath = entry.path().string();
+		// Extract the filename without extension
+		std::string fileName = entry.path().stem().string();
+		if (fileName.find("color") != std::string::npos)
+		{
+			if (shaderProgramContainer.find("color") == shaderProgramContainer.end())
+			{
+				std::string filePathExtension = imagePath + "/" + fileName;
+				std::string vertexSourceFile = filePathExtension + ".vert";
+				std::string fragmentSourceFile = filePathExtension + ".frag";
+				shaderProgramContainer["color"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+			}
+		}
+		else if (fileName.find("texture") != std::string::npos)
+		{
+			if (shaderProgramContainer.find("texture") == shaderProgramContainer.end())
+			{
+				std::string filePathExtension = imagePath + "/" + fileName;
+				std::string vertexSourceFile = filePathExtension + ".vert";
+				std::string fragmentSourceFile = filePathExtension + ".frag";
+				shaderProgramContainer["texture"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+			}
+		}
+	}
+}
+
+
+
+void Graphics::GraphicsSystem::UpdateTextureComponent(Component::TextureComponent& textureComponent)
+{
+	glm::mat4 model_matrix(1.0f);
+
+	// Translation of (100, 100)
+	glm::vec3 translate_matrix{ 100.0f, 100.0f, 0.0f };
+
+	// Scaling by (50, 50)
+	glm::vec3 scale_matrix{ 50.0f, 50.0f, 1.0f };
+
+	// Rotation of 0 degrees
+	GLfloat rotation_angle = 0.0f;
+
+	// Apply transformations
+	model_matrix = glm::translate(model_matrix, translate_matrix); // Translation
+	model_matrix = glm::rotate(model_matrix, glm::radians(rotation_angle), glm::vec3(0.0f, 0.0f, 1.0f)); // Rotation (0 degrees)
+	model_matrix = glm::scale(model_matrix, scale_matrix); // Scaling
+
+	// Set up world to NDC matrix
+	glm::mat4 world_to_NDC_matrix(1.0f);
+	glm::vec3 world_scaling_matrix{ 2.0f / 800, 2.0f / 600, 1.0f };
+	world_to_NDC_matrix = glm::scale(world_to_NDC_matrix, world_scaling_matrix);
+
+	// Combine transformations (model to NDC)
+	glm::mat4 model_to_NDC_matrix(1.0f);
+	model_to_NDC_matrix = world_to_NDC_matrix * model_matrix;
+
+	// Convert to 3x3 matrix for further operations (for 2D transformations)
+	glm::mat3 mdl_to_ndc_xform = glm::mat3(
+		model_to_NDC_matrix[0][0], model_to_NDC_matrix[1][0], 0,
+		model_to_NDC_matrix[0][1], model_to_NDC_matrix[1][1], 0,
+		model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f
+	);
+	std::string text = textureComponent.shaderRef_;
+	shaderProgramContainer[textureComponent.shaderRef_].UseShaderProgram();
+	glBindVertexArray(models_[textureComponent.modelRef_].vaoid);
+
+	GLint uniform_var_loc1 =
+		glGetUniformLocation(shaderProgramContainer[textureComponent.shaderRef_].GetProgramHandle(), "uModel_to_NDC");
+	if (uniform_var_loc1 >= 0) {
+		glUniformMatrix3fv(uniform_var_loc1, 1, GL_FALSE, glm::value_ptr(mdl_to_ndc_xform));
+	}
+	else {
+		std::cout << "Uniform variable doesn't exist!!!\n";
+		std::exit(EXIT_FAILURE);
+	}
+}
 

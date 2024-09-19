@@ -41,7 +41,7 @@ namespace Graphics
 	// Set the RGBA background color of window using int
 	void SetBackgroundColor(int, int, int, int);
 
-	void InitialiseShaderProgram(std::vector<ShaderSourceFiles> const&);
+	
 	
 	class Shader
 	{
@@ -51,6 +51,8 @@ namespace Graphics
 		GLboolean LinkShaderProgram();
 		GLboolean ValidateShaderProgram();
 		std::string PrintErrorMessage();
+		void UseShaderProgram();
+		GLuint GetProgramHandle() const;
 
 	private:
 		GLuint programHandle_ = 0;
@@ -59,9 +61,7 @@ namespace Graphics
 
 	};
 
-	extern std::vector<Shader> shaderProgramContainer;
-
-	
+	Shader CreateShaderProgram(ShaderSourceFiles const&);
 }
 
 

@@ -108,7 +108,6 @@ int WINAPI wWinMain(
 		std::cerr << "Warning: The driver may lack full compatibility with OpenGL 4.5, potentially limiting access to advanced features." << std::endl;
 	}
 
-
 	// Enable memory leak detection (DEBUG MODE only)
 #ifdef _DEBUG
 	Window::MemoryLeakDetector memoryLeakDetector;
@@ -123,6 +122,7 @@ int WINAPI wWinMain(
 		while (windowApplication.Run() == true)
 		{
 			UpdateGameLoop();
+			glfwSwapBuffers(ptr_window);
 		}
 	}
 	catch (std::exception const& exception)
