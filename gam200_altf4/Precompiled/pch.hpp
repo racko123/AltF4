@@ -58,6 +58,9 @@
 // Provides string stream classes input and output operations on strings.
 #include <sstream>
 
+// Provides utilites for performing operations on file systems.
+#include <filesystem>
+
 //===================//
 //  DATA STRUCTURES
 //===================//

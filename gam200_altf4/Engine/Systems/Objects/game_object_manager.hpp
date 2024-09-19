@@ -22,7 +22,7 @@
 #include "../../../Precompiled/pch.hpp"
 
 // Reference to the component manager
-#include "Components/component_manager.hpp"
+#include "../Components/component_manager.hpp"
 
 //===================//
 //  DECLARATIONS

@@ -11,8 +11,8 @@ namespace
 	size_t const MAX_OBJECT_COUNT = 1024;
 
 	// MAIN DRIVERS
-	Engine::SystemManager systemManager;
 	Engine::ComponentManager componentManager(MAX_OBJECT_COUNT);
+	Engine::SystemManager systemManager(componentManager);
 	Engine::GameObjectManager gameObjectManager(componentManager, MAX_OBJECT_COUNT);
 
 	// COMPONENT EXAMPLE
@@ -26,9 +26,29 @@ namespace
 	class TestSystem : public Engine::System
 	{
 		public:
-			TestSystem() : Engine::System("TestSystem") {}
+			// cm refers to componentManager. Abbreviation is used since
+			// componentManager is already defined within the anonymous scope
+			// Use componentManager otherwise.
+			TestSystem(Engine::ComponentManager& cm) 
+				: Engine::System("TestSystem", cm) {}
 			void Initialise() override {}
-			void Update() override {}
+			void Update() override
+			{
+				// Lambda implementation
+				componentManager_.UpdateComponents<TestComponent>([](TestComponent& component)
+					{
+						component.x += 5;
+						component.y -= 5;
+					});
+
+				// Static implementation
+				componentManager_.UpdateComponents<TestComponent>(UpdateTestComponent);
+			}
+			static void UpdateTestComponent(TestComponent& component)
+			{
+				component.x -= 5;
+				component.y += 5;
+			}
 			void Terminate() override {}
 	};	
 }

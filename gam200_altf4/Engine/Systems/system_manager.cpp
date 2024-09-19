@@ -21,6 +21,12 @@
 //  DEFINITION
 //===================//
 
+Engine::SystemManager::SystemManager(ComponentManager& componentManager)
+	: componentManager_(componentManager)
+{
+
+}
+
 void Engine::SystemManager::SendSystemMessageToAll(SystemMessageIdentifier messageId)
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)

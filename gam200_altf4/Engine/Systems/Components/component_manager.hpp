@@ -20,7 +20,7 @@
 //===================//
 
 // Pre-compiled header for standard libraries
-#include "../../../../Precompiled/pch.hpp"
+#include "../../../Precompiled/pch.hpp"
 
 // Provides the common interface for all components
 #include "component.hpp"
@@ -58,6 +58,14 @@ namespace Engine
 
             // Resizes all component pools to the specified new size.
             void ResizePools(size_t newSize);
+
+            // Updates all active components of the specified type with the function.
+            template<typename T, typename Function>
+            void UpdateComponents(Function&& function);
+
+            // Updates all active components of the 2 specified types with the function.
+            template<typename T, typename U, typename Function>
+            void UpdateComponents(Function&& function);
 
             // Return the size of the component pools.
             size_t GetComponentPoolSize();
@@ -121,6 +129,32 @@ ObjectPool<T>& Engine::ComponentManager::GetComponentPool()
     }
 
     THROW_ERROR("Referenced component is not registered.");
+}
+
+template<typename T, typename Function>
+void Engine::ComponentManager::UpdateComponents(Function&& function)
+{
+    ObjectPool<T>& pool = GetComponentPool<T>();
+
+    for (size_t index : pool.GetAllActiveObjectIndexes())
+    {
+        function(pool.GetObjectReference(index));
+    }
+}
+
+template<typename T, typename U, typename Function>
+void Engine::ComponentManager::UpdateComponents(Function&& function)
+{
+    ObjectPool<T>& tPool = GetComponentPool<T>();
+    ObjectPool<T>& uPool = GetComponentPool<U>();
+
+    for (size_t index : tPool.GetAllActiveObjectIndexes())
+    {
+        if (uPool.IsObjectActive(index))
+        {
+            function(tPool.GetObjectReference(index), uPool.GetObjectReference(index));
+        }
+    }
 }
 
 #endif __COMPONENT_MANAGER__

@@ -28,13 +28,15 @@
 // Provides the class to create a basic windows application
 #include "../Window/Application/window_application.hpp"
 
+// Provides the class to manage game components
+#include "Systems/Components/component_manager.hpp"
+
 // Provides the class to manage systems
+// NOTE: System Manager already includes Component Manager for referencing data.
 #include "Systems/system_manager.hpp"
 
-// Provides the class to manage game components
-#include "Systems/Objects/Components/component_manager.hpp"
-
 // Provides the class to manage game objects
+// NOTE:  Game Object Manager already includes Component Manager for referencing data.
 #include "Systems/Objects/game_object_manager.hpp"
 
 #endif __CORE__
