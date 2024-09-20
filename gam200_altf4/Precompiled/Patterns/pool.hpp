@@ -42,9 +42,15 @@ class Pool
         // Deleted pool copy assignment operator.
         Pool& operator=(Pool const&) = delete;
         
+        // Pure virtual functions for a pool template.
+        virtual std::type_index const& GetType() = 0;
+        virtual std::string const& GetTypeName() = 0;
         virtual size_t CreateObject() = 0;
+        virtual bool IsObjectActive(size_t index) = 0;
         virtual void MarkObject(size_t) = 0;
         virtual void DestroyObject(size_t) = 0;
+        virtual size_t GetPoolSize() const = 0;
+        virtual void* GetObjectPointer(size_t) = 0;
         virtual void CreateObjectAtIndex(size_t) = 0;
         virtual void CopyObject(size_t, size_t) = 0;
         virtual bool ResizePool(size_t) = 0;
@@ -60,22 +66,28 @@ class ObjectPool : public Pool
     public:
         // Parameterised constructor for the object pool class to set a default size for the
         // vector.
-        ObjectPool(size_t defaultSize);
+        ObjectPool(std::string const& objectName, size_t defaultSize);
 
         // Destructor for object pool class.
         ~ObjectPool();
+
+        // Get the type of object stored in the pool.
+        std::type_index const& GetType() override;
+
+        // Get the name of object stored in the pool.
+        std::string const& GetTypeName() override;
 
         // Creates a new object and returns its index.
         size_t CreateObject() override;
         
         // Returns true if the object at the given index is active.
-        bool IsObjectActive(size_t index);
+        bool IsObjectActive(size_t index) override;
 
         // Returns a reference to the object at the given index.
         T& GetObjectReference(size_t index);
 
         // Returns the size of the object pool.
-        size_t GetPoolSize() const;
+        size_t GetPoolSize() const override;
 
         // Returns a const reference to all active object indexes.
         std::vector<size_t> const& GetAllActiveObjectIndexes() const;
@@ -86,6 +98,9 @@ class ObjectPool : public Pool
         
         // Destroys an object at the given index.
         void DestroyObject(size_t index) override;
+
+        // Returns a raw pointer to the object.
+        void* GetObjectPointer(size_t index) override;
 
         // Creates a object at specified index.
         void CreateObjectAtIndex(size_t index) override;
@@ -103,6 +118,12 @@ class ObjectPool : public Pool
         void Clear() override;
 
     private:
+        // Name of the object in the pool.
+        std::string const objectName_;
+
+        // Type index of the object in the pool.
+        std::type_index objectTypeIndex_;
+
         // The vector containing a defined number of objects.
         std::vector<T> poolObjects_;
 
@@ -118,8 +139,9 @@ class ObjectPool : public Pool
 //===================//
 
 template<typename T>
-ObjectPool<T>::ObjectPool(size_t defaultSize)
-    : poolObjects_(defaultSize), poolObjectStatus_(defaultSize, FALSE), activePoolIndexes_()
+ObjectPool<T>::ObjectPool(std::string const& objectName, size_t defaultSize)
+    : objectName_(objectName), objectTypeIndex_(std::type_index(typeid(*this))), 
+    poolObjects_(defaultSize), poolObjectStatus_(defaultSize, FALSE), activePoolIndexes_()
 {
     activePoolIndexes_.reserve(defaultSize);
 }
@@ -128,6 +150,18 @@ template<typename T>
 ObjectPool<T>::~ObjectPool()
 {
     Clear();
+}
+
+template<typename T>
+std::type_index const& ObjectPool<T>::GetType()
+{
+    return objectTypeIndex_;
+}
+
+template<typename T>
+std::string const& ObjectPool<T>::GetTypeName()
+{
+    return objectName_;
 }
 
 template<typename T>
@@ -208,6 +242,12 @@ void ObjectPool<T>::DestroyObject(size_t index)
     }
 
     poolObjectStatus_[index] = false;
+}
+
+template<typename T>
+void* ObjectPool<T>::GetObjectPointer(size_t index)
+{
+    return &poolObjects_[index];
 }
 
 template<typename T>

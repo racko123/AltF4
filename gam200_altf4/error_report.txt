@@ -10,3 +10,15 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4
 Function: Engine::GameObjectManager::MarkGameObjectAsPrefab
 Line: 71
 ====================================
+====================================
+Error Message: Attempted to deserialise an unregistered component of type TestComponenta
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.cpp
+Function: Engine::ComponentManager::DeserialiseComponent
+Line: 57
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class `anonymous namespace'::TestComponent>::CreateObjectAtIndex
+Line: 258
+====================================

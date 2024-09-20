@@ -35,24 +35,6 @@ void Engine::SystemManager::SendSystemMessageToAll(SystemMessageIdentifier messa
 	}
 }
 
-void Engine::SystemManager::SendSystemMessage(std::string const& systemName, std::string const& message)
-{
-	auto it = systemNameToTypeMap_.find(systemName);
-
-	if (it == systemNameToTypeMap_.end())
-	{
-		THROW_ERROR(systemName + " is not registered in SystemManager.");
-	}
-
-	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
-	{
-		if (system.first == it->second)
-		{
-			system.second.get()->ReceiveSystemMessage(message);
-		}
-	}
-}
-
 void Engine::SystemManager::SendSystemMessage(std::string const& systemName, SystemMessageIdentifier messageId)
 {
 	auto it = systemNameToTypeMap_.find(systemName);

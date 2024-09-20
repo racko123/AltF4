@@ -45,16 +45,9 @@ namespace Engine
 			// Sends an indexed meesage to all systems.
 			void SendSystemMessageToAll(SystemMessageIdentifier messageId);
 
-			// Sends a message to the system via its type index using a template typename T.
-			template<typename T>
-			void SendSystemMessage(std::string const& message);
-
 			// Sends an indexed message to the system via its type index using a template typename T.
 			template<typename T>
 			void SendSystemMessage(SystemMessageIdentifier messageId);
-
-			// Sends a message to the system via its name.
-			void SendSystemMessage(std::string const& systemName, std::string const& message);
 
 			// Sends an indexed message to the system via its name.
 			void SendSystemMessage(std::string const& systemName, SystemMessageIdentifier messageId);
@@ -95,22 +88,6 @@ void Engine::SystemManager::RegisterSystem()
 	
 	systems_.emplace_back(typeIndex, std::make_unique<T>(componentManager_));
 	systemNameToTypeMap_.emplace(systems_.back().second.get()->GetName(), typeIndex);
-}
-
-template<typename T>
-void Engine::SystemManager::SendSystemMessage(std::string const& message)
-{
-	static_assert(std::is_base_of<System, T>::value, "T must be derived from System");
-
-	std::type_index typeIndex = std::type_index(typeid(T));
-
-	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
-	{
-		if (system.first == typeIndex)
-		{
-			system.second.get()->ReceiveSystemMessage(message);
-		}
-	}
 }
 
 template<typename T>
