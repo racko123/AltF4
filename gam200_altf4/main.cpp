@@ -29,8 +29,10 @@ int WINAPI wWinMain(
 	_In_ LPWSTR lpCmdLine,
 	_In_ int nCmdShow)
 {
+	UNREFERENCED_PARAMETER(hInstance);
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
+	UNREFERENCED_PARAMETER(nCmdShow);
 
 	// Initialise console
 	Window::Console console;
@@ -43,22 +45,22 @@ int WINAPI wWinMain(
 	std::cout << "Console Initialised" << std::endl;
 
 	// Initialise window application
-	Window::WindowApplication windowApplication;
+	//Window::WindowApplication windowApplication;
+	//
+	//if (windowApplication.LoadConfig(L"Assets/config.ini") == false)
+	//{
+	//	std::cout << "Using default configurations" << std::endl;
+	//}
+	//
+	//windowApplication.RegisterWindowClass(hInstance);
+	//
+	//if (windowApplication.Initialise(hInstance, nCmdShow) == false)
+	//{
+	//	console.GenerateErrorReport("Failed to create window application!");
+	//	return 0;
+	//}
 
-	if (windowApplication.LoadConfig(L"Assets/config.ini") == false)
-	{
-		std::cout << "Using default configurations" << std::endl;
-	}
-	
-	windowApplication.RegisterWindowClass(hInstance);
-
-	if (windowApplication.Initialise(hInstance, nCmdShow) == false)
-	{
-		console.GenerateErrorReport("Failed to create window application!");
-		return 0;
-	}
-
-	std::cout << "Windows application created successfully" << std::endl;
+	//std::cout << "Windows application created successfully" << std::endl;
 
 	 //CODE NEEDED TO WORK FOR TEXURE LOADER AS OPENGL NEED TO BE INITIALIZE
 	// Part 1
@@ -67,7 +69,7 @@ int WINAPI wWinMain(
 		return false;
 	}
 	// Before asking GLFW to create an OpenGL context, we specify the minimum constraints
- // in that context:
+	// in that context:
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
 	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
@@ -119,8 +121,10 @@ int WINAPI wWinMain(
 	{
 		// TEMPORARY Game loop for debugging purposes
 		StartGameLoop();
-		while (windowApplication.Run() == true)
+		//while (windowApplication.Run() == true)
+		while(glfwWindowShouldClose(ptr_window) == false)
 		{
+			glfwPollEvents();
 			UpdateGameLoop();
 			glfwSwapBuffers(ptr_window);
 		}
@@ -134,7 +138,8 @@ int WINAPI wWinMain(
 	
 	// Clean resources
 	std::cout << "Clearing resources..." << std::endl;
-	windowApplication.Terminate();
+	// windowApplication.Terminate();
+	glfwDestroyWindow(ptr_window);
 	std::cout << "Windows application terminated" << std::endl;;
 
 	// End of program confirmation

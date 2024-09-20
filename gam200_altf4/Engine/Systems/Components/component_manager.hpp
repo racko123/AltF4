@@ -118,7 +118,7 @@ void Engine::ComponentManager::RegisterComponent(std::string const& componentNam
     {
         if (componentPool.first == typeIndex)
         {
-            THROW_ERROR("Referenced component is already registered.");
+            THROW_ERROR("Referenced component " + componentName + " is already registered.");
         }
     }
 
@@ -142,7 +142,7 @@ ObjectPool<T>& Engine::ComponentManager::GetComponentPool()
         }
     }
 
-    THROW_ERROR("Referenced component is not registered.");
+    THROW_ERROR("Referenced component " + std::string(typeIndex.name()) + " is not registered.");
 }
 
 template<typename T, typename Function>
@@ -160,7 +160,7 @@ template<typename T, typename U, typename Function>
 void Engine::ComponentManager::UpdateComponents(Function&& function)
 {
     ObjectPool<T>& tPool = GetComponentPool<T>();
-    ObjectPool<T>& uPool = GetComponentPool<U>();
+    ObjectPool<U>& uPool = GetComponentPool<U>();
 
     for (size_t index : tPool.GetAllActiveObjectIndexes())
     {

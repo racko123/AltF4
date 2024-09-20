@@ -16,12 +16,7 @@
 //===================//
 
 // Main header
-
-// add std::array to pch
-#include <array>
-#include <glm/gtc/type_ptr.hpp>
 #include "graphics_system.hpp"
-
 
 //===================//
 //  DEFINITION
@@ -34,6 +29,7 @@ namespace Graphics
 
 void Graphics::GraphicsSystem::Initialise()
 {
+	componentManager_.RegisterComponent<Component::TextureComponent>("TextureComponent");
 	Graphics::LoadTexture();
 	InitialiseShaderProgram();
 	InitialiseModel();

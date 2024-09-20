@@ -26,7 +26,7 @@
 #include <crtdbg.h>
 
 //===================//
-//  GRAPHICS
+//  GRAPHICS / OPENGL
 //===================//
 
 // Marco functions for calling OpenGL API
@@ -37,6 +37,12 @@
 
 // OpenGL maths library for Graphics
 #include <glm/glm.hpp>
+
+// OpenGL maths library helper functions for transformations
+#include <glm/gtc/type_ptr.hpp>
+
+// OpenGL maths library helper functions for matrices
+#include <glm/gtc/matrix_transform.hpp>
 
 //===================//
 //  ASSETS
@@ -64,6 +70,9 @@
 //===================//
 //  DATA STRUCTURES
 //===================//
+
+// Provides the array class for manipulating a fixed array.
+#include <array>
 
 // Provides the string class for manipulating an array of chars.
 #include <string>
@@ -127,5 +136,11 @@
 //===================//
 //	MATH
 //===================//
+
+// Provides the vector 2d class.
+#include "Math/vector2d.hpp"
+
+// Provides a 3 by 3 matrix class
+#include "Math/matrix3x3.hpp"
 
 #endif __PCH__

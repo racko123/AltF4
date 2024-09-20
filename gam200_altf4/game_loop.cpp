@@ -47,7 +47,7 @@ namespace
 			void Initialise() override 
 			{
 				// Register Test Component
-				componentManager.RegisterComponent<TestComponent>("TestComponent");
+				componentManager_.RegisterComponent<TestComponent>("TestComponent");
 			}
 			void Update() override
 			{
@@ -171,6 +171,7 @@ static void StartGameLoop()
 {
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
+	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
 
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);

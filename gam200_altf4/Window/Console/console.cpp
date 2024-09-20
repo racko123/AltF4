@@ -44,6 +44,9 @@ void Window::Console::Terminate()
 void Window::Console::HandleException(std::exception const& exception)
 {
 	std::cerr << "An exception is thrown, generating error report!" << std::endl;
+	std::cerr << "====================================" << std::endl;
+	std::cerr << exception.what() << std::endl;
+	std::cerr << "====================================" << std::endl;
 	GenerateErrorReport(exception.what());
 }
 
@@ -86,7 +89,7 @@ void Window::Console::PrintFps() {
 	if (currentTime - lastTime >= 1.0f)
 	{
 		//Divide fps by time taken for accurate reading
-		framesPerSecond /= (currentTime - lastTime);
+		framesPerSecond /= static_cast<int>(currentTime - lastTime);
 
 		//Reset lastTime to current time and print fps
 		lastTime = currentTime;

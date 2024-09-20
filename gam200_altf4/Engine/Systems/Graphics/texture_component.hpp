@@ -40,8 +40,11 @@ namespace Component
 		//===================//
 		// Interface
 		//===================//
+		TextureComponent() : modelRef_(), shaderRef_() {}
 		void init(const std::string& textureFileName, ShaderToUse shader = ShaderToUse::TEXTURE);
 
+		std::string Serialize() override { return ""; }
+		void Deserialize(std::string const& data) override { UNREFERENCED_PARAMETER(data); }
 	//private:
 		//===================//
 		// Data Member

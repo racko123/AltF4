@@ -43,7 +43,7 @@ namespace Engine
 	class System
 	{
 		public:
-			// Default constructor for system class
+			// Parameterised constructor for system class
 			System(std::string const& name, ComponentManager& componentManager) 
 				: name_(name), componentManager_(componentManager), typeIndex_(std::type_index(typeid(*this))) {}
 

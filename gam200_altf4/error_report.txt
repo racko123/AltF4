@@ -22,3 +22,45 @@ Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Precompiled\Patterns\pool.hpp
 Function: ObjectPool<class `anonymous namespace'::TestComponent>::CreateObjectAtIndex
 Line: 258
 ====================================
+====================================
+Error Message: Referenced component is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
+====================================
+Error Message: Referenced component is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
+====================================
+Error Message: Referenced component class Component::TextureComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
+====================================
+Error Message: Referenced component class Component::TextureComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
+====================================
+Error Message: Referenced component class Component::TextureComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
+====================================
+Error Message: Referenced component class Component::TextureComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
+====================================
+Error Message: Referenced component class Component::TextureComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Systems\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
