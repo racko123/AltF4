@@ -24,7 +24,7 @@
 //  DECLARATIONS
 //===================//
 
-namespace Math
+namespace Engine
 {
 	class Matrix3x3
 	{
@@ -99,7 +99,7 @@ namespace Math
 	void ComputeTransposeMatrix(Matrix3x3& resultMatrix, const Matrix3x3& inputMatrix);
 
 	/*This function computes the inverse of a 3x3 matrix*/
-	//void computeInverseMatrix(Matrix3x3* resultMatrix, const Matrix3x3& inputMatrix, float* determinant);
+	void ComputeInverseMatrix(Matrix3x3* resultMatrix, const Matrix3x3& inputMatrix, float* determinant);
 } //end Math namespace
 
 #endif __MATRIX__

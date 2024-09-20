@@ -24,7 +24,7 @@
 //  DECLARATIONS
 //===================//
 
-namespace Math
+namespace Engine
 {
 
 	//The Vector2D class represents a 2D vector.
@@ -91,6 +91,7 @@ namespace Math
 
 	//This function computes the magnitude of the cross product of two 2D vectors.
 	float ComputeCrossProductMagnitude(const Vector2D& inputVector1, const Vector2D& inputVector2);
+
 } //end Math namespace
 
 #endif	__VECTOR2D__
