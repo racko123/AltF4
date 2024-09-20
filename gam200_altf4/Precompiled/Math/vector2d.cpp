@@ -21,7 +21,7 @@
 //  DEFINITIONS
 //===================//
 
-namespace Math
+namespace Engine
 {
 	//member functions
 	//parameterised constructor

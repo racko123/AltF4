@@ -23,7 +23,7 @@
 #define PIOVER180		0.0174532925199432f
 #define MATRIX_SIZE		3
 
-namespace Math
+namespace Engine
 {
 	Matrix3x3::Matrix3x3()
 	{
@@ -252,6 +252,46 @@ namespace Math
 			{
 				resultMatrix.SetMatrix(column, row, inputMatrix.GetMatrix(row,column));
 			}
+		}
+	}
+
+	/*Computes the inverse of a 3x3 matrix*/
+	void ComputeInverseMatrix(Matrix3x3* resultMatrix, const Matrix3x3& inputMatrix, float* determinant)
+	{
+		float main_diagonals = (inputMatrix.GetMatrix(0, 0) *  inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(2, 2) +
+								inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(2, 1) * inputMatrix.GetMatrix(0, 2) +
+								inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(1, 2) * inputMatrix.GetMatrix(2, 0));
+
+		float anti_diagonals = (inputMatrix.GetMatrix(2, 0) * inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(0, 2) +
+								inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(2, 2) +
+								inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(2, 1) * inputMatrix.GetMatrix(1, 2));
+
+		*determinant = main_diagonals - anti_diagonals;
+
+		if (*determinant == 0)
+		{
+			*resultMatrix = Matrix3x3();
+		}
+		else
+		{
+			Matrix3x3 cofactor;
+			cofactor.SetMatrix(0, 0, ((inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(2, 2))) - ((inputMatrix.GetMatrix(1, 2) * inputMatrix.GetMatrix(2, 1))));
+			cofactor.SetMatrix(0, 1, -((inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(2, 2))) + ((inputMatrix.GetMatrix(1, 2) * inputMatrix.GetMatrix(2, 0))));
+			cofactor.SetMatrix(0, 2, ((inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(2, 1))) - ((inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(2, 0))));
+			cofactor.SetMatrix(1, 0, -((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(2, 2))) + ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(2, 1))));
+			cofactor.SetMatrix(1, 1, ((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(2, 2))) - ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(2, 0))));
+			cofactor.SetMatrix(1, 2, -((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(2, 1))) + ((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(2, 0))));
+			cofactor.SetMatrix(2, 0, ((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(1, 2))) - ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(1, 1))));
+			cofactor.SetMatrix(2, 1, -((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(1, 2))) + ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(1, 0))));
+			cofactor.SetMatrix(2, 2, ((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(1, 1))) - ((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(1, 0))));
+
+			Matrix3x3 temp;
+			for (int i = 0; i < 3; ++i) {
+				for (int j = 0; j < 3; ++j) {
+					temp.SetMatrix(i, j, cofactor.GetMatrix(i, j) * (1 / *determinant));
+				}
+			}
+			ComputeTransposeMatrix(*resultMatrix, temp);
 		}
 	}
 } //end Math namespace
