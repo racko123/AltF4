@@ -39,6 +39,10 @@
 // NOTE:  Game Object Manager already includes Component Manager for referencing data.
 #include "Systems/Objects/game_object_manager.hpp"
 
+// Provides the function to load texture files
 #include "Systems/Graphics/texture_loader.hpp"
+
+// Provides the class to the graphics system
+#include "Systems/Graphics/graphics_system.hpp"
 
 #endif __CORE__
