@@ -5,8 +5,9 @@
 \file		console.cpp
 \author		Kok Rui Huang (ruihuang.kok@digipen.edu)
 \brief		This file contains the definitions for the Console class, which provides a
-            console for debug logging through std::cout and std::cerr.
+			console for debug logging through std::cout and std::cerr.
 \log		07/09/24 - Created file
+			19/09/24 - Updated PrintFps() function
 */
 //========================================================================================//
 
@@ -23,44 +24,74 @@
 
 bool Window::Console::Initialise()
 {
-    if (AllocConsole() == false)
-    {
-        return false;
-    }
+	if (AllocConsole() == false)
+	{
+		return false;
+	}
 
-    freopen_s(&consoleFile_, "CONOUT$", "w", stdout);
-    freopen_s(&consoleFile_, "CONOUT$", "w", stderr);
-    freopen_s(&consoleFile_, "CONIN$", "r", stdin);
-    
-    return true;
+	freopen_s(&consoleFile_, "CONOUT$", "w", stdout);
+	freopen_s(&consoleFile_, "CONOUT$", "w", stderr);
+	freopen_s(&consoleFile_, "CONIN$", "r", stdin);
+
+	return true;
 }
 
 void Window::Console::Terminate()
 {
-    FreeConsole();
+	FreeConsole();
 }
 
 void Window::Console::HandleException(std::exception const& exception)
 {
-    std::cerr << "An exception is thrown, generating error report!" << std::endl;
-    GenerateErrorReport(exception.what());
+	std::cerr << "An exception is thrown, generating error report!" << std::endl;
+	GenerateErrorReport(exception.what());
 }
 
 void Window::Console::GenerateErrorReport(std::string const& errorMessage)
 {
-    std::ofstream errorReportFile("error_report.txt", std::ios::app);
+	std::ofstream errorReportFile("error_report.txt", std::ios::app);
 
-    if (errorReportFile.is_open() == false)
-    {
-        std::cerr << "Failed to generate report!" << std::endl;
-        return;
-    }
+	if (errorReportFile.is_open() == false)
+	{
+		std::cerr << "Failed to generate report!" << std::endl;
+		return;
+	}
 
-    errorReportFile << "====================================" << std::endl;
-    errorReportFile << "Error Message: " << errorMessage << std::endl;
-    errorReportFile << "====================================" << std::endl;
+	errorReportFile << "====================================" << std::endl;
+	errorReportFile << "Error Message: " << errorMessage << std::endl;
+	errorReportFile << "====================================" << std::endl;
 
-    errorReportFile.close();
+	errorReportFile.close();
 
-    std::cerr << "Report generated in error_report.txt!" << std::endl;
+	std::cerr << "Report generated in error_report.txt!" << std::endl;
+}
+
+// Function to print calculated FPS to console
+// Use in game loop by calling console.PrintFps()
+void Window::Console::PrintFps() {
+
+	// This will store fps
+	static int framesPerSecond = 0;
+
+	// This will hold the time from the last checked
+	static float lastTime = 0.0f;
+
+	// Returns the number of milliseconds since System started converted to seconds
+	float currentTime = GetTickCount64() * 0.001f;
+
+	//Counts number of frames / number of times game loops
+	++framesPerSecond;
+
+	//After 1 second has elapsed
+	if (currentTime - lastTime >= 1.0f)
+	{
+		//Divide fps by time taken for accurate reading
+		framesPerSecond /= (currentTime - lastTime);
+
+		//Reset lastTime to current time and print fps
+		lastTime = currentTime;
+		std::cout << "FPS: " << framesPerSecond << std::endl;
+		framesPerSecond = 0;
+	}
+
 }
