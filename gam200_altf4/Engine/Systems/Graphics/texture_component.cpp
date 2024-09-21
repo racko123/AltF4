@@ -31,5 +31,9 @@ namespace Engine
 		{
 			isTexture_ = true;
 		}
+		else if (shaderRef_ == "color")
+		{
+			iss >> color_.x >> color_.y >> color_.z >> color_.w;
+		}
 	}
 }

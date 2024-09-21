@@ -196,10 +196,46 @@ namespace
 		gameObjectManager.RegisterPrefab(objectName, prefab);
 
 		prefabFile.close();
+	}
 
+	void DeserialiseColor()
+	{
+		// Load Prefabs
+		std::string prefabDirectory{ "Assets/Prefabs/" };
+		std::string prefabName{ "TestColor" };
+		std::string prefabFileExtension{ ".txt" };
+
+		std::ifstream prefabFile{ prefabDirectory + prefabName + prefabFileExtension };
+
+		if (prefabFile.is_open() == false)
+		{
+			THROW_ERROR("Failed to load TestObj prefab.");
+		}
+
+		std::string line;
+		std::getline(prefabFile, line);
+		std::string objectName = line;
+		Engine::GameObject prefab = gameObjectManager.CreateGameObject();
+		while (std::getline(prefabFile, line))
+		{
+			if (componentManager.IsComponentRegistered(line) == true)
+			{
+				std::string componentName{ line };
+				std::getline(prefabFile, line);
+				componentManager.DeserialiseComponent(prefab, componentName, line);
+			}
+		}
+
+		gameObjectManager.RegisterPrefab(objectName, prefab);
+
+		prefabFile.close();
+	}
+
+	void TestLoadLevel()
+	{
 		// Load Levels
 		std::string levelDirectory{ "Assets/Levels/" };
-		std::string levelName{ "TestGraphics" };
+		std::string levelName{ "TestGraphicsColor" };
 		std::string levelFileExtension{ ".txt" };
 		std::ifstream levelFile{ levelDirectory + levelName + levelFileExtension };
 
@@ -208,6 +244,7 @@ namespace
 			THROW_ERROR("Failed to load TestLevel level.");
 		}
 
+		std::string line;
 		Engine::GameObject objectRef{};
 		while (std::getline(levelFile, line))
 		{
@@ -240,6 +277,8 @@ static void StartGameLoop()
 	// Load Level
 	//DeserialiseExample();
 	DeserialiseGraphics();
+	DeserialiseColor();
+	TestLoadLevel();
 
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);

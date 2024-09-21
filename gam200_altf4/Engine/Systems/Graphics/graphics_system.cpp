@@ -37,13 +37,14 @@ namespace Engine
 		Engine::LoadTexture();
 		InitialiseShaderProgram();
 		InitialiseModel();
-		SetBackgroundColor(1.0f, 0.0f, 0.0f, 0.0f);
+		SetBackgroundColor(1.0f, 1.0f, 1.0f, 1.0f);
+		glViewport(0, 0, 800, 600);
 	}
 
 	void Engine::GraphicsSystem::Update()
 	{
 		glClear(GL_COLOR_BUFFER_BIT);
-		glViewport(0, 0, 800, 600);
+		
 
 		componentManager_.UpdateComponents<Engine::TransformComponent, Engine::TextureComponent>(UpdateTextureComponent);
 	}
@@ -238,7 +239,7 @@ namespace Engine
 		glBindVertexArray(0);
 
 		model.texture_unit = 0;
-		models_["Color"] = model;
+		models_["color"] = model;
 	}
 
 
@@ -314,8 +315,14 @@ namespace Engine
 
 		else if (textureComponent.isTexture_ == false)
 		{
+			glEnable(GL_BLEND);
+			// Set blend function for transparency (standard alpha blending)
+			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
 			componentShader.SetShaderUniform("uColor", textureComponent.color_);
 			glDrawElements(componentModel.primitive_type, componentModel.draw_cnt, GL_UNSIGNED_SHORT, NULL);
+
+			glDisable(GL_BLEND);
 		}
 
 
