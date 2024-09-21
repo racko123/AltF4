@@ -17,7 +17,7 @@
 
 std::unordered_map<std::string, GLuint> textureImageMap{};
 
-namespace Graphics 
+namespace Engine 
 {
     void LoadTexture() 
     {

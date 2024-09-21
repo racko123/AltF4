@@ -164,6 +164,67 @@ namespace
 
 		levelFile.close();
 	}
+
+	void DeserialiseGraphics()
+	{
+		// Load Prefabs
+		std::string prefabDirectory{ "Assets/Prefabs/" };
+		std::string prefabName{ "TestGraphics" };
+		std::string prefabFileExtension{ ".txt" };
+
+		std::ifstream prefabFile{ prefabDirectory + prefabName + prefabFileExtension };
+
+		if (prefabFile.is_open() == false)
+		{
+			THROW_ERROR("Failed to load TestObj prefab.");
+		}
+
+		std::string line;
+		std::getline(prefabFile, line);
+		std::string objectName = line;
+		Engine::GameObject prefab = gameObjectManager.CreateGameObject();
+		while (std::getline(prefabFile, line))
+		{
+			if (componentManager.IsComponentRegistered(line) == true)
+			{
+				std::string componentName{ line };
+				std::getline(prefabFile, line);
+				componentManager.DeserialiseComponent(prefab, componentName, line);
+			}
+		}
+
+		gameObjectManager.RegisterPrefab(objectName, prefab);
+
+		prefabFile.close();
+
+		// Load Levels
+		std::string levelDirectory{ "Assets/Levels/" };
+		std::string levelName{ "TestGraphics" };
+		std::string levelFileExtension{ ".txt" };
+		std::ifstream levelFile{ levelDirectory + levelName + levelFileExtension };
+
+		if (levelFile.is_open() == false)
+		{
+			THROW_ERROR("Failed to load TestLevel level.");
+		}
+
+		Engine::GameObject objectRef{};
+		while (std::getline(levelFile, line))
+		{
+			if (gameObjectManager.IsPrefabRegistered(line) == true)
+			{
+				objectRef = gameObjectManager.CreateInstanceByName(line);
+			}
+
+			if (componentManager.IsComponentRegistered(line) == true)
+			{
+				std::string componentName{ line };
+				std::getline(levelFile, line);
+				componentManager.DeserialiseComponent(objectRef, componentName, line);
+			}
+		}
+	}
+
 	#pragma endregion
 }
 
@@ -171,13 +232,14 @@ static void StartGameLoop()
 {
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
-	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
+	systemManager.RegisterSystem<Engine::GraphicsSystem>();
 
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
 
 	// Load Level
-	DeserialiseExample();
+	//DeserialiseExample();
+	DeserialiseGraphics();
 
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
@@ -192,7 +254,7 @@ static void UpdateGameLoop()
 static void ExitGameLoop()
 {
 	// Save Level
-	SerialiseExample();
+	//SerialiseExample();
 
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);

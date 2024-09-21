@@ -17,9 +17,6 @@
 //  HEADERS
 //===================//
 
-// Pre-compiled header for standard libraries
-#include "../../../Precompiled/pch.hpp"
-
 // Provides the common interface for all components
 #include "../Components/component.hpp"
 
@@ -32,7 +29,7 @@ enum ShaderToUse
 	COLOR
 };
 
-namespace Component
+namespace Engine
 {
 	class TextureComponent : public Engine::Component
 	{
@@ -41,16 +38,17 @@ namespace Component
 		// Interface
 		//===================//
 		TextureComponent() : modelRef_(), shaderRef_() {}
-		void init(const std::string& textureFileName, ShaderToUse shader = ShaderToUse::TEXTURE);
 
 		std::string Serialize() override { return ""; }
-		void Deserialize(std::string const& data) override { UNREFERENCED_PARAMETER(data); }
+		void Deserialize(std::string const& data) override;
 	//private:
 		//===================//
 		// Data Member
 		//===================//
 		std::string modelRef_;
 		std::string shaderRef_;
+		bool isTexture_{ false };
+		glm::vec4 color_{};
 	};
 }
 

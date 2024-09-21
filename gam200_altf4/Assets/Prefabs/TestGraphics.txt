@@ -1,0 +1,6 @@
+Arrow_Down_Obj
+TextureComponent
+Arrow_Down texture
+
+TransformComponent
+100 100 50 50 0

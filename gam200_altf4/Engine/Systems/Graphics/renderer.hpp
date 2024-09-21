@@ -33,7 +33,7 @@ enum ShaderType
 };
 
 
-namespace Graphics
+namespace Engine
 {
 	// Set the RGBA background color of window using floats
 	void SetBackgroundColor(float, float, float, float);
@@ -53,7 +53,12 @@ namespace Graphics
 		std::string PrintErrorMessage();
 		void UseShaderProgram();
 		GLuint GetProgramHandle() const;
-
+		void SetShaderUniform(const std::string& variableName, GLboolean variableValue );
+		void SetShaderUniform(const std::string& variableName, GLint variableValue);
+		void SetShaderUniform(const std::string& variableName, GLfloat variableValue);
+		void SetShaderUniform(const std::string& variableName, glm::vec2 variableValue);
+		void SetShaderUniform(const std::string& variableName, glm::vec3 variableValue);
+		void SetShaderUniform(const std::string& variableName, glm::vec4 variableValue);
 	private:
 		GLuint programHandle_ = 0;
 		GLboolean programLinked_ = GL_FALSE; // has the program successfully linked?

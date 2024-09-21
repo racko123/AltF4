@@ -38,10 +38,7 @@ namespace Engine
 				return ""; 
 			}
 
-			void Deserialize(std::string const& data) 
-			{ 
-				UNREFERENCED_PARAMETER(data); 
-			}
+			void Deserialize(std::string const& data);
 
 			TransformComponent const& GetParent() const 
 			{ 

@@ -26,12 +26,13 @@
 #include "renderer.hpp"
 #include "texture_loader.hpp"
 #include "texture_component.hpp"
+#include "../Objects/transform_component.hpp"
 
 //===================//
 //  DECLARATION
 //===================//
 
-namespace Graphics
+namespace Engine
 {
 	class GraphicsSystem : public Engine::System
 	{
@@ -60,7 +61,9 @@ namespace Graphics
 		// Initialise the shader program and store it in shaderProgramContainer
 		void InitialiseShaderProgram();
 
-		static void UpdateTextureComponent(Component::TextureComponent&);
+		static void UpdateTextureComponent(Engine::TransformComponent&, Engine::TextureComponent&);
+
+		static glm::mat3 CalculateTransformation(Engine::TransformComponent&);
 
 		// Model or Mesh 
 		struct Model 

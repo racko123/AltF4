@@ -15,29 +15,21 @@
 //===================//
 
 // Main header
-#include "../../Precompiled/pch.hpp"
 #include "texture_component.hpp"
 
 //===================//
 //  DEFINITION
 //===================//
 
-namespace Component
+namespace Engine
 {
-	void TextureComponent::init(const std::string& textureFileName, ShaderToUse shader)
+	void TextureComponent::Deserialize(std::string const& data)
 	{
-		modelRef_ = textureFileName;
-		if (shader == ShaderToUse::TEXTURE)
+		std::istringstream iss{ data };
+		iss >> modelRef_ >> shaderRef_;
+		if (shaderRef_ == "texture")
 		{
-			shaderRef_ = "texture";
-		}
-		else if (shader == ShaderToUse::COLOR)
-		{
-			shaderRef_ = "color";
-		}
-		else
-		{
-			std::exit(EXIT_FAILURE);
+			isTexture_ = true;
 		}
 	}
 }

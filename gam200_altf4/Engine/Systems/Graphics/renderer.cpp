@@ -22,7 +22,7 @@
 //  DEFINITION
 //===================//
 
-namespace Graphics
+namespace Engine
 {
 
 	void SetBackgroundColor(float r, float g, float b, float a)
@@ -215,6 +215,88 @@ namespace Graphics
 	{
 		return programHandle_;
 	}
+
+
+	void Shader::SetShaderUniform(const std::string& variableName, GLboolean variableValue)
+	{
+		GLint location = glGetUniformLocation(programHandle_, variableName.c_str());
+		if (location >= 0) 
+		{
+			glUniform1i(location, variableValue);
+		}
+		else 
+		{
+			std::cout << "Uniform variable " << variableName << " doesn't exist" << std::endl;
+		}
+	}
+
+	void Shader::SetShaderUniform(const std::string& variableName, GLint variableValue)
+	{
+		GLint location = glGetUniformLocation(programHandle_, variableName.c_str());
+		if (location >= 0)
+		{
+			glUniform1i(location, variableValue);
+		}
+		else
+		{
+			std::cout << "Uniform variable " << variableName << " doesn't exist" << std::endl;
+		}
+	}
+
+
+	void Shader::SetShaderUniform(const std::string& variableName, GLfloat variableValue)
+	{
+		GLint location = glGetUniformLocation(programHandle_, variableName.c_str());
+		if (location >= 0)
+		{
+			glUniform1f(location, variableValue);
+		}
+		else
+		{
+			std::cout << "Uniform variable " << variableName << " doesn't exist" << std::endl;
+		}
+	}
+
+	void Shader::SetShaderUniform(const std::string& variableName, glm::vec2 variableValue)
+	{
+		GLint location = glGetUniformLocation(programHandle_, variableName.c_str());
+		if (location >= 0)
+		{
+			glUniform2f(location, variableValue.x, variableValue.y);
+		}
+		else
+		{
+			std::cout << "Uniform variable " << variableName << " doesn't exist" << std::endl;
+		}
+	}
+
+	void Shader::SetShaderUniform(const std::string& variableName, glm::vec3 variableValue)
+	{
+		GLint location = glGetUniformLocation(programHandle_, variableName.c_str());
+		if (location >= 0)
+		{
+			glUniform3f(location, variableValue.x, variableValue.y, variableValue.z);
+		}
+		else
+		{
+			std::cout << "Uniform variable " << variableName << " doesn't exist" << std::endl;
+		}
+	}
+
+	void Shader::SetShaderUniform(const std::string& variableName, glm::vec4 variableValue)
+	{
+		GLint location = glGetUniformLocation(programHandle_, variableName.c_str());
+		if (location >= 0)
+		{
+			glUniform4f(location, variableValue.x, variableValue.y, variableValue.z, variableValue.w);
+		}
+		else
+		{
+			std::cout << "Uniform variable " << variableName << " doesn't exist" << std::endl;
+		}
+	}
+
+
 }
 
 
