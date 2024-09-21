@@ -32,14 +32,27 @@ namespace Engine
 		//===================//
 		// Interface
 		//===================//
+		// Default constructor thaat initialize the model and shader ref to color
 		ColorComponent() : modelRef_("color"), shaderRef_("color") {}
 
+		// Serialize the data
 		std::string Serialize() override { return ""; }
+
+		// Deserialize the data
 		void Deserialize(std::string const& data) override;
-		//private:
-			//===================//
-			// Data Member
-			//===================//
+
+		// Get the reference to the shader program
+		std::string GetShaderRef() const { return shaderRef_; };
+
+		// get the reference to the model or mesh
+		std::string GetModelRef() const { return modelRef_; };
+
+		// Get the color of the component
+		glm::vec4 GetColor() const { return color_; };
+	private:
+		//===================//
+		// Data Member
+		//===================//
 		std::string modelRef_;
 		std::string shaderRef_;
 		glm::vec4 color_{};

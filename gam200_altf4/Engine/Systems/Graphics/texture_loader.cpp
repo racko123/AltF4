@@ -72,13 +72,11 @@ namespace Engine
             // Store texture in map
             textureImageMap[fileName] = texture;
         }
-
-
-        // Print file under image folder 
-        for (const auto& [textureName, textureID] : textureImageMap) 
-        {
-            std::cout << "Image Name: " << textureName << ", Texture ID: " << textureID << std::endl;
-        }
+        //// Print file under image folder 
+        //for (const auto& [textureName, textureID] : textureImageMap) 
+        //{
+        //    std::cout << "Image Name: " << textureName << ", Texture ID: " << textureID << std::endl;
+        //}
     }
 }
 

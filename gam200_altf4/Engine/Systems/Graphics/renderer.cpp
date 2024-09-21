@@ -33,7 +33,7 @@ namespace Engine
 
 	void SetBackgroundColor(int r, int g, int b, int a)
 	{
-		glClearColor(r / 255.f, g / 255.f, b / 255.f, a / 255.f);
+		glClearColor( r / 255.f, g / 255.f, b / 255.f, a / 255.f );
 	}
 
 	Shader CreateShaderProgram(ShaderSourceFiles const& files)
@@ -48,7 +48,7 @@ namespace Engine
 			std::exit(EXIT_FAILURE);
 		}
 
-		// Compile the fraagment shader
+		// Compile the fragment shader
 		if (!shaderProgram.CompileShaderFromFile(GL_FRAGMENT_SHADER, files.second)) 
 		{
 			std::cout << "Fragment shader failed to compile: ";

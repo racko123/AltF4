@@ -32,10 +32,5 @@ namespace Engine
 }
 
 
-
-
-
-
-
 #endif /* RESOURCE_LOADER_H */
 
