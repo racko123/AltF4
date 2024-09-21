@@ -23,11 +23,6 @@
 //===================//
 //  DECLARATIONS
 //===================//
-enum ShaderToUse
-{
-	TEXTURE = 0,
-	COLOR
-};
 
 namespace Engine
 {
@@ -37,7 +32,7 @@ namespace Engine
 		//===================//
 		// Interface
 		//===================//
-		TextureComponent() : modelRef_(), shaderRef_() {}
+		TextureComponent() : modelRef_(), shaderRef_("texture") {}
 
 		std::string Serialize() override { return ""; }
 		void Deserialize(std::string const& data) override;
@@ -47,14 +42,8 @@ namespace Engine
 		//===================//
 		std::string modelRef_;
 		std::string shaderRef_;
-		bool isTexture_{ false };
-		glm::vec4 color_{};
 	};
 }
 
 
-
-
-
-
-#endif
+#endif	// __TEXTURE_COMPONENT__

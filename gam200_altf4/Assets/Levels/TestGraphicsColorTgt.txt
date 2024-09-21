@@ -1,0 +1,8 @@
+Debug_obj
+
+TransformComponent
+100 100 50 50 0
+
+Debug_obj
+TransformComponent
+200 100 25 25 0

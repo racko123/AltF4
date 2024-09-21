@@ -2,5 +2,3 @@ Debug_obj
 TextureComponent
 color color 0.0 1.0 0.0 0.5
 
-TransformComponent
-100 100 50 50 0

@@ -34,6 +34,7 @@ namespace Engine
 	{
 		componentManager_.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		componentManager_.RegisterComponent<Engine::TransformComponent>("TransformComponent");
+		componentManager_.RegisterComponent<Engine::ColorComponent>("ColorComponent");
 		Engine::LoadTexture();
 		InitialiseShaderProgram();
 		InitialiseModel();
@@ -44,9 +45,8 @@ namespace Engine
 	void Engine::GraphicsSystem::Update()
 	{
 		glClear(GL_COLOR_BUFFER_BIT);
-		
-
-		componentManager_.UpdateComponents<Engine::TransformComponent, Engine::TextureComponent>(UpdateTextureComponent);
+		componentManager_.UpdateComponents<Engine::TextureComponent, Engine::TransformComponent>(UpdateTextureComponent);
+		componentManager_.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
 	}
 
 
@@ -277,7 +277,7 @@ namespace Engine
 
 
 
-	void Engine::GraphicsSystem::UpdateTextureComponent(Engine::TransformComponent& transformComponent, Engine::TextureComponent& textureComponent)
+	void Engine::GraphicsSystem::UpdateTextureComponent(Engine::TextureComponent& textureComponent, Engine::TransformComponent& transformComponent)
 	{
 
 		glm::mat3 mdl_to_ndc_xform = CalculateTransformation(transformComponent);
@@ -305,27 +305,51 @@ namespace Engine
 			std::exit(EXIT_FAILURE);
 		}
 
-		if (textureComponent.isTexture_ == true)
+		componentShader.SetShaderUniform("uTex2d", static_cast<GLint>(componentModel.texture_unit));
+		glActiveTexture(GL_TEXTURE0 + componentModel.texture_unit);
+		glBindTexture(GL_TEXTURE_2D, componentModel.texture_ID);
+		glDrawElements(componentModel.primitive_type, componentModel.draw_cnt, GL_UNSIGNED_SHORT, NULL);
+
+		glBindVertexArray(0);
+		glUseProgram(0);
+	}
+
+
+	void Engine::GraphicsSystem::UpdateColorComponent(Engine::ColorComponent& colorComponent, Engine::TransformComponent& transformComponent)
+	{
+		glm::mat3 mdl_to_ndc_xform = CalculateTransformation(transformComponent);
+
+		Shader& componentShader = shaderProgramContainer[colorComponent.shaderRef_];
+		componentShader.UseShaderProgram();
+
+		Model& componentModel = models_[colorComponent.modelRef_];
+		glBindVertexArray(componentModel.vaoid);
+
+		GLint uniformVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
+		if (uniformVariableLocation >= 0)
 		{
-			componentShader.SetShaderUniform("uTex2d", static_cast<GLint>(componentModel.texture_unit));
-			glActiveTexture(GL_TEXTURE0 + componentModel.texture_unit);
-			glBindTexture(GL_TEXTURE_2D, componentModel.texture_ID);
-			glDrawElements(componentModel.primitive_type, componentModel.draw_cnt, GL_UNSIGNED_SHORT, NULL);
+			glUniformMatrix3fv
+			(
+				uniformVariableLocation,
+				1,
+				GL_FALSE,
+				glm::value_ptr(mdl_to_ndc_xform)
+			);
+		}
+		else
+		{
+			std::cout << "Uniform variable doesn't exist!!!\n";
+			std::exit(EXIT_FAILURE);
 		}
 
-		else if (textureComponent.isTexture_ == false)
-		{
-			glEnable(GL_BLEND);
-			// Set blend function for transparency (standard alpha blending)
-			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+		glEnable(GL_BLEND);
+		// Set blend function for transparency (standard alpha blending)
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-			componentShader.SetShaderUniform("uColor", textureComponent.color_);
-			glDrawElements(componentModel.primitive_type, componentModel.draw_cnt, GL_UNSIGNED_SHORT, NULL);
+		componentShader.SetShaderUniform("uColor", colorComponent.color_);
+		glDrawElements(componentModel.primitive_type, componentModel.draw_cnt, GL_UNSIGNED_SHORT, NULL);
 
-			glDisable(GL_BLEND);
-		}
-
-
+		glDisable(GL_BLEND);
 		glBindVertexArray(0);
 		glUseProgram(0);
 	}

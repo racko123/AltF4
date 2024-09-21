@@ -165,11 +165,11 @@ namespace
 		levelFile.close();
 	}
 
-	void DeserialiseGraphics()
+	void DeserialiseGraphicsColor()
 	{
 		// Load Prefabs
 		std::string prefabDirectory{ "Assets/Prefabs/" };
-		std::string prefabName{ "TestGraphics" };
+		std::string prefabName{ "TestGraphicsColorTgt" };
 		std::string prefabFileExtension{ ".txt" };
 
 		std::ifstream prefabFile{ prefabDirectory + prefabName + prefabFileExtension };
@@ -235,7 +235,7 @@ namespace
 	{
 		// Load Levels
 		std::string levelDirectory{ "Assets/Levels/" };
-		std::string levelName{ "TestGraphicsColor" };
+		std::string levelName{ "TestGraphicsColorTgt" };
 		std::string levelFileExtension{ ".txt" };
 		std::ifstream levelFile{ levelDirectory + levelName + levelFileExtension };
 
@@ -268,7 +268,7 @@ namespace
 static void StartGameLoop()
 {
 	// Register Systems Sequentially
-	systemManager.RegisterSystem<TestSystem>();
+	//systemManager.RegisterSystem<TestSystem>();
 	systemManager.RegisterSystem<Engine::GraphicsSystem>();
 
 	// Initialise All Systems
@@ -276,8 +276,7 @@ static void StartGameLoop()
 
 	// Load Level
 	//DeserialiseExample();
-	DeserialiseGraphics();
-	DeserialiseColor();
+	DeserialiseGraphicsColor();
 	TestLoadLevel();
 
 	// Print the Name for All Systems

@@ -26,6 +26,7 @@
 #include "renderer.hpp"
 #include "texture_loader.hpp"
 #include "texture_component.hpp"
+#include "color_component.hpp"
 #include "../Objects/transform_component.hpp"
 
 //===================//
@@ -61,9 +62,10 @@ namespace Engine
 		// Initialise the shader program and store it in shaderProgramContainer
 		void InitialiseShaderProgram();
 
-		static void UpdateTextureComponent(Engine::TransformComponent&, Engine::TextureComponent&);
+		static void UpdateTextureComponent(TextureComponent& textureComponent, TransformComponent& transformComponent);
+		static void UpdateColorComponent(ColorComponent& colorComponent, TransformComponent& transformComponent);
 
-		static glm::mat3 CalculateTransformation(Engine::TransformComponent&);
+		static glm::mat3 CalculateTransformation(TransformComponent&);
 
 		// Model or Mesh 
 		struct Model 
@@ -85,6 +87,8 @@ namespace Engine
 
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer;
+
+		bool transformCalculated{ false };
 	};
 
 }

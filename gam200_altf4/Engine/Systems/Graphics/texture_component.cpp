@@ -26,14 +26,6 @@ namespace Engine
 	void TextureComponent::Deserialize(std::string const& data)
 	{
 		std::istringstream iss{ data };
-		iss >> modelRef_ >> shaderRef_;
-		if (shaderRef_ == "texture")
-		{
-			isTexture_ = true;
-		}
-		else if (shaderRef_ == "color")
-		{
-			iss >> color_.x >> color_.y >> color_.z >> color_.w;
-		}
+		iss >> modelRef_;
 	}
 }
