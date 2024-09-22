@@ -43,6 +43,7 @@ namespace Engine
 				UNREFERENCED_PARAMETER(data); 
 			}
 
+		public:
 			TransformComponent const& GetParent() const 
 			{ 
 				if (parent_ == nullptr)
@@ -51,28 +52,16 @@ namespace Engine
 				}
 				return *parent_; 
 			}
+
 			void SetParent(TransformComponent& parent) { parent_ = &parent; }
 
-			size_t const GetTag() const { return tag_; }
-			void SetTag(size_t tag) { tag_ = tag; }
-
-			Vector2D const GetPosition() const { return position_; }
-			void SetPosition(Vector2D position) { position_ = position; }
-
-			Vector2D const GetWorldPosition() const { return position_; }
-
-			Vector2D const GetScale() const { return scale_; }
-			void SetScale(Vector2D scale) { scale_ = scale; }
-
-			float const GetRotation() const { return rotation_; }
-			void SetRotation(float rotation) { rotation_ = rotation; }
-
-		private:
-			TransformComponent* parent_;
 			size_t tag_;
 			Vector2D position_;
 			Vector2D scale_;
 			float rotation_;
+
+		private:
+			TransformComponent* parent_;	
 	};
 }
 
