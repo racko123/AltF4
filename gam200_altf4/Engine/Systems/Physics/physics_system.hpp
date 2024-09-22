@@ -21,6 +21,7 @@
 #include "../../Precompiled/pch.hpp"
 
 #include "../system.hpp"
+#include "../Transform/transform_component.hpp"
 #include "physics_component.hpp"
 
 //===================//
@@ -34,20 +35,21 @@ namespace Engine
 		public:
 			PhysicsSystem(Engine::ComponentManager& cm);
 
-			//sets up the physics system when it is first being created
+			//pure virtual functions must be overidden in derived classes
 			void Initialise() override;
-
-			//performs updates to all components relating to physics
 			void Update() override;
+			void Terminate() override;
 
 			//update the entity's position every frame based on physics
-			void UpdatePhysicsComponent(TransformComponent& transform, PhysicsComponent& physics);
+			void UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform);
 
-			//applies a force to the object, resulting in an acceleration change
-			void ApplyForce(PhysicsComponent& physics, Vector2D force);
-
-			void ApplyFriction(PhysicsComponent& physics, float frictionCoefficient);
 	}; //end of class PhysicsSystem
+
+	//applies a force to the object, resulting in an acceleration change
+	void ApplyForce(PhysicsComponent& physics, Vector2D force);
+
+	void ApplyFriction(PhysicsComponent& physics, float frictionCoefficient);
+
 } //end of namespace Engine
 
 #endif __PHYSICS_SYSTEM__

@@ -22,10 +22,9 @@
 
 namespace Engine
 {
-	// parameterised constructor for the PhysicsComponent class that includes the velocity,
-	// acceleration, mass, and transform.
+	// default constructor
 	PhysicsComponent::PhysicsComponent() :
-		useExternalForces_(false),	//by default, cannot move
+		isUsingExternalForces_(false),	//by default, cannot move
 		velocity_(0.0f, 0.0f),
 		acceleration_(0.0f, 0.0f),
 		deltaTime_(0.1667f),
@@ -41,63 +40,4 @@ namespace Engine
 		UNREFERENCED_PARAMETER(data); 
 	}
 
-	//mutator for ExternalForces
-	void PhysicsComponent::SetUseExternalForces(bool use)
-	{
-		useExternalForces_ = use;
-	}
-
-	//accessor for ExternalForces
-	bool PhysicsComponent::IsUsingExternalForces() const
-	{
-		return useExternalForces_;
-	}
-
-	//mutator for velocity
-	void PhysicsComponent::SetVelocity(Vector2D velocity) 
-	{ 
-		velocity_ = velocity; 
-	}
-
-	//accessor for velocity
-	Vector2D PhysicsComponent::GetVelocity() const
-	{ 
-		return velocity_; 
-	}				
-
-	//mutator for acceleration
-	void PhysicsComponent::SetAcceleration(Vector2D acceleration)
-	{ 
-		acceleration_ = acceleration; 
-	}	
-
-	//accessor for acceleration
-	Vector2D PhysicsComponent::GetAcceleration() const
-	{ 
-		return acceleration_; 
-	}
-
-	//mutator for delta time
-	void PhysicsComponent::SetDeltaTime(float deltaTime)//mutator
-	{
-		deltaTime = deltaTime_;
-	}
-
-	//accessor for delta time
-	float PhysicsComponent::GetDeltaTime() const //accessor
-	{
-		return deltaTime_;
-	}
-
-	//mutator for mass
-	void PhysicsComponent::SetMass(float mass)
-	{ 
-		mass_ = mass; 
-	}
-
-	//accessor for mass
-	float PhysicsComponent::GetMass() const
-	{ 
-		return mass_; 
-	}
 }//end of namespace Engine

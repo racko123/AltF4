@@ -20,7 +20,7 @@
 #include "../../Precompiled/pch.hpp"
 
 #include "../Components/component.hpp"
-#include "../Objects/transform_component.hpp"
+#include "../Transform/transform_component.hpp"
 
 //===================//
 //  DECLARATIONS
@@ -37,28 +37,12 @@ namespace Engine
 			std::string Serialize() override;
 			void Deserialize(std::string const& data);
 
-			void SetUseExternalForces(bool use);
-			bool IsUsingExternalForces() const;
-
-			void SetVelocity(Vector2D velocity);	//mutator
-			Vector2D GetVelocity() const;			//accessor
-
-			void SetAcceleration(Vector2D acceleration);	//mutator
-			Vector2D GetAcceleration() const;				//accessor
-
-			void SetDeltaTime(float deltaTime); //mutator
-			float GetDeltaTime() const;			//accessor
-
-			void SetMass(float mass);	//mutator
-			float GetMass() const;		//accessor
-
-		private:
-			TransformComponent transform_;
-			bool useExternalForces_;	//indicates whether external forces should affect the object/entity
+			bool isUsingExternalForces_;	//indicates whether external forces should affect the object/entity
 			Vector2D velocity_;
 			Vector2D acceleration_;
 			float deltaTime_;
 			float mass_;				//mass of entity, needed to calculate force (acceleration change, friction, etc)
+
 	}; //end of class PhysicsComponent
 } //end of namespace Engine
 
