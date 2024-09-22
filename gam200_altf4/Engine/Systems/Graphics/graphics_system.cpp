@@ -171,7 +171,6 @@ namespace Engine
 	void Engine::GraphicsSystem::InitialiseColorModel()
 	{
 		InitialiseColorSquare();
-		//InitialiseColorLine();
 		InitialiseColorDot();
 		InitialiseColorCircle();
 	}
