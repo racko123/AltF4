@@ -6,6 +6,7 @@
 \author     Ang Zi Hui (a.zihui@digipen.edu)
 \brief      This file includes function declarations for 2d vector calculations.
 \log        08/09/24 - Created file
+\			22/09/24 - Modified from class to struct
 */
 //========================================================================================//
 
@@ -20,22 +21,18 @@
 // Include math library
 #include <cmath>
 
-// Include string library
-#include <string>
-
-// Include string stream library
-#include <sstream>
+// Include string output library
+#include <iostream>
 
 //===================//
 //  DECLARATIONS
 //===================//
 
 //The Vector2D class represents a 2D vector.
-class Vector2D
+struct Vector2D
 {
-public:
 	//constructors
-	Vector2D() : x_(0.0f), y_(0.0f) {}					//default constructor
+	Vector2D() : x(0.0f), y(0.0f) {}					//default constructor
 	Vector2D(float inputX, float inputY);				//parameterised constructor
 
 	Vector2D& operator=(const Vector2D& rhs) = default;	//copy assignment operator
@@ -48,22 +45,9 @@ public:
 	Vector2D& operator /= (float scalar);				//compound scalar division assignment
 
 	Vector2D operator -() const;						//unary negation
-	
-	//accessors - provide read only access
-	float GetX() const { return x_; }
-	float GetY() const { return y_; }
 
-	//mutators - allows modifications of data members
-	void SetX(float inputX) { x_ = inputX; }
-	void SetY(float inputY) { y_ = inputY; }
-
-	//This function converts vector2d to string
-	//Example std::cout << myVectorName.toString() << std::endl;
-	std::string ToString() const;
-
-private:
-	float x_;	//the x-coordinate of a vector
-	float y_;	//the y-coordinate of a vector
+	float x;	//the x-coordinate of a vector
+	float y;	//the y-coordinate of a vector
 };
 
 //binary operators
@@ -73,11 +57,13 @@ Vector2D operator * (const Vector2D& lhs, float rhs);			//scalar multiplication
 Vector2D operator * (float lhs, const Vector2D& rhs);			//scalar multiplication
 Vector2D operator / (const Vector2D& lhs, float rhs);			//scalar division
 
+//This function prints the vector2D objects.
+std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector);
 
 //This function takes in the inputVector and normalizes it, returning the resultVector.
 void NormalizeVector(const Vector2D& inputVector, Vector2D& resultVector);
 
-// Takes in the inputVector and returns its length.
+//Takes in the inputVector and returns its length.
 float ComputeLength(const Vector2D& inputVector);
 
 //This function takes in the inputVector and returns its squared length.
