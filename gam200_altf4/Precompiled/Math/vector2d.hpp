@@ -46,6 +46,10 @@ struct Vector2D
 
 	Vector2D operator -() const;						//unary negation
 
+	void SetZero();										//set zero values
+	bool IsZero();										//check values is 0
+	void Set(float xVal, float yVal);					//set values
+
 	float x;	//the x-coordinate of a vector
 	float y;	//the y-coordinate of a vector
 };

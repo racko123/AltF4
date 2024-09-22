@@ -39,9 +39,9 @@ namespace Engine
 
 			bool isUsingExternalForces_;	//indicates whether external forces should affect the object/entity
 			Vector2D velocity_;
-			Vector2D acceleration_;
-			float deltaTime_;
+			//Vector2D acceleration_;
 			float mass_;				//mass of entity, needed to calculate force (acceleration change, friction, etc)
+			float frictionFactor_;
 
 	}; //end of class PhysicsComponent
 } //end of namespace Engine

@@ -181,28 +181,40 @@ static void StartGameLoop()
 	systemManager.RegisterSystem<Engine::TransformSystem>();
 	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
 
-
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
 
-	parent = gameObjectManager.CreateGameObject();
-	gameObjectManager.AddComponent<Engine::TransformComponent>(parent).position_ = Vector2D(100, 50);
-
-	child = gameObjectManager.CreateGameObject();
-	gameObjectManager.AddComponent<Engine::TransformComponent>(child).position_ = Vector2D(10, -10);
-	Engine::FollowParent(parent, gameObjectManager.GetComponent<Engine::TransformComponent>(child), Vector2D(50, 50));
+	// Print the Name for All Systems
+	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
 	// Load Level
 	DeserialiseExample();
 
-	// Print the Name for All Systems
-	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
+	// Test physics
+	parent = gameObjectManager.CreateGameObject();
+	gameObjectManager.AddComponent<Engine::TransformComponent>(parent).position_ = Vector2D(100, 50);
+	Engine::PhysicsComponent& phys = gameObjectManager.AddComponent<Engine::PhysicsComponent>(parent);
+
+	phys.isUsingExternalForces_ = true;
+	Vector2D force(100, 0);
+	Engine::ApplyForce(phys, force);
+	std::cout << "Applied force of " << force << std::endl;
+
+	child = gameObjectManager.CreateGameObject();
+	gameObjectManager.AddComponent<Engine::TransformComponent>(child).position_ = Vector2D(10, -10);
+	Engine::FollowParent(parent, gameObjectManager.GetComponent<Engine::TransformComponent>(child), Vector2D(50, 50));
 }
 
 static void UpdateGameLoop()
 {
-
-	std::cout << gameObjectManager.GetComponent<Engine::TransformComponent>(child).position_.ToString() << std::endl;
+	static size_t frameToPrint = 0;
+	++frameToPrint;
+	if (frameToPrint > 100 && gameObjectManager.GetComponent<Engine::PhysicsComponent>(parent).velocity_.IsZero() == false)
+	{
+		std::cout << "Vel: " << gameObjectManager.GetComponent<Engine::PhysicsComponent>(parent).velocity_ << " | "
+		<< "Pos: " << gameObjectManager.GetComponent<Engine::TransformComponent>(parent).position_ << std::endl;
+		frameToPrint = 0;
+	}
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

@@ -34,6 +34,22 @@ std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector)
 	return outputStream;
 }
 
+void Vector2D::SetZero()
+{
+	x = y = 0;
+}
+
+bool Vector2D::IsZero()
+{
+	return (x == 0) && (y == 0);
+}
+
+void Vector2D::Set(float xVal, float yVal)
+{
+	x = xVal;
+	y = yVal;
+}
+
 //assignment operators
 
 //compound addition assignment

@@ -26,9 +26,8 @@ namespace Engine
 	PhysicsComponent::PhysicsComponent() :
 		isUsingExternalForces_(false),	//by default, cannot move
 		velocity_(0.0f, 0.0f),
-		acceleration_(0.0f, 0.0f),
-		deltaTime_(0.1667f),
-		mass_(1.0f) {}
+		mass_(1.0f),
+		frictionFactor_(0.99f) {}
 
 	std::string PhysicsComponent::Serialize() 
 	{ 
