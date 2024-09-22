@@ -7,6 +7,7 @@
 
 //test
 #include "Engine/Systems/Physics/physics_system.hpp"
+#include "Engine/Systems/Collision/collision_system.hpp"
 
 // variables
 namespace
@@ -173,6 +174,32 @@ namespace
 Engine::GameObject parent;
 Engine::GameObject child;
 
+// collision variables obj A and B to test
+Engine::GameObject testObjectA_ = gameObjectManager.CreateGameObject();
+Engine::GameObject testObjectB_ = gameObjectManager.CreateGameObject();
+
+void TestCollision()
+{
+	auto& transformA = gameObjectManager.AddComponent<Engine::TransformComponent>(testObjectA_);
+	auto& collisionA = gameObjectManager.AddComponent<Engine::CollisionComponent>(testObjectA_);
+	auto& physicsA   = gameObjectManager.AddComponent<Engine::PhysicsComponent>(testObjectA_);
+
+	auto& transformB = gameObjectManager.AddComponent<Engine::TransformComponent>(testObjectB_);
+	auto& collisionB = gameObjectManager.AddComponent<Engine::CollisionComponent>(testObjectB_);
+	auto& physicsB   = gameObjectManager.AddComponent<Engine::PhysicsComponent>(testObjectB_);
+
+	// initial positions and sizes of objects
+	transformA.position_ = Vector2D(0, 0);
+	collisionA.SetSize(Vector2D(10, 10));
+	physicsA.velocity_ = Vector2D(1, 0);
+
+	transformB.position_ = Vector2D(20, 0);
+	collisionB.SetSize(Vector2D(10, 10));
+	physicsB.velocity_ = Vector2D(-1, 0);
+
+	std::cout << "Collision testings:" << std::endl;
+}
+
 static void StartGameLoop()
 {
 	// Register Systems Sequentially
@@ -180,6 +207,7 @@ static void StartGameLoop()
 	systemManager.RegisterSystem<Engine::PhysicsSystem>();
 	systemManager.RegisterSystem<Engine::TransformSystem>();
 	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
+	systemManager.RegisterSystem<Engine::CollisionSystem>();
 
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
@@ -203,6 +231,10 @@ static void StartGameLoop()
 	child = gameObjectManager.CreateGameObject();
 	gameObjectManager.AddComponent<Engine::TransformComponent>(child).position_ = Vector2D(10, -10);
 	Engine::FollowParent(parent, gameObjectManager.GetComponent<Engine::TransformComponent>(child), Vector2D(50, 50));
+
+	// test collision
+	TestCollision();
+
 }
 
 static void UpdateGameLoop()
@@ -214,6 +246,23 @@ static void UpdateGameLoop()
 		std::cout << "Vel: " << gameObjectManager.GetComponent<Engine::PhysicsComponent>(parent).velocity_ << " | "
 		<< "Pos: " << gameObjectManager.GetComponent<Engine::TransformComponent>(parent).position_ << std::endl;
 		frameToPrint = 0;
+	}
+
+	// collision status check
+	static int frameCount_ = 0;
+
+	if (++frameCount_ % 20 == 0 && !(frameToPrint > 100))
+	{
+		auto& collision1_ = gameObjectManager.GetComponent<Engine::CollisionComponent>(testObjectA_);
+		auto& collision2_ = gameObjectManager.GetComponent<Engine::CollisionComponent>(testObjectB_);
+		auto& transform1_ = gameObjectManager.GetComponent<Engine::TransformComponent>(testObjectA_);
+		auto& transform2_ = gameObjectManager.GetComponent<Engine::TransformComponent>(testObjectB_);
+
+		std::cout << "Object A Position: " << transform1_.position_
+			      << "| Collision Triggered: " << collision1_.IsTriggered() << std::endl;
+
+		std::cout << "Object B Position: " << transform2_.position_
+			      << "| Collision Triggered: " << collision2_.IsTriggered() << std::endl;
 	}
 
 	// Update All Systems
