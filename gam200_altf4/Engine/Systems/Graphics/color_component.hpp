@@ -42,13 +42,18 @@ namespace Engine
 		void Deserialize(std::string const& data) override;
 
 		// Get the reference to the shader program
-		std::string GetShaderRef() const { return shaderRef_; };
+		const std::string& GetShaderRef() const { return shaderRef_; };
 
 		// get the reference to the model or mesh
-		std::string GetModelRef() const { return modelRef_; };
+		const std::string& GetModelRef() const { return modelRef_; };
 
 		// Get the color of the component
-		glm::vec4 GetColor() const { return color_; };
+		const glm::vec4& GetColor() const { return color_; };
+
+		// Set the color of the component
+		void SetColor(float r, float g, float b, float a);
+
+
 	private:
 		//===================//
 		// Data Member

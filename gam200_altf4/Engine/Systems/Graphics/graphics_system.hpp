@@ -27,7 +27,7 @@
 #include "texture_loader.hpp"
 #include "texture_component.hpp"
 #include "color_component.hpp"
-#include "../Objects/transform_component.hpp"
+#include "../Transform/transform_component.hpp"
 
 //===================//
 //  DECLARATION

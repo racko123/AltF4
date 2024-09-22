@@ -2,6 +2,9 @@ Debug_obj
 TransformComponent
 300 100 50 50 0
 
+ColorComponent
+square 0.0 1.0 1.0 0.5
+
 Debug_obj
 TransformComponent
 500 100 30 30 0

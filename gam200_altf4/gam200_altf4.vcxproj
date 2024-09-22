@@ -168,7 +168,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Systems\Graphics\texture_loader.cpp" />
     <ClCompile Include="Engine\Systems\Components\component_manager.cpp" />
     <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp" />
-    <ClCompile Include="Engine\Systems\Objects\transform_component.cpp" />
+    <ClCompile Include="Engine\Systems\Transform\transform_component.cpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
     <ClCompile Include="Engine\Systems\Transform\transform_system.cpp" />
     <ClCompile Include="main.cpp" />

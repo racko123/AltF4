@@ -28,4 +28,10 @@ namespace Engine
 		std::istringstream iss{ data };
 		iss >> modelRef_ >> color_.x >> color_.y >> color_.z >> color_.w;
 	}
+
+
+	void ColorComponent::SetColor(float r, float g, float b, float a)
+	{
+		color_ = glm::vec4{ r, g, b, a };
+	}
 }

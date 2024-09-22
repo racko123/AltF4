@@ -305,7 +305,7 @@ static void StartGameLoop()
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
 	systemManager.RegisterSystem<Engine::TransformSystem>();
-	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
+	systemManager.RegisterSystem<Engine::GraphicsSystem>();
 
 
 	// Initialise All Systems
@@ -332,7 +332,7 @@ static void StartGameLoop()
 static void UpdateGameLoop()
 {
 
-	std::cout << gameObjectManager.GetComponent<Engine::TransformComponent>(child).position_.ToString() << std::endl;
+	//std::cout << gameObjectManager.GetComponent<Engine::TransformComponent>(child).position_.ToString() << std::endl;
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
