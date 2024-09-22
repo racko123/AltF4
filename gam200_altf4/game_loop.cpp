@@ -167,6 +167,9 @@ namespace
 	#pragma endregion
 }
 
+Engine::GameObject parent;
+Engine::GameObject child;
+
 static void StartGameLoop()
 {
 	// Register Systems Sequentially
@@ -174,8 +177,16 @@ static void StartGameLoop()
 	systemManager.RegisterSystem<Engine::TransformSystem>();
 	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
 
+
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
+
+	parent = gameObjectManager.CreateGameObject();
+	gameObjectManager.AddComponent<Engine::TransformComponent>(parent).position_ = Vector2D(100, 50);
+
+	child = gameObjectManager.CreateGameObject();
+	gameObjectManager.AddComponent<Engine::TransformComponent>(child).position_ = Vector2D(10, -10);
+	Engine::FollowParent(parent, gameObjectManager.GetComponent<Engine::TransformComponent>(child), Vector2D(50, 50));
 
 	// Load Level
 	DeserialiseExample();
@@ -186,6 +197,9 @@ static void StartGameLoop()
 
 static void UpdateGameLoop()
 {
+
+	std::cout << gameObjectManager.GetComponent<Engine::TransformComponent>(child).position_.ToString() << std::endl;
+
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 }

@@ -49,15 +49,15 @@ namespace Engine
 
 			// Terminates the transform system.
 			void Terminate() override;
-
-			// Sets the child transform to follow the parent with an offset.
-			// Note that this will overwrite any position changes in child while it is following
-			// its parent and you would need to set local position instead.
-			void FollowParent(size_t parent, TransformComponent& child, Vector2D offset);
-
-			// The child transform will stop following the parent.
-			void StopFollow(TransformComponent& child);
 	};
+
+	// Sets the child transform to follow the parent with an offset.
+	// Note that this will overwrite any position changes in child while it is following
+	// its parent and you would need to set local position instead.
+	void FollowParent(size_t parent, TransformComponent& child, Vector2D offset);
+
+	// The child transform will stop following the parent.
+	void StopFollow(TransformComponent& child);
 }
 
 #endif __TRANSFORM_SYSTEM__

@@ -42,7 +42,7 @@ void Engine::TransformSystem::Update()
 			if (pool.IsObjectActive(component.parent_) == true)
 			{
 				TransformComponent& parentComponent = pool.GetObjectReference(component.parent_);
-				component.position_ = parentComponent.position_ + component.position_;
+				component.position_ = parentComponent.position_ + component.localPosition_;
 			}
 		}
 	}
@@ -53,14 +53,14 @@ void Engine::TransformSystem::Terminate()
 
 }
 
-void Engine::TransformSystem::FollowParent(size_t parent, TransformComponent& child, Vector2D offset)
+void Engine::FollowParent(size_t parent, TransformComponent& child, Vector2D offset)
 {
 	child.followParent_ = true;
 	child.parent_ = parent;
 	child.localPosition_ = offset;
 }
 
-void Engine::TransformSystem::StopFollow(TransformComponent& child)
+void Engine::StopFollow(TransformComponent& child)
 {
 	child.followParent_ = false;
 }
