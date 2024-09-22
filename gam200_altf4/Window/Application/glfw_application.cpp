@@ -60,6 +60,9 @@ bool Window::GLFWApplication::Initialise(GLint width, GLint height, std::string 
 	// Make the target window the current context
 	glfwMakeContextCurrent(ptrWindow_);
 
+	// Updates width and height of window when resized
+	glfwSetFramebufferSizeCallback(ptrWindow_, FrameBufferSizeCallback);
+
 	// this is the default setting ...
 	glfwSetInputMode(ptrWindow_, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 
@@ -80,25 +83,6 @@ bool Window::GLFWApplication::Initialise(GLint width, GLint height, std::string 
 	}
 
 	return true;
-}
-
-void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)
-{
-	UNREFERENCED_PARAMETER(error);
-	UNREFERENCED_PARAMETER(desctiption);
-#ifdef _DEBUG
-	std::cerr << "GLFW error: " << desctiption << std::endl;
-#endif	
-}
-
-void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int width, int height)
-{
-	UNREFERENCED_PARAMETER(window);
-#ifdef _DEBUG
-	std::cerr << "Window Resized" << std::endl;
-#endif
-	width_ = width;
-	height_ = height;
 }
 
 void Window::GLFWApplication::UpdateTime(double fpsInterval)
@@ -132,7 +116,91 @@ void Window::GLFWApplication::UpdateTime(double fpsInterval)
 	}
 }
 
-const GLdouble Window::GLFWApplication::GetDeltaTime()
+void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)
 {
-	return deltaTime_;
+	UNREFERENCED_PARAMETER(error);
+	UNREFERENCED_PARAMETER(desctiption);
+
+#ifdef _DEBUG
+	std::cerr << "GLFW error: " << desctiption << std::endl;
+#endif	
+}
+
+void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int width, int height)
+{
+	UNREFERENCED_PARAMETER(window);
+
+#ifdef _DEBUG
+	std::cerr << "Window Resized" << std::endl;
+#endif
+
+	width_ = width;
+	height_ = height;
+}
+
+// TEMPORARY: To be moved to input system
+void Window::GLFWApplication::KeyboardCallback(GLFWwindow* window, int key, int scanCode, int action, int modifier)
+{
+	UNREFERENCED_PARAMETER(window);
+	UNREFERENCED_PARAMETER(key);
+	UNREFERENCED_PARAMETER(scanCode);
+	UNREFERENCED_PARAMETER(action);
+	UNREFERENCED_PARAMETER(modifier);
+
+#ifdef _DEBUG
+	if (action == GLFW_PRESS) std::cout << "Key currently being pressed" << std::endl;
+	else if (action == GLFW_REPEAT) std::cout << "Key currently being held" << std::endl;
+	else if (action == GLFW_RELEASE) std::cout << "Key is released" << std::endl;
+#endif
+}
+
+// TEMPORARY: To be moved to input system
+void Window::GLFWApplication::MouseButtonCallback(GLFWwindow* window, int mouseButton, int action, int modifier)
+{
+	UNREFERENCED_PARAMETER(window);
+	UNREFERENCED_PARAMETER(mouseButton);
+	UNREFERENCED_PARAMETER(action);
+	UNREFERENCED_PARAMETER(modifier);
+
+#ifdef _DEBUG
+	switch (mouseButton)
+	{
+	case GLFW_MOUSE_BUTTON_LEFT:
+		std::cout << "Left mouse button " << std::endl;
+		break;
+	case GLFW_MOUSE_BUTTON_RIGHT:
+		std::cout << "Right mouse button " << std::endl;
+		break;
+	}
+
+	switch (action)
+	{
+	case GLFW_PRESS:
+		std::cout << "currently being pressed" << std::endl;
+		break;
+	case GLFW_RELEASE:
+		std::cout << "is released" << std::endl;
+		break;
+	}
+#endif
+}
+
+// TEMPORARY: To be moved to input system
+void Window::GLFWApplication::MousePositionCallback(GLFWwindow* window, double xPosition, double yPosition)
+{
+	UNREFERENCED_PARAMETER(window);
+	UNREFERENCED_PARAMETER(xPosition);
+	UNREFERENCED_PARAMETER(yPosition);
+
+#ifdef _DEBUG
+	std::cerr << "Mouse Position: " << xPosition << ", " << yPosition << std::endl;
+#endif
+}
+
+// TEMPORARY: To be moved to input system
+void Window::GLFWApplication::SetupEventCallbacks()
+{
+	glfwSetKeyCallback(ptrWindow_, KeyboardCallback);
+	glfwSetMouseButtonCallback(ptrWindow_, MouseButtonCallback);
+	glfwSetCursorPosCallback(ptrWindow_, MousePositionCallback);
 }
