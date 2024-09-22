@@ -21,11 +21,8 @@
 // Include math library
 #include <cmath>
 
-// Include string library
-#include <string>
-
-// Include string stream library
-#include <sstream>
+// Include string output library
+#include <iostream>
 
 //===================//
 //  DECLARATIONS
@@ -35,7 +32,7 @@
 struct Vector2D
 {
 	//constructors
-	Vector2D() : x_(0.0f), y_(0.0f) {}					//default constructor
+	Vector2D() : x(0.0f), y(0.0f) {}					//default constructor
 	Vector2D(float inputX, float inputY);				//parameterised constructor
 
 	Vector2D& operator=(const Vector2D& rhs) = default;	//copy assignment operator
@@ -49,8 +46,8 @@ struct Vector2D
 
 	Vector2D operator -() const;						//unary negation
 
-	float x_;	//the x-coordinate of a vector
-	float y_;	//the y-coordinate of a vector
+	float x;	//the x-coordinate of a vector
+	float y;	//the y-coordinate of a vector
 };
 
 //binary operators

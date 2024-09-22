@@ -15,7 +15,7 @@
 //  HEADERS
 //===================//
 
-// Main header
+// Main headerstd::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector)
 #include "vector2d.hpp"
 
 //===================//
@@ -25,12 +25,12 @@
 //member functions
 //parameterised constructor
 Vector2D::Vector2D(float inputX, float inputY) :
-					x_{ inputX }, y_{ inputY } {}
+					x{ inputX }, y{ inputY } {}
 
 //This function prints the vector2D objects.
 std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector)
 {
-	outputStream << "(" << vector.x_ << "," << vector.y_ << ")";
+	outputStream << "(" << vector.x << "," << vector.y << ")";
 	return outputStream;
 }
 
@@ -39,39 +39,39 @@ std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector)
 //compound addition assignment
 Vector2D& Vector2D::operator += (const Vector2D& other)
 {
-	x_ += other.x_;
-	y_ += other.y_;
+	x += other.x;
+	y += other.y;
 	return *this;	//returns a reference to the current object
 }
 
 //compound subtraction assignment
 Vector2D& Vector2D::operator -= (const Vector2D& other)
 {
-	x_ -= other.x_;
-	y_ -= other.y_;
+	x -= other.x;
+	y -= other.y;
 	return *this;	//returns a reference to the current object
 }
 
 //compound scalar multiplication assignment
 Vector2D& Vector2D::operator *= (float scalar)
 {
-	x_ *= scalar;
-	y_ *= scalar;
+	x *= scalar;
+	y *= scalar;
 	return *this;	//returns a reference to the current object
 }
 
 //compound scalar division assignment
 Vector2D& Vector2D::operator /= (float scalar)
 {
-	x_ /= scalar;
-	y_ /= scalar;
+	x /= scalar;
+	y /= scalar;
 	return *this;	//returns a reference to the current object
 }
 
 //unary negation
 Vector2D Vector2D::operator -() const
 {
-	return Vector2D(-x_, -y_);
+	return Vector2D(-x, -y);
 }
 
 //non-member functions
@@ -131,13 +131,13 @@ void NormalizeVector(const Vector2D& inputVector, Vector2D& resultVector)
 //This function takes in the inputVector and returns its length.
 float ComputeLength(const Vector2D& inputVector)
 {
-	return sqrt(inputVector.x_ * inputVector.x_ + inputVector.y_ * inputVector.y_);
+	return sqrt(inputVector.x * inputVector.x + inputVector.y * inputVector.y);
 }
 
 //This function takes in the inputVector and returns its squared length.
 float ComputeSquareLength(const Vector2D& inputVector)
 {
-	return inputVector.x_ * inputVector.x_ + inputVector.y_ * inputVector.y_;
+	return inputVector.x * inputVector.x + inputVector.y * inputVector.y;
 }
 
 //This function takes in two 2D vectors and returns the distance between them.
@@ -157,11 +157,11 @@ float ComputeSquareDistance(const Vector2D& inputVector1, const Vector2D& inputV
 //This function computes the dot product of two 2D vectors.
 float ComputeDotProduct(const Vector2D& inputVector1, const Vector2D& inputVector2)
 {
-	return inputVector1.x_ * inputVector2.x_ + inputVector1.y_ * inputVector2.y_;
+	return inputVector1.x * inputVector2.x + inputVector1.y * inputVector2.y;
 }
 
 //This function computes the magnitude of the cross product of two 2D vectors.
 float ComputeCrossProductMagnitude(const Vector2D& inputVector1, const Vector2D& inputVector2)
 {
-	return inputVector1.x_ * inputVector2.y_ - inputVector2.x_ * inputVector1.y_;
+	return inputVector1.x * inputVector2.y - inputVector2.x * inputVector1.y;
 }
