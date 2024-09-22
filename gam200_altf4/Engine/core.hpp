@@ -45,4 +45,7 @@
 // Provides the class to the graphics system
 #include "Systems/Graphics/graphics_system.hpp"
 
+// Provides the class to the transform system
+#include "Systems/Transform/transform_system.hpp"
+
 #endif __CORE__

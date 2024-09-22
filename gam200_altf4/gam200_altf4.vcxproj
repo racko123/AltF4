@@ -170,6 +170,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp" />
     <ClCompile Include="Engine\Systems\Objects\transform_component.cpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
+    <ClCompile Include="Engine\Systems\Transform\transform_system.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Precompiled\Extensions\error_info.cpp" />
     <ClCompile Include="Precompiled\Math\matrix3x3.cpp" />
@@ -191,6 +192,8 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp" />
     <ClInclude Include="Engine\Systems\system.hpp" />
     <ClInclude Include="Engine\Systems\system_manager.hpp" />
+    <ClInclude Include="Engine\Systems\Transform\transform_component.hpp" />
+    <ClInclude Include="Engine\Systems\Transform\transform_system.hpp" />
     <ClInclude Include="game_loop.cpp" />
     <ClInclude Include="Precompiled\Extensions\error_info.hpp" />
     <ClInclude Include="Precompiled\Math\matrix3x3.hpp" />
