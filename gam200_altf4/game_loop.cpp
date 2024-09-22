@@ -171,6 +171,7 @@ static void StartGameLoop()
 {
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
+	systemManager.RegisterSystem<Engine::TransformSystem>();
 	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
 
 	// Initialise All Systems
