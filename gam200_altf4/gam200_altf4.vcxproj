@@ -169,8 +169,6 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_component.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_system.cpp" />
-    <ClCompile Include="Engine\Systems\Physics\rigid_body.cpp" />
-    <ClCompile Include="Engine\Systems\Physics\rigid_body.hpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Precompiled\Extensions\error_info.cpp" />

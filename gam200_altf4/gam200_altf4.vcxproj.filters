@@ -51,12 +51,6 @@
     <ClCompile Include="Engine\Systems\Graphics\texture_component.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\Physics\rigid_body.hpp">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Physics\rigid_body.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Precompiled\Math\matrix3x3.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

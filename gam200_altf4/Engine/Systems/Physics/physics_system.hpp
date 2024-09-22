@@ -43,11 +43,10 @@ namespace Engine
 			//update the entity's position every frame based on physics
 			void UpdatePhysicsComponent(TransformComponent& transform, PhysicsComponent& physics);
 
-			void SetDeltaTime(float deltaTime); //mutator
-			float GetDeltaTime() const;			//accessor
+			//applies a force to the object, resulting in an acceleration change
+			void ApplyForce(PhysicsComponent& physics, Vector2D force);
 
-		private:
-			float deltaTime_;
+			void ApplyFriction(PhysicsComponent& physics, float frictionCoefficient);
 	}; //end of class PhysicsSystem
 } //end of namespace Engine
 

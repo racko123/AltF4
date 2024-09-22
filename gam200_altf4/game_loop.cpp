@@ -5,6 +5,9 @@
 // includes
 #include "Engine/core.hpp"
 
+//test
+#include "Engine/Systems/Physics/physics_system.hpp"
+
 // variables
 namespace
 {
@@ -171,6 +174,7 @@ static void StartGameLoop()
 {
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<TestSystem>();
+	systemManager.RegisterSystem<Engine::PhysicsSystem>();
 	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
 
 	// Initialise All Systems
