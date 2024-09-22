@@ -61,8 +61,18 @@ namespace Engine
 
 		// Helper function to initialise texture model
 		void InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID);
-		// Helper function to initialose color model
+		// Helper function to initialise color model
 		void InitialiseColorModel();
+
+		// Initialise Square mesh. Note that Line mesh uses the same model. This is because glLineWidth()
+		// is deprecated in OpenGL 4.5. To get lines of thicker width, a square mesh is used.
+		// Use "line" and "square" to signal which type of mesh is intended to be used
+		void InitialiseColorSquare();
+		// Initialise Dot mesh
+		void InitialiseColorDot();
+		// Initialise Circle mesh
+		void InitialiseColorCircle();
+
 
 		// Initialise the shader program and store it in shaderProgramContainer
 		void InitialiseShaderProgram();

@@ -38,7 +38,7 @@ namespace Engine
 		Engine::LoadTexture();
 		InitialiseShaderProgram();
 		InitialiseModel();
-		SetBackgroundColor(1.0f, 1.0f, 1.0f, 1.0f);
+		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, 800, 600);
 	}
 
@@ -170,6 +170,15 @@ namespace Engine
 
 	void Engine::GraphicsSystem::InitialiseColorModel()
 	{
+		InitialiseColorSquare();
+		//InitialiseColorLine();
+		InitialiseColorDot();
+		InitialiseColorCircle();
+	}
+
+
+	void Engine::GraphicsSystem::InitialiseColorSquare()
+	{
 		// Vertex position attributes
 		std::array<glm::vec2, 4> positionVertex
 		{
@@ -230,7 +239,7 @@ namespace Engine
 		glNamedBufferStorage
 		(
 			ebo_hdl,
-			sizeof(GLushort)* model.drawElementCount_,
+			sizeof(GLushort) * model.drawElementCount_,
 			reinterpret_cast<GLvoid*>(indices.data()),
 			GL_DYNAMIC_STORAGE_BIT
 		);
@@ -239,7 +248,122 @@ namespace Engine
 		glBindVertexArray(0);
 
 		model.textureUnit_ = 0;
-		models_["color"] = model;
+		models_["square"] = model;
+		models_["line"] = model;
+	}
+
+
+	void Engine::GraphicsSystem::InitialiseColorDot()
+	{
+		// Vertex position attributes
+		std::array<glm::vec2, 1> positionVertex
+		{
+			glm::vec2(0.0f, 0.0f)
+		};
+
+		// Set up the VBO (vertex buffer object)
+		GLsizei positionDataOffset = 0;
+		GLsizei positionAttributeSize = sizeof(glm::vec2);
+		GLsizei positionDataSize = positionAttributeSize * static_cast<GLsizei>(positionVertex.size());
+
+		// VBO handle
+		GLuint vboHandle;
+		glCreateBuffers(1, &vboHandle);
+		// Create storage for VBO
+		glNamedBufferStorage
+		(
+			vboHandle,
+			positionDataSize,
+			nullptr,
+			GL_DYNAMIC_STORAGE_BIT
+		);
+
+		// Position data
+		glNamedBufferSubData
+		(
+			vboHandle,
+			positionDataOffset,
+			positionDataSize,
+			positionVertex.data()
+		);
+
+		// Set up the model model
+		Model model{};
+
+		// Set up the VAO and VBO
+		glCreateVertexArrays(1, &model.vaoID_);
+		glEnableVertexArrayAttrib(model.vaoID_, 0);
+		glVertexArrayVertexBuffer(model.vaoID_, 0, vboHandle, positionDataOffset, positionAttributeSize);
+		glVertexArrayAttribFormat(model.vaoID_, 0, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(model.vaoID_, 0, 0);
+		glBindVertexArray(0);
+
+		// Set the data member of model
+		model.primitiveType_ = GL_POINTS;
+		model.drawElementCount_ = static_cast<GLuint>(positionVertex.size());           // number of vertices
+		model.primitiveCount = model.drawElementCount_;									// number of primitives
+
+		models_["dot"] = model;
+	}
+
+
+	void Engine::GraphicsSystem::InitialiseColorCircle()
+	{
+		int slices = 50;
+		std::vector<glm::vec2> positionVertex;
+		positionVertex.reserve(slices + 2);
+		positionVertex.emplace_back(0.0f, 0.0f);
+		for (int i{}; i < slices; ++i) 
+		{
+			float radianAngle = i * 2.0f * glm::pi<float>() / slices;
+			// 0.5f * cos(angle) as we are using radius = 0.5f, to make the circle a unit circle with diameter 1
+			positionVertex.emplace_back(glm::vec2{ 0.5f * cos(radianAngle), 0.5f * sin(radianAngle) });
+		}
+		positionVertex.emplace_back(positionVertex[1]);
+
+		// Set up the VBO (vertex buffer object)
+		GLsizei positionDataOffset = 0;
+		GLsizei positionAttributeSize = sizeof(glm::vec2);
+		GLsizei positionDataSize = positionAttributeSize * static_cast<GLsizei>(positionVertex.size());
+
+		// VBO handle
+		GLuint vboHandle;
+		glCreateBuffers(1, &vboHandle);
+		// Create storage for VBO
+		glNamedBufferStorage
+		(
+			vboHandle,
+			positionDataSize,
+			nullptr,
+			GL_DYNAMIC_STORAGE_BIT
+		);
+
+		// Position data
+		glNamedBufferSubData
+		(
+			vboHandle,
+			positionDataOffset,
+			positionDataSize,
+			positionVertex.data()
+		);
+
+		// Set up the model model
+		Model model{};
+
+		// Set up the VAO and VBO
+		glCreateVertexArrays(1, &model.vaoID_);
+		glEnableVertexArrayAttrib(model.vaoID_, 0);
+		glVertexArrayVertexBuffer(model.vaoID_, 0, vboHandle, positionDataOffset, positionAttributeSize);
+		glVertexArrayAttribFormat(model.vaoID_, 0, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(model.vaoID_, 0, 0);
+		glBindVertexArray(0);
+
+		// Set the data member of model
+		model.primitiveType_ = GL_TRIANGLE_FAN;
+		model.drawElementCount_ = static_cast<GLuint>(positionVertex.size());           // number of vertices
+		model.primitiveCount = slices;													// number of primitives
+
+		models_["circle"] = model;
 	}
 
 
@@ -284,7 +408,7 @@ namespace Engine
 	void Engine::GraphicsSystem::UpdateTextureComponent(Engine::TextureComponent& textureComponent, Engine::TransformComponent& transformComponent)
 	{
 
-		glm::mat3 mdl_to_ndc_xform = CalculateTransformationMatrix(transformComponent);
+		glm::mat3 modelToDisplayTransform = CalculateTransformationMatrix(transformComponent);
 
 		Shader& componentShader = shaderProgramContainer_[textureComponent.GetShaderRef()];
 		componentShader.UseShaderProgram();
@@ -300,7 +424,7 @@ namespace Engine
 				uniformVariableLocation, 
 				1, 
 				GL_FALSE, 
-				glm::value_ptr(mdl_to_ndc_xform)
+				glm::value_ptr(modelToDisplayTransform)
 			);
 		}
 		else 
@@ -312,12 +436,17 @@ namespace Engine
 		// For transparency of image 
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		// Set uniform value
 		componentShader.SetShaderUniform("uTex2d", static_cast<GLint>(componentModel.textureUnit_));
+		
+		// Set texture and render
 		glActiveTexture(GL_TEXTURE0 + componentModel.textureUnit_);
 		glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
-		glDisable(GL_BLEND);
 
+		// Clean up
+		glDisable(GL_BLEND);
 		glBindVertexArray(0);
 		glUseProgram(0);
 	}
@@ -325,7 +454,7 @@ namespace Engine
 
 	void Engine::GraphicsSystem::UpdateColorComponent(Engine::ColorComponent& colorComponent, Engine::TransformComponent& transformComponent)
 	{
-		glm::mat3 mdl_to_ndc_xform = CalculateTransformationMatrix(transformComponent);
+		glm::mat3 modelToDisplayTransform = CalculateTransformationMatrix(transformComponent);
 
 		Shader& componentShader = shaderProgramContainer_[colorComponent.GetShaderRef()];
 		componentShader.UseShaderProgram();
@@ -341,7 +470,7 @@ namespace Engine
 				uniformVariableLocation,
 				1,
 				GL_FALSE,
-				glm::value_ptr(mdl_to_ndc_xform)
+				glm::value_ptr(modelToDisplayTransform)
 			);
 		}
 		else
@@ -353,10 +482,23 @@ namespace Engine
 		glEnable(GL_BLEND);
 		// Set blend function for transparency (standard alpha blending)
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
 		componentShader.SetShaderUniform("uColor", colorComponent.GetColor());
-		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
+		switch (componentModel.primitiveType_)
+		{
+		case GL_POINTS:
+			glPointSize(5.f);
+			glDrawArrays(componentModel.primitiveType_, 0, componentModel.drawElementCount_);
+			glPointSize(1.f);	
+			break;
 
+		case GL_TRIANGLE_FAN:
+			glDrawArrays(componentModel.primitiveType_, 0, componentModel.drawElementCount_);
+			break;
+			
+		case GL_TRIANGLE_STRIP:
+			glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
+			break;
+		}
 		glDisable(GL_BLEND);
 		glBindVertexArray(0);
 		glUseProgram(0);
@@ -373,27 +515,28 @@ namespace Engine
 			modelPosition.x - (800 / 2.0f),
 			(600 / 2.0f) - modelPosition.y
 		);
+
 		// Get scale
 		glm::vec2 scale = { transformComponent.GetScale().GetX(), transformComponent.GetScale().GetY() };
 		// Get rotation
 		float rotation = transformComponent.GetRotation();
 
 		// Model matrix
-		glm::mat4 model_matrix(1.0f);
+		glm::mat4 modelMatrix(1.0f);
 
 		// Translation
-		glm::vec3 translate_matrix{ worldPosition.x, worldPosition.y, 0.0f };
+		glm::vec3 translateMatrix{ worldPosition.x, worldPosition.y, 0.0f };
 
 		// Scaling
-		glm::vec3 scale_matrix{ scale.x , scale.y, 1.0f };
+		glm::vec3 scaleMatrix{ scale.x , scale.y, 1.0f };
 
 		// Rotation
-		GLfloat rotation_angle = rotation;
+		GLfloat rotationAngle = rotation;
 
 		// Apply transformations
-		model_matrix = glm::translate(model_matrix, translate_matrix); // Translation
-		model_matrix = glm::rotate(model_matrix, glm::radians(rotation_angle), glm::vec3(0.0f, 0.0f, 1.0f)); // Rotation (0 degrees)
-		model_matrix = glm::scale(model_matrix, scale_matrix); // Scaling
+		modelMatrix = glm::translate(modelMatrix, translateMatrix); // Translation
+		modelMatrix = glm::rotate(modelMatrix, glm::radians(rotationAngle), glm::vec3(0.0f, 0.0f, 1.0f)); // Rotation (0 degrees)
+		modelMatrix = glm::scale(modelMatrix, scaleMatrix); // Scaling
 
 		// Set up world to NDC matrix
 		glm::mat4 world_to_NDC_matrix(1.0f);
@@ -402,17 +545,17 @@ namespace Engine
 
 		// Combine transformations (model to NDC)
 		glm::mat4 model_to_NDC_matrix(1.0f);
-		model_to_NDC_matrix = world_to_NDC_matrix * model_matrix;
+		model_to_NDC_matrix = world_to_NDC_matrix * modelMatrix;
 
 		// Convert to 3x3 matrix for further operations (for 2D transformations)
-		glm::mat3 mdl_to_ndc_xform = glm::mat3
+		glm::mat3 modelToDisplayTransform = glm::mat3
 		(
 			model_to_NDC_matrix[0][0], model_to_NDC_matrix[1][0], 0,
 			model_to_NDC_matrix[0][1], model_to_NDC_matrix[1][1], 0,
 			model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f
 		);
 
-		return mdl_to_ndc_xform;
+		return modelToDisplayTransform;
 	}
 
 }

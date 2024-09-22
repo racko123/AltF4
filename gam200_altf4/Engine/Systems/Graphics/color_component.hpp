@@ -33,7 +33,7 @@ namespace Engine
 		// Interface
 		//===================//
 		// Default constructor thaat initialize the model and shader ref to color
-		ColorComponent() : modelRef_("color"), shaderRef_("color") {}
+		ColorComponent() : modelRef_(), shaderRef_("color") {}
 
 		// Serialize the data
 		std::string Serialize() override { return ""; }

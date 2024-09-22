@@ -198,11 +198,43 @@ namespace
 		prefabFile.close();
 	}
 
-	void DeserialiseColor()
+	void DeserialiseColorLine()
 	{
 		// Load Prefabs
 		std::string prefabDirectory{ "Assets/Prefabs/" };
-		std::string prefabName{ "TestColor" };
+		std::string prefabName{ "TestColorLine" };
+		std::string prefabFileExtension{ ".txt" };
+
+		std::ifstream prefabFile{ prefabDirectory + prefabName + prefabFileExtension };
+
+		if (prefabFile.is_open() == false)
+		{
+			THROW_ERROR("Failed to load TestObj prefab.");
+		}
+
+		std::string line;
+		std::getline(prefabFile, line);
+		std::string objectName = line;
+		Engine::GameObject prefab = gameObjectManager.CreateGameObject();
+		while (std::getline(prefabFile, line))
+		{
+			if (componentManager.IsComponentRegistered(line) == true)
+			{
+				std::string componentName{ line };
+				std::getline(prefabFile, line);
+				componentManager.DeserialiseComponent(prefab, componentName, line);
+			}
+		}
+
+		gameObjectManager.RegisterPrefab(objectName, prefab);
+
+		prefabFile.close();
+	}
+	void DeserialiseColorDot()
+	{
+		// Load Prefabs
+		std::string prefabDirectory{ "Assets/Prefabs/" };
+		std::string prefabName{ "TestColorDot" };
 		std::string prefabFileExtension{ ".txt" };
 
 		std::ifstream prefabFile{ prefabDirectory + prefabName + prefabFileExtension };
@@ -276,6 +308,8 @@ static void StartGameLoop()
 
 	// Load Level
 	//DeserialiseExample();
+	DeserialiseColorLine();
+	DeserialiseColorDot();
 	DeserialiseGraphicsColor();
 	TestLoadLevel();
 
