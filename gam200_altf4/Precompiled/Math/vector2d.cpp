@@ -6,6 +6,7 @@
 \author     Ang Zi Hui (a.zihui@digipen.edu)
 \brief      This file includes function definitions for 2d vector calculations.
 \log        08/09/24 - Created file
+\			22/09/24 - Modified from class to struct
 */
 //========================================================================================//
 
@@ -26,12 +27,11 @@
 Vector2D::Vector2D(float inputX, float inputY) :
 					x_{ inputX }, y_{ inputY } {}
 
-//This function converts vector2d to string
-std::string Vector2D::ToString() const
+//This function prints the vector2D objects.
+std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector)
 {
-	std::ostringstream vector2dstring;	//formats the Vector2D to become a string
-	vector2dstring << "Vector2D(" << x_ << ", " << y_ << ")";
-	return vector2dstring.str();
+	outputStream << "(" << vector.x_ << "," << vector.y_ << ")";
+	return outputStream;
 }
 
 //assignment operators
@@ -131,13 +131,13 @@ void NormalizeVector(const Vector2D& inputVector, Vector2D& resultVector)
 //This function takes in the inputVector and returns its length.
 float ComputeLength(const Vector2D& inputVector)
 {
-	return sqrt(inputVector.GetX() * inputVector.GetX() + inputVector.GetY() * inputVector.GetY());
+	return sqrt(inputVector.x_ * inputVector.x_ + inputVector.y_ * inputVector.y_);
 }
 
 //This function takes in the inputVector and returns its squared length.
 float ComputeSquareLength(const Vector2D& inputVector)
 {
-	return inputVector.GetX() * inputVector.GetX() + inputVector.GetY() * inputVector.GetY();
+	return inputVector.x_ * inputVector.x_ + inputVector.y_ * inputVector.y_;
 }
 
 //This function takes in two 2D vectors and returns the distance between them.
@@ -157,11 +157,11 @@ float ComputeSquareDistance(const Vector2D& inputVector1, const Vector2D& inputV
 //This function computes the dot product of two 2D vectors.
 float ComputeDotProduct(const Vector2D& inputVector1, const Vector2D& inputVector2)
 {
-	return inputVector1.GetX() * inputVector2.GetX() + inputVector1.GetY() * inputVector2.GetY();
+	return inputVector1.x_ * inputVector2.x_ + inputVector1.y_ * inputVector2.y_;
 }
 
 //This function computes the magnitude of the cross product of two 2D vectors.
 float ComputeCrossProductMagnitude(const Vector2D& inputVector1, const Vector2D& inputVector2)
 {
-	return inputVector1.GetX() * inputVector2.GetY() - inputVector2.GetX() * inputVector1.GetY();
+	return inputVector1.x_ * inputVector2.y_ - inputVector2.x_ * inputVector1.y_;
 }
