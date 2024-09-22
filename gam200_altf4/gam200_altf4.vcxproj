@@ -172,6 +172,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClCompile Include="Precompiled\Extensions\error_info.cpp" />
     <ClCompile Include="Precompiled\Math\matrix3x3.cpp" />
     <ClCompile Include="Precompiled\Math\vector2d.cpp" />
+    <ClCompile Include="Window\Application\glfw_application.cpp" />
     <ClCompile Include="Window\Console\console.cpp" />
     <ClCompile Include="Window\Memory\memory_leak_detector.cpp" />
     <ClCompile Include="Window\Application\window_application.cpp" />
@@ -195,6 +196,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClInclude Include="Precompiled\pch.hpp" />
     <ClInclude Include="Precompiled\Patterns\pool.hpp" />
     <ClInclude Include="Precompiled\Patterns\singleton.hpp" />
+    <ClInclude Include="Window\Application\glfw_application.hpp" />
     <ClInclude Include="Window\Console\console.hpp" />
     <ClInclude Include="Window\Memory\memory_leak_detector.hpp" />
     <ClInclude Include="Window\Application\window_application.hpp" />
