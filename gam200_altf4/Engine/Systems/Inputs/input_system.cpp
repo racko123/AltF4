@@ -45,30 +45,50 @@ namespace Engine
 
 	void InputSystem::KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
 	{
+		UNREFERENCED_PARAMETER(window);
+		UNREFERENCED_PARAMETER(key);
+		UNREFERENCED_PARAMETER(scancode);
+		UNREFERENCED_PARAMETER(action);
+		UNREFERENCED_PARAMETER(mods);
 	}
 
 	void InputSystem::MouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
 	{
+		UNREFERENCED_PARAMETER(window);
+		UNREFERENCED_PARAMETER(button);
+		UNREFERENCED_PARAMETER(action);
+		UNREFERENCED_PARAMETER(mods);
 	}
 
 	void InputSystem::MousePosCallback(GLFWwindow* window, double xpos, double ypos)
 	{
+		UNREFERENCED_PARAMETER(window);
+		UNREFERENCED_PARAMETER(xpos);
+		UNREFERENCED_PARAMETER(ypos);
 	}
 
 	void InputSystem::setIsKeyPressed(int key, bool isPressed)
 	{
+		UNREFERENCED_PARAMETER(key);
+		UNREFERENCED_PARAMETER(isPressed);
 	}
 
 	void InputSystem::setIsMouseButtonPressed(int button, bool isPressed)
 	{
+		UNREFERENCED_PARAMETER(button);
+		UNREFERENCED_PARAMETER(isPressed);
 	}
 
 	bool InputSystem::getIsKeyPressed(int key)
 	{
+		UNREFERENCED_PARAMETER(key);
+		return false;
 	}
 
 	bool InputSystem::getIsMouseButtonPressed(int button)
 	{
+		UNREFERENCED_PARAMETER(button);
+		return false;
 	}
 
 }
