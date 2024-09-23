@@ -86,6 +86,11 @@ namespace Engine
                 {
                     DetectedCollision(objectA_, objectB_, timeOfCollision_);
                 }
+                else 
+                {
+                    collisionA_.SetTriggered(false);
+                    collisionB_.SetTriggered(false);
+                }
             }
         }
     }

@@ -258,11 +258,15 @@ static void UpdateGameLoop()
 		auto& transform1_ = gameObjectManager.GetComponent<Engine::TransformComponent>(testObjectA_);
 		auto& transform2_ = gameObjectManager.GetComponent<Engine::TransformComponent>(testObjectB_);
 
+		std::cout << "Frame " << frameCount_ << ":" << std::endl;
+
 		std::cout << "Object A Position: " << transform1_.position_
-			      << "| Collision Triggered: " << collision1_.IsTriggered() << std::endl;
+				  << "| Collision Triggered: " << collision1_.IsTriggered() << std::endl;
 
 		std::cout << "Object B Position: " << transform2_.position_
 			      << "| Collision Triggered: " << collision2_.IsTriggered() << std::endl;
+
+		std::cout << std::endl;
 	}
 
 	// Update All Systems
