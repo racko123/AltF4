@@ -176,6 +176,7 @@ static void StartGameLoop()
 	systemManager.RegisterSystem<TestSystem>();
 	systemManager.RegisterSystem<Engine::TransformSystem>();
 	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
+	systemManager.RegisterSystem<Engine::InputSystem>();
 
 
 	// Initialise All Systems
@@ -197,8 +198,8 @@ static void StartGameLoop()
 
 static void UpdateGameLoop()
 {
-
-	std::cout << gameObjectManager.GetComponent<Engine::TransformComponent>(child).position_.ToString() << std::endl;
+	// TEMP TO STOP THE VECTORS FROM SPAMMING
+	/*std::cout << gameObjectManager.GetComponent<Engine::TransformComponent>(child).position_.ToString() << std::endl;*/
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
