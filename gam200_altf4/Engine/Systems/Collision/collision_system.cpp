@@ -95,6 +95,8 @@ namespace Engine
 
     void CollisionSystem::DetectedCollision(size_t objectA, size_t objectB, float timeOfCollision)
     {
+        UNREFERENCED_PARAMETER(timeOfCollision);
+
         // references to collision components of the colliding objects
         CollisionComponent& collisionA_ = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>().GetObjectReference(objectA);
         CollisionComponent& collisionB_ = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>().GetObjectReference(objectB);

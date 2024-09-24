@@ -16,7 +16,7 @@
 #define __CORE__
 
 //===================//
-//	HEADERS
+//	WINDOWS API
 //===================//
 
 // Provides the class to create a console for debug logging
@@ -28,24 +28,36 @@
 // Provides the class to create a basic windows application
 #include "../Window/Application/window_application.hpp"
 
+//===================//
+//	MANAGERS
+//===================//
+
 // Provides the class to manage game components
 #include "Components/component_manager.hpp"
 
 // Provides the class to manage systems
-// NOTE: System Manager already includes Component Manager for referencing data.
 #include "Systems/system_manager.hpp"
 
 // Provides the class to manage game objects
-// NOTE:  Game Object Manager already includes Component Manager for referencing data.
 #include "Objects/game_object_manager.hpp"
 
-// Provides t++he function to load texture files
+// Provides the function to load texture files
 #include "Systems/Graphics/texture_loader.hpp"
+
+//===================//
+//	SYSTEMS
+//===================//
 
 // Provides the class to the graphics system
 #include "Systems/Graphics/graphics_system.hpp"
 
 // Provides the class to the transform system
 #include "Systems/Transform/transform_system.hpp"
+
+// Provides the class to the collision system
+#include "Systems/Collision/collision_system.hpp"
+
+// Provides the class to the physics system
+#include "Systems/Physics/physics_system.hpp"
 
 #endif __CORE__
