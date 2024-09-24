@@ -19,7 +19,7 @@
 //===================//
 
 // Pre-compiled header for standard libraries
-#include "../../../Precompiled/pch.hpp"
+#include "../../Precompiled/pch.hpp"
 
 // Reference to the component manager
 #include "../Components/component_manager.hpp"

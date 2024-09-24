@@ -21,8 +21,8 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Reference to the component manager
-#include "Components/component_manager.hpp"
+// Includes for services system can access
+#include "system_services.hpp"
 
 //===================//
 //  DECLARATION
@@ -40,12 +40,17 @@ namespace Engine
 	};
 
 	// A base class with a common interface for all systems in the engine
+	// A derived system class must define Initialise(), Update(), Terminate() and
+	// either forward construction of system via using System::System or explicitely
+	// define a constructor that passes SystemService& as the only variable.
 	class System
 	{
+		// System Manager has full access to this class
+		friend class SystemManager;
+
 		public:
 			// Parameterised constructor for system class
-			System(std::string const& name, ComponentManager& componentManager) 
-				: name_(name), componentManager_(componentManager), typeIndex_(std::type_index(typeid(*this))) {}
+			System(SystemService& services);
 
 			// Virtual destructor to ensure derived classes are properly cleaned up
 			virtual ~System() = default;
@@ -59,34 +64,14 @@ namespace Engine
 			// Pure virtual function for system termination and clean up
 			virtual void Terminate() = 0;
 
-			// Virtual function to receive messages from other systems
-			virtual void ReceiveSystemMessage(SystemMessageIdentifier messageId)
-			{
-				switch (messageId)
-				{
-					case SystemMessageIdentifier::Initialise:
-						Initialise();
-						break;
+			// Function to receive messages from other systems
+			void ReceiveSystemMessage(SystemMessageIdentifier messageId);
 
-					case SystemMessageIdentifier::Update:
-						Update();
-						break;
-
-					case SystemMessageIdentifier::Terminate:
-						Terminate();
-						break;
-
-					case SystemMessageIdentifier::PrintName:
-						std::cout << "System: " << GetName() << std::endl;
-						break;
-				}
-			}
+			// Returns the name of the system
+			std::string const& GetName() const { return name_; }
 
 			// Returns the unique type index for the system
 			std::type_index const& GetTypeIndex() const { return typeIndex_; }
-
-			// Returns the name of the system
-			std::string GetName() const { return name_; }
 
 			// Deleted copy contructor for the system class.
 			System(System const&) = delete;
@@ -95,14 +80,18 @@ namespace Engine
 			System& operator=(System const&) = delete;
 
 		protected:
-			// Reference to the component manager.
-			ComponentManager& componentManager_;
-
 			// Name of the system
-			std::string const name_;
+			std::string name_;
+
+			// Reference to the service wrapper class
+			SystemService& services_;
 
 			// Type index of the system.
-			std::type_index typeIndex_;			
+			std::type_index typeIndex_;
+
+		private:
+			// Sets the name of the system
+			void SetName(std::string const& name) { name_ = name; }
 	};
 }
 

@@ -33,10 +33,10 @@
     <ClCompile Include="Engine\Systems\system_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\Components\component_manager.cpp">
+    <ClCompile Include="Engine\Components\component_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\Objects\game_object_manager.cpp">
+    <ClCompile Include="Engine\Objects\game_object_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Systems\Graphics\texture_loader.cpp">
@@ -51,28 +51,19 @@
     <ClCompile Include="Engine\Systems\Graphics\texture_component.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Systems\Transform\transform_system.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Precompiled\Math\matrix3x3.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Precompiled\Math\vector2d.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\Physics\physics_system.cpp">
+    <ClCompile Include="Engine\Events\event_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\Physics\physics_component.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Transform\transform_system.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Collision\collision.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Collision\collision_component.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Collision\collision_system.cpp">
+    <ClCompile Include="Engine\Systems\system.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -110,13 +101,13 @@
     <ClInclude Include="Engine\Systems\system_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Components\component_manager.hpp">
+    <ClInclude Include="Engine\Components\component_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Components\component.hpp">
+    <ClInclude Include="Engine\Components\component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp">
+    <ClInclude Include="Engine\Objects\game_object_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Systems\Graphics\texture_loader.hpp">
@@ -134,31 +125,22 @@
     <ClInclude Include="Engine\Systems\Objects\transform_component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Precompiled\Math\matrix3x3.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Precompiled\Math\vector2d.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Physics\physics_component.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Physics\physics_system.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Engine\Systems\Transform\transform_component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Systems\Transform\transform_system.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Collision\collision.hpp">
+    <ClInclude Include="Precompiled\Math\matrix3x3.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Collision\collision_component.hpp">
+    <ClInclude Include="Precompiled\Math\vector2d.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\Collision\collision_system.hpp">
+    <ClInclude Include="Engine\Events\event_manager.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\system_services.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

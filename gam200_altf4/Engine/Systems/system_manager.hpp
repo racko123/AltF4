@@ -36,11 +36,11 @@ namespace Engine
 		public:
 			// Parameterised constructor for system manager to hold a reference to
 			// the component manager.
-			SystemManager(ComponentManager& componentManager);
+			SystemManager(SystemService& services);
 
 			// Registers a new system via its type index.
 			template<typename T>
-			void RegisterSystem();
+			void RegisterSystem(std::string systemName);
 
 			// Sends an indexed meesage to all systems.
 			void SendSystemMessageToAll(SystemMessageIdentifier messageId);
@@ -56,8 +56,8 @@ namespace Engine
 			void Clear();
 
 		private:
-			// Reference to the component manager.
-			ComponentManager& componentManager_;
+			// Wrapper class reference to all the system services
+			SystemService& services_;
 
 			// Stores registered systems mapped by their type index.
 			std::vector<std::pair<std::type_index, std::unique_ptr<System>>> systems_;
@@ -72,7 +72,7 @@ namespace Engine
 //===================//
 
 template<typename T>
-void Engine::SystemManager::RegisterSystem()
+void Engine::SystemManager::RegisterSystem(std::string systemName)
 {
 	static_assert(std::is_base_of<System, T>::value, "T must be derived from System");
 
@@ -86,8 +86,8 @@ void Engine::SystemManager::RegisterSystem()
 		}
 	}
 	
-	systems_.emplace_back(typeIndex, std::make_unique<T>(componentManager_));
-	systemNameToTypeMap_.emplace(systems_.back().second.get()->GetName(), typeIndex);
+	systems_.emplace_back(typeIndex, std::make_unique<T>(services_));
+	systemNameToTypeMap_.emplace(systemName, typeIndex);
 }
 
 template<typename T>

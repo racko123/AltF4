@@ -20,7 +20,7 @@
 //===================//
 
 // Pre-compiled header for standard libraries
-#include "../../../Precompiled/pch.hpp"
+#include "../../Precompiled/pch.hpp"
 
 // Provides the common interface for all components
 #include "component.hpp"
