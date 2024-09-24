@@ -149,12 +149,6 @@ void TestCollision()
 static void StartGameLoop()
 {
 	// Register Systems Sequentially
-	systemManager.RegisterSystem<TestSystem>();
-	systemManager.RegisterSystem<Engine::PhysicsSystem>();
-	systemManager.RegisterSystem<Engine::TransformSystem>();
-	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
-	systemManager.RegisterSystem<Engine::CollisionSystem>();
-
 	systemManager.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	
 	// Initialise All Systems

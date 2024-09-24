@@ -60,6 +60,10 @@
     <ClCompile Include="Precompiled\Math\vector2d.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Systems\Physics\physics_system.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Systems\Physics\physics_component.cpp">
     <ClCompile Include="Engine\Events\event_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -137,6 +141,10 @@
     <ClInclude Include="Precompiled\Math\vector2d.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Systems\Physics\physics_component.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\Physics\physics_system.hpp">
     <ClInclude Include="Engine\Events\event_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
