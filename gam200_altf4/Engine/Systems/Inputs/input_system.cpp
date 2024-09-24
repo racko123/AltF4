@@ -21,38 +21,58 @@ namespace Engine
 	InputSystem::InputSystem(Engine::ComponentManager& cm)
 		: Engine::System("InputSystem", cm) {}
 
+	//InputSystem::InputSystem(EventSystem& eventSystem){}
+
 	void InputSystem::Initialise()
 	{
-		//register Input component
-		componentManager_.RegisterComponent<InputComponent>("InputComponent");
+		// Initializes the map with all default 
+		// GLFW keys and sets to false
+		for (int key = GLFW_KEY_SPACE;
+			key <= GLFW_KEY_LAST;
+			++key)
+		{
+			keyStateList[key] = false;
+		}
+
+		// Initializes the map with all default
+		// GLFW mouse buttons and sets to false
+		for (int mouseButton = GLFW_MOUSE_BUTTON_1;
+			mouseButton <= GLFW_MOUSE_BUTTON_MIDDLE;
+			++mouseButton)
+		{
+			mouseButtonStateList[mouseButton] = false;
+		}
 	}
 
 	void InputSystem::Update()
 	{
-		//retrieve object pool for input
-		ObjectPool<InputComponent>& inputPool = componentManager_.GetComponentPool<InputComponent>();
-		for (size_t index : inputPool.GetAllActiveObjectIndexes())
-		{
-			InputComponent& InputComponent = inputPool.GetObjectReference(index);
-
-			// Updates values
-			// Note ask kori or someone if glfwSetKeyCallbacks are supposed to be here or glfw_app
-			//also where event callback is meant to be placed
-		}
+		glfwSetKeyCallback(Window::GLFWApplication::ptrWindow_, KeyCallback);
 	}
 
-	void InputSystem::Terminate() {}
+	void InputSystem::Terminate()
+	{
+		keyStateList.clear();
+		mouseButtonStateList.clear();
+	}
 
-	void InputSystem::KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
+	void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
 	{
 		UNREFERENCED_PARAMETER(window);
-		UNREFERENCED_PARAMETER(key);
 		UNREFERENCED_PARAMETER(scancode);
-		UNREFERENCED_PARAMETER(action);
 		UNREFERENCED_PARAMETER(mods);
+
+		if (action == GLFW_PRESS)
+		{
+			/*InputSystem::SetKeyState(key, true);*/
+		}
+		else if (action == GLFW_RELEASE)
+		{
+			/*InputSystem::SetKeyState(key, false);*/
+		}
+
 	}
 
-	void InputSystem::MouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
+	void MouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
 	{
 		UNREFERENCED_PARAMETER(window);
 		UNREFERENCED_PARAMETER(button);
@@ -60,35 +80,16 @@ namespace Engine
 		UNREFERENCED_PARAMETER(mods);
 	}
 
-	void InputSystem::MousePosCallback(GLFWwindow* window, double xpos, double ypos)
+	void MousePosCallback(GLFWwindow* window, double xpos, double ypos)
 	{
 		UNREFERENCED_PARAMETER(window);
 		UNREFERENCED_PARAMETER(xpos);
 		UNREFERENCED_PARAMETER(ypos);
 	}
 
-	void InputSystem::setIsKeyPressed(int key, bool isPressed)
+	void InputSystem::SetKeyState(int key, bool state)
 	{
-		UNREFERENCED_PARAMETER(key);
-		UNREFERENCED_PARAMETER(isPressed);
-	}
-
-	void InputSystem::setIsMouseButtonPressed(int button, bool isPressed)
-	{
-		UNREFERENCED_PARAMETER(button);
-		UNREFERENCED_PARAMETER(isPressed);
-	}
-
-	bool InputSystem::getIsKeyPressed(int key)
-	{
-		UNREFERENCED_PARAMETER(key);
-		return false;
-	}
-
-	bool InputSystem::getIsMouseButtonPressed(int button)
-	{
-		UNREFERENCED_PARAMETER(button);
-		return false;
+		/*keyStateList[key] = state;*/
 	}
 
 }

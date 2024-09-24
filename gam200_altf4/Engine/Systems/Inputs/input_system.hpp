@@ -26,9 +26,6 @@
 // For GLFW window
 #include "../../Window/Application/glfw_application.hpp"
 
-
-#include "input_component.hpp"
-
 //===================//
 //  DECLARATIONS
 //===================//
@@ -40,26 +37,40 @@ namespace Engine
 
 	public:
 		InputSystem(Engine::ComponentManager& cm);
+		//InputSystem(EventSystem& eventSystem);
 
 		//pure virtual functions must be overidden in derived classes
 		void Initialise() override;
 		void Update() override;
 		void Terminate() override;
 
-		// Callback functions receive data from the glfwSet****Callback and perform logic
-		static void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
-		static void MouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
-		static void MousePosCallback(GLFWwindow* window, double xpos, double ypos);
+		bool CheckKeyPressed(int key) { return keyStateList[key]; };
+		bool CheckMouseButtonPressed(int button) { return mouseButtonStateList[button]; };
 
-		// Set the pressed state of the mouse and key
-		static void setIsKeyPressed(int key, bool isPressed);
-		static void setIsMouseButtonPressed(int button, bool isPressed);
+		void SetKeyState(int key, bool state);
 
-		// Gets the pressed state of the mouse and key
-		bool getIsKeyPressed(int key);
-		bool getIsMouseButtonPressed(int button);
+	protected:
+
+		// Map of keys and their pressed states
+		// For a list of keys https://www.glfw.org/docs/3.3/group__keys.html#gabf48fcc3afbe69349df432b470c96ef2
+		std::unordered_map<int, bool> keyStateList;
+
+		// Map of mouse buttons and their pressed states
+		// For a list of mouse buttons https://www.glfw.org/docs/3.3/group__buttons.html#ga3e2f2cf3c4942df73cc094247d275e74
+		std::unordered_map<int, bool> mouseButtonStateList;
+
+		// Vector2D containing the mouse Xpos and Ypos values
+		Vector2D mousePos;
+
+		// Maybe implement to disable inputs
+		/*bool isEnabled;*/
 
 	};//end of class InputSystem
+
+	// Callback functions receive data from the glfwSet****Callback and perform logic
+	void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
+	void MouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
+	void MousePosCallback(GLFWwindow* window, double xpos, double ypos);
 
 }//end of namespace Engine
 #endif __INPUT_SYSTEM__
