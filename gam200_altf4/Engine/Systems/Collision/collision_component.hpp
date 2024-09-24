@@ -21,7 +21,7 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-#include "../Components/component.hpp"
+#include "../../Components/component.hpp"
 #include "../Transform/transform_component.hpp"
 #include "collision.hpp"
     

@@ -33,14 +33,19 @@
 
 namespace Engine
 {
-	class CollisionSystem : public Engine::System
+	class CollisionSystem : public System
 	{
 	public:
-		CollisionSystem(Engine::ComponentManager& cm);
+		// Forward construction from system.
+		using System::System;
 
-
+		// Initialises the collision system.
 		void Initialise() override;
+
+		// Updates the collision system.
 		void Update() override;
+
+		// Terminates the collision system.
 		void Terminate() override;
 
 		// iterates through all active collision objects and checks collisions between all

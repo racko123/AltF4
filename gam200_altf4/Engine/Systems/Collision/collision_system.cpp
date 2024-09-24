@@ -19,14 +19,12 @@
 
 namespace Engine
 {
-    CollisionSystem::CollisionSystem(Engine::ComponentManager& cm)
-        : Engine::System("CollisionSystem", cm) {}
 
     void CollisionSystem::Initialise()
     {
         // Register the CollisionComponent with the ComponentManager
-        //    - allows interaction between CollisionSystemCollisionComponents
-        componentManager_.RegisterComponent<CollisionComponent>("CollisionComponent");
+        //    - allows interaction between CollisionSystem and CollisionComponents
+        COMPONENT_MANAGER.RegisterComponent<CollisionComponent>("CollisionComponent");
     }
 
     void CollisionSystem::Update()
@@ -40,9 +38,9 @@ namespace Engine
     void CollisionSystem::CheckCollisions()
     {
         // references to the component pools neded
-        ObjectPool<TransformComponent>& transformPool_ = componentManager_.GetComponentPool<TransformComponent>();
-        ObjectPool<CollisionComponent>& collisionPool_ = componentManager_.GetComponentPool<CollisionComponent>();
-        ObjectPool<PhysicsComponent>&   physicsPool_   = componentManager_.GetComponentPool<PhysicsComponent>();
+        ObjectPool<TransformComponent>& transformPool_ = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+        ObjectPool<CollisionComponent>& collisionPool_ = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+        ObjectPool<PhysicsComponent>&   physicsPool_   = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
         // list of all ACTIVE collision objects
         std::vector<size_t> activeCollisionObjects_ = collisionPool_.GetAllActiveObjectIndexes();
@@ -98,8 +96,8 @@ namespace Engine
     void CollisionSystem::DetectedCollision(size_t objectA, size_t objectB, float timeOfCollision)
     {
         // references to collision components of the colliding objects
-        CollisionComponent& collisionA_ = componentManager_.GetComponentPool<CollisionComponent>().GetObjectReference(objectA);
-        CollisionComponent& collisionB_ = componentManager_.GetComponentPool<CollisionComponent>().GetObjectReference(objectB);
+        CollisionComponent& collisionA_ = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>().GetObjectReference(objectA);
+        CollisionComponent& collisionB_ = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>().GetObjectReference(objectB);
 
         // set triggered flag for both obj A and B
         collisionA_.SetTriggered(true);

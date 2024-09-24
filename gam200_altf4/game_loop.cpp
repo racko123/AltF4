@@ -150,6 +150,8 @@ static void StartGameLoop()
 {
 	// Register Systems Sequentially
 	systemManager.RegisterSystem<Engine::TransformSystem>("TransformSystem");
+	systemManager.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
+	systemManager.RegisterSystem<Engine::CollisionSystem>("CollisionSystem");
 	
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
