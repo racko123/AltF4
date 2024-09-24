@@ -1,165 +1,69 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
+    <ClCompile Include="Engine\Events\event_manager.cpp" />
+    <ClCompile Include="Engine\Systems\Graphics\graphics_system.cpp" />
+    <ClCompile Include="Engine\Systems\Graphics\renderer.cpp" />
+    <ClCompile Include="Engine\Systems\Graphics\texture_component.cpp" />
+    <ClCompile Include="Engine\Systems\Graphics\texture_loader.cpp" />
+    <ClCompile Include="Engine\Systems\Physics\physics_component.cpp" />
+    <ClCompile Include="Engine\Systems\Physics\physics_system.cpp" />
+    <ClCompile Include="Engine\Components\component_manager.cpp" />
+    <ClCompile Include="Engine\Objects\game_object_manager.cpp" />
+    <ClCompile Include="Engine\Systems\system.cpp" />
+    <ClCompile Include="Engine\Systems\system_manager.cpp" />
+    <ClCompile Include="Engine\Systems\Transform\transform_system.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Precompiled\Extensions\error_info.cpp" />
+    <ClCompile Include="Precompiled\Math\matrix3x3.cpp" />
+    <ClCompile Include="Precompiled\Math\vector2d.cpp" />
+    <ClCompile Include="Window\Console\console.cpp" />
+    <ClCompile Include="Window\Memory\memory_leak_detector.cpp" />
+    <ClCompile Include="Window\Application\window_application.cpp" />
+    <ClCompile Include="Engine\Systems\Collision\collision.cpp" />
+    <ClCompile Include="Engine\Systems\Collision\collision_component.cpp" />
+    <ClCompile Include="Engine\Systems\Collision\collision_system.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Precompiled\Extensions\error_info.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Window\Console\console.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Window\Memory\memory_leak_detector.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Window\Application\window_application.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\system_manager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Components\component_manager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Objects\game_object_manager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Graphics\texture_loader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Graphics\graphics_system.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Graphics\renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Graphics\texture_component.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Transform\transform_system.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Precompiled\Math\matrix3x3.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Precompiled\Math\vector2d.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Physics\physics_system.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\Physics\physics_component.cpp">
-    <ClCompile Include="Engine\Events\event_manager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Engine\Systems\system.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
+    <ClInclude Include="Engine\core.hpp" />
+    <ClInclude Include="Engine\Events\event_manager.hpp" />
+    <ClInclude Include="Engine\Systems\Objects\transform_component.hpp" />
+    <ClInclude Include="Engine\Systems\Graphics\texture_component.hpp" />
+    <ClInclude Include="Engine\Systems\Graphics\graphics_system.hpp" />
+    <ClInclude Include="Engine\Systems\Graphics\renderer.hpp" />
+    <ClInclude Include="Engine\Systems\Graphics\texture_loader.hpp" />
+    <ClInclude Include="Engine\Systems\Physics\physics_component.hpp" />
+    <ClInclude Include="Engine\Systems\Physics\physics_system.hpp" />
+    <ClInclude Include="Engine\Components\component.hpp" />
+    <ClInclude Include="Engine\Components\component_manager.hpp" />
+    <ClInclude Include="Engine\Objects\game_object_manager.hpp" />
+    <ClInclude Include="Engine\Systems\system.hpp" />
+    <ClInclude Include="Engine\Systems\system_manager.hpp" />
+    <ClInclude Include="Engine\Systems\system_services.hpp" />
+    <ClInclude Include="Engine\Systems\Transform\transform_component.hpp" />
+    <ClInclude Include="Engine\Systems\Transform\transform_system.hpp" />
+    <ClInclude Include="game_loop.cpp" />
+    <ClInclude Include="Precompiled\Extensions\error_info.hpp" />
+    <ClInclude Include="Precompiled\Math\matrix3x3.hpp" />
+    <ClInclude Include="Precompiled\Math\vector2d.hpp" />
+    <ClInclude Include="Precompiled\pch.hpp" />
+    <ClInclude Include="Precompiled\Patterns\pool.hpp" />
+    <ClInclude Include="Precompiled\Patterns\singleton.hpp" />
+    <ClInclude Include="Window\Console\console.hpp" />
+    <ClInclude Include="Window\Memory\memory_leak_detector.hpp" />
+    <ClInclude Include="Window\Application\window_application.hpp" />
+    <ClInclude Include="Engine\Systems\Collision\collision.hpp" />
+    <ClInclude Include="Engine\Systems\Collision\collision_component.hpp" />
+    <ClInclude Include="Engine\Systems\Collision\collision_system.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Window\Application\window_application.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Precompiled\Patterns\singleton.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Precompiled\Extensions\error_info.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Precompiled\pch.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Precompiled\Patterns\pool.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\core.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Window\Console\console.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Window\Memory\memory_leak_detector.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="game_loop.cpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\system.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\system_manager.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Components\component_manager.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Components\component.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Objects\game_object_manager.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Graphics\texture_loader.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Graphics\texture_component.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Graphics\graphics_system.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Graphics\renderer.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Objects\transform_component.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Transform\transform_component.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Transform\transform_system.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Precompiled\Math\matrix3x3.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Precompiled\Math\vector2d.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Physics\physics_component.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\Physics\physics_system.hpp">
-    <ClInclude Include="Engine\Events\event_manager.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Systems\system_services.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Engine\Systems\Graphics\Shader\shader_color_fragment.frag" />
-    <None Include="Engine\Systems\Graphics\Shader\shader_color_vertex.vert" />
-    <None Include="Engine\Systems\Graphics\Shader\shader_texture_fragment.frag" />
-    <None Include="Engine\Systems\Graphics\Shader\shader_texture_vertex.vert" />
     <None Include="Assets\Shaders\shader_color_fragment.frag" />
     <None Include="Assets\Shaders\shader_color_vertex.vert" />
     <None Include="Assets\Shaders\shader_texture_fragment.frag" />
     <None Include="Assets\Shaders\shader_texture_vertex.vert" />
+    <None Include="Engine\Systems\Graphics\Shader\shader_color_fragment.frag" />
+    <None Include="Engine\Systems\Graphics\Shader\shader_color_vertex.vert" />
+    <None Include="Engine\Systems\Graphics\Shader\shader_texture_fragment.frag" />
+    <None Include="Engine\Systems\Graphics\Shader\shader_texture_vertex.vert" />
   </ItemGroup>
 </Project>
