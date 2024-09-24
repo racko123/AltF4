@@ -100,3 +100,9 @@ Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_ma
 Function: Engine::GameObjectManager::CreateGameObject
 Line: 46
 ====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================

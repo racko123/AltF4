@@ -37,7 +37,8 @@
 #define GAME_OBJECT_MANAGER services_.GetGameObjectManager()
 #define EVENT_MANAGER       services_GetEventManager()
 #define COMPONENT_MANAGER   services_.GetComponentManager()
-
+#define DELTA_TIME          services_.GetDeltaTime()
+#define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime_)
 //===================//
 //  DECLARATIONS
 //===================//

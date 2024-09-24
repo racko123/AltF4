@@ -35,7 +35,7 @@
 
 namespace Engine
 {
-	class GraphicsSystem : public Engine::System
+	class GraphicsSystem : public System
 	{
 		public:
 
@@ -44,8 +44,7 @@ namespace Engine
 		//===================//
 		
 		// Constructor for the graphics system. cm refers to componentManager
-		GraphicsSystem(Engine::ComponentManager& cm) 
-			: Engine::System("GraphicsSystem", cm) {}
+		using System::System;
 
 		// Initialize the graphics system
 		void Initialise() override;

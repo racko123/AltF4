@@ -32,8 +32,8 @@ namespace Engine
 
 	void Engine::GraphicsSystem::Initialise()
 	{
-		componentManager_.RegisterComponent<Engine::TextureComponent>("TextureComponent");
-		componentManager_.RegisterComponent<Engine::ColorComponent>("ColorComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
 		Engine::LoadTexture();
 		InitialiseShaderProgram();
 		InitialiseModel();
@@ -44,8 +44,8 @@ namespace Engine
 	void Engine::GraphicsSystem::Update()
 	{
 		glClear(GL_COLOR_BUFFER_BIT);
-		componentManager_.UpdateComponents<Engine::TextureComponent, Engine::TransformComponent>(UpdateTextureComponent);
-		componentManager_.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
+		COMPONENT_MANAGER.UpdateComponents<Engine::TextureComponent, Engine::TransformComponent>(UpdateTextureComponent);
+		COMPONENT_MANAGER.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
 	}
 
 
@@ -506,7 +506,7 @@ namespace Engine
 	glm::mat3 GraphicsSystem::CalculateTransformationMatrix(Engine::TransformComponent& transformComponent)
 	{
 		// Calculate NDC position
-		glm::vec2 modelPosition = { transformComponent.position_.GetX(), transformComponent.position_.GetY() };
+		glm::vec2 modelPosition = { transformComponent.position_.x, transformComponent.position_.y };
 		// Calculate World Position to account for origin at top left
 		glm::vec2 worldPosition = glm::vec2
 		(
@@ -515,7 +515,7 @@ namespace Engine
 		);
 
 		// Get scale
-		glm::vec2 scale = { transformComponent.scale_.GetX(), transformComponent.scale_.GetY() };
+		glm::vec2 scale = { transformComponent.scale_.x, transformComponent.scale_.y };
 		// Get rotation
 		float rotation = transformComponent.rotation_;
 

@@ -33,9 +33,7 @@ namespace Engine
 		iss >> scale.x >> scale.y;
 		iss >> rotation_;
 
-		position_.SetX(position.x);
-		position_.SetY(position.y);
-		scale_.SetX(scale.x);
-		scale_.SetY(scale.y);
+		position_.Set(position.x, position.y);
+		scale_.Set(scale.x, scale.y);
 	}
 }

@@ -18,8 +18,6 @@
 
 namespace Engine
 {
-	float PhysicsSystem::deltaTime = 0.1667f;//60fps
-
 	//sets up the physics system when it is first being created
 	void PhysicsSystem::Initialise()
 	{
@@ -56,7 +54,7 @@ namespace Engine
 	{
 		//physics.velocity_ += (physics.acceleration_ * PhysicsSystem::deltaTime);	//velocity = acceleration * time
 		ApplyFriction(physics); //apply friction to slow down the object over time
-		Vector2D distanceTravelled = physics.velocity_ * PhysicsSystem::deltaTime;//distance travelled = velocity * time
+		Vector2D distanceTravelled = physics.velocity_ * DELTA_TIME;//distance travelled = velocity * time
 		Vector2D newPosition = distanceTravelled + transform.position_;	//new position = distrance travelled + old position
 		transform.position_ = newPosition;									//update the position
 	}
@@ -85,7 +83,7 @@ namespace Engine
 			if (physics.velocity_.IsZero() == false)
 			{
 				//slow object based on friction and delta time
-				physics.velocity_ *= std::pow(physics.frictionFactor_, PhysicsSystem::deltaTime);
+				physics.velocity_ *= std::pow(physics.frictionFactor_, DELTA_TIME_EXPLICIT);
 
 				//stop the object if velocity is very small
 				if (ComputeLength(physics.velocity_) < 0.01f)
