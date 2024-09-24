@@ -30,10 +30,10 @@
 
 namespace Engine
 {
-	class PhysicsSystem : public Engine::System
+	class PhysicsSystem : public System
 	{
 		public:
-			PhysicsSystem(Engine::ComponentManager& cm);
+			using System::System;
 
 			//pure virtual functions must be overidden in derived classes
 			void Initialise() override;

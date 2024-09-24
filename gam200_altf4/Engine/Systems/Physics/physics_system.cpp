@@ -20,23 +20,20 @@ namespace Engine
 {
 	float PhysicsSystem::deltaTime = 0.1667f;//60fps
 
-	PhysicsSystem::PhysicsSystem(Engine::ComponentManager& cm)
-		: Engine::System("PhysicsSystem", cm) {}
-
 	//sets up the physics system when it is first being created
 	void PhysicsSystem::Initialise()
 	{
 		//register physics component, every component must first be registered
 		//allows the physics system to interact with physics component
-		componentManager_.RegisterComponent<PhysicsComponent>("PhysicsComponent");
+		COMPONENT_MANAGER.RegisterComponent<PhysicsComponent>("PhysicsComponent");
 
 	}
 
 	void PhysicsSystem::Update() {
 		//retrieve object pool for transform
-		ObjectPool<TransformComponent>& transformPool = componentManager_.GetComponentPool<TransformComponent>();
+		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		//retrieve object pool for physics
-		ObjectPool<PhysicsComponent>& physicsPool = componentManager_.GetComponentPool<PhysicsComponent>();
+		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
 		//iterate through all active objects in the physics pool
 		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
