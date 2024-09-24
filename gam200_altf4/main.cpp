@@ -104,7 +104,7 @@ int WINAPI wWinMain(
 	// Check if this is the correct version used
 	if (GLEW_VERSION_4_5) {
 		std::cout << "Using glew version: " << glewGetString(GLEW_VERSION) << std::endl;
-		std::cout << "Driver supports OpenGL 4.5\n" << std::endl;
+		std::cout << "Driver supports OpenGL 4.5" << std::endl;
 	}
 	else {
 		std::cerr << "Warning: The driver may lack full compatibility with OpenGL 4.5, potentially limiting access to advanced features." << std::endl;
