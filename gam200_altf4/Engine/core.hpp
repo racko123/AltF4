@@ -28,6 +28,9 @@
 // Provides the class to create a basic windows application
 #include "../Window/Application/window_application.hpp"
 
+// Provides the class to create a basic GLFW windows application
+#include "../Window/Application/glfw_application.hpp"
+
 //===================//
 //	MANAGERS
 //===================//
