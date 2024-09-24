@@ -36,13 +36,12 @@ namespace Graphics
 	class GraphicsSystem : public Engine::System
 	{
 		public:
+		using System::System;
 
 		//===================//
 		// Interface
 		//===================//
-		GraphicsSystem(Engine::ComponentManager& cm) 
-			: Engine::System("GraphicsSystem", cm) {}
-
+		
 		void Initialise() override;
 
 		// Pure virtual function for system update

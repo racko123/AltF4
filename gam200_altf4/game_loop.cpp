@@ -8,67 +8,13 @@
 // variables
 namespace
 {
-	size_t const MAX_OBJECT_COUNT = 1024;
-
 	// Managers
+	size_t const MAX_OBJECT_COUNT = 1024;
+	Engine::EventManager eventManager;
 	Engine::ComponentManager componentManager(MAX_OBJECT_COUNT);
-	Engine::SystemManager systemManager(componentManager);
 	Engine::GameObjectManager gameObjectManager(componentManager, MAX_OBJECT_COUNT);
-
-	#pragma region System & Component Example
-	class TestComponent : public Engine::Component
-	{
-		public:
-			float x{ 0 }, y{ 0 };
-
-			virtual std::string Serialize() 
-			{
-				std::ostringstream stream;
-				stream << std::fixed << x << ' ';
-				stream << std::fixed << y << ' ';
-				return stream.str();
-			}
-
-			virtual void Deserialize(std::string const& data)
-			{
-				std::istringstream stream{ data };
-				stream >> x;
-				stream >> y;
-			}
-	};
-	class TestSystem : public Engine::System
-	{
-		public:
-			// cm refers to componentManager. Abbreviation is used since
-			// componentManager is already defined within the anonymous scope
-			// Use componentManager otherwise.
-			TestSystem(Engine::ComponentManager& cm) 
-				: Engine::System("TestSystem", cm) {}
-			void Initialise() override 
-			{
-				// Register Test Component
-				componentManager_.RegisterComponent<TestComponent>("TestComponent");
-			}
-			void Update() override
-			{
-				// Lambda implementation
-				componentManager_.UpdateComponents<TestComponent>([](TestComponent& component)
-					{
-						component.x += 5;
-						component.y -= 5;
-					});
-
-				// Static implementation
-				// componentManager_.UpdateComponents<TestComponent>(UpdateTestComponent);
-			}
-			static void UpdateTestComponent(TestComponent& component)
-			{
-				component.x -= 5;
-				component.y += 5;
-			}
-			void Terminate() override {}
-	};
-	#pragma endregion
+	Engine::SystemService services(gameObjectManager, componentManager, eventManager);
+	Engine::SystemManager systemManager(services);
 
 	#pragma region Serialisation Example
 	void SerialiseExample()
@@ -173,42 +119,51 @@ Engine::GameObject child;
 static void StartGameLoop()
 {
 	// Register Systems Sequentially
-	systemManager.RegisterSystem<TestSystem>();
-	systemManager.RegisterSystem<Engine::TransformSystem>();
-	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
-
-
+	systemManager.RegisterSystem<Engine::TransformSystem>("TransformSystem");
+	
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
 
-	parent = gameObjectManager.CreateGameObject();
-	gameObjectManager.AddComponent<Engine::TransformComponent>(parent).position_ = Vector2D(100, 50);
-
-	child = gameObjectManager.CreateGameObject();
-	gameObjectManager.AddComponent<Engine::TransformComponent>(child).position_ = Vector2D(10, -10);
-	Engine::FollowParent(parent, gameObjectManager.GetComponent<Engine::TransformComponent>(child), Vector2D(50, 50));
-
-	// Load Level
-	DeserialiseExample();
-
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
+
+	// Test Implementation
+	Engine::EventCallbackIdentifier id = eventManager.RegisterCallback([](Engine::EventContext const& context)
+		{
+			switch (context.GetEventType())
+			{
+				case Engine::EventType::OnKeyDown:
+				{
+					auto val = context.GetContext<Engine::EventType::OnKeyDown>();
+					std::cout << typeid(val).name() << std::endl;
+					std::cout << val << std::endl;
+					break;
+				}
+				case Engine::EventType::UserDefined:
+				{	
+					auto val = context.GetContext<Engine::EventType::UserDefined>();
+					std::cout << typeid(val).name() << std::endl;
+					std::cout << val << std::endl;
+					break;
+				}
+			}
+		});
+
+	eventManager.Subscribe<Engine::EventType::OnKeyDown>(id);
+	eventManager.Subscribe<Engine::EventType::UserDefined>(id);
+
+	eventManager.Trigger<Engine::EventType::OnKeyDown>(69);
+	eventManager.Trigger<Engine::EventType::UserDefined>("Hello World");
 }
 
 static void UpdateGameLoop()
 {
-
-	std::cout << gameObjectManager.GetComponent<Engine::TransformComponent>(child).position_.ToString() << std::endl;
-
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 }
 
 static void ExitGameLoop()
 {
-	// Save Level
-	SerialiseExample();
-
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 
@@ -216,4 +171,5 @@ static void ExitGameLoop()
 	systemManager.Clear();
 	componentManager.Clear();
 	gameObjectManager.Clear();
+	eventManager.Clear();
 }

@@ -29,7 +29,7 @@ namespace Graphics
 
 void Graphics::GraphicsSystem::Initialise()
 {
-	componentManager_.RegisterComponent<Component::TextureComponent>("TextureComponent");
+	//componentManager_.RegisterComponent<Component::TextureComponent>("TextureComponent");
 	Graphics::LoadTexture();
 	InitialiseShaderProgram();
 	InitialiseModel();
@@ -41,7 +41,7 @@ void Graphics::GraphicsSystem::Update()
 	glClear(GL_COLOR_BUFFER_BIT);
 	glViewport(0, 0, 800, 600);
 
-	componentManager_.UpdateComponents<Component::TextureComponent>(UpdateTextureComponent);
+	services_.GetComponentManager().UpdateComponents<Component::TextureComponent>(UpdateTextureComponent);
 }
 
 
