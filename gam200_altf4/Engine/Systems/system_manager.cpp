@@ -21,8 +21,8 @@
 //  DEFINITION
 //===================//
 
-Engine::SystemManager::SystemManager(ComponentManager& componentManager)
-	: componentManager_(componentManager)
+Engine::SystemManager::SystemManager(SystemService& services)
+	: services_(services), systems_(), systemNameToTypeMap_()
 {
 
 }

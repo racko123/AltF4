@@ -24,12 +24,12 @@
 
 void Engine::TransformSystem::Initialise()
 {
-	componentManager_.RegisterComponent<TransformComponent>("TransformComponent");
+	services_.GetComponentManager().RegisterComponent<TransformComponent>("TransformComponent");
 }
 
 void Engine::TransformSystem::Update()
 {
-	ObjectPool<TransformComponent>& pool = componentManager_.GetComponentPool<TransformComponent>();
+	ObjectPool<TransformComponent>& pool = services_.GetComponentManager().GetComponentPool<TransformComponent>();
 	
 	for (size_t active : pool.GetAllActiveObjectIndexes())
 	{

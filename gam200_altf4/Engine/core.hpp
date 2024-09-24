@@ -29,7 +29,7 @@
 #include "../Window/Application/window_application.hpp"
 
 // Provides the class to manage game components
-#include "Systems/Components/component_manager.hpp"
+#include "Components/component_manager.hpp"
 
 // Provides the class to manage systems
 // NOTE: System Manager already includes Component Manager for referencing data.
@@ -37,9 +37,9 @@
 
 // Provides the class to manage game objects
 // NOTE:  Game Object Manager already includes Component Manager for referencing data.
-#include "Systems/Objects/game_object_manager.hpp"
+#include "Objects/game_object_manager.hpp"
 
-// Provides the function to load texture files
+// Provides t++he function to load texture files
 #include "Systems/Graphics/texture_loader.hpp"
 
 // Provides the class to the graphics system

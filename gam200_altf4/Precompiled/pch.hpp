@@ -83,6 +83,9 @@
 // Provides the unordered map class for look ups, insertions and deletions for key value pairs.
 #include <unordered_map>
 
+// Provides map and multimap for look ups, insertions and deletions for key value pairs.
+#include <map>
+
 //===================//
 //	ALGORITHMS
 //===================//

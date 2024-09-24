@@ -20,7 +20,7 @@
 //===================//
 
 // In
-#include "../Components/component.hpp"
+#include "../../Components/component.hpp"
 
 //===================//
 //  DECLARATIONS
@@ -28,6 +28,7 @@
 
 namespace Engine
 {
+	// Contains the properties of the objects such as position, scale and rotation
 	class TransformComponent : public Component
 	{
 		// transform system have access to private members of transform component
@@ -38,11 +39,13 @@ namespace Engine
 				tag_(0), position_(), scale_(), rotation_(0), parent_(0), 
 				followParent_(false), localPosition_() {}
 
+			// Serialises the transform component and returns a string
 			std::string Serialize() override 
 			{ 
 				return ""; 
 			}
 
+			// Deserialises the transform component from a string
 			void Deserialize(std::string const& data) 
 			{ 
 				UNREFERENCED_PARAMETER(data); 

@@ -1,0 +1,75 @@
+/*========================================================================================//
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+//========================================================================================*/
+/*!
+\file       system_services.hpp
+\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
+\brief      This file contains the declaration for the System Service class that stores
+            the references of services such as component creation, object creation and
+            events.
+\log        24/09/24 - Created file
+*/
+//========================================================================================//
+
+// Header Guard
+#ifndef __SYSTEM_SERVICES__
+#define __SYSTEM_SERVICES__
+
+//===================//
+//  HEADERS
+//===================//
+
+// Pre-compiled header for standard libraries
+#include "../../Precompiled/pch.hpp"
+
+// Includes for service managers
+#include "../Objects/game_object_manager.hpp"
+#include "../Events/event_manager.hpp"
+
+//===================//
+//  DEFINES
+//===================//
+
+// Preprocessor for easier accessing
+#define GAME_OBJECT_MANAGER services_.GetGameObjectManager()
+#define EVENT_MANAGER       services_GetEventManager()
+#define COMPONENT_MANAGER   services_.GetComponentManager()
+
+//===================//
+//  DECLARATIONS
+//===================//
+
+namespace Engine
+{
+    // A wrapper class to manage game systems and their dependencies
+    class SystemService
+    {
+        public:
+            // Constructor to setup the references to each managers
+            SystemService(GameObjectManager& gameObjectManager,
+                ComponentManager& componentManager,
+                EventManager& eventManager)
+                : gameObjectManager_(gameObjectManager),
+                componentManager_(componentManager),
+                eventManager_(eventManager)
+            {
+
+            }
+
+            // Getter for GameObjectManager
+            GameObjectManager& GetGameObjectManager() { return gameObjectManager_; }
+
+            // Getter for ComponentManager
+            ComponentManager& GetComponentManager() { return componentManager_; }
+
+            // Getter for EventManager
+            EventManager& GetEventManager() { return eventManager_; }
+
+        private:
+            // References to each managers
+            GameObjectManager& gameObjectManager_;
+            ComponentManager& componentManager_;
+            EventManager& eventManager_;
+    };
+}
+#endif __SYSTEM_SERVICES__

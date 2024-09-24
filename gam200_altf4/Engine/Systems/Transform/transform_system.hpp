@@ -34,12 +34,12 @@
 
 namespace Engine
 {
+	// Manages transform components
 	class TransformSystem : public System
 	{
 		public:
-			// Parameterised constructor for transform system
-			TransformSystem(Engine::ComponentManager& componentManager)
-				: Engine::System("TransformSystem", componentManager) {}
+			// Forward construction from system.
+			using System::System;
 
 			// Initialises the transform system.
 			void Initialise() override;
