@@ -50,7 +50,7 @@ namespace Engine
 
 		public:
 			// Parameterised constructor for system class
-			System(SystemService& services);
+			System(SystemServices& services);
 
 			// Virtual destructor to ensure derived classes are properly cleaned up
 			virtual ~System() = default;
@@ -84,7 +84,7 @@ namespace Engine
 			std::string name_;
 
 			// Reference to the service wrapper class
-			SystemService& services_;
+			SystemServices& services_;
 
 			// Type index of the system.
 			std::type_index typeIndex_;

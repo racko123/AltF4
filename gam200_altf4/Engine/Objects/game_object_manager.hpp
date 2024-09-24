@@ -39,7 +39,7 @@ namespace Engine
 		public:
 			// Parameterised constructor for GameObjectManager with default pool sizes and
 			// reference to the component manager.
-			GameObjectManager(ComponentManager& componentManager, size_t defaultSize);
+			GameObjectManager(ComponentManager& componentManager, size_t defaultSize = 1024);
 
 			// Creates and returns a new game object identifier.
 			GameObject CreateGameObject();

@@ -35,6 +35,7 @@ namespace Engine
 		friend class TransformSystem;
 
 		public:
+			// Default constructor for the transform component
 			TransformComponent() :
 				tag_(0), position_(), scale_(), rotation_(0), parent_(0), 
 				followParent_(false), localPosition_() {}
