@@ -19,7 +19,6 @@
 // TEMPORARY Game Loop
 #include "game_loop.cpp"
 
-
 //===================//
 //  DEFINITIONS
 //===================//

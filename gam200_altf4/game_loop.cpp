@@ -11,9 +11,12 @@ namespace
 	using namespace Engine;
 
 	// Managers
+	size_t const MAX_SIZE		= 100000;
+	size_t const MAX_INSTANCES	= 100;
+
 	EventManager eventManager;
-	ComponentManager componentManager;
-	GameObjectManager gameObjectManager(componentManager);
+	ComponentManager componentManager(MAX_SIZE);
+	GameObjectManager gameObjectManager(componentManager, MAX_SIZE);
 
 	SystemServices services(gameObjectManager, componentManager, eventManager);
 	SystemManager systemManager(services);
@@ -36,7 +39,7 @@ static void StartGameLoop()
 	GameObject prefab = gameObjectManager.CreateGameObject();
 
 	TransformComponent& transform = gameObjectManager.AddComponent<TransformComponent>(prefab);
-	transform.scale_.Set(5, 5);
+	transform.scale_.Set(1, 1);
 	transform.rotation_ = 0;
 
 	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
@@ -57,10 +60,11 @@ static void StartGameLoop()
 		};
 
 	// Create Instances
-	for (size_t x = 0; x < 5; ++x)
+	for (size_t x = 0; x < MAX_INSTANCES; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(), randomise());
+		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(), randomise());
 	}
 }
 
@@ -72,17 +76,6 @@ static void UpdateGameLoop()
 
 static void ExitGameLoop()
 {
-	// Debug Instances
-	for (size_t index : gameObjectManager.GetAllActiveGameObjects())
-	{
-		std::cout << "================================" << std::endl;
-		std::cout << "Debugging Data stored at index " << index << std::endl;
-		std::cout << "Position: " << gameObjectManager.GetComponent<TransformComponent>(index).position_ << std::endl;
-		std::cout << "Velocity: " << gameObjectManager.GetComponent<PhysicsComponent>(index).velocity_ << std::endl;
-		std::cout << "IsTriggered: " << gameObjectManager.GetComponent<CollisionComponent>(index).IsTriggered() << std::endl;
-	}
-	std::cout << "================================" << std::endl;
-
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 

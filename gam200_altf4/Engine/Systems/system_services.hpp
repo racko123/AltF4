@@ -26,6 +26,9 @@
 #include "../Objects/game_object_manager.hpp"
 #include "../Events/event_manager.hpp"
 
+// Reference application data
+#include "../../Window/Application/glfw_application.hpp"
+
 //===================//
 //  DEFINES
 //===================//
@@ -64,6 +67,9 @@ namespace Engine
 
             // Getter for EventManager
             EventManager& GetEventManager() { return eventManager_; }
+
+            // Get Delta Time
+            float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime_); }
 
         private:
             // References to each managers
