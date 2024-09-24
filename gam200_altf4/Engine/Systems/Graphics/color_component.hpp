@@ -18,7 +18,7 @@
 //===================//
 
 // Provides the common interface for all components
-#include "../Components/component.hpp"
+#include "../../Components/component.hpp"
 
 //===================//
 //  DECLARATIONS
