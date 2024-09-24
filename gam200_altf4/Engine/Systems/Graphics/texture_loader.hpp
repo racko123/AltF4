@@ -25,16 +25,11 @@
 // Declaration of the extern image
 extern std::unordered_map<std::string, GLuint> textureImageMap;
 
-namespace Graphics 
+namespace Engine 
 {
 	// Load the files in the Assets/Texture folder
 	void LoadTexture();
 }
-
-
-
-
-
 
 
 #endif /* RESOURCE_LOADER_H */

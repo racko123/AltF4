@@ -17,22 +17,14 @@
 //  HEADERS
 //===================//
 
-// Pre-compiled header for standard libraries
-#include "../../../Precompiled/pch.hpp"
-
 // Provides the common interface for all components
 #include "../../Components/component.hpp"
 
 //===================//
 //  DECLARATIONS
 //===================//
-enum ShaderToUse
-{
-	TEXTURE = 0,
-	COLOR
-};
 
-namespace Component
+namespace Engine
 {
 	class TextureComponent : public Engine::Component
 	{
@@ -40,12 +32,23 @@ namespace Component
 		//===================//
 		// Interface
 		//===================//
-		TextureComponent() : modelRef_(), shaderRef_() {}
-		void init(const std::string& textureFileName, ShaderToUse shader = ShaderToUse::TEXTURE);
+		
+		// Default constructor thaat initialize the shader ref to texture
+		TextureComponent() : modelRef_(), shaderRef_("texture") {}
 
+		// Serialize the data
 		std::string Serialize() override { return ""; }
-		void Deserialize(std::string const& data) override { UNREFERENCED_PARAMETER(data); }
-	//private:
+
+		// Deserialize the data 
+		void Deserialize(std::string const& data) override;
+
+		// Get the reference to the shader program
+		std::string GetShaderRef() const { return shaderRef_; };
+
+		// Get the reference to the model or mesh
+		std::string GetModelRef() const { return modelRef_; };
+
+	private:
 		//===================//
 		// Data Member
 		//===================//
@@ -55,8 +58,4 @@ namespace Component
 }
 
 
-
-
-
-
-#endif
+#endif	// __TEXTURE_COMPONENT__

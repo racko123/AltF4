@@ -1,0 +1,26 @@
+Debug_obj
+TransformComponent
+300 100 50 50 0
+
+ColorComponent
+square 0.0 1.0 1.0 0.5
+
+Debug_obj
+TransformComponent
+500 100 30 30 0
+
+Debug_color_line_obj
+TransformComponent
+400 200 300 5 0
+
+Debug_color_line_obj
+TransformComponent
+400 250 400 2 0
+
+Debug_color_dot_obj
+TransformComponent
+300 300 0 0 0
+
+Debug_color_dot_obj
+TransformComponent
+500 300 0 0 0

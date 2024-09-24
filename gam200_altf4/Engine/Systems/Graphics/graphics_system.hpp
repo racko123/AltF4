@@ -26,50 +26,75 @@
 #include "renderer.hpp"
 #include "texture_loader.hpp"
 #include "texture_component.hpp"
+#include "color_component.hpp"
+#include "../Transform/transform_component.hpp"
 
 //===================//
 //  DECLARATION
 //===================//
 
-namespace Graphics
+namespace Engine
 {
 	class GraphicsSystem : public Engine::System
 	{
 		public:
-		using System::System;
 
 		//===================//
 		// Interface
 		//===================//
 		
+		// Constructor for the graphics system. cm refers to componentManager
+		GraphicsSystem(Engine::ComponentManager& cm) 
+			: Engine::System("GraphicsSystem", cm) {}
+
+		// Initialize the graphics system
 		void Initialise() override;
 
-		// Pure virtual function for system update
-		virtual void Update() override;
+		// System update
+		void Update() override;
 
-		// Pure virtual function for system termination and clean up
-		virtual void Terminate() override {};
+		// System termination and clean up
+		void Terminate() override {};
 
 		// Initialise all texture and color model
 		void InitialiseModel();
+
 		// Helper function to initialise texture model
-		void InitialiseTextureModel(std::string texture_name, GLuint texture_unit, GLuint textureID);
-		// Helper function to initialose color model
+		void InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID);
+		// Helper function to initialise color model
 		void InitialiseColorModel();
+
+		// Initialise Square mesh. Note that Line mesh uses the same model. This is because glLineWidth()
+		// is deprecated in OpenGL 4.5. To get lines of thicker width, a square mesh is used.
+		// Use "line" and "square" to signal which type of mesh is intended to be used
+		void InitialiseColorSquare();
+		// Initialise Dot mesh
+		void InitialiseColorDot();
+		// Initialise Circle mesh
+		void InitialiseColorCircle();
+
+
 		// Initialise the shader program and store it in shaderProgramContainer
 		void InitialiseShaderProgram();
 
-		static void UpdateTextureComponent(Component::TextureComponent&);
+		// Update the texture component and render it using position from transfrom component
+		static void UpdateTextureComponent(TextureComponent& textureComponent, TransformComponent& transformComponent);
+
+		// Update the color component and render it using position from transfrom component
+		static void UpdateColorComponent(ColorComponent& colorComponent, TransformComponent& transformComponent);
+
+		// Calculate the transform of the transform component for the model to display matrix for rendering
+		static glm::mat3 CalculateTransformationMatrix(TransformComponent&);
 
 		// Model or Mesh 
 		struct Model 
 		{
-			GLenum primitive_type;
-			GLuint primitive_cnt;
-			GLuint vaoid;
-			GLuint draw_cnt;
-			GLuint texture_ID;
-			GLuint texture_unit;
+			GLenum primitiveType_;
+			GLuint primitiveCount;
+			GLuint vaoID_;
+			GLuint drawElementCount_;
+			GLuint textureID_;
+			GLuint textureUnit_;
 		};
 
 		//===================//
@@ -80,7 +105,7 @@ namespace Graphics
 		static std::unordered_map<std::string, Model> models_;
 
 		// Map container that holds all the shader program
-		static std::unordered_map<std::string, Shader> shaderProgramContainer;
+		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
 	};
 
 }

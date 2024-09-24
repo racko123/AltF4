@@ -11,8 +11,8 @@ namespace
 	using namespace Engine;
 
 	// Managers
-	size_t const MAX_SIZE		= 100000;
-	size_t const MAX_INSTANCES	= 100;
+	size_t const MAX_SIZE = 100000;
+	size_t const MAX_INSTANCES = 100;
 
 	EventManager eventManager;
 	ComponentManager componentManager(MAX_SIZE);
@@ -31,6 +31,12 @@ static void StartGameLoop()
 
 	// Initialise All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
+
+	// Load Level
+	DeserialiseColorLine();
+	DeserialiseColorDot();
+	DeserialiseGraphicsColor();
+	TestLoadLevel();
 
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
