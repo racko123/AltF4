@@ -35,14 +35,20 @@
 //	MANAGERS
 //===================//
 
-// Provides the class to manage game components
-#include "Components/component_manager.hpp"
-
 // Provides the class to manage systems
 #include "Systems/system_manager.hpp"
 
+// Provides the class to manage game components
+#include "Components/component_manager.hpp"
+
 // Provides the class to manage game objects
 #include "Objects/game_object_manager.hpp"
+
+// Provides the class to manage inputs
+#include "Inputs/input_manager.hpp"
+
+// Provides the class to manage and create events with callbacks
+#include "Events/event_manager.hpp"
 
 // Provides the function to load texture files
 #include "Systems/Graphics/texture_loader.hpp"

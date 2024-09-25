@@ -32,8 +32,8 @@ namespace Engine
 	{
 		double xPos, yPos;
 		glfwGetCursorPos(window, &xPos, &yPos);
-		mousePos.SetX(static_cast<float>(xPos));
-		mousePos.SetY(static_cast<float>(yPos));
+		mousePos.x = static_cast<float>(xPos);
+		mousePos.y = static_cast<float>(yPos);
 
 		for (auto i = keyStateList.begin(); i != keyStateList.end(); i++) 
 		{

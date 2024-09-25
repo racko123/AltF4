@@ -8,18 +8,17 @@
 // variables
 namespace
 {
-	using namespace Engine;
-
 	// Managers
 	size_t const MAX_SIZE = 10000;
 	size_t const MAX_INSTANCES = 200;
 
-	EventManager eventManager;
-	ComponentManager componentManager(MAX_SIZE);
-	GameObjectManager gameObjectManager(componentManager, MAX_SIZE);
+	Engine::EventManager eventManager;
+	Engine::ComponentManager componentManager(MAX_SIZE);
+	Engine::GameObjectManager gameObjectManager(componentManager, MAX_SIZE);
+	Engine::InputManager inputManager;
 
-	SystemServices services(gameObjectManager, componentManager, eventManager);
-	SystemManager systemManager(services);
+	Engine::SystemServices services(gameObjectManager, componentManager, eventManager, inputManager);
+	Engine::SystemManager systemManager(services);
 }
 
 static void StartGameLoop()

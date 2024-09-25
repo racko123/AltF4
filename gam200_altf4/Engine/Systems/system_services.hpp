@@ -22,12 +22,14 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Includes for service managers
-#include "../Objects/game_object_manager.hpp"
-#include "../Events/event_manager.hpp"
-
 // Reference application data
 #include "../../Window/Application/glfw_application.hpp"
+
+// Includes for service managers
+#include "../Components/component_manager.hpp"
+#include "../Objects/game_object_manager.hpp"
+#include "../Events/event_manager.hpp"
+#include "../Inputs/input_manager.hpp"
 
 //===================//
 //  DEFINES
@@ -37,8 +39,11 @@
 #define GAME_OBJECT_MANAGER services_.GetGameObjectManager()
 #define EVENT_MANAGER       services_GetEventManager()
 #define COMPONENT_MANAGER   services_.GetComponentManager()
+#define INPUT_MANAGER       services_.GetInputManager()
+
 #define DELTA_TIME          services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime_)
+
 //===================//
 //  DECLARATIONS
 //===================//
@@ -52,10 +57,12 @@ namespace Engine
             // Constructor to setup the references to each managers
             SystemServices(GameObjectManager& gameObjectManager,
                 ComponentManager& componentManager,
-                EventManager& eventManager)
+                EventManager& eventManager,
+                InputManager& inputManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
-                eventManager_(eventManager)
+                eventManager_(eventManager),
+                inputManager_(inputManager)
             {
 
             }
@@ -69,6 +76,9 @@ namespace Engine
             // Getter for EventManager
             EventManager& GetEventManager() { return eventManager_; }
 
+            // Getter for InputManager
+            InputManager& GetInputManager() { return inputManager_; }
+
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime_); }
 
@@ -77,6 +87,7 @@ namespace Engine
             GameObjectManager& gameObjectManager_;
             ComponentManager& componentManager_;
             EventManager& eventManager_;
+            InputManager& inputManager_;
     };
 }
 #endif __SYSTEM_SERVICES__
