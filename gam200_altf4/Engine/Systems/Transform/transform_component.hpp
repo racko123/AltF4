@@ -47,10 +47,7 @@ namespace Engine
 			}
 
 			// Deserialises the transform component from a string
-			void Deserialize(std::string const& data) 
-			{ 
-				UNREFERENCED_PARAMETER(data); 
-			}
+			void Deserialize(std::string const& data);
 
 			// The tag of the object.
 			size_t tag_;

@@ -43,7 +43,6 @@ namespace Engine
 			//update the entity's position every frame based on physics
 			void UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform);
 
-			static float deltaTime;
 	}; //end of class PhysicsSystem
 
 	//calculate the force for a direction and amount

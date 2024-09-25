@@ -87,6 +87,7 @@ void Engine::SystemManager::RegisterSystem(std::string systemName)
 	}
 	
 	systems_.emplace_back(typeIndex, std::make_unique<T>(services_));
+	systems_.back().second.get()->SetName(systemName);
 	systemNameToTypeMap_.emplace(systemName, typeIndex);
 }
 
