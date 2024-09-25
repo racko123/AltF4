@@ -11,6 +11,10 @@
 */
 //========================================================================================//
 
+// Header Guard
+#ifndef __EVENT_MANAGER__
+#define __EVENT_MANAGER__
+
 //===================//
 //  HEADERS
 //===================//
@@ -181,3 +185,5 @@ void Engine::EventManager::Trigger(typename EventTypeTraits<Type>::ContextType c
 		}
 	}
 }
+
+#endif __EVENT_MANAGER__

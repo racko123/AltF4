@@ -8,17 +8,22 @@
 // variables
 namespace
 {
+	using namespace Engine;
 	// Managers
 	size_t const MAX_SIZE = 10000;
 	size_t const MAX_INSTANCES = 200;
 
-	Engine::EventManager eventManager;
-	Engine::ComponentManager componentManager(MAX_SIZE);
-	Engine::GameObjectManager gameObjectManager(componentManager, MAX_SIZE);
-	Engine::InputManager inputManager;
+	EventManager eventManager;
+	ComponentManager componentManager(MAX_SIZE);
+	GameObjectManager gameObjectManager(componentManager, MAX_SIZE);
+	InputManager inputManager;
 
-	Engine::SystemServices services(gameObjectManager, componentManager, eventManager, inputManager);
-	Engine::SystemManager systemManager(services);
+	SystemServices services(gameObjectManager, 
+							componentManager, 
+							eventManager, 
+							inputManager);
+
+	SystemManager systemManager(services);
 }
 
 static void StartGameLoop()
@@ -73,6 +78,47 @@ static void StartGameLoop()
 
 static void UpdateGameLoop()
 {
+	// Update Inputs
+	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_);
+
+	// Escape to close the game
+	if (inputManager.CheckKeyPressed(GLFW_KEY_ESCAPE))
+	{
+		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
+	}
+
+	// WASD for movement 
+	if (inputManager.CheckKeyPressed(GLFW_KEY_W))
+	{
+		componentManager.UpdateComponents<TransformComponent>([](TransformComponent& component)
+			{
+				component.position_ += Vector2D(0, -100) * services.GetDeltaTime();
+			});
+	}
+
+	if (inputManager.CheckKeyPressed(GLFW_KEY_A))
+	{
+		componentManager.UpdateComponents<TransformComponent>([](TransformComponent& component)
+			{
+				component.position_ += Vector2D(-100, 0) * services.GetDeltaTime();
+			});
+	}
+
+	if (inputManager.CheckKeyPressed(GLFW_KEY_S))
+	{
+		componentManager.UpdateComponents<TransformComponent>([](TransformComponent& component)
+			{
+				component.position_ += Vector2D(0, 100) * services.GetDeltaTime();
+			});
+	}
+
+	if (inputManager.CheckKeyPressed(GLFW_KEY_D))
+	{
+		componentManager.UpdateComponents<TransformComponent>([](TransformComponent& component)
+			{
+				component.position_ += Vector2D(100, 0) * services.GetDeltaTime();
+			});
+	}
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 }
@@ -87,4 +133,5 @@ static void ExitGameLoop()
 	componentManager.Clear();
 	gameObjectManager.Clear();
 	eventManager.Clear();
+	inputManager.Clear();
 }

@@ -64,7 +64,7 @@ namespace Engine
                 eventManager_(eventManager),
                 inputManager_(inputManager)
             {
-
+            
             }
 
             // Getter for GameObjectManager

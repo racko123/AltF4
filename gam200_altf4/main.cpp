@@ -80,6 +80,7 @@ int WINAPI wWinMain(
 	// Clean resources
 	std::cout << "Clearing resources..." << std::endl;
 	glfwDestroyWindow(Window::GLFWApplication::ptrWindow_);
+	glfwTerminate();
 	std::cout << "Windows application terminated" << std::endl;;
 
 	// End of program confirmation
