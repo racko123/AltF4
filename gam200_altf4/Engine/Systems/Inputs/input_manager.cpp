@@ -1,0 +1,105 @@
+/*= ====================================================================================== =//
+| All content © 2024 / 2025 DigiPen Institute of Technology Singapore.All rights reserved. |
+//========================================================================================/
+/*!
+\file       input_system.cpp
+\author     Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
+\brief      This file includes function definitions for the input system class.
+\log        23/09/24 - Created file
+*/
+//========================================================================================//
+
+//===================//
+//  HEADERS
+//===================//
+
+// Main header
+#include "input_manager.hpp"
+
+//===================//
+//  DEFINITIONS
+//===================//
+
+namespace Engine
+{
+	
+	InputManager::InputManager()
+		: keyStateList(), mouseButtonStateList()
+	{
+	}
+
+	void InputManager::ProcessInput(GLFWwindow* window)
+	{
+		double xPos, yPos;
+		glfwGetCursorPos(window, &xPos, &yPos);
+		mousePos.SetX(static_cast<float>(xPos));
+		mousePos.SetY(static_cast<float>(yPos));
+
+		for (auto i = keyStateList.begin(); i != keyStateList.end(); i++) 
+		{
+
+			int state = glfwGetKey(window, i->first);
+			if (state == GLFW_PRESS)
+			{
+				SetKeyState(i->first, true);
+			}
+			else if (state == GLFW_RELEASE)
+			{
+				SetKeyState(i->first, false);
+			}
+		}
+
+		for (auto i = mouseButtonStateList.begin(); i != mouseButtonStateList.end(); i++) 
+		{
+
+			int state = glfwGetMouseButton(window, i->first);
+			if (state == GLFW_PRESS)
+			{
+				SetMouseButtonState(i->first, true);
+			}
+			else if (state == GLFW_RELEASE)
+			{
+				SetMouseButtonState(i->first, false);
+			}
+		}
+	}
+
+	void InputManager::SetKeyState(int key, bool state)
+	{
+		// Update the previous state first
+		prevKeyStateList[key] = keyStateList[key];
+		// Update the current state
+		keyStateList[key] = state;
+	}
+
+	bool InputManager::CheckKeyReleased(int key)
+	{
+		if (prevKeyStateList[key] == true && keyStateList[key] == false) {
+			return true;
+		}
+		return false;
+	}
+
+	void InputManager::SetMouseButtonState(int key, bool state) 
+	{
+		// Update the previous state first
+		prevMouseButtonList[key] = mouseButtonStateList[key];
+		// Update the current state
+		mouseButtonStateList[key] = state;
+	}
+
+	bool InputManager::CheckMouseButtonReleased(int key)
+	{
+		if (prevMouseButtonList[key] == true && mouseButtonStateList[key] == false) {
+			return true;
+		}
+		return false;
+	}
+
+	void InputManager::Clear()
+	{
+		keyStateList.clear();
+		mouseButtonStateList.clear();
+	}
+
+}
