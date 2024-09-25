@@ -32,6 +32,7 @@ namespace Engine
 			++key)
 		{
 			keyStateList[key] = false;
+			prevKeyStateList[key] = false;
 		}
 
 		// Initializes the map with all default
@@ -46,7 +47,7 @@ namespace Engine
 
 	void InputSystem::Update()
 	{
-		glfwSetKeyCallback(Window::GLFWApplication::ptrWindow_, KeyCallback);
+
 	}
 
 	void InputSystem::Terminate()
@@ -55,41 +56,71 @@ namespace Engine
 		mouseButtonStateList.clear();
 	}
 
-	void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
+	void InputSystem::ProcessInput(GLFWwindow* window)
 	{
-		UNREFERENCED_PARAMETER(window);
-		UNREFERENCED_PARAMETER(scancode);
-		UNREFERENCED_PARAMETER(mods);
+		double xPos, yPos;
+		glfwGetCursorPos(window, &xPos, &yPos);
+		mousePos.SetX(static_cast<float>(xPos));
+		mousePos.SetY(static_cast<float>(yPos));
 
-		if (action == GLFW_PRESS)
+		for (auto i = keyStateList.begin(); i != keyStateList.end(); i++) 
 		{
-			/*InputSystem::SetKeyState(key, true);*/
+
+			int state = glfwGetKey(window, i->first);
+			if (state == GLFW_PRESS)
+			{
+				SetKeyState(i->first, true);
+			}
+			else if (state == GLFW_RELEASE)
+			{
+				SetKeyState(i->first, false);
+			}
 		}
-		else if (action == GLFW_RELEASE)
+
+		for (auto i = mouseButtonStateList.begin(); i != mouseButtonStateList.end(); i++) 
 		{
-			/*InputSystem::SetKeyState(key, false);*/
+
+			int state = glfwGetMouseButton(window, i->first);
+			if (state == GLFW_PRESS)
+			{
+				SetMouseButtonState(i->first, true);
+			}
+			else if (state == GLFW_RELEASE)
+			{
+				SetMouseButtonState(i->first, false);
+			}
 		}
-
-	}
-
-	void MouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
-	{
-		UNREFERENCED_PARAMETER(window);
-		UNREFERENCED_PARAMETER(button);
-		UNREFERENCED_PARAMETER(action);
-		UNREFERENCED_PARAMETER(mods);
-	}
-
-	void MousePosCallback(GLFWwindow* window, double xpos, double ypos)
-	{
-		UNREFERENCED_PARAMETER(window);
-		UNREFERENCED_PARAMETER(xpos);
-		UNREFERENCED_PARAMETER(ypos);
 	}
 
 	void InputSystem::SetKeyState(int key, bool state)
 	{
-		/*keyStateList[key] = state;*/
+		// Update the previous state first
+		prevKeyStateList[key] = keyStateList[key];
+		// Update the current state
+		keyStateList[key] = state;
 	}
 
+	bool InputSystem::CheckKeyReleased(int key)
+	{
+		if (prevKeyStateList[key] == true && keyStateList[key] == false) {
+			return true;
+		}
+		return false;
+	}
+
+	void InputSystem::SetMouseButtonState(int key, bool state) 
+	{
+		// Update the previous state first
+		prevMouseButtonList[key] = mouseButtonStateList[key];
+		// Update the current state
+		mouseButtonStateList[key] = state;
+	}
+
+	bool InputSystem::CheckMouseButtonReleased(int key)
+	{
+		if (prevMouseButtonList[key] == true && mouseButtonStateList[key] == false) {
+			return true;
+		}
+		return false;
+	}
 }
