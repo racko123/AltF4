@@ -14,49 +14,21 @@
 //===================//
 
 // Main header
-#include "input_system.hpp"
+#include "input_manager.hpp"
+
+//===================//
+//  DEFINITIONS
+//===================//
 
 namespace Engine
 {
-	InputSystem::InputSystem(Engine::ComponentManager& cm)
-		: Engine::System("InputSystem", cm) {}
-
-	//InputSystem::InputSystem(EventSystem& eventSystem){}
-
-	void InputSystem::Initialise()
+	
+	InputManager::InputManager()
+		: keyStateList(), mouseButtonStateList()
 	{
-		// Initializes the map with all default 
-		// GLFW keys and sets to false
-		for (int key = GLFW_KEY_SPACE;
-			key <= GLFW_KEY_LAST;
-			++key)
-		{
-			keyStateList[key] = false;
-			prevKeyStateList[key] = false;
-		}
-
-		// Initializes the map with all default
-		// GLFW mouse buttons and sets to false
-		for (int mouseButton = GLFW_MOUSE_BUTTON_1;
-			mouseButton <= GLFW_MOUSE_BUTTON_MIDDLE;
-			++mouseButton)
-		{
-			mouseButtonStateList[mouseButton] = false;
-		}
 	}
 
-	void InputSystem::Update()
-	{
-
-	}
-
-	void InputSystem::Terminate()
-	{
-		keyStateList.clear();
-		mouseButtonStateList.clear();
-	}
-
-	void InputSystem::ProcessInput(GLFWwindow* window)
+	void InputManager::ProcessInput(GLFWwindow* window)
 	{
 		double xPos, yPos;
 		glfwGetCursorPos(window, &xPos, &yPos);
@@ -92,7 +64,7 @@ namespace Engine
 		}
 	}
 
-	void InputSystem::SetKeyState(int key, bool state)
+	void InputManager::SetKeyState(int key, bool state)
 	{
 		// Update the previous state first
 		prevKeyStateList[key] = keyStateList[key];
@@ -100,7 +72,7 @@ namespace Engine
 		keyStateList[key] = state;
 	}
 
-	bool InputSystem::CheckKeyReleased(int key)
+	bool InputManager::CheckKeyReleased(int key)
 	{
 		if (prevKeyStateList[key] == true && keyStateList[key] == false) {
 			return true;
@@ -108,7 +80,7 @@ namespace Engine
 		return false;
 	}
 
-	void InputSystem::SetMouseButtonState(int key, bool state) 
+	void InputManager::SetMouseButtonState(int key, bool state) 
 	{
 		// Update the previous state first
 		prevMouseButtonList[key] = mouseButtonStateList[key];
@@ -116,11 +88,18 @@ namespace Engine
 		mouseButtonStateList[key] = state;
 	}
 
-	bool InputSystem::CheckMouseButtonReleased(int key)
+	bool InputManager::CheckMouseButtonReleased(int key)
 	{
 		if (prevMouseButtonList[key] == true && mouseButtonStateList[key] == false) {
 			return true;
 		}
 		return false;
 	}
+
+	void InputManager::Clear()
+	{
+		keyStateList.clear();
+		mouseButtonStateList.clear();
+	}
+
 }

@@ -2,7 +2,7 @@
 | All content © 2024 / 2025 DigiPen Institute of Technology Singapore.All rights reserved. |
 //========================================================================================/
 /*!
-\file       input_system.hpp
+\file       input_manager.hpp
 \author     Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 \brief      This file includes function declarations for the input system class.
 \log        23/09/24 - Created file
@@ -10,8 +10,8 @@
 //========================================================================================//
 
 // Header Guard
-#ifndef __INPUT_SYSTEM__
-#define __INPUT_SYSTEM__
+#ifndef __INPUT_MANAGER__
+#define __INPUT_MANAGER__
 
 //===================//
 //  HEADERS
@@ -19,9 +19,6 @@
 
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
-
-// Inherit from System
-#include "../system.hpp"
 
 // For GLFW window
 #include "../../Window/Application/glfw_application.hpp"
@@ -32,17 +29,11 @@
 
 namespace Engine
 {
-	class InputSystem : public Engine::System
+	class InputManager
 	{
 
 	public:
-		InputSystem(Engine::ComponentManager& cm);
-		//InputSystem(EventSystem& eventSystem);
-
-		//pure virtual functions must be overidden in derived classes
-		void Initialise() override;
-		void Update() override;
-		void Terminate() override;
+		InputManager();
 
 		void ProcessInput(GLFWwindow* window);
 
@@ -55,6 +46,8 @@ namespace Engine
 		void SetMouseButtonState(int button, bool state);
 
 		Vector2D CheckMousePos() const { return mousePos; };
+
+		void Clear();
 
 	protected:
 
@@ -77,4 +70,4 @@ namespace Engine
 	};//end of class InputSystem
 
 }//end of namespace Engine
-#endif __INPUT_SYSTEM__
+#endif __INPUT_MANAGER__
