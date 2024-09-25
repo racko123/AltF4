@@ -45,7 +45,8 @@ namespace Engine
 
 		bool CheckMouseButtonPressed(int button) { return mouseButtonStateList[button]; };
 		bool CheckMouseButtonReleased(int button);
-		bool CheckMouseButtonTriggered(int key);
+		bool CheckMouseButtonTriggered(int button);
+		bool CheckMouseButtonHeld(int button);
 		void SetMouseButtonState(int button, bool state);
 
 		Vector2D CheckMousePos() const { return mousePos; };
