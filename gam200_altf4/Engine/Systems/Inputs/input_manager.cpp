@@ -80,6 +80,22 @@ namespace Engine
 		return false;
 	}
 
+	bool InputManager::CheckKeyTriggered(int key)
+	{
+		if (prevKeyStateList[key] == false && keyStateList[key] == true) {
+			return true;
+		}
+		return false;
+	}
+
+	bool InputManager::CheckKeyHeld(int key)
+	{
+		if (prevKeyStateList[key] == true && keyStateList[key] == true) {
+			return true;
+		}
+		return false;
+	}
+
 	void InputManager::SetMouseButtonState(int key, bool state) 
 	{
 		// Update the previous state first
@@ -91,6 +107,22 @@ namespace Engine
 	bool InputManager::CheckMouseButtonReleased(int key)
 	{
 		if (prevMouseButtonList[key] == true && mouseButtonStateList[key] == false) {
+			return true;
+		}
+		return false;
+	}
+	
+	bool InputManager::CheckMouseButtonTriggered(int button)
+	{
+		if (prevMouseButtonList[button] == false && mouseButtonStateList[button] == true) {
+			return true;
+		}
+		return false;
+	}
+
+	bool InputManager::CheckMouseButtonHeld(int button)
+	{
+		if (prevMouseButtonList[button] == true && mouseButtonStateList[button] == true) {
 			return true;
 		}
 		return false;

@@ -176,7 +176,6 @@ static void StartGameLoop()
 	systemManager.RegisterSystem<TestSystem>();
 	systemManager.RegisterSystem<Engine::TransformSystem>();
 	systemManager.RegisterSystem<Graphics::GraphicsSystem>();
-	systemManager.RegisterSystem<Engine::InputSystem>();
 
 
 	// Initialise All Systems

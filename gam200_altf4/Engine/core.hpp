@@ -52,6 +52,6 @@
 #include "Systems/Transform/transform_system.hpp"
 
 // Provides the class to the input system
-#include "Systems/Inputs/input_system.hpp"
+#include "Systems/Inputs/input_manager.hpp"
 
 #endif __CORE__
