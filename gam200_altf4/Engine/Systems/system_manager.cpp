@@ -21,7 +21,7 @@
 //  DEFINITION
 //===================//
 
-Engine::SystemManager::SystemManager(SystemService& services)
+Engine::SystemManager::SystemManager(SystemServices& services)
 	: services_(services), systems_(), systemNameToTypeMap_()
 {
 

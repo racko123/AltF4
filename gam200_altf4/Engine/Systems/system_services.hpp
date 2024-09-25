@@ -42,11 +42,11 @@
 namespace Engine
 {
     // A wrapper class to manage game systems and their dependencies
-    class SystemService
+    class SystemServices
     {
         public:
             // Constructor to setup the references to each managers
-            SystemService(GameObjectManager& gameObjectManager,
+            SystemServices(GameObjectManager& gameObjectManager,
                 ComponentManager& componentManager,
                 EventManager& eventManager)
                 : gameObjectManager_(gameObjectManager),

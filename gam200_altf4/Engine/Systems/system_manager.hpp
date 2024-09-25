@@ -36,7 +36,7 @@ namespace Engine
 		public:
 			// Parameterised constructor for system manager to hold a reference to
 			// the component manager.
-			SystemManager(SystemService& services);
+			SystemManager(SystemServices& services);
 
 			// Registers a new system via its type index.
 			template<typename T>
@@ -57,7 +57,7 @@ namespace Engine
 
 		private:
 			// Wrapper class reference to all the system services
-			SystemService& services_;
+			SystemServices& services_;
 
 			// Stores registered systems mapped by their type index.
 			std::vector<std::pair<std::type_index, std::unique_ptr<System>>> systems_;

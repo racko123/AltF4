@@ -36,7 +36,7 @@ namespace Engine
     {
         public:
             // Parameterised constructor for component manager with default size for pools.
-            ComponentManager(size_t defaultSize);
+            ComponentManager(size_t defaultSize = 1024);
 
             // Registers a new component via its type index and name.
             template<typename T>

@@ -21,7 +21,7 @@
 //  DECLARATION
 //===================//
 
-Engine::System::System(SystemService& services)
+Engine::System::System(SystemServices& services)
 	: services_(services), typeIndex_(std::type_index(typeid(*this)))
 {
 
