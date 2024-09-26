@@ -17,7 +17,7 @@
 #include "physics_component.hpp"
 
 //===================//
-//  DECLARATIONS
+//  DEFINITION
 //===================//
 
 namespace Engine
