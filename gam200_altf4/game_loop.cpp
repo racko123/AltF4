@@ -74,6 +74,10 @@ static void StartGameLoop()
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
 		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
 	}
+
+	EventCallbackIdentifier id = eventManager.RegisterCallback([](EventContext const& e) { std::cout << e.GetContext<EventType::UserDefined>() << std::endl; });
+	eventManager.Subscribe<EventType::UserDefined>(id);
+	eventManager.Trigger<EventType::UserDefined>("Test");
 }
 
 static void UpdateGameLoop()
@@ -82,7 +86,7 @@ static void UpdateGameLoop()
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_);
 
 	// Escape to close the game
-	if (inputManager.CheckKeyPressed(GLFW_KEY_ESCAPE))
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
 	{
 		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
 	}

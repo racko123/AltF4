@@ -45,12 +45,12 @@ bool Engine::ComponentManager::SerialiseComponent(size_t index, std::string cons
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        if (componentPool.second.get()->GetTypeName() == componentName)
+        if (componentPool.second->GetTypeName() == componentName)
         {
             // Only serialise active components
-            if (componentPool.second.get()->IsObjectActive(index) == true)
+            if (componentPool.second->IsObjectActive(index) == true)
             {
-                void* object = componentPool.second.get()->GetObjectPointer(index);
+                void* object = componentPool.second->GetObjectPointer(index);
                 componentData = static_cast<Component*>(object)->Serialize();
                 return true;
             }
@@ -69,12 +69,12 @@ void Engine::ComponentManager::DeserialiseComponent(size_t index, std::string co
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        if (componentPool.second.get()->GetTypeName() == componentName)
+        if (componentPool.second->GetTypeName() == componentName)
         {
-            void* object = componentPool.second.get()->GetObjectPointer(index);
-            if (componentPool.second.get()->IsObjectActive(index) == false)
+            void* object = componentPool.second->GetObjectPointer(index);
+            if (componentPool.second->IsObjectActive(index) == false)
             {
-                componentPool.second.get()->CreateObjectAtIndex(index);
+                componentPool.second->CreateObjectAtIndex(index);
             }
             static_cast<Component*>(object)->Deserialize(componentData);
             return;
@@ -88,7 +88,7 @@ void Engine::ComponentManager::CopyAllComponentsAtIndex(size_t destination, size
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        componentPool.second.get()->CopyObject(destination, source);
+        componentPool.second->CopyObject(destination, source);
     }
 }
 
@@ -96,7 +96,7 @@ void Engine::ComponentManager::MarkAllComponentsAtIndex(size_t index)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        componentPool.second.get()->MarkObject(index);
+        componentPool.second->MarkObject(index);
     }
 }
 
@@ -104,7 +104,7 @@ void Engine::ComponentManager::RemoveAllComponentsAtIndex(size_t index)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-       componentPool.second.get()->DestroyObject(index);
+       componentPool.second->DestroyObject(index);
     }
 }
 
@@ -112,7 +112,7 @@ void Engine::ComponentManager::ResizePools(size_t newSize)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        componentPool.second.get()->ResizePool(newSize);
+        componentPool.second->ResizePool(newSize);
     }
 }
 
@@ -130,7 +130,7 @@ void Engine::ComponentManager::Reset()
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-        componentPool.second.get()->Reset();
+        componentPool.second->Reset();
     }
 }
 

@@ -87,7 +87,7 @@ void Engine::SystemManager::RegisterSystem(std::string systemName)
 	}
 	
 	systems_.emplace_back(typeIndex, std::make_unique<T>(services_));
-	systems_.back().second.get()->SetName(systemName);
+	systems_.back().second->SetName(systemName);
 	systemNameToTypeMap_.emplace(systemName, typeIndex);
 }
 
@@ -102,7 +102,7 @@ void Engine::SystemManager::SendSystemMessage(SystemMessageIdentifier messageId)
 	{
 		if (system.first == typeIndex)
 		{
-			system.second.get()->ReceiveSystemMessage(messageId);
+			system.second->ReceiveSystemMessage(messageId);
 		}
 	}
 }

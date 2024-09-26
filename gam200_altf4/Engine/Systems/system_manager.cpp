@@ -31,7 +31,7 @@ void Engine::SystemManager::SendSystemMessageToAll(SystemMessageIdentifier messa
 {
 	for (std::pair<std::type_index, std::unique_ptr<System>>& system : systems_)
 	{
-		system.second.get()->ReceiveSystemMessage(messageId);
+		system.second->ReceiveSystemMessage(messageId);
 	}
 }
 
@@ -48,7 +48,7 @@ void Engine::SystemManager::SendSystemMessage(std::string const& systemName, Sys
 	{
 		if (system.first == it->second)
 		{
-			system.second.get()->ReceiveSystemMessage(messageId);
+			system.second->ReceiveSystemMessage(messageId);
 		}
 	}
 }
