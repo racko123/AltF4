@@ -20,7 +20,8 @@
 //===================//
 
 Engine::GameEngine::GameEngine(size_t maxObjects)
-	: eventManager(),
+	: maxObjects_(maxObjects),
+	eventManager(),
 	componentManager(maxObjects),
 	gameObjectManager(componentManager, maxObjects),
 	inputManager(),
@@ -72,7 +73,7 @@ void Engine::GameEngine::Initialise()
 		};
 	
 	// Create Instances
-	for (size_t x = 0; x < 100; ++x)
+	for (size_t x = 0; x < maxObjects_ - 10; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));

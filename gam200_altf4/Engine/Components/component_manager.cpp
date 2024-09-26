@@ -104,7 +104,10 @@ void Engine::ComponentManager::RemoveAllComponentsAtIndex(size_t index)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
-       componentPool.second->DestroyObject(index);
+        if (componentPool.second->IsObjectActive(index) == true)
+        {
+            componentPool.second->DestroyObject(index);
+        }
     }
 }
 

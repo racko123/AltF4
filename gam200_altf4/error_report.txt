@@ -112,3 +112,15 @@ Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Engine\Components\component_m
 Function: Engine::ComponentManager::GetComponentPool
 Line: 145
 ====================================
+====================================
+Error Message: Attempted to destroy an inactive Object.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::ColorComponent>::DestroyObject
+Line: 235
+====================================
+====================================
+Error Message: Attempted to destroy an inactive Object.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::ColorComponent>::DestroyObject
+Line: 235
+====================================

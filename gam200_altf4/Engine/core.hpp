@@ -71,7 +71,7 @@ namespace Engine
 	{
 		public:
 			// Parameterised constructor for game engine
-			GameEngine(size_t maxObjects);
+			GameEngine(size_t maxObjects = 1024);
 
 			// Initialise managers and systems
 			void Initialise();
@@ -83,6 +83,7 @@ namespace Engine
 			void Terminate();
 
 		private:
+			size_t maxObjects_;
 			// Engine managers
 			EventManager eventManager;
 			ComponentManager componentManager;
