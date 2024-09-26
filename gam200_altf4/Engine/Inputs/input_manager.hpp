@@ -39,10 +39,14 @@ namespace Engine
 
 		bool CheckKeyPressed(int key) { return keyStateList[key]; };
 		bool CheckKeyReleased(int key);
+		bool CheckKeyTriggered(int key);
+		bool CheckKeyHeld(int key);
 		void SetKeyState(int key, bool state);
 
 		bool CheckMouseButtonPressed(int button) { return mouseButtonStateList[button]; };
 		bool CheckMouseButtonReleased(int button);
+		bool CheckMouseButtonTriggered(int button);
+		bool CheckMouseButtonHeld(int button);
 		void SetMouseButtonState(int button, bool state);
 
 		Vector2D CheckMousePos() const { return mousePos; };
