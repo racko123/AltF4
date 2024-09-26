@@ -31,11 +31,13 @@ enum PresetColour
 
 struct Colour4D
 {
-	//unsigned char constructor, meant for 0-255 byte range
-	Colour4D(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
-
 	//float constructor, meant for 0.f-1.f range
-	Colour4D(float r, float g, float b, float a);
+	//'a' has default value of 1.f, means if value not provided then it will automatically be set to 1.f
+	Colour4D(float r, float g, float b, float a = 1.f);
+
+	//unsigned char constructor, meant for 0-255 byte range
+	//'a' has default value of 255, means if value not provided then it will automatically be set to 255
+	Colour4D(unsigned char r, unsigned char g, unsigned char b, unsigned char a = 255);
 
 	//constructor for using the enum colours
 	Colour4D(PresetColour colour);
