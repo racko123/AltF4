@@ -16,9 +16,6 @@
 // Pre-compiled headers for the core engine
 #include "Engine/core.hpp"
 
-// TEMPORARY Game Loop
-#include "game_loop.cpp"
-
 //===================//
 //  DEFINITIONS
 //===================//
@@ -34,6 +31,11 @@ int WINAPI wWinMain(
 	UNREFERENCED_PARAMETER(lpCmdLine);
 	UNREFERENCED_PARAMETER(nCmdShow);
 
+	// Enable memory leak detection (DEBUG MODE only)
+#ifdef _DEBUG
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+#endif	
+
 	// Initialise console
 	Window::Console console;
 
@@ -42,6 +44,7 @@ int WINAPI wWinMain(
 		console.GenerateErrorReport("Failed to initialise console!");
 		return 0;
 	}
+
 	std::cout << "Console Initialised" << std::endl;
 
 	if (!Window::GLFWApplication::Initialise(800, 600, "GAM"))
@@ -49,43 +52,41 @@ int WINAPI wWinMain(
 		std::cout << "Failed to initialize GLFW window!" << std::endl;
 		return 0;
 	}
-
-	// Enable memory leak detection (DEBUG MODE only)
-#ifdef _DEBUG
-	Window::MemoryLeakDetector memoryLeakDetector;
-	memoryLeakDetector.EnableMemoryLeakDetection();
-#endif	
+	
+	// Start game engine
+	Engine::GameEngine gameEngine(1024);
 
 	// Run application
 	try
 	{
-		// TEMPORARY Game loop for debugging purposes
-		StartGameLoop();
+		// Initialise game engine
+		gameEngine.Initialise();
 
+		// Game loop
 		while(glfwWindowShouldClose(Window::GLFWApplication::ptrWindow_) == false)
 		{
 			glfwPollEvents();
 			Window::GLFWApplication::UpdateTime(1.0);
-			UpdateGameLoop();
+			gameEngine.Update();
 			glfwSwapBuffers(Window::GLFWApplication::ptrWindow_);
 		}
+
+		// Terminate game engine
+		gameEngine.Terminate();
 	}
 	catch (std::exception const& exception)
 	{
 		console.HandleException(exception);
+
+		// Terminate game engine
+		gameEngine.Terminate();
 	}
 
-	ExitGameLoop();
-	
 	// Clean resources
 	std::cout << "Clearing resources..." << std::endl;
 	glfwDestroyWindow(Window::GLFWApplication::ptrWindow_);
 	glfwTerminate();
 	std::cout << "Windows application terminated" << std::endl;;
-
-	// End of program confirmation
-	std::cout << "Press enter to close window..." << std::endl;
-	std::cin.get();
 
 	// Terminate console
 	console.Terminate();

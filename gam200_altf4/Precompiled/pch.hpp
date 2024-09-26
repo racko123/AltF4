@@ -129,9 +129,6 @@
 //	DESIGN PATTERNS
 //===================//
 
-// Provides a class template to provide a single global access to an instance of the class.
-#include "Patterns/singleton.hpp"
-
 // Provides a template class to provide a defined number of elements that can be recycled 
 // without constantly allocating memory.
 #include "Patterns/pool.hpp"

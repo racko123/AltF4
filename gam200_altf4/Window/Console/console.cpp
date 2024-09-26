@@ -3,9 +3,8 @@
 //========================================================================================*/
 /*!
 \file		console.cpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief		This file contains the definitions for the Console class, which provides a
-			console for debug logging through std::cout and std::cerr.
+\author		Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
+\brief		This file contains function definitions for the console class.
 \log		07/09/24 - Created file
 			19/09/24 - Updated PrintFps() function
 */
@@ -22,6 +21,7 @@
 //  DEFINITIONS
 //===================//
 
+// Initialises the console and redirects the input and output streams
 bool Window::Console::Initialise()
 {
 	if (AllocConsole() == false)
@@ -36,11 +36,13 @@ bool Window::Console::Initialise()
 	return true;
 }
 
+// Cleans up and closes the console
 void Window::Console::Terminate()
 {
 	FreeConsole();
 }
 
+// Handles exception by logging the error message
 void Window::Console::HandleException(std::exception const& exception)
 {
 	std::cerr << "An exception is thrown, generating error report!" << std::endl;
@@ -50,6 +52,7 @@ void Window::Console::HandleException(std::exception const& exception)
 	GenerateErrorReport(exception.what());
 }
 
+// Generates a error report to a file
 void Window::Console::GenerateErrorReport(std::string const& errorMessage)
 {
 	std::ofstream errorReportFile("error_report.txt", std::ios::app);
@@ -67,12 +70,13 @@ void Window::Console::GenerateErrorReport(std::string const& errorMessage)
 	errorReportFile.close();
 
 	std::cerr << "Report generated in error_report.txt!" << std::endl;
+
 }
 
 // Function to print calculated FPS to console
 // Use in game loop by calling console.PrintFps()
-void Window::Console::PrintFps() {
-
+void Window::Console::PrintFps() 
+{
 	// This will store fps
 	static int framesPerSecond = 0;
 

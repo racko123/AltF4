@@ -10,6 +10,7 @@
             base class that object pool inherits from to allow different types of object
             pool to be stored under the same vector using a unique pointer.
 \log        11/09/24 - Created file
+            12/09/24 - Create a pool base class for type erasure
 */
 //========================================================================================//
 

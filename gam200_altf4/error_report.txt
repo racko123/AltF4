@@ -106,3 +106,9 @@ Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_ma
 Function: Engine::GameObjectManager::CreateGameObject
 Line: 46
 ====================================
+====================================
+Error Message: Referenced component class Engine::TransformComponent is not registered.
+Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 145
+====================================
