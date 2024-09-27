@@ -49,14 +49,14 @@ void Engine::GameEngine::Initialise()
 	GameObject prefab = gameObjectManager.CreateGameObject();
 	
 	TransformComponent& transform = gameObjectManager.AddComponent<TransformComponent>(prefab);
-	transform.scale_.Set(10, 10);
+	transform.scale_.Set(100, 100);
 	transform.rotation_ = 0;
 	
 	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
 	physics.isUsingExternalForces_ = false;
 	
-	CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
-	collision.CreateCollider(CollisionType::Rectangle);
+	//CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
+	//collision.CreateCollider(CollisionType::Rectangle);
 	
 	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
 	texture.Deserialize("Arrow_Down");
@@ -73,7 +73,7 @@ void Engine::GameEngine::Initialise()
 		};
 	
 	// Create Instances
-	for (size_t x = 0; x < maxObjects_ - 10; ++x)
+	for (size_t x = 0; x < 1; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
@@ -87,7 +87,7 @@ void Engine::GameEngine::Update()
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_); // must be first
 
 	// Escape to close the game
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
 	{
 		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
 	}

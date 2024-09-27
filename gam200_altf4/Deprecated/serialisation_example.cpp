@@ -68,6 +68,7 @@ static void DeserialiseExample(GameObjectManager& gameObjectManager, ComponentMa
 		}
 	}
 
+
 	gameObjectManager.RegisterPrefab(prefabName, prefab);
 
 	prefabFile.close();

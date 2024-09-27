@@ -118,6 +118,10 @@
 // Provide time based utilities
 #include <chrono>
 
+// Provides json serialisation
+#include "nlohmann/json.hpp"
+#define JSON_USE_IMPLICIT_CONVERSIONS 1
+
 //===================//
 //	EXTENSIONS
 //===================//
@@ -145,5 +149,7 @@
 
 // Provides the colour 4d class
 #include "Math/colour4d.hpp"
+
+#define PI 3.141592653589f
 
 #endif __PCH__

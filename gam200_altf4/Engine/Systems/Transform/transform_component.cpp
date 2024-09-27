@@ -2,9 +2,10 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file       texture_component.hpp
-@author  	junkiat.lim@digipen.edu
-@brief    	This file contains the definition for the texture component
+\file       transform_component.cpp
+\author
+\brief      This file contains the definitions of the transform component that holds the
+			object's position, rotation, scale and parent if any.
 @log		18/09/24 - Created file
 */
 //========================================================================================//
