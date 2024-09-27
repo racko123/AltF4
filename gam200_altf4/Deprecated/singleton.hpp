@@ -1,13 +1,13 @@
+////////////////////////////////////////////////////////////////////////////////////////////
+// DEPRECATED                                                                             //
+// CHANGED TO DEPENDENCY INJECTION APPROACH                                               //
+////////////////////////////////////////////////////////////////////////////////////////////
+
 /*========================================================================================//
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file       singleton.hpp
-\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief      This file contains declarations and definitions for a singleton template to 
-            provide a single global access to an instance of the class throughout the 
-            application lifetime.
-\log        11/09/24 - Created file
 */
 //========================================================================================//
 

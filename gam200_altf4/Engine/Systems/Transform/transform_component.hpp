@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       transform_component.hpp
-\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
+\author     
 \brief      This file contains the declaration of the transform component that holds the
 			object's position, rotation, scale and parent if any.
 \log        22/09/24 - Created file

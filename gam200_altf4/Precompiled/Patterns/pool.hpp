@@ -10,6 +10,7 @@
             base class that object pool inherits from to allow different types of object
             pool to be stored under the same vector using a unique pointer.
 \log        11/09/24 - Created file
+            12/09/24 - Create a pool base class for type erasure
 */
 //========================================================================================//
 
@@ -110,6 +111,9 @@ class ObjectPool : public Pool
 
         // Resizes the object pool to the specified new size and returns true if successful.
         bool ResizePool(size_t newSize) override;
+
+        // Move data to pool at index
+        void MoveObject(size_t index, T&& data);
 
         // Resets the value of all objects.
         void Reset() override;
@@ -258,7 +262,7 @@ void ObjectPool<T>::CreateObjectAtIndex(size_t index)
         THROW_ERROR("Object is already assigned.");
     }
 
-    poolObjects_[index] = T();
+    poolObjects_[index] = std::move(T());
     poolObjectStatus_[index] = TRUE;
     activePoolIndexes_.push_back(index);
 }
@@ -291,11 +295,17 @@ bool ObjectPool<T>::ResizePool(size_t newSize)
 }
 
 template<typename T>
+void ObjectPool<T>::MoveObject(size_t index, T&& data)
+{
+    poolObjects_[index] = std::move(data);
+}
+
+template<typename T>
 void ObjectPool<T>::Reset()
 {
     for (size_t x = 0; x < poolObjects_.size(); ++x)
     {
-        poolObjects_[x] = T();
+        poolObjects_[x] = std::move(T());
         poolObjectStatus_[x] = false;
     }
 

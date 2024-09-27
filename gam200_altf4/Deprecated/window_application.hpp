@@ -1,12 +1,13 @@
+////////////////////////////////////////////////////////////////////////////////////////////
+// DEPRECATED                                                                             //
+// A PLACEHOLDER IMPLEMENTATION FOR WINDOWS APPLICATION, REPLACED BY GLFW                 //
+////////////////////////////////////////////////////////////////////////////////////////////
+
 /*========================================================================================//
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		window_application.hpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief		This file contains the declarations for the WindowApplication class for
-			creating and managing a Windows application.
-\log		11/09/24 - Created file
 */
 //========================================================================================//
 

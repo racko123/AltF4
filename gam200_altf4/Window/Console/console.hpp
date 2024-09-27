@@ -3,9 +3,8 @@
 //========================================================================================*/
 /*!
 \file		console.hpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief		This file contains the declarations for the Console class, which provides a
-            console for debug logging through std::cout and std::cerr.
+\author		Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
+\brief		This file contains function declarations for the console class.
 \log		11/09/24 - Created file
 			19/09/24 - Updated PrintFps() function
 */

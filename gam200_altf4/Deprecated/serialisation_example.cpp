@@ -1,3 +1,8 @@
+////////////////////////////////////////////////////////////////////////////////////////////
+// DEPRECATED                                                                             //
+// A PLACEHOLDER IMPLEMENTATION FOR SERIALISATION                                         //
+////////////////////////////////////////////////////////////////////////////////////////////
+
 #include "Engine/core.hpp"
 
 using namespace Engine;
@@ -62,6 +67,7 @@ static void DeserialiseExample(GameObjectManager& gameObjectManager, ComponentMa
 			componentManager.DeserialiseComponent(prefab, componentName, line);
 		}
 	}
+
 
 	gameObjectManager.RegisterPrefab(prefabName, prefab);
 

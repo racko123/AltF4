@@ -3,10 +3,9 @@
 //========================================================================================*/
 /*!
 \file       error_info.hpp
-\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief      This file contains declarations for an error that extends std::exception
-            to store more information of the exception that is thrown.
-\log        11/09/24 - Created file.
+\author     
+\brief      
+\log        11/09/24 - Created file
 */
 //========================================================================================//
 

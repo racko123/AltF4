@@ -3,9 +3,8 @@
 //========================================================================================*/
 /*!
 \file       error_info.cpp
-\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
-\brief      This file contains definitions for an error that inherits from std::exception
-            to store more information of the exception that is thrown.
+\author     
+\brief      
 \log        11/09/24 - Created file
 */
 //========================================================================================//

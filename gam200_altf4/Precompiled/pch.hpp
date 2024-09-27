@@ -118,6 +118,10 @@
 // Provide time based utilities
 #include <chrono>
 
+// Provides json serialisation
+#include "nlohmann/json.hpp"
+#define JSON_USE_IMPLICIT_CONVERSIONS 1
+
 //===================//
 //	EXTENSIONS
 //===================//
@@ -128,9 +132,6 @@
 //===================//
 //	DESIGN PATTERNS
 //===================//
-
-// Provides a class template to provide a single global access to an instance of the class.
-#include "Patterns/singleton.hpp"
 
 // Provides a template class to provide a defined number of elements that can be recycled 
 // without constantly allocating memory.
@@ -145,5 +146,10 @@
 
 // Provides a 3 by 3 matrix class
 #include "Math/matrix3x3.hpp"
+
+// Provides the colour 4d class
+#include "Math/colour4d.hpp"
+
+#define PI 3.141592653589f
 
 #endif __PCH__
