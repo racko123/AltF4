@@ -18,7 +18,7 @@
 //  DECLARATION
 //===================//
 
-enum PresetColour
+enum class PresetColour : char
 {
 	COLOUR_BLACK,
 	COLOUR_WHITE,
