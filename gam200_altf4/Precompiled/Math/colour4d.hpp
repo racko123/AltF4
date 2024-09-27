@@ -43,10 +43,10 @@ struct Colour4D
 	Colour4D(PresetColour colour);
 	
 	//data members
-	unsigned char red_;		//red
-	unsigned char green_;	//green
-	unsigned char blue_;	//blue
-	unsigned char alpha_;	//alpha (opacity)
+	unsigned char red;		//red
+	unsigned char green;	//green
+	unsigned char blue;		//blue
+	unsigned char alpha;	//alpha (opacity)
 };
 
 #endif __COLOUR4D__
