@@ -38,49 +38,49 @@ Colour4D::Colour4D(PresetColour colour)
 {
 	switch (colour)
 	{
-        case COLOUR_BLACK:
+        case PresetColour::COLOUR_BLACK:
             red = 0.f;
             green = 0.f;
             blue = 0.f;
             alpha = 1.f;
             break;
 
-        case COLOUR_WHITE:
+        case PresetColour::COLOUR_WHITE:
             red = 1.f;
             green = 1.f;
             blue = 1.f;
             alpha = 1.f;
             break;
 
-        case COLOUR_RED:
+        case PresetColour::COLOUR_RED:
             red = 1.f;
             green = 0.f;
             blue = 0.f;
             alpha = 1.f;
             break;
 
-        case COLOUR_GREEN:
+        case PresetColour::COLOUR_GREEN:
             red = 0.f;
             green = 1.f;
             blue = 0.f;
             alpha = 1.f;
             break;
 
-        case COLOUR_BLUE:
+        case PresetColour::COLOUR_BLUE:
             red = 0.f;
             green = 0.f;
             blue = 1.f;
             alpha = 1.f;
             break;
 
-        case COLOUR_ORANGE:
+        case PresetColour::COLOUR_ORANGE:
             red = 1.f;
             green = 165.f / 255.f;
             blue = 0.f;
             alpha = 1.f;
             break;
 
-        case COLOUR_PURPLE:
+        case PresetColour::COLOUR_PURPLE:
             red = 128.f / 255.f;
             green = 0.f;
             blue = 128.f / 255.f;
