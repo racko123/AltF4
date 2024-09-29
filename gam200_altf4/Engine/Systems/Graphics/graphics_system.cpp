@@ -34,18 +34,27 @@ namespace Engine
 	{
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
+		SetDebugEvent();
 		Engine::LoadTexture();
 		InitialiseShaderProgram();
 		InitialiseModel();
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
-		glViewport(0, 0, 800, 600);
+		glViewport(0, 0, Window::GLFWApplication::width_, Window::GLFWApplication::height_);
 	}
 
 	void Engine::GraphicsSystem::Update()
 	{
 		glClear(GL_COLOR_BUFFER_BIT);
+		// For transparency of image 
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 		COMPONENT_MANAGER.UpdateComponents<Engine::TextureComponent, Engine::TransformComponent>(UpdateTextureComponent);
-		COMPONENT_MANAGER.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
+		if (debugDraw)
+		{
+			COMPONENT_MANAGER.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
+		}
+		// Clean up
+		glDisable(GL_BLEND);
 	}
 
 
@@ -414,58 +423,59 @@ namespace Engine
 		Model& componentModel = models_[textureComponent.GetModelRef()];
 		glBindVertexArray(componentModel.vaoID_);
 
-		GLint uniformVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
-		if (uniformVariableLocation >= 0) 
+		static GLint modelTextureUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
+		if (modelTextureUniformLocation < 0)
 		{
-			glUniformMatrix3fv
-			(
-				uniformVariableLocation, 
-				1, 
-				GL_FALSE, 
-				glm::value_ptr(modelToDisplayTransform)
-			);
+			std::cout << "Uniform variable doesn't exist!!!\n";
+			std::exit(EXIT_FAILURE);
 		}
-		else 
+		glUniformMatrix3fv(modelTextureUniformLocation, 1, GL_FALSE, glm::value_ptr(modelToDisplayTransform));
+
+
+
+		// Set uniform value
+		// Cache uniform location if not already cached
+		static GLint uniformVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uTex2d");
+		if (uniformVariableLocation < 0)
 		{
 			std::cout << "Uniform variable doesn't exist!!!\n";
 			std::exit(EXIT_FAILURE);
 		}
 
-		// For transparency of image 
-		glEnable(GL_BLEND);
-		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-		// Set uniform value
-		componentShader.SetShaderUniform("uTex2d", static_cast<GLint>(componentModel.textureUnit_));
+		// Check if the texture unit has changed
+		static GLint lastTextureUnit = -1;
+		if (lastTextureUnit != static_cast<GLint>(componentModel.textureUnit_))
+		{
+			// Set the uniform value only if it has changed
+			glUniform1i(uniformVariableLocation, static_cast<GLint>(componentModel.textureUnit_));
+			lastTextureUnit = static_cast<GLint>(componentModel.textureUnit_);
+		}
 		
 		// Set texture and render
 		glActiveTexture(GL_TEXTURE0 + componentModel.textureUnit_);
 		glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 
-		// Clean up
-		glDisable(GL_BLEND);
-		glBindVertexArray(0);
-		glUseProgram(0);
+
 	}
 
 
 	void Engine::GraphicsSystem::UpdateColorComponent(Engine::ColorComponent& colorComponent, Engine::TransformComponent& transformComponent)
 	{
 		glm::mat3 modelToDisplayTransform = CalculateTransformationMatrix(transformComponent);
-
+		
 		Shader& componentShader = shaderProgramContainer_[colorComponent.GetShaderRef()];
 		componentShader.UseShaderProgram();
 
 		Model& componentModel = models_[colorComponent.GetModelRef()];
 		glBindVertexArray(componentModel.vaoID_);
 
-		GLint uniformVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
-		if (uniformVariableLocation >= 0)
+		static GLint colorModelUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
+		if (colorModelUniformLocation >= 0)
 		{
 			glUniformMatrix3fv
 			(
-				uniformVariableLocation,
+				colorModelUniformLocation,
 				1,
 				GL_FALSE,
 				glm::value_ptr(modelToDisplayTransform)
@@ -477,9 +487,6 @@ namespace Engine
 			std::exit(EXIT_FAILURE);
 		}
 
-		glEnable(GL_BLEND);
-		// Set blend function for transparency (standard alpha blending)
-		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 		componentShader.SetShaderUniform("uColor", colorComponent.GetColor());
 		switch (componentModel.primitiveType_)
 		{
@@ -497,9 +504,6 @@ namespace Engine
 			glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 			break;
 		}
-		glDisable(GL_BLEND);
-		glBindVertexArray(0);
-		glUseProgram(0);
 	}
 
 
@@ -510,8 +514,8 @@ namespace Engine
 		// Calculate World Position to account for origin at top left
 		glm::vec2 worldPosition = glm::vec2
 		(
-			modelPosition.x - (800 / 2.0f),
-			(600 / 2.0f) - modelPosition.y
+			modelPosition.x - (Window::GLFWApplication::width_ / 2.0f),
+			(Window::GLFWApplication::height_ / 2.0f) - modelPosition.y
 		);
 
 		// Get scale
@@ -538,7 +542,7 @@ namespace Engine
 
 		// Set up world to NDC matrix
 		glm::mat4 world_to_NDC_matrix(1.0f);
-		glm::vec3 world_scaling_matrix{ 2.0f / 800, 2.0f / 600, 1.0f };
+		glm::vec3 world_scaling_matrix{ 2.0f / Window::GLFWApplication::width_, 2.0f / Window::GLFWApplication::height_, 1.0f };
 		world_to_NDC_matrix = glm::scale(world_to_NDC_matrix, world_scaling_matrix);
 
 		// Combine transformations (model to NDC)
@@ -548,13 +552,33 @@ namespace Engine
 		// Convert to 3x3 matrix for further operations (for 2D transformations)
 		glm::mat3 modelToDisplayTransform = glm::mat3
 		(
-			model_to_NDC_matrix[0][0], model_to_NDC_matrix[1][0], 0,
-			model_to_NDC_matrix[0][1], model_to_NDC_matrix[1][1], 0,
+			model_to_NDC_matrix[0][0], model_to_NDC_matrix[0][1], 0,
+			model_to_NDC_matrix[1][0], model_to_NDC_matrix[1][1], 0,
 			model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f
 		);
 
 		return modelToDisplayTransform;
 	}
+}
 
+
+void Engine::GraphicsSystem::SetDebugEvent()
+{
+	Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback([this](Engine::EventContext const& context)
+		{
+			switch (context.GetEventType())
+			{
+			case Engine::EventType::UserDefined:
+			{
+				auto &val = context.GetContext<Engine::EventType::UserDefined>();
+				if (val == "SetDebugDraw")
+				{
+					this->debugDraw = !(this->debugDraw);
+				}
+			}
+
+			}
+		});
+	services_.GetEventManager().Subscribe<Engine::EventType::UserDefined>(id);
 }
 

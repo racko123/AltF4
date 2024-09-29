@@ -45,6 +45,14 @@ void Engine::GameEngine::Initialise()
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
+	// Create BackGround Image
+	GameObject backGround = gameObjectManager.CreateGameObject();
+	TransformComponent& bgtransform = gameObjectManager.AddComponent<TransformComponent>(backGround);
+	bgtransform.scale_.Set(static_cast<float>(Window::GLFWApplication::width_), static_cast<float>(Window::GLFWApplication::height_));
+	bgtransform.position_.Set(Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f);
+	TextureComponent& bgtexture = gameObjectManager.AddComponent<TextureComponent>(backGround);
+	bgtexture.Deserialize("Background");
+
 	// Create Prefab
 	GameObject prefab = gameObjectManager.CreateGameObject();
 	
@@ -60,6 +68,8 @@ void Engine::GameEngine::Initialise()
 	
 	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
 	texture.Deserialize("Arrow_Down");
+	ColorComponent& color = gameObjectManager.AddComponent<ColorComponent>(prefab);
+	color.Deserialize("circle 1.0 0.0 0.0 0.5");
 	
 	gameObjectManager.RegisterPrefab("Default", prefab);
 	
@@ -79,6 +89,7 @@ void Engine::GameEngine::Initialise()
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
 		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
 	}
+	
 }
 
 void Engine::GameEngine::Update()
@@ -91,6 +102,13 @@ void Engine::GameEngine::Update()
 	{
 		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
 	}
+
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
+	}
+
+
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

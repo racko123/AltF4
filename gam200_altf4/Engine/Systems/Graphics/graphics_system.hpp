@@ -85,6 +85,8 @@ namespace Engine
 		// Calculate the transform of the transform component for the model to display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(TransformComponent&);
 
+		void SetDebugEvent();
+
 		// Model or Mesh 
 		struct Model 
 		{
@@ -105,6 +107,8 @@ namespace Engine
 
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
+
+		bool debugDraw{ true };
 	};
 
 }

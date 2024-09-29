@@ -91,7 +91,7 @@ namespace Engine
 			// Default constructor for event manager
 			EventManager();
 
-			// Reigsters the callback into the event manager and returns an identifier. Use this identifier to 
+			// Registers the callback into the event manager and returns an identifier. Use this identifier to 
 			// subscribe to the events you want to listen to.
 			// The event callback should be any function declared like Function(EventContext const&)
 			EventCallbackIdentifier RegisterCallback(EventCallback callback);
