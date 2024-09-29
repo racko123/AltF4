@@ -5,6 +5,7 @@
 \file       matrix3x3.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
 \brief      This file includes function definitions for 3x3 matrix calculations.
+            It contains the implementation of the Matrix class and its associated Proxy classes.
 \log        12/09/24 - Created file
 */
 //========================================================================================//

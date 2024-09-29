@@ -4,8 +4,9 @@
 /*!
 \file       colour4d.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function definitions for the Colour4D struct.
+\brief      This file contains the implementation of the Colour4D class.
 \log        26/09/24 - Created file
+            29/09/24 - Added clamping of values
 */
 //========================================================================================//
 
@@ -20,20 +21,23 @@
 //  DEFINITION
 //===================//
 
-//float constructor, meant for 0.f-1.f range.
+//This function is a constructor that uses float values, meant for 0.f-1.f range
 //'a' has default value of 1.f, means if value not provided then it will automatically be set to 1.f
 Colour4D::Colour4D(float r, float g, float b, float a)
-    :   red(r), green(g), blue(b), alpha(a) {}
+    :   red(std::clamp(r, 0.f, 1.f)),
+        green(std::clamp(g, 0.f, 1.f)),
+        blue(std::clamp(b, 0.f, 1.f)),
+        alpha(std::clamp(a, 0.f, 1.f)) {}
 
-//unsigned char constructor, meant for 0-255 byte range. converts the bytes to the 0.f-1.f version.
+//This function is a constructor that uses unsigned char values, meant for 0-255 byte range. converts the bytes to the 0.f-1.f float version.
 //'a' has default value of 255, means if value not provided then it will automatically be set to 255
 Colour4D::Colour4D(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
-    :   red(static_cast<float>(r) / 255.f),
-        green(static_cast<float>(g) / 255.f),
-        blue(static_cast<float>(b) / 255.f),
-        alpha(static_cast<float>(a) / 255.f) {}
+    :   red(std::clamp(static_cast<float>(r) / 255.f, 0.f, 1.f)),
+        green(std::clamp(static_cast<float>(g) / 255.f, 0.f, 1.f)),
+        blue(std::clamp(static_cast<float>(b) / 255.f, 0.f, 1.f)),
+        alpha(std::clamp(static_cast<float>(a) / 255.f, 0.f, 1.f)) {}
 
-//constructor for using the enum colours
+//This function is a constructor that takes a PresetColour as a parameter
 Colour4D::Colour4D(PresetColour colour)
 {
 	switch (colour)
