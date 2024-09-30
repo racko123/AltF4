@@ -15,6 +15,7 @@
 
 #include "core.hpp"
 
+
 //===================//
 //	DEFINITIONS
 //===================//
@@ -63,6 +64,8 @@ void Engine::GameEngine::Initialise()
 	
 	gameObjectManager.RegisterPrefab("Default", prefab);
 	
+	
+
 	// Randomiser
 	std::random_device randomDevice;
 	std::default_random_engine defaultRandomEngine(randomDevice());
@@ -73,7 +76,7 @@ void Engine::GameEngine::Initialise()
 		};
 	
 	// Create Instances
-	for (size_t x = 0; x < 1; ++x)
+	for (size_t x = 0; x < 2; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
@@ -98,6 +101,8 @@ void Engine::GameEngine::Update()
 
 void Engine::GameEngine::Terminate()
 {
+	serialisemanager.Serialise(gameObjectManager);
+	serialisemanager.Deserialise(gameObjectManager, "Assets/Levels/text.json");
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 

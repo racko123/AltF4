@@ -109,6 +109,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Events\event_manager.cpp" />
     <ClCompile Include="Engine\Inputs\input_manager.cpp" />
     <ClCompile Include="Engine\Objects\game_object_manager.cpp" />
+    <ClCompile Include="Engine\Serialisation\serialise_manager.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_component.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_system.cpp" />
@@ -138,6 +139,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Events\event_manager.hpp" />
     <ClInclude Include="Engine\Inputs\input_manager.hpp" />
     <ClInclude Include="Engine\Objects\game_object_manager.hpp" />
+    <ClInclude Include="Engine\Serialisation\serialise_manager.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_component.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_system.hpp" />

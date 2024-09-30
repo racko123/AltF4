@@ -36,7 +36,7 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 		if (gameObjectPool_[x] == FALSE)
 		{
 			gameObjectPool_[x] = TRUE;
-			gameObjectNames_[x] = "NewGameObject_" + x;
+			gameObjectNames_[x] = "NewGameObject_" + std::to_string(x);
 			poolMarker_ = x + 1;
 			activeGameObjects_.push_back(x);
 			return x;
