@@ -2,9 +2,9 @@
 | All content © 2024 / 2025 DigiPen Institute of Technology Singapore.All rights reserved. |
 //========================================================================================/
 /*!
-\file       input_system.cpp
+\file       input_manager.cpp
 \author     Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
-\brief      This file includes function definitions for the input system class.
+\brief      This file includes function definitions for the input manager class.
 \log        23/09/24 - Created file
 */
 //========================================================================================//
