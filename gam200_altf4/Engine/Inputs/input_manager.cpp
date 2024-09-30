@@ -24,7 +24,7 @@ namespace Engine
 {
 
 	InputManager::InputManager()
-		: keyStateList_(), mouseButtonStateList_(), isEnabled_{ true }
+		: keyStateList_(), mouseButtonStateList_()
 	{
 	}
 
