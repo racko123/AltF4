@@ -21,11 +21,18 @@
 //===================//
 namespace Engine
 {
-	void SerialiseManager::Serialise(GameObjectManager& manager)
+	SerialiseManager::SerialiseManager(GameObjectManager& gameObjectManager)
+		: manager(gameObjectManager)
 	{
-		PrefabData p;
-		nlohmann::ordered_json jArray;
-		std::string fileName = "Assets/Levels/text.json";
+
+	}
+
+	void SerialiseManager::SaveLevel(std::string const& levelName)
+	{
+		nlohmann::ordered_json jsonArray;
+
+		std::string fileName = levelFilePath + levelName + fileFormat;
+
 		std::ofstream file(fileName);
 
 		if (!file.is_open()) 
@@ -37,123 +44,236 @@ namespace Engine
 
 		for (size_t i{}; i < objects.size(); i++)
 		{
-			InitialisePrefab(p, manager, objects[i], jArray);
+			nlohmann::ordered_json jsonFile;
+			GameObjectToJson(objects[i], jsonFile);
+			jsonArray["GameObjects"].push_back(jsonFile);
 		}
-		file << jArray.dump(4);
+
+		file << jsonArray.dump(4);
 		file.close();
 	}
 
-	void SerialiseManager::Deserialise(GameObjectManager& manager, std::string const& path) {
-		PrefabData p;
-		std::ifstream file(path);
+	void SerialiseManager::LoadLevel(std::string const& levelName)
+	{
+		std::string fileName = levelFilePath + levelName + fileFormat;
+		std::ifstream file(fileName);
+
 		if (!file.is_open()) 
 		{
 			THROW_ERROR("Unable to open Intput File");
 		}
 
-		nlohmann::ordered_json j;
-		file >> j;
+		nlohmann::ordered_json jsonArray;
+		file >> jsonArray;
 		file.close();
 
-		if (j.contains("GameObjects")) 
+		if (jsonArray.contains("GameObjects")) 
 		{
-			for (const nlohmann::ordered_json& gameObject : j["GameObjects"])
+			for (nlohmann::ordered_json const& jsonFile : jsonArray["GameObjects"])
 			{
-				/*manager.CreateGameObject();*/
-				p.name = gameObject["Name"];
+				std::string gameObjectName = jsonFile["Name"];
 
-				if (gameObject.contains("PhysicsComponent"))
+				// if game object name is referencing a prefab, create an instance instead
+				GameObject gameObject;
+				if (manager.IsPrefabRegistered(gameObjectName))
 				{
-					p.physics.frictionFactor_ = gameObject["PhysicsComponent"]["FrictionFactor"];
-					p.physics.isUsingExternalForces_ = gameObject["PhysicsComponent"]["IsUsingExternalForces"];
-					p.physics.mass_ = gameObject["PhysicsComponent"]["Mass"];
-					p.physics.velocity_.x = gameObject["PhysicsComponent"]["Velocity"][0];
-					p.physics.velocity_.y = gameObject["PhysicsComponent"]["Velocity"][1];
+					gameObject = manager.CreateInstanceByName(gameObjectName);
+				}
+				else
+				{
+					gameObject = manager.CreateGameObject();
 				}
 
-				if (gameObject.contains("TransformComponent"))
+				//if (jsonFile.contains("PhysicsComponent"))
+				//{
+				//	if (manager.IsComponentActive<PhysicsComponent>(gameObject) == false)
+				//	{
+				//		manager.AddComponent<PhysicsComponent>(gameObject);
+				//	}
+				//
+				//	PhysicsComponent& physics = manager.GetComponent<PhysicsComponent>(gameObject);
+				//
+				//	physics.frictionFactor = jsonFile["PhysicsComponent"]["FrictionFactor"];
+				//	physics.isUsingExternalForces = jsonFile["PhysicsComponent"]["IsUsingExternalForces"];
+				//	physics.mass_ = jsonFile["PhysicsComponent"]["Mass"];
+				//	physics.velocity.x = jsonFile["PhysicsComponent"]["Velocity"][0];
+				//	physics.velocity.y = jsonFile["PhysicsComponent"]["Velocity"][1];
+				//}
+
+				if (jsonFile.contains("TransformComponent"))
 				{
-					p.transform.followParent_ = gameObject["TransformComponent"]["FollowParent"];
-					p.transform.localPosition_.x = gameObject["TransformComponent"]["LocalPosition"][0];
-					p.transform.localPosition_.y = gameObject["TransformComponent"]["LocalPosition"][1];
-					p.transform.parent_ = gameObject["TransformComponent"]["Parent"];
-					p.transform.position_.x = gameObject["TransformComponent"]["Position"][0];
-					p.transform.position_.y = gameObject["TransformComponent"]["Position"][1];
-					p.transform.rotation_ = gameObject["TransformComponent"]["Rotation"];
-					p.transform.scale_.x = gameObject["TransformComponent"]["Scale"][0];
-					p.transform.scale_.y = gameObject["TransformComponent"]["Scale"][1];
-					p.transform.tag_ = gameObject["TransformComponent"]["Tag"];
+					if (manager.IsComponentActive<TransformComponent>(gameObject) == false)
+					{
+						manager.AddComponent<TransformComponent>(gameObject);
+					}
+
+					Deserialise(manager.GetComponent<TransformComponent>(gameObject), jsonFile["TransformComponent"]);
 				}
 
-				if (gameObject.contains("TextureComponent"))
-				{
-					// Texture no Set class?
-				}
-
-				if (gameObject.contains("CollisionComponent"))
-				{
-					// Place Collision here if any
-				}
-
-				if (gameObject.contains("ColorComponent"))
-				{
-					//// Color No set ref
-					p.color.SetColor(gameObject["ColorComponent"]["RGBAColor"][0], gameObject["ColorComponent"]["RGBAColor"][1],
-						gameObject["ColorComponent"]["RGBAColor"][2], gameObject["ColorComponent"]["RGBAColor"][3]);
-				}
+				//if (jsonFile.contains("TextureComponent"))
+				//{
+				//	// Texture no Set class?
+				//}
+				//
+				//if (jsonFile.contains("CollisionComponent"))
+				//{
+				//	// Place Collision here if any
+				//}
+				//
+				//if (jsonFile.contains("ColorComponent"))
+				//{
+				//	// Color No set ref
+				//}
 			}
 		}
-
-
 	}
 
-	void InitialisePrefab(PrefabData& p, GameObjectManager& manager, GameObject obj, nlohmann::ordered_json& array)
+	void SerialiseManager::LoadAllPrefabs()
 	{
-		nlohmann::ordered_json j;
-		p.name = manager.GetObjectName(obj);
-		j["Name"] = p.name;
-
-		if (manager.IsComponentActive<PhysicsComponent>(obj))
+		for (const auto& entry : std::filesystem::directory_iterator(prefabFilePath))
 		{
-			p.physics = manager.GetComponent<PhysicsComponent>(obj);
-			j["PhysicsComponent"]["FrictionFactor"] = p.physics.frictionFactor_;
-			j["PhysicsComponent"]["IsUsingExternalForces"] = p.physics.isUsingExternalForces_;
-			j["PhysicsComponent"]["Mass"] = p.physics.mass_;
-			j["PhysicsComponent"]["Velocity"] = { p.physics.velocity_.x,p.physics.velocity_.y };
+			if (entry.path().extension() == ".json") 
+			{
+				std::ifstream file(entry.path());
+
+				if (!file.is_open())
+				{
+					THROW_ERROR("Unable to open Intput File");
+				}
+
+				nlohmann::ordered_json jsonFile;
+				file >> jsonFile;
+				file.close();
+
+				std::string gameObjectName = jsonFile["Name"];
+
+				GameObject prefab = manager.CreateGameObject();
+
+				//if (jsonFile.contains("PhysicsComponent"))
+				//{
+				//	if (manager.IsComponentActive<PhysicsComponent>(prefab) == false)
+				//	{
+				//		manager.AddComponent<PhysicsComponent>(prefab);
+				//	}
+				//
+				//	PhysicsComponent& physics = manager.GetComponent<PhysicsComponent>(prefab);
+				//
+				//	physics.frictionFactor = jsonFile["PhysicsComponent"]["FrictionFactor"];
+				//	physics.isUsingExternalForces = jsonFile["PhysicsComponent"]["IsUsingExternalForces"];
+				//	physics.mass_ = jsonFile["PhysicsComponent"]["Mass"];
+				//	physics.velocity.x = jsonFile["PhysicsComponent"]["Velocity"][0];
+				//	physics.velocity.y = jsonFile["PhysicsComponent"]["Velocity"][1];
+				//}
+
+				if (jsonFile.contains("TransformComponent"))
+				{
+					if (manager.IsComponentActive<TransformComponent>(prefab) == false)
+					{
+						manager.AddComponent<TransformComponent>(prefab);
+					}
+	
+					Deserialise(manager.GetComponent<TransformComponent>(prefab), jsonFile["TransformComponent"]);
+				}
+
+				// Kept just to see if the object is rendered at correct position
+				if (jsonFile.contains("TextureComponent"))
+				{
+					if (manager.IsComponentActive<TextureComponent>(prefab) == false)
+					{
+						manager.AddComponent<TextureComponent>(prefab);
+					}
+
+					TextureComponent& texture = manager.GetComponent<TextureComponent>(prefab);
+
+					texture.modelRef_ = jsonFile["TextureComponent"]["ModelReference"];
+					texture.shaderRef_ = jsonFile["TextureComponent"]["ShaderReference"];
+				}
+
+				//if (jsonFile.contains("CollisionComponent"))
+				//{
+				//	// Place Collision here if any
+				//}
+				//
+				//if (jsonFile.contains("ColorComponent"))
+				//{
+				//	// Color No set ref
+				//}
+
+				manager.RegisterPrefab(gameObjectName, prefab);
+			}
 		}
+	}
+
+	void SerialiseManager::GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["Name"] = manager.GetObjectName(obj);
+
+		//if (manager.IsComponentActive<PhysicsComponent>(obj))
+		//{
+		//	PhysicsComponent& physics = manager.GetComponent<PhysicsComponent>(obj);
+		//	jsonFile["PhysicsComponent"]["FrictionFactor"] = physics.frictionFactor;
+		//	jsonFile["PhysicsComponent"]["IsUsingExternalForces"] = physics.isUsingExternalForces;
+		//	jsonFile["PhysicsComponent"]["Mass"] = physics.mass_;
+		//	jsonFile["PhysicsComponent"]["Velocity"] = { physics.velocity.x, physics.velocity.y };
+		//}
 
 		if (manager.IsComponentActive<TransformComponent>(obj))
 		{
-			p.transform = manager.GetComponent<TransformComponent>(obj);
-			j["TransformComponent"]["FollowParent"] = p.transform.followParent_;
-			j["TransformComponent"]["LocalPosition"] = { p.transform.localPosition_.x,p.transform.localPosition_.y };
-			j["TransformComponent"]["Parent"] = p.transform.parent_;
-			j["TransformComponent"]["Position"] = { p.transform.position_.x, p.transform.position_.y };
-			j["TransformComponent"]["Rotation"] = p.transform.rotation_;
-			j["TransformComponent"]["Scale"] = { p.transform.scale_.x, p.transform.scale_.y };
-			j["TransformComponent"]["Tag"] = p.transform.tag_;
+			Serialise(manager.GetComponent<TransformComponent>(obj), jsonFile["TransformComponent"]);
 		}
 
-		if (manager.IsComponentActive<TextureComponent>(obj))
-		{
-			p.texture = manager.GetComponent<TextureComponent>(obj);
-			j["TextureComponent"]["ModelReference"] = p.texture.GetModelRef();
-		}
+		//if (manager.IsComponentActive<TextureComponent>(obj))
+		//{
+		//	TextureComponent& texture = manager.GetComponent<TextureComponent>(obj);
+		//	jsonFile["TextureComponent"]["ModelReference"] = texture.GetModelRef();
+		//	jsonFile["TextureComponent"]["ShaderReference"] = texture.GetShaderRef();
+		//}
+		//
+		//if (manager.IsComponentActive<CollisionComponent>(obj))
+		//{
+		//	CollisionComponent& collision = manager.GetComponent<CollisionComponent>(obj);
+		//}
+		//
+		//if (manager.IsComponentActive<ColorComponent>(obj))
+		//{
+		//	ColorComponent& color = manager.GetComponent<ColorComponent>(obj);
+		//	jsonFile["ColorComponent"]["ModelReference"] = color.GetModelRef();
+		//	jsonFile["ColorComponent"]["ShaderReference"] = color.GetShaderRef();
+		//	jsonFile["ColorComponent"]["RGBAColor"] = { color.GetColor().r,color.GetColor().g,
+		//												color.GetColor().b,color.GetColor().a };
+		//}
+	}
 
-		if (manager.IsComponentActive<CollisionComponent>(obj))
-		{
-			p.collision = manager.GetComponent<CollisionComponent>(obj);
-		}
 
-		if (manager.IsComponentActive<ColorComponent>(obj))
-		{
-			p.color = manager.GetComponent<ColorComponent>(obj);
-			j["ColorComponent"]["ModelReference"] = p.color.GetModelRef();
-			j["ColorComponent"]["RGBAColor"] = { p.color.GetColor().r,p.color.GetColor().g,
-												p.color.GetColor().b,p.color.GetColor().a };
-		}
-		array["GameObjects"].push_back(j);
+
+
+
+
+
+
+	void SerialiseManager::Serialise(TransformComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["FollowParent"] = component.followParent;
+		jsonFile["LocalPosition"] = { component.localPosition.x, component.localPosition.y };
+		jsonFile["Parent"] = component.parent;
+		jsonFile["Position"] = { component.position.x, component.position.y };
+		jsonFile["Rotation"] = component.rotation;
+		jsonFile["Scale"] = { component.scale.x, component.scale.y };
+		jsonFile["Tag"] = component.tag;
+	}
+
+	void SerialiseManager::Deserialise(TransformComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		// Use GetData for safer derefencing, uses default values if key is missing
+		component.followParent = GetData<bool>(jsonFile, "FollowParent", component.followParent);
+		component.localPosition.x = GetArrayData<float>(jsonFile, "LocalPosition", 0, component.localPosition.x);
+		component.localPosition.y = GetArrayData<float>(jsonFile, "LocalPosition", 1, component.localPosition.y);
+		component.parent = GetData<size_t>(jsonFile, "Parent", component.parent);
+		component.position.x = GetArrayData<float>(jsonFile, "Position", 0, component.position.x);
+		component.position.y = GetArrayData<float>(jsonFile, "Position", 1, component.position.y);
+		component.rotation = GetData<float>(jsonFile, "Rotation", component.rotation);
+		component.scale.x = GetArrayData<float>(jsonFile, "Scale", 0, component.scale.x);
+		component.scale.y = GetArrayData<float>(jsonFile, "Scale", 1, component.scale.y);
+		component.tag = GetData<size_t>(jsonFile, "Tag", component.tag);
 	}
 }
-
-

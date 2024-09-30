@@ -1,0 +1,46 @@
+{
+    "GameObjects": [
+        {
+            "Name": "BasicArrow",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    100.0,
+                    100.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    50.0,
+                    50.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "Name": "BasicArrow",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    300.0,
+                    200.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    50.0,
+                    50.0
+                ],
+                "Tag": 0
+            }
+        }
+    ]
+}

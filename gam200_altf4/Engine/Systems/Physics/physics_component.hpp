@@ -32,15 +32,12 @@ namespace Engine
 		public:
 			// default constructor
 			PhysicsComponent();
-		
-			std::string Serialize() override;
-			void Deserialize(std::string const& data);
 
-			bool isUsingExternalForces_;	//indicates whether external forces should affect the object/entity
-			Vector2D velocity_;
+			bool isUsingExternalForces;	//indicates whether external forces should affect the object/entity
+			Vector2D velocity;
 			//Vector2D acceleration_;
 			float mass_;				//mass of entity, needed to calculate force (acceleration change, friction, etc)
-			float frictionFactor_;
+			float frictionFactor;
 
 	}; //end of class PhysicsComponent
 } //end of namespace Engine

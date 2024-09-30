@@ -31,6 +31,9 @@ namespace Engine
 	// Event types
 	enum class EventType : char
 	{
+		// Debug Events
+		SetDebugDraw,		// Toggle debug draw, context = None
+
 		// Input Events
 		OnKeyUp,			// Event triggered on key release, context = key type (int)
 		OnKeyDown,			// Event triggered on key hold, context = key type (int)
@@ -91,7 +94,7 @@ namespace Engine
 			// Default constructor for event manager
 			EventManager();
 
-			// Reigsters the callback into the event manager and returns an identifier. Use this identifier to 
+			// Registers the callback into the event manager and returns an identifier. Use this identifier to 
 			// subscribe to the events you want to listen to.
 			// The event callback should be any function declared like Function(EventContext const&)
 			EventCallbackIdentifier RegisterCallback(EventCallback callback);

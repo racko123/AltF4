@@ -27,7 +27,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 	gameObjectManager(componentManager, maxObjects),
 	inputManager(),
 	services(gameObjectManager, componentManager, eventManager, inputManager),
-	systemManager(services)
+	systemManager(services),
+	serialiseManager(gameObjectManager)
 {
 
 }
@@ -46,42 +47,11 @@ void Engine::GameEngine::Initialise()
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
-	// Create Prefab
-	GameObject prefab = gameObjectManager.CreateGameObject();
-	
-	TransformComponent& transform = gameObjectManager.AddComponent<TransformComponent>(prefab);
-	transform.scale_.Set(100, 100);
-	transform.rotation_ = 0;
-	
-	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
-	physics.isUsingExternalForces_ = false;
-	
-	//CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
-	//collision.CreateCollider(CollisionType::Rectangle);
-	
-	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
-	texture.Deserialize("Arrow_Down");
-	
-	gameObjectManager.RegisterPrefab("Default", prefab);
-	
-	
+	// Load all prefabs
+	serialiseManager.LoadAllPrefabs();
 
-	// Randomiser
-	std::random_device randomDevice;
-	std::default_random_engine defaultRandomEngine(randomDevice());
-	auto randomise = [&defaultRandomEngine](float min = -1, float max = 1) -> float
-		{
-			std::uniform_real_distribution<float> distribution(min, max);
-			return distribution(defaultRandomEngine);
-		};
-	
-	// Create Instances
-	for (size_t x = 0; x < 2; ++x)
-	{
-		GameObject instance = gameObjectManager.CreateInstance(prefab);
-		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
-		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
-	}
+	// Load level
+	serialiseManager.LoadLevel("SampleLevel");
 }
 
 void Engine::GameEngine::Update()
@@ -95,14 +65,20 @@ void Engine::GameEngine::Update()
 		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
 	}
 
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
+	{
+		eventManager.Trigger<Engine::EventType::SetDebugDraw>(NULL);
+	}
+
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 }
 
 void Engine::GameEngine::Terminate()
 {
-	serialisemanager.Serialise(gameObjectManager);
-	serialisemanager.Deserialise(gameObjectManager, "Assets/Levels/text.json");
+	// Save level
+	serialiseManager.SaveLevel("SampleLevel-Saved");
+
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 
