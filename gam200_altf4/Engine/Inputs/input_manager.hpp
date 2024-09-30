@@ -4,7 +4,7 @@
 /*!
 \file       input_manager.hpp
 \author     Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
-\brief      This file includes function declarations for the input system class.
+\brief      This file includes function declarations for the input manager class.
 \log        23/09/24 - Created file
 */
 //========================================================================================//
