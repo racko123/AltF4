@@ -138,7 +138,6 @@ namespace Engine
 		{
 			p.texture = manager.GetComponent<TextureComponent>(obj);
 			j["TextureComponent"]["ModelReference"] = p.texture.GetModelRef();
-			j["TextureComponent"]["ShaderReference"] = p.texture.GetShaderRef();
 		}
 
 		if (manager.IsComponentActive<CollisionComponent>(obj))
@@ -150,7 +149,6 @@ namespace Engine
 		{
 			p.color = manager.GetComponent<ColorComponent>(obj);
 			j["ColorComponent"]["ModelReference"] = p.color.GetModelRef();
-			j["ColorComponent"]["ShaderReference"] = p.color.GetShaderRef();
 			j["ColorComponent"]["RGBAColor"] = { p.color.GetColor().r,p.color.GetColor().g,
 												p.color.GetColor().b,p.color.GetColor().a };
 		}
