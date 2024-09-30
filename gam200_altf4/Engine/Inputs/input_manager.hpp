@@ -36,7 +36,6 @@ namespace Engine
 		InputManager();
 
 		void ProcessInput(GLFWwindow* window);
-		void EnableInput(bool state);
 
 		bool CheckKeyPressed(int key) { return keyStateList_[key]; };
 		bool CheckKeyReleased(int key);
@@ -68,9 +67,6 @@ namespace Engine
 
 		// Vector2D containing the mouse Xpos and Ypos values
 		Vector2D mousePos_;
-
-		// Maybe implement to disable inputs
-		bool isEnabled_;
 
 	};//end of class InputSystem
 

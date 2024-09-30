@@ -35,39 +35,33 @@ namespace Engine
 		mousePos_.x = static_cast<float>(xPos);
 		mousePos_.y = static_cast<float>(yPos);
 
-		if (isEnabled_) {
-			for (auto i = keyStateList_.begin(); i != keyStateList_.end(); i++)
-			{
+		for (auto i = keyStateList_.begin(); i != keyStateList_.end(); i++)
+		{
 
-				int state = glfwGetKey(window, i->first);
-				if (state == GLFW_PRESS)
-				{
-					SetKeyState(i->first, true);
-				}
-				else if (state == GLFW_RELEASE)
-				{
-					SetKeyState(i->first, false);
-				}
+			int state = glfwGetKey(window, i->first);
+			if (state == GLFW_PRESS)
+			{
+				SetKeyState(i->first, true);
 			}
-
-			for (auto i = mouseButtonStateList_.begin(); i != mouseButtonStateList_.end(); i++)
+			else if (state == GLFW_RELEASE)
 			{
-
-				int state = glfwGetMouseButton(window, i->first);
-				if (state == GLFW_PRESS)
-				{
-					SetMouseButtonState(i->first, true);
-				}
-				else if (state == GLFW_RELEASE)
-				{
-					SetMouseButtonState(i->first, false);
-				}
+				SetKeyState(i->first, false);
 			}
 		}
-	}
 
-	void InputManager::EnableInput(bool state) {
-		isEnabled_ = state;
+		for (auto i = mouseButtonStateList_.begin(); i != mouseButtonStateList_.end(); i++)
+		{
+
+			int state = glfwGetMouseButton(window, i->first);
+			if (state == GLFW_PRESS)
+			{
+				SetMouseButtonState(i->first, true);
+			}
+			else if (state == GLFW_RELEASE)
+			{
+				SetMouseButtonState(i->first, false);
+			}
+		}
 	}
 
 	void InputManager::SetKeyState(int key, bool state)
