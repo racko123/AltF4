@@ -59,8 +59,8 @@ namespace Engine
 		//physics.velocity_ += (physics.acceleration_ * PhysicsSystem::deltaTime);	//velocity = acceleration * time
 		ApplyFriction(physics); //apply friction to slow down the object over time
 		Vector2D distanceTravelled = physics.velocity_ * DELTA_TIME;//distance travelled = velocity * time
-		Vector2D newPosition = distanceTravelled + transform.position_;	//new position = distrance travelled + old position
-		transform.position_ = newPosition;									//update the position
+		Vector2D newPosition = distanceTravelled + transform.position;	//new position = distrance travelled + old position
+		transform.position = newPosition;									//update the position
 	}
 
 	//calculate force

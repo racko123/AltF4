@@ -29,14 +29,4 @@ namespace Engine
 		mass_(1.0f),
 		frictionFactor_(0.99f) {}
 
-	std::string PhysicsComponent::Serialize() 
-	{ 
-		return ""; 
-	}
-
-	void PhysicsComponent::Deserialize(std::string const& data) 
-	{ 
-		UNREFERENCED_PARAMETER(data); 
-	}
-
 }//end of namespace Engine

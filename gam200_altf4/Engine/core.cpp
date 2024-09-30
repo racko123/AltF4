@@ -47,29 +47,33 @@ void Engine::GameEngine::Initialise()
 
 	// Create BackGround Image
 	GameObject backGround = gameObjectManager.CreateGameObject();
+	
 	TransformComponent& bgtransform = gameObjectManager.AddComponent<TransformComponent>(backGround);
-	bgtransform.scale_.Set(static_cast<float>(Window::GLFWApplication::width_), static_cast<float>(Window::GLFWApplication::height_));
-	bgtransform.position_.Set(Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f);
+	bgtransform.scale.Set(static_cast<float>(Window::GLFWApplication::width_), static_cast<float>(Window::GLFWApplication::height_));
+	bgtransform.position.Set(Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f);
+	
 	TextureComponent& bgtexture = gameObjectManager.AddComponent<TextureComponent>(backGround);
-	bgtexture.Deserialize("Background");
+	bgtexture.modelRef_ = "Background";
 
 	// Create Prefab
 	GameObject prefab = gameObjectManager.CreateGameObject();
 	
 	TransformComponent& transform = gameObjectManager.AddComponent<TransformComponent>(prefab);
-	transform.scale_.Set(100, 100);
-	transform.rotation_ = 0;
+	transform.scale.Set(100, 100);
+	transform.rotation = 0;
 	
 	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
 	physics.isUsingExternalForces_ = false;
 	
-	//CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
-	//collision.CreateCollider(CollisionType::Rectangle);
+	CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
+	collision.CreateCollider(CollisionType::Rectangle);
 	
 	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
-	texture.Deserialize("Arrow_Down");
+	texture.modelRef_ = "Arrow_Down";
+	
 	ColorComponent& color = gameObjectManager.AddComponent<ColorComponent>(prefab);
-	color.Deserialize("circle 1.0 0.0 0.0 0.5");
+	color.modelRef_ = "circle";
+	color.SetColor(1.0, 0.0, 0.0, 0.5);
 	
 	gameObjectManager.RegisterPrefab("Default", prefab);
 	
@@ -86,7 +90,7 @@ void Engine::GameEngine::Initialise()
 	for (size_t x = 0; x < 1; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
-		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
+		gameObjectManager.GetComponent<TransformComponent>(instance).position.Set(randomise(0, 800), randomise(0, 600));
 		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
 	}
 	
@@ -105,10 +109,8 @@ void Engine::GameEngine::Update()
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
 	{
-		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
+		eventManager.Trigger<Engine::EventType::SetDebugDraw>(NULL);
 	}
-
-
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

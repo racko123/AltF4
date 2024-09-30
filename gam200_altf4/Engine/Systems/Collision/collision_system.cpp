@@ -74,8 +74,8 @@ namespace Engine
                 PhysicsComponent&   physicsB_   = physicsPool_.GetObjectReference(objectB_);
 
                 // Create AABBs for both objects A and B
-                AABB aabbA = collisionA_.GetAABB(transformA_.position_);
-                AABB aabbB = collisionB_.GetAABB(transformB_.position_);
+                AABB aabbA = collisionA_.GetAABB(transformA_.position);
+                AABB aabbB = collisionB_.GetAABB(transformB_.position);
 
                 float timeOfCollision_ = 0.0f;
 

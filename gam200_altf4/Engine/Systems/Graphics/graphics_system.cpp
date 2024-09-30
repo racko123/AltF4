@@ -25,6 +25,7 @@ namespace Engine
 {
 	std::unordered_map<std::string, Engine::GraphicsSystem::Model> Engine::GraphicsSystem::models_;
 	std::unordered_map<std::string, Engine::Shader> Engine::GraphicsSystem::shaderProgramContainer_;
+	bool Engine::GraphicsSystem::debugDraw{ false };
 }
 
 namespace Engine 
@@ -510,7 +511,7 @@ namespace Engine
 	glm::mat3 GraphicsSystem::CalculateTransformationMatrix(Engine::TransformComponent& transformComponent)
 	{
 		// Calculate NDC position
-		glm::vec2 modelPosition = { transformComponent.position_.x, transformComponent.position_.y };
+		glm::vec2 modelPosition = { transformComponent.position.x, transformComponent.position.y };
 		// Calculate World Position to account for origin at top left
 		glm::vec2 worldPosition = glm::vec2
 		(
@@ -519,9 +520,9 @@ namespace Engine
 		);
 
 		// Get scale
-		glm::vec2 scale = { transformComponent.scale_.x, transformComponent.scale_.y };
+		glm::vec2 scale = { transformComponent.scale.x, transformComponent.scale.y };
 		// Get rotation
-		float rotation = transformComponent.rotation_;
+		float rotation = transformComponent.rotation;
 
 		// Model matrix
 		glm::mat4 modelMatrix(1.0f);
@@ -564,21 +565,21 @@ namespace Engine
 
 void Engine::GraphicsSystem::SetDebugEvent()
 {
-	Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback([this](Engine::EventContext const& context)
+	Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback(
+		[](Engine::EventContext const&)
 		{
-			switch (context.GetEventType())
-			{
-			case Engine::EventType::UserDefined:
-			{
-				auto &val = context.GetContext<Engine::EventType::UserDefined>();
-				if (val == "SetDebugDraw")
-				{
-					this->debugDraw = !(this->debugDraw);
-				}
-			}
+			GraphicsSystem::debugDraw = !GraphicsSystem::debugDraw;
 
+			if (GraphicsSystem::debugDraw == true)
+			{
+				std::cout << "Debug Draw Mode is enabled" << std::endl;
+			}
+			else
+			{
+				std::cout << "Debug Draw Mode is disabled" << std::endl;
 			}
 		});
-	services_.GetEventManager().Subscribe<Engine::EventType::UserDefined>(id);
+
+	services_.GetEventManager().Subscribe<Engine::EventType::SetDebugDraw>(id);
 }
 
