@@ -1,0 +1,72 @@
+{
+    "GameObjects": [
+        {
+            "Name": "NewGameObject_1",
+            "PhysicsComponent": {
+                "FrictionFactor": 0.9900000095367432,
+                "IsUsingExternalForces": false,
+                "Mass": 1.0,
+                "Velocity": [
+                    1.3564338684082031,
+                    0.8100643157958984
+                ]
+            },
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    488.54974365234375,
+                    369.40496826171875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    100.0,
+                    100.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Arrow_Down",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "Name": "NewGameObject_2",
+            "PhysicsComponent": {
+                "FrictionFactor": 0.9900000095367432,
+                "IsUsingExternalForces": false,
+                "Mass": 1.0,
+                "Velocity": [
+                    -1.5519771575927734,
+                    6.761419296264648
+                ]
+            },
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    102.53166961669922,
+                    534.7822875976563
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    100.0,
+                    100.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Arrow_Down",
+                "ShaderReference": "texture"
+            }
+        }
+    ]
+}
