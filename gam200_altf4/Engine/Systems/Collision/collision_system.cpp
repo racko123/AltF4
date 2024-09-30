@@ -80,7 +80,7 @@ namespace Engine
                 float timeOfCollision_ = 0.0f;
 
                 // check for collision between obj A and B AABBs
-                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity_, aabbB, physicsB_.velocity_, timeOfCollision_))
+                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity, aabbB, physicsB_.velocity, timeOfCollision_))
                 {
                     DetectedCollision(objectA_, objectB_, timeOfCollision_);
                 }

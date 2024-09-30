@@ -163,3 +163,90 @@ Error Message: [json.exception.type_error.305] cannot use operator[] with a nume
 ====================================
 Error Message: [json.exception.type_error.305] cannot use operator[] with a numeric argument with number
 ====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with number
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with number
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================

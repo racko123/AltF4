@@ -93,7 +93,7 @@ namespace Engine
 			InputManager inputManager;
 			SystemServices services;
 			SystemManager systemManager;
-			SerialiseManager serialisemanager;
+			SerialiseManager serialiseManager;
 	};
 }
 #endif __CORE__

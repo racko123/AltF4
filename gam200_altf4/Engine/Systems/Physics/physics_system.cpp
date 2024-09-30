@@ -58,7 +58,7 @@ namespace Engine
 	{
 		//physics.velocity_ += (physics.acceleration_ * PhysicsSystem::deltaTime);	//velocity = acceleration * time
 		ApplyFriction(physics); //apply friction to slow down the object over time
-		Vector2D distanceTravelled = physics.velocity_ * DELTA_TIME;//distance travelled = velocity * time
+		Vector2D distanceTravelled = physics.velocity * DELTA_TIME;//distance travelled = velocity * time
 		Vector2D newPosition = distanceTravelled + transform.position;	//new position = distrance travelled + old position
 		transform.position = newPosition;									//update the position
 	}
@@ -72,27 +72,27 @@ namespace Engine
 	//applies an instaneous force to the object, resulting in an acceleration change
 	void ApplyForce(PhysicsComponent& physics, Vector2D force)
 	{
-		if (physics.isUsingExternalForces_) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
+		if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
 		{
 			//apply forces
-			physics.velocity_ += force / physics.mass_;//F=ma -> a=F/m
+			physics.velocity += force / physics.mass_;//F=ma -> a=F/m
 		}
 	}
 
 	//if the rigid body can be influenced by externel forces, apply friction to it
 	void ApplyFriction(PhysicsComponent& physics)
 	{
-		if (physics.isUsingExternalForces_) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
+		if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
 		{
-			if (physics.velocity_.IsZero() == false)
+			if (physics.velocity.IsZero() == false)
 			{
 				//slow object based on friction and delta time
-				physics.velocity_ *= std::pow(physics.frictionFactor_, DELTA_TIME_EXPLICIT);
+				physics.velocity *= std::pow(physics.frictionFactor, DELTA_TIME_EXPLICIT);
 
 				//stop the object if velocity is very small
-				if (ComputeLength(physics.velocity_) < 0.01f)
+				if (ComputeLength(physics.velocity) < 0.01f)
 				{
-					physics.velocity_ = Vector2D{ 0, 0 };
+					physics.velocity = Vector2D{ 0, 0 };
 				}
 			}
 			//Vector2D velocity = physics.velocity_;	//get current velocity of the rigid body

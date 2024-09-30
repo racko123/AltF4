@@ -88,6 +88,10 @@ int WINAPI wWinMain(
 	glfwTerminate();
 	std::cout << "Windows application terminated" << std::endl;;
 
+	// End of program confirmation
+	std::cout << "Press enter to close window..." << std::endl;
+	std::cin.get();
+
 	// Terminate console
 	console.Terminate();
 

@@ -1,0 +1,15 @@
+{
+    "GameObjects": 
+    [
+        { "Name": "BasicArrow" },
+
+        {
+            "Name": "BasicArrow",
+            
+            "TransformComponent": 
+            {                 
+                "Position": [300, 200]
+            }
+        }
+    ]
+}
