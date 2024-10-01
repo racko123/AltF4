@@ -86,8 +86,6 @@ namespace Engine
 						{
 							PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);
 
-							
-
 							// check the event type
 							if (val == "PlayerLeft")
 							{
