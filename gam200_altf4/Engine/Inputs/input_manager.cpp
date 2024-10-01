@@ -24,8 +24,16 @@ namespace Engine
 {
 
 	InputManager::InputManager()
-		: keyStateList_(), mouseButtonStateList_()
 	{
+		for (int key = GLFW_KEY_SPACE; key <= GLFW_KEY_LAST; ++key) {
+			keyStateList_[key] = false;
+			prevKeyStateList_[key] = false;
+		}
+
+		for (int button = GLFW_MOUSE_BUTTON_1; button <= GLFW_MOUSE_BUTTON_MIDDLE; ++button) {
+			mouseButtonStateList_[button] = false;
+			prevMouseButtonList_[button] = false;
+		}
 	}
 
 	void InputManager::ProcessInput(GLFWwindow* window)
@@ -37,7 +45,6 @@ namespace Engine
 
 		for (auto i = keyStateList_.begin(); i != keyStateList_.end(); i++)
 		{
-
 			int state = glfwGetKey(window, i->first);
 			if (state == GLFW_PRESS)
 			{

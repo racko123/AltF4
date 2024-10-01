@@ -3,9 +3,9 @@
 //========================================================================================*/
 /*!
 \file		core.cpp
-\author		
-\brief		
-\log		
+\author
+\brief
+\log
 */
 //========================================================================================//
 
@@ -47,22 +47,22 @@ void Engine::GameEngine::Initialise()
 
 	// Create Prefab
 	GameObject prefab = gameObjectManager.CreateGameObject();
-	
+
 	TransformComponent& transform = gameObjectManager.AddComponent<TransformComponent>(prefab);
 	transform.scale_.Set(100, 100);
 	transform.rotation_ = 0;
-	
+
 	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
 	physics.isUsingExternalForces_ = false;
-	
+
 	//CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
 	//collision.CreateCollider(CollisionType::Rectangle);
-	
+
 	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
 	texture.Deserialize("Arrow_Down");
-	
+
 	gameObjectManager.RegisterPrefab("Default", prefab);
-	
+
 	// Randomiser
 	std::random_device randomDevice;
 	std::default_random_engine defaultRandomEngine(randomDevice());
@@ -71,7 +71,7 @@ void Engine::GameEngine::Initialise()
 			std::uniform_real_distribution<float> distribution(min, max);
 			return distribution(defaultRandomEngine);
 		};
-	
+
 	// Create Instances
 	for (size_t x = 0; x < 1; ++x)
 	{
@@ -87,9 +87,9 @@ void Engine::GameEngine::Update()
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_); // must be first
 
 	// Escape to close the game
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
+	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
 	{
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
+		std::cout << "inputManager.CheckKeyHeld(GLFW_KEY_W)" << std::endl;
 	}
 
 	// Update All Systems
