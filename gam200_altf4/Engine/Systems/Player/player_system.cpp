@@ -90,25 +90,25 @@ namespace Engine
 							if (val == "PlayerLeft")
 							{
 								physicsComponent.velocity_.Set(-100,0);
-								std::cout << "L angel" << std::endl;
+								//std::cout << "L angel" << std::endl;
 							}
 
 							if (val == "PlayerRight")
 							{
 								physicsComponent.velocity_.Set(100, 0);
-								std::cout << "R angel" << std::endl;
+								//std::cout << "R angel" << std::endl;
 							}
 
 							if (val == "PlayerUp")
 							{
 								physicsComponent.velocity_.Set(0, -100);
-								std::cout << "U angel" << std::endl;
+								//std::cout << "U angel" << std::endl;
 							}
 
 							if (val == "PlayerDown")
 							{
 								physicsComponent.velocity_.Set(0, 100);
-								std::cout << "D angel" << std::endl;
+								//std::cout << "D angel" << std::endl;
 							}
 						}
 					}
