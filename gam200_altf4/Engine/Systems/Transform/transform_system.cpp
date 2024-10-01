@@ -37,12 +37,12 @@ void Engine::TransformSystem::Update()
 
 		// Follows the parent transform
 		// Note that this will overwrite the child's position
-		if (component.followParent_ == true)
+		if (component.followParent == true)
 		{
-			if (pool.IsObjectActive(component.parent_) == true)
+			if (pool.IsObjectActive(component.parent) == true)
 			{
-				TransformComponent& parentComponent = pool.GetObjectReference(component.parent_);
-				component.position_ = parentComponent.position_ + component.localPosition_;
+				TransformComponent& parentComponent = pool.GetObjectReference(component.parent);
+				component.position = parentComponent.position + component.localPosition;
 			}
 		}
 	}
@@ -55,12 +55,12 @@ void Engine::TransformSystem::Terminate()
 
 void Engine::FollowParent(size_t parent, TransformComponent& child, Vector2D offset)
 {
-	child.followParent_ = true;
-	child.parent_ = parent;
-	child.localPosition_ = offset;
+	child.followParent = true;
+	child.parent = parent;
+	child.localPosition = offset;
 }
 
 void Engine::StopFollow(TransformComponent& child)
 {
-	child.followParent_ = false;
+	child.followParent = false;
 }

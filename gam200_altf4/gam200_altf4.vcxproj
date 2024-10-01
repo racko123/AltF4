@@ -106,23 +106,23 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
   <ItemGroup>
     <ClCompile Include="Engine\Components\component_manager.cpp" />
     <ClCompile Include="Engine\core.cpp" />
+    <ClCompile Include="Engine\Debug\debug_draw_component.cpp" />
     <ClCompile Include="Engine\Events\event_manager.cpp" />
     <ClCompile Include="Engine\Inputs\input_manager.cpp" />
     <ClCompile Include="Engine\Objects\game_object_manager.cpp" />
+    <ClCompile Include="Engine\Serialisation\serialise_manager.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_component.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_system.cpp" />
     <ClCompile Include="Engine\Systems\Graphics\color_component.cpp" />
     <ClCompile Include="Engine\Systems\Graphics\graphics_system.cpp" />
     <ClCompile Include="Engine\Systems\Graphics\renderer.cpp" />
-    <ClCompile Include="Engine\Systems\Graphics\texture_component.cpp" />
     <ClCompile Include="Engine\Systems\Graphics\texture_loader.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_component.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_system.cpp" />
     <ClCompile Include="Engine\Systems\Player\player_component.cpp" />
     <ClCompile Include="Engine\Systems\Player\player_system.cpp" />
     <ClCompile Include="Engine\Systems\system.cpp" />
-    <ClCompile Include="Engine\Systems\Transform\transform_component.cpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
     <ClCompile Include="Engine\Systems\Transform\transform_system.cpp" />
     <ClCompile Include="main.cpp" />
@@ -137,9 +137,11 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Components\component.hpp" />
     <ClInclude Include="Engine\Components\component_manager.hpp" />
     <ClInclude Include="Engine\core.hpp" />
+    <ClInclude Include="Engine\Debug\debug_draw_component.hpp" />
     <ClInclude Include="Engine\Events\event_manager.hpp" />
     <ClInclude Include="Engine\Inputs\input_manager.hpp" />
     <ClInclude Include="Engine\Objects\game_object_manager.hpp" />
+    <ClInclude Include="Engine\Serialisation\serialise_manager.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_component.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_system.hpp" />

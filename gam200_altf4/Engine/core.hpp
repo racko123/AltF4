@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		
@@ -64,6 +64,8 @@
 // Provides the class to the player system
 #include "Systems/Player/player_system.hpp"
 
+#include "Serialisation/serialise_manager.hpp"
+
 //===================//
 //	ENGINE
 //===================//
@@ -93,6 +95,7 @@ namespace Engine
 			InputManager inputManager;
 			SystemServices services;
 			SystemManager systemManager;
+			SerialiseManager serialiseManager;
 	};
 }
 #endif __CORE__

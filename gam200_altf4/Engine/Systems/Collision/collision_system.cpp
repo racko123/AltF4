@@ -74,13 +74,13 @@ namespace Engine
                 PhysicsComponent&   physicsB_   = physicsPool_.GetObjectReference(objectB_);
 
                 // Create AABBs for both objects A and B
-                AABB aabbA = collisionA_.GetAABB(transformA_.position_);
-                AABB aabbB = collisionB_.GetAABB(transformB_.position_);
+                AABB aabbA = collisionA_.GetAABB(transformA_.position);
+                AABB aabbB = collisionB_.GetAABB(transformB_.position);
 
                 float timeOfCollision_ = 0.0f;
 
                 // check for collision between obj A and B AABBs
-                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity_, aabbB, physicsB_.velocity_, timeOfCollision_))
+                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity, aabbB, physicsB_.velocity, timeOfCollision_))
                 {
                     DetectedCollision(objectA_, objectB_, timeOfCollision_);
                 }

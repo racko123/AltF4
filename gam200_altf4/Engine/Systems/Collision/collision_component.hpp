@@ -51,9 +51,6 @@ namespace Engine
 
             void CreateCollider(CollisionType type);
 
-            std::string Serialize() override;
-            void Deserialize(std::string const& data_);
-
             // Getters and Setters
             CollisionType GetCollisionType() const;
             void SetCollisionType(CollisionType type_);

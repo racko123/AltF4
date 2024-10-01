@@ -28,6 +28,7 @@
 #include "texture_component.hpp"
 #include "color_component.hpp"
 #include "../Transform/transform_component.hpp"
+#include "../../Debug/debug_draw_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -82,8 +83,13 @@ namespace Engine
 		// Update the color component and render it using position from transfrom component
 		static void UpdateColorComponent(ColorComponent& colorComponent, TransformComponent& transformComponent);
 
+		static void UpdateDebugDrawComponent(DebugDrawComponent& debugDrawComponent);
+
+		static void UpdateDebugDrawComponentWithTransform(TransformComponent& transformComponent, DebugDrawComponent& debugDrawComponent);
+
 		// Calculate the transform of the transform component for the model to display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(TransformComponent&);
+		static glm::mat3 CalculateTransformationMatrix(DebugDrawComponent&);
 
 		void SetDebugEvent();
 
@@ -108,7 +114,7 @@ namespace Engine
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
 
-		bool debugDraw{ true };
+		static bool debugDraw;
 	};
 
 }

@@ -41,49 +41,6 @@ bool Engine::ComponentManager::IsComponentRegistered(std::string const& componen
     return false;
 }
 
-bool Engine::ComponentManager::SerialiseComponent(size_t index, std::string const& componentName, std::string& componentData)
-{
-    for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
-    {
-        if (componentPool.second->GetTypeName() == componentName)
-        {
-            // Only serialise active components
-            if (componentPool.second->IsObjectActive(index) == true)
-            {
-                void* object = componentPool.second->GetObjectPointer(index);
-                componentData = static_cast<Component*>(object)->Serialize();
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
-    }
-
-    THROW_ERROR("Attempted to serialise an unregistered component of type " + componentName);
-}
-
-void Engine::ComponentManager::DeserialiseComponent(size_t index, std::string const& componentName,
-    std::string const& componentData)
-{
-    for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
-    {
-        if (componentPool.second->GetTypeName() == componentName)
-        {
-            void* object = componentPool.second->GetObjectPointer(index);
-            if (componentPool.second->IsObjectActive(index) == false)
-            {
-                componentPool.second->CreateObjectAtIndex(index);
-            }
-            static_cast<Component*>(object)->Deserialize(componentData);
-            return;
-        }
-    }
-
-    THROW_ERROR("Attempted to deserialise an unregistered component of type " + componentName);
-}
-
 void Engine::ComponentManager::CopyAllComponentsAtIndex(size_t destination, size_t source)
 {
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
