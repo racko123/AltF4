@@ -111,16 +111,16 @@ void Engine::GameEngine::Update()
 		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
 	}
 
-	// check for collisions test and print info
-	auto& collisionPool = componentManager.GetComponentPool<CollisionComponent>();
-	for (size_t index : collisionPool.GetAllActiveObjectIndexes())
-	{
-		CollisionComponent& collision = collisionPool.GetObjectReference(index);
-		if (collision.IsColliding())
-		{
-			std::cout << "Object " << index << " is colliding!" << std::endl;
-		}
-	}
+	//// check for collisions test and print info
+	//auto& collisionPool = componentManager.GetComponentPool<CollisionComponent>();
+	//for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+	//{
+	//	CollisionComponent& collision = collisionPool.GetObjectReference(index);
+	//	if (collision.IsColliding())
+	//	{
+	//		std::cout << "Object " << index << " is colliding!" << std::endl;
+	//	}
+	//}
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

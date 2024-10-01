@@ -73,8 +73,10 @@ namespace Engine
                 auto& physicsB   = physicsPool.GetObjectReference(objectB);
 
                 // Perform AABB collision check and update time of collision
-                if (CheckAABBCollision(aabb1, physicsA.velocity_, aabb2, physicsB.velocity_, firstTimeOfCollision)) {
+                if (CheckAABBCollision(aabb1, physicsA.velocity_, aabb2, physicsB.velocity_, firstTimeOfCollision)) 
+                {
                     collisionDetected = true;
+                    std::cout << "collided" << std::endl;
                 }
             }
         }
