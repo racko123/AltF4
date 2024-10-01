@@ -85,6 +85,8 @@ namespace Engine
 
 		static void UpdateDebugDrawComponent(DebugDrawComponent& debugDrawComponent);
 
+		static void UpdateDebugDrawComponentWithTransform(TransformComponent& transformComponent, DebugDrawComponent& debugDrawComponent);
+
 		// Calculate the transform of the transform component for the model to display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(TransformComponent&);
 		static glm::mat3 CalculateTransformationMatrix(DebugDrawComponent&);

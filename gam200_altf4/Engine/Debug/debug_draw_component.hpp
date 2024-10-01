@@ -55,21 +55,11 @@ namespace Engine
 		void SetPosition(const Vector2D& position);
 		void SetScale(const Vector2D& scale);
 		void SetRotation(const float& rotation);
-		void SetModel(const std::string& modelName);
 
 		void DebugDrawLine();	
 		void DebugDrawCircle(); 
 		void DebugDrawDot();	
-		std::string Serialize() override
-		{
-			return "";
-		}
-
-		// Deserialises the transform component from a string
-		void Deserialize(std::string const& data) override
-		{
-			UNREFERENCED_PARAMETER(data);
-		}
+		void DebugDrawSquare();
 
 		//===================//
 		// Data Member
@@ -80,7 +70,6 @@ namespace Engine
 		Vector2D position{};
 		Vector2D scale{};
 		float rotation{};
-		glm::mat3 modelToDisplayTransform{};
 	};
 }
 

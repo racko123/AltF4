@@ -49,6 +49,11 @@ namespace Engine
 		modelRef = "dot";
 	}
 
+	void DebugDrawComponent::DebugDrawSquare()
+	{
+		modelRef = "square";
+	}
+
 	void DebugDrawComponent::SetPosition(const Vector2D& rhs_position)
 	{
 		position = rhs_position;
