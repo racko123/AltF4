@@ -71,8 +71,7 @@ void Engine::GameEngine::Update()
 		eventManager.Trigger<Engine::EventType::SetDebugDraw>(NULL);
 	}
 
-	// player movement
-	// held isnt working
+	// Player movement
 	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
 	{
 		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerUp");
