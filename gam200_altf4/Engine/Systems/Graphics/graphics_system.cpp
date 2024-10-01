@@ -39,7 +39,7 @@ namespace Engine
 		InitialiseShaderProgram();
 		InitialiseModel();
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
-		glViewport(0, 0, Window::GLFWApplication::width_, Window::GLFWApplication::height_);
+		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 	}
 
 	void Engine::GraphicsSystem::Update()
@@ -514,8 +514,8 @@ namespace Engine
 		// Calculate World Position to account for origin at top left
 		glm::vec2 worldPosition = glm::vec2
 		(
-			modelPosition.x - (Window::GLFWApplication::width_ / 2.0f),
-			(Window::GLFWApplication::height_ / 2.0f) - modelPosition.y
+			modelPosition.x - (Window::GLFWApplication::windowWidth / 2.0f),
+			(Window::GLFWApplication::windowHeight / 2.0f) - modelPosition.y
 		);
 
 		// Get scale
@@ -542,7 +542,7 @@ namespace Engine
 
 		// Set up world to NDC matrix
 		glm::mat4 world_to_NDC_matrix(1.0f);
-		glm::vec3 world_scaling_matrix{ 2.0f / Window::GLFWApplication::width_, 2.0f / Window::GLFWApplication::height_, 1.0f };
+		glm::vec3 world_scaling_matrix{ 2.0f / Window::GLFWApplication::windowWidth, 2.0f / Window::GLFWApplication::windowHeight, 1.0f };
 		world_to_NDC_matrix = glm::scale(world_to_NDC_matrix, world_scaling_matrix);
 
 		// Combine transformations (model to NDC)

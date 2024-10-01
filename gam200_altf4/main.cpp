@@ -63,12 +63,13 @@ int WINAPI wWinMain(
 		gameEngine.Initialise();
 
 		// Game loop
-		while(glfwWindowShouldClose(Window::GLFWApplication::ptrWindow_) == false)
+		while(glfwWindowShouldClose(Window::GLFWApplication::ptrWindow) == false)
 		{
 			glfwPollEvents();
 			Window::GLFWApplication::UpdateTime(1.0);
+			Window::GLFWApplication::SetWindowTitle();
 			gameEngine.Update();
-			glfwSwapBuffers(Window::GLFWApplication::ptrWindow_);
+			glfwSwapBuffers(Window::GLFWApplication::ptrWindow);
 		}
 
 		// Terminate game engine
@@ -84,7 +85,7 @@ int WINAPI wWinMain(
 
 	// Clean resources
 	std::cout << "Clearing resources..." << std::endl;
-	glfwDestroyWindow(Window::GLFWApplication::ptrWindow_);
+	glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
 	glfwTerminate();
 	std::cout << "Windows application terminated" << std::endl;;
 

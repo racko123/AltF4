@@ -48,8 +48,8 @@ void Engine::GameEngine::Initialise()
 	// Create BackGround Image
 	GameObject backGround = gameObjectManager.CreateGameObject();
 	TransformComponent& bgtransform = gameObjectManager.AddComponent<TransformComponent>(backGround);
-	bgtransform.scale_.Set(static_cast<float>(Window::GLFWApplication::width_), static_cast<float>(Window::GLFWApplication::height_));
-	bgtransform.position_.Set(Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f);
+	bgtransform.scale_.Set(static_cast<float>(Window::GLFWApplication::windowWidth), static_cast<float>(Window::GLFWApplication::windowHeight));
+	bgtransform.position_.Set(Window::GLFWApplication::windowWidth / 2.0f, Window::GLFWApplication::windowHeight / 2.0f);
 	TextureComponent& bgtexture = gameObjectManager.AddComponent<TextureComponent>(backGround);
 	bgtexture.Deserialize("Background");
 
@@ -95,12 +95,12 @@ void Engine::GameEngine::Initialise()
 void Engine::GameEngine::Update()
 {
 	// Update Inputs
-	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_); // must be first
+	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
 	// Escape to close the game
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
 	{
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
+		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
 	}
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))

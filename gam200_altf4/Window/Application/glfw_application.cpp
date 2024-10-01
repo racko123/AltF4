@@ -21,11 +21,11 @@
 //  DEFINITIONS
 //===================//
 
-bool Window::GLFWApplication::Initialise(GLint width, GLint height, std::string windowTitle)
+bool Window::GLFWApplication::Initialise(GLint width, GLint height, std::string title)
 {
-	width_ = width;
-	height_ = height;
-	windowTitle_ = windowTitle;
+	windowWidth = width;
+	windowHeight = height;
+	windowTitle = title;
 
 	if (!glfwInit()) {
 		std::cout << "GLFW init has failed - abort program!!!" << std::endl;
@@ -47,24 +47,30 @@ bool Window::GLFWApplication::Initialise(GLint width, GLint height, std::string 
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
 
+	// Set GLFW window as not resizeable for now
+	glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
+
 	// Getting a pointer to the window created
-	ptrWindow_ = glfwCreateWindow(800, 600, "GAM", NULL, NULL);
-	if (!ptrWindow_) {
+	ptrWindow = glfwCreateWindow(windowWidth, windowHeight, windowTitle.c_str(), NULL, NULL);
+	if (!ptrWindow) {
 		std::cerr << "GLFW unable to create OpenGL context - abort program\n";
 		glfwTerminate();
 		return false;
 	}
 
+	// Sets window's aspect ratio (currently not in use)
+	//glfwSetWindowAspectRatio(ptrWindow, windowWidth, windowHeight);
+
 	std::cout << "GLFW window created" << std::endl;
 
 	// Make the target window the current context
-	glfwMakeContextCurrent(ptrWindow_);
+	glfwMakeContextCurrent(ptrWindow);
 
 	// Updates width and height of window when resized
-	glfwSetFramebufferSizeCallback(ptrWindow_, FrameBufferSizeCallback);
+	glfwSetFramebufferSizeCallback(ptrWindow, FrameBufferSizeCallback);
 
 	// this is the default setting ...
-	glfwSetInputMode(ptrWindow_, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+	glfwSetInputMode(ptrWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 
 	// Part 2: Initialize entry points to OpenGL functions and extensions
 	GLenum err = glewInit();
@@ -90,7 +96,7 @@ void Window::GLFWApplication::UpdateTime(double fpsInterval)
 	// Calculate delta time (time between previous frame and current frame)
 	static double previousTime = glfwGetTime();
 	double currentTime = glfwGetTime();
-	deltaTime_ = currentTime - previousTime;
+	deltaTime = currentTime - previousTime;
 	previousTime = currentTime;
 
 	// Gets the time at first frame
@@ -109,11 +115,18 @@ void Window::GLFWApplication::UpdateTime(double fpsInterval)
 	fpsInterval = (fpsInterval > 5.0) ? 5.0 : fpsInterval;
 	if (elapsedTime > fpsInterval)
 	{
-		fps_ = frameCount / elapsedTime;
+		fps = frameCount / elapsedTime;
 		lastFrameTime = currentTime;
 		frameCount = 0;
-		std::cout << "FPS: " << fps_ << std::endl;
+		std::cout << "FPS: " << fps << std::endl;
 	}
+}
+
+void Window::GLFWApplication::SetWindowTitle(std::string title)
+{
+	std::stringstream ss;
+	ss << title << " | FPS: " << std::fixed << std::setprecision(2) << fps;
+	glfwSetWindowTitle(ptrWindow, ss.str().c_str());
 }
 
 void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)
@@ -134,73 +147,6 @@ void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int wi
 	std::cerr << "Window Resized" << std::endl;
 #endif
 
-	width_ = width;
-	height_ = height;
-}
-
-// TEMPORARY: To be moved to input system
-void Window::GLFWApplication::KeyboardCallback(GLFWwindow* window, int key, int scanCode, int action, int modifier)
-{
-	UNREFERENCED_PARAMETER(window);
-	UNREFERENCED_PARAMETER(key);
-	UNREFERENCED_PARAMETER(scanCode);
-	UNREFERENCED_PARAMETER(action);
-	UNREFERENCED_PARAMETER(modifier);
-
-#ifdef _DEBUG
-	if (action == GLFW_PRESS) std::cout << "Key currently being pressed" << std::endl;
-	else if (action == GLFW_REPEAT) std::cout << "Key currently being held" << std::endl;
-	else if (action == GLFW_RELEASE) std::cout << "Key is released" << std::endl;
-#endif
-}
-
-// TEMPORARY: To be moved to input system
-void Window::GLFWApplication::MouseButtonCallback(GLFWwindow* window, int mouseButton, int action, int modifier)
-{
-	UNREFERENCED_PARAMETER(window);
-	UNREFERENCED_PARAMETER(mouseButton);
-	UNREFERENCED_PARAMETER(action);
-	UNREFERENCED_PARAMETER(modifier);
-
-#ifdef _DEBUG
-	switch (mouseButton)
-	{
-	case GLFW_MOUSE_BUTTON_LEFT:
-		std::cout << "Left mouse button " << std::endl;
-		break;
-	case GLFW_MOUSE_BUTTON_RIGHT:
-		std::cout << "Right mouse button " << std::endl;
-		break;
-	}
-
-	switch (action)
-	{
-	case GLFW_PRESS:
-		std::cout << "currently being pressed" << std::endl;
-		break;
-	case GLFW_RELEASE:
-		std::cout << "is released" << std::endl;
-		break;
-	}
-#endif
-}
-
-// TEMPORARY: To be moved to input system
-void Window::GLFWApplication::MousePositionCallback(GLFWwindow* window, double xPosition, double yPosition)
-{
-	UNREFERENCED_PARAMETER(window);
-	UNREFERENCED_PARAMETER(xPosition);
-	UNREFERENCED_PARAMETER(yPosition);
-
-#ifdef _DEBUG
-	std::cerr << "Mouse Position: " << xPosition << ", " << yPosition << std::endl;
-#endif
-}
-
-// TEMPORARY: To be moved to input system
-void Window::GLFWApplication::SetupEventCallbacks()
-{
-	glfwSetKeyCallback(ptrWindow_, KeyboardCallback);
-	glfwSetMouseButtonCallback(ptrWindow_, MouseButtonCallback);
-	glfwSetCursorPosCallback(ptrWindow_, MousePositionCallback);
+	windowWidth = width;
+	windowHeight = height;
 }
