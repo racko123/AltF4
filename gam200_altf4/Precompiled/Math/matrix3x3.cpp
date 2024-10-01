@@ -28,7 +28,7 @@
 /* Definition for Proxy Class */
 
 //constructor for proxy class
-Matrix::Proxy::Proxy(Matrix& matrix, size_type row) : matrix_(matrix), proxy_row_(row) {}
+Matrix::Proxy::Proxy(Matrix& matrix, size_type numRow) : matrix_(matrix), proxy_row_(numRow) {}
 
 float& Matrix::Proxy::operator[](size_type column)
 {
@@ -39,12 +39,12 @@ float& Matrix::Proxy::operator[](size_type column)
 /* Definition for ConstProxy Class */
 
 //constructor for constproxy class
-Matrix::ConstProxy::ConstProxy(Matrix const& matrix, size_type row)
-	: matrix_(matrix), proxy_row_(row) {}
+Matrix::ConstProxy::ConstProxy(Matrix const& matrix, size_type numRow)
+	: matrix_(matrix), proxy_row_(numRow) {}
 
-float const& Matrix::ConstProxy::operator[](size_type column) const
+float const& Matrix::ConstProxy::operator[](size_type numColumn) const
 {
-	return matrix_.data_[proxy_row_ * matrix_.column + column]; //computes the linear index for accessing the element in the 1D array
+	return matrix_.data_[proxy_row_ * matrix_.column + numColumn]; //computes the linear index for accessing the element in the 1D array
 }
 
 
@@ -56,9 +56,9 @@ Matrix::Matrix()
       column(MATRIX_SIZE),                                  //initialize column to 3 
       data_(std::make_unique<float[]>(NUMBER_OF_ELEMENTS))  //sets dynamically allocated 1d array to 9
 {
-    for (size_type i = 0; i < NUMBER_OF_ELEMENTS; ++i)      //iterate through all elements of the 1d array
+    for (size_type element = 0; element < NUMBER_OF_ELEMENTS; ++element) //iterate through all elements of the 1d arra
     {
-        data_[i] = 0.f;                                     //sets data_[i] to default value of 0.f
+        data_[element] = 0.f;                                     //sets data_[i] to default value of 0.f
     }
 }
 
@@ -68,9 +68,9 @@ Matrix::Matrix(const Matrix& rhs)
       column(rhs.column),                                   //set column_ to rhs.column
       data_(std::make_unique<float[]>(NUMBER_OF_ELEMENTS))  //data takes ownership of rhs.data
 {
-    for (size_type i = 0; i < NUMBER_OF_ELEMENTS; ++i)      //iterate through all elements of the 1d array
+    for (size_type element = 0; element < NUMBER_OF_ELEMENTS; ++element) //iterate through all elements of the 1d array
     {
-        data_[i] = rhs.data_[i];                            //set data_[i] to rhs.data[i]
+        data_[element] = rhs.data_[element];                            //set data_[i] to rhs.data[i]
     }
 }
 
@@ -90,10 +90,10 @@ Matrix::Matrix(std::initializer_list<std::initializer_list<float>> init)
     data_ = std::make_unique<float[]>(NUMBER_OF_ELEMENTS);
 
     size_type i = 0;
-    for (const auto& row : init) 
+    for (const auto& rowNum : init)
     {
         size_type j = 0;
-        for (const auto& val : row) 
+        for (const auto& val : rowNum) 
         {
             data_[i * column + j] = val;
             ++j;
@@ -128,9 +128,9 @@ Matrix& Matrix::operator=(Matrix&& rhs) noexcept
 }
 
 
-Matrix::Proxy Matrix::operator[](size_type row) { return Proxy(*this, row); }
+Matrix::Proxy Matrix::operator[](size_type rowNum) { return Proxy(*this, rowNum); }
 
-Matrix::ConstProxy Matrix::operator[](size_type row) const { return ConstProxy(*this, row); }
+Matrix::ConstProxy Matrix::operator[](size_type rowNum) const { return ConstProxy(*this, rowNum); }
 
 
 //addition operator
@@ -145,11 +145,11 @@ Matrix operator+(const Matrix& lhs, const Matrix& rhs)
     Matrix result;
 
     //iterate through the rows and columns of the matrices to perform addition
-    for (Matrix::size_type row = 0; row < lhs.row; row++) 
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; rowNum++)
     {
-        for (Matrix::size_type column = 0; column < lhs.column; column++)
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; columnNum++)
         {
-            result[row][column] = lhs[row][column] + rhs[row][column];
+            result[rowNum][columnNum] = lhs[rowNum][columnNum] + rhs[rowNum][columnNum];
         }
     }
     return result;
@@ -168,11 +168,11 @@ Matrix operator-(const Matrix& lhs, const Matrix& rhs)
     Matrix result;
 
     //iterate through the rows and columns of the matrices to perform subtraction
-    for (Matrix::size_type row = 0; row < lhs.row; row++) 
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; rowNum++)
     {
-        for (Matrix::size_type column = 0; column < lhs.column; column++)
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; columnNum++)
         {
-            result[row][column] = lhs[row][column] - rhs[row][column];
+            result[rowNum][columnNum] = lhs[rowNum][columnNum] - rhs[rowNum][columnNum];
         }
     }
     return result;
@@ -182,11 +182,11 @@ Matrix operator-(const Matrix& lhs, const Matrix& rhs)
 Matrix operator*(const float lhs, const Matrix& rhs)
 {
     Matrix result;
-    for (Matrix::size_type row = 0; row < rhs.row; row++) 
+    for (Matrix::size_type rowNum = 0; rowNum < rhs.row; rowNum++)
     {
-        for (Matrix::size_type column = 0; column < rhs.column; column++)
+        for (Matrix::size_type columnNum = 0; columnNum < rhs.column; columnNum++)
         {
-            result[row][column] = lhs * rhs[row][column];
+            result[rowNum][columnNum] = lhs * rhs[rowNum][columnNum];
         }
     }
     return result;
@@ -196,11 +196,11 @@ Matrix operator*(const float lhs, const Matrix& rhs)
 Matrix operator*(const Matrix& lhs, const float rhs)
 {
     Matrix result;
-    for (Matrix::size_type row = 0; row < lhs.row; row++) 
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; rowNum++)
     {
-        for (Matrix::size_type column = 0; column < lhs.column; column++)
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; columnNum++)
         {
-            result[row][column] = rhs * lhs[row][column];
+            result[rowNum][columnNum] = rhs * lhs[rowNum][columnNum];
         }
     }
     return result;
@@ -236,11 +236,11 @@ bool operator==(const Matrix& lhs, const Matrix& rhs)
     if (lhs.row != rhs.row || lhs.column != rhs.column)
         return false;
 
-    for (Matrix::size_type row = 0; row < lhs.row; ++row)
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; ++rowNum)
     {
-        for (Matrix::size_type column = 0; column < lhs.column; ++column)
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; ++columnNum)
         {
-            if (lhs[row][column] != rhs[row][column])
+            if (lhs[rowNum][columnNum] != rhs[rowNum][columnNum])
             {
                 return false;
             }
@@ -256,17 +256,17 @@ bool operator==(const Matrix& lhs, const Matrix& rhs)
 [0, 0, 1]*/
 void SetIdentityMatrix(Matrix& inputMatrix)
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
+	for (unsigned int rowNum = 0; rowNum < MATRIX_SIZE; ++rowNum)
 	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
+		for (unsigned int columnNum = 0; columnNum < MATRIX_SIZE; ++columnNum)
 		{
-			if (row == column)
+			if (rowNum == columnNum)
 			{
-                inputMatrix[row][column] = 1.0f;
+                inputMatrix[rowNum][columnNum] = 1.0f;
 			}
 			else
 			{
-                inputMatrix[row][column] = 0.0f;
+                inputMatrix[rowNum][columnNum] = 0.0f;
 			}
 		}
 	}
@@ -318,11 +318,11 @@ void CreateDegreeRotationMatrix(Matrix& inputMatrix, float degreeAngle)
 //Computes the transpose of a 3x3 matrix.
 void ComputeTransposeMatrix(Matrix& resultMatrix, const Matrix& inputMatrix)
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
+	for (unsigned int rowNum = 0; rowNum < MATRIX_SIZE; ++rowNum)
 	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
+		for (unsigned int columnNum = 0; columnNum < MATRIX_SIZE; ++columnNum)
 		{
-            resultMatrix[column][row] = inputMatrix[row][column];
+            resultMatrix[columnNum][rowNum] = inputMatrix[rowNum][columnNum];
 		}
 	}
 }
@@ -358,9 +358,11 @@ void ComputeInverseMatrix(Matrix* resultMatrix, const Matrix& inputMatrix, float
         cofactor[2][2] = (inputMatrix[0][0] * inputMatrix[1][1]) - (inputMatrix[0][1] * inputMatrix[1][0]);
 
         Matrix temp;
-		for (int i = 0; i < MATRIX_SIZE; ++i) {
-			for (int j = 0; j < MATRIX_SIZE; ++j) {
-                temp[i][j] = cofactor[i][j] * (1 / *determinant);
+		for (int rowNum = 0; rowNum < MATRIX_SIZE; ++rowNum)
+        {
+			for (int columnNum = 0; columnNum < MATRIX_SIZE; ++columnNum)
+            {
+                temp[rowNum][columnNum] = cofactor[rowNum][columnNum] * (1 / *determinant);
 			}
 		}
 		ComputeTransposeMatrix(*resultMatrix, temp);
