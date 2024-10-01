@@ -53,7 +53,7 @@ void Vector2D::Set(float xVal, float yVal)
 //assignment operators
 
 //compound addition assignment
-Vector2D& Vector2D::operator += (const Vector2D& other)
+Vector2D& Vector2D::operator+= (const Vector2D& other)
 {
 	x += other.x;
 	y += other.y;
@@ -61,7 +61,7 @@ Vector2D& Vector2D::operator += (const Vector2D& other)
 }
 
 //compound subtraction assignment
-Vector2D& Vector2D::operator -= (const Vector2D& other)
+Vector2D& Vector2D::operator-= (const Vector2D& other)
 {
 	x -= other.x;
 	y -= other.y;
@@ -69,7 +69,7 @@ Vector2D& Vector2D::operator -= (const Vector2D& other)
 }
 
 //compound scalar multiplication assignment
-Vector2D& Vector2D::operator *= (float scalar)
+Vector2D& Vector2D::operator*= (float scalar)
 {
 	x *= scalar;
 	y *= scalar;
@@ -77,7 +77,7 @@ Vector2D& Vector2D::operator *= (float scalar)
 }
 
 //compound scalar division assignment
-Vector2D& Vector2D::operator /= (float scalar)
+Vector2D& Vector2D::operator/= (float scalar)
 {
 	x /= scalar;
 	y /= scalar;
@@ -85,7 +85,7 @@ Vector2D& Vector2D::operator /= (float scalar)
 }
 
 //unary negation
-Vector2D Vector2D::operator -() const
+Vector2D Vector2D::operator-() const
 {
 	return Vector2D(-x, -y);
 }
@@ -95,7 +95,7 @@ Vector2D Vector2D::operator -() const
 //binary operations
 
 //addition operator
-Vector2D operator + (const Vector2D& lhs, const Vector2D& rhs)
+Vector2D operator+ (const Vector2D& lhs, const Vector2D& rhs)
 {
 	Vector2D resultVector = lhs;
 	resultVector += rhs;
@@ -103,7 +103,7 @@ Vector2D operator + (const Vector2D& lhs, const Vector2D& rhs)
 }
 
 //subtraction operator
-Vector2D operator - (const Vector2D& lhs, const Vector2D& rhs)
+Vector2D operator- (const Vector2D& lhs, const Vector2D& rhs)
 {
 	Vector2D resultVector = lhs;
 	resultVector -= rhs;
@@ -111,7 +111,7 @@ Vector2D operator - (const Vector2D& lhs, const Vector2D& rhs)
 }
 
 //scalar multiplication (float * Vector2D)
-Vector2D operator * (const Vector2D& lhs, float rhs)
+Vector2D operator* (const Vector2D& lhs, float rhs)
 {
 	Vector2D resultVector = lhs;
 	resultVector *= rhs;
@@ -119,7 +119,7 @@ Vector2D operator * (const Vector2D& lhs, float rhs)
 }
 
 //scalar multiplication (Vector2D * float) 
-Vector2D operator * (float lhs, const Vector2D& rhs)
+Vector2D operator* (float lhs, const Vector2D& rhs)
 {
 	Vector2D resultVector = rhs;
 	resultVector *= lhs;
@@ -127,7 +127,7 @@ Vector2D operator * (float lhs, const Vector2D& rhs)
 }
 
 //scalar division
-Vector2D operator / (const Vector2D& lhs, float rhs)
+Vector2D operator/ (const Vector2D& lhs, float rhs)
 {
 	if (rhs == 0.0f)										//if the divisor is 0,
 	{
