@@ -37,39 +37,30 @@ namespace Engine
 		public:
 			// Default constructor for the transform component
 			TransformComponent() :
-				tag_(0), position_(), scale_(), rotation_(0), parent_(0), 
-				followParent_(false), localPosition_() {}
-
-			// Serialises the transform component and returns a string
-			std::string Serialize() override 
-			{ 
-				return ""; 
-			}
-
-			// Deserialises the transform component from a string
-			void Deserialize(std::string const& data);
+				tag(0), position(), scale(), rotation(0), parent(0), 
+				followParent(false), localPosition() {}
 
 			// The tag of the object.
-			size_t tag_;
+			size_t tag;
 
 			// The position of the object.
-			Vector2D position_;
+			Vector2D position;
 
 			// The scale of the object.
-			Vector2D scale_;
+			Vector2D scale;
 
 			// The rotation of the object.
-			float rotation_;
+			float rotation;
 
 			// The index to the parent object.
 			// This is also the identifier used by the game object system.
-			size_t parent_;
+			size_t parent;
 
 			// Flag to indicate if it is following a parent transform.
-			bool followParent_;
+			bool followParent;
 
 			// The position offset of the object to its parent.
-			Vector2D localPosition_;
+			Vector2D localPosition;
 	};
 }
 

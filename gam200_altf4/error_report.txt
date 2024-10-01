@@ -124,3 +124,129 @@ Source File: C:\GitHub\team_altf4_f24\gam200_altf4\Precompiled\Patterns\pool.hpp
 Function: ObjectPool<class Engine::ColorComponent>::DestroyObject
 Line: 235
 ====================================
+====================================
+Error Message: [json.exception.invalid_iterator.207] cannot use key() for non-object iterators
+====================================
+====================================
+Error Message: [json.exception.invalid_iterator.207] cannot use key() for non-object iterators
+====================================
+====================================
+Error Message: [json.exception.type_error.308] cannot use push_back() with object
+====================================
+====================================
+Error Message: [json.exception.type_error.308] cannot use push_back() with object
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is array
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is array
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a numeric argument with number
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a numeric argument with number
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 12, column 13: syntax error while parsing object key - unexpected '}'; expected string literal
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with number
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with number
+====================================
+====================================
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
+====================================

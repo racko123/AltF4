@@ -61,6 +61,8 @@
 // Provides the class to the physics system
 #include "Systems/Physics/physics_system.hpp"
 
+#include "Serialisation/serialise_manager.hpp"
+
 //===================//
 //	ENGINE
 //===================//
@@ -91,6 +93,7 @@ namespace Engine
 			InputManager inputManager;
 			SystemServices services;
 			SystemManager systemManager;
+			SerialiseManager serialiseManager;
 	};
 }
 #endif __CORE__

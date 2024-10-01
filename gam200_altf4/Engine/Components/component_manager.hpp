@@ -49,16 +49,6 @@ namespace Engine
             // Returns true if component is already registered.
             bool IsComponentRegistered(std::string const& componentName);
 
-            // Serialises component data with the associated index. Returns true if the component
-            // of the referenced name has data that can be serialised. The serialised data will
-            // be set in componentData.
-            bool SerialiseComponent(size_t index, std::string const& componentName, 
-                std::string& componentData);
-
-            // Deserialises component data into the its respective component pool.
-            void DeserialiseComponent(size_t index, std::string const& componentName, 
-                std::string const& componentData);
-
             // Copy all components from pools from the source index to the destination index
             void CopyAllComponentsAtIndex(size_t destination, size_t source);
 
