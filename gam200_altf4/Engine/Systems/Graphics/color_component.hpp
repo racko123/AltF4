@@ -48,7 +48,6 @@ namespace Engine
 		void SetColor(float r, float g, float b, float a);
 
 
-	//private:
 		//===================//
 		// Data Member
 		//===================//
