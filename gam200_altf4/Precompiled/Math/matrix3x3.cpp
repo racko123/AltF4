@@ -30,9 +30,9 @@
 //constructor for proxy class
 Matrix::Proxy::Proxy(Matrix& matrix, size_type numRow) : matrix_(matrix), proxy_row_(numRow) {}
 
-float& Matrix::Proxy::operator[](size_type column)
+float& Matrix::Proxy::operator[](size_type numColumn)
 {
-	return matrix_.data_[proxy_row_ * matrix_.column + column]; //computes the linear index for accessing the element in the 1D array
+	return matrix_.data_[proxy_row_ * matrix_.column + numColumn]; //computes the linear index for accessing the element in the 1D array
 }
 
 
