@@ -4,8 +4,12 @@
 /*!
 \file       matrix3x3.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function declarations for 3x3 matrix calculations.
+\brief      This file contains function declarations for 3x3 matrix calculations with float
+            precision. It includes basic matrix operations, along with element access through
+            a proxy mechanism. The class includes methods for creating common transformation
+            matrices (identity, translation, scaling, rotation) and utility functions.
 \log        12/09/24 - Created file
+            28/09/24 - Added proxy classes for efficient access to matrix elements.
 */
 //========================================================================================//
 
@@ -20,83 +24,105 @@
 // Include math library
 #include <cmath>
 
+#include <memory>           //for unique ptr
+#include <cstddef>          //for size_t
+#include <stdexcept>        //for exception
+#include <initializer_list> //for initializer_list
+
 //===================//
 //  DECLARATIONS
 //===================//
 
-class Matrix3x3
+class Matrix
 {
-public:
-	Matrix3x3();											//default constructor
-	Matrix3x3(float m00, float m01, float m02,				//parameterised constructor
-			  float m10, float m11, float m12,
-			  float m20, float m21, float m22);
+    public:
+        using size_type = std::size_t;
+        using pointer = std::unique_ptr<float[]>;
 
-	Matrix3x3& operator=(const Matrix3x3& rhs) = default;	//copy assignment operator
-	Matrix3x3(const Matrix3x3& rhs) = default;				//copy constructor
+        //Proxy class for the matrix
+        class Proxy
+        {
+            public:
+                Proxy(Matrix& matrix, size_type row);
+                float& operator[] (size_type column);
+            private:
+                Matrix& matrix_;
+                size_type proxy_row_;
+        };
 
-	//assignment operators
-	Matrix3x3& operator += (const Matrix3x3& other);		//compound addition assignment
-	Matrix3x3& operator -= (const Matrix3x3& other);		//compound subtraction assignment
-	//Matrix3x3& operator *= (const Matrix3x3& other);		//compound matrix multiplication assignment
-	Matrix3x3& operator *= (float scalar);					//compound scalar multiplication assignment
+        //ConstProxy class for the matrix
+        class ConstProxy
+        {
+            public:
+                ConstProxy(Matrix const& matrix, size_type row);
+                float const& operator[](size_type column) const;
+            private:
+                const Matrix& matrix_;
+                size_type proxy_row_;
+        };
 
-	Matrix3x3 operator -() const;							//unary negation
+        Matrix();                                                       //constructor
+        Matrix(std::initializer_list<std::initializer_list<float>>);    //initializer list constructor
+        Matrix(Matrix const& rhs);                  // copy constructor
+        Matrix(Matrix&& rhs) noexcept;              // move constructor
+        ~Matrix() = default;                        // default destructor
 
-	//accessors - provide read only access
-	float GetMatrix(unsigned int row, unsigned int column) const
-	{
-		return matrix[row][column];
-	}
+        Matrix& operator=(Matrix const& rhs);       // copy assignment operator
+        Matrix& operator=(Matrix&& rhs) noexcept;   // move assignment operator
 
-	void SetMatrix(unsigned int row, unsigned int column, float value)
-	{
-		matrix[row][column] = value;
-	}
+        Proxy operator[](size_type row);
+        ConstProxy operator[](size_type row) const;
 
-	//std::string ToString() const;
+        size_type row;                             // number of rows
+        size_type column;                          // number of columns
 
-private:
-	/*2d array to represent 3x3 matrix
-	read as matrix[row, left to right][column, up to down]*/
-	float matrix[3][3];
+    private:
+        pointer data_;                              // unique pointer to matrix data
 };
 
-//binary operators
-Matrix3x3 operator + (const Matrix3x3& lhs, const Matrix3x3& rhs);	//addition operator
-Matrix3x3 operator - (const Matrix3x3& lhs, const Matrix3x3& rhs);	//subtraction operator
-Matrix3x3 operator * (const float lhs, const Matrix3x3& rhs);		//scalar multiplication (scalar * matrix)
-Matrix3x3 operator * (const Matrix3x3& lhs, const float rhs);		//scalar multiplication (matrix * scalar)
-Matrix3x3 operator * (const Matrix3x3& lhs, const Matrix3x3& rhs);	//matrix multiplication (matrix * matrix)
+//addition operator
+Matrix operator+(const Matrix& lhs, const Matrix& rhs);
+
+//subtraction operator
+Matrix operator-(const Matrix& lhs, const Matrix& rhs);
+
+//scalar multiplication (scalar * matrix)
+Matrix operator*(const float lhs, const Matrix& rhs);
+
+//matrix multiplication (matrix * matrix)
+Matrix operator*(const Matrix& lhs, const Matrix& rhs);
+
+//matrix equality
+bool operator==(const Matrix& lhs, const Matrix& rhs);
 
 /*Sets the matrix to an identity matrix.
 [1, 0, 0]
 [0, 1, 0]
 [0, 0, 1]*/
-void SetIdentityMatrix(Matrix3x3& inputMatrix);
+void SetIdentityMatrix(Matrix& inputMatrix);
 
 /*Creates a 3x3 translation matrix (moving by translationX units along the x-axis and translationY units along the y-axis).
 [ 1, 0, translationX ]
 [ 0, 1, translationY ]
 [ 0, 0,        1     ]*/
-void CreateTranslationMatrix(Matrix3x3& resultMatrix, float translationX, float translationY);
+void CreateTranslationMatrix(Matrix& resultMatrix, float translationX, float translationY);
 
 /*Creates a 3x3 scaling matrix (scaling by scaleX units along the x-axis and scaleY units along the y-axis).
 [ scaleX,    0,     0 ]
 [    0,   scaleY,   0 ]
 [    0,      0,     1 ]*/
-void CreateScalingMatrix(Matrix3x3& inputMatrix, float scaleX, float scaleY);
+void CreateScalingMatrix(Matrix& inputMatrix, float scaleX, float scaleY);
 
 /*Creates a 3x3 rotation matrix for a specified angle in radians.*/
-void CreateRadianRotationMatrix(Matrix3x3& inputMatrix, float radianAngle);
+void CreateRadianRotationMatrix(Matrix& inputMatrix, float radianAngle);
 
 /*Creates a 3x3 rotation matrix for a specified angle in degrees.*/
-void CreateDegreeRotationMatrix(Matrix3x3& inputMatrix, float degreeAngle);
+void CreateDegreeRotationMatrix(Matrix& inputMatrix, float degreeAngle);
 
 /*Computes the transpose of a 3x3 matrix.*/
-void ComputeTransposeMatrix(Matrix3x3& resultMatrix, const Matrix3x3& inputMatrix);
+void ComputeTransposeMatrix(Matrix& resultMatrix, const Matrix& inputMatrix);
 
 /*This function computes the inverse of a 3x3 matrix*/
-void ComputeInverseMatrix(Matrix3x3* resultMatrix, const Matrix3x3& inputMatrix, float* determinant);
+void ComputeInverseMatrix(Matrix* resultMatrix, const Matrix& inputMatrix, float* determinant);
 
 #endif __MATRIX__

@@ -42,7 +42,7 @@
 #define INPUT_MANAGER       services_.GetInputManager()
 
 #define DELTA_TIME          services_.GetDeltaTime()
-#define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime_)
+#define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime)
 
 //===================//
 //  DECLARATIONS
@@ -80,7 +80,7 @@ namespace Engine
             InputManager& GetInputManager() { return inputManager_; }
 
             // Get Delta Time
-            float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime_); }
+            float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
 
         private:
             // References to each managers

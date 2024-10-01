@@ -1,11 +1,11 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		core.cpp
-\author		
-\brief		
-\log		
+\author
+\brief
+\log
 */
 //========================================================================================//
 
@@ -14,6 +14,7 @@
 //===================//
 
 #include "core.hpp"
+
 
 //===================//
 //	DEFINITIONS
@@ -26,7 +27,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 	gameObjectManager(componentManager, maxObjects),
 	inputManager(),
 	services(gameObjectManager, componentManager, eventManager, inputManager),
-	systemManager(services)
+	systemManager(services),
+	serialiseManager(gameObjectManager)
 {
 
 }
@@ -45,78 +47,28 @@ void Engine::GameEngine::Initialise()
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
-	// Create BackGround Image
-	GameObject backGround = gameObjectManager.CreateGameObject();
-	TransformComponent& bgtransform = gameObjectManager.AddComponent<TransformComponent>(backGround);
-	bgtransform.scale_.Set(static_cast<float>(Window::GLFWApplication::width_), static_cast<float>(Window::GLFWApplication::height_));
-	bgtransform.position_.Set(Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f);
-	TextureComponent& bgtexture = gameObjectManager.AddComponent<TextureComponent>(backGround);
-	bgtexture.Deserialize("Background");
+	// Load all prefabs
+	serialiseManager.LoadAllPrefabs();
 
-	// Create Prefab
-	GameObject prefab = gameObjectManager.CreateGameObject();
-	
-	TransformComponent& transform = gameObjectManager.AddComponent<TransformComponent>(prefab);
-	transform.scale_.Set(100, 100);
-	transform.rotation_ = 0;
-	
-	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
-	physics.isUsingExternalForces_ = false;
-	
-	//CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
-	//collision.CreateCollider(CollisionType::Rectangle);
-	
-	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
-	texture.Deserialize("Arrow_Down");
-	ColorComponent& color = gameObjectManager.AddComponent<ColorComponent>(prefab);
-	color.Deserialize("circle 1.0 0.0 0.0 0.5");
-	
-	gameObjectManager.RegisterPrefab("Default", prefab);
-	
-	// Randomiser
-	std::random_device randomDevice;
-	std::default_random_engine defaultRandomEngine(randomDevice());
-	auto randomise = [&defaultRandomEngine](float min = -1, float max = 1) -> float
-		{
-			std::uniform_real_distribution<float> distribution(min, max);
-			return distribution(defaultRandomEngine);
-		};
-	
-	// Create Instances
-	for (size_t x = 0; x < 1; ++x)
-	{
-		GameObject instance = gameObjectManager.CreateInstance(prefab);
-		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
-		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
-	}
-
-	GameObject debugDrawObject = gameObjectManager.CreateGameObject();
-	DebugDrawComponent& debugDrawComponent = gameObjectManager.AddComponent<DebugDrawComponent>(debugDrawObject);
-	debugDrawComponent.SetPosition(Vector2D{ Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f });
-	debugDrawComponent.SetRotation(0);
-	debugDrawComponent.SetScale(Vector2D{ 300, 5 });
-	debugDrawComponent.SetColor(1.0f, 0.0f, 0.0f, 0.5f);
-	debugDrawComponent.DebugDrawLine();
-	
+	// Load level
+	serialiseManager.LoadLevel("SampleLevel");
 }
 
 void Engine::GameEngine::Update()
 {
 	// Update Inputs
-	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_); // must be first
+	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
 	// Escape to close the game
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
+	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
 	{
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
+		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
 	}
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
 	{
-		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
+		eventManager.Trigger<Engine::EventType::SetDebugDraw>(NULL);
 	}
-
-
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
@@ -124,6 +76,9 @@ void Engine::GameEngine::Update()
 
 void Engine::GameEngine::Terminate()
 {
+	// Save level
+	serialiseManager.SaveLevel("SampleLevel-Saved");
+
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 
