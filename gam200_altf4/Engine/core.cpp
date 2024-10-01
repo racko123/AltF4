@@ -48,24 +48,6 @@ void Engine::GameEngine::Initialise()
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
-	// temp
-	// Create Player
-	GameObject playerObject = gameObjectManager.CreateGameObject();
-
-	TransformComponent& playerTransform = gameObjectManager.AddComponent<TransformComponent>(playerObject);
-	playerTransform.scale_.Set(100, 100);
-	playerTransform.position_.Set(100, 100);
-	playerTransform.rotation_ = 0;
-
-	PhysicsComponent& playerPhysics = gameObjectManager.AddComponent<PhysicsComponent>(playerObject);
-	playerPhysics.isUsingExternalForces_ = false;
-
-	PlayerComponent& player = gameObjectManager.AddComponent<PlayerComponent>(playerObject);
-	player.isAlive = true;
-
-	TextureComponent& playerTexture = gameObjectManager.AddComponent<TextureComponent>(playerObject);
-	playerTexture.Deserialize("Stickman");
-
 	// Load all prefabs
 	serialiseManager.LoadAllPrefabs();
 
@@ -91,15 +73,15 @@ void Engine::GameEngine::Update()
 
 	// player movement
 	// held isnt working
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
+	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
 	{
 		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerUp");
 	}
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_S))
+	if (inputManager.CheckKeyHeld(GLFW_KEY_S))
 	{
 		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerDown");
 	}
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_A))
+	if (inputManager.CheckKeyHeld(GLFW_KEY_A))
 	{
 		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerLeft");
 	}

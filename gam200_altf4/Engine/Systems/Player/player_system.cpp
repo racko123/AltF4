@@ -46,7 +46,7 @@ namespace Engine
 				UpdatePlayerComponent(playerComponent, physicsComponent, transformComponent);
 
 				// reset player velocity
-				physicsComponent.velocity_.Set(0, 0);
+				physicsComponent.velocity.Set(0, 0);
 			}
 		}
 	}
@@ -62,9 +62,9 @@ namespace Engine
 
 	void UpdatePlayerPosition(PhysicsComponent& physics, TransformComponent& transform)
 	{
-		Vector2D playerTravelled = physics.velocity_ * DELTA_TIME_EXPLICIT;//distance travelled = velocity * time
-		Vector2D newPosition = playerTravelled + transform.position_;	//new position = distrance travelled + old position
-		transform.position_ = newPosition;
+		Vector2D playerTravelled = physics.velocity * DELTA_TIME_EXPLICIT;//distance travelled = velocity * time
+		Vector2D newPosition = playerTravelled + transform.position;	//new position = distrance travelled + old position
+		transform.position = newPosition;
 	}
 
 	void PlayerSystem::PlayerMovementEvent()
@@ -78,7 +78,6 @@ namespace Engine
 						auto& val = context.GetContext<Engine::EventType::UserDefined>();
 
 						// get components related to player system
-						ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 						ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 						ObjectPool<PlayerComponent>& playerPool = COMPONENT_MANAGER.GetComponentPool<PlayerComponent>();
 
@@ -87,28 +86,28 @@ namespace Engine
 							PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);
 
 							// check the event type
-							if (val == "PlayerLeft")
-							{
-								physicsComponent.velocity_.Set(-100,0);
-								//std::cout << "L angel" << std::endl;
-							}
-
-							if (val == "PlayerRight")
-							{
-								physicsComponent.velocity_.Set(100, 0);
-								//std::cout << "R angel" << std::endl;
-							}
-
 							if (val == "PlayerUp")
 							{
-								physicsComponent.velocity_.Set(0, -100);
-								//std::cout << "U angel" << std::endl;
+								physicsComponent.velocity.Set(0, -100);
+								std::cout << "Up" << std::endl;
 							}
 
 							if (val == "PlayerDown")
 							{
-								physicsComponent.velocity_.Set(0, 100);
-								//std::cout << "D angel" << std::endl;
+								physicsComponent.velocity.Set(0, 100);
+								std::cout << "Down" << std::endl;
+							}
+
+							if (val == "PlayerLeft")
+							{
+								physicsComponent.velocity.Set(-100,0);
+								std::cout << "Left" << std::endl;
+							}
+
+							if (val == "PlayerRight")
+							{
+								physicsComponent.velocity.Set(100, 0);
+								std::cout << "Right" << std::endl;
 							}
 						}
 					}

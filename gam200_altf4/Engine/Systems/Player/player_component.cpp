@@ -25,14 +25,4 @@ namespace Engine
 	// default constructor
 	PlayerComponent::PlayerComponent() : isAlive(true), health(5) {}
 
-	std::string PlayerComponent::Serialize()
-	{
-		return "";
-	}
-
-	void PlayerComponent::Deserialize(std::string const& data)
-	{
-		UNREFERENCED_PARAMETER(data);
-	}
-
 }//end of namespace Engine

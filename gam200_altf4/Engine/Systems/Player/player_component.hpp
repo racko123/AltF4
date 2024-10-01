@@ -34,9 +34,6 @@ namespace Engine
 		// default constructor
 		PlayerComponent();
 
-		std::string Serialize() override;
-		void Deserialize(std::string const& data);
-
 		bool isAlive; // indicates if the player is alive
 		int health; // health of the player
 
