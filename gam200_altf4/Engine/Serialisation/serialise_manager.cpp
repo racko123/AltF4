@@ -2,10 +2,10 @@
 | All content © 2024 / 2025 DigiPen Institute of Technology Singapore.All rights reserved. |
 //========================================================================================/
 /*!
-\file       input_system.cpp
+\file       serialise_manager.cpp
 \author     Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
-\brief      This file includes function definitions for the input system class.
-\log        23/09/24 - Created file
+\brief      This file includes function definitions for the serialise manager class.
+\log        29/09/24 - Created file
 */
 //========================================================================================//
 
@@ -35,7 +35,7 @@ namespace Engine
 
 		std::ofstream file(fileName);
 
-		if (!file.is_open()) 
+		if (!file.is_open())
 		{
 			THROW_ERROR("Unable to open Output File");
 		}
@@ -58,7 +58,7 @@ namespace Engine
 		std::string fileName = levelFilePath + levelName + fileFormat;
 		std::ifstream file(fileName);
 
-		if (!file.is_open()) 
+		if (!file.is_open())
 		{
 			THROW_ERROR("Unable to open Intput File");
 		}
@@ -67,7 +67,7 @@ namespace Engine
 		file >> jsonArray;
 		file.close();
 
-		if (jsonArray.contains("GameObjects")) 
+		if (jsonArray.contains("GameObjects"))
 		{
 			for (nlohmann::ordered_json const& jsonFile : jsonArray["GameObjects"])
 			{
@@ -84,21 +84,14 @@ namespace Engine
 					gameObject = manager.CreateGameObject();
 				}
 
-				//if (jsonFile.contains("PhysicsComponent"))
-				//{
-				//	if (manager.IsComponentActive<PhysicsComponent>(gameObject) == false)
-				//	{
-				//		manager.AddComponent<PhysicsComponent>(gameObject);
-				//	}
-				//
-				//	PhysicsComponent& physics = manager.GetComponent<PhysicsComponent>(gameObject);
-				//
-				//	physics.frictionFactor = jsonFile["PhysicsComponent"]["FrictionFactor"];
-				//	physics.isUsingExternalForces = jsonFile["PhysicsComponent"]["IsUsingExternalForces"];
-				//	physics.mass_ = jsonFile["PhysicsComponent"]["Mass"];
-				//	physics.velocity.x = jsonFile["PhysicsComponent"]["Velocity"][0];
-				//	physics.velocity.y = jsonFile["PhysicsComponent"]["Velocity"][1];
-				//}
+				if (jsonFile.contains("PhysicsComponent"))
+				{
+					if (manager.IsComponentActive<PhysicsComponent>(gameObject) == false)
+					{
+						manager.AddComponent<PhysicsComponent>(gameObject);
+					}
+					ComponentSerialiser::Deserialise(manager.GetComponent<PhysicsComponent>(gameObject), jsonFile["PhysicsComponent"]);
+				}
 
 				if (jsonFile.contains("TransformComponent"))
 				{
@@ -107,23 +100,38 @@ namespace Engine
 						manager.AddComponent<TransformComponent>(gameObject);
 					}
 
-					Deserialise(manager.GetComponent<TransformComponent>(gameObject), jsonFile["TransformComponent"]);
+					ComponentSerialiser::Deserialise(manager.GetComponent<TransformComponent>(gameObject), jsonFile["TransformComponent"]);
 				}
 
-				//if (jsonFile.contains("TextureComponent"))
-				//{
-				//	// Texture no Set class?
-				//}
-				//
-				//if (jsonFile.contains("CollisionComponent"))
-				//{
-				//	// Place Collision here if any
-				//}
-				//
-				//if (jsonFile.contains("ColorComponent"))
-				//{
-				//	// Color No set ref
-				//}
+				if (jsonFile.contains("TextureComponent"))
+				{
+					if (manager.IsComponentActive<TextureComponent>(gameObject) == false)
+					{
+						manager.AddComponent<TextureComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<TextureComponent>(gameObject), jsonFile["TextureComponent"]);
+				}
+
+				if (jsonFile.contains("CollisionComponent"))
+				{
+					if (manager.IsComponentActive<CollisionComponent>(gameObject) == false)
+					{
+						manager.AddComponent<CollisionComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<CollisionComponent>(gameObject), jsonFile["CollisionComponent"]);
+				}
+
+				if (jsonFile.contains("ColorComponent"))
+				{
+					if (manager.IsComponentActive<ColorComponent>(gameObject) == false)
+					{
+						manager.AddComponent<ColorComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<ColorComponent>(gameObject), jsonFile["ColorComponent"]);
+				}
 			}
 		}
 	}
@@ -132,7 +140,7 @@ namespace Engine
 	{
 		for (const auto& entry : std::filesystem::directory_iterator(prefabFilePath))
 		{
-			if (entry.path().extension() == ".json") 
+			if (entry.path().extension() == ".json")
 			{
 				std::ifstream file(entry.path());
 
@@ -149,21 +157,14 @@ namespace Engine
 
 				GameObject prefab = manager.CreateGameObject();
 
-				//if (jsonFile.contains("PhysicsComponent"))
-				//{
-				//	if (manager.IsComponentActive<PhysicsComponent>(prefab) == false)
-				//	{
-				//		manager.AddComponent<PhysicsComponent>(prefab);
-				//	}
-				//
-				//	PhysicsComponent& physics = manager.GetComponent<PhysicsComponent>(prefab);
-				//
-				//	physics.frictionFactor = jsonFile["PhysicsComponent"]["FrictionFactor"];
-				//	physics.isUsingExternalForces = jsonFile["PhysicsComponent"]["IsUsingExternalForces"];
-				//	physics.mass_ = jsonFile["PhysicsComponent"]["Mass"];
-				//	physics.velocity.x = jsonFile["PhysicsComponent"]["Velocity"][0];
-				//	physics.velocity.y = jsonFile["PhysicsComponent"]["Velocity"][1];
-				//}
+				if (jsonFile.contains("PhysicsComponent"))
+				{
+					if (manager.IsComponentActive<PhysicsComponent>(prefab) == false)
+					{
+						manager.AddComponent<PhysicsComponent>(prefab);
+					}
+					ComponentSerialiser::Deserialise(manager.GetComponent<PhysicsComponent>(prefab), jsonFile["PhysicsComponent"]);
+				}
 
 				if (jsonFile.contains("TransformComponent"))
 				{
@@ -171,8 +172,8 @@ namespace Engine
 					{
 						manager.AddComponent<TransformComponent>(prefab);
 					}
-	
-					Deserialise(manager.GetComponent<TransformComponent>(prefab), jsonFile["TransformComponent"]);
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<TransformComponent>(prefab), jsonFile["TransformComponent"]);
 				}
 
 				// Kept just to see if the object is rendered at correct position
@@ -183,21 +184,28 @@ namespace Engine
 						manager.AddComponent<TextureComponent>(prefab);
 					}
 
-					TextureComponent& texture = manager.GetComponent<TextureComponent>(prefab);
-
-					texture.modelRef_ = jsonFile["TextureComponent"]["ModelReference"];
-					texture.shaderRef_ = jsonFile["TextureComponent"]["ShaderReference"];
+					ComponentSerialiser::Deserialise(manager.GetComponent<TextureComponent>(prefab), jsonFile["TextureComponent"]);
 				}
 
-				//if (jsonFile.contains("CollisionComponent"))
-				//{
-				//	// Place Collision here if any
-				//}
-				//
-				//if (jsonFile.contains("ColorComponent"))
-				//{
-				//	// Color No set ref
-				//}
+				if (jsonFile.contains("CollisionComponent"))
+				{
+					if (manager.IsComponentActive<CollisionComponent>(prefab) == false)
+					{
+						manager.AddComponent<CollisionComponent>(prefab);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<CollisionComponent>(prefab), jsonFile["CollisionComponent"]);
+				}
+
+				if (jsonFile.contains("ColorComponent"))
+				{
+					if (manager.IsComponentActive<ColorComponent>(prefab) == false)
+					{
+						manager.AddComponent<ColorComponent>(prefab);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<ColorComponent>(prefab), jsonFile["ColorComponent"]);
+				}
 
 				manager.RegisterPrefab(gameObjectName, prefab);
 			}
@@ -208,72 +216,30 @@ namespace Engine
 	{
 		jsonFile["Name"] = manager.GetObjectName(obj);
 
-		//if (manager.IsComponentActive<PhysicsComponent>(obj))
-		//{
-		//	PhysicsComponent& physics = manager.GetComponent<PhysicsComponent>(obj);
-		//	jsonFile["PhysicsComponent"]["FrictionFactor"] = physics.frictionFactor;
-		//	jsonFile["PhysicsComponent"]["IsUsingExternalForces"] = physics.isUsingExternalForces;
-		//	jsonFile["PhysicsComponent"]["Mass"] = physics.mass_;
-		//	jsonFile["PhysicsComponent"]["Velocity"] = { physics.velocity.x, physics.velocity.y };
-		//}
+		if (manager.IsComponentActive<PhysicsComponent>(obj))
+		{
+			ComponentSerialiser::Serialise(manager.GetComponent<PhysicsComponent>(obj), jsonFile["PhysicsComponent"]);
+		}
 
 		if (manager.IsComponentActive<TransformComponent>(obj))
 		{
-			Serialise(manager.GetComponent<TransformComponent>(obj), jsonFile["TransformComponent"]);
+			ComponentSerialiser::Serialise(manager.GetComponent<TransformComponent>(obj), jsonFile["TransformComponent"]);
 		}
 
-		//if (manager.IsComponentActive<TextureComponent>(obj))
-		//{
-		//	TextureComponent& texture = manager.GetComponent<TextureComponent>(obj);
-		//	jsonFile["TextureComponent"]["ModelReference"] = texture.GetModelRef();
-		//	jsonFile["TextureComponent"]["ShaderReference"] = texture.GetShaderRef();
-		//}
-		//
-		//if (manager.IsComponentActive<CollisionComponent>(obj))
-		//{
-		//	CollisionComponent& collision = manager.GetComponent<CollisionComponent>(obj);
-		//}
-		//
-		//if (manager.IsComponentActive<ColorComponent>(obj))
-		//{
-		//	ColorComponent& color = manager.GetComponent<ColorComponent>(obj);
-		//	jsonFile["ColorComponent"]["ModelReference"] = color.GetModelRef();
-		//	jsonFile["ColorComponent"]["ShaderReference"] = color.GetShaderRef();
-		//	jsonFile["ColorComponent"]["RGBAColor"] = { color.GetColor().r,color.GetColor().g,
-		//												color.GetColor().b,color.GetColor().a };
-		//}
+		if (manager.IsComponentActive<TextureComponent>(obj))
+		{
+			ComponentSerialiser::Serialise(manager.GetComponent<TextureComponent>(obj), jsonFile["TextureComponent"]);
+		}
+
+		if (manager.IsComponentActive<CollisionComponent>(obj))
+		{
+			ComponentSerialiser::Serialise(manager.GetComponent<CollisionComponent>(obj), jsonFile["CollisionComponent"]);
+		}
+
+		if (manager.IsComponentActive<ColorComponent>(obj))
+		{
+			ComponentSerialiser::Serialise(manager.GetComponent<ColorComponent>(obj), jsonFile["ColorComponent"]);
+		}
 	}
 
-
-
-
-
-
-
-
-	void SerialiseManager::Serialise(TransformComponent const& component, nlohmann::ordered_json& jsonFile)
-	{
-		jsonFile["FollowParent"] = component.followParent;
-		jsonFile["LocalPosition"] = { component.localPosition.x, component.localPosition.y };
-		jsonFile["Parent"] = component.parent;
-		jsonFile["Position"] = { component.position.x, component.position.y };
-		jsonFile["Rotation"] = component.rotation;
-		jsonFile["Scale"] = { component.scale.x, component.scale.y };
-		jsonFile["Tag"] = component.tag;
-	}
-
-	void SerialiseManager::Deserialise(TransformComponent& component, nlohmann::ordered_json const& jsonFile)
-	{
-		// Use GetData for safer derefencing, uses default values if key is missing
-		component.followParent = GetData<bool>(jsonFile, "FollowParent", component.followParent);
-		component.localPosition.x = GetArrayData<float>(jsonFile, "LocalPosition", 0, component.localPosition.x);
-		component.localPosition.y = GetArrayData<float>(jsonFile, "LocalPosition", 1, component.localPosition.y);
-		component.parent = GetData<size_t>(jsonFile, "Parent", component.parent);
-		component.position.x = GetArrayData<float>(jsonFile, "Position", 0, component.position.x);
-		component.position.y = GetArrayData<float>(jsonFile, "Position", 1, component.position.y);
-		component.rotation = GetData<float>(jsonFile, "Rotation", component.rotation);
-		component.scale.x = GetArrayData<float>(jsonFile, "Scale", 0, component.scale.x);
-		component.scale.y = GetArrayData<float>(jsonFile, "Scale", 1, component.scale.y);
-		component.tag = GetData<size_t>(jsonFile, "Tag", component.tag);
-	}
 }

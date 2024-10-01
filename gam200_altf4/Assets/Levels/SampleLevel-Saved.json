@@ -19,6 +19,12 @@
                     50.0
                 ],
                 "Tag": 0
+            },
+            "TextureComponent": {
+                "TextureComponent": {
+                    "ModelReference": "Arrow_Down",
+                    "ShaderReference": "texture"
+                }
             }
         },
         {
@@ -40,6 +46,12 @@
                     50.0
                 ],
                 "Tag": 0
+            },
+            "TextureComponent": {
+                "TextureComponent": {
+                    "ModelReference": "Arrow_Down",
+                    "ShaderReference": "texture"
+                }
             }
         }
     ]
