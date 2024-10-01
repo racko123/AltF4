@@ -34,6 +34,7 @@ namespace Engine
 	{
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::DebugDrawComponent>("DebugDrawComponent");
 		SetDebugEvent();
 		Engine::LoadTexture();
 		InitialiseShaderProgram();
@@ -49,9 +50,10 @@ namespace Engine
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 		COMPONENT_MANAGER.UpdateComponents<Engine::TextureComponent, Engine::TransformComponent>(UpdateTextureComponent);
+		COMPONENT_MANAGER.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
 		if (debugDraw)
 		{
-			COMPONENT_MANAGER.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
+			COMPONENT_MANAGER.UpdateComponents<Engine::DebugDrawComponent>(UpdateDebugDrawComponent);
 		}
 		// Clean up
 		glDisable(GL_BLEND);
@@ -506,6 +508,52 @@ namespace Engine
 		}
 	}
 
+	void GraphicsSystem::UpdateDebugDrawComponent(DebugDrawComponent& debugDrawComponent)
+	{
+		glm::mat3 modelToDisplayTransform = CalculateTransformationMatrix(debugDrawComponent);
+
+		Shader& componentShader = shaderProgramContainer_[debugDrawComponent.GetShaderRef()];
+		componentShader.UseShaderProgram();
+
+		Model& componentModel = models_[debugDrawComponent.GetModelRef()];
+		glBindVertexArray(componentModel.vaoID_);
+
+		static GLint colorModelUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
+		if (colorModelUniformLocation >= 0)
+		{
+			glUniformMatrix3fv
+			(
+				colorModelUniformLocation,
+				1,
+				GL_FALSE,
+				glm::value_ptr(modelToDisplayTransform)
+			);
+		}
+		else
+		{
+			std::cout << "Uniform variable doesn't exist!!!\n";
+			std::exit(EXIT_FAILURE);
+		}
+
+		componentShader.SetShaderUniform("uColor", debugDrawComponent.GetColor());
+		switch (componentModel.primitiveType_)
+		{
+		case GL_POINTS:
+			glPointSize(5.f);
+			glDrawArrays(componentModel.primitiveType_, 0, componentModel.drawElementCount_);
+			glPointSize(1.f);
+			break;
+
+		case GL_TRIANGLE_FAN:
+			glDrawArrays(componentModel.primitiveType_, 0, componentModel.drawElementCount_);
+			break;
+
+		case GL_TRIANGLE_STRIP:
+			glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
+			break;
+		}
+	}
+
 
 	glm::mat3 GraphicsSystem::CalculateTransformationMatrix(Engine::TransformComponent& transformComponent)
 	{
@@ -559,26 +607,79 @@ namespace Engine
 
 		return modelToDisplayTransform;
 	}
-}
 
 
-void Engine::GraphicsSystem::SetDebugEvent()
-{
-	Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback([this](Engine::EventContext const& context)
-		{
-			switch (context.GetEventType())
+	glm::mat3 GraphicsSystem::CalculateTransformationMatrix(Engine::DebugDrawComponent& debugDrawComponent)
+	{
+
+		// Calculate World Position to account for origin at top left
+		glm::vec2 worldPosition = glm::vec2
+		(
+			debugDrawComponent.position.x - (Window::GLFWApplication::width_ / 2.0f),
+			(Window::GLFWApplication::height_ / 2.0f) - debugDrawComponent.position.y
+		);
+
+		// Model matrix
+		glm::mat4 modelMatrix(1.0f);
+
+		// Translation
+		glm::vec3 translateMatrix{ worldPosition.x, worldPosition.y, 0.0f };
+
+		// Scaling
+		glm::vec3 scaleMatrix{ debugDrawComponent.scale.x , debugDrawComponent.scale.y, 1.0f };
+
+		// Rotation
+		GLfloat rotationAngle = debugDrawComponent.rotation;
+
+		// Apply transformations
+		modelMatrix = glm::translate(modelMatrix, translateMatrix); // Translation
+		modelMatrix = glm::rotate(modelMatrix, glm::radians(rotationAngle), glm::vec3(0.0f, 0.0f, 1.0f)); // Rotation (0 degrees)
+		modelMatrix = glm::scale(modelMatrix, scaleMatrix); // Scaling
+
+		// Set up world to NDC matrix
+		glm::mat4 world_to_NDC_matrix(1.0f);
+		glm::vec3 world_scaling_matrix{ 2.0f / Window::GLFWApplication::width_, 2.0f / Window::GLFWApplication::height_, 1.0f };
+		world_to_NDC_matrix = glm::scale(world_to_NDC_matrix, world_scaling_matrix);
+
+		// Combine transformations (model to NDC)
+		glm::mat4 model_to_NDC_matrix(1.0f);
+		model_to_NDC_matrix = world_to_NDC_matrix * modelMatrix;
+
+		// Convert to 3x3 matrix for further operations (for 2D transformations)
+		glm::mat3 modelToDisplayTransform = glm::mat3
+		(
+			model_to_NDC_matrix[0][0], model_to_NDC_matrix[0][1], 0,
+			model_to_NDC_matrix[1][0], model_to_NDC_matrix[1][1], 0,
+			model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f
+		);
+
+		return modelToDisplayTransform;
+	}
+
+
+
+
+	void Engine::GraphicsSystem::SetDebugEvent()
+	{
+		Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback([this](Engine::EventContext const& context)
 			{
-			case Engine::EventType::UserDefined:
-			{
-				auto &val = context.GetContext<Engine::EventType::UserDefined>();
-				if (val == "SetDebugDraw")
+				switch (context.GetEventType())
 				{
-					this->debugDraw = !(this->debugDraw);
+				case Engine::EventType::UserDefined:
+				{
+					auto& val = context.GetContext<Engine::EventType::UserDefined>();
+					if (val == "SetDebugDraw")
+					{
+						this->debugDraw = !(this->debugDraw);
+					}
 				}
-			}
 
-			}
-		});
-	services_.GetEventManager().Subscribe<Engine::EventType::UserDefined>(id);
+				}
+			});
+		services_.GetEventManager().Subscribe<Engine::EventType::UserDefined>(id);
+	}
 }
+
+
+
 

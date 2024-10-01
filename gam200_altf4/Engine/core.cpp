@@ -70,6 +70,13 @@ void Engine::GameEngine::Initialise()
 	texture.Deserialize("Arrow_Down");
 	ColorComponent& color = gameObjectManager.AddComponent<ColorComponent>(prefab);
 	color.Deserialize("circle 1.0 0.0 0.0 0.5");
+
+	DebugDrawComponent& debugDrawComponent = gameObjectManager.AddComponent<DebugDrawComponent>(prefab);
+	debugDrawComponent.SetPosition(Vector2D{ Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f });
+	debugDrawComponent.SetRotation(0);
+	debugDrawComponent.SetScale(Vector2D{ 300, 5 });
+	debugDrawComponent.SetColor(1.0f, 0.0f, 0.0f, 0.5f);
+	debugDrawComponent.DebugDrawLine();
 	
 	gameObjectManager.RegisterPrefab("Default", prefab);
 	
@@ -89,6 +96,9 @@ void Engine::GameEngine::Initialise()
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
 		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
 	}
+
+	//GameObject debugDrawObject = gameObjectManager.CreateGameObject();
+
 	
 }
 
