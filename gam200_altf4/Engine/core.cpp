@@ -61,10 +61,12 @@ void Engine::GameEngine::Initialise()
 	transform.rotation_ = 0;
 	
 	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
-	physics.isUsingExternalForces_ = false;
+	physics.isUsingExternalForces_ = true;
+	physics.mass_ = 1.0f;  // mass for collision response
 	
-	//CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
-	//collision.CreateCollider(CollisionType::Rectangle);
+	CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
+	collision.CreateCollider(CollisionType::Rectangle);
+	collision.SetSize(Vector2D(50, 50));
 	
 	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
 	texture.Deserialize("Arrow_Down");
@@ -83,11 +85,12 @@ void Engine::GameEngine::Initialise()
 		};
 	
 	// Create Instances
-	for (size_t x = 0; x < 1; ++x)
+	for (size_t x = 0; x < 2; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
 		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
+		gameObjectManager.GetComponent<CollisionComponent>(instance).CreateAABB(transform.position_);
 	}
 	
 }
@@ -108,7 +111,16 @@ void Engine::GameEngine::Update()
 		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
 	}
 
-
+	// check for collisions test and print info
+	auto& collisionPool = componentManager.GetComponentPool<CollisionComponent>();
+	for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+	{
+		CollisionComponent& collision = collisionPool.GetObjectReference(index);
+		if (collision.IsColliding())
+		{
+			std::cout << "Object " << index << " is colliding!" << std::endl;
+		}
+	}
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

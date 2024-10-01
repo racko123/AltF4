@@ -21,11 +21,11 @@
 //  DEFINITIONS
 //===================//
 
-bool CollisionIntersectionRectARectB(const AABB& aabb1,
-									const Vector2D& vel1,
-									const AABB& aabb2,
-									const Vector2D& vel2,
-									float& firstTimeOfCollision) 
+bool CheckAABBCollision(const AABB& aabb1,
+						const Vector2D& vel1,
+						const AABB& aabb2,
+						const Vector2D& vel2,
+						float& firstTimeOfCollision) 
 {
 	Vector2D bottomLeftA_ = aabb1.GetMin();
 	Vector2D topRightA_   = aabb1.GetMax();
@@ -38,7 +38,6 @@ bool CollisionIntersectionRectARectB(const AABB& aabb1,
 		return true;
 	}
 
-	firstTimeOfCollision = 0;
 	float lastTimeOfCollision_ = 0.1667f;
 
 	// ---------- for x-axis ----------
@@ -176,7 +175,7 @@ bool CollisionIntersectionRectARectB(const AABB& aabb1,
 }
 
 
-bool Within(const Vector2D& point, const Vector2D& bottomLeft_, const Vector2D& topRight_)
+bool IsPointWithinAABB(const Vector2D& point, const Vector2D& bottomLeft_, const Vector2D& topRight_)
 {
 	return point.x >= bottomLeft_.x && point.x <= topRight_.x &&
 		   point.y >= bottomLeft_.y && point.y <= topRight_.y;

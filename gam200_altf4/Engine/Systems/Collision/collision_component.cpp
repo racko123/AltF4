@@ -7,6 +7,7 @@
 \brief      This file contains definitions for Collision Component class that handles all
             the collision data.
 \log        20/09/24 - Created file
+            27/09/24 - Improved naming conventions
 */
 //========================================================================================//
 
@@ -24,103 +25,56 @@
 namespace Engine
 {
     // Default constructor
-    CollisionComponent::CollisionComponent() :
-        collisionType_(CollisionType::None), size_(), isTriggered_(false) {}
+    CollisionComponent::CollisionComponent()
+        : collisionType_(CollisionType::None), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
 
     // Parameterized constructor
-    CollisionComponent::CollisionComponent(CollisionType type) :
-        collisionType_(type), size_(), isTriggered_(false)
-    {
-        CreateCollider(type);
-    }
+    CollisionComponent::CollisionComponent(CollisionType type_)
+        : collisionType_(type_), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
 
-    // Explicit Parameterized constructor
-    void CollisionComponent::CreateCollider(CollisionType type)
-    {
-        collisionType_ = type;
+    // Create collider type for object
+    void CollisionComponent::CreateCollider(CollisionType type) { collisionType_ = type; }
 
-        switch (type)
-        {
-        case CollisionType::Rectangle:
-            size_ = Vector2D(1.0f, 1.0f);   // Default size
-            break;
-
-        case CollisionType::Circle:
-            size_ = Vector2D(0.5f, 0.0f);   // Default radius (x component is radius)
-            break;
-
-        case CollisionType::None:           // None
-
-        default:
-            THROW_ERROR("No collision type found.");
-            break;
-
-        }
-    }
-
+    // Serialize collision component data
     std::string CollisionComponent::Serialize()
     {
-        std::ostringstream oss_;
-
-        oss_ << "CollisionComponent: " << std::endl;
-        oss_ << "Type: " << static_cast<int>(collisionType_) << std::endl;
-        oss_ << "Size: (" << size_.x << ", " << size_.y << ")" << std::endl;
-        oss_ << "IsTriggered: " << isTriggered_ << std::endl;
-
-        return oss_.str();
+        return "";
     }
 
-    void CollisionComponent::Deserialize(std::string const& data)
+    // Deserialize data to update the component state
+    void CollisionComponent::Deserialize(std::string const& data_)
     {
-        //UNREFERENCED_PARAMETER(data);
-        std::istringstream iss_(data);
-        std::string line_;
-
-        while (std::getline(iss_, line_))
-        {
-
-            if (line_.find("Type: ") != std::string::npos)
-            {
-                int typeInt_ = std::stoi(line_.substr(line_.find(":") + 1));
-                collisionType_ = static_cast<CollisionType>(typeInt_);
-            }
-
-            else if (line_.find("Size: ") != std::string::npos)
-            {
-                size_ = Vector2D(std::stof(line_.substr(line_.find("(") + 1, line_.find(",") - line_.find("(") - 1)),
-                    std::stof(line_.substr(line_.find(",") + 2, line_.find(")") - line_.find(",") - 1)));
-            }
-
-            else if (line_.find("IsTriggered: ") != std::string::npos)
-            {
-                isTriggered_ = (line_.substr(line_.find(":") + 1) == "true");
-            }
-        }
+        UNREFERENCED_PARAMETER(data_);
     }
 
+    // Getters and Setters
     CollisionType CollisionComponent::GetCollisionType() const { return collisionType_; }
-    void CollisionComponent::SetCollisionType(CollisionType type) { collisionType_ = type; }
+    void CollisionComponent::SetCollisionType(CollisionType type_) { collisionType_ = type_; }
+
+    Vector2D CollisionComponent::GetPosition() const { return position_; }
+    void CollisionComponent::SetPosition(Vector2D position_) { position_ = position_; }
 
     Vector2D CollisionComponent::GetSize() const { return size_; }
-    void CollisionComponent::SetSize(Vector2D size) { size_ = size; }
+    void CollisionComponent::SetSize(Vector2D size_) { size_ = size_; }
 
-    bool CollisionComponent::IsTriggered() const { return isTriggered_; }
-    void CollisionComponent::SetTriggered(bool isTriggered) { isTriggered_ = isTriggered; }
+    Vector2D CollisionComponent::GetScale() const { return scale_; }
+    void CollisionComponent::SetScale(Vector2D scale_) { scale_ = scale_; }
 
-    AABB CollisionComponent::GetAABB(const Vector2D& position) const
+    bool CollisionComponent::IsColliding() const { return isColliding_; }
+    void CollisionComponent::SetColliding(bool isColliding) { isColliding_ = isColliding; }
+
+    // Create Axis Aligned Bounding Box (AABB) collision for the object
+    AABB CollisionComponent::CreateAABB(const Vector2D& position) const
     {
-        Vector2D half_ = size_ * 0.5f;
-
-        Vector2D min_ = position - half_;
-        Vector2D max_ = position + half_;
-
-        return AABB(min_, max_);
+        Vector2D minPoint = position;
+        Vector2D maxPoint = { position.x + size_.x * scale_.x, position.y + size_.y * scale_.y };
+        return AABB(minPoint, maxPoint);
     }
 
-    void CollisionComponent::SetAABB(const AABB& aabb)
+    // Set a new Axis Aligned Bounding Box for the object
+    void CollisionComponent::SetNewAABB(const AABB& aabb)
     {
-        Vector2D newSize_ = aabb.GetMax() - aabb.GetMin();
-        size_ = newSize_;
+        position_ = aabb.GetMin();
+        size_ = { aabb.GetWidth(), aabb.GetHeight() };
     }
-
 }
