@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		core.cpp
@@ -57,12 +57,12 @@ void Engine::GameEngine::Initialise()
 void Engine::GameEngine::Update()
 {
 	// Update Inputs
-	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_); // must be first
+	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
 	// Escape to close the game
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
 	{
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
+		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
 	}
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
