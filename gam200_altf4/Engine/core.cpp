@@ -37,6 +37,7 @@ void Engine::GameEngine::Initialise()
 	systemManager.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
 	systemManager.RegisterSystem<Engine::CollisionSystem>("CollisionSystem");
+	systemManager.RegisterSystem<Engine::PlayerSystem>("PlayerSystem");
 	systemManager.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
@@ -72,6 +73,23 @@ void Engine::GameEngine::Initialise()
 	color.Deserialize("circle 1.0 0.0 0.0 0.5");
 	
 	gameObjectManager.RegisterPrefab("Default", prefab);
+
+	// Create Player
+	GameObject playerObject = gameObjectManager.CreateGameObject();
+
+	TransformComponent& playerTransform = gameObjectManager.AddComponent<TransformComponent>(playerObject);
+	playerTransform.scale_.Set(100, 100);
+	playerTransform.position_.Set(100, 100);
+	playerTransform.rotation_ = 0;
+
+	PhysicsComponent& playerPhysics = gameObjectManager.AddComponent<PhysicsComponent>(playerObject);
+	playerPhysics.isUsingExternalForces_ = false;
+
+	PlayerComponent& player = gameObjectManager.AddComponent<PlayerComponent>(playerObject);
+	player.isAlive = true;
+
+	TextureComponent& playerTexture = gameObjectManager.AddComponent<TextureComponent>(playerObject);
+	playerTexture.Deserialize("Stickman");
 	
 	// Randomiser
 	std::random_device randomDevice;
@@ -98,7 +116,7 @@ void Engine::GameEngine::Update()
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
 	// Escape to close the game
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
 	{
 		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
 	}
@@ -108,7 +126,24 @@ void Engine::GameEngine::Update()
 		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
 	}
 
-
+	// player movement
+	// held isnt working
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerUp");
+	}
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_S))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerDown");
+	}
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_A))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerLeft");
+	}
+	if (inputManager.CheckKeyHeld(GLFW_KEY_D))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerRight");
+	}
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

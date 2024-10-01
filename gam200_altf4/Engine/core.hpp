@@ -61,6 +61,9 @@
 // Provides the class to the physics system
 #include "Systems/Physics/physics_system.hpp"
 
+// Provides the class to the player system
+#include "Systems/Player/player_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//
@@ -81,7 +84,6 @@ namespace Engine
 
 			// Terminate managers and systems
 			void Terminate();
-
 		private:
 			size_t maxObjects_;
 			// Engine managers

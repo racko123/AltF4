@@ -43,6 +43,10 @@ namespace Engine
 			{
 				SetKeyState(i->first, true);
 			}
+			else if (state == GLFW_REPEAT)
+			{
+				SetKeyState(i->first, true);
+			}
 			else if (state == GLFW_RELEASE)
 			{
 				SetKeyState(i->first, false);
@@ -90,6 +94,7 @@ namespace Engine
 
 	bool InputManager::CheckKeyHeld(int key)
 	{
+		std::cout << prevKeyStateList[key] << ", " << keyStateList[key] << std::endl; // ???????? WHY DOES THIS TRIGGER THE IF (this is such a temporary fix bruh)
 		if (prevKeyStateList[key] == true && keyStateList[key] == true) {
 			return true;
 		}
