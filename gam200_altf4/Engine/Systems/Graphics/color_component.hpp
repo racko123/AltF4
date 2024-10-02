@@ -4,7 +4,8 @@
 /*!
 \file       color_component.hpp
 @author  	junkiat.lim@digipen.edu
-@brief    	This file contains the declaration for the color component
+@brief    	This file contains the definition for the color component. It draws either
+			a line, square, circle or dot.
 @log		22/09/24 - Created file
 */
 //========================================================================================//
@@ -35,12 +36,6 @@ namespace Engine
 		// Default constructor thaat initialize the model and shader ref to color
 		ColorComponent() : modelRef_(), shaderRef_("color") {}
 
-		// Serialize the data
-		std::string Serialize() override { return ""; }
-
-		// Deserialize the data
-		void Deserialize(std::string const& data) override;
-
 		// Get the reference to the shader program
 		const std::string& GetShaderRef() const { return shaderRef_; };
 
@@ -54,7 +49,6 @@ namespace Engine
 		void SetColor(float r, float g, float b, float a);
 
 
-	private:
 		//===================//
 		// Data Member
 		//===================//

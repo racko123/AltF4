@@ -39,12 +39,12 @@ struct Vector2D
 	Vector2D(const Vector2D& rhs) = default;			//copy constructor
 
 	//assignment operators
-	Vector2D& operator += (const Vector2D& other);		//compound addition assignment
-	Vector2D& operator -= (const Vector2D& other);		//compound subtraction assignment
-	Vector2D& operator *= (float scalar);				//compound scalar multiplication assignment
-	Vector2D& operator /= (float scalar);				//compound scalar division assignment
+	Vector2D& operator+= (const Vector2D& other);		//compound addition assignment
+	Vector2D& operator-= (const Vector2D& other);		//compound subtraction assignment
+	Vector2D& operator*= (float scalar);				//compound scalar multiplication assignment
+	Vector2D& operator/= (float scalar);				//compound scalar division assignment
 
-	Vector2D operator -() const;						//unary negation
+	Vector2D operator-() const;						//unary negation
 
 	void SetZero();										//set zero values
 	bool IsZero();										//check values is 0
@@ -55,11 +55,11 @@ struct Vector2D
 };
 
 //binary operators
-Vector2D operator + (const Vector2D& lhs, const Vector2D& rhs);	//addition operator
-Vector2D operator - (const Vector2D& lhs, const Vector2D& rhs);	//subtraction operator
-Vector2D operator * (const Vector2D& lhs, float rhs);			//scalar multiplication
-Vector2D operator * (float lhs, const Vector2D& rhs);			//scalar multiplication
-Vector2D operator / (const Vector2D& lhs, float rhs);			//scalar division
+Vector2D operator+ (const Vector2D& lhs, const Vector2D& rhs);	//addition operator
+Vector2D operator- (const Vector2D& lhs, const Vector2D& rhs);	//subtraction operator
+Vector2D operator* (const Vector2D& lhs, float rhs);			//scalar multiplication
+Vector2D operator* (float lhs, const Vector2D& rhs);			//scalar multiplication
+Vector2D operator/ (const Vector2D& lhs, float rhs);			//scalar division
 
 //This function prints the vector2D objects.
 std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector);

@@ -1,0 +1,25 @@
+{
+    "Name": "Player",
+
+    "TransformComponent": 
+    {
+        "FollowParent": false,                 
+        "LocalPosition": [0.0, 0.0],
+        "Parent": 0,                           
+        "Position": [300, 300],
+        "Rotation": 0.0,                       
+        "Scale": [90.0, 90.0],
+        "Tag": 0
+    },
+
+    "TextureComponent": 
+    {
+        "ModelReference": "Player",        
+        "ShaderReference": "texture"
+    },
+
+    "PhysicsComponent": 
+    {
+        
+    }
+}

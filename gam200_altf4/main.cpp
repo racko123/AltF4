@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		main.cpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
+\author		Ang Jing Ting (a.jingting@digipen.edu)
 \brief		This file contains the entry point of the application.
 \log		07/09/24 - Created file
 */
@@ -47,7 +47,14 @@ int WINAPI wWinMain(
 
 	std::cout << "Console Initialised" << std::endl;
 
-	if (!Window::GLFWApplication::Initialise(800, 600, "GAM"))
+	Window::Config configFile = Window::LoadConfig(L"Assets/config.ini");
+
+	if (configFile.success == true)
+	{
+		std::cout << "Using window settings from Assets/config.ini" << std::endl;
+	}
+
+	if (!Window::GLFWApplication::Initialise(configFile))
 	{
 		std::cout << "Failed to initialize GLFW window!" << std::endl;
 		return 0;
@@ -63,12 +70,13 @@ int WINAPI wWinMain(
 		gameEngine.Initialise();
 
 		// Game loop
-		while(glfwWindowShouldClose(Window::GLFWApplication::ptrWindow_) == false)
+		while(glfwWindowShouldClose(Window::GLFWApplication::ptrWindow) == false)
 		{
 			glfwPollEvents();
 			Window::GLFWApplication::UpdateTime(1.0);
+			Window::GLFWApplication::SetWindowTitle();
 			gameEngine.Update();
-			glfwSwapBuffers(Window::GLFWApplication::ptrWindow_);
+			glfwSwapBuffers(Window::GLFWApplication::ptrWindow);
 		}
 
 		// Terminate game engine
@@ -84,9 +92,13 @@ int WINAPI wWinMain(
 
 	// Clean resources
 	std::cout << "Clearing resources..." << std::endl;
-	glfwDestroyWindow(Window::GLFWApplication::ptrWindow_);
+	glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
 	glfwTerminate();
 	std::cout << "Windows application terminated" << std::endl;;
+
+	// End of program confirmation
+	std::cout << "Press enter to close window..." << std::endl;
+	std::cin.get();
 
 	// Terminate console
 	console.Terminate();

@@ -36,19 +36,13 @@ namespace Engine
 		// Default constructor thaat initialize the shader ref to texture
 		TextureComponent() : modelRef_(), shaderRef_("texture") {}
 
-		// Serialize the data
-		std::string Serialize() override { return ""; }
-
-		// Deserialize the data 
-		void Deserialize(std::string const& data) override;
-
 		// Get the reference to the shader program
 		std::string GetShaderRef() const { return shaderRef_; };
 
 		// Get the reference to the model or mesh
 		std::string GetModelRef() const { return modelRef_; };
 
-	private:
+	//private:
 		//===================//
 		// Data Member
 		//===================//

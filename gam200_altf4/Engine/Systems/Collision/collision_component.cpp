@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file       collision_component.cpp
@@ -27,19 +27,6 @@ namespace Engine
     // Create collider type for object
     void CollisionComponent::CreateCollider(CollisionType type) { collisionType_ = type; }
 
-    // Serialize collision component data
-    std::string CollisionComponent::Serialize()
-    {
-        return "";
-    }
-
-    // Deserialize data to update the component state
-    void CollisionComponent::Deserialize(std::string const& data_)
-    {
-        UNREFERENCED_PARAMETER(data_);
-    }
-
-    // Getters and Setters
     CollisionType CollisionComponent::GetCollisionType() const { return collisionType_; }
     void CollisionComponent::SetCollisionType(CollisionType type) { collisionType_ = type; }
 

@@ -1,0 +1,15 @@
+{
+    "GameObjects": 
+    [
+        { "Name": "Slime" },
+        { "Name": "Player" },
+        {
+            "Name": "Slime",
+            
+            "TransformComponent": 
+            {                 
+                "Position": [300, 200]
+            }
+        }
+    ]
+}

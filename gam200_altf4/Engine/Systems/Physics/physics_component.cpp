@@ -22,21 +22,11 @@
 
 namespace Engine
 {
-	// default constructor
+	//default constructor
 	PhysicsComponent::PhysicsComponent() :
-		isUsingExternalForces_(false),	//by default, cannot move
-		velocity_(0.0f, 0.0f),
-		mass_(1.0f),
-		frictionFactor_(0.99f) {}
-
-	std::string PhysicsComponent::Serialize() 
-	{ 
-		return ""; 
-	}
-
-	void PhysicsComponent::Deserialize(std::string const& data) 
-	{ 
-		UNREFERENCED_PARAMETER(data); 
-	}
+		isUsingExternalForces(false),	//by default, cannot move
+		velocity(0.0f, 0.0f),
+		mass(1.0f),
+		frictionFactor(0.99f) {}
 
 }//end of namespace Engine

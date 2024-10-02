@@ -5,6 +5,7 @@
 \file       matrix3x3.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
 \brief      This file includes function definitions for 3x3 matrix calculations.
+            It contains the implementation of the Matrix class and its associated Proxy classes.
 \log        12/09/24 - Created file
 */
 //========================================================================================//
@@ -16,183 +17,256 @@
 // Main header
 #include "matrix3x3.hpp"
 
+#define PIOVER180		    0.0174532925199432f
+#define MATRIX_SIZE		    3
+#define NUMBER_OF_ELEMENTS  9
+
 //===================//
 //  DEFINITIONS
 //===================//
 
-#define PIOVER180		0.0174532925199432f
-#define MATRIX_SIZE		3
+/* Definition for Proxy Class */
 
-Matrix3x3::Matrix3x3()
+//constructor for proxy class
+Matrix::Proxy::Proxy(Matrix& matrix, size_type numRow) : matrix_(matrix), proxy_row_(numRow) {}
+
+float& Matrix::Proxy::operator[](size_type numColumn)
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			matrix[row][column] = 0.0f;
-		}
-	}
+	return matrix_.data_[proxy_row_ * matrix_.column + numColumn]; //computes the linear index for accessing the element in the 1D array
 }
 
-//parameterised constructor with member initializer list
-Matrix3x3::Matrix3x3(float m00, float m01, float m02,
-					 float m10, float m11, float m12,
-					 float m20, float m21, float m22)
-: matrix {	{m00, m01, m02},
-			{m10, m11, m12},
-			{m20, m21, m22} } {}
 
-//assignment operators
+/* Definition for ConstProxy Class */
 
-//compound addition assignment
-Matrix3x3& Matrix3x3::operator += (const Matrix3x3& other)
+//constructor for constproxy class
+Matrix::ConstProxy::ConstProxy(Matrix const& matrix, size_type numRow)
+	: matrix_(matrix), proxy_row_(numRow) {}
+
+float const& Matrix::ConstProxy::operator[](size_type numColumn) const
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			matrix[row][column] += other.matrix[row][column];
-		}
-	}
-	return *this;
+	return matrix_.data_[proxy_row_ * matrix_.column + numColumn]; //computes the linear index for accessing the element in the 1D array
 }
 
-//compound subtraction assignment
-Matrix3x3& Matrix3x3::operator -= (const Matrix3x3& other)
+
+/* Definition for Matrix Class */
+
+//default constructor for matrix class
+Matrix::Matrix()
+    : row(MATRIX_SIZE),                                     //initialize row to 3
+      column(MATRIX_SIZE),                                  //initialize column to 3 
+      data_(std::make_unique<float[]>(NUMBER_OF_ELEMENTS))  //sets dynamically allocated 1d array to 9
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			matrix[row][column] -= other.matrix[row][column];
-		}
-	}
-	return *this;
+    for (size_type element = 0; element < NUMBER_OF_ELEMENTS; ++element) //iterate through all elements of the 1d arra
+    {
+        data_[element] = 0.f;                                     //sets data_[i] to default value of 0.f
+    }
 }
 
-//compound scalar multiplication assignment
-Matrix3x3& Matrix3x3::operator *= (float scalar)
+//copy constructor for matrix class
+Matrix::Matrix(const Matrix& rhs)
+    : row(rhs.row),                                         //set row_ to rhs.row
+      column(rhs.column),                                   //set column_ to rhs.column
+      data_(std::make_unique<float[]>(NUMBER_OF_ELEMENTS))  //data takes ownership of rhs.data
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			matrix[row][column] *= scalar;
-		}
-	}
-	return *this;
+    for (size_type element = 0; element < NUMBER_OF_ELEMENTS; ++element) //iterate through all elements of the 1d array
+    {
+        data_[element] = rhs.data_[element];                            //set data_[i] to rhs.data[i]
+    }
 }
 
-//unary negation
-Matrix3x3 Matrix3x3::operator -() const
+//move constructor for matrix class
+Matrix::Matrix(Matrix&& rhs) noexcept
+    : row(rhs.row), column(rhs.column), data_(std::move(rhs.data_))
 {
-	Matrix3x3 resultMatrix;
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			resultMatrix.matrix[row][column] = -matrix[row][column];
-		}
-	}
-	return resultMatrix;
+    rhs.row = 0;
+    rhs.column = 0;
 }
+
+//constructor for matrix class using initializer list
+Matrix::Matrix(std::initializer_list<std::initializer_list<float>> init) 
+{
+    row = MATRIX_SIZE;
+    column = MATRIX_SIZE;
+    data_ = std::make_unique<float[]>(NUMBER_OF_ELEMENTS);
+
+    size_type i = 0;
+    for (const auto& rowNum : init)
+    {
+        size_type j = 0;
+        for (const auto& val : rowNum) 
+        {
+            data_[i * column + j] = val;
+            ++j;
+        }
+        ++i;
+    }
+}
+
+//copy assignment operator for matrix class 
+Matrix& Matrix::operator=(Matrix const& rhs)
+{
+    if (this != &rhs)
+    {
+        Matrix temp(rhs);
+        std::swap(row, temp.row);
+        std::swap(column, temp.column);
+        std::swap(data_, temp.data_);
+    }
+    return *this;
+}
+
+//move assignment operator for matrix class
+Matrix& Matrix::operator=(Matrix&& rhs) noexcept
+{
+    if (this != &rhs)
+    {
+        std::swap(row, rhs.row);
+        std::swap(column, rhs.column);
+        std::swap(data_, rhs.data_);
+    }
+    return *this;
+}
+
+
+Matrix::Proxy Matrix::operator[](size_type rowNum) { return Proxy(*this, rowNum); }
+
+Matrix::ConstProxy Matrix::operator[](size_type rowNum) const { return ConstProxy(*this, rowNum); }
+
 
 //addition operator
-Matrix3x3 operator + (const Matrix3x3& lhs, const Matrix3x3& rhs)
+Matrix operator+(const Matrix& lhs, const Matrix& rhs)
 {
-	Matrix3x3 resultMatrix;
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			float sum = lhs.GetMatrix(row, column) + rhs.GetMatrix(row, column);
-			resultMatrix.SetMatrix(row, column, sum);
-		}
-	}
-	return resultMatrix;
+    //check if dimensions of both matrices are the same. If they're not, then throw runtime_error exception
+    if ((lhs.row != rhs.row) || (lhs.column != rhs.column)) 
+    {
+        throw std::runtime_error("Cannot perform addition as operands for matrix subtraction do not have the same dimensions.");
+    }
+
+    Matrix result;
+
+    //iterate through the rows and columns of the matrices to perform addition
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; rowNum++)
+    {
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; columnNum++)
+        {
+            result[rowNum][columnNum] = lhs[rowNum][columnNum] + rhs[rowNum][columnNum];
+        }
+    }
+    return result;
 }
 
 //subtraction operator
-Matrix3x3 operator - (const Matrix3x3& lhs, const Matrix3x3& rhs)
+Matrix operator-(const Matrix& lhs, const Matrix& rhs)
 {
-	Matrix3x3 resultMatrix;
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			float result = lhs.GetMatrix(row, column) - rhs.GetMatrix(row, column);
-			resultMatrix.SetMatrix(row, column, result);
-		}
-	}
-	return resultMatrix;
+    //check if dimensions of both matrices are the same
+    //if they're not, then throw runtime_error exception
+    if ((lhs.row != rhs.row) || lhs.column != rhs.column) 
+    {
+        throw std::runtime_error("Cannot perform subtraction as operands for matrix subtraction do not have the same dimensions.");
+    }
+
+    Matrix result;
+
+    //iterate through the rows and columns of the matrices to perform subtraction
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; rowNum++)
+    {
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; columnNum++)
+        {
+            result[rowNum][columnNum] = lhs[rowNum][columnNum] - rhs[rowNum][columnNum];
+        }
+    }
+    return result;
 }
 
 //scalar multiplication (scalar * matrix)
-Matrix3x3 operator * (const float lhs, const Matrix3x3& rhs)
+Matrix operator*(const float lhs, const Matrix& rhs)
 {
-	Matrix3x3 resultMatrix;
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			float result = lhs * rhs.GetMatrix(row, column);
-			resultMatrix.SetMatrix(row, column, result);
-		}
-	}
-	return resultMatrix;
+    Matrix result;
+    for (Matrix::size_type rowNum = 0; rowNum < rhs.row; rowNum++)
+    {
+        for (Matrix::size_type columnNum = 0; columnNum < rhs.column; columnNum++)
+        {
+            result[rowNum][columnNum] = lhs * rhs[rowNum][columnNum];
+        }
+    }
+    return result;
 }
 
 //scalar multiplication (matrix * scalar)
-Matrix3x3 operator * (const Matrix3x3& lhs, const float rhs)
+Matrix operator*(const Matrix& lhs, const float rhs)
 {
-	Matrix3x3 resultMatrix;
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
-	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
-		{
-			float result = lhs.GetMatrix(row, column) * rhs;
-			resultMatrix.SetMatrix(row, column, result);
-		}
-	}
-	return resultMatrix;
+    Matrix result;
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; rowNum++)
+    {
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; columnNum++)
+        {
+            result[rowNum][columnNum] = rhs * lhs[rowNum][columnNum];
+        }
+    }
+    return result;
 }
 
 //matrix multiplication (matrix * matrix)
-Matrix3x3 operator * (const Matrix3x3& lhs, const Matrix3x3& rhs)
+Matrix operator*(const Matrix& lhs, const Matrix& rhs)
 {
-	Matrix3x3 resultMatrix;
-	for (unsigned int lhsRow = 0; lhsRow < MATRIX_SIZE; ++lhsRow)
-	{
-		for (unsigned int rhsColumn = 0; rhsColumn < MATRIX_SIZE; ++rhsColumn)
-		{
-			float sum = 0;
-			for (unsigned int sharedIndex = 0; sharedIndex < MATRIX_SIZE; ++sharedIndex)
-			{
-				sum += lhs.GetMatrix(lhsRow, sharedIndex) * rhs.GetMatrix(sharedIndex, rhsColumn);
-			}
-			resultMatrix.SetMatrix(lhsRow, rhsColumn, sum);
-		}
-	}
-	return resultMatrix;
+    //check if no. of columns of lhs is the same as the no. of rows of rhs
+    //if it's not, then throw runtime_error exception
+    if (lhs.column != rhs.row)
+    {
+        throw std::runtime_error("Cannot perform multiplication as number of columns in left operand does not match number of rows in right operand.");
+    }
+    Matrix result;
+    for (Matrix::size_type i = 0; i < lhs.row; ++i) 
+    {
+        for (Matrix::size_type j = 0; j < rhs.column; ++j) 
+        {
+            result[i][j] = 0.0f; // Initialize to zero
+            for (Matrix::size_type k = 0; k < lhs.column; ++k) 
+            {
+                result[i][j] += lhs[i][k] * rhs[k][j];
+            }
+        }
+    }
+    return result;
 }
+
+//matrix equality: checks if both matrices are equal
+bool operator==(const Matrix& lhs, const Matrix& rhs)
+{
+    if (lhs.row != rhs.row || lhs.column != rhs.column)
+        return false;
+
+    for (Matrix::size_type rowNum = 0; rowNum < lhs.row; ++rowNum)
+    {
+        for (Matrix::size_type columnNum = 0; columnNum < lhs.column; ++columnNum)
+        {
+            if (lhs[rowNum][columnNum] != rhs[rowNum][columnNum])
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 
 /*Sets the matrix to an identity matrix.
 [1, 0, 0]
 [0, 1, 0]
 [0, 0, 1]*/
-void SetIdentityMatrix(Matrix3x3& inputMatrix)
+void SetIdentityMatrix(Matrix& inputMatrix)
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
+	for (unsigned int rowNum = 0; rowNum < MATRIX_SIZE; ++rowNum)
 	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
+		for (unsigned int columnNum = 0; columnNum < MATRIX_SIZE; ++columnNum)
 		{
-			if (row == column)
+			if (rowNum == columnNum)
 			{
-				inputMatrix.SetMatrix(row, column, 1.0f);
+                inputMatrix[rowNum][columnNum] = 1.0f;
 			}
 			else
 			{
-				inputMatrix.SetMatrix(row, column, 0.0f);
+                inputMatrix[rowNum][columnNum] = 0.0f;
 			}
 		}
 	}
@@ -202,91 +276,93 @@ void SetIdentityMatrix(Matrix3x3& inputMatrix)
 [ 1, 0, translationX ]
 [ 0, 1, translationY ]
 [ 0, 0,        1     ]*/
-void CreateTranslationMatrix(Matrix3x3& resultMatrix, float translationX, float translationY)
+void CreateTranslationMatrix(Matrix& resultMatrix, float translationX, float translationY)
 {
 	SetIdentityMatrix(resultMatrix);
-	resultMatrix.SetMatrix(0, 2, translationX);
-	resultMatrix.SetMatrix(1, 2, translationY);
+    resultMatrix[0][2] = translationX;
+    resultMatrix[1][2] = translationY;
 }
 
 /*Creates a 3x3 scaling matrix (scaling by scaleX units along the x-axis and scaleY units along the y-axis).
 [ scaleX,    0,     0 ]
 [    0,   scaleY,   0 ]
 [    0,      0,     1 ]*/
-void CreateScalingMatrix(Matrix3x3& inputMatrix, float scaleX, float scaleY)
+void CreateScalingMatrix(Matrix& inputMatrix, float scaleX, float scaleY)
 {
 	SetIdentityMatrix(inputMatrix);
-	inputMatrix.SetMatrix(0, 0, scaleX);
-	inputMatrix.SetMatrix(1, 1, scaleY);
+    inputMatrix[0][0] = scaleX;
+    inputMatrix[1][1] = scaleY;
 }
 
 /*Creates a 3x3 rotation matrix for a specified angle in radians.*/
-void CreateRadianRotationMatrix(Matrix3x3& inputMatrix, float radianAngle)
+void CreateRadianRotationMatrix(Matrix& inputMatrix, float radianAngle)
 {
 	SetIdentityMatrix(inputMatrix);
 
 	float cosAngle = cos(radianAngle);
 	float sinAngle = sin(radianAngle);
 
-	inputMatrix.SetMatrix(0, 0, cosAngle);
-	inputMatrix.SetMatrix(0, 1, -sinAngle);
-	inputMatrix.SetMatrix(1, 0, sinAngle);
-	inputMatrix.SetMatrix(1, 1, cosAngle);
+    inputMatrix[0][0] = cosAngle;
+    inputMatrix[0][1] = -sinAngle;
+    inputMatrix[1][0] = sinAngle;
+    inputMatrix[1][1] = cosAngle;
 }
 
 /*Creates a 3x3 rotation matrix for a specified angle in degrees.*/
-void CreateDegreeRotationMatrix(Matrix3x3& inputMatrix, float degreeAngle)
+void CreateDegreeRotationMatrix(Matrix& inputMatrix, float degreeAngle)
 {
 	float radianAngle = degreeAngle * PIOVER180;
 	CreateRadianRotationMatrix(inputMatrix, radianAngle);
 }
 
-/*Computes the transpose of a 3x3 matrix.*/
-void ComputeTransposeMatrix(Matrix3x3& resultMatrix, const Matrix3x3& inputMatrix)
+//Computes the transpose of a 3x3 matrix.
+void ComputeTransposeMatrix(Matrix& resultMatrix, const Matrix& inputMatrix)
 {
-	for (unsigned int row = 0; row < MATRIX_SIZE; ++row)
+	for (unsigned int rowNum = 0; rowNum < MATRIX_SIZE; ++rowNum)
 	{
-		for (unsigned int column = 0; column < MATRIX_SIZE; ++column)
+		for (unsigned int columnNum = 0; columnNum < MATRIX_SIZE; ++columnNum)
 		{
-			resultMatrix.SetMatrix(column, row, inputMatrix.GetMatrix(row,column));
+            resultMatrix[columnNum][rowNum] = inputMatrix[rowNum][columnNum];
 		}
 	}
 }
 
-/*Computes the inverse of a 3x3 matrix*/
-void ComputeInverseMatrix(Matrix3x3* resultMatrix, const Matrix3x3& inputMatrix, float* determinant)
+//Computes the inverse of a 3x3 matrix
+void ComputeInverseMatrix(Matrix* resultMatrix, const Matrix& inputMatrix, float* determinant)
 {
-	float main_diagonals = (inputMatrix.GetMatrix(0, 0) *  inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(2, 2) +
-							inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(2, 1) * inputMatrix.GetMatrix(0, 2) +
-							inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(1, 2) * inputMatrix.GetMatrix(2, 0));
+    float main_diagonals = (inputMatrix[0][0] * inputMatrix[1][1] * inputMatrix[2][2] +
+                            inputMatrix[1][0] * inputMatrix[2][1] * inputMatrix[0][2] +
+                            inputMatrix[0][1] * inputMatrix[1][2] * inputMatrix[2][0]);
 
-	float anti_diagonals = (inputMatrix.GetMatrix(2, 0) * inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(0, 2) +
-							inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(2, 2) +
-							inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(2, 1) * inputMatrix.GetMatrix(1, 2));
+    float anti_diagonals = (inputMatrix[2][0] * inputMatrix[1][1] * inputMatrix[0][2] +
+                            inputMatrix[1][0] * inputMatrix[0][1] * inputMatrix[2][2] +
+                            inputMatrix[0][0] * inputMatrix[2][1] * inputMatrix[1][2]);
 
 	*determinant = main_diagonals - anti_diagonals;
 
 	if (*determinant == 0)
 	{
-		*resultMatrix = Matrix3x3();
+		throw "Determinant is 0, inverse matrix doesn't exist.";
 	}
 	else
 	{
-		Matrix3x3 cofactor;
-		cofactor.SetMatrix(0, 0, ((inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(2, 2))) - ((inputMatrix.GetMatrix(1, 2) * inputMatrix.GetMatrix(2, 1))));
-		cofactor.SetMatrix(0, 1, -((inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(2, 2))) + ((inputMatrix.GetMatrix(1, 2) * inputMatrix.GetMatrix(2, 0))));
-		cofactor.SetMatrix(0, 2, ((inputMatrix.GetMatrix(1, 0) * inputMatrix.GetMatrix(2, 1))) - ((inputMatrix.GetMatrix(1, 1) * inputMatrix.GetMatrix(2, 0))));
-		cofactor.SetMatrix(1, 0, -((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(2, 2))) + ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(2, 1))));
-		cofactor.SetMatrix(1, 1, ((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(2, 2))) - ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(2, 0))));
-		cofactor.SetMatrix(1, 2, -((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(2, 1))) + ((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(2, 0))));
-		cofactor.SetMatrix(2, 0, ((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(1, 2))) - ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(1, 1))));
-		cofactor.SetMatrix(2, 1, -((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(1, 2))) + ((inputMatrix.GetMatrix(0, 2) * inputMatrix.GetMatrix(1, 0))));
-		cofactor.SetMatrix(2, 2, ((inputMatrix.GetMatrix(0, 0) * inputMatrix.GetMatrix(1, 1))) - ((inputMatrix.GetMatrix(0, 1) * inputMatrix.GetMatrix(1, 0))));
+		Matrix cofactor;
+        cofactor[0][0] = (inputMatrix[1][1] * inputMatrix[2][2]) - (inputMatrix[1][2] * inputMatrix[2][1]);
+        cofactor[0][1] = -((inputMatrix[1][0] * inputMatrix[2][2]) - (inputMatrix[1][2] * inputMatrix[2][0]));
+        cofactor[0][2] = (inputMatrix[1][0] * inputMatrix[2][1]) - (inputMatrix[1][1] * inputMatrix[2][0]);
+        cofactor[1][0] = -((inputMatrix[0][1] * inputMatrix[2][2]) - (inputMatrix[0][2] * inputMatrix[2][1]));
+        cofactor[1][1] = (inputMatrix[0][0] * inputMatrix[2][2]) - (inputMatrix[0][2] * inputMatrix[2][0]);
+        cofactor[1][2] = -((inputMatrix[0][0] * inputMatrix[2][1]) - (inputMatrix[0][1] * inputMatrix[2][0]));
+        cofactor[2][0] = (inputMatrix[0][1] * inputMatrix[1][2]) - (inputMatrix[0][2] * inputMatrix[1][1]);
+        cofactor[2][1] = -((inputMatrix[0][0] * inputMatrix[1][2]) - (inputMatrix[0][2] * inputMatrix[1][0]));
+        cofactor[2][2] = (inputMatrix[0][0] * inputMatrix[1][1]) - (inputMatrix[0][1] * inputMatrix[1][0]);
 
-		Matrix3x3 temp;
-		for (int i = 0; i < 3; ++i) {
-			for (int j = 0; j < 3; ++j) {
-				temp.SetMatrix(i, j, cofactor.GetMatrix(i, j) * (1 / *determinant));
+        Matrix temp;
+		for (int rowNum = 0; rowNum < MATRIX_SIZE; ++rowNum)
+        {
+			for (int columnNum = 0; columnNum < MATRIX_SIZE; ++columnNum)
+            {
+                temp[rowNum][columnNum] = cofactor[rowNum][columnNum] * (1 / *determinant);
 			}
 		}
 		ComputeTransposeMatrix(*resultMatrix, temp);
