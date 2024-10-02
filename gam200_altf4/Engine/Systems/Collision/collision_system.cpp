@@ -102,7 +102,8 @@ namespace Engine
                 float timeOfCollision_ = 0.0f;
 
                 // check for collision between obj A and B AABBs
-                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity, aabbB, physicsB_.velocity, timeOfCollision_))
+                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity * DELTA_TIME_EXPLICIT, 
+                    aabbB, physicsB_.velocity * DELTA_TIME_EXPLICIT, timeOfCollision_))
                 {
                     // Draw green square if there is a collision
                     DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectA_, transformA_.position, collisionA_.GetSize());
