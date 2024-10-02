@@ -83,14 +83,19 @@ namespace Engine
 		// Update the color component and render it using position from transfrom component
 		static void UpdateColorComponent(ColorComponent& colorComponent, TransformComponent& transformComponent);
 
+		//// Update the debug component and render it using its own position
 		static void UpdateDebugDrawComponent(DebugDrawComponent& debugDrawComponent);
 
+		// Update the debug component position, scale and rotation from the transform component
 		static void UpdateDebugDrawComponentWithTransform(TransformComponent& transformComponent, DebugDrawComponent& debugDrawComponent);
 
-		// Calculate the transform of the transform component for the model to display matrix for rendering
+		// Calculate the transform of the transform component for the model_to_display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(TransformComponent&);
+
+		// Calculate the transform of the debug component for the model_to_display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(DebugDrawComponent&);
 
+		// Set up the debug event, where debug draw will be enabled or disabled with a button push
 		void SetDebugEvent();
 
 		// Model or Mesh 
@@ -114,6 +119,7 @@ namespace Engine
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
 
+		// Bool to check if the system should debug draw
 		static bool debugDraw;
 	};
 
