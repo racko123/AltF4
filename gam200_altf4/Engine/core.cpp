@@ -60,6 +60,18 @@ void Engine::GameEngine::Update()
 	// Update Inputs
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
+	try {
+		if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) {
+			throw std::runtime_error("Testing Error Exception");
+		}
+	}
+	catch (std::exception const& exception)
+	{
+		Window::Console console;
+		console.HandleException(exception);
+		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
+	}
+
 	// Escape to close the game
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
 	{

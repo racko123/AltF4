@@ -29,6 +29,26 @@
 
 namespace Engine
 {
+
+	// Preprocessor Macros for debug drawing
+#define DEBUG_DRAW(index) \
+    if (GAME_OBJECT_MANAGER.IsComponentActive<DebugDrawComponent>(index) == false) { \
+        GAME_OBJECT_MANAGER.AddComponent<DebugDrawComponent>(index); \
+    } \
+    DebugDrawComponent& debugDraw = GAME_OBJECT_MANAGER.GetComponent<DebugDrawComponent>(index)
+
+#define DEBUG_DRAW_LINE(presetColour, index, startPos, endPos, lineWidth) DEBUG_DRAW(index); \
+	debugDraw.DebugDrawLine(presetColour, startPos, endPos, lineWidth)
+
+#define DEBUG_DRAW_CIRCLE(presetColour, index, pos, radius, lineWidth) DEBUG_DRAW(index); \
+	debugDraw.DebugDrawCircle(presetColour, pos, radius)
+
+#define DEBUG_DRAW_DOT(presetColour, index, pos, dotScale) DEBUG_DRAW(index); \
+	debugDraw.DebugDrawDot(presetColour, pos, dotScale)
+
+#define DEBUG_DRAW_SQUARE(presetColour, index, pos, size) DEBUG_DRAW(index); \
+	debugDraw.DebugDrawSquare(presetColour, pos, size)
+
 	class DebugDrawComponent : public Engine::Component
 	{
 	public:
@@ -52,14 +72,11 @@ namespace Engine
 		// Set the color of the component
 		void SetColor(float r, float g, float b, float a);
 
-		void SetPosition(const Vector2D& position);
-		void SetScale(const Vector2D& scale);
-		void SetRotation(const float& rotation);
-
-		void DebugDrawLine();	
-		void DebugDrawCircle(); 
-		void DebugDrawDot();	
-		void DebugDrawSquare();
+		// Debug draws for each type
+		void DebugDrawLine(PresetColour presetColour, Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f);
+		void DebugDrawCircle(PresetColour presetColour, Vector2D pos, float radius);
+		void DebugDrawDot(PresetColour presetColour, Vector2D pos, float dotScale = 1.0f);
+		void DebugDrawSquare(PresetColour presetColour, Vector2D pos, Vector2D size);
 
 		//===================//
 		// Data Member
