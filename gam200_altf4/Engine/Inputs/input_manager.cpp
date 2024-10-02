@@ -1,5 +1,5 @@
 /*= ====================================================================================== =//
-| All content © 2024 / 2025 DigiPen Institute of Technology Singapore.All rights reserved. |
+| All content ï¿½ 2024 / 2025 DigiPen Institute of Technology Singapore.All rights reserved. |
 //========================================================================================/
 /*!
 \file       input_manager.cpp
@@ -47,6 +47,10 @@ namespace Engine
 		{
 			int state = glfwGetKey(window, i->first);
 			if (state == GLFW_PRESS)
+			{
+				SetKeyState(i->first, true);
+			}
+			else if (state == GLFW_REPEAT)
 			{
 				SetKeyState(i->first, true);
 			}

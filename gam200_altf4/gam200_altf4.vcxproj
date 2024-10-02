@@ -121,6 +121,8 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Systems\Graphics\texture_loader.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_component.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_system.cpp" />
+    <ClCompile Include="Engine\Systems\Player\player_component.cpp" />
+    <ClCompile Include="Engine\Systems\Player\player_system.cpp" />
     <ClCompile Include="Engine\Systems\system.cpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
     <ClCompile Include="Engine\Systems\Transform\transform_system.cpp" />
@@ -154,6 +156,8 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Systems\Objects\game_object_manager.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_component.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_system.hpp" />
+    <ClInclude Include="Engine\Systems\Player\player_component.hpp" />
+    <ClInclude Include="Engine\Systems\Player\player_system.hpp" />
     <ClInclude Include="Engine\Systems\system.hpp" />
     <ClInclude Include="Engine\Systems\system_manager.hpp" />
     <ClInclude Include="Engine\Systems\system_services.hpp" />

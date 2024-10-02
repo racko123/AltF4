@@ -39,6 +39,7 @@ void Engine::GameEngine::Initialise()
 	systemManager.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
 	systemManager.RegisterSystem<Engine::CollisionSystem>("CollisionSystem");
+	systemManager.RegisterSystem<Engine::PlayerSystem>("PlayerSystem");
 	systemManager.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
@@ -60,7 +61,7 @@ void Engine::GameEngine::Update()
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
 	// Escape to close the game
-	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
 	{
 		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
 	}
@@ -68,6 +69,24 @@ void Engine::GameEngine::Update()
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
 	{
 		eventManager.Trigger<Engine::EventType::SetDebugDraw>(NULL);
+	}
+
+	// Player movement
+	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerUp");
+	}
+	if (inputManager.CheckKeyHeld(GLFW_KEY_S))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerDown");
+	}
+	if (inputManager.CheckKeyHeld(GLFW_KEY_A))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerLeft");
+	}
+	if (inputManager.CheckKeyHeld(GLFW_KEY_D))
+	{
+		eventManager.Trigger<Engine::EventType::UserDefined>("PlayerRight");
 	}
 
 	// Update All Systems
