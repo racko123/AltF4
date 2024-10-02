@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		
-\author		
+\author		Rui Huang (ruihuang.kok@digipen.edu)
 \brief		
 \log		
 */

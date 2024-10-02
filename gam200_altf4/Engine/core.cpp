@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		core.cpp
-\author
+\author		Jing Ting (a.jingting@digipen.edu)
 \brief
 \log
 */
