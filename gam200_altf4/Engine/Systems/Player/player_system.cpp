@@ -97,9 +97,11 @@ namespace Engine
 						break;
 					}
 
-					// normalize vector
-					NormalizeVector(physicsComponent.velocity, physicsComponent.velocity);
-					physicsComponent.velocity *= 100; // Keep speed consistent
+					if (ComputeSquareLength(physicsComponent.velocity) > 0)
+					{
+						NormalizeVector(physicsComponent.velocity, physicsComponent.velocity);
+						physicsComponent.velocity *= 100; // Keep speed consistent
+					}
 				}
 			});
 
