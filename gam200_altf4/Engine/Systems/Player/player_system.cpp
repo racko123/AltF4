@@ -71,53 +71,42 @@ namespace Engine
 	{
 		Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback([this](Engine::EventContext const& context)
 			{
-				switch (context.GetEventType())
-				{
-				case Engine::EventType::UserDefined:
-				{
-					auto& val = context.GetContext<Engine::EventType::UserDefined>();
+				ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+				ObjectPool<PlayerComponent>& playerPool = COMPONENT_MANAGER.GetComponentPool<PlayerComponent>();
 
-					// get components related to player system
-					ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-					ObjectPool<PlayerComponent>& playerPool = COMPONENT_MANAGER.GetComponentPool<PlayerComponent>();
+				for (size_t index : playerPool.GetAllActiveObjectIndexes())
+				{
+					PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);
 
-					for (size_t index : playerPool.GetAllActiveObjectIndexes())
+					switch (context.GetEventType())
 					{
-						PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);
+					case Engine::EventType::PlayerUp:
+						physicsComponent.velocity.y -= 100;
+						break;
 
-						// check the event type
-						if (val == "PlayerLeft")
-						{
-							physicsComponent.velocity.x -= 100;
-						}
+					case Engine::EventType::PlayerDown:
+						physicsComponent.velocity.y += 100;
+						break;
 
-						if (val == "PlayerRight")
-						{
-							physicsComponent.velocity.x += 100;
-						}
+					case Engine::EventType::PlayerLeft:
+						physicsComponent.velocity.x -= 100;
+						break;
 
-						if (val == "PlayerUp")
-						{
-							physicsComponent.velocity.y -= 100;
-						}
-
-						if (val == "PlayerDown")
-						{
-							physicsComponent.velocity.y += 100;
-						}
-
-						// normalize vector
-						if (ComputeSquareLength(physicsComponent.velocity) > 0)
-						{
-							NormalizeVector(physicsComponent.velocity, physicsComponent.velocity);
-							physicsComponent.velocity *= 100; // Keep speed consistent
-						}
+					case Engine::EventType::PlayerRight:
+						physicsComponent.velocity.x += 100;
+						break;
 					}
-				}
 
+					// normalize vector
+					NormalizeVector(physicsComponent.velocity, physicsComponent.velocity);
+					physicsComponent.velocity *= 100; // Keep speed consistent
 				}
 			});
-		services_.GetEventManager().Subscribe<Engine::EventType::UserDefined>(id);
+
+		services_.GetEventManager().Subscribe<Engine::EventType::PlayerUp>(id);
+		services_.GetEventManager().Subscribe<Engine::EventType::PlayerDown>(id);
+		services_.GetEventManager().Subscribe<Engine::EventType::PlayerLeft>(id);
+		services_.GetEventManager().Subscribe<Engine::EventType::PlayerRight>(id);
 	}
 }
 

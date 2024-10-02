@@ -2,7 +2,7 @@
     "GameObjects": 
     [
         { "Name": "BasicArrow" },
-
+        { "Name": "Player" },
         {
             "Name": "BasicArrow",
             

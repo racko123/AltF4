@@ -21,6 +21,45 @@
 //  DEFINITIONS
 //===================//
 
+std::string Window::Config::GetTitle() const
+{
+	if (title.empty()) 
+	{
+		return std::string();
+	}
+
+	int size = WideCharToMultiByte(CP_UTF8, 0, title.c_str(), -1, nullptr, 0, nullptr, nullptr);
+	std::string str(size, 0);
+	
+	// Convert to std::string
+	WideCharToMultiByte(CP_UTF8, 0, title.c_str(), -1, &str[0], size, nullptr, nullptr);
+
+	return str;
+}
+
+Window::Config Window::LoadConfig(std::wstring const& configFilePath)
+{
+	Config configFile;
+
+	WCHAR fileHeader[]{ L"WindowSettings" };
+	WCHAR buffer[256];
+	DWORD bufferSize = sizeof(buffer) / sizeof(WCHAR);
+
+	// Load window name
+	GetPrivateProfileString(fileHeader, L"name", L"default", buffer,
+		bufferSize, configFilePath.c_str());
+	configFile.title = buffer;
+
+	// Load window dimensions
+	configFile.width = GetPrivateProfileInt(fileHeader, L"width", 800, configFilePath.c_str());
+	configFile.height = GetPrivateProfileInt(fileHeader, L"height", 600, configFilePath.c_str());
+
+	// Check if configuration successfully loaded
+	configFile.success = (configFile.title != L"default");
+
+	return configFile;
+}
+
 bool Window::GLFWApplication::Initialise(GLint width, GLint height, std::string title)
 {
 	windowWidth = width;

@@ -27,7 +27,22 @@
 
 namespace Window
 {
+	struct Config
+	{
+		bool success;
+		std::wstring title;
+		UINT width;
+		UINT height;
+
+		// Converts std::wstring to std::string for title
+		std::string GetTitle() const;
+	};
+
+	// Loads configuration settings from path.
+	Config LoadConfig(std::wstring const& filePath);
+
 	struct GLFWApplication {
+	
 		// Initialises the GLFW context window with the given width, height and window title
 		static bool Initialise(GLint width, GLint height, std::string title);
 
