@@ -37,10 +37,10 @@ namespace Engine
     // a struct to represent a collision pair
     struct CollisionPair
     {
-        size_t object1Index;
-        size_t object2Index;
+        size_t objectAIndex;
+        size_t objectBIndex;
 
-        CollisionPair(size_t index1, size_t index2) : object1Index(index1), object2Index(index2) {}
+        CollisionPair(size_t index1, size_t index2) : objectAIndex(index1), objectBIndex(index2) {}
     };
 
     class CollisionSystem : public System
@@ -48,6 +48,7 @@ namespace Engine
     public:
         using System::System;
 
+        //pure virtual functions must be overidden in derived classes
         void Initialise() override;
         void Update() override;
         void Terminate() override;
@@ -55,7 +56,7 @@ namespace Engine
         // checks collision between 2 collision components
         bool CheckCollision(CollisionComponent& collider1, CollisionComponent& collider2);
 
-        // 
+        // resolve the collision state between the two objects
         void ResolveCollision(CollisionComponent& collider1, CollisionComponent& collider2, PhysicsComponent& physics1, PhysicsComponent& physics2);
 
         // ______ Helper methods _____
@@ -67,6 +68,7 @@ namespace Engine
         std::vector<CollisionPair> collisionPairs;
 
     private:
+        // Storage for all collision components
         std::unordered_map<std::type_index, std::shared_ptr<CollisionComponent>> collisionComponents;
     };
 

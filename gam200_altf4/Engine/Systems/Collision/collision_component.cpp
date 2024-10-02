@@ -24,7 +24,6 @@
 
 namespace Engine
 {
-
     // Create collider type for object
     void CollisionComponent::CreateCollider(CollisionType type) { collisionType_ = type; }
 
@@ -42,16 +41,16 @@ namespace Engine
 
     // Getters and Setters
     CollisionType CollisionComponent::GetCollisionType() const { return collisionType_; }
-    void CollisionComponent::SetCollisionType(CollisionType type_) { collisionType_ = type_; }
+    void CollisionComponent::SetCollisionType(CollisionType type) { collisionType_ = type; }
 
-    Vector2D CollisionComponent::GetPosition() const { return position; }
-    void CollisionComponent::SetPosition(Vector2D position_) { position = position_; }
+    Vector2D CollisionComponent::GetPosition() const { return position_; }
+    void CollisionComponent::SetPosition(Vector2D position) { position_ = position; }
 
-    Vector2D CollisionComponent::GetSize() const { return size; }
-    void CollisionComponent::SetSize(Vector2D size_) { size = size_; }
+    Vector2D CollisionComponent::GetSize() const { return size_; }
+    void CollisionComponent::SetSize(Vector2D size) { size_ = size; }
 
-    Vector2D CollisionComponent::GetScale() const { return scale; }
-    void CollisionComponent::SetScale(Vector2D scale_) { scale = scale_; }
+    Vector2D CollisionComponent::GetScale() const { return scale_; }
+    void CollisionComponent::SetScale(Vector2D scale) { scale_ = scale; }
 
     bool CollisionComponent::IsColliding() const { return isColliding_; }
     void CollisionComponent::SetColliding(bool isColliding) { isColliding_ = isColliding; }
@@ -59,15 +58,16 @@ namespace Engine
     // Create Axis Aligned Bounding Box (AABB) collision for the object
     AABB CollisionComponent::CreateAABB(const Vector2D& position) const
     {
-        Vector2D minPoint = position;
-        Vector2D maxPoint = { position.x + size.x * scale.x, position.y + size.y * scale.y };
+        Vector2D minPoint = { position.x - size_.x * scale_.x, position.y - size_.y * scale_.y };
+        Vector2D maxPoint = { position.x + size_.x * scale_.x, position.y + size_.y * scale_.y };
+
         return AABB(minPoint, maxPoint);
     }
 
     // Set a new Axis Aligned Bounding Box for the object
     void CollisionComponent::SetNewAABB(const AABB& aabb)
     {
-        position = aabb.GetMin();
-        size = { aabb.GetWidth(), aabb.GetHeight() };
+        position_ = aabb.GetMin();
+        size_ = { aabb.GetWidth(), aabb.GetHeight() };
     }
 }

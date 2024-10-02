@@ -85,11 +85,11 @@ void Engine::GameEngine::Initialise()
 		};
 	
 	// Create Instances
-	for (size_t x = 0; x < 2; ++x)
+	for (size_t x = 0; x < 4; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
-		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
+		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-50, 50), randomise(-50, 50));
 		gameObjectManager.GetComponent<CollisionComponent>(instance).CreateAABB(transform.position_);
 	}
 	
@@ -110,17 +110,6 @@ void Engine::GameEngine::Update()
 	{
 		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
 	}
-
-	//// check for collisions test and print info
-	//auto& collisionPool = componentManager.GetComponentPool<CollisionComponent>();
-	//for (size_t index : collisionPool.GetAllActiveObjectIndexes())
-	//{
-	//	CollisionComponent& collision = collisionPool.GetObjectReference(index);
-	//	if (collision.IsColliding())
-	//	{
-	//		std::cout << "Object " << index << " is colliding!" << std::endl;
-	//	}
-	//}
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

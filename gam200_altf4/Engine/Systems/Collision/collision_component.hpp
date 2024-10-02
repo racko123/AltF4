@@ -54,10 +54,11 @@ namespace Engine
 
             // Default constructor
             CollisionComponent()
-            : collisionType_(CollisionType::None), position(0, 0), size(0, 0), scale(1, 1), isColliding_(false) {}
+            : collisionType_(CollisionType::None), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
+
             // Parameterized constructor
             CollisionComponent(CollisionType type_)
-                : collisionType_(type_), position(0, 0), size(0, 0), scale(1, 1), isColliding_(false) {}
+                : collisionType_(type_), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
 
             // Create collider type for object
             void CreateCollider(CollisionType type);
@@ -97,12 +98,13 @@ namespace Engine
             // Store the specific object's ID
             int collidedWithID;
 
+    private:
 
         CollisionType collisionType_;
 
-        Vector2D    position;
-        Vector2D    size;
-        Vector2D    scale;
+        Vector2D    position_;
+        Vector2D    size_;
+        Vector2D    scale_;
 
         bool        isColliding_;
 
