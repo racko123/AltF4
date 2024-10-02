@@ -3,9 +3,10 @@
 //========================================================================================*/
 /*!
 \file		core.cpp
-\author		Jing Ting (a.jingting@digipen.edu)
-\brief
-\log
+\author		Ang Jing Ting (a.jingting@digipen.edu)
+\brief		This file includes function definitions for the core of the engine.
+			This handles the gameplay loop of the engine
+\log		
 */
 //========================================================================================//
 
@@ -86,37 +87,58 @@ void Engine::GameEngine::Update()
 		}
 		PhysicsComponent& playerPhysics = physicsPool.GetObjectReference(index);
 		TransformComponent& playerTransform = transformPool.GetObjectReference(index);
+
 		playerPhysics.velocity.SetZero();
 		float transformSpeed = 50.f;
+
 		if (inputManager.CheckKeyHeld(GLFW_KEY_W))
 		{
 			playerPhysics.velocity.y -= 100;
 		}
+
 		if (inputManager.CheckKeyHeld(GLFW_KEY_S))
 		{
 			playerPhysics.velocity.y += 100;
 		}
+
 		if (inputManager.CheckKeyHeld(GLFW_KEY_A))
 		{
 			playerPhysics.velocity.x -= 100;
 		}
+
 		if (inputManager.CheckKeyHeld(GLFW_KEY_D))
 		{
 			playerPhysics.velocity.x += 100;
 		}
+
+		// scale Y value up
 		if (inputManager.CheckKeyHeld(GLFW_KEY_UP))
 		{
-			playerTransform.scale.x += transformSpeed * DELTA_TIME_EXPLICIT;
 			playerTransform.scale.y += transformSpeed * DELTA_TIME_EXPLICIT;
 		}
+
+		// scale Y value down
 		if (inputManager.CheckKeyHeld(GLFW_KEY_DOWN))
 		{
-			playerTransform.scale.x -= transformSpeed * DELTA_TIME_EXPLICIT;
 			playerTransform.scale.y -= transformSpeed * DELTA_TIME_EXPLICIT;
 		}
+
+		// scale Y value up
+		if (inputManager.CheckKeyHeld(GLFW_KEY_RIGHT))
+		{
+			playerTransform.scale.x += transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+
+		// scale Y value down
+		if (inputManager.CheckKeyHeld(GLFW_KEY_LEFT))
+		{
+			playerTransform.scale.x -= transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+
+		// updates the object's rotation
 		if (inputManager.CheckKeyHeld(GLFW_KEY_R))
 		{
-			playerTransform.rotation += transformSpeed * DELTA_TIME_EXPLICIT;
+			playerTransform.rotation -= transformSpeed * DELTA_TIME_EXPLICIT;
 		}
 	}
 
