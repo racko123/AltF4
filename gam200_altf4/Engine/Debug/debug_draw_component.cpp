@@ -36,7 +36,7 @@ namespace Engine
 	{
 		modelRef = "square";
 		Colour4D colour = Colour4D(presetColour);
-		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		SetColor(colour.red, colour.green, colour.blue, 0.5f);
 		Vector2D direction = endPos - startPos;
 		scale.Set(ComputeLength(direction), lineWidth);
 		rotation = -1.0f * atan2f(direction.y, direction.x) * (180.0f / PI);
@@ -48,7 +48,7 @@ namespace Engine
 	{
 		modelRef = "circle";
 		Colour4D colour = Colour4D(presetColour);
-		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		SetColor(colour.red, colour.green, colour.blue, 0.5f);
 		scale.Set(radius, radius);
 		rotation = 0;
 		position = pos;
@@ -59,7 +59,7 @@ namespace Engine
 	{
 		modelRef = "dot";
 		Colour4D colour = Colour4D(presetColour);
-		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		SetColor(colour.red, colour.green, colour.blue, 0.5f);
 		scale.Set(dotScale, dotScale);
 		rotation = 0;
 		position = pos;
@@ -69,7 +69,7 @@ namespace Engine
 	{
 		modelRef = "square";
 		Colour4D colour = Colour4D(presetColour);
-		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		SetColor(colour.red, colour.green, colour.blue, 0.5f);
 		scale = size;
 		rotation = 0;
 		position = pos;

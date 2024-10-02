@@ -16,6 +16,7 @@
 
 // Main header
 #include "collision_system.hpp"
+#include "../../Debug/debug_draw_component.hpp"
 
 namespace Engine
 {
@@ -45,6 +46,21 @@ namespace Engine
         // list of all ACTIVE collision objects
         std::vector<size_t> activeCollisionObjects_ = collisionPool_.GetAllActiveObjectIndexes();
 
+        for (size_t i = 0; i < activeCollisionObjects_.size(); ++i)
+        {
+            size_t index = activeCollisionObjects_[i];
+
+            collisionPool_.GetObjectReference(index).SetTriggered(false);
+
+            // Debug colliders
+            if (physicsPool_.GetObjectReference(index).velocity.IsZero() == true)
+                DEBUG_DRAW_SQUARE(
+                    PresetColour::COLOUR_RED, 
+                    index,
+                    transformPool_.GetObjectReference(index).position,
+                    collisionPool_.GetObjectReference(index).GetSize());
+        }
+
         // loop thru all ACTIVE collision objects
         for (size_t i = 0; i < activeCollisionObjects_.size(); ++i)
         {
@@ -68,10 +84,16 @@ namespace Engine
                 // skip if object dont have all required components for B
                 if (!transformPool_.IsObjectActive(objectB_) || !physicsPool_.IsObjectActive(objectB_)) continue;
 
+                // skip if object has already collided
+                if (collisionPool_.GetObjectReference(i).IsTriggered()) continue;
+
                 // references to components of obj B
                 TransformComponent& transformB_ = transformPool_.GetObjectReference(objectB_);
                 CollisionComponent& collisionB_ = collisionPool_.GetObjectReference(objectB_);
                 PhysicsComponent&   physicsB_   = physicsPool_.GetObjectReference(objectB_);
+
+                collisionA_.SetSize(transformA_.scale);
+                collisionB_.SetSize(transformB_.scale);
 
                 // Create AABBs for both objects A and B
                 AABB aabbA = collisionA_.GetAABB(transformA_.position);
@@ -82,7 +104,12 @@ namespace Engine
                 // check for collision between obj A and B AABBs
                 if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity, aabbB, physicsB_.velocity, timeOfCollision_))
                 {
+                    // Draw green square if there is a collision
+                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectA_, transformA_.position, collisionA_.GetSize());
+                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectB_, transformB_.position, collisionB_.GetSize());
+
                     DetectedCollision(objectA_, objectB_, timeOfCollision_);
+                    break;
                 }
                 else 
                 {

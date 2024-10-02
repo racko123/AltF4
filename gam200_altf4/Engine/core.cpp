@@ -53,6 +53,12 @@ void Engine::GameEngine::Initialise()
 
 	// Load level
 	serialiseManager.LoadLevel("SampleLevel");
+
+	for (size_t go : gameObjectManager.GetAllActiveGameObjects())
+	{
+		gameObjectManager.AddComponent<CollisionComponent>(go).CreateCollider(CollisionType::Rectangle);
+		if (gameObjectManager.IsComponentActive<PhysicsComponent>(go) == false) gameObjectManager.AddComponent<PhysicsComponent>(go);
+	}
 }
 
 void Engine::GameEngine::Update()

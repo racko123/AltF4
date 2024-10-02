@@ -15,6 +15,7 @@
 
 // Main header
 #include "physics_system.hpp"
+#include "../../Debug/debug_draw_component.hpp"
 
 //===================//
 //  DEFINITION
@@ -47,6 +48,12 @@ namespace Engine
 
 				//update physics based on the current state
 				UpdatePhysicsComponent(physicsComponent, transformComponent);
+
+				
+				//debug draw
+				if (physicsComponent.velocity.IsZero() == false)
+					DEBUG_DRAW_LINE(PresetColour::COLOUR_RED, index, transformComponent.position,
+						transformComponent.position + physicsComponent.velocity, 10.0f);
 			}
 		}
 	}

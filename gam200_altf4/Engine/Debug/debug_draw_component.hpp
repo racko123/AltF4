@@ -37,17 +37,29 @@ namespace Engine
     } \
     DebugDrawComponent& debugDraw = GAME_OBJECT_MANAGER.GetComponent<DebugDrawComponent>(index)
 
-#define DEBUG_DRAW_LINE(presetColour, index, startPos, endPos, lineWidth) DEBUG_DRAW(index); \
-	debugDraw.DebugDrawLine(presetColour, startPos, endPos, lineWidth)
+#define DEBUG_DRAW_LINE(presetColour, index, startPos, endPos, lineWidth) \
+	{ \
+		DEBUG_DRAW(index); \
+		debugDraw.DebugDrawLine(presetColour, startPos, endPos, lineWidth); \
+	}
 
-#define DEBUG_DRAW_CIRCLE(presetColour, index, pos, radius, lineWidth) DEBUG_DRAW(index); \
-	debugDraw.DebugDrawCircle(presetColour, pos, radius)
+#define DEBUG_DRAW_CIRCLE(presetColour, index, pos, radius, lineWidth) \
+	{ \
+		DEBUG_DRAW(index); \
+		debugDraw.DebugDrawCircle(presetColour, pos, radius); \
+	}
 
-#define DEBUG_DRAW_DOT(presetColour, index, pos, dotScale) DEBUG_DRAW(index); \
-	debugDraw.DebugDrawDot(presetColour, pos, dotScale)
+#define DEBUG_DRAW_DOT(presetColour, index, pos, dotScale) \
+	{ \
+		DEBUG_DRAW(index); \
+		debugDraw.DebugDrawDot(presetColour, pos, dotScale); \
+	}
 
-#define DEBUG_DRAW_SQUARE(presetColour, index, pos, size) DEBUG_DRAW(index); \
-	debugDraw.DebugDrawSquare(presetColour, pos, size)
+#define DEBUG_DRAW_SQUARE(presetColour, index, pos, size) \
+	{ \
+		DEBUG_DRAW(index); \
+		debugDraw.DebugDrawSquare(presetColour, pos, size); \
+	}
 
 	class DebugDrawComponent : public Engine::Component
 	{
