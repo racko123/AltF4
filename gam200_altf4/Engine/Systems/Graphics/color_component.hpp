@@ -4,7 +4,8 @@
 /*!
 \file       color_component.hpp
 @author  	junkiat.lim@digipen.edu
-@brief    	This file contains the declaration for the color component
+@brief    	This file contains the definition for the color component. It draws either
+			a line, square, circle or dot.
 @log		22/09/24 - Created file
 */
 //========================================================================================//
