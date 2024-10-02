@@ -60,11 +60,18 @@ Window::Config Window::LoadConfig(std::wstring const& configFilePath)
 	return configFile;
 }
 
-bool Window::GLFWApplication::Initialise(GLint width, GLint height, std::string title)
+bool Window::GLFWApplication::Initialise(Config windowsConfig)
 {
-	windowWidth = width;
-	windowHeight = height;
-	windowTitle = title;
+	windowWidth = windowsConfig.width;
+	windowHeight = windowsConfig.height;
+	windowTitle = windowsConfig.GetTitle();
+
+	// remove any null character from windowTitle
+	if (!windowTitle.empty() && windowTitle.back() == '\0') {
+		windowTitle.pop_back();
+	}
+
+	//std::cout << "width: " << windowWidth << ", height: " << windowHeight << ", window title: " << windowTitle << std::endl;
 
 	if (!glfwInit()) {
 		std::cout << "GLFW init has failed - abort program!!!" << std::endl;
@@ -161,10 +168,10 @@ void Window::GLFWApplication::UpdateTime(double fpsInterval)
 	}
 }
 
-void Window::GLFWApplication::SetWindowTitle(std::string title)
+void Window::GLFWApplication::SetWindowTitle()
 {
 	std::stringstream ss;
-	ss << title << " | FPS: " << std::fixed << std::setprecision(2) << fps;
+	ss << windowTitle << " | FPS: " << std::fixed << std::setprecision(2) << fps;
 	glfwSetWindowTitle(ptrWindow, ss.str().c_str());
 }
 
