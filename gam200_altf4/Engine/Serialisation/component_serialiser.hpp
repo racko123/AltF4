@@ -24,6 +24,7 @@
 #include "../Systems/Graphics/color_component.hpp"
 #include "../Systems/Graphics/texture_component.hpp"
 #include "../Systems/Physics/physics_component.hpp"
+#include "../Systems/Player/player_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -53,6 +54,10 @@ namespace Engine
 		// Serialiser and Deserialiser for ColorComponent
 		static void Serialise(ColorComponent const& component, nlohmann::ordered_json& jsonFile);
 		static void Deserialise(ColorComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser and Deserialiser for PlayerComponent
+		static void Serialise(PlayerComponent const& component, nlohmann::ordered_json& jsonFile);
+		static void Deserialise(PlayerComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Get data from the json file by key. If key is missing, default value is used.
 		template<typename T>
