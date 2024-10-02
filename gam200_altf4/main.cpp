@@ -47,7 +47,14 @@ int WINAPI wWinMain(
 
 	std::cout << "Console Initialised" << std::endl;
 
-	if (!Window::GLFWApplication::Initialise(800, 600, "GAM"))
+	Window::Config configFile = Window::LoadConfig(L"Assets/config.ini");
+
+	if (configFile.success == true)
+	{
+		std::cout << "Using window settings from Assets/config.ini" << std::endl;
+	}
+
+	if (!Window::GLFWApplication::Initialise(configFile.width, configFile.height, configFile.GetTitle()))
 	{
 		std::cout << "Failed to initialize GLFW window!" << std::endl;
 		return 0;
