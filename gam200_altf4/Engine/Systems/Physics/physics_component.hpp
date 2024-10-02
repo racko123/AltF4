@@ -30,13 +30,12 @@ namespace Engine
 	class PhysicsComponent : public Component
 	{
 		public:
-			// default constructor
+			//default constructor
 			PhysicsComponent();
 
 			bool isUsingExternalForces;	//indicates whether external forces should affect the object/entity
 			Vector2D velocity;
-			//Vector2D acceleration_;
-			float mass_;				//mass of entity, needed to calculate force (acceleration change, friction, etc)
+			float mass;				//mass of entity, needed to calculate force (acceleration change, friction, etc)
 			float frictionFactor;
 
 	}; //end of class PhysicsComponent

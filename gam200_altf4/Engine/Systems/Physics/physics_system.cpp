@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file       physics_system.cpp
@@ -74,7 +74,7 @@ namespace Engine
 		if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
 		{
 			//apply forces
-			physics.velocity += force / physics.mass_;	//F=ma -> a=F/m
+			physics.velocity += force / physics.mass;	//F=ma -> a=F/m
 		}
 	}
 
@@ -89,11 +89,9 @@ namespace Engine
 				physics.velocity *= std::pow(physics.frictionFactor, DELTA_TIME_EXPLICIT);
 
 				//stop the object if velocity is very small
-				if (ComputeLength(physics.velocity) < 0.01f)
-				{
-					physics.velocity = Vector2D{ 0, 0 };
-				}
+				if (ComputeLength(physics.velocity) < 0.01f) { physics.velocity = Vector2D{ 0, 0 }; }
 			}
 		}
 	}
+
 } //end of namespace Engine
