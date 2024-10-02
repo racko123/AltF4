@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		
@@ -61,6 +61,9 @@
 // Provides the class to the physics system
 #include "Systems/Physics/physics_system.hpp"
 
+// Provides the class to the player system
+#include "Systems/Player/player_system.hpp"
+
 #include "Serialisation/serialise_manager.hpp"
 
 //===================//
@@ -83,7 +86,6 @@ namespace Engine
 
 			// Terminate managers and systems
 			void Terminate();
-
 		private:
 			size_t maxObjects_;
 			// Engine managers
