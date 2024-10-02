@@ -92,6 +92,8 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Systems\Player\player_system.cpp">
+        <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Engine\Debug\debug_draw_component.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -198,6 +200,8 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Systems\Player\player_system.hpp">
+        <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Engine\Debug\debug_draw_component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>

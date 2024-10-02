@@ -54,7 +54,7 @@ int WINAPI wWinMain(
 		std::cout << "Using window settings from Assets/config.ini" << std::endl;
 	}
 
-	if (!Window::GLFWApplication::Initialise(configFile.width, configFile.height, configFile.GetTitle()))
+	if (!Window::GLFWApplication::Initialise(configFile))
 	{
 		std::cout << "Failed to initialize GLFW window!" << std::endl;
 		return 0;

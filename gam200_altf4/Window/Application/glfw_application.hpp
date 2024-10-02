@@ -44,13 +44,13 @@ namespace Window
 	struct GLFWApplication {
 	
 		// Initialises the GLFW context window with the given width, height and window title
-		static bool Initialise(GLint width, GLint height, std::string title);
+		static bool Initialise(Config windowsConfig);
 
 		// Updates the delta time, and FPS with the given interval (also prints the FPS to console)
 		static void UpdateTime(double fpsInterval = 1.0);
 
 		// Sets the window title
-		static void SetWindowTitle(std::string title = windowTitle);
+		static void SetWindowTitle();
 
 		// GLFW Callback function for when a GLFW function fails
 		static void ErrorCallback(int error, char const* desctiption);
