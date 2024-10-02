@@ -28,7 +28,7 @@ namespace Engine
 		// Places the data in the written container before writing data
 		jsonFile["FrictionFactor"] = component.frictionFactor;
 		jsonFile["IsUsingExternalForces"] = component.isUsingExternalForces;
-		jsonFile["Mass"] = component.mass_;
+		jsonFile["Mass"] = component.mass;
 		jsonFile["Velocity"] = { component.velocity.x, component.velocity.y };
 	}
 
@@ -38,7 +38,7 @@ namespace Engine
 		// Uses GetData for safer derefencing, uses default values if key is missing
 		component.frictionFactor = GetData<float>(jsonFile, "FrictionFactor", component.frictionFactor);
 		component.isUsingExternalForces = GetData<bool>(jsonFile, "IsUsingExternalForces", component.isUsingExternalForces);
-		component.mass_ = GetData<float>(jsonFile, "Mass", component.mass_);
+		component.mass = GetData<float>(jsonFile, "Mass", component.mass);
 		component.velocity.x = GetArrayData<float>(jsonFile, "Velocity", 0, component.velocity.x);
 		component.velocity.y = GetArrayData<float>(jsonFile, "Velocity", 1, component.velocity.y);
 	}
