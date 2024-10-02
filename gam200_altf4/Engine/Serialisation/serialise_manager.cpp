@@ -263,7 +263,7 @@ namespace Engine
 
 		if (manager.IsComponentActive<PlayerComponent>(obj))
 		{
-			ComponentSerialiser::Serialise(manager.GetComponent<ColorComponent>(obj), jsonFile["PlayerComponent"]);
+			ComponentSerialiser::Serialise(manager.GetComponent<PlayerComponent>(obj), jsonFile["PlayerComponent"]);
 		}
 	}
 
