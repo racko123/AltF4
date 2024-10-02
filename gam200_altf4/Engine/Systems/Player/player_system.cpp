@@ -77,22 +77,23 @@ namespace Engine
 				for (size_t index : playerPool.GetAllActiveObjectIndexes())
 				{
 					PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);
+					auto& val = context.GetContext<Engine::EventType::PlayerMove>();
 
-					switch (context.GetEventType())
+					switch (val)
 					{
-					case Engine::EventType::PlayerUp:
+					case GLFW_KEY_W:
 						physicsComponent.velocity.y -= 100;
 						break;
 
-					case Engine::EventType::PlayerDown:
+					case GLFW_KEY_S:
 						physicsComponent.velocity.y += 100;
 						break;
 
-					case Engine::EventType::PlayerLeft:
+					case GLFW_KEY_A:
 						physicsComponent.velocity.x -= 100;
 						break;
 
-					case Engine::EventType::PlayerRight:
+					case GLFW_KEY_D:
 						physicsComponent.velocity.x += 100;
 						break;
 					}
@@ -105,10 +106,7 @@ namespace Engine
 				}
 			});
 
-		services_.GetEventManager().Subscribe<Engine::EventType::PlayerUp>(id);
-		services_.GetEventManager().Subscribe<Engine::EventType::PlayerDown>(id);
-		services_.GetEventManager().Subscribe<Engine::EventType::PlayerLeft>(id);
-		services_.GetEventManager().Subscribe<Engine::EventType::PlayerRight>(id);
+		services_.GetEventManager().Subscribe<Engine::EventType::PlayerMove>(id);
 	}
 }
 

@@ -74,19 +74,19 @@ void Engine::GameEngine::Update()
 	// Player movement
 	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
 	{
-		eventManager.Trigger<Engine::EventType::PlayerUp>(NULL);
+		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_W);
 	}
 	if (inputManager.CheckKeyHeld(GLFW_KEY_S))
 	{
-		eventManager.Trigger<Engine::EventType::PlayerDown>(NULL);
+		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_S);
 	}
 	if (inputManager.CheckKeyHeld(GLFW_KEY_A))
 	{
-		eventManager.Trigger<Engine::EventType::PlayerLeft>(NULL);
+		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_A);
 	}
 	if (inputManager.CheckKeyHeld(GLFW_KEY_D))
 	{
-		eventManager.Trigger<Engine::EventType::PlayerRight>(NULL);
+		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_D);
 	}
 
 	// Update All Systems
