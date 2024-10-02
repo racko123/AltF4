@@ -62,8 +62,8 @@ namespace Engine
 
 	void UpdatePlayerPosition(PhysicsComponent& physics, TransformComponent& transform)
 	{
-		Vector2D playerTravelled = physics.velocity * DELTA_TIME_EXPLICIT;//distance travelled = velocity * time
-		Vector2D newPosition = playerTravelled + transform.position;	//new position = distrance travelled + old position
+		Vector2D playerTravelled = physics.velocity * DELTA_TIME_EXPLICIT;	//distance travelled = velocity * time
+		Vector2D newPosition = playerTravelled + transform.position;
 		transform.position = newPosition;
 	}
 
@@ -73,44 +73,47 @@ namespace Engine
 			{
 				switch (context.GetEventType())
 				{
-					case Engine::EventType::UserDefined:
+				case Engine::EventType::UserDefined:
+				{
+					auto& val = context.GetContext<Engine::EventType::UserDefined>();
+
+					// get components related to player system
+					ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+					ObjectPool<PlayerComponent>& playerPool = COMPONENT_MANAGER.GetComponentPool<PlayerComponent>();
+
+					for (size_t index : playerPool.GetAllActiveObjectIndexes())
 					{
-						auto& val = context.GetContext<Engine::EventType::UserDefined>();
+						PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);
 
-						// get components related to player system
-						ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-						ObjectPool<PlayerComponent>& playerPool = COMPONENT_MANAGER.GetComponentPool<PlayerComponent>();
-
-						for (size_t index : playerPool.GetAllActiveObjectIndexes())
+						// check the event type
+						if (val == "PlayerLeft")
 						{
-							PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);
+							physicsComponent.velocity.x -= 100;
+						}
 
-							// check the event type
-							if (val == "PlayerUp")
-							{
-								physicsComponent.velocity.Set(0, -100);
-								std::cout << "Up" << std::endl;
-							}
+						if (val == "PlayerRight")
+						{
+							physicsComponent.velocity.x += 100;
+						}
 
-							if (val == "PlayerDown")
-							{
-								physicsComponent.velocity.Set(0, 100);
-								std::cout << "Down" << std::endl;
-							}
+						if (val == "PlayerUp")
+						{
+							physicsComponent.velocity.y -= 100;
+						}
 
-							if (val == "PlayerLeft")
-							{
-								physicsComponent.velocity.Set(-100,0);
-								std::cout << "Left" << std::endl;
-							}
+						if (val == "PlayerDown")
+						{
+							physicsComponent.velocity.y += 100;
+						}
 
-							if (val == "PlayerRight")
-							{
-								physicsComponent.velocity.Set(100, 0);
-								std::cout << "Right" << std::endl;
-							}
+						// normalize vector
+						if (ComputeSquareLength(physicsComponent.velocity) > 0)
+						{
+							NormalizeVector(physicsComponent.velocity, physicsComponent.velocity);
+							physicsComponent.velocity *= 100; // Keep speed consistent
 						}
 					}
+				}
 
 				}
 			});
