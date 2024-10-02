@@ -39,9 +39,6 @@ namespace Engine
 		OnKeyDown,			// Event triggered on key hold, context = key type (int)
 		OnKeyTrigger,		// Event triggered on key press, context = key type (int)
 
-		// Player Movement
-		PlayerMove,			// Event triggerd when player moves, context = key type (int)
-
 		// Other Events
 		UserDefined,		// Custom user defined event, context = event name (string)
 	};
@@ -53,9 +50,6 @@ namespace Engine
 	template<> struct EventTypeTraits<EventType::OnKeyUp> { using ContextType = int; };
 	template<> struct EventTypeTraits<EventType::OnKeyDown> { using ContextType = int; };
 	template<> struct EventTypeTraits<EventType::OnKeyTrigger> { using ContextType = int; };
-
-	//
-	template<> struct EventTypeTraits<EventType::PlayerMove> { using ContextType = int; };
 
 	// User Event Type Traits
 	template<> struct EventTypeTraits<EventType::UserDefined> { using ContextType = std::string; };

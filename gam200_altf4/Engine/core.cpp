@@ -39,7 +39,6 @@ void Engine::GameEngine::Initialise()
 	systemManager.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
 	systemManager.RegisterSystem<Engine::CollisionSystem>("CollisionSystem");
-	systemManager.RegisterSystem<Engine::PlayerSystem>("PlayerSystem");
 	systemManager.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
@@ -83,22 +82,48 @@ void Engine::GameEngine::Update()
 		eventManager.Trigger<Engine::EventType::SetDebugDraw>(NULL);
 	}
 
-	// Player movement
-	if (inputManager.CheckKeyHeld(GLFW_KEY_W))
+	ObjectPool<PhysicsComponent>& physicsPool = componentManager.GetComponentPool<PhysicsComponent>();
+	ObjectPool<TransformComponent>& transformPool = componentManager.GetComponentPool<TransformComponent>();
+	for (size_t index : physicsPool.GetAllActiveObjectIndexes())
 	{
-		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_W);
-	}
-	if (inputManager.CheckKeyHeld(GLFW_KEY_S))
-	{
-		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_S);
-	}
-	if (inputManager.CheckKeyHeld(GLFW_KEY_A))
-	{
-		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_A);
-	}
-	if (inputManager.CheckKeyHeld(GLFW_KEY_D))
-	{
-		eventManager.Trigger<Engine::EventType::PlayerMove>(GLFW_KEY_D);
+		if (gameObjectManager.GetObjectName(index) != "Player")
+		{
+			continue;
+		}
+		PhysicsComponent& playerPhysics = physicsPool.GetObjectReference(index);
+		TransformComponent& playerTransform = transformPool.GetObjectReference(index);
+		playerPhysics.velocity.SetZero();
+		float transformSpeed = 50.f;
+		if (inputManager.CheckKeyHeld(GLFW_KEY_W))
+		{
+			playerPhysics.velocity.y -= 100;
+		}
+		if (inputManager.CheckKeyHeld(GLFW_KEY_S))
+		{
+			playerPhysics.velocity.y += 100;
+		}
+		if (inputManager.CheckKeyHeld(GLFW_KEY_A))
+		{
+			playerPhysics.velocity.x -= 100;
+		}
+		if (inputManager.CheckKeyHeld(GLFW_KEY_D))
+		{
+			playerPhysics.velocity.x += 100;
+		}
+		if (inputManager.CheckKeyHeld(GLFW_KEY_UP))
+		{
+			playerTransform.scale.x += transformSpeed * DELTA_TIME_EXPLICIT;
+			playerTransform.scale.y += transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+		if (inputManager.CheckKeyHeld(GLFW_KEY_DOWN))
+		{
+			playerTransform.scale.x -= transformSpeed * DELTA_TIME_EXPLICIT;
+			playerTransform.scale.y -= transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+		if (inputManager.CheckKeyHeld(GLFW_KEY_R))
+		{
+			playerTransform.rotation += transformSpeed * DELTA_TIME_EXPLICIT;
+		}
 	}
 
 	// Update All Systems

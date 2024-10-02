@@ -123,21 +123,6 @@ namespace Engine
 		component.color_.a = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.color_.a);
 	}
 
-	// Serialises the data in PlayerComponent
-	void ComponentSerialiser::Serialise(PlayerComponent const& component, nlohmann::ordered_json& jsonFile) {
-		// Places the data in the written container before writing data
-		jsonFile["IsAlive"] = component.isAlive;
-		jsonFile["Health"] = component.health;
-	}
-
-	// Deserialises the data in PlayerComponent
-	void ComponentSerialiser::Deserialise(PlayerComponent& component, nlohmann::ordered_json const& jsonFile) {
-		// Searches for the written container before extracting the data to the referenced component
-		// Uses GetData for safer derefencing, uses default values if key is missing
-		component.isAlive = GetData<bool>(jsonFile, "IsAlive", component.isAlive);
-		component.health = GetData<int>(jsonFile, "Health", component.health);
-	}
-
 	// Gets data from the json file by key. If key is missing, default value is used.
 	template<typename T>
 	T ComponentSerialiser::GetData(nlohmann::json const& jsonFile, std::string const& key, T defaultValue) {
