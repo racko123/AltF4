@@ -56,7 +56,6 @@ namespace Engine
 		COMPONENT_MANAGER.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
 		if (debugDraw)
 		{
-			COMPONENT_MANAGER.UpdateComponents<Engine::TransformComponent, Engine::DebugDrawComponent>(UpdateDebugDrawComponentWithTransform);
 			COMPONENT_MANAGER.UpdateComponents<Engine::DebugDrawComponent>(UpdateDebugDrawComponent);
 		}
 		// Clean up
@@ -557,15 +556,6 @@ namespace Engine
 			break;
 		}
 	}
-
-	void GraphicsSystem::UpdateDebugDrawComponentWithTransform
-	(TransformComponent& transformComponent, DebugDrawComponent& debugDrawComponent)
-	{
-		debugDrawComponent.position = transformComponent.position;
-		debugDrawComponent.scale = transformComponent.scale;
-		debugDrawComponent.rotation = transformComponent.rotation;
-	}
-
 
 	glm::mat3 GraphicsSystem::CalculateTransformationMatrix(Engine::TransformComponent& transformComponent)
 	{

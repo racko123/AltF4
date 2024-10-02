@@ -32,44 +32,47 @@ namespace Engine
 	}
 
 
-	void DebugDrawComponent::DebugDrawLine()
+	void DebugDrawComponent::DebugDrawLine(PresetColour presetColour, Vector2D startPos, Vector2D endPos, float lineWidth)
 	{
 		modelRef = "square";
+		Colour4D colour = Colour4D(presetColour);
+		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		Vector2D direction = endPos - startPos;
+		scale.Set(ComputeLength(direction), lineWidth);
+		rotation = -1.0f * atan2f(direction.y, direction.x) * (180.0f / PI);
+		position = startPos + direction * 0.5f;
 	}
 
 
-	void DebugDrawComponent::DebugDrawCircle()
+	void DebugDrawComponent::DebugDrawCircle(PresetColour presetColour, Vector2D pos, float radius)
 	{
 		modelRef = "circle";
+		Colour4D colour = Colour4D(presetColour);
+		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		scale.Set(radius, radius);
+		rotation = 0;
+		position = pos;
 	}
 
 
-	void DebugDrawComponent::DebugDrawDot()
+	void DebugDrawComponent::DebugDrawDot(PresetColour presetColour, Vector2D pos, float dotScale)
 	{
 		modelRef = "dot";
+		Colour4D colour = Colour4D(presetColour);
+		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		scale.Set(dotScale, dotScale);
+		rotation = 0;
+		position = pos;
 	}
 
-	void DebugDrawComponent::DebugDrawSquare()
+	void DebugDrawComponent::DebugDrawSquare(PresetColour presetColour, Vector2D pos, Vector2D size)
 	{
 		modelRef = "square";
+		Colour4D colour = Colour4D(presetColour);
+		SetColor(colour.red, colour.green, colour.blue, colour.alpha);
+		scale = size;
+		rotation = 0;
+		position = pos;
 	}
-
-	void DebugDrawComponent::SetPosition(const Vector2D& rhs_position)
-	{
-		position = rhs_position;
-	}
-
-
-	void DebugDrawComponent::SetScale(const Vector2D& rhs_scale)
-	{
-		scale = rhs_scale;
-	}
-
-
-	void DebugDrawComponent::SetRotation(const float& rhs_rotation)
-	{
-		rotation = rhs_rotation;
-	}
-
 
 }
