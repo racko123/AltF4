@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file       collision_component.cpp
@@ -23,40 +23,8 @@
 
 namespace Engine
 {
-    // Default constructor
-    CollisionComponent::CollisionComponent() :
-        collisionType_(CollisionType::None), size_(), isTriggered_(false) {}
-
-    // Parameterized constructor
-    CollisionComponent::CollisionComponent(CollisionType type) :
-        collisionType_(type), size_(), isTriggered_(false)
-    {
-        CreateCollider(type);
-    }
-
-    // Explicit Parameterized constructor
-    void CollisionComponent::CreateCollider(CollisionType type)
-    {
-        collisionType_ = type;
-
-        switch (type)
-        {
-        case CollisionType::Rectangle:
-            size_ = Vector2D(1.0f, 1.0f);   // Default size
-            break;
-
-        case CollisionType::Circle:
-            size_ = Vector2D(0.5f, 0.0f);   // Default radius (x component is radius)
-            break;
-
-        case CollisionType::None:           // None
-
-        default:
-            THROW_ERROR("No collision type found.");
-            break;
-
-        }
-    }
+    // Create collider type for object
+    void CollisionComponent::CreateCollider(CollisionType type) { collisionType_ = type; }
 
     std::string CollisionComponent::Serialize()
     {
@@ -101,26 +69,31 @@ namespace Engine
     CollisionType CollisionComponent::GetCollisionType() const { return collisionType_; }
     void CollisionComponent::SetCollisionType(CollisionType type) { collisionType_ = type; }
 
+    Vector2D CollisionComponent::GetPosition() const { return position_; }
+    void CollisionComponent::SetPosition(Vector2D position) { position_ = position; }
+
     Vector2D CollisionComponent::GetSize() const { return size_; }
     void CollisionComponent::SetSize(Vector2D size) { size_ = size; }
 
-    bool CollisionComponent::IsTriggered() const { return isTriggered_; }
-    void CollisionComponent::SetTriggered(bool isTriggered) { isTriggered_ = isTriggered; }
+    Vector2D CollisionComponent::GetScale() const { return scale_; }
+    void CollisionComponent::SetScale(Vector2D scale) { scale_ = scale; }
 
-    AABB CollisionComponent::GetAABB(const Vector2D& position) const
+    bool CollisionComponent::IsColliding() const { return isColliding_; }
+    void CollisionComponent::SetColliding(bool isColliding) { isColliding_ = isColliding; }
+
+    // Create Axis Aligned Bounding Box (AABB) collision for the object
+    AABB CollisionComponent::CreateAABB(const Vector2D& position) const
     {
-        Vector2D half_ = size_ * 0.5f;
+        Vector2D minPoint = { position.x - size_.x * scale_.x, position.y - size_.y * scale_.y };
+        Vector2D maxPoint = { position.x + size_.x * scale_.x, position.y + size_.y * scale_.y };
 
-        Vector2D min_ = position - half_;
-        Vector2D max_ = position + half_;
-
-        return AABB(min_, max_);
+        return AABB(minPoint, maxPoint);
     }
 
     void CollisionComponent::SetAABB(const AABB& aabb)
     {
-        Vector2D newSize_ = aabb.GetMax() - aabb.GetMin();
-        size_ = newSize_;
+        position_ = aabb.GetMin();
+        size_ = { aabb.GetWidth(), aabb.GetHeight() };
     }
 
 }

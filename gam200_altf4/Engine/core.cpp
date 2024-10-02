@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		core.cpp
@@ -83,11 +83,12 @@ void Engine::GameEngine::Initialise()
 		};
 	
 	// Create Instances
-	for (size_t x = 0; x < 1; ++x)
+	for (size_t x = 0; x < 4; ++x)
 	{
 		GameObject instance = gameObjectManager.CreateInstance(prefab);
 		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
-		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-10, 10), randomise(-10, 10));
+		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-50, 50), randomise(-50, 50));
+		gameObjectManager.GetComponent<CollisionComponent>(instance).CreateAABB(transform.position_);
 	}
 	
 }
@@ -107,8 +108,6 @@ void Engine::GameEngine::Update()
 	{
 		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
 	}
-
-
 
 	// Update All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

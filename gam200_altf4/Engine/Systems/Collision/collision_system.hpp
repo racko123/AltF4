@@ -7,6 +7,7 @@
 \brief		This file contains declarations for Collision System class that handles all
 			the processes of collision component data.
 \log		20/09/24 - Created file
+			27/09/24 - Made changes to solve frame by frame issue
 */
 //========================================================================================//
 
@@ -33,28 +34,43 @@
 
 namespace Engine
 {
-	class CollisionSystem : public System
-	{
-	public:
-		// Forward construction from system.
-		using System::System;
+    // a struct to represent a collision pair
+    struct CollisionPair
+    {
+        size_t objectAIndex;
+        size_t objectBIndex;
 
-		// Initialises the collision system.
-		void Initialise() override;
+        CollisionPair(size_t index1, size_t index2) : objectAIndex(index1), objectBIndex(index2) {}
+    };
 
-		// Updates the collision system.
-		void Update() override;
+    class CollisionSystem : public System
+    {
+    public:
+        using System::System;
 
-		// Terminates the collision system.
-		void Terminate() override;
+        //pure virtual functions must be overidden in derived classes
+        void Initialise() override;
+        void Update() override;
+        void Terminate() override;
 
-		// iterates through all active collision objects and checks collisions between all
-		void CheckCollisions();
+        // checks collision between 2 collision components
+        bool CheckCollision(CollisionComponent& collider1, CollisionComponent& collider2);
 
-		// called when a collision is detected
-		void DetectedCollision(size_t objectA, size_t objectB, float timeOfCollision);
+        // resolve the collision state between the two objects
+        void ResolveCollision(CollisionComponent& collider1, CollisionComponent& collider2, PhysicsComponent& physics1, PhysicsComponent& physics2);
 
-	};
+        // ______ Helper methods _____
+        void UpdateColliderPositions();
+        void DetectCollisions();
+        void ProcessCollisions();
+
+        // Storage for collision pairs
+        std::vector<CollisionPair> collisionPairs;
+
+    private:
+        // Storage for all collision components
+        std::unordered_map<std::type_index, std::shared_ptr<CollisionComponent>> collisionComponents;
+    };
 
 }
 
