@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		core.cpp
-\author
+\author		Jing Ting (a.jingting@digipen.edu)
 \brief
 \log
 */
@@ -59,16 +59,10 @@ void Engine::GameEngine::Update()
 	// Update Inputs
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
-	try {
-		if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) {
-			throw std::runtime_error("Testing Error Exception");
-		}
-	}
-	catch (std::exception const& exception)
-	{
-		Window::Console console;
-		console.HandleException(exception);
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
+	// Test code to throw and exception and log to error_report.txt
+
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) {
+		throw std::runtime_error("Testing Error Exception");
 	}
 
 	// Escape to close the game

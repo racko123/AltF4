@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		main.cpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
+\author		Ang Jing Ting (a.jingting@digipen.edu)
 \brief		This file contains the entry point of the application.
 \log		07/09/24 - Created file
 */
