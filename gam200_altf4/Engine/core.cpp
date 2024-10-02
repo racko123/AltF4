@@ -4,8 +4,7 @@
 /*!
 \file		core.cpp
 \author		Ang Jing Ting (a.jingting@digipen.edu)
-\brief		This file includes function definitions for the core of the engine.
-			This handles the gameplay loop of the engine
+\brief		
 \log		
 */
 //========================================================================================//
@@ -135,7 +134,7 @@ void Engine::GameEngine::Update()
 			playerTransform.scale.x -= transformSpeed * DELTA_TIME_EXPLICIT;
 		}
 
-		// updates the object's rotation
+		// updates the object's rotation (rotates clockwise)
 		if (inputManager.CheckKeyHeld(GLFW_KEY_R))
 		{
 			playerTransform.rotation -= transformSpeed * DELTA_TIME_EXPLICIT;
