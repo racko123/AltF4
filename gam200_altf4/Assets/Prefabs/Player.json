@@ -8,13 +8,13 @@
         "Parent": 0,                           
         "Position": [300, 300],
         "Rotation": 0.0,                       
-        "Scale": [50.0, 50.0],
+        "Scale": [90.0, 90.0],
         "Tag": 0
     },
 
     "TextureComponent": 
     {
-        "ModelReference": "Stickman",        
+        "ModelReference": "Player",        
         "ShaderReference": "texture"
     },
 

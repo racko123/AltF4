@@ -1,10 +1,10 @@
 {
     "GameObjects": 
     [
-        { "Name": "BasicArrow" },
+        { "Name": "Slime" },
         { "Name": "Player" },
         {
-            "Name": "BasicArrow",
+            "Name": "Slime",
             
             "TransformComponent": 
             {                 

@@ -1,5 +1,5 @@
 {
-    "Name": "BasicArrow",
+    "Name": "Slime",
 
     "TransformComponent": 
     {
@@ -8,13 +8,13 @@
         "Parent": 0,                           
         "Position": [100, 100],
         "Rotation": 0.0,                       
-        "Scale": [50.0, 50.0],
+        "Scale": [75.0, 75.0],
         "Tag": 0
     },
 
     "TextureComponent": 
     {
-        "ModelReference": "Arrow_Down",        
+        "ModelReference": "Slime",        
         "ShaderReference": "texture"
     }
 }
