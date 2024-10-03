@@ -162,7 +162,7 @@ void Window::GLFWApplication::UpdateTime(double fpsInterval)
 		fps = frameCount / elapsedTime;
 		lastFrameTime = currentTime;
 		frameCount = 0;
-		std::cout << "FPS: " << fps << std::endl;
+		//std::cout << "FPS: " << fps << std::endl;
 	}
 }
 
