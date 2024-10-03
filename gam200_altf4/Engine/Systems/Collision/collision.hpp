@@ -49,10 +49,10 @@ public:
 	void SetMin(const Vector2D& minPoint) { bottomLeft_ = minPoint; }
 	void SetMax(const Vector2D& maxPoint) { topRight_ = maxPoint; }
 
-	// Method to calculate the width of the AABB
+	// Method to calculate the width of the Axis Align Bounding Box
 	float GetWidth() const { return topRight_.x - bottomLeft_.x; }
 
-	// Method to calculate the height of the AABB
+	// Method to calculate the height of the Axis Align Bounding Box
 	float GetHeight() const { return topRight_.y - bottomLeft_.y; }
 
 private:
@@ -63,14 +63,14 @@ private:
 };
 
 // Check if there is a collision intersection between rectangle A and rectangle B
-bool CollisionIntersectionRectARectB(const AABB& aabb1,
-									 const Vector2D& vel1,
-									 const AABB& aabb2,
-									 const Vector2D& vel2,
-									 float& firstTimeOfCollision);
+bool CheckAABBCollision(const AABB& aabb1,
+						const Vector2D& vel1,
+						const AABB& aabb2,
+						const Vector2D& vel2,
+						float& firstTimeOfCollision);
 
-// Check if a point is within AABB
-bool Within(const Vector2D& point, const Vector2D& bottomLeft_, const Vector2D& topRight_);
+// Check if a point is within Axis Align Bounding Box
+bool IsPointWithinAABB(const Vector2D& point, const Vector2D& bottomLeft_, const Vector2D& topRight_);
 
 
 #endif	__COLLISION__

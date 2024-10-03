@@ -1,9 +1,9 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		
-\author		
+\author		Rui Huang (ruihuang.kok@digipen.edu)
 \brief		
 \log		
 */
@@ -61,6 +61,8 @@
 // Provides the class to the physics system
 #include "Systems/Physics/physics_system.hpp"
 
+#include "Serialisation/serialise_manager.hpp"
+
 //===================//
 //	ENGINE
 //===================//
@@ -81,7 +83,6 @@ namespace Engine
 
 			// Terminate managers and systems
 			void Terminate();
-
 		private:
 			size_t maxObjects_;
 			// Engine managers
@@ -91,6 +92,7 @@ namespace Engine
 			InputManager inputManager;
 			SystemServices services;
 			SystemManager systemManager;
+			SerialiseManager serialiseManager;
 	};
 }
 #endif __CORE__

@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       error_info.hpp
-\author     
+\author     Briant (briantyuancheng.toh@digipen.edu)
 \brief      
 \log        11/09/24 - Created file
 */

@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		core.cpp
-\author		
+\author		Ang Jing Ting (a.jingting@digipen.edu)
 \brief		
 \log		
 */
@@ -14,6 +14,7 @@
 //===================//
 
 #include "core.hpp"
+
 
 //===================//
 //	DEFINITIONS
@@ -26,7 +27,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 	gameObjectManager(componentManager, maxObjects),
 	inputManager(),
 	services(gameObjectManager, componentManager, eventManager, inputManager),
-	systemManager(services)
+	systemManager(services),
+	serialiseManager(gameObjectManager)
 {
 
 }
@@ -45,68 +47,104 @@ void Engine::GameEngine::Initialise()
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
-	// Create BackGround Image
-	GameObject backGround = gameObjectManager.CreateGameObject();
-	TransformComponent& bgtransform = gameObjectManager.AddComponent<TransformComponent>(backGround);
-	bgtransform.scale_.Set(static_cast<float>(Window::GLFWApplication::width_), static_cast<float>(Window::GLFWApplication::height_));
-	bgtransform.position_.Set(Window::GLFWApplication::width_ / 2.0f, Window::GLFWApplication::height_ / 2.0f);
-	TextureComponent& bgtexture = gameObjectManager.AddComponent<TextureComponent>(backGround);
-	bgtexture.Deserialize("Background");
+	// Load all prefabs
+	serialiseManager.LoadAllPrefabs();
 
-	// Create Prefab
-	GameObject prefab = gameObjectManager.CreateGameObject();
-	
-	TransformComponent& transform = gameObjectManager.AddComponent<TransformComponent>(prefab);
-	transform.scale_.Set(100, 100);
-	transform.rotation_ = 0;
-	
-	PhysicsComponent& physics = gameObjectManager.AddComponent<PhysicsComponent>(prefab);
-	physics.isUsingExternalForces_ = false;
-	
-	//CollisionComponent& collision = gameObjectManager.AddComponent<CollisionComponent>(prefab);
-	//collision.CreateCollider(CollisionType::Rectangle);
-	
-	TextureComponent& texture = gameObjectManager.AddComponent<TextureComponent>(prefab);
-	texture.Deserialize("Arrow_Down");
-	ColorComponent& color = gameObjectManager.AddComponent<ColorComponent>(prefab);
-	color.Deserialize("circle 1.0 0.0 0.0 0.5");
-	
-	gameObjectManager.RegisterPrefab("Default", prefab);
-	
-	// Randomiser
-	std::random_device randomDevice;
-	std::default_random_engine defaultRandomEngine(randomDevice());
-	auto randomise = [&defaultRandomEngine](float min = -1, float max = 1) -> float
-		{
-			std::uniform_real_distribution<float> distribution(min, max);
-			return distribution(defaultRandomEngine);
-		};
-	
-	// Create Instances
-	for (size_t x = 0; x < 4; ++x)
+	// Load level
+	serialiseManager.LoadLevel("SampleLevel");
+
+	for (size_t go : gameObjectManager.GetAllActiveGameObjects())
 	{
-		GameObject instance = gameObjectManager.CreateInstance(prefab);
-		gameObjectManager.GetComponent<TransformComponent>(instance).position_.Set(randomise(0, 800), randomise(0, 600));
-		gameObjectManager.GetComponent<PhysicsComponent>(instance).velocity_.Set(randomise(-50, 50), randomise(-50, 50));
-		gameObjectManager.GetComponent<CollisionComponent>(instance).CreateAABB(transform.position_);
+		gameObjectManager.AddComponent<CollisionComponent>(go).CreateCollider(CollisionType::Rectangle);
+		if (gameObjectManager.IsComponentActive<PhysicsComponent>(go) == false) gameObjectManager.AddComponent<PhysicsComponent>(go);
 	}
-	
 }
 
 void Engine::GameEngine::Update()
 {
 	// Update Inputs
-	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow_); // must be first
+	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
+
+	// Test code to throw and exception and log to error_report.txt
+
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) {
+		throw std::runtime_error("Testing Error Exception");
+	}
 
 	// Escape to close the game
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_W))
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
 	{
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow_, GLFW_TRUE);
+		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
 	}
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
 	{
-		eventManager.Trigger<Engine::EventType::UserDefined>("SetDebugDraw");
+		eventManager.Trigger<Engine::EventType::SetDebugDraw>(NULL);
+	}
+
+	ObjectPool<PhysicsComponent>& physicsPool = componentManager.GetComponentPool<PhysicsComponent>();
+	ObjectPool<TransformComponent>& transformPool = componentManager.GetComponentPool<TransformComponent>();
+	for (size_t index : physicsPool.GetAllActiveObjectIndexes())
+	{
+		if (gameObjectManager.GetObjectName(index) != "Player")
+		{
+			continue;
+		}
+		PhysicsComponent& playerPhysics = physicsPool.GetObjectReference(index);
+		TransformComponent& playerTransform = transformPool.GetObjectReference(index);
+
+		playerPhysics.velocity.SetZero();
+		float transformSpeed = 50.f;
+
+		if (inputManager.CheckKeyHeld(GLFW_KEY_W))
+		{
+			playerPhysics.velocity.y -= 100;
+		}
+
+		if (inputManager.CheckKeyHeld(GLFW_KEY_S))
+		{
+			playerPhysics.velocity.y += 100;
+		}
+
+		if (inputManager.CheckKeyHeld(GLFW_KEY_A))
+		{
+			playerPhysics.velocity.x -= 100;
+		}
+
+		if (inputManager.CheckKeyHeld(GLFW_KEY_D))
+		{
+			playerPhysics.velocity.x += 100;
+		}
+
+		// scale Y value up
+		if (inputManager.CheckKeyHeld(GLFW_KEY_UP))
+		{
+			playerTransform.scale.y += transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+
+		// scale Y value down
+		if (inputManager.CheckKeyHeld(GLFW_KEY_DOWN))
+		{
+			playerTransform.scale.y -= transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+
+		// scale Y value up
+		if (inputManager.CheckKeyHeld(GLFW_KEY_RIGHT))
+		{
+			playerTransform.scale.x += transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+
+		// scale Y value down
+		if (inputManager.CheckKeyHeld(GLFW_KEY_LEFT))
+		{
+			playerTransform.scale.x -= transformSpeed * DELTA_TIME_EXPLICIT;
+		}
+
+		// updates the object's rotation (rotates clockwise)
+		if (inputManager.CheckKeyHeld(GLFW_KEY_R))
+		{
+			playerTransform.rotation -= transformSpeed * DELTA_TIME_EXPLICIT;
+		}
 	}
 
 	// Update All Systems
@@ -115,6 +153,9 @@ void Engine::GameEngine::Update()
 
 void Engine::GameEngine::Terminate()
 {
+	// Save level
+	serialiseManager.SaveLevel("SampleLevel-Saved");
+
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 

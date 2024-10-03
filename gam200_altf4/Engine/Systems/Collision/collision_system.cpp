@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file       collision_system.cpp
@@ -17,6 +17,7 @@
 
 // Main header
 #include "collision_system.hpp"
+#include "../../Debug/debug_draw_component.hpp"
 
 namespace Engine
 {
@@ -64,6 +65,21 @@ namespace Engine
         float firstTimeOfCollision = 0;
         bool collisionDetected = false;
 
+        for (size_t i = 0; i < activeCollisionObjects_.size(); ++i)
+        {
+            size_t index = activeCollisionObjects_[i];
+
+            collisionPool_.GetObjectReference(index).SetTriggered(false);
+
+            // Debug colliders
+            if (physicsPool_.GetObjectReference(index).velocity.IsZero() == true)
+                DEBUG_DRAW_SQUARE(
+                    PresetColour::COLOUR_RED, 
+                    index,
+                    transformPool_.GetObjectReference(index).position,
+                    collisionPool_.GetObjectReference(index).GetSize());
+        }
+
         // loop thru all ACTIVE collision objects
         for (size_t i = 0; i < activeCollisionObjects.size(); ++i) 
         {
@@ -84,16 +100,33 @@ namespace Engine
                 // object B
                 size_t objectB = activeCollisionObjects[j];
 
+                // skip if object has already collided
+                if (collisionPool_.GetObjectReference(i).IsTriggered()) continue;
+
                 // references to components of obj B
                 auto& colliderB = collisionPool.GetObjectReference(objectB);
                 auto& transformB = transformPool.GetObjectReference(objectB);
                 auto& physicsB   = physicsPool.GetObjectReference(objectB);
 
-                // Perform AABB collision check and update time of collision
-                if (CheckAABBCollision(aabb1, physicsA.velocity_, aabb2, physicsB.velocity_, firstTimeOfCollision)) 
+                collisionA_.SetSize(transformA_.scale);
+                collisionB_.SetSize(transformB_.scale);
+
+                // Create AABBs for both objects A and B
+                AABB aabbA = collisionA_.GetAABB(transformA_.position);
+                AABB aabbB = collisionB_.GetAABB(transformB_.position);
+
+                float timeOfCollision_ = 0.0f;
+
+                // check for collision between obj A and B AABBs
+                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity * DELTA_TIME_EXPLICIT, 
+                    aabbB, physicsB_.velocity * DELTA_TIME_EXPLICIT, timeOfCollision_))
                 {
-                    collisionDetected = true;
-                    //std::cout << "collided" << std::endl;
+                    // Draw green square if there is a collision
+                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectA_, transformA_.position, collisionA_.GetSize());
+                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectB_, transformB_.position, collisionB_.GetSize());
+
+                    DetectedCollision(objectA_, objectB_, timeOfCollision_);
+                    break;
                 }
             }
         }

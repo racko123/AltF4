@@ -4,8 +4,9 @@
 /*!
 \file       colour4d.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function declarations for the Colour4D struct and
-			PresetColour enum.
+\brief      This file declares the PresetColour enum class, which defines a set of
+			predefined colors, and the Colour4D struct, which represents a color with four
+			components (RGBA).
 \log        26/09/24 - Created file
 */
 //========================================================================================//
@@ -15,10 +16,15 @@
 #define __COLOUR4D__
 
 //===================//
+//  HEADERS
+//===================//
+#include <algorithm> //for clamping of values
+
+//===================//
 //  DECLARATION
 //===================//
 
-enum PresetColour
+enum class PresetColour : char
 {
 	COLOUR_BLACK,
 	COLOUR_WHITE,
@@ -31,20 +37,22 @@ enum PresetColour
 
 struct Colour4D
 {
-	//unsigned char constructor, meant for 0-255 byte range
-	Colour4D(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
+	//This function is a constructor that uses float values, meant for 0.f-1.f range
+	//'a' has default value of 1.f, means if value not provided then it will automatically be set to 1.f
+	Colour4D(float r, float g, float b, float a = 1.f);
 
-	//float constructor, meant for 0.f-1.f range
-	Colour4D(float r, float g, float b, float a);
+	//This function is a constructor that uses unsigned char values, meant for 0-255 byte range
+	//'a' has default value of 255, means if value not provided then it will automatically be set to 255
+	Colour4D(unsigned char r, unsigned char g, unsigned char b, unsigned char a = 255);
 
-	//constructor for using the enum colours
+	//This function is a constructor that takes a PresetColour as a parameter
 	Colour4D(PresetColour colour);
 	
 	//data members
-	unsigned char red_;		//red
-	unsigned char green_;	//green
-	unsigned char blue_;	//blue
-	unsigned char alpha_;	//alpha (opacity)
+	float red;		//red
+	float green;	//green
+	float blue;		//blue
+	float alpha;	//alpha (opacity)
 };
 
 #endif __COLOUR4D__
