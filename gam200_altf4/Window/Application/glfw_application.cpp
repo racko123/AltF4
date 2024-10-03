@@ -39,22 +39,43 @@ std::string Window::Config::GetTitle() const
 
 Window::Config Window::LoadConfig(std::wstring const& configFilePath)
 {
+	// Configs / buffers
 	Config configFile;
-
-	WCHAR fileHeader[]{ L"WindowSettings" };
 	WCHAR buffer[256];
 	DWORD bufferSize = sizeof(buffer) / sizeof(WCHAR);
 
+	/*==================*/
+	// WINDOWS SETTINGS //
+	/*==================*/
+
+	// Header name
+	WCHAR windowSettingsHeader[]{ L"WindowSettings" };
+	
 	// Load window name
-	GetPrivateProfileString(fileHeader, L"name", L"default", buffer,
+	GetPrivateProfileString(windowSettingsHeader, L"name", L"default", buffer,
 		bufferSize, configFilePath.c_str());
 	configFile.title = buffer;
 
 	// Load window dimensions
-	configFile.width = GetPrivateProfileInt(fileHeader, L"width", 800, configFilePath.c_str());
-	configFile.height = GetPrivateProfileInt(fileHeader, L"height", 600, configFilePath.c_str());
+	configFile.width = GetPrivateProfileInt(windowSettingsHeader, L"width", 800, configFilePath.c_str());
+	configFile.height = GetPrivateProfileInt(windowSettingsHeader, L"height", 600, configFilePath.c_str());
+
+	/*=================*/
+	// ENGINE SETTINGS //
+	/*=================*/
+
+	// Header name
+	WCHAR engineSettingsHeader[]{ L"EngineSettings" };
+
+	// Load engine fps
+	configFile.fps = GetPrivateProfileInt(engineSettingsHeader, L"fps", 60, configFilePath.c_str());
+
+	// Load max objects memory allocation for engine
+	configFile.maxObjects = GetPrivateProfileInt(engineSettingsHeader, L"maxObjects", 3000, configFilePath.c_str());
+
 
 	// Check if configuration successfully loaded
+	// True if values from file is loaded into config, False if default values are set instead.
 	configFile.success = (configFile.title != L"default");
 
 	return configFile;
@@ -193,4 +214,10 @@ void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int wi
 
 	windowWidth = width;
 	windowHeight = height;
+}
+
+void Window::GLFWApplication::SetFpsLimit(double fpsLimit)
+{
+	Window::GLFWApplication::targetFps = fpsLimit;
+	Window::GLFWApplication::targetFrameTime = 1.0 / fpsLimit;
 }

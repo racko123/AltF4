@@ -61,10 +61,10 @@ int WINAPI wWinMain(
 	}
 	
 	// Start game engine
-	Engine::GameEngine gameEngine(3000);
+	Engine::GameEngine gameEngine(configFile.maxObjects);
 
-	// Limit FPS to 60
-	const double fpsLimit = 1.0 / 60.0;	// frame time for 60 fps
+	// Set FPS
+	Window::GLFWApplication::SetFpsLimit(configFile.fps);
 	double previousTime = glfwGetTime();
 	double accumulatedTime = 0.0;
 
@@ -86,13 +86,13 @@ int WINAPI wWinMain(
 			accumulatedTime += elapsedTime;
 
 			// Only update if accumulated time exceeds the fps limit
-			if (accumulatedTime >= fpsLimit)
+			if (accumulatedTime >= Window::GLFWApplication::targetFrameTime)
 			{
 				Window::GLFWApplication::UpdateTime(1.0);
 				Window::GLFWApplication::SetWindowTitle();
 				gameEngine.Update();
 				glfwSwapBuffers(Window::GLFWApplication::ptrWindow);
-				accumulatedTime -= fpsLimit;
+				accumulatedTime -= Window::GLFWApplication::targetFrameTime;
 			}
 		}
 
