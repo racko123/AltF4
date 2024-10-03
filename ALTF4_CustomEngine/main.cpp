@@ -31,10 +31,8 @@ int WINAPI wWinMain(
 	UNREFERENCED_PARAMETER(lpCmdLine);
 	UNREFERENCED_PARAMETER(nCmdShow);
 
-	// Enable memory leak detection (DEBUG MODE only)
-#ifdef _DEBUG
+	// Enable memory leak detection
 	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
-#endif	
 
 	// Initialise console
 	Window::Console console;
