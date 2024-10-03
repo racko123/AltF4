@@ -71,10 +71,8 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 		windowTitle.pop_back();
 	}
 
-	//std::cout << "width: " << windowWidth << ", height: " << windowHeight << ", window title: " << windowTitle << std::endl;
-
 	if (!glfwInit()) {
-		std::cout << "GLFW init has failed - abort program!!!" << std::endl;
+		std::cout << "GLFW init has failed" << std::endl;
 		return false;
 	}
 
