@@ -51,10 +51,23 @@ namespace Engine
         return AABB(minPoint, maxPoint);
     }
 
+    // Get Axis Aligned Bounding Box for the object
+    const AABB& CollisionComponent::GetAABB() const { return aabb_; }
+
     // Set a new Axis Aligned Bounding Box for the object
-    void CollisionComponent::SetNewAABB(const AABB& aabb)
+    void CollisionComponent::SetAABB(const AABB& aabb)
     {
         position_ = aabb.GetMin();
         size_ = { aabb.GetWidth(), aabb.GetHeight() };
     }
+
+    // Update the AABB based on current position, size, and scale
+    void CollisionComponent::UpdateAABB() {
+
+        Vector2D halfX = size_.x * scale_ * 0.5f;
+        Vector2D halfY = size_.y * scale_ * 0.5f;
+
+        aabb_ = AABB(position_ - halfX, position_ + halfY);
+    }
+
 }

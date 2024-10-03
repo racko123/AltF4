@@ -54,7 +54,8 @@ namespace Engine
         void Terminate() override;
 
         // checks collision between 2 collision components
-        bool CheckCollision(CollisionComponent& collider1, CollisionComponent& collider2);
+        bool CheckCollision(const CollisionComponent& collider1, const CollisionComponent& collider2,
+                            const PhysicsComponent& physics1, const PhysicsComponent& physics2);
 
         // resolve the collision state between the two objects
         void ResolveCollision(CollisionComponent& collider1, CollisionComponent& collider2, PhysicsComponent& physics1, PhysicsComponent& physics2);

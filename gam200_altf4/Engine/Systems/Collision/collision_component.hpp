@@ -54,11 +54,11 @@ namespace Engine
 
             // Default constructor
             CollisionComponent()
-            : collisionType_(CollisionType::None), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
+            : collisionType_(CollisionType::None), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false), aabb_() {}
 
             // Parameterized constructor
             CollisionComponent(CollisionType type_)
-                : collisionType_(type_), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
+                : collisionType_(type_), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false), aabb_() {}
 
             // Create collider type for object
             void CreateCollider(CollisionType type);
@@ -86,14 +86,20 @@ namespace Engine
             // Create Axis Aligned Bounding Box collision for the object
             AABB CreateAABB(const Vector2D& position) const;
 
+            // get the Axis Align Bounding Box for the object
+            const AABB& GetAABB() const;
+
             // Set a new Axis Aligned Bounding Box for the object
-            void SetNewAABB(const AABB& aabb);
+            void SetAABB(const AABB& aabb);
+
+            // 
+            void UpdateAABB();
 
             // Store the specific object's type 
-            int collidedWithType;
+            //int collidedWithType;
 
             // Store the specific object's ID
-            int collidedWithID;
+            //int collidedWithID;
 
     private:
 
@@ -102,6 +108,8 @@ namespace Engine
         Vector2D    position_;
         Vector2D    size_;
         Vector2D    scale_;
+
+        AABB        aabb_;
 
         bool        isColliding_;
 

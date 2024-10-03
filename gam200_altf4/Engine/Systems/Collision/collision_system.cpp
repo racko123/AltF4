@@ -48,13 +48,15 @@ namespace Engine
     }
 
     // check for collision present
-    bool CollisionSystem::CheckCollision(CollisionComponent& collider1, CollisionComponent& collider2)
+    bool CollisionSystem::CheckCollision(const CollisionComponent& collider1, const CollisionComponent& collider2,
+                        const PhysicsComponent& physics1, const PhysicsComponent& physics2)
     {
-        UNREFERENCED_PARAMETER(collider1);
-        UNREFERENCED_PARAMETER(collider2);
+        float firstTimeOfCollision = 0.f;
 
-        // Return true if any collision is detected
-        return false;
+        // Use pre-calculated AABBs stored in collision components
+        return CheckAABBCollision(collider1.GetAABB(), physics1.velocity * DELTA_TIME_EXPLICIT,
+                                  collider2.GetAABB(), physics2.velocity * DELTA_TIME_EXPLICIT,
+                                  firstTimeOfCollision);
     }
 
     // resolve collision between 2 specified objects
@@ -114,6 +116,7 @@ namespace Engine
                 // update collision component position to match in transfom
                 collision.SetPosition(transform.position);
                 collision.SetSize(transform.scale);
+                collision.UpdateAABB();  // Recalculate AABB
 
                 // draw
                 DEBUG_DRAW_SQUARE(PresetColour::COLOUR_RED, index, transform.position, collision.GetSize());
@@ -124,39 +127,42 @@ namespace Engine
     // detect collisions between all active colliders
     void CollisionSystem::DetectCollisions()
     {
-        // reference to the collision component pool
         auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+        auto& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
-        // iterating all active collision components
-        for (size_t i : collisionPool.GetAllActiveObjectIndexes())
+        std::vector<size_t> activeCollisionObjects = collisionPool.GetAllActiveObjectIndexes();
+
+        // Reset collision states and prepare for new detections
+        for (size_t index : activeCollisionObjects)
         {
-            // set first collider obj
-            CollisionComponent& colliderA = collisionPool.GetObjectReference(i);
+            collisionPool.GetObjectReference(index).SetColliding(false);
+        }
 
-            // reset collision state
-            colliderA.SetColliding(false);
+        // Detect collisions using pre-calculated AABBs
+        for (size_t i = 0; i < activeCollisionObjects.size(); ++i)
+        {
+            size_t objectA = activeCollisionObjects[i];
+            auto& collisionA = collisionPool.GetObjectReference(objectA);
+            auto& physicsA = physicsPool.GetObjectReference(objectA);
 
-            // check against all other active collision components
-            for (size_t j : collisionPool.GetAllActiveObjectIndexes())
+            for (size_t j = i + 1; j < activeCollisionObjects.size(); ++j)
             {
-                if (i != j)
+                size_t objectB = activeCollisionObjects[j];
+                auto& collisionB = collisionPool.GetObjectReference(objectB);
+                auto& physicsB = physicsPool.GetObjectReference(objectB);
+
+                if (CheckCollision(collisionA, collisionB, physicsA, physicsB))
                 {
-                    // set second collider obj
-                    CollisionComponent& colliderB = collisionPool.GetObjectReference(j);
+                    // Mark both objects as colliding
+                    collisionA.SetColliding(true);
+                    collisionB.SetColliding(true);
 
-                    if (CheckCollision(colliderA, colliderB))
-                    {
-                        // debug 
-                        DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, i, colliderA.GetPosition(), colliderA.GetScale());
-                        DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, j, colliderB.GetPosition(), colliderB.GetScale());
+                    // Store collision pair for later processing
+                    collisionPairs.emplace_back(objectA, objectB);
 
-                        // mark both objects as colliding
-                        colliderA.SetColliding(true);
-                        colliderB.SetColliding(true);
-
-                        // store respective collision pairs
-                        collisionPairs.emplace_back(i, j);
-                    }
+                    // Debug drawing for colliding objects
+                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectA, collisionA.GetPosition(), collisionA.GetSize());
+                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectB, collisionB.GetPosition(), collisionB.GetSize());
                 }
             }
         }
@@ -167,7 +173,7 @@ namespace Engine
     {
         // references to the collision and physics component pools
         auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-        auto& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+        auto& physicsPool   = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
         // iterating all ACTIVE collision components
         for (const auto& pair : collisionPairs)
