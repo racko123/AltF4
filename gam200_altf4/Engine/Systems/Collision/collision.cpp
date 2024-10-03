@@ -32,7 +32,7 @@ bool CollisionIntersectionRectARectB(const AABB& aabb1,
 	Vector2D bottomLeftB_ = aabb2.GetMin();
 	Vector2D topRightB_   = aabb2.GetMax();
 
-	if (((topRightA_.y > bottomLeftB_.x) && (bottomLeftA_.x < topRightB_.x)) &&
+	if (((topRightA_.x > bottomLeftB_.x) && (bottomLeftA_.x < topRightB_.x)) &&
 		((topRightA_.y > bottomLeftB_.y) && (bottomLeftA_.y < topRightB_.y)))
 	{ 
 		return true;
