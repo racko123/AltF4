@@ -14,7 +14,9 @@
     },
 
     "PhysicsComponent": {
-
+        "FrictionFactor": 0.75,
+        "IsUsingExternalForces": true,
+        "Mass": 1.0
     },
 
     "CollisionComponent": {

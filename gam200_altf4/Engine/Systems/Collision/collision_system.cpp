@@ -117,9 +117,6 @@ namespace Engine
                 collision.SetPosition(transform.position);
                 collision.SetSize(transform.scale);
                 collision.UpdateAABB();  // Recalculate AABB
-
-                // draw
-                DEBUG_DRAW_SQUARE(PresetColour::COLOUR_RED, index, transform.position, collision.GetSize());
             }
         }
     }
@@ -135,7 +132,16 @@ namespace Engine
         // Reset collision states and prepare for new detections
         for (size_t index : activeCollisionObjects)
         {
-            collisionPool.GetObjectReference(index).SetColliding(false);
+            CollisionComponent& collision = collisionPool.GetObjectReference(index);
+            collision.SetColliding(false);
+
+            // draw collider
+            if (physicsPool.IsObjectActive(index))
+            if (physicsPool.GetObjectReference(index).velocity.IsZero())
+            DEBUG_DRAW_SQUARE(PresetColour::COLOUR_RED, index, 
+                collision.GetPosition(),
+                Vector2D(collision.GetSize().x * collision.GetScale().x, 
+                    collision.GetSize().y * collision.GetScale().y));
         }
 
         // Detect collisions using pre-calculated AABBs
@@ -193,6 +199,9 @@ namespace Engine
                 ResolveCollision(colliderA, colliderB, physicsA, physicsB);
             }
         }
+
+        // clear collision pairs
+        collisionPairs.clear();
     }
 
 } //end of namespace Engine

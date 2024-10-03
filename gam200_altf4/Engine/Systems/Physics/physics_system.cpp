@@ -96,7 +96,7 @@ namespace Engine
 				physics.velocity *= std::pow(physics.frictionFactor, DELTA_TIME_EXPLICIT);
 
 				//stop the object if velocity is very small
-				if (ComputeLength(physics.velocity) < 0.01f) { physics.velocity = Vector2D{ 0, 0 }; }
+				if (ComputeLength(physics.velocity) < 0.1f) { physics.velocity = Vector2D{ 0, 0 }; }
 			}
 		}
 	}
