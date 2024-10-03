@@ -7,6 +7,7 @@
 \brief      This file contains declarations for Collision Component class that handles all
             the collision data.
 \log        20/09/24 - Created file
+            27/09/24 - Improved naming conventions
 */
 //========================================================================================//
 
@@ -32,8 +33,16 @@
 enum class CollisionType
 {
     None,
-    Circle,
-    Rectangle
+    Rectangle,
+    Circle
+};
+
+enum class ObjectType
+{
+    None,
+    Player,
+    Enemy,
+    Obstacle
 };
 
 namespace Engine
@@ -44,36 +53,57 @@ namespace Engine
         public:
 
             // Default constructor
-            CollisionComponent();
+            CollisionComponent()
+            : collisionType_(CollisionType::None), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
 
             // Parameterized constructor
-            CollisionComponent(CollisionType type_);
+            CollisionComponent(CollisionType type_)
+                : collisionType_(type_), position_(0, 0), size_(0, 0), scale_(1, 1), isColliding_(false) {}
 
+            // Create collider type for object
             void CreateCollider(CollisionType type);
 
             // Getters and Setters
             CollisionType GetCollisionType() const;
             void SetCollisionType(CollisionType type_);
 
+            // Get positon of Axis Align Bounding Box
+            Vector2D GetPosition() const;
+            void SetPosition(Vector2D position_);
+
+            // Get size of Axis Align Bounding Box
             Vector2D GetSize() const;
             void SetSize(Vector2D size_);
 
-            bool IsTriggered() const;
-            void SetTriggered(bool isTriggered_);
+            // Get scale of Axis Align Bounding Box
+            Vector2D GetScale() const;
+            void SetScale(Vector2D scale_);
 
-            AABB GetAABB(const Vector2D& position) const;
-            void SetAABB(const AABB& aabb);
+            // Get if object is colliding or not
+            bool IsColliding() const;
+            void SetColliding(bool isColliding_);
 
+            // Create Axis Aligned Bounding Box collision for the object
+            AABB CreateAABB(const Vector2D& position) const;
+
+            // Set a new Axis Aligned Bounding Box for the object
+            void SetNewAABB(const AABB& aabb);
+
+            // Store the specific object's type 
+            int collidedWithType;
+
+            // Store the specific object's ID
+            int collidedWithID;
 
     private:
 
         CollisionType collisionType_;
 
-        // Rectangle: width and height
-        // Circle   : radius
+        Vector2D    position_;
         Vector2D    size_;
+        Vector2D    scale_;
 
-        bool        isTriggered_;
+        bool        isColliding_;
 
     };
 }
