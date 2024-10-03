@@ -30,9 +30,15 @@ namespace Window
 	struct Config
 	{
 		bool success;
+		
+		// window settings
 		std::wstring title;
+		UINT fps;
 		UINT width;
+
+		// engine settings
 		UINT height;
+		UINT maxObjects;
 
 		// Converts std::wstring to std::string for title
 		std::string GetTitle() const;
@@ -58,6 +64,9 @@ namespace Window
 		// GLFW Callback function when the window gets resized
 		static void FrameBufferSizeCallback(GLFWwindow* window, int width, int height);
 
+		// GLFW Set FPS Limit for Application
+		static void SetFpsLimit(double fpsLimit);
+
 		//===================//
 		// Data Members
 		//===================//
@@ -65,7 +74,13 @@ namespace Window
 		// Pointer to the GLFW window
 		static inline GLFWwindow* ptrWindow;
 
-		// FPS of the application
+		// Target FPS of the application (Capped FPS)
+		static inline GLdouble targetFps;
+
+		// Target Frame Time of the application
+		static inline GLdouble targetFrameTime;
+
+		// Calculated FPS of the application
 		static inline GLdouble fps;
 
 		// Width of the window
