@@ -1,8 +1,0 @@
-Arrow_Down_Obj
-
-TransformComponent
-25 25 50 50 0
-
-Arrow_Down_Obj
-TransformComponent
-300 300 100 50 0

@@ -1,5 +1,0 @@
-Arrow_Down_Obj
-TextureComponent
-Arrow_Down texture
-
-

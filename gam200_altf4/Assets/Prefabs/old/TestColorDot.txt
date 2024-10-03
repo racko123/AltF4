@@ -1,5 +1,0 @@
-Debug_color_dot_obj
-
-ColorComponent
-dot 0.0 1.0 0.0 1.0
-

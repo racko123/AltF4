@@ -21,4 +21,19 @@ Game Design Document: <to-be-added>
 Introduction:
 Murphy’s Dive is a top-down dungeon crawler action shooter game inspired by games such as Enter the Gungeon and Binding of Isaac.
 
+Milestone 1 Keyboard Controls:
+
+1 - Load Default Level
+2 - Load 2500 Objects Level
+3 - Save Current Level to a File
+4 - Load a Saved Level From File
+
+WASD - Move the Player
+Up/Down/Left/Right - Scale the Player along the axis
+R - Rotate the player clockwise
+
+P - Crash the Program
+Q - Toggle Debug Draw
+Escape - Terminate the Program
+
 All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.

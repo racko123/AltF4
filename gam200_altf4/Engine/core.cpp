@@ -69,12 +69,18 @@ void Engine::GameEngine::Update()
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_3))
 	{
+		SaveLevel("SampleLevel-Saved");
+	}
+
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_4))
+	{
 		LoadLevel("SampleLevel-Saved");
 	}
 
 	// Test code to throw and exception and log to error_report.txt
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) {
-		throw std::runtime_error("Testing Error Exception");
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) 
+	{
+		THROW_ERROR("Testing Error Exception");
 	}
 
 	// Escape to close the game
