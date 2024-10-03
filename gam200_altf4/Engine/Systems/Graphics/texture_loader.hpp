@@ -1,8 +1,8 @@
 /*========================================================================================//
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
-/* !
-@file    	ResourceLoader.h
+/*!
+@file    	texture_loader.hpp
 @author  	junkiat.lim@digipen.edu
 @brief    	This file contains the declaration for the functions that
 			will automatically load images from the image folder

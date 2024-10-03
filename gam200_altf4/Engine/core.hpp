@@ -2,10 +2,13 @@
 |  All content � 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		
-\author		Rui Huang (ruihuang.kok@digipen.edu)
-\brief		
-\log		
+\file		core.hpp
+\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
+\brief		This file serves as the precompiled header for the core systems in the game 
+			engine. It contains includes for project-specific headers, commonly used 
+			scoped enums and the Game Engine class that encapsulates the core systems.
+\log		11/09/24 - Created file
+			25/09/24 - Added GameEngine class
 */
 //========================================================================================//
 

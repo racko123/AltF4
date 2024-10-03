@@ -4,8 +4,9 @@
 /*!
 \file		core.cpp
 \author		Ang Jing Ting (a.jingting@digipen.edu)
-\brief		
-\log		
+\brief		This file contains implementations for Game Engine class.
+\log		11/09/24 - Created file
+			25/09/24 - Added GameEngine class definitions
 */
 //========================================================================================//
 
@@ -46,6 +47,9 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
+
+	// Load default level
+	LoadLevel("SampleLevel");
 }
 
 void Engine::GameEngine::Update()

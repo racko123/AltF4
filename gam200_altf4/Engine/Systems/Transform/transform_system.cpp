@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       transform_system.cpp
-\author     Kok Rui Huang (ruihuang.kok@digipen.edu)
+\author     Hermione (h.see@digipen.edu)
 \brief      This file contains the definitions for the Transform System. This system will
 			handle the transformations for all objects such as position, scale, rotation
 			and parent child relationships.
