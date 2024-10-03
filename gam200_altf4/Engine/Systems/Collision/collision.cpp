@@ -38,7 +38,7 @@ bool CheckAABBCollision(const AABB& aabb1,
 		return true;
 	}
 
-	float lastTimeOfCollision_ = 0.1667f;
+	float lastTimeOfCollision_ = DELTA_TIME_EXPLICIT;
 
 	// ---------- for x-axis ----------
 
