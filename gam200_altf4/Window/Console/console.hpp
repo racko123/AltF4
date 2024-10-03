@@ -53,4 +53,4 @@ namespace Window
 	};
 }
 
-#endif __CONSOLE__
+#endif// __CONSOLE__

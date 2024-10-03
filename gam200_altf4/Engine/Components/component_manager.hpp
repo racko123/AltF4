@@ -161,4 +161,4 @@ void Engine::ComponentManager::UpdateComponents(Function&& function)
     }
 }
 
-#endif __COMPONENT_MANAGER__
+#endif// __COMPONENT_MANAGER__

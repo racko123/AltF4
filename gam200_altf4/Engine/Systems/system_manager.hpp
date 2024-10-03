@@ -107,4 +107,4 @@ void Engine::SystemManager::SendSystemMessage(SystemMessageIdentifier messageId)
 	}
 }
 
-#endif __SYSTEM_MANAGER__
+#endif// __SYSTEM_MANAGER__

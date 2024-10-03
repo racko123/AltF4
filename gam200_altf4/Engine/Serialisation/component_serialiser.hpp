@@ -63,5 +63,28 @@ namespace Engine
 		template<typename T>
 		static T GetArrayData(nlohmann::json const& jsonFile, std::string const& key, size_t index, T defaultValue);
 	};
+
+	//===================//
+	//  DEFINITIONS
+	//===================//
+
+	// Gets data from the json file by key. If key is missing, default value is used.
+	template<typename T>
+	T ComponentSerialiser::GetData(nlohmann::json const& jsonFile, std::string const& key, T defaultValue) {
+		return jsonFile.contains(key) ? jsonFile[key].get<T>() : defaultValue;
+	}
+
+	// Get data from the json file by key and array index. If key is missing or array index is out of range, 
+	// default value is used.
+	template<typename T>
+	T ComponentSerialiser::GetArrayData(nlohmann::json const& jsonFile, std::string const& key, size_t index, T defaultValue)
+	{
+		if (jsonFile.contains(key) && jsonFile[key].is_array() && index < jsonFile[key].size())
+		{
+			return jsonFile[key][index].get<T>();
+		}
+
+		return defaultValue;
+	}
 }
-#endif __COMPONENT_SERIALISER__
+#endif// __COMPONENT_SERIALISER__

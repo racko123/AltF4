@@ -189,4 +189,4 @@ void Engine::EventManager::Trigger(typename EventTypeTraits<Type>::ContextType c
 	}
 }
 
-#endif __EVENT_MANAGER__
+#endif// __EVENT_MANAGER__

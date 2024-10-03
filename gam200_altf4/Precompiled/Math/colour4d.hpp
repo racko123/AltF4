@@ -55,4 +55,4 @@ struct Colour4D
 	float alpha;	//alpha (opacity)
 };
 
-#endif __COLOUR4D__
+#endif// __COLOUR4D__

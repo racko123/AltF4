@@ -76,4 +76,4 @@ bool CheckAABBCollision(const AABB& aabb1,
 bool IsPointWithinAABB(const Vector2D& point, const Vector2D& bottomLeft_, const Vector2D& topRight_);
 
 
-#endif	__COLLISION__
+#endif// __COLLISION__

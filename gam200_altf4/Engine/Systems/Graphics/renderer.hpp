@@ -83,4 +83,4 @@ namespace Engine
 	Shader CreateShaderProgram(ShaderSourceFiles const&);
 }
 
-#endif /* __RENDERER__  */
+#endif// __RENDERER__  

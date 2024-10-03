@@ -161,4 +161,4 @@ void Engine::GameObjectManager::CopyComponent(GameObject destination, GameObject
 	pool.GetObjectReference(destination) = pool.GetObjectReference(source);
 }
 
-#endif __GAME_OBJECT_MANAGER__
+#endif// __GAME_OBJECT_MANAGER__

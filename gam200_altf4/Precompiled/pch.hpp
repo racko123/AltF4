@@ -120,7 +120,6 @@
 
 // Provides json serialisation
 #include "nlohmann/json.hpp"
-#define JSON_USE_IMPLICIT_CONVERSIONS 1
 
 //===================//
 //	EXTENSIONS
@@ -152,4 +151,4 @@
 
 #define PI 3.141592653589f
 
-#endif __PCH__
+#endif// __PCH__

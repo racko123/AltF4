@@ -12,8 +12,8 @@
 //===================//
 //  HEADERS GUARD
 //===================//
-#ifndef RESOURCE_LOADER_H
-#define RESOURCE_LOADER_H
+#ifndef __RESOURCE_LOADER_H__
+#define __RESOURCE_LOADER_H__
 
 //===================//
 //  HEADERS
@@ -32,5 +32,5 @@ namespace Engine
 }
 
 
-#endif /* RESOURCE_LOADER_H */
+#endif// __RESOURCE_LOADER_H__ 
 

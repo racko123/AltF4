@@ -52,4 +52,4 @@ namespace Engine
 }
 
 
-#endif	// __TEXTURE_COMPONENT__
+#endif// __TEXTURE_COMPONENT__

@@ -41,4 +41,4 @@ namespace Engine
 	}; //end of class PhysicsComponent
 } //end of namespace Engine
 
-#endif __PHYSICS_COMPONENT__
+#endif// __PHYSICS_COMPONENT__

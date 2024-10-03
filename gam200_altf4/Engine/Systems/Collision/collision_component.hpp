@@ -116,4 +116,4 @@ namespace Engine
     };
 }
 
-#endif //__COLLISION_COMPONENT_H__
+#endif// __COLLISION_COMPONENT_H__

@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       transform_system.hpp
-\author     Hermione (h.see@digipen.edu)
+\author     Hermione See (h.see@digipen.edu)
 \brief      This file contains the declaration for the Transform System. This system will 
 			handle the transformations for all objects such as position, scale, rotation
 			and parent child relationships.
@@ -60,4 +60,4 @@ namespace Engine
 	void StopFollow(TransformComponent& child);
 }
 
-#endif __TRANSFORM_SYSTEM__
+#endif// __TRANSFORM_SYSTEM__

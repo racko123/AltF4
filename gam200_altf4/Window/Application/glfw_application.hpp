@@ -97,4 +97,4 @@ namespace Window
 
 	};
 }
-#endif
+#endif// __GLFW_APPLICATION__

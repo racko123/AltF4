@@ -75,4 +75,4 @@ namespace Engine
 
 }
 
-#endif __COLLISION_SYSTEM_H__
+#endif// __COLLISION_SYSTEM_H__

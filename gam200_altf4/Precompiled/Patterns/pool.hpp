@@ -320,4 +320,4 @@ void ObjectPool<T>::Clear()
     activePoolIndexes_.clear();
 }
 
-#endif __POOL__
+#endif// __POOL__

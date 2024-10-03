@@ -3,7 +3,9 @@
 //========================================================================================*/
 /*!
 \file		core.hpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
+\author		Kok Rui Huang (ruihuang.kok@digipen.edu) %50
+\co-author	Ang Jing Ting (a.jingting@digipen.edu) %50
+
 \brief		This file serves as the precompiled header for the core systems in the game 
 			engine. It contains includes for project-specific headers, commonly used 
 			scoped enums and the Game Engine class that encapsulates the core systems.
@@ -105,4 +107,4 @@ namespace Engine
 			SerialiseManager serialiseManager;
 	};
 }
-#endif __CORE__
+#endif// __CORE__

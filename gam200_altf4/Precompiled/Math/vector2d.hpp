@@ -85,4 +85,4 @@ float ComputeDotProduct(const Vector2D& inputVector1, const Vector2D& inputVecto
 //This function computes the magnitude of the cross product of two 2D vectors.
 float ComputeCrossProductMagnitude(const Vector2D& inputVector1, const Vector2D& inputVector2);
 
-#endif	__VECTOR2D__
+#endif// __VECTOR2D__

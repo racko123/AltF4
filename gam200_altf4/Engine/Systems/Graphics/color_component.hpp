@@ -59,4 +59,4 @@ namespace Engine
 }
 
 
-#endif	// __COLOR_COMPONENT__
+#endif// __COLOR_COMPONENT__

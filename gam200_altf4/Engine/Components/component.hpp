@@ -35,4 +35,4 @@ namespace Engine
 			virtual ~Component() = default;
 	};
 }
-#endif __COMPONENT__
+#endif// __COMPONENT__

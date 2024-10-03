@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       error_info.cpp
-\author     Briant (briantyuancheng.toh@digipen.edu)
+\author     Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 \brief      This file contains declarations for an error that extends std::exception
             to store more information of the exception that is thrown.
 \log        11/09/24 - Created file

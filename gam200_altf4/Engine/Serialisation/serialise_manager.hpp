@@ -55,4 +55,4 @@ namespace Engine
 	};
 }
 
-#endif __SERIALISE_MANAGER__
+#endif// __SERIALISE_MANAGER__

@@ -125,4 +125,4 @@ void ComputeTransposeMatrix(Matrix& resultMatrix, const Matrix& inputMatrix);
 /*This function computes the inverse of a 3x3 matrix*/
 void ComputeInverseMatrix(Matrix* resultMatrix, const Matrix& inputMatrix, float* determinant);
 
-#endif __MATRIX__
+#endif// __MATRIX__
