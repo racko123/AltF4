@@ -50,89 +50,11 @@ namespace Engine
     // check for collision present
     bool CollisionSystem::CheckCollision(CollisionComponent& collider1, CollisionComponent& collider2)
     {
-        // references to the component pools neded
-        auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-        auto& physicsPool   = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-
-        // list of all ACTIVE collision objects
-        std::vector<size_t> activeCollisionObjects = collisionPool.GetAllActiveObjectIndexes();
-
-        // create Axis-Aligned Bounding Boxes for both colliders
-        AABB aabb1 = collider1.CreateAABB(collider1.GetPosition());
-        AABB aabb2 = collider2.CreateAABB(collider2.GetPosition());
-
-        float firstTimeOfCollision = 0;
-        bool collisionDetected = false;
-
-        for (size_t i = 0; i < activeCollisionObjects_.size(); ++i)
-        {
-            size_t index = activeCollisionObjects_[i];
-
-            collisionPool_.GetObjectReference(index).SetTriggered(false);
-
-            // Debug colliders
-            if (physicsPool_.GetObjectReference(index).velocity.IsZero() == true)
-                DEBUG_DRAW_SQUARE(
-                    PresetColour::COLOUR_RED, 
-                    index,
-                    transformPool_.GetObjectReference(index).position,
-                    collisionPool_.GetObjectReference(index).GetSize());
-        }
-
-        // loop thru all ACTIVE collision objects
-        for (size_t i = 0; i < activeCollisionObjects.size(); ++i) 
-        {
-            // object A
-            size_t objectA = activeCollisionObjects[i];
-
-            // references to components of obj A
-            auto& colliderA = collisionPool.GetObjectReference(objectA);
-            auto& transformA = transformPool.GetObjectReference(objectA);
-            auto& physicsA   = physicsPool.GetObjectReference(objectA);
-
-            // check collision with all other ACTIVE collision objects
-            for (size_t j = 0; j < activeCollisionObjects.size(); ++j) 
-            {
-                // if same object, continue
-                if (i == j) { continue; }
-
-                // object B
-                size_t objectB = activeCollisionObjects[j];
-
-                // skip if object has already collided
-                if (collisionPool_.GetObjectReference(i).IsTriggered()) continue;
-
-                // references to components of obj B
-                auto& colliderB = collisionPool.GetObjectReference(objectB);
-                auto& transformB = transformPool.GetObjectReference(objectB);
-                auto& physicsB   = physicsPool.GetObjectReference(objectB);
-
-                collisionA_.SetSize(transformA_.scale);
-                collisionB_.SetSize(transformB_.scale);
-
-                // Create AABBs for both objects A and B
-                AABB aabbA = collisionA_.GetAABB(transformA_.position);
-                AABB aabbB = collisionB_.GetAABB(transformB_.position);
-
-                float timeOfCollision_ = 0.0f;
-
-                // check for collision between obj A and B AABBs
-                if (CollisionIntersectionRectARectB(aabbA, physicsA_.velocity * DELTA_TIME_EXPLICIT, 
-                    aabbB, physicsB_.velocity * DELTA_TIME_EXPLICIT, timeOfCollision_))
-                {
-                    // Draw green square if there is a collision
-                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectA_, transformA_.position, collisionA_.GetSize());
-                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectB_, transformB_.position, collisionB_.GetSize());
-
-                    DetectedCollision(objectA_, objectB_, timeOfCollision_);
-                    break;
-                }
-            }
-        }
+        UNREFERENCED_PARAMETER(collider1);
+        UNREFERENCED_PARAMETER(collider2);
 
         // Return true if any collision is detected
-        return collisionDetected;
+        return false;
     }
 
     // resolve collision between 2 specified objects
@@ -152,7 +74,7 @@ namespace Engine
             NormalizeVector(collisionNormal, collisionNormal);
         }
         // calculate the relative velocity of the colliding objects
-        Vector2D relativeVelocity = physics2.velocity_ - physics1.velocity_;
+        Vector2D relativeVelocity = physics2.velocity - physics1.velocity;
 
         // calculate the velocity along the normal direction
         float velocityAlongNormal = ComputeDotProduct(relativeVelocity, collisionNormal);
@@ -164,12 +86,12 @@ namespace Engine
         // calculate the change in momentum (impulse) of an object
         float restitution = 0.8f;
         float impulseMagnitude = -(1 + restitution) * velocityAlongNormal;
-        impulseMagnitude /= 1 / physics1.mass_ + 1 / physics2.mass_;
+        impulseMagnitude /= 1 / physics1.mass + 1 / physics2.mass;
 
         // apply the change in momentum (impulse) to change velocity
         Vector2D impulse = collisionNormal * impulseMagnitude;
-        physics1.velocity_ -= impulse / physics1.mass_;
-        physics2.velocity_ += impulse / physics2.mass_;
+        physics1.velocity -= impulse / physics1.mass;
+        physics2.velocity += impulse / physics2.mass;
     }
 
     // update the positions of all colliders based on their transform components
@@ -190,7 +112,11 @@ namespace Engine
                 CollisionComponent& collision = collisionPool.GetObjectReference(index);
 
                 // update collision component position to match in transfom
-                collision.SetPosition(transform.position_);
+                collision.SetPosition(transform.position);
+                collision.SetSize(transform.scale);
+
+                // draw
+                DEBUG_DRAW_SQUARE(PresetColour::COLOUR_RED, index, transform.position, collision.GetSize());
             }
         }
     }
@@ -220,6 +146,10 @@ namespace Engine
 
                     if (CheckCollision(colliderA, colliderB))
                     {
+                        // debug 
+                        DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, i, colliderA.GetPosition(), colliderA.GetScale());
+                        DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, j, colliderB.GetPosition(), colliderB.GetScale());
+
                         // mark both objects as colliding
                         colliderA.SetColliding(true);
                         colliderB.SetColliding(true);
