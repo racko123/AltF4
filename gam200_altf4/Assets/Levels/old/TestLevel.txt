@@ -1,5 +1,0 @@
-TestObj
-TestComponent
-x 2.9
-TestObj
-TestObj

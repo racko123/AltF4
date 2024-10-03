@@ -1,8 +1,0 @@
-Debug_obj
-TextureComponent
-Arrow_Up
-
-ColorComponent
-circle 1.0 0.0 0.0 0.5
-
-
