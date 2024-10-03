@@ -250,3 +250,93 @@ Error Message: [json.exception.type_error.305] cannot use operator[] with a stri
 ====================================
 Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with null
 ====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: Referenced component class Engine::PhysicsComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 135
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: Referenced component TextureComponent is already registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::RegisterComponent
+Line: 111
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: Referenced component TransformComponent is already registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::RegisterComponent
+Line: 111
+====================================
+====================================
+Error Message: Referenced component class Engine::PhysicsComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 135
+====================================
+====================================
+Error Message: Referenced component class Engine::PhysicsComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 135
+====================================
+====================================
+Error Message: Referenced component class Engine::TransformComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 135
+====================================
+====================================
+Error Message: Referenced component class Engine::TransformComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 135
+====================================
+====================================
+Error Message: Referenced component class Engine::PhysicsComponent is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 135
+====================================
+====================================
+Error Message: Attempted to make an instance of a prefab that is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\gam200_altf4\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateInstanceByName
+Line: 76
+====================================

@@ -1,20 +1,23 @@
 {
     "Name": "Slime",
 
-    "TransformComponent": 
-    {
-        "FollowParent": false,                 
-        "LocalPosition": [0.0, 0.0],
-        "Parent": 0,                           
-        "Position": [100, 100],
-        "Rotation": 0.0,                       
-        "Scale": [75.0, 75.0],
+    "TransformComponent": {
+        "Position": [ 100, 100 ],
+        "Rotation": 0.0,
+        "Scale": [ 75.0, 75.0 ],
         "Tag": 0
     },
 
-    "TextureComponent": 
-    {
-        "ModelReference": "Slime",        
+    "TextureComponent": {
+        "ModelReference": "Slime",
         "ShaderReference": "texture"
+    },
+
+    "PhysicsComponent": {
+
+    },
+
+    "CollisionComponent": {
+        "CollisionType": 2
     }
 }

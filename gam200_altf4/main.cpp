@@ -61,7 +61,7 @@ int WINAPI wWinMain(
 	}
 	
 	// Start game engine
-	Engine::GameEngine gameEngine(2600);
+	Engine::GameEngine gameEngine(3000);
 
 	// Run application
 	try

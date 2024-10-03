@@ -83,6 +83,13 @@ namespace Engine
 
 			// Terminate managers and systems
 			void Terminate();
+
+			// Level Loading
+			void SaveLevel(std::string levelName);
+			void LoadLevel(std::string levelName);
+			// Hard coded level for m1 rubric
+			void LoadStressTestLevel();
+
 		private:
 			size_t maxObjects_;
 			// Engine managers

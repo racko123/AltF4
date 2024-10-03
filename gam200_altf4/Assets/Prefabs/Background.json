@@ -1,0 +1,15 @@
+{
+    "Name": "Background",
+
+    "TransformComponent": {
+        "Position": [ 800, 450 ],
+        "Rotation": 0.0,
+        "Scale": [ 1600.0, 900.0 ],
+        "Tag": 0
+    },
+
+    "TextureComponent": {
+        "ModelReference": "Background",
+        "ShaderReference": "texture"
+    }
+}

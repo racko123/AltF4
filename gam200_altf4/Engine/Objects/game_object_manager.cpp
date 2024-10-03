@@ -79,6 +79,7 @@ Engine::GameObject Engine::GameObjectManager::CreateInstanceByName(std::string c
 Engine::GameObject Engine::GameObjectManager::CreateInstance(GameObject source)
 {
 	GameObject gameObject = CreateGameObject();
+	gameObjectNames_[gameObject] = gameObjectNames_[source];
 	componentManager_.CopyAllComponentsAtIndex(gameObject, source);
 	return gameObject;
 }
@@ -157,6 +158,8 @@ void Engine::GameObjectManager::Reset()
 	{
 		name = "UNASSIGNED";
 	}
+
+	prefabList_.clear();
 }
 
 void Engine::GameObjectManager::Clear()

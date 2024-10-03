@@ -1,15 +1,13 @@
 {
-    "GameObjects": 
-    [
+    "GameObjects": [
+        { "Name": "Background" },
         { "Name": "Slime" },
-        { "Name": "Player" },
         {
             "Name": "Slime",
-            
-            "TransformComponent": 
-            {                 
-                "Position": [300, 200]
+            "TransformComponent": {
+                "Position": [ 300, 200 ]
             }
-        }
+        },
+        { "Name": "Player" }
     ]
 }

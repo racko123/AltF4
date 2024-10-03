@@ -46,18 +46,6 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
-
-	// Load all prefabs
-	serialiseManager.LoadAllPrefabs();
-
-	// Load level
-	serialiseManager.LoadLevel("SampleLevel");
-
-	for (size_t go : gameObjectManager.GetAllActiveGameObjects())
-	{
-		gameObjectManager.AddComponent<CollisionComponent>(go).CreateCollider(CollisionType::Rectangle);
-		if (gameObjectManager.IsComponentActive<PhysicsComponent>(go) == false) gameObjectManager.AddComponent<PhysicsComponent>(go);
-	}
 }
 
 void Engine::GameEngine::Update()
@@ -65,8 +53,22 @@ void Engine::GameEngine::Update()
 	// Update Inputs
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
-	// Test code to throw and exception and log to error_report.txt
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_1)) 
+	{
+		LoadLevel("SampleLevel");
+	}
 
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_2))
+	{
+		LoadStressTestLevel();
+	}
+
+	if (inputManager.CheckKeyTriggered(GLFW_KEY_3))
+	{
+		LoadLevel("SampleLevel-Saved");
+	}
+
+	// Test code to throw and exception and log to error_report.txt
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) {
 		throw std::runtime_error("Testing Error Exception");
 	}
@@ -153,8 +155,8 @@ void Engine::GameEngine::Update()
 
 void Engine::GameEngine::Terminate()
 {
-	// Save level
-	serialiseManager.SaveLevel("SampleLevel-Saved");
+	// Save Level
+	SaveLevel("SampleLevel-Saved");
 
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
@@ -165,4 +167,53 @@ void Engine::GameEngine::Terminate()
 	gameObjectManager.Clear();
 	eventManager.Clear();
 	inputManager.Clear();
+}
+
+void Engine::GameEngine::SaveLevel(std::string levelName)
+{
+	// Save level
+	serialiseManager.SaveLevel(levelName);
+	std::cout << "Current Level Saved: " << levelName << std::endl;
+	std::cout << "Total Object Count: " << gameObjectManager.GetAllActiveGameObjects().size() << std::endl;
+}
+
+void Engine::GameEngine::LoadLevel(std::string levelName)
+{
+	// Reset data
+	componentManager.Reset();
+	gameObjectManager.Reset();
+
+	// Load all prefabs
+	serialiseManager.LoadAllPrefabs();
+
+	// Load level
+	serialiseManager.LoadLevel(levelName);
+	std::cout << "Loaded Level: " << levelName << std::endl;
+	std::cout << "Total Object Count: " << gameObjectManager.GetAllActiveGameObjects().size() << std::endl;
+}
+
+void Engine::GameEngine::LoadStressTestLevel()
+{
+	// Reset data
+	componentManager.Reset();
+	gameObjectManager.Reset();
+
+	// Load all prefabs
+	serialiseManager.LoadAllPrefabs();
+
+	// Randomiser
+	std::random_device rd;
+	std::default_random_engine dre(rd());
+	std::uniform_real_distribution<float> distH(0, static_cast<float>(Window::GLFWApplication::windowHeight));
+	std::uniform_real_distribution<float> distW(0, static_cast<float>(Window::GLFWApplication::windowWidth));
+
+	// 2500 objects with randomised values
+	for (size_t x{}; x < 2500; ++x)
+	{
+		GameObject id = gameObjectManager.CreateInstanceByName("StressTest-Object");
+		gameObjectManager.GetComponent<TransformComponent>(id).position.Set(distW(dre), distH(dre));
+	}
+
+	std::cout << "Loaded Level: Custom Level with 2500 objects" << std::endl;
+	std::cout << "Total Object Count: " << gameObjectManager.GetAllActiveGameObjects().size() << std::endl;
 }

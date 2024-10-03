@@ -90,15 +90,17 @@ namespace Engine
 
 	// Serialises the data in CollisionComponent
 	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) {
-		UNREFERENCED_PARAMETER(component);
-		UNREFERENCED_PARAMETER(jsonFile);
+
+		jsonFile["CollisionType"] = component.GetCollisionType();
+
 		// Still not sure what to put for collision if any
 	}
 
 	// Deserialises the data in CollisionComponent
 	void ComponentSerialiser::Deserialise(CollisionComponent& component, nlohmann::ordered_json const& jsonFile) {
-		UNREFERENCED_PARAMETER(component);
-		UNREFERENCED_PARAMETER(jsonFile);
+
+		component.SetCollisionType(GetData<CollisionType>(jsonFile, "CollisionType", component.GetCollisionType()));
+
 		// Still not sure what to put for collision if any
 	}
 
