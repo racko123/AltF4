@@ -24,7 +24,7 @@
 Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager, size_t defaultSize)
 	: poolMarker_(0), componentManager_(componentManager)
 {
-	gameObjectPool_.resize(defaultSize, FALSE);
+	gameObjectPool_.resize(defaultSize, false);
 	gameObjectNames_.resize(defaultSize, "UNASSIGNED");
 	activeGameObjects_.reserve(defaultSize);
 }
@@ -33,9 +33,9 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 {
 	for (size_t x = poolMarker_; x < gameObjectPool_.size(); ++x)
 	{
-		if (gameObjectPool_[x] == FALSE)
+		if (gameObjectPool_[x] == 0)
 		{
-			gameObjectPool_[x] = TRUE;
+			gameObjectPool_[x] = true;
 			gameObjectNames_[x] = "NewGameObject_" + std::to_string(x);
 			poolMarker_ = x + 1;
 			activeGameObjects_.push_back(x);
@@ -50,7 +50,7 @@ void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 {
 	componentManager_.RemoveAllComponentsAtIndex(gameObject);
 	gameObjectNames_[gameObject] = "";
-	gameObjectPool_[gameObject] = FALSE;
+	gameObjectPool_[gameObject] = false;
 	poolMarker_ = gameObject;
 
 	std::vector<size_t>::iterator it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), gameObject);
@@ -139,7 +139,7 @@ bool Engine::GameObjectManager::ResizePool(size_t newSize)
 		return false;
 	}
 
-	gameObjectPool_.resize(newSize, FALSE);
+	gameObjectPool_.resize(newSize, false);
 	gameObjectNames_.resize(newSize, "UNASSIGNED");
 	activeGameObjects_.reserve(newSize);
 	componentManager_.ResizePools(newSize);
@@ -152,7 +152,7 @@ void Engine::GameObjectManager::Reset()
 	activeGameObjects_.clear();
 	for (char& flag : gameObjectPool_)
 	{
-		flag = FALSE;
+		flag = false;
 	}
 	for (std::string& name : gameObjectNames_)
 	{

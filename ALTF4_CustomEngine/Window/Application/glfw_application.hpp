@@ -29,23 +29,21 @@ namespace Window
 {
 	struct Config
 	{
+		// success check
 		bool success;
 		
 		// window settings
-		std::wstring title;
-		UINT fps;
-		UINT width;
+		std::string title;	
+		int width;
+		int height;
 
 		// engine settings
-		UINT height;
-		UINT maxObjects;
-
-		// Converts std::wstring to std::string for title
-		std::string GetTitle() const;
+		int fps;
+		int maxObjects;
 	};
 
 	// Loads configuration settings from path.
-	Config LoadConfig(std::wstring const& filePath);
+	Config LoadConfig(std::string const& filePath);
 
 	struct GLFWApplication {
 	

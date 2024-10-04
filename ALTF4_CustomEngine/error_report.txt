@@ -1,0 +1,18 @@
+====================================
+Error Message: Testing Error Exception
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\core.cpp
+Function: Engine::GameEngine::Update
+Line: 83
+====================================
+====================================
+Error Message: Testing Error Exception
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\core.cpp
+Function: Engine::GameEngine::Update
+Line: 83
+====================================
+====================================
+Error Message: Testing Error Exception
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\core.cpp
+Function: Engine::GameEngine::Update
+Line: 83
+====================================

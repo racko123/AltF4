@@ -18,10 +18,6 @@
 //  WINDOWS
 //===================//
 
-// Provides Windows API definitions and functions.
-#define WIN32_LEAN_AND_MEAN // added to prevent macro conflicts with opengl
-#include <windows.h>
-
 // Provides debug macros and functions for runtime check.
 #include <crtdbg.h>
 

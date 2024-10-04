@@ -19,8 +19,11 @@
 #define __POOL__
 
 //===================//
-//  HEADERS
+//  DEFINES
 //===================//
+
+#define TRUE 1
+#define FALSE 0
 
 //===================//
 //  DECLARATIONS

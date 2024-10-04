@@ -21,62 +21,56 @@
 //  DEFINITIONS
 //===================//
 
-std::string Window::Config::GetTitle() const
+Window::Config Window::LoadConfig(std::string const& configFilePath)
 {
-	if (title.empty()) 
+	// Configs
+	std::string fileName = configFilePath;
+	std::ifstream file(fileName);
+
+	if (!file.is_open())
 	{
-		return std::string();
+		THROW_ERROR("Unable to open Intput File");
 	}
 
-	int size = WideCharToMultiByte(CP_UTF8, 0, title.c_str(), -1, nullptr, 0, nullptr, nullptr);
-	std::string str(size, 0);
-	
-	// Convert to std::string
-	WideCharToMultiByte(CP_UTF8, 0, title.c_str(), -1, &str[0], size, nullptr, nullptr);
+	nlohmann::ordered_json jsonArray;
 
-	return str;
-}
+	file >> jsonArray;
+	file.close();
 
-Window::Config Window::LoadConfig(std::wstring const& configFilePath)
-{
-	// Configs / buffers
 	Config configFile;
-	WCHAR buffer[256];
-	DWORD bufferSize = sizeof(buffer) / sizeof(WCHAR);
 
 	/*==================*/
 	// WINDOWS SETTINGS //
 	/*==================*/
 
-	// Header name
-	WCHAR windowSettingsHeader[]{ L"WindowSettings" };
-	
-	// Load window name
-	GetPrivateProfileString(windowSettingsHeader, L"name", L"default", buffer,
-		bufferSize, configFilePath.c_str());
-	configFile.title = buffer;
+	if (jsonArray.contains("WindowSettings"))
+	{
+		nlohmann::ordered_json& jsonWindowSettings = jsonArray["WindowSettings"];
 
-	// Load window dimensions
-	configFile.width = GetPrivateProfileInt(windowSettingsHeader, L"width", 800, configFilePath.c_str());
-	configFile.height = GetPrivateProfileInt(windowSettingsHeader, L"height", 600, configFilePath.c_str());
+		// Load window name
+		configFile.title = jsonWindowSettings.contains("name") ? jsonWindowSettings["name"].get<std::string>() : "default";
+		configFile.width = jsonWindowSettings.contains("width") ? jsonWindowSettings["width"].get<int>() : 800;
+		configFile.height = jsonWindowSettings.contains("height") ? jsonWindowSettings["height"].get<int>() : 600;
+	}
 
 	/*=================*/
 	// ENGINE SETTINGS //
 	/*=================*/
 
-	// Header name
-	WCHAR engineSettingsHeader[]{ L"EngineSettings" };
+	if (jsonArray.contains("EngineSettings"))
+	{
+		nlohmann::ordered_json& jsonEngineSettings = jsonArray["EngineSettings"];
 
-	// Load engine fps
-	configFile.fps = GetPrivateProfileInt(engineSettingsHeader, L"fps", 60, configFilePath.c_str());
+		// Load engine fps
+		configFile.fps = jsonEngineSettings.contains("fps") ? jsonEngineSettings["fps"].get<int>() : 60;
 
-	// Load max objects memory allocation for engine
-	configFile.maxObjects = GetPrivateProfileInt(engineSettingsHeader, L"maxObjects", 3000, configFilePath.c_str());
-
+		// Load max objects memory allocation for engine
+		configFile.maxObjects = jsonEngineSettings.contains("maxObjects") ? jsonEngineSettings["maxObjects"].get<int>() : 3000;
+	}
 
 	// Check if configuration successfully loaded
 	// True if values from file is loaded into config, False if default values are set instead.
-	configFile.success = (configFile.title != L"default");
+	configFile.success = (configFile.title != "default");
 
 	return configFile;
 }
@@ -85,7 +79,7 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 {
 	windowWidth = windowsConfig.width;
 	windowHeight = windowsConfig.height;
-	windowTitle = windowsConfig.GetTitle();
+	windowTitle = windowsConfig.title;
 
 	// remove any null character from windowTitle
 	if (!windowTitle.empty() && windowTitle.back() == '\0') {
@@ -99,22 +93,22 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 
 	// In the case when a GLFW function fails, error callback is triggered
 	glfwSetErrorCallback(ErrorCallback);
-
+	
 	// Before asking GLFW to create an OpenGL context, we specify the minimum constraints
 	// in that context:
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
 	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
+	
 	glfwWindowHint(GLFW_DOUBLEBUFFER, GLFW_TRUE);
 	glfwWindowHint(GLFW_DEPTH_BITS, 24);
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
-
+	
 	// Set GLFW window as not resizeable for now
 	glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
-
+	
 	// Getting a pointer to the window created
 	ptrWindow = glfwCreateWindow(windowWidth, windowHeight, windowTitle.c_str(), NULL, NULL);
 	if (!ptrWindow) {
@@ -122,21 +116,21 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 		glfwTerminate();
 		return false;
 	}
-
+	
 	// Sets window's aspect ratio (currently not in use)
 	//glfwSetWindowAspectRatio(ptrWindow, windowWidth, windowHeight);
-
+	
 	std::cout << "GLFW window created" << std::endl;
-
+	
 	// Make the target window the current context
 	glfwMakeContextCurrent(ptrWindow);
-
+	
 	// Updates width and height of window when resized
 	glfwSetFramebufferSizeCallback(ptrWindow, FrameBufferSizeCallback);
-
+	
 	// this is the default setting ...
 	glfwSetInputMode(ptrWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
-
+	
 	// Part 2: Initialize entry points to OpenGL functions and extensions
 	GLenum err = glewInit();
 	if (GLEW_OK != err) {
@@ -144,6 +138,7 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 			<< glewGetErrorString(err) << " abort program" << std::endl;
 		return false;
 	}
+
 	// Check if this is the correct version used
 	if (GLEW_VERSION_4_5) {
 		std::cout << "Using glew version: " << glewGetString(GLEW_VERSION) << std::endl;
@@ -196,8 +191,8 @@ void Window::GLFWApplication::SetWindowTitle()
 
 void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)
 {
-	UNREFERENCED_PARAMETER(error);
-	UNREFERENCED_PARAMETER(desctiption);
+	(void)(error);
+	(void)(desctiption);
 
 #ifdef _DEBUG
 	std::cerr << "GLFW error: " << desctiption << std::endl;
@@ -206,7 +201,7 @@ void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)
 
 void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int width, int height)
 {
-	UNREFERENCED_PARAMETER(window);
+	(void)(window);
 
 #ifdef _DEBUG
 	std::cerr << "Window Resized" << std::endl;

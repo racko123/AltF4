@@ -24,14 +24,16 @@
 // Initialises the console and redirects the input and output streams
 bool Window::Console::Initialise()
 {
-	if (AllocConsole() == false)
-	{
-		return false;
-	}
+	// Deprecated since we launching the executable as a console app
+	
+	//if (GetConsoleWindow() != NULL || AllocConsole() == false)
+	//{
+	//	return false;
+	//}
 
-	freopen_s(&consoleFile_, "CONOUT$", "w", stdout);
-	freopen_s(&consoleFile_, "CONOUT$", "w", stderr);
-	freopen_s(&consoleFile_, "CONIN$", "r", stdin);
+	//freopen_s(&consoleFile_, "CONOUT$", "w", stdout);
+	//freopen_s(&consoleFile_, "CONOUT$", "w", stderr);
+	//freopen_s(&consoleFile_, "CONIN$", "r", stdin);
 
 	return true;
 }
@@ -39,7 +41,9 @@ bool Window::Console::Initialise()
 // Cleans up and closes the console
 void Window::Console::Terminate()
 {
-	FreeConsole();
+	// Deprecated since we launching the executable as a console app
+
+	//FreeConsole();
 }
 
 // Handles exception by logging the error message
@@ -84,7 +88,7 @@ void Window::Console::PrintFps()
 	static float lastTime = 0.0f;
 
 	// Returns the number of milliseconds since System started converted to seconds
-	float currentTime = GetTickCount64() * 0.001f;
+	float currentTime = 0.001f;
 
 	//Counts number of frames / number of times game loops
 	++framesPerSecond;
