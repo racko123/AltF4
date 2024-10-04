@@ -166,7 +166,7 @@ void Engine::GameEngine::Update()
 void Engine::GameEngine::Terminate()
 {
 	// Save Level
-	SaveLevel("SampleLevel-Saved");
+	SaveLevel("SampleLevelSaved");
 
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
