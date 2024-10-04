@@ -44,6 +44,7 @@ class Pool
         Pool& operator=(Pool const&) = delete;
         
         // Pure virtual functions for a pool template.
+        // Refer to ObjectPool for documentation with regards to these functions
         virtual std::type_index const& GetType() = 0;
         virtual std::string const& GetTypeName() = 0;
         virtual size_t CreateObject() = 0;

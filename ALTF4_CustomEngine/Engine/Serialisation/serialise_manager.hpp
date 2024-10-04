@@ -35,19 +35,30 @@ namespace Engine
 	class SerialiseManager
 	{
 		public:
+
+			// Initialises the reference to game object manager
 			SerialiseManager(GameObjectManager& gameObjectManager);
 
+			// Saves the active objects in the Level into the json file
 			void SaveLevel(std::string const& levelName);
+
+			// Loads the active objects from the json file
 			void LoadLevel(std::string const& levelName);
 
+			// Loads all recorded Prefabs from the json file
 			void LoadAllPrefabs();
 
+			// Serialises the game object given and its active components to json file format
 			void GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile);
 
 		private:
-			// general file paths
+			// File path to the Levels folder
 			std::string const levelFilePath{ "Assets/Levels/" };
+
+			// File path to the Prefabs folder
 			std::string const prefabFilePath{ "Assets/Prefabs/" };
+
+			// File format to be used for serialisation
 			std::string const fileFormat{ ".json" };
 
 			// reference to game object manager

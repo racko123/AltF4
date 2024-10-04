@@ -34,24 +34,34 @@ namespace Engine
 	{
 	public:
 
-		// Serialiser and Deserialiser for PhysicsComponent
+		// Serialiser for PhysicsComponent
 		static void Serialise(PhysicsComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for PhysicsComponent
 		static void Deserialise(PhysicsComponent& component, nlohmann::ordered_json const& jsonFile);
 
-		// Serialiser and Deserialiser for TransformComponent
+		// Serialiser for TransformComponent
 		static void Serialise(TransformComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for TransformComponent
 		static void Deserialise(TransformComponent& component, nlohmann::ordered_json const& jsonFile);
 
-		// Serialiser and Deserialiser for TextureComponent
+		// Serialiser for TextureComponent
 		static void Serialise(TextureComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for TextureComponent
 		static void Deserialise(TextureComponent& component, nlohmann::ordered_json const& jsonFile);
 
-		// Serialiser and Deserialiser for CollisionComponent
+		// Serialiser for CollisionComponent
 		static void Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for CollisionComponent
 		static void Deserialise(CollisionComponent& component, nlohmann::ordered_json const& jsonFile);
 
-		// Serialiser and Deserialiser for ColorComponent
+		// Serialiser for ColorComponent
 		static void Serialise(ColorComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for ColorComponent
 		static void Deserialise(ColorComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Get data from the json file by key. If key is missing, default value is used.
