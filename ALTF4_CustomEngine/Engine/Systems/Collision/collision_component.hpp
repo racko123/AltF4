@@ -30,6 +30,7 @@
 //  DECLARATIONS
 //===================//
 
+// Collision Type class
 enum class CollisionType
 {
     None,
@@ -37,6 +38,7 @@ enum class CollisionType
     Circle
 };
 
+// Object Type class
 enum class ObjectType
 {
     None,
@@ -63,24 +65,34 @@ namespace Engine
             // Create collider type for object
             void CreateCollider(CollisionType type);
 
-            // Getters and Setters
+            // Get collision type of object
             CollisionType GetCollisionType() const;
+
+            // set collision type of object
             void SetCollisionType(CollisionType type_);
 
             // Get positon of Axis Align Bounding Box
             Vector2D GetPosition() const;
+
+            // set positon of Axis Align Bounding Box
             void SetPosition(Vector2D position_);
 
             // Get size of Axis Align Bounding Box
             Vector2D GetSize() const;
+
+            // set size of Axis Align Bounding Box
             void SetSize(Vector2D size_);
 
             // Get scale of Axis Align Bounding Box
             Vector2D GetScale() const;
+
+            // set scale of Axis Align Bounding Box
             void SetScale(Vector2D scale_);
 
-            // Get if object is colliding or not
+            // Check if object is colliding or not
             bool IsColliding() const;
+
+            // set object colliding status
             void SetColliding(bool isColliding_);
 
             // Create Axis Aligned Bounding Box collision for the object
@@ -115,16 +127,16 @@ namespace Engine
 
     private:
 
-        CollisionType collisionType_;
+        CollisionType collisionType_;       // object collision type
 
-        Vector2D    position_;
-        Vector2D    size_;
-        Vector2D    scale_;
+        Vector2D    position_;              // position of collision
+        Vector2D    size_;                  // size of collision
+        Vector2D    scale_;                 // scale of collision
 
-        AABB        aabb_;
-        Circle      circle_;
+        AABB        aabb_;                  // store AABB collision
+        Circle      circle_;                // store Circle collision
 
-        bool        isColliding_;
+        bool        isColliding_;           // collision state
 
     };
 }

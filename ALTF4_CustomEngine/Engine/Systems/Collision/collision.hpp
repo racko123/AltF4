@@ -44,12 +44,16 @@ public:
 	// Destructor
 	~AABB() = default;
 
-	// Getter
+	// Get Minimum point of Axis Align Bounding Box
 	const Vector2D& GetMin() const { return bottomLeft_; }
+
+	// Get maximum point of Axis Align Bounding Box
 	const Vector2D& GetMax() const { return topRight_; }
 
-	// Setter
+	// set minimum point of Axis Align Bounding Box
 	void SetMin(const Vector2D& minPoint) { bottomLeft_ = minPoint; }
+
+	// set maximum point of Axis Align Bounding Box
 	void SetMax(const Vector2D& maxPoint) { topRight_ = maxPoint; }
 
 	// Method to calculate the width of the Axis Align Bounding Box
@@ -60,8 +64,8 @@ public:
 
 private:
 
-	Vector2D bottomLeft_;
-	Vector2D topRight_;
+	Vector2D bottomLeft_;		// minimum point of Axis Align Bounding Box
+	Vector2D topRight_;			// maximum point of Axis Align Bounding Box
 
 };
 
@@ -75,18 +79,22 @@ public:
 	// constructor
 	Circle(const Vector2D& center, float radius) : center_(center), radius_(radius) {}
 
-	// Getters
+	// get center position of circle collision
 	const Vector2D& GetCenter() const { return center_; }
+
+	// get radius of circle collision
 	float GetRadius() const { return radius_; }
 
-	// Setters
+	// Set center position of circle collision
 	void SetCenter(const Vector2D& center) { center_ = center; }
+
+	// set radius of circle collision
 	void SetRadius(float radius) { radius_ = radius; }
 
 private:
 
-	Vector2D center_;
-	float radius_;
+	Vector2D center_;			// position of circle collision
+	float radius_;				// radius of circle collision
 
 };
 
@@ -107,12 +115,14 @@ bool CheckCircleCollision(const Circle& circle1,
 						  const Vector2D& vel2,
 						  float& firstTimeOfCollision);
 
+// Check if there is a collision intersection between reactangle and circle
 bool CheckCircleAABBCollision(const Circle& circle,
 	                          const Vector2D& circleVel,
 	                          const AABB& aabb,
 							  const Vector2D& aabbVel,
 							  float& firstTimeOfCollision);
 
+// Get closest point on Axis Align Bounding Box
 Vector2D GetClosestPointOnAABB(const Vector2D& point, const AABB& aabb);
 
 #endif// __COLLISION__
