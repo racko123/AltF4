@@ -30,31 +30,35 @@
 namespace Engine
 {
 
-	// Preprocessor Macros for debug drawing
+	// Preprocessor macro for initializing the DebugDrawComponent
 #define DEBUG_DRAW(index) \
     if (GAME_OBJECT_MANAGER.IsComponentActive<DebugDrawComponent>(index) == false) { \
         GAME_OBJECT_MANAGER.AddComponent<DebugDrawComponent>(index); \
     } \
     DebugDrawComponent& debugDraw = GAME_OBJECT_MANAGER.GetComponent<DebugDrawComponent>(index)
 
+	// Preprocessor macro for drawing a line using DebugDrawComponent
 #define DEBUG_DRAW_LINE(presetColour, index, startPos, endPos, lineWidth) \
 	{ \
 		DEBUG_DRAW(index); \
 		debugDraw.DebugDrawLine(presetColour, startPos, endPos, lineWidth); \
 	}
 
+	// Preprocessor macro for drawing a circle using DebugDrawComponent
 #define DEBUG_DRAW_CIRCLE(presetColour, index, pos, radius, lineWidth) \
 	{ \
 		DEBUG_DRAW(index); \
 		debugDraw.DebugDrawCircle(presetColour, pos, radius); \
 	}
 
+	// Preprocessor macro for drawing a dot using DebugDrawComponent
 #define DEBUG_DRAW_DOT(presetColour, index, pos, dotScale) \
 	{ \
 		DEBUG_DRAW(index); \
 		debugDraw.DebugDrawDot(presetColour, pos, dotScale); \
 	}
 
+	// Preprocessor macro for drawing a square using DebugDrawComponent
 #define DEBUG_DRAW_SQUARE(presetColour, index, pos, size) \
 	{ \
 		DEBUG_DRAW(index); \
@@ -84,20 +88,38 @@ namespace Engine
 		// Set the color of the component
 		void SetColor(float r, float g, float b, float a);
 
-		// Debug draws for each type
+		// Draw a line with the specified start and end positions, color, and line width
 		void DebugDrawLine(PresetColour presetColour, Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f);
+
+		// Draw a circle with the specified position and radius
 		void DebugDrawCircle(PresetColour presetColour, Vector2D pos, float radius);
+
+		// Draw a dot at the specified position with the given scale
 		void DebugDrawDot(PresetColour presetColour, Vector2D pos, float dotScale = 1.0f);
+
+		// Draw a square at the specified position and size
 		void DebugDrawSquare(PresetColour presetColour, Vector2D pos, Vector2D size);
 
 		//===================//
 		// Data Member
 		//===================//
+
+		// Reference to the model or mesh for this component
 		std::string modelRef;
+
+		// Reference to the shader program used for drawing
 		std::string shaderRef;
+
+		// RGBA color of the component
 		glm::vec4 color{};
+
+		// Position of the component in 2D space
 		Vector2D position{};
+
+		// Scale of the component in 2D space
 		Vector2D scale{};
+
+		// Rotation of the component in degrees
 		float rotation{};
 	};
 }
