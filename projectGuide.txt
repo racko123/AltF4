@@ -25,3 +25,6 @@ SampleLevel.json
 
 - Contains the scenes where you can load different 
   objects as you like, and set the transform as desired.
+
+All content © 2024/2025 DigiPen Institute of Technology Singapore. 
+All rights reserved.
