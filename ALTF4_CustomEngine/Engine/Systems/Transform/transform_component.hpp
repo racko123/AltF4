@@ -19,7 +19,10 @@
 //  HEADERS
 //===================//
 
-// In
+// Pre-compiled header for standard libraries
+#include "../../../Precompiled/pch.hpp"
+
+// Component template
 #include "../../Components/component.hpp"
 
 //===================//

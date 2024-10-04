@@ -16,8 +16,9 @@
 //===================//
 //  HEADERS
 //===================//
+
 // Pre-compiled header for standard libraries
-#include "../../Precompiled/pch.hpp"
+#include "../../../Precompiled/pch.hpp"
 
 #include "../Transform/transform_component.hpp"
 
