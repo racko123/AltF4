@@ -4,7 +4,10 @@
 /*!
 \file       physics_system.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function definitions for the physics system class.
+\brief      This file contains the implementation of the PhysicsSystem class, responsible
+			for handling the physics calculations and interactions between physics components
+			and transform components. The system includes functions for applying forces,
+			updating entity positions, and applying friction.
 \log        21/09/24 - Created file
 */
 //========================================================================================//
@@ -23,16 +26,18 @@
 
 namespace Engine
 {
-	//sets up the physics system when it is first being created
+	//initializes the physics system by registering the PhysicsComponent,
+	//this allows the system to interact with physics components
 	void PhysicsSystem::Initialise()
 	{
 		//register physics component, every component must first be registered
 		//allows the physics system to interact with physics component
 		COMPONENT_MANAGER.RegisterComponent<PhysicsComponent>("PhysicsComponent");
-
 	}
 
-	void PhysicsSystem::Update() {
+	//updates the physics system for all active objects.
+	void PhysicsSystem::Update()
+	{
 		//retrieve object pool for transform
 		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		//retrieve object pool for physics
@@ -49,18 +54,19 @@ namespace Engine
 				//update physics based on the current state
 				UpdatePhysicsComponent(physicsComponent, transformComponent);
 
-				
-				//debug draw
+				//perform debug draw if the physics component's velocity is not zero
 				if (physicsComponent.velocity.IsZero() == false)
+					//draw a line indicating the movement direction using the current position and velocity
 					DEBUG_DRAW_LINE(PresetColour::COLOUR_RED, index, transformComponent.position,
 						transformComponent.position + physicsComponent.velocity, 10.0f);
 			}
 		}
 	}
 
+	//cleans up or finalizes any resources when the physics system is no longer needed
 	void PhysicsSystem::Terminate() {}
 
-	//update the entity's position based on physics
+	//update the entity's position based on the velocity and time
 	void PhysicsSystem::UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform)
 	{
 		ApplyFriction(physics); //apply friction to slow down the object over time
@@ -69,7 +75,7 @@ namespace Engine
 		transform.position = newPosition;								//update the position
 	}
 
-	//calculate force
+	//calculate the force for a direction and amount
 	Vector2D CalculateForce(Vector2D direction, float forceValue)
 	{
 		return direction * forceValue;
@@ -81,7 +87,7 @@ namespace Engine
 		if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
 		{
 			//apply forces
-			physics.velocity += force / physics.mass;	//F=ma -> a=F/m
+			physics.velocity += force / physics.mass;	//F=ma -> a=F/m, add the calculated accelerated to the velocity
 		}
 	}
 
