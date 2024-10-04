@@ -4,7 +4,9 @@
 /*!
 \file       physics_system.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function declarations for the physics system class.
+\brief      This file includes function declarations for the PhysicsSystem class, responsible
+			for managing the physics components of entities, including applying forces,
+			updating positions, and handling physics-based interactions.
 \log        21/09/24 - Created file
 */
 //========================================================================================//
@@ -36,8 +38,14 @@ namespace Engine
 			using System::System;
 
 			//pure virtual functions must be overidden in derived classes
+
+			//initialises the physics system by registering the PhysicsComponent, allows the system to interact with physics components
 			void Initialise() override;
+
+			//updates the physics system for all active objects
 			void Update() override;
+
+			//cleans up or finalizes any resources when the physics system is no longer needed
 			void Terminate() override;
 
 			//update the entity's position every frame based on physics

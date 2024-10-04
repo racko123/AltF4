@@ -32,19 +32,35 @@
 struct Vector2D
 {
 	//constructors
-	Vector2D() : x(0.0f), y(0.0f) {}					//default constructor
-	Vector2D(float inputX, float inputY);				//parameterised constructor
 
-	Vector2D& operator=(const Vector2D& rhs) = default;	//copy assignment operator
-	Vector2D(const Vector2D& rhs) = default;			//copy constructor
+	//default constructor
+	Vector2D() : x(0.0f), y(0.0f) {}
+
+	//parameterised constructor
+	Vector2D(float inputX, float inputY);
+
+	//copy assignment operator
+	Vector2D& operator=(const Vector2D& rhs) = default;
+
+	//copy constructor
+	Vector2D(const Vector2D& rhs) = default;
 
 	//assignment operators
-	Vector2D& operator+= (const Vector2D& other);		//compound addition assignment
-	Vector2D& operator-= (const Vector2D& other);		//compound subtraction assignment
-	Vector2D& operator*= (float scalar);				//compound scalar multiplication assignment
-	Vector2D& operator/= (float scalar);				//compound scalar division assignment
 
-	Vector2D operator-() const;						//unary negation
+	//compound addition assignment
+	Vector2D& operator+= (const Vector2D& other);
+
+	//compound subtraction assignment
+	Vector2D& operator-= (const Vector2D& other);
+
+	//compound scalar multiplication assignment
+	Vector2D& operator*= (float scalar);
+
+	//compound scalar division assignment
+	Vector2D& operator/= (float scalar);
+
+	//unary negation
+	Vector2D operator-() const;
 
 	void SetZero();										//set zero values
 	bool IsZero();										//check values is 0

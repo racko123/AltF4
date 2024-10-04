@@ -43,41 +43,64 @@ class Matrix
         class Proxy
         {
             public:
+                //constructor for Proxy class
                 Proxy(Matrix& matrix, size_type row);
+
+                //overload subscript operator to access matrix elements
                 float& operator[] (size_type column);
+
             private:
-                Matrix& matrix_;
-                size_type proxy_row_;
+                Matrix& matrix_;        //reference to the matrix being accessed
+                size_type proxy_row_;   //row index being accessed
         };
 
         //ConstProxy class for the matrix
         class ConstProxy
         {
             public:
+                //constructor for ConstProxy class
                 ConstProxy(Matrix const& matrix, size_type row);
+
+                //overload const subscript operator to access matrix elements (read-only)
                 float const& operator[](size_type column) const;
+
             private:
-                const Matrix& matrix_;
-                size_type proxy_row_;
+                const Matrix& matrix_;  //const reference to the matrix being accessed
+                size_type proxy_row_;   //row index being accessed
         };
 
-        Matrix();                                                       //constructor
-        Matrix(std::initializer_list<std::initializer_list<float>>);    //initializer list constructor
-        Matrix(Matrix const& rhs);                  // copy constructor
-        Matrix(Matrix&& rhs) noexcept;              // move constructor
-        ~Matrix() = default;                        // default destructor
+        //default constructor
+        Matrix();                                                       
 
-        Matrix& operator=(Matrix const& rhs);       // copy assignment operator
-        Matrix& operator=(Matrix&& rhs) noexcept;   // move assignment operator
+        //initializer list constructor
+        Matrix(std::initializer_list<std::initializer_list<float>>);
 
+        //copy constructor
+        Matrix(Matrix const& rhs);
+
+        //move constructor
+        Matrix(Matrix&& rhs) noexcept;
+
+        //destructor
+        ~Matrix() = default;
+
+        //copy assignment operator
+        Matrix& operator=(Matrix const& rhs);
+
+        //move assignment operator
+        Matrix& operator=(Matrix&& rhs) noexcept;
+
+        //subscript operator
         Proxy operator[](size_type row);
+
+        //const subscript operator
         ConstProxy operator[](size_type row) const;
 
-        size_type row;                             // number of rows
-        size_type column;                          // number of columns
+        size_type row;      //number of rows
+        size_type column;   //number of columns
 
     private:
-        pointer data_;                              // unique pointer to matrix data
+        pointer data_;      //unique pointer to matrix data
 };
 
 //addition operator
