@@ -3,12 +3,13 @@ name = Murphy's Dive
 width = 1600
 height = 900
 
-- Value for width and height can be changed in config.init
+- Value for width and height can be changed in config.json
 
 [EngineSettings]
 fps = 60
 
-- Value for FPS can be changed in config.init
+- Value for FPS can be changed in config.json
+- Only debug mode has console
 
 [Prefabs]
 Background.json
