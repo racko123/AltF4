@@ -1,16 +1,26 @@
-Milestone 1 Keyboard Controls:
+[WindowSettings]
+name = Murphy's Dive
+width = 1600
+height = 900
 
-Instructions can also be found on the default level loaded in the game engine.
+- Value for width and height can be changed in config.init
 
-1 - Load Default Level
-2 - Load 2500 Objects Level
-3 - Save Current Level to a File
-4 - Load a Saved Level From File
+[EngineSettings]
+fps = 60
 
-WASD - Move the Player
-Up/Down/Left/Right - Scale the Player along the axis
-R - Rotate the player clockwise
+- Value for FPS can be changed in config.init
 
-P - Crash the Program
-Q - Toggle Debug Draw
-Escape - Terminate the Program
+[Prefabs]
+Background.json
+Player.json
+Slime.json
+StressTest-Object.json
+
+- Different texture, position, scale, rotation can be set in the JSON
+  file for each different prefabs
+
+[Levels]
+SampleLevel.json
+
+- Contains the scenes where you can load different 
+  objects as you like, and set the transform as desired.
