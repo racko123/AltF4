@@ -72,4 +72,27 @@ namespace Engine
         aabb_ = AABB(bottomLeft, topRight);
     }
 
+    // Create Circle collision for the object
+    Circle CollisionComponent::CreateCircle(const Vector2D& position) const
+    {
+        float radius = size_.x * 0.5f * scale_.x;
+        return Circle(position, radius);
+    }
+
+    // get the circle collision for the object
+    const Circle& CollisionComponent::GetCircle() const { return circle_; }
+
+    // Set a new circle collision for the object
+    void CollisionComponent::SetCircle(const Circle& circle)
+    {
+        circle_ = circle;
+        position_ = circle.GetCenter();
+        size_ = Vector2D(circle.GetRadius() * 2, circle.GetRadius() * 2);
+    }
+
+    void CollisionComponent::UpdateCircle()
+    {
+        circle_ = CreateCircle(position_);
+    }
+
 }

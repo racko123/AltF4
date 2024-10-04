@@ -65,6 +65,31 @@ private:
 
 };
 
+class Circle {
+
+public:
+
+	// default constructor
+	Circle() : center_(0, 0), radius_(0) {}
+
+	// constructor
+	Circle(const Vector2D& center, float radius) : center_(center), radius_(radius) {}
+
+	// Getters
+	const Vector2D& GetCenter() const { return center_; }
+	float GetRadius() const { return radius_; }
+
+	// Setters
+	void SetCenter(const Vector2D& center) { center_ = center; }
+	void SetRadius(float radius) { radius_ = radius; }
+
+private:
+
+	Vector2D center_;
+	float radius_;
+
+};
+
 // Check if there is a collision intersection between rectangle A and rectangle B
 bool CheckAABBCollision(const AABB& aabb1,
 						const Vector2D& vel1,
@@ -75,5 +100,19 @@ bool CheckAABBCollision(const AABB& aabb1,
 // Check if a point is within Axis Align Bounding Box
 bool IsPointWithinAABB(const Vector2D& point, const Vector2D& bottomLeft_, const Vector2D& topRight_);
 
+// Check if there is a collision intersection between circle A and circle B
+bool CheckCircleCollision(const Circle& circle1,
+						  const Vector2D& vel1,
+						  const Circle& circle2,
+						  const Vector2D& vel2,
+						  float& firstTimeOfCollision);
+
+bool CheckCircleAABBCollision(const Circle& circle,
+	                          const Vector2D& circleVel,
+	                          const AABB& aabb,
+							  const Vector2D& aabbVel,
+							  float& firstTimeOfCollision);
+
+Vector2D GetClosestPointOnAABB(const Vector2D& point, const AABB& aabb);
 
 #endif// __COLLISION__

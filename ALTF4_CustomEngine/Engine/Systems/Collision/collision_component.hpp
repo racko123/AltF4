@@ -92,8 +92,20 @@ namespace Engine
             // Set a new Axis Aligned Bounding Box for the object
             void SetAABB(const AABB& aabb);
 
-            // 
+            // Update Axis Aligned Bounding Box for the object
             void UpdateAABB();
+
+            // Create Circle collision for the object
+            Circle CreateCircle(const Vector2D& position) const;
+
+            // get the circle collision for the object
+            const Circle& GetCircle() const;
+
+            // Set a new circle collision for the object
+            void SetCircle(const Circle& circle);
+
+            // Update Circle collision for the object
+            void UpdateCircle();
 
             // Store the specific object's type 
             //int collidedWithType;
@@ -110,6 +122,7 @@ namespace Engine
         Vector2D    scale_;
 
         AABB        aabb_;
+        Circle      circle_;
 
         bool        isColliding_;
 
