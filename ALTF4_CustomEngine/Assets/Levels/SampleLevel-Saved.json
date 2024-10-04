@@ -28,12 +28,12 @@
         {
             "Name": "Slime",
             "PhysicsComponent": {
-                "FrictionFactor": 0.9900000095367432,
-                "IsUsingExternalForces": false,
+                "FrictionFactor": 0.75,
+                "IsUsingExternalForces": true,
                 "Mass": 1.0,
                 "Velocity": [
-                    0.0,
-                    0.0
+                    -26.044246673583984,
+                    -16.060401916503906
                 ]
             },
             "TransformComponent": {
@@ -44,8 +44,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    100.0,
-                    100.0
+                    47.35133743286133,
+                    67.53376007080078
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -65,8 +65,8 @@
         {
             "Name": "Slime",
             "PhysicsComponent": {
-                "FrictionFactor": 0.9900000095367432,
-                "IsUsingExternalForces": false,
+                "FrictionFactor": 0.75,
+                "IsUsingExternalForces": true,
                 "Mass": 1.0,
                 "Velocity": [
                     0.0,
@@ -81,8 +81,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    300.0,
-                    200.0
+                    174.3697052001953,
+                    145.86070251464844
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -102,7 +102,7 @@
         {
             "Name": "Player",
             "PhysicsComponent": {
-                "FrictionFactor": 0.9900000095367432,
+                "FrictionFactor": 1.0,
                 "IsUsingExternalForces": false,
                 "Mass": 1.0,
                 "Velocity": [
@@ -118,8 +118,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1126.32080078125,
-                    702.263916015625
+                    356.6615295410156,
+                    235.00328063964844
                 ],
                 "Rotation": 0.0,
                 "Scale": [
