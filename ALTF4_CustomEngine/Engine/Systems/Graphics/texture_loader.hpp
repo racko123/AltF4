@@ -18,7 +18,9 @@
 //===================//
 //  HEADERS
 //===================//
-#include "../../Precompiled/pch.hpp"
+
+// Pre-compiled header for standard libraries
+#include "../../../Precompiled/pch.hpp"
 
 /*                                                   objects with global scope
 ----------------------------------------------------------------------------- */

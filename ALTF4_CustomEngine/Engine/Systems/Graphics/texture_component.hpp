@@ -17,8 +17,8 @@
 //  HEADERS
 //===================//
 
-// Provides the common interface for all components
-#include "../../Components/component.hpp"
+// Pre-compiled header for standard libraries
+#include "../../../Precompiled/pch.hpp"
 
 //===================//
 //  DECLARATIONS
