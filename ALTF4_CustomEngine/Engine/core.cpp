@@ -69,12 +69,12 @@ void Engine::GameEngine::Update()
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_3))
 	{
-		SaveLevel("SampleLevel-Saved");
+		SaveLevel("SampleLevelSaved");
 	}
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_4))
 	{
-		LoadLevel("SampleLevel-Saved");
+		LoadLevel("SampleLevelSaved");
 	}
 
 	// Test code to throw and exception and log to error_report.txt
