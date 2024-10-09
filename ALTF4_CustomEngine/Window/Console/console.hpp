@@ -32,24 +32,31 @@ namespace Window
 	{
 		public:
 			// Initialises the console and redirects the input and output streams
-			bool Initialise();
+			static bool Initialise();
 
 			// Cleans up and closes the console
-			void Terminate();
+			static void Terminate();
 
 			// Handles exception by logging the error message
-			void HandleException(std::exception const& exception);
+			static void HandleException(std::exception const& exception);
 
 			// Generates a error report to a file
-			void GenerateErrorReport(std::string const& errorMessage);
+			static void GenerateErrorReport(std::string const& errorMessage);
 
 			// Function to print calculated FPS to console
 			// Use in game loop by calling console.PrintFps()
-			void PrintFps();
+			static void PrintFps();
+
+			// Log message and print to std::cout
+			static void Log(std::string const& message);
+
+			// Get console logs
+			static std::vector<std::string> const& GetLogs();
 
 		private:
 			// Pointer to the console file stream
-			FILE* consoleFile_;
+			// FILE* consoleFile_;
+			static std::vector<std::string> consoleLogs_;
 	};
 }
 

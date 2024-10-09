@@ -21,21 +21,30 @@ namespace Editor
 	class GameEditor
 	{
 		public:
+			void SetScene(std::string scene);
+			void SetGameMode(GameMode targetMode);
+			int Run();
+		
+		protected:
+			// Defined in a different cpp file
+			void DrawGameView();
+			void DrawInspector();
+			void DrawAssetView();
+			void DrawConsole();
+
+			void DrawEditorGUI();
+
+		private:
 			std::string currentScene;
 			GameMode mode;
 			GameState currentGameState;
 
-			void SetScene(std::string scene);
-			void SetGameMode(GameMode targetMode);
-			void EditorGUI();
-			int Run();
-		
-		private:		
 			GLuint framebuffer;
 			GLuint texture;
-			std::unique_ptr<Window::Console> console;
+
 			std::unique_ptr<Window::ImGuiHelper> imguiHelper;
 			std::unique_ptr<Engine::GameEngine> gameEngine;
+
 			EditorHelper editorHelper;
 	};
 }

@@ -19,279 +19,38 @@ void Editor::GameEditor::SetGameMode(GameMode targetMode)
 	}
 }
 
-void Editor::GameEditor::EditorGUI()
+void Editor::GameEditor::DrawEditorGUI()
 {
+	ImGui::DockSpaceOverViewport();
 	editorHelper.ShowAll();
-
-	ImGui::Begin("Scene Hierarchy", nullptr, ImGuiWindowFlags_MenuBar);
-
-	static size_t selectedIdentifier = SIZE_MAX;
-
-	if (ImGui::BeginMenuBar())
-	{
-		if (ImGui::BeginMenu("Options"))
-		{
-			if (ImGui::MenuItem("Create New Game Object"))
-			{
-				gameEngine->gameObjectManager.CreateGameObject();
-			}
-
-			ImGui::EndMenu();
-		}
-	}
-
-	ImGui::EndMenuBar();
-
-	for (size_t identifier : gameEngine->gameObjectManager.GetAllActiveGameObjects())
-	{
-		std::string objectName = gameEngine->gameObjectManager.GetObjectName(identifier);
-		std::string displayName = objectName + "##" + std::to_string(identifier);
-
-		if (ImGui::Selectable(displayName.c_str()))
-		{
-			selectedIdentifier = identifier;
-		}
-
-		if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
-		{
-			ImGui::OpenPopup("Object Item Menu");
-		}
-	}
-
-	if (ImGui::BeginPopup("Object Item Menu"))
-	{
-		if (ImGui::MenuItem("Delete"))
-		{
-			gameEngine->gameObjectManager.DestroyGameObject(selectedIdentifier);
-		}
-
-		ImGui::EndPopup();
-	}
-
-	ImGui::End();
-
-	ImGui::Begin("Object Properties");
-
-	bool validObjectFlag = false;
-
-	for (size_t gameObject : gameEngine->gameObjectManager.GetAllActiveGameObjects())
-	{
-		if (gameObject == selectedIdentifier) validObjectFlag = true;
-	}
-
-	if (validObjectFlag == true)
-	{
-		// Position
-		ImGui::Text("Name:");
-		std::string objectName = gameEngine->gameObjectManager.GetObjectName(selectedIdentifier);
-		if (ImGui::InputText("Name", &objectName))
-		{
-			gameEngine->gameObjectManager.RenameObject(selectedIdentifier, objectName);
-		}
-
-		ImGui::Separator();
-
-		ImGui::Text("Components");
-
-		std::vector<std::string> const& components = gameEngine->componentManager.GetComponentTypeNames();
-		for (std::string const& component : components)
-		{
-			if (component == "DebugDrawComponent") continue;
-			
-			if (component == "TransformComponent")
-			{
-				if (gameEngine->gameObjectManager.IsComponentActive<Engine::TransformComponent>(selectedIdentifier) == false)
-				{
-					if (ImGui::Button("Add Transform"))
-					{
-						gameEngine->gameObjectManager.AddComponent<Engine::TransformComponent>(selectedIdentifier);
-					}
-
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::TransformComponent& transform = gameEngine->gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier);
-
-					// Position
-					ImGui::Text("Position:");
-					ImGui::InputFloat("##PositionX", &transform.position.x);
-					ImGui::InputFloat("##PositionY", &transform.position.y);
-
-					// Rotation
-					ImGui::Text("Rotation:");
-					ImGui::InputFloat("##Rotation", &transform.rotation);
-
-					// Scale
-					ImGui::Text("Scale:");
-					ImGui::InputFloat("##ScaleX", &transform.scale.x);
-					ImGui::InputFloat("##ScaleY", &transform.scale.y);
-
-					// Tag
-					ImGui::Text("Tag:");
-					int tagInt = static_cast<int>(transform.tag);
-					if (ImGui::InputInt("##Tag", &tagInt)) transform.tag = static_cast<size_t>(tagInt);
-
-					// Remove Component
-					if (ImGui::Button("Remove Transform"))
-					{
-						gameEngine->gameObjectManager.RemoveComponent<Engine::TransformComponent>(selectedIdentifier);
-					}
-				}
-			}
-			else if (component == "PhysicsComponent")
-			{
-				if (gameEngine->gameObjectManager.IsComponentActive<Engine::PhysicsComponent>(selectedIdentifier) == false)
-				{
-					if (ImGui::Button("Add Physics"))
-					{
-						gameEngine->gameObjectManager.AddComponent<Engine::PhysicsComponent>(selectedIdentifier);
-					}
-
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::PhysicsComponent& physics = gameEngine->gameObjectManager.GetComponent<Engine::PhysicsComponent>(selectedIdentifier);
-
-					// Position
-					ImGui::Text("Friction Factor:");
-					ImGui::InputFloat("##Friction Factor", &physics.frictionFactor);
-
-					// Is Using External Forces
-					ImGui::Text("Is Using External Forces:");
-					ImGui::Checkbox("##Is Using External Forces", &physics.isUsingExternalForces);
-
-					// Mass
-					ImGui::Text("Mass:");
-					ImGui::InputFloat("##Mass", &physics.mass);
-
-					// Remove Component
-					if (ImGui::Button("Remove Physics"))
-					{
-						gameEngine->gameObjectManager.RemoveComponent<Engine::PhysicsComponent>(selectedIdentifier);
-					}
-				}
-			}
-		}
-	}
-
-	ImGui::End();
-
-	ImGui::SetWindowSize(ImVec2(static_cast<float>(Window::GLFWApplication::windowHeight),
-		static_cast<float>(Window::GLFWApplication::windowWidth)), ImGuiCond_FirstUseEver);
-
-	ImGui::Begin("Game View", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_MenuBar);
-
-	if (ImGui::BeginMenuBar())
-	{
-		if (ImGui::BeginMenu("Controls")) 
-		{
-			if (currentGameState == GameState::Stopped)
-			{
-				if (ImGui::MenuItem("Play"))
-				{
-					gameEngine->LoadLevel(currentScene);
-					currentGameState = GameState::Playing;
-				}
-			}
-			else
-			{
-				if (currentGameState == GameState::Paused)
-				{
-					if (ImGui::MenuItem("Resume"))
-					{
-						currentGameState = GameState::Playing;
-					}
-				}
-				else if (currentGameState == GameState::Playing)
-				{
-					if (ImGui::MenuItem("Pause"))
-					{
-						currentGameState = GameState::Paused;
-					}	
-				}
-
-				if (ImGui::MenuItem("Stop"))
-				{
-					currentGameState = GameState::Stopped;
-				}
-			}
-
-			ImGui::EndMenu();
-		}
-
-		if (ImGui::BeginMenu("Level"))
-		{
-			if (ImGui::MenuItem("Save Level"))
-			{
-				Engine::GameEngine* enginePtr = gameEngine.get();
-				editorHelper.UseTextInput("Save As",
-					[enginePtr](std::string const& fileName)
-					{
-						enginePtr->SaveLevel(fileName);
-					});
-			}
-
-			if (ImGui::MenuItem("Load Level"))
-			{
-				Engine::GameEngine* enginePtr = gameEngine.get();
-				editorHelper.UseFileFinder("Level", "Assets/Levels", ".json",
-					[enginePtr](std::string const& fileName)
-					{
-						enginePtr->LoadLevel(fileName);
-					});
-			}
-
-			ImGui::EndMenu();
-		}
-
-		ImGui::EndMenuBar();
-	}
-
-
-	ImGui::Image(reinterpret_cast<ImTextureID>(static_cast<uintptr_t>(texture)), 
-		ImVec2(800, 450), ImVec2(0, 1), ImVec2(1, 0));
-
-	// Choose text based on the game state
-	if (currentGameState == GameState::Paused)
-	{
-		ImGui::Text("Game Paused");
-	}
-	else if (currentGameState == GameState::Stopped)
-	{
-		ImGui::Text("Game Stopped");
-	}
-
-	ImGui::End();
+	DrawGameView();
+	DrawInspector();
+	DrawAssetView();
+	DrawConsole();
 }
 
 int Editor::GameEditor::Run()
 {
 	// Initialise console
-	console = std::make_unique<Window::Console>();
-
-	if (console->Initialise() == false)
+	if (Window::Console::Initialise() == false)
 	{
-		console->GenerateErrorReport("Failed to initialise console!");
+		Window::Console::GenerateErrorReport("Failed to initialise console!");
 		return 0;
 	}
 
-	std::cout << "Console Initialised" << std::endl;
+	Window::Console::Log("Console Initialised");
 
 	Window::Config configFile = Window::LoadConfig("Assets/config.json");
 	SetScene(configFile.scene);
 
 	if (configFile.success == true)
 	{
-		std::cout << "Using window settings from Assets/config.json" << std::endl;
+		Window::Console::Log("Using window settings from Assets/config.json");
 	}
 
 	if (!Window::GLFWApplication::Initialise(configFile))
 	{
-		std::cout << "Failed to initialize GLFW window!" << std::endl;
+		Window::Console::Log("Failed to initialize GLFW window!");
 		return 0;
 	}
 
@@ -316,13 +75,6 @@ int Editor::GameEditor::Run()
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
-
-	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) 
-	{
-		std::cout << "Framebuffer not complete!" << std::endl;
-		return false;
-	}
-
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 	// Run application
@@ -343,7 +95,7 @@ int Editor::GameEditor::Run()
 			if (mode == GameMode::Editor)
 			{
 				imguiHelper->UpdateStart();
-				EditorGUI();
+				DrawEditorGUI();
 			}
 
 			double currentTime = glfwGetTime();
@@ -396,24 +148,24 @@ int Editor::GameEditor::Run()
 	}
 	catch (std::exception const& exception)
 	{
-		console->HandleException(exception);
+		Window::Console::HandleException(exception);
 
 		// Terminate game engine
 		gameEngine->Terminate();
 	}
 
 	// Clean resources
-	std::cout << "Clearing resources..." << std::endl;
+	Window::Console::Log("Clearing resources...");
 	glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
 	glfwTerminate();
-	std::cout << "Windows application terminated" << std::endl;
+	Window::Console::Log("Windows application terminated");
 
 	// Terminate console
-	console->Terminate();
+	Window::Console::Terminate();
 
 	// Reset pointers
 	gameEngine.reset();
 	imguiHelper.reset();
-	console.reset();
+
 	return 0;
 }

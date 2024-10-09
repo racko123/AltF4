@@ -82,6 +82,7 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 {
 	windowWidth = windowsConfig.width;
 	windowHeight = windowsConfig.height;
+	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	windowTitle = windowsConfig.title;
 
 	// remove any null character from windowTitle
@@ -212,6 +213,7 @@ void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int wi
 
 	windowWidth = width;
 	windowHeight = height;
+	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 }
 
 void Window::GLFWApplication::SetFpsLimit(double fpsLimit)

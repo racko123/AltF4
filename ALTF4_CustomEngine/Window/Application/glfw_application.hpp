@@ -88,6 +88,9 @@ namespace Window
 		// Height of the window
 		static inline GLint windowHeight;
 
+		// Aspect Ratio of the window
+		static inline GLdouble windowAspectRatio;
+
 		// Time between previous and current frames
 		static inline GLdouble deltaTime;
 

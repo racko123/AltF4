@@ -21,6 +21,8 @@
 //  DEFINITIONS
 //===================//
 
+std::vector<std::string> Window::Console::consoleLogs_;
+
 // Initialises the console and redirects the input and output streams
 bool Window::Console::Initialise()
 {
@@ -105,4 +107,15 @@ void Window::Console::PrintFps()
 		framesPerSecond = 0;
 	}
 
+}
+
+void Window::Console::Log(std::string const& message)
+{
+	consoleLogs_.push_back(message);
+	std::cout << message << std::endl;
+}
+
+std::vector<std::string> const& Window::Console::GetLogs()
+{
+	return consoleLogs_;
 }
