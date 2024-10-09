@@ -2,7 +2,7 @@
 |  All content � 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		core.cpp
+\file		core_engine.cpp
 \author		Ang Jing Ting (a.jingting@digipen.edu)
 \brief		This file contains implementations for Game Engine class.
 \log		11/09/24 - Created file
@@ -14,8 +14,7 @@
 //	HEADERS
 //===================//
 
-#include "core.hpp"
-
+#include "core_engine.hpp"
 
 //===================//
 //	DEFINITIONS
@@ -47,9 +46,6 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
-
-	// Load default level
-	LoadLevel("SampleLevel");
 }
 
 void Engine::GameEngine::Update()
@@ -57,37 +53,37 @@ void Engine::GameEngine::Update()
 	// Update Inputs
 	inputManager.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_1)) 
-	{
-		LoadLevel("SampleLevel");
-	}
-
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_2))
-	{
-		LoadStressTestLevel();
-	}
-
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_3))
-	{
-		SaveLevel("SampleLevelSaved");
-	}
-
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_4))
-	{
-		LoadLevel("SampleLevelSaved");
-	}
-
-	// Test code to throw and exception and log to error_report.txt
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) 
-	{
-		THROW_ERROR("Testing Error Exception");
-	}
-
-	// Escape to close the game
-	if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
-	{
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
-	}
+	//if (inputManager.CheckKeyTriggered(GLFW_KEY_1)) 
+	//{
+	//	LoadLevel("SampleLevel");
+	//}
+	//
+	//if (inputManager.CheckKeyTriggered(GLFW_KEY_2))
+	//{
+	//	LoadStressTestLevel();
+	//}
+	//
+	//if (inputManager.CheckKeyTriggered(GLFW_KEY_3))
+	//{
+	//	SaveLevel("SampleLevelSaved");
+	//}
+	//
+	//if (inputManager.CheckKeyTriggered(GLFW_KEY_4))
+	//{
+	//	LoadLevel("SampleLevelSaved");
+	//}
+	//
+	//// Test code to throw and exception and log to error_report.txt
+	//if (inputManager.CheckKeyTriggered(GLFW_KEY_P)) 
+	//{
+	//	THROW_ERROR("Testing Error Exception");
+	//}
+	//
+	//// Escape to close the game
+	//if (inputManager.CheckKeyTriggered(GLFW_KEY_ESCAPE))
+	//{
+	//	glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
+	//}
 
 	if (inputManager.CheckKeyTriggered(GLFW_KEY_Q))
 	{
@@ -165,9 +161,6 @@ void Engine::GameEngine::Update()
 
 void Engine::GameEngine::Terminate()
 {
-	// Save Level
-	SaveLevel("SampleLevelSaved");
-
 	// Terminate All Systems
 	systemManager.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 
@@ -179,7 +172,7 @@ void Engine::GameEngine::Terminate()
 	inputManager.Clear();
 }
 
-void Engine::GameEngine::SaveLevel(std::string levelName)
+void Engine::GameEngine::SaveLevel(std::string const& levelName)
 {
 	// Save level
 	serialiseManager.SaveLevel(levelName);
@@ -187,7 +180,7 @@ void Engine::GameEngine::SaveLevel(std::string levelName)
 	std::cout << "Total Object Count: " << gameObjectManager.GetAllActiveGameObjects().size() << std::endl;
 }
 
-void Engine::GameEngine::LoadLevel(std::string levelName)
+void Engine::GameEngine::LoadLevel(std::string const& levelName)
 {
 	// Reset data
 	componentManager.Reset();

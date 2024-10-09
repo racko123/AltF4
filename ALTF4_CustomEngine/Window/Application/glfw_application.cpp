@@ -66,6 +66,9 @@ Window::Config Window::LoadConfig(std::string const& configFilePath)
 
 		// Load max objects memory allocation for engine
 		configFile.maxObjects = jsonEngineSettings.contains("maxObjects") ? jsonEngineSettings["maxObjects"].get<int>() : 3000;
+
+		// Load scene name
+		configFile.scene = jsonEngineSettings.contains("scene") ? jsonEngineSettings["scene"].get<std::string>() : "DefaultLevel";
 	}
 
 	// Check if configuration successfully loaded

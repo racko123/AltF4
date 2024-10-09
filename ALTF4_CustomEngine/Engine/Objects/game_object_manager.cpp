@@ -127,9 +127,19 @@ std::string const& Engine::GameObjectManager::GetObjectName(GameObject gameObjec
 	return gameObjectNames_[gameObject];
 }
 
+void Engine::GameObjectManager::RenameObject(GameObject gameObject, std::string const& name)
+{
+	gameObjectNames_[gameObject] = name;
+}
+
 std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllActiveGameObjects() const
 {
 	return activeGameObjects_;
+}
+
+std::vector<std::pair<std::string, Engine::GameObject>> const& Engine::GameObjectManager::GetPrefabList() const
+{
+	return prefabList_;
 }
 
 bool Engine::GameObjectManager::ResizePool(size_t newSize)

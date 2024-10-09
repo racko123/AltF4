@@ -38,6 +38,7 @@ namespace Window
 		int height;
 
 		// engine settings
+		std::string scene;
 		int fps;
 		int maxObjects;
 	};

@@ -41,6 +41,22 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 //===================//
+//  ImGui
+//===================//
+
+// Provides the ImGui library
+#include <imgui.h>
+
+// GLFW comptibility
+#include <backends/imgui_impl_glfw.h>
+
+// OpenGL compatibility
+#include <backends/imgui_impl_opengl3.h>
+
+// c++ library compatibility
+#include <misc/cpp/imgui_stdlib.h>
+
+//===================//
 //  ASSETS
 //===================//
 

@@ -81,7 +81,7 @@
     <ClCompile Include="Window\Application\glfw_application.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\core.cpp">
+    <ClCompile Include="Engine\core_engine.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Precompiled\Math\colour4d.cpp">
@@ -96,6 +96,15 @@
     <ClCompile Include="Engine\Serialisation\component_serialiser.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Window\ImGui\imgui_helper.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Window\ImGui\imgui_setup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\core_editor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Precompiled\Extensions\error_info.hpp">
@@ -107,7 +116,7 @@
     <ClInclude Include="Precompiled\Patterns\pool.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\core.hpp">
+    <ClInclude Include="Engine\core_engine.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Window\Console\console.hpp">
@@ -192,6 +201,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Serialisation\component_serialiser.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Window\ImGui\imgui_helper.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\core_editor.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\editor_helper.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

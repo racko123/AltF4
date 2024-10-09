@@ -16,3 +16,75 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: Engine::GameEngine::Update
 Line: 83
 ====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 63
+====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 63
+====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 63
+====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 65
+====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 63
+====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 63
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: Attempted to destroy an inactive Object.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::DestroyObject
+Line: 242
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================
+====================================
+Error Message: No available game objects left in the pool.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreateGameObject
+Line: 46
+====================================

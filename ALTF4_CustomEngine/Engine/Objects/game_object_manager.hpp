@@ -67,6 +67,9 @@ namespace Engine
 			// Name of the game object stored in the pool.
 			std::string const& GetObjectName(GameObject gameObject);
 
+			// Rename game object
+			void RenameObject(GameObject gameObject, std::string const& name);
+
 			// Adds a specified component to the game object.
 			template<typename T>
 			T& AddComponent(GameObject gameObject);
@@ -89,6 +92,9 @@ namespace Engine
 
 			// Returns a constant reference to the list of all active game objects.
 			std::vector<GameObject> const& GetAllActiveGameObjects() const;
+
+			// Returns the prefab list
+			std::vector<std::pair<std::string, GameObject>> const& GetPrefabList() const;
 
 			// Resizes the pool of game objects and components to the specified new size.
 			bool ResizePool(size_t newSize);

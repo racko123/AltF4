@@ -1,12 +1,13 @@
 {
-    "WindowSettings": {
-        "name": "Murphy's Dive",
-        "width": 1600,
-        "height": 900
-    },
+  "WindowSettings": {
+    "name": "Murphy's Dive",
+    "width": 1600,
+    "height": 900
+  },
 
-    "EngineSettings": {
-        "fps": 60,
-        "maxObjects": 3000
-    }
+  "EngineSettings": {
+    "scene" : "SampleLevel",
+    "fps": 60,
+    "maxObjects": 3000
+  }
 }

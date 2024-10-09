@@ -62,14 +62,15 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;$(SolutionDir)Extern\imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\imgui;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <PostBuildEvent>
       <Command>xcopy "$(ProjectDir)Assets\*" "$(OutDir)Assets\" /s /r /y /q
@@ -85,15 +86,16 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;$(SolutionDir)Extern\imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
@@ -104,8 +106,9 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Editor\core_editor.cpp" />
     <ClCompile Include="Engine\Components\component_manager.cpp" />
-    <ClCompile Include="Engine\core.cpp" />
+    <ClCompile Include="Engine\core_engine.cpp" />
     <ClCompile Include="Engine\Debug\debug_draw_component.cpp" />
     <ClCompile Include="Engine\Events\event_manager.cpp" />
     <ClCompile Include="Engine\Inputs\input_manager.cpp" />
@@ -131,11 +134,15 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClCompile Include="Precompiled\Math\vector2d.cpp" />
     <ClCompile Include="Window\Application\glfw_application.cpp" />
     <ClCompile Include="Window\Console\console.cpp" />
+    <ClCompile Include="Window\ImGui\imgui_helper.cpp" />
+    <ClCompile Include="Window\ImGui\imgui_setup.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Editor\core_editor.hpp" />
+    <ClInclude Include="Editor\editor_helper.hpp" />
     <ClInclude Include="Engine\Components\component.hpp" />
     <ClInclude Include="Engine\Components\component_manager.hpp" />
-    <ClInclude Include="Engine\core.hpp" />
+    <ClInclude Include="Engine\core_engine.hpp" />
     <ClInclude Include="Engine\Debug\debug_draw_component.hpp" />
     <ClInclude Include="Engine\Events\event_manager.hpp" />
     <ClInclude Include="Engine\Inputs\input_manager.hpp" />
@@ -165,6 +172,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
     <ClInclude Include="Precompiled\Patterns\pool.hpp" />
     <ClInclude Include="Window\Application\glfw_application.hpp" />
     <ClInclude Include="Window\Console\console.hpp" />
+    <ClInclude Include="Window\ImGui\imgui_helper.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

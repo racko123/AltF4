@@ -2,7 +2,7 @@
 |  All content � 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		core.hpp
+\file		core_engine.hpp
 \author		Kok Rui Huang (ruihuang.kok@digipen.edu) %50
 \co-author	Ang Jing Ting (a.jingting@digipen.edu) %50
 
@@ -15,8 +15,15 @@
 //========================================================================================//
 
 // Header Guard
-#ifndef __CORE__ 
-#define __CORE__
+#ifndef __CORE_ENGINE__ 
+#define __CORE_ENGINE__
+
+//===================//
+//	IMGUI API
+//===================//
+
+// Provides a helper class to load ImGui
+#include "../Window/ImGui/imgui_helper.hpp"
 
 //===================//
 //	WINDOWS API
@@ -50,6 +57,9 @@
 // Provides the function to load texture files
 #include "Systems/Graphics/texture_loader.hpp"
 
+// Provides the class to the serialiser manager
+#include "Serialisation/serialise_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -66,17 +76,24 @@
 // Provides the class to the physics system
 #include "Systems/Physics/physics_system.hpp"
 
-#include "Serialisation/serialise_manager.hpp"
-
 //===================//
 //	ENGINE
 //===================//
+
+// forward declaration to allow editor to access private members
+namespace Editor
+{
+	class GameEditor;
+}
 
 namespace Engine
 {
 	class GameEngine
 	{
 		public:
+			// visible to editor
+			friend class Editor::GameEditor;
+
 			// Parameterised constructor for game engine
 			GameEngine(size_t maxObjects = 1024);
 
@@ -90,8 +107,8 @@ namespace Engine
 			void Terminate();
 
 			// Level Loading
-			void SaveLevel(std::string levelName);
-			void LoadLevel(std::string levelName);
+			void SaveLevel(std::string const& levelName);
+			void LoadLevel(std::string const& levelName);
 			// Hard coded level for m1 rubric
 			void LoadStressTestLevel();
 
@@ -107,4 +124,4 @@ namespace Engine
 			SerialiseManager serialiseManager;
 	};
 }
-#endif// __CORE__
+#endif// __CORE_ENGINE__
