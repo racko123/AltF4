@@ -83,6 +83,17 @@ void Editor::GameEditor::DrawGameView()
 			ImGui::EndMenu();
 		}
 
+		if (ImGui::BeginMenu("Others"))
+		{
+			if (ImGui::MenuItem("Close Editor And Run Game"))
+			{
+				gameEngine->LoadLevel(currentScene);
+				SetGameMode(Editor::GameMode::Standalone);
+			}
+
+			ImGui::EndMenu();
+		}
+
 		ImGui::EndMenuBar();
 	}
 
