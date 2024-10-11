@@ -71,9 +71,12 @@ namespace Engine
 			std::string const& GetCurrentSceneName() const { return currentScene; }
 
 			// Set the game state
-			void SetGameState(GameState newGameState) 
+			void SetGameState(GameState newGameState, bool triggerEvent = true) 
 			{ 
-				eventManager_.Trigger<EventType::OnGameStateChange>(static_cast<char>(newGameState));
+				if (triggerEvent)
+				{
+					eventManager_.Trigger<EventType::OnGameStateChange>(static_cast<char>(newGameState));
+				}
 				currentGameState = newGameState; 
 			}
 

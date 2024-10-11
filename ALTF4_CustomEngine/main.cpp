@@ -76,7 +76,7 @@ int main()
 		gameEngine.GetSceneManager().SetScene(configFile.scene);
 		gameEngine.GetSceneManager().LoadScene();
 		gameEngine.GetSceneManager().SetGameState(mode == Window::LaunchMode::Standalone ? 
-			Engine::GameState::Playing : Engine::GameState::Stopped);
+			Engine::GameState::Playing : Engine::GameState::Stopped, false);
 
 		// Initialise imgui interface
 		imguiHelper.Initialise(Window::GLFWApplication::ptrWindow);
