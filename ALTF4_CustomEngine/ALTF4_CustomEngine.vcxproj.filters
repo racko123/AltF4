@@ -242,5 +242,8 @@
     <ClInclude Include="Engine\Systems\Logic\behaviour.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Systems\Logic\enemy_behaviour.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -16,6 +16,7 @@
 
 // Main header
 #include "logic_system.hpp"
+#include "enemy_behaviour.hpp"
 
 //===================//
 //  DEFINITION
@@ -25,6 +26,7 @@ void Engine::LogicSystem::Initialise()
 {
 	COMPONENT_MANAGER.RegisterComponent<LogicComponent>("LogicComponent");
 	RegisterBehaviour<PlayerBehaviour>("Player");
+	RegisterBehaviour<EnemyBehaviour>("Enemy");
 
 	// Trigger Start() for all logic components when game starts
 	EventCallbackIdentifier onGameStateChange = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)

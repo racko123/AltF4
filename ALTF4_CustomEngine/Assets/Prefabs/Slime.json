@@ -1,25 +1,40 @@
 {
     "Name": "Slime",
-
+    "PhysicsComponent": {
+        "FrictionFactor": 0.75,
+        "IsUsingExternalForces": true,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
     "TransformComponent": {
-        "Position": [ 100, 100 ],
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            100.0,
+            100.0
+        ],
         "Rotation": 0.0,
-        "Scale": [ 75.0, 75.0 ],
+        "Scale": [
+            75.0,
+            75.0
+        ],
         "Tag": 0
     },
-
     "TextureComponent": {
         "ModelReference": "Slime",
         "ShaderReference": "texture"
     },
-
-    "PhysicsComponent": {
-        "FrictionFactor": 0.75,
-        "IsUsingExternalForces": true,
-        "Mass": 1.0
-    },
-
     "CollisionComponent": {
         "CollisionType": 2
+    },
+    "LogicComponent": {
+        "Behaviour": "Enemy"
     }
 }

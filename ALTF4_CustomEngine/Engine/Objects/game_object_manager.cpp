@@ -163,6 +163,19 @@ void Engine::GameObjectManager::RenameObject(GameObject gameObject, std::string 
 	gameObjectNames_[gameObject] = name;
 }
 
+Engine::GameObject Engine::GameObjectManager::FindGameObjectByName(std::string const& name)
+{
+	for (size_t x{}; x < activeGameObjects_.size(); ++x)
+	{
+		if (gameObjectNames_[activeGameObjects_[x]] == name)
+		{
+			return activeGameObjects_[x];
+		}
+	}
+
+	THROW_ERROR("Failed to find game object with the name: " + name);
+}
+
 std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllActiveGameObjects() const
 {
 	return activeGameObjects_;

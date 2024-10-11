@@ -648,7 +648,7 @@ void Editor::GameEditor::DrawInspector()
 
 					int currentLogicIndex = -1;
 
-					char const* logicReferences[] = { "Player" };
+					char const* logicReferences[] = { "Player", "Enemy" };
 					for (int x = 0; x < IM_ARRAYSIZE(logicReferences); ++x)
 					{
 						if (logicReferences[x] == logic.behaviour)

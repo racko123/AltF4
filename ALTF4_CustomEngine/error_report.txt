@@ -136,3 +136,15 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: Engine::SerialiseManager::SavePrefab
 Line: 39
 ====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 189
+====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 189
+====================================

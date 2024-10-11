@@ -100,6 +100,9 @@ namespace Engine
 			template<typename T>
 			void CopyComponent(GameObject destination, GameObject source);
 
+			// Get the first object in the memory with the name
+			GameObject FindGameObjectByName(std::string const& name);
+
 			// Returns a constant reference to the list of all active game objects.
 			std::vector<GameObject> const& GetAllActiveGameObjects() const;
 
