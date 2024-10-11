@@ -228,6 +228,22 @@ void Editor::GameEditor::DrawSceneHierachy()
 		gameEngine_.GetSceneManager().SetCurrentSceneName(stringName);
 	}
 
+	if (ImGui::Button("Save Level"))
+	{
+		gameEngine_.GetSceneManager().SaveScene();
+	}
+
+	if (ImGui::Button("Load Level"))
+	{
+		Engine::GameEngine* enginePtr = &gameEngine_;
+		fileFinder_.UseFileFinder("Choose Level To Load", "Assets/Levels", ".json",
+			[enginePtr](std::string const& fileName)
+			{
+				enginePtr->GetSceneManager().SetScene(fileName);
+				enginePtr->GetSceneManager().LoadScene();
+			});
+	}
+
 	ImGui::Separator();
 
 	// Menu Bar
@@ -733,28 +749,6 @@ void Editor::GameEditor::DrawSceneView()
 				{
 					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
 				}
-			}
-
-			ImGui::EndMenu();
-		}
-
-		// Level Serialisation
-		if (ImGui::BeginMenu("Level"))
-		{
-			if (ImGui::MenuItem("Save Level"))
-			{
-				gameEngine_.GetSceneManager().SaveScene();
-			}
-
-			if (ImGui::MenuItem("Load Level"))
-			{
-				Engine::GameEngine* enginePtr = &gameEngine_;
-				fileFinder_.UseFileFinder("Choose Level To Load", "Assets/Levels", ".json",
-					[enginePtr](std::string const& fileName)
-					{
-						enginePtr->GetSceneManager().SetScene(fileName);
-						enginePtr->GetSceneManager().LoadScene();
-					});
 			}
 
 			ImGui::EndMenu();
