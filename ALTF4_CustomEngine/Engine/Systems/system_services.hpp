@@ -34,15 +34,25 @@
 #include "../Events/event_manager.hpp"
 #include "../Inputs/input_manager.hpp"
 
+// Includes for component referencing
+#include "Physics/physics_component.hpp"
+#include "Transform/transform_component.hpp"
+#include "Graphics/texture_component.hpp"
+#include "Graphics/color_component.hpp"
+#include "Collision/collision_component.hpp"
+#include "Logic/logic_component.hpp"
+#include "../Scenes/scene_manager.hpp"
+
 //===================//
 //  DEFINES
 //===================//
 
 // Preprocessor for easier accessing
 #define GAME_OBJECT_MANAGER services_.GetGameObjectManager()
-#define EVENT_MANAGER       services_GetEventManager()
+#define EVENT_MANAGER       services_.GetEventManager()
 #define COMPONENT_MANAGER   services_.GetComponentManager()
 #define INPUT_MANAGER       services_.GetInputManager()
+#define SCENE_MANAGER       services_.GetSceneManager()
 
 #define DELTA_TIME          services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -61,11 +71,13 @@ namespace Engine
             SystemServices(GameObjectManager& gameObjectManager,
                 ComponentManager& componentManager,
                 EventManager& eventManager,
-                InputManager& inputManager)
+                InputManager& inputManager,
+                SceneManager& sceneManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
-                inputManager_(inputManager)
+                inputManager_(inputManager),
+                sceneManager_(sceneManager)
             {
             
             }
@@ -82,6 +94,9 @@ namespace Engine
             // Getter for InputManager
             InputManager& GetInputManager() { return inputManager_; }
 
+            // Getter for SceneManager
+            SceneManager& GetSceneManager() { return sceneManager_; }
+
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
 
@@ -91,6 +106,7 @@ namespace Engine
             ComponentManager& componentManager_;
             EventManager& eventManager_;
             InputManager& inputManager_;
+            SceneManager& sceneManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

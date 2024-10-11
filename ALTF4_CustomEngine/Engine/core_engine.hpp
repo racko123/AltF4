@@ -76,6 +76,9 @@
 // Provides the class to the physics system
 #include "Systems/Physics/physics_system.hpp"
 
+// Provides the class to the logic system
+#include "Systems/Logic/logic_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//

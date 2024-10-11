@@ -70,6 +70,9 @@ namespace Engine
             template<typename T, typename U, typename Function>
             void UpdateComponents(Function&& function);
 
+            // Get the name of component from its type index
+            std::string const& GetComponentName(std::type_index typeIndex) const;
+
             // Get all the names of components registered in the system.
             std::vector<std::string> const& GetComponentTypeNames();
 

@@ -24,6 +24,8 @@
 #include "../Systems/Graphics/color_component.hpp"
 #include "../Systems/Graphics/texture_component.hpp"
 #include "../Systems/Physics/physics_component.hpp"
+#include "../Systems/Logic/logic_component.hpp"
+#include "../Systems/Transform/transform_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -63,6 +65,12 @@ namespace Engine
 
 		// Deserialiser for ColorComponent
 		static void Deserialise(ColorComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for LogicComponent
+		static void Serialise(LogicComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for LogicComponent
+		static void Deserialise(LogicComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Get data from the json file by key. If key is missing, default value is used.
 		template<typename T>

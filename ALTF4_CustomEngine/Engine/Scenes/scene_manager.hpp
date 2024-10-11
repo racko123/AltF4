@@ -24,6 +24,9 @@
 // Reference to the serialiser
 #include "../Serialisation/serialise_manager.hpp"
 
+// Reference to GLFW Application
+#include "../../Window/Application/glfw_application.hpp"
+
 //===================//
 //	DECLARATIONS
 //===================//
@@ -41,9 +44,10 @@ namespace Engine
 	{
 		public:
 			// Parameterised constructor to handle dependencies
-			SceneManager(GameObjectManager& gameObjectManager, SerialiseManager& serialiseManager)
+			SceneManager(GameObjectManager& gameObjectManager, SerialiseManager& serialiseManager, EventManager& eventManager)
 				: previousScene(), currentScene(), currentGameState(GameState::Stopped),
-				gameObjectManager_(gameObjectManager), serialiseManager_(serialiseManager) {}
+				gameObjectManager_(gameObjectManager), serialiseManager_(serialiseManager),
+				eventManager_(eventManager) {}
 
 			// Set the scene to load
 			void SetScene(std::string scene);
@@ -67,7 +71,11 @@ namespace Engine
 			std::string const& GetCurrentSceneName() const { return currentScene; }
 
 			// Set the game state
-			void SetGameState(GameState newGameState) { currentGameState = newGameState; }
+			void SetGameState(GameState newGameState) 
+			{ 
+				eventManager_.Trigger<EventType::OnGameStateChange>(static_cast<char>(newGameState));
+				currentGameState = newGameState; 
+			}
 
 			// Return the current game state
 			GameState GetCurrentGameState() const { return currentGameState; }
@@ -80,6 +88,7 @@ namespace Engine
 
 			GameObjectManager& gameObjectManager_;
 			SerialiseManager& serialiseManager_;
+			EventManager& eventManager_;
 	};
 }
 #endif // end of __SCENE_MANAGER__

@@ -5,7 +5,7 @@
 \file		system.hpp
 \author		Kok Rui Huang (ruihuang.kok@digipen.edu)
 \brief		This file contains the declarations for a System base class that implements a
-			common interface for all systems in the engine
+			common interface for all systems in the engine.
 \log		11/09/24 - Created file
 */
 //========================================================================================//

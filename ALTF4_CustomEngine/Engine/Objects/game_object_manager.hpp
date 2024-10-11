@@ -24,6 +24,9 @@
 // Reference to the component manager
 #include "../Components/component_manager.hpp"
 
+// Reference to the event manager
+#include "../Events/event_manager.hpp"
+
 //===================//
 //  DECLARATIONS
 //===================//
@@ -39,7 +42,8 @@ namespace Engine
 		public:
 			// Parameterised constructor for GameObjectManager with default pool sizes and
 			// reference to the component manager.
-			GameObjectManager(ComponentManager& componentManager, size_t defaultSize = 1024);
+			GameObjectManager(ComponentManager& componentManager, EventManager& eventManager, 
+				size_t defaultSize = 1024);
 
 			// Creates and returns a new game object identifier.
 			GameObject CreateGameObject();
@@ -123,7 +127,9 @@ namespace Engine
 			// Stores the list of prefabs
 			std::vector<std::pair<std::string, GameObject>> prefabList_;
 			// Reference to the component manager
-			ComponentManager& componentManager_;			
+			ComponentManager& componentManager_;	
+			// Reference to the event manager
+			EventManager& eventManager_;
 	};
 }
 
@@ -138,6 +144,8 @@ T& Engine::GameObjectManager::AddComponent(GameObject gameObject)
 
 	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
 	pool.CreateObjectAtIndex(gameObject);
+	eventManager_.Trigger<EventType::OnAddComponent>(
+		std::make_pair(componentManager_.GetComponentName(std::type_index(typeid(T))), gameObject));
 	return pool.GetObjectReference(gameObject);
 }
 
@@ -145,8 +153,9 @@ template<typename T>
 void Engine::GameObjectManager::RemoveComponent(GameObject gameObject)
 {
 	static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
-
 	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
+	eventManager_.Trigger<EventType::OnRemoveComponent>(
+		std::make_pair(componentManager_.GetComponentName(std::type_index(typeid(T))), gameObject));
 	pool.DestroyObject(gameObject);
 }
 

@@ -96,6 +96,16 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<ColorComponent>(prefab), jsonFile["ColorComponent"]);
 		}
 
+		if (jsonFile.contains("LogicComponent"))
+		{
+			if (manager.IsComponentActive<LogicComponent>(prefab) == false)
+			{
+				manager.AddComponent<LogicComponent>(prefab);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(prefab), jsonFile["LogicComponent"]);
+		}
+
 		if (manager.IsPrefabRegistered(gameObjectName) == false)
 		{
 			manager.RegisterPrefab(gameObjectName, prefab);
@@ -248,6 +258,16 @@ namespace Engine
 
 					ComponentSerialiser::Deserialise(manager.GetComponent<ColorComponent>(gameObject), jsonFile["ColorComponent"]);
 				}
+
+				if (jsonFile.contains("LogicComponent"))
+				{
+					if (manager.IsComponentActive<LogicComponent>(gameObject) == false)
+					{
+						manager.AddComponent<LogicComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(gameObject), jsonFile["LogicComponent"]);
+				}
 			}
 		}
 	}
@@ -335,6 +355,10 @@ namespace Engine
 			ComponentSerialiser::Serialise(manager.GetComponent<ColorComponent>(obj), jsonFile["ColorComponent"]);
 		}
 
+		if (manager.IsComponentActive<LogicComponent>(obj))
+		{
+			ComponentSerialiser::Serialise(manager.GetComponent<LogicComponent>(obj), jsonFile["LogicComponent"]);
+		}
 	}
 
 }

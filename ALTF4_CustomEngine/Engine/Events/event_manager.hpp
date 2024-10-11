@@ -39,6 +39,15 @@ namespace Engine
 		OnKeyDown,			// Event triggered on key hold, context = key type (int)
 		OnKeyTrigger,		// Event triggered on key press, context = key type (int)
 
+		// Component Events
+		OnAddComponent,		// Event triggered when a component is added
+							// context = (name of component, object identifier) std::pair<std::string, size_t> 
+		OnRemoveComponent,	// Event triggered when a component is removed 
+							// context = (name of component, object identifier) std::pair<std::string, size_t>
+
+		// Game State Events
+		OnGameStateChange,	// Event trigger when game state is changed, context = game state (char)
+
 		// Other Events
 		UserDefined,		// Custom user defined event, context = event name (string)
 	};
@@ -50,6 +59,10 @@ namespace Engine
 	template<> struct EventTypeTraits<EventType::OnKeyUp> { using ContextType = int; };
 	template<> struct EventTypeTraits<EventType::OnKeyDown> { using ContextType = int; };
 	template<> struct EventTypeTraits<EventType::OnKeyTrigger> { using ContextType = int; };
+
+	// Component Event Type Traits
+	template<> struct EventTypeTraits<EventType::OnAddComponent> { using ContextType = std::pair<std::string, size_t>; };
+	template<> struct EventTypeTraits<EventType::OnRemoveComponent> { using ContextType = std::pair<std::string, size_t>; };
 
 	// User Event Type Traits
 	template<> struct EventTypeTraits<EventType::UserDefined> { using ContextType = std::string; };

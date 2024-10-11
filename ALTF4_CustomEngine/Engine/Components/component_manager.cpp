@@ -78,6 +78,19 @@ void Engine::ComponentManager::ResizePools(size_t newSize)
     componentPoolSize_ = newSize;
 }
 
+std::string const& Engine::ComponentManager::GetComponentName(std::type_index typeIndex) const
+{
+    for (size_t i = 0; i < componentPools_.size(); ++i) 
+    {
+        if (componentPools_[i].first == typeIndex) 
+        {
+            return componentTypeNames_[i];
+        }
+    }
+
+    THROW_ERROR("Component of type " + std::string(typeIndex.name()) + " not registered.");
+}
+
 std::vector<std::string> const& Engine::ComponentManager::GetComponentTypeNames()
 {
     return componentTypeNames_;

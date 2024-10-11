@@ -21,8 +21,9 @@
 //  DEFINITIONS
 //===================//
 
-Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager, size_t defaultSize)
-	: poolMarker_(0), componentManager_(componentManager)
+Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager, 
+	EventManager& eventManager, size_t defaultSize)
+	: poolMarker_(0), componentManager_(componentManager), eventManager_(eventManager)
 {
 	gameObjectPool_.resize(defaultSize, false);
 	gameObjectNames_.resize(defaultSize, "UNASSIGNED");

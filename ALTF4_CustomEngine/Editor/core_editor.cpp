@@ -235,12 +235,11 @@ void Editor::GameEditor::DrawSceneHierachy()
 
 	if (ImGui::Button("Load Level"))
 	{
-		Engine::GameEngine* enginePtr = &gameEngine_;
 		fileFinder_.UseFileFinder("Choose Level To Load", "Assets/Levels", ".json",
-			[enginePtr](std::string const& fileName)
+			[this](std::string const& fileName)
 			{
-				enginePtr->GetSceneManager().SetScene(fileName);
-				enginePtr->GetSceneManager().LoadScene();
+				gameEngine_.GetSceneManager().SetScene(fileName);
+				gameEngine_.GetSceneManager().LoadScene();
 			});
 	}
 
@@ -632,6 +631,45 @@ void Editor::GameEditor::DrawInspector()
 					}
 				}
 			}
+			else if (component == "LogicComponent")
+			{
+				if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::LogicComponent& logic =
+						gameEngine_.GetGameObjectManager().GetComponent<Engine::LogicComponent>(selectedIdentifier_);
+
+					// Logic
+					ImGui::Text("Logic:");
+
+					int currentLogicIndex = -1;
+
+					char const* logicReferences[] = { "Player" };
+					for (int x = 0; x < IM_ARRAYSIZE(logicReferences); ++x)
+					{
+						if (logicReferences[x] == logic.behaviour)
+						{
+							currentLogicIndex = x;
+							break;
+						}
+					}
+					if (ImGui::Combo("##Logic", &currentLogicIndex,
+						logicReferences, IM_ARRAYSIZE(logicReferences)))
+					{
+						logic.behaviour = logicReferences[currentLogicIndex];
+					}
+
+					// Remove Component
+					if (ImGui::Button("Remove Logic"))
+					{
+						gameEngine_.GetGameObjectManager().RemoveComponent<Engine::LogicComponent>(selectedIdentifier_);
+					}
+				}
+			}
 		}
 
 		if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) && 
@@ -695,6 +733,16 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::MenuItem("Add Color"))
 				{
 					gameEngine_.GetGameObjectManager().AddComponent<Engine::ColorComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Logic Component
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Logic"))
+				{
+					gameEngine_.GetGameObjectManager().AddComponent<Engine::LogicComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}

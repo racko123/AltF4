@@ -24,11 +24,11 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 	: maxObjects_(maxObjects),
 	eventManager_(),
 	componentManager_(maxObjects),
-	gameObjectManager_(componentManager_, maxObjects),
+	gameObjectManager_(componentManager_, eventManager_, maxObjects),
 	inputManager_(),
 	serialiseManager_(gameObjectManager_),
-	sceneManager_(gameObjectManager_, serialiseManager_),
-	services_(gameObjectManager_, componentManager_, eventManager_, inputManager_),
+	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
+	services_(gameObjectManager_, componentManager_, eventManager_, inputManager_, sceneManager_),
 	systemManager_(services_)
 {
 
@@ -40,6 +40,7 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager_.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
 	systemManager_.RegisterSystem<Engine::CollisionSystem>("CollisionSystem");
+	systemManager_.RegisterSystem<Engine::LogicSystem>("LogicSystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
@@ -53,77 +54,6 @@ void Engine::GameEngine::Update()
 {
 	// Update Inputs
 	inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
-
-	// Escape to close the game
-	if (inputManager_.CheckKeyTriggered(GLFW_KEY_ESCAPE))
-	{
-		glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, GLFW_TRUE);
-	}
-
-	ObjectPool<PhysicsComponent>& physicsPool = componentManager_.GetComponentPool<PhysicsComponent>();
-	ObjectPool<TransformComponent>& transformPool = componentManager_.GetComponentPool<TransformComponent>();
-	for (size_t index : physicsPool.GetAllActiveObjectIndexes())
-	{
-		if (gameObjectManager_.GetObjectName(index) != "Player")
-		{
-			continue;
-		}
-		PhysicsComponent& playerPhysics = physicsPool.GetObjectReference(index);
-		TransformComponent& playerTransform = transformPool.GetObjectReference(index);
-
-		playerPhysics.velocity.SetZero();
-		float transformSpeed = 50.f;
-
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_W))
-		{
-			playerPhysics.velocity.y -= 100;
-		}
-
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_S))
-		{
-			playerPhysics.velocity.y += 100;
-		}
-
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_A))
-		{
-			playerPhysics.velocity.x -= 100;
-		}
-
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_D))
-		{
-			playerPhysics.velocity.x += 100;
-		}
-
-		// scale Y value up
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_UP))
-		{
-			playerTransform.scale.y += transformSpeed * DELTA_TIME_EXPLICIT;
-		}
-
-		// scale Y value down
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_DOWN))
-		{
-			playerTransform.scale.y -= transformSpeed * DELTA_TIME_EXPLICIT;
-		}
-
-		// scale Y value up
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_RIGHT))
-		{
-			playerTransform.scale.x += transformSpeed * DELTA_TIME_EXPLICIT;
-		}
-
-		// scale Y value down
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_LEFT))
-		{
-			playerTransform.scale.x -= transformSpeed * DELTA_TIME_EXPLICIT;
-		}
-
-		// updates the object's rotation (rotates clockwise)
-		if (inputManager_.CheckKeyHeld(GLFW_KEY_R))
-		{
-			playerTransform.rotation -= transformSpeed * DELTA_TIME_EXPLICIT;
-		}
-	}
 
 	// Update All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);

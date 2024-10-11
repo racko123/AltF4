@@ -125,4 +125,15 @@ namespace Engine
 		component.color_.a = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.color_.a);
 	}
 
+	// Serialises the data in LogicComponent
+	void ComponentSerialiser::Serialise(LogicComponent const& component, nlohmann::ordered_json& jsonFile) 
+	{
+		jsonFile["Behaviour"] = component.behaviour;
+	}
+
+	// Deserialises the data in LogicComponent
+	void ComponentSerialiser::Deserialise(LogicComponent& component, nlohmann::ordered_json const& jsonFile) 
+	{
+		component.behaviour = GetData<std::string>(jsonFile, "Behaviour", component.behaviour);
+	}
 }
