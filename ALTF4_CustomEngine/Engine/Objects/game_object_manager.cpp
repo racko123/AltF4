@@ -109,6 +109,24 @@ void Engine::GameObjectManager::RegisterPrefab(std::string const& name, GameObje
 	prefabList_.push_back(std::make_pair(name, gameObject));
 }
 
+void Engine::GameObjectManager::DeletePrefab(GameObject source)
+{
+	for (size_t x = 0; x < prefabList_.size(); ++x)
+	{
+		auto& prefab = prefabList_[x];
+
+		if (prefab.second == source)
+		{
+			DestroyGameObject(prefab.second);
+			gameObjectNames_[prefabList_[x].second] = "";
+			prefabList_.erase(prefabList_.begin() + x);		
+			return;
+		}
+	}
+
+	THROW_ERROR("Attempted to delete a prefab that is not registered.");
+}
+
 bool Engine::GameObjectManager::IsPrefabRegistered(std::string const& name)
 {
 	for (size_t x = 0; x < prefabList_.size(); ++x)
@@ -125,6 +143,18 @@ bool Engine::GameObjectManager::IsPrefabRegistered(std::string const& name)
 std::string const& Engine::GameObjectManager::GetObjectName(GameObject gameObject)
 {
 	return gameObjectNames_[gameObject];
+}
+
+void Engine::GameObjectManager::RenamePrefab(GameObject gameObject, std::string const& name)
+{
+	for (size_t x = 0; x < prefabList_.size(); ++x)
+	{
+		if (prefabList_[x].second == gameObject)
+		{
+			prefabList_[x].first = name;
+			gameObjectNames_[gameObject] = name;
+		}
+	}
 }
 
 void Engine::GameObjectManager::RenameObject(GameObject gameObject, std::string const& name)
@@ -170,6 +200,9 @@ void Engine::GameObjectManager::Reset()
 	}
 
 	prefabList_.clear();
+	
+	// Reset components
+	componentManager_.Reset();
 }
 
 void Engine::GameObjectManager::Clear()

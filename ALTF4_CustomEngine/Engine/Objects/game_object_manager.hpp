@@ -61,11 +61,17 @@ namespace Engine
 			// registered will be discarded. This may lead to unexpected results.
 			void RegisterPrefab(std::string const& name, GameObject gameObject);
 
+			// Delete prefab from registry. Note that this does not delete the prefab file
+			void DeletePrefab(GameObject source);
+
 			// Returns true if prefab with that name is registered in the game object manager.
 			bool IsPrefabRegistered(std::string const& name);
 
 			// Name of the game object stored in the pool.
 			std::string const& GetObjectName(GameObject gameObject);
+
+			// Rename prefab
+			void RenamePrefab(GameObject gameObject, std::string const& name);
 
 			// Rename game object
 			void RenameObject(GameObject gameObject, std::string const& name);

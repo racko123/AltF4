@@ -25,6 +25,9 @@
 // Reference application data
 #include "../../Window/Application/glfw_application.hpp"
 
+// Reference console
+#include "../../Window/Console/console.hpp"
+
 // Includes for service managers
 #include "../Components/component_manager.hpp"
 #include "../Objects/game_object_manager.hpp"

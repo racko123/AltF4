@@ -18,6 +18,8 @@
 
 // Main header
 #include "physics_system.hpp"
+
+// For debugging
 #include "../../Debug/debug_draw_component.hpp"
 
 //===================//
@@ -54,11 +56,9 @@ namespace Engine
 				//update physics based on the current state
 				UpdatePhysicsComponent(physicsComponent, transformComponent);
 
-				//perform debug draw if the physics component's velocity is not zero
-				if (physicsComponent.velocity.IsZero() == false)
-					//draw a line indicating the movement direction using the current position and velocity
-					DEBUG_DRAW_LINE(PresetColour::COLOUR_RED, index, transformComponent.position,
-						transformComponent.position + physicsComponent.velocity, 10.0f);
+				//draw a line indicating the movement direction using the current position and velocity
+				DEBUG_DRAW_LINE(DebugDrawType::DebugDrawVelocity, PresetColour::COLOUR_RED, index, transformComponent.position,
+					transformComponent.position + physicsComponent.velocity, 10.0f);
 			}
 		}
 	}

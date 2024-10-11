@@ -29,6 +29,12 @@
 
 namespace Engine
 {
+	enum class DebugDrawType : char
+	{
+		DebugDrawNone,
+		DebugDrawCollider,
+		DebugDrawVelocity
+	};
 
 	// Preprocessor macro for initializing the DebugDrawComponent
 #define DEBUG_DRAW(index) \
@@ -38,28 +44,32 @@ namespace Engine
     DebugDrawComponent& debugDraw = GAME_OBJECT_MANAGER.GetComponent<DebugDrawComponent>(index)
 
 	// Preprocessor macro for drawing a line using DebugDrawComponent
-#define DEBUG_DRAW_LINE(presetColour, index, startPos, endPos, lineWidth) \
+#define DEBUG_DRAW_LINE(type, presetColour, index, startPos, endPos, lineWidth) \
+	if (type == DebugDrawComponent::currentDebugDraw) \
 	{ \
 		DEBUG_DRAW(index); \
 		debugDraw.DebugDrawLine(presetColour, startPos, endPos, lineWidth); \
 	}
 
 	// Preprocessor macro for drawing a circle using DebugDrawComponent
-#define DEBUG_DRAW_CIRCLE(presetColour, index, pos, radius, lineWidth) \
+#define DEBUG_DRAW_CIRCLE(type, presetColour, index, pos, radius, lineWidth) \
+	if (type == DebugDrawComponent::currentDebugDraw) \
 	{ \
 		DEBUG_DRAW(index); \
 		debugDraw.DebugDrawCircle(presetColour, pos, radius); \
 	}
 
 	// Preprocessor macro for drawing a dot using DebugDrawComponent
-#define DEBUG_DRAW_DOT(presetColour, index, pos, dotScale) \
+#define DEBUG_DRAW_DOT(type, presetColour, index, pos, dotScale) \
+	if (type == DebugDrawComponent::currentDebugDraw) \
 	{ \
 		DEBUG_DRAW(index); \
 		debugDraw.DebugDrawDot(presetColour, pos, dotScale); \
 	}
 
 	// Preprocessor macro for drawing a square using DebugDrawComponent
-#define DEBUG_DRAW_SQUARE(presetColour, index, pos, size) \
+#define DEBUG_DRAW_SQUARE(type, presetColour, index, pos, size) \
+	if (type == DebugDrawComponent::currentDebugDraw) \
 	{ \
 		DEBUG_DRAW(index); \
 		debugDraw.DebugDrawSquare(presetColour, pos, size); \
@@ -121,6 +131,9 @@ namespace Engine
 
 		// Rotation of the component in degrees
 		float rotation{};
+
+		// Check if the graphics system should debug draw specific types
+		static DebugDrawType currentDebugDraw;
 	};
 }
 

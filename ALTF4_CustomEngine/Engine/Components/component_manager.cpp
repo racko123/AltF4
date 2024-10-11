@@ -23,7 +23,7 @@
 //===================//
 
 Engine::ComponentManager::ComponentManager(size_t defaultSize)
-    : componentPoolSize_(defaultSize), componentPools_()
+    : totalAllocation(0), componentPoolSize_(defaultSize), componentPools_()
 {
 
 }
@@ -70,10 +70,12 @@ void Engine::ComponentManager::RemoveAllComponentsAtIndex(size_t index)
 
 void Engine::ComponentManager::ResizePools(size_t newSize)
 {
+    totalAllocation *= newSize / componentPoolSize_;
     for (std::pair<std::type_index, std::unique_ptr<Pool>>& componentPool : componentPools_)
     {
         componentPool.second->ResizePool(newSize);
     }
+    componentPoolSize_ = newSize;
 }
 
 std::vector<std::string> const& Engine::ComponentManager::GetComponentTypeNames()
@@ -101,6 +103,12 @@ void Engine::ComponentManager::Clear()
         componentPool.second.reset();
     }
 
+    totalAllocation = 0;
     componentPools_.clear();
     componentTypeNames_.clear();
+}
+
+size_t Engine::ComponentManager::GetTotalAllocation()
+{
+    return totalAllocation;
 }

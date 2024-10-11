@@ -107,10 +107,9 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Editor\core_editor.cpp" />
-    <ClCompile Include="Editor\editor_draw_asset_view.cpp" />
-    <ClCompile Include="Editor\editor_draw_console.cpp" />
-    <ClCompile Include="Editor\editor_draw_game_view.cpp" />
-    <ClCompile Include="Editor\editor_draw_inspector.cpp" />
+    <ClCompile Include="Editor\editor_file_finder.cpp" />
+    <ClCompile Include="Editor\game_view_buffer.cpp" />
+    <ClCompile Include="Engine\Scenes\scene_manager.cpp" />
     <ClCompile Include="Engine\Components\component_manager.cpp" />
     <ClCompile Include="Engine\core_engine.cpp" />
     <ClCompile Include="Engine\Debug\debug_draw_component.cpp" />
@@ -143,7 +142,9 @@ xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor\core_editor.hpp" />
-    <ClInclude Include="Editor\editor_helper.hpp" />
+    <ClInclude Include="Editor\editor_file_finder.hpp" />
+    <ClInclude Include="Editor\game_view_buffer.hpp" />
+    <ClInclude Include="Engine\Scenes\scene_manager.hpp" />
     <ClInclude Include="Engine\Components\component.hpp" />
     <ClInclude Include="Engine\Components\component_manager.hpp" />
     <ClInclude Include="Engine\core_engine.hpp" />

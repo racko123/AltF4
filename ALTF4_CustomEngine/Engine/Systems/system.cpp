@@ -44,7 +44,7 @@ void Engine::System::ReceiveSystemMessage(SystemMessageIdentifier messageId)
 			break;
 
 		case SystemMessageIdentifier::PrintName:
-			std::cout << GetName() << std::endl;
+			Window::Console::Log("System: " + GetName());
 			break;
 	}
 }

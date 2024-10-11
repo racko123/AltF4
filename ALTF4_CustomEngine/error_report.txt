@@ -88,3 +88,51 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_obj
 Function: Engine::GameObjectManager::CreateGameObject
 Line: 46
 ====================================
+====================================
+Error Message: [json.exception.parse_error.101] parse error at line 3, column 1: syntax error while parsing value - unexpected '}'; expected '[', '{', or a literal
+====================================
+====================================
+Error Message: file_size: The system cannot find the file specified.: "Assets\Levels\SampleLevelSaved.json"
+====================================
+====================================
+Error Message: file_size: The system cannot find the file specified.: "Assets\Levels\DefaultLevel.json"
+====================================
+====================================
+Error Message: Unable to open Intput File
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::LoadLevel
+Line: 63
+====================================
+====================================
+Error Message: Unable to open Input File
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::RefreshPrefab
+Line: 110
+====================================
+====================================
+Error Message: Attempted to make a prefab of an inactive object.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::RegisterPrefab
+Line: 92
+====================================
+====================================
+Error Message: Attempted to delete a prefab that is not registered.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::DeletePrefab
+Line: 126
+====================================
+====================================
+Error Message: rename: The system cannot find the file specified.: "Assets/Prefabs/Testt.json", "Assets/Prefabs/Testt.json"
+====================================
+====================================
+Error Message: Unable to open Output File
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::SavePrefab
+Line: 39
+====================================
+====================================
+Error Message: Unable to open Output File
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\serialise_manager.cpp
+Function: Engine::SerialiseManager::SavePrefab
+Line: 39
+====================================

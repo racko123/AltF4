@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content � 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		core_engine.hpp
@@ -60,6 +60,9 @@
 // Provides the class to the serialiser manager
 #include "Serialisation/serialise_manager.hpp"
 
+// Provides the class to the scene manager
+#include "Scenes/scene_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -91,9 +94,6 @@ namespace Engine
 	class GameEngine
 	{
 		public:
-			// visible to editor
-			friend class Editor::GameEditor;
-
 			// Parameterised constructor for game engine
 			GameEngine(size_t maxObjects = 1024);
 
@@ -106,22 +106,29 @@ namespace Engine
 			// Terminate managers and systems
 			void Terminate();
 
-			// Level Loading
-			void SaveLevel(std::string const& levelName);
-			void LoadLevel(std::string const& levelName);
-			// Hard coded level for m1 rubric
-			void LoadStressTestLevel();
+			// Getters for managers
+			EventManager& GetEventManager() { return eventManager_; }
+			ComponentManager& GetComponentManager() { return componentManager_; }
+			GameObjectManager& GetGameObjectManager() { return gameObjectManager_; }
+			InputManager& GetInputManager() { return inputManager_; }
+			SystemServices& GetServices() { return services_; }
+			SystemManager& GetSystemManager() { return systemManager_; }
+			SerialiseManager& GetSerialiseManager() { return serialiseManager_; }
+			SceneManager& GetSceneManager() { return sceneManager_; }
 
 		private:
+			// Max objects that can be allocated
 			size_t maxObjects_;
+
 			// Engine managers
-			EventManager eventManager;
-			ComponentManager componentManager;
-			GameObjectManager gameObjectManager;
-			InputManager inputManager;
-			SystemServices services;
-			SystemManager systemManager;
-			SerialiseManager serialiseManager;
+			EventManager eventManager_;
+			ComponentManager componentManager_;
+			GameObjectManager gameObjectManager_;
+			InputManager inputManager_;		
+			SerialiseManager serialiseManager_;
+			SceneManager sceneManager_;
+			SystemServices services_;
+			SystemManager systemManager_;
 	};
 }
 #endif// __CORE_ENGINE__

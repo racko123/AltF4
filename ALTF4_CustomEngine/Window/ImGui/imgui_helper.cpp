@@ -1,4 +1,25 @@
+/*========================================================================================//
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+//========================================================================================*/
+/*!
+\file		imgui_helper.cpp
+\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
+\brief		This file contains definitions of the ImGui Helper class to initialise,
+			update and terminate the ImGui systems.
+\log		11/10/24 - Create file
+*/
+//========================================================================================//
+
+//===================//
+//	HEADERS
+//===================//
+
+// Main header
 #include "imgui_helper.hpp"
+
+//===================//
+//	DEFINITIONS
+//===================//
 
 void Window::ImGuiHelper::Initialise(GLFWwindow* window)
 {

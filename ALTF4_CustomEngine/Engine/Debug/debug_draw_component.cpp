@@ -24,7 +24,7 @@
 
 namespace Engine
 {
-
+	DebugDrawType DebugDrawComponent::currentDebugDraw{ DebugDrawType::DebugDrawNone };
 
 	void DebugDrawComponent::SetColor(float r, float g, float b, float a)
 	{

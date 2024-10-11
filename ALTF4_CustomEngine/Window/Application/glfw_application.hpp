@@ -27,6 +27,12 @@
 
 namespace Window
 {
+	enum class LaunchMode : char
+	{
+		Editor,
+		Standalone
+	};
+
 	struct Config
 	{
 		// success check
@@ -38,6 +44,7 @@ namespace Window
 		int height;
 
 		// engine settings
+		LaunchMode mode;
 		std::string scene;
 		int fps;
 		int maxObjects;

@@ -115,9 +115,6 @@ namespace Engine
 
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
-
-		// Bool to check if the system should debug draw
-		static bool debugDraw;
 	};
 
 }

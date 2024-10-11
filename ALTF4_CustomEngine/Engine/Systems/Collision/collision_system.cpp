@@ -17,7 +17,13 @@
 
 // Main header
 #include "collision_system.hpp"
+
+// For debugging
 #include "../../Debug/debug_draw_component.hpp"
+
+//===================//
+//  DEFINITIONS
+//===================//
 
 namespace Engine
 {
@@ -136,9 +142,7 @@ namespace Engine
             collision.SetColliding(false);
 
             // draw collider
-            if (physicsPool.IsObjectActive(index))
-            if (physicsPool.GetObjectReference(index).velocity.IsZero())
-            DEBUG_DRAW_SQUARE(PresetColour::COLOUR_RED, index, 
+            DEBUG_DRAW_SQUARE(DebugDrawType::DebugDrawCollider, PresetColour::COLOUR_RED, index, 
                 collision.GetPosition(),
                 Vector2D(collision.GetSize().x * collision.GetScale().x, 
                     collision.GetSize().y * collision.GetScale().y));
@@ -167,8 +171,10 @@ namespace Engine
                     collisionPairs.emplace_back(objectA, objectB);
 
                     // Debug drawing for colliding objects
-                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectA, collisionA.GetPosition(), collisionA.GetSize());
-                    DEBUG_DRAW_SQUARE(PresetColour::COLOUR_GREEN, objectB, collisionB.GetPosition(), collisionB.GetSize());
+                    DEBUG_DRAW_SQUARE(DebugDrawType::DebugDrawCollider, PresetColour::COLOUR_GREEN, objectA, 
+                        collisionA.GetPosition(), collisionA.GetSize());
+                    DEBUG_DRAW_SQUARE(DebugDrawType::DebugDrawCollider, PresetColour::COLOUR_GREEN, objectB, 
+                        collisionB.GetPosition(), collisionB.GetSize());
                 }
             }
         }

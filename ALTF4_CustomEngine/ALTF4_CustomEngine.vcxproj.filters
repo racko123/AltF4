@@ -105,16 +105,13 @@
     <ClCompile Include="Editor\core_editor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Editor\editor_draw_game_view.cpp">
+    <ClCompile Include="Editor\game_view_buffer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Editor\editor_draw_inspector.cpp">
+    <ClCompile Include="Engine\Scenes\scene_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Editor\editor_draw_asset_view.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Editor\editor_draw_console.cpp">
+    <ClCompile Include="Editor\editor_file_finder.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -221,7 +218,13 @@
     <ClInclude Include="Editor\core_editor.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Editor\editor_helper.hpp">
+    <ClInclude Include="Editor\game_view_buffer.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Scenes\scene_manager.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\editor_file_finder.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

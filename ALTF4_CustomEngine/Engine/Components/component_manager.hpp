@@ -82,7 +82,13 @@ namespace Engine
             // Clears all registered components.
             void Clear();
 
+            // Returns the total size of component pools allocated
+            size_t GetTotalAllocation();
+
         protected:
+            // Total allocations
+            size_t totalAllocation;
+
             // The size of the component pools.
             size_t componentPoolSize_;
 
@@ -115,6 +121,7 @@ void Engine::ComponentManager::RegisterComponent(std::string const& componentNam
     componentTypeNames_.push_back(componentName);
     componentPools_.emplace_back(typeIndex, 
         std::make_unique<ObjectPool<T>>(componentName, componentPoolSize_));
+    totalAllocation += sizeof(T) * componentPoolSize_;
 }
 
 template<typename T>

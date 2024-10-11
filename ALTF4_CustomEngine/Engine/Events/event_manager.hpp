@@ -32,7 +32,7 @@ namespace Engine
 	enum class EventType : char
 	{
 		// Debug Events
-		SetDebugDraw,		// Toggle debug draw, context = None
+		SetDebugDraw,		// Toggle debug draw, context = DebugDrawType (char)
 
 		// Input Events
 		OnKeyUp,			// Event triggered on key release, context = key type (int)

@@ -50,6 +50,9 @@ namespace Window
 			// Log message and print to std::cout
 			static void Log(std::string const& message);
 
+			// Clear console logs
+			static void ClearLogs();
+
 			// Get console logs
 			static std::vector<std::string> const& GetLogs();
 

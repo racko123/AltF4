@@ -39,14 +39,32 @@ namespace Engine
 			// Initialises the reference to game object manager
 			SerialiseManager(GameObjectManager& gameObjectManager);
 
+			// Save prefab
+			void SavePrefab(size_t prefab);
+
+			// Load prefab from file
+			void LoadPrefab(size_t prefab, nlohmann::ordered_json& jsonFile);
+
+			// Refresh prefab and reset data to its original values
+			void RefreshPrefab(size_t prefab);
+
+			// Delete prefab and file
+			void DeletePrefab(size_t prefab);
+
+			// Delete prefab file
+			void DeletePrefabFile(std::string const& prefabName);
+
 			// Saves the active objects in the Level into the json file
 			void SaveLevel(std::string const& levelName);
 
 			// Loads the active objects from the json file
 			void LoadLevel(std::string const& levelName);
 
-			// Loads all recorded Prefabs from the json file
+			// Loads all recorded Prefabs from their json file
 			void LoadAllPrefabs();
+
+			// Refresh all recorded Prefabs
+			void RefreshAllPrefabs();
 
 			// Serialises the game object given and its active components to json file format
 			void GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile);

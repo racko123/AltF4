@@ -103,7 +103,7 @@ void Window::Console::PrintFps()
 
 		//Reset lastTime to current time and print fps
 		lastTime = currentTime;
-		std::cout << "FPS: " << framesPerSecond << std::endl;
+		Window::Console::Log("FPS: " + std::to_string(framesPerSecond));
 		framesPerSecond = 0;
 	}
 
@@ -113,6 +113,11 @@ void Window::Console::Log(std::string const& message)
 {
 	consoleLogs_.push_back(message);
 	std::cout << message << std::endl;
+}
+
+void Window::Console::ClearLogs()
+{
+	consoleLogs_.clear();
 }
 
 std::vector<std::string> const& Window::Console::GetLogs()

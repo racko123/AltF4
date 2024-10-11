@@ -25,7 +25,6 @@ namespace Engine
 {
 	std::unordered_map<std::string, Engine::GraphicsSystem::Model> Engine::GraphicsSystem::models_;
 	std::unordered_map<std::string, Engine::Shader> Engine::GraphicsSystem::shaderProgramContainer_;
-	bool Engine::GraphicsSystem::debugDraw{ false };
 }
 
 namespace Engine 
@@ -54,7 +53,7 @@ namespace Engine
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 		COMPONENT_MANAGER.UpdateComponents<Engine::TextureComponent, Engine::TransformComponent>(UpdateTextureComponent);
 		COMPONENT_MANAGER.UpdateComponents<Engine::ColorComponent, Engine::TransformComponent>(UpdateColorComponent);
-		if (debugDraw)
+		if (DebugDrawComponent::currentDebugDraw != DebugDrawType::DebugDrawNone)
 		{
 			COMPONENT_MANAGER.UpdateComponents<Engine::DebugDrawComponent>(UpdateDebugDrawComponent);
 		}
@@ -431,7 +430,7 @@ namespace Engine
 		static GLint modelTextureUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
 		if (modelTextureUniformLocation < 0)
 		{
-			std::cout << "Uniform variable doesn't exist!!!\n";
+			Window::Console::Log("Uniform variable doesn't exist!!!");
 			std::exit(EXIT_FAILURE);
 		}
 		glUniformMatrix3fv(modelTextureUniformLocation, 1, GL_FALSE, glm::value_ptr(modelToDisplayTransform));
@@ -443,7 +442,7 @@ namespace Engine
 		static GLint uniformVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uTex2d");
 		if (uniformVariableLocation < 0)
 		{
-			std::cout << "Uniform variable doesn't exist!!!\n";
+			Window::Console::Log("Uniform variable doesn't exist!!!");
 			std::exit(EXIT_FAILURE);
 		}
 
@@ -488,7 +487,7 @@ namespace Engine
 		}
 		else
 		{
-			std::cout << "Uniform variable doesn't exist!!!\n";
+			Window::Console::Log("Uniform variable doesn't exist!!!");
 			std::exit(EXIT_FAILURE);
 		}
 
@@ -534,7 +533,7 @@ namespace Engine
 		}
 		else
 		{
-			std::cout << "Uniform variable doesn't exist!!!\n";
+			Window::Console::Log("Uniform variable doesn't exist!!!");
 			std::exit(EXIT_FAILURE);
 		}
 
@@ -661,17 +660,28 @@ namespace Engine
 	void Engine::GraphicsSystem::SetDebugEvent()
 	{
 		Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback(
-			[](Engine::EventContext const&)
+			[](Engine::EventContext const& context)
 			{
-				GraphicsSystem::debugDraw = !GraphicsSystem::debugDraw;
+				DebugDrawComponent::currentDebugDraw = 
+					static_cast<DebugDrawType>(context.GetContext<Engine::EventType::SetDebugDraw>());
 
-				if (GraphicsSystem::debugDraw == true)
+				switch (DebugDrawComponent::currentDebugDraw)
 				{
-					std::cout << "Debug Draw Mode is enabled" << std::endl;
-				}
-				else
-				{
-					std::cout << "Debug Draw Mode is disabled" << std::endl;
+					case DebugDrawType::DebugDrawCollider:
+						Window::Console::Log("Debug Draw Mode is enabled: Collider");
+						break;
+
+					case DebugDrawType::DebugDrawVelocity:
+						Window::Console::Log("Debug Draw Mode is enabled: Velocity");
+						break;
+
+					case DebugDrawType::DebugDrawNone:
+						Window::Console::Log("Debug Draw Mode is disabled");
+						break;
+
+					default:
+						Window::Console::Log("Debug Draw Mode is enabled");
+						break;
 				}
 			});
 
