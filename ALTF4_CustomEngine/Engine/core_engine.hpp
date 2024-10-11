@@ -29,9 +29,6 @@
 //	WINDOWS API
 //===================//
 
-// Provides the class to create a console for debug logging
-#include "../Window/Console/console.hpp"
-
 // Provides the class to create a basic GLFW windows application
 #include "../Window/Application/glfw_application.hpp"
 

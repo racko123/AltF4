@@ -18,8 +18,11 @@
 //  HEADERS
 //===================//
 
-// Pre-compiled header for standard libraries
-#include "../../Precompiled/pch.hpp"
+#include <exception>
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
 
 //===================//
 //  DECLARATION

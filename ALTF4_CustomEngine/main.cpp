@@ -52,7 +52,7 @@ int main()
 	Window::ImGuiHelper imguiHelper;
 
 	// Initialise game engine
-	Engine::GameEngine gameEngine;
+	Engine::GameEngine gameEngine(configFile.maxObjects);
 
 	// Initialise game view buffer
 	Editor::GameViewBuffer gameViewBuffer;

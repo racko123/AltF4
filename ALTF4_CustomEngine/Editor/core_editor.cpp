@@ -22,6 +22,115 @@
 
 void Editor::GameEditor::DrawEditorGUI()
 {
+	if (ImGui::BeginMainMenuBar())
+	{
+		if (ImGui::BeginMenu("Style"))
+		{
+			if (ImGui::MenuItem("Classic"))
+			{
+				ImGui::StyleColorsClassic();
+			}
+
+			if (ImGui::MenuItem("Light"))
+			{
+				ImGui::StyleColorsLight();
+			}
+
+			if (ImGui::MenuItem("Dark"))
+			{
+				ImGui::StyleColorsDark();
+			}
+
+			if (ImGui::MenuItem("Soft Light"))
+			{
+				ImGui::StyleColorsLight();
+				ImGuiStyle& style = ImGui::GetStyle();
+				ImVec4* colors = style.Colors;
+				colors[ImGuiCol_WindowBg] = ImVec4(0.9f, 0.9f, 0.9f, 1.0f);
+				colors[ImGuiCol_TitleBg] = ImVec4(0.7f, 0.7f, 0.7f, 1.0f);
+				colors[ImGuiCol_TitleBgActive] = ImVec4(0.8f, 0.8f, 0.8f, 1.0f);
+				colors[ImGuiCol_Button] = ImVec4(0.6f, 0.8f, 0.6f, 1.0f);
+				colors[ImGuiCol_ButtonHovered] = ImVec4(0.7f, 0.9f, 0.7f, 1.0f);
+				colors[ImGuiCol_ButtonActive] = ImVec4(0.5f, 0.7f, 0.5f, 1.0f);
+				colors[ImGuiCol_FrameBg] = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+				colors[ImGuiCol_FrameBgHovered] = ImVec4(0.9f, 0.9f, 0.9f, 1.0f);
+				colors[ImGuiCol_FrameBgActive] = ImVec4(0.8f, 0.8f, 0.8f, 1.0f);
+			}
+
+			if (ImGui::MenuItem("Soft Dark"))
+			{
+				ImGui::StyleColorsDark();
+				ImGuiStyle& style = ImGui::GetStyle();
+				ImVec4* colors = style.Colors;
+				colors[ImGuiCol_WindowBg] = ImVec4(0.1f, 0.1f, 0.1f, 1.0f);
+				colors[ImGuiCol_TitleBg] = ImVec4(0.2f, 0.2f, 0.2f, 1.0f);
+				colors[ImGuiCol_TitleBgActive] = ImVec4(0.3f, 0.3f, 0.3f, 1.0f);
+				colors[ImGuiCol_Button] = ImVec4(0.3f, 0.5f, 0.8f, 1.0f);
+				colors[ImGuiCol_ButtonHovered] = ImVec4(0.4f, 0.6f, 1.0f, 1.0f);
+				colors[ImGuiCol_ButtonActive] = ImVec4(0.2f, 0.4f, 0.7f, 1.0f);
+				colors[ImGuiCol_FrameBg] = ImVec4(0.2f, 0.2f, 0.2f, 1.0f);
+				colors[ImGuiCol_FrameBgHovered] = ImVec4(0.3f, 0.3f, 0.3f, 1.0f);
+				colors[ImGuiCol_FrameBgActive] = ImVec4(0.4f, 0.4f, 0.4f, 1.0f);
+				colors[ImGuiCol_SliderGrab] = ImVec4(0.3f, 0.5f, 0.8f, 1.0f);
+				colors[ImGuiCol_SliderGrabActive] = ImVec4(0.2f, 0.4f, 0.7f, 1.0f);
+			}
+
+			if (ImGui::MenuItem("Minimalist"))
+			{
+				ImGui::StyleColorsLight();
+				ImGuiStyle& style = ImGui::GetStyle();
+				ImVec4* colors = style.Colors;
+				colors[ImGuiCol_WindowBg] = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+				colors[ImGuiCol_TitleBg] = ImVec4(0.95f, 0.95f, 0.95f, 1.0f);
+				colors[ImGuiCol_TitleBgActive] = ImVec4(0.85f, 0.85f, 0.85f, 1.0f);
+				colors[ImGuiCol_Button] = ImVec4(0.8f, 0.8f, 0.8f, 1.0f);
+				colors[ImGuiCol_ButtonHovered] = ImVec4(0.9f, 0.9f, 0.9f, 1.0f);
+				colors[ImGuiCol_ButtonActive] = ImVec4(0.7f, 0.7f, 0.7f, 1.0f);
+				colors[ImGuiCol_FrameBg] = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+				colors[ImGuiCol_FrameBgHovered] = ImVec4(0.95f, 0.95f, 0.95f, 1.0f);
+				colors[ImGuiCol_FrameBgActive] = ImVec4(0.9f, 0.9f, 0.9f, 1.0f);
+			}
+			ImGui::EndMenu();
+		}
+
+		if (ImGui::BeginMenu("Resolution"))
+		{
+			const std::vector<std::pair<int, int>> resolutionsValue = 
+			{
+				{1920, 1080},
+				{1280, 720}, 
+				{2560, 1440},
+				{3840, 2160},
+				{1600, 900}, 
+				{1366, 768}, 
+				{1024, 576}, 
+				{854, 480}   
+			};
+
+			const char* resolutionsText[] = {
+				"1920x1080",
+				"1280x720", 
+				"2560x1440",
+				"3840x2160",
+				"1600x900", 
+				"1366x768", 
+				"1024x576", 
+				"854x480"   
+			};
+
+			for (size_t x{}; x < resolutionsValue.size(); ++x)
+			{
+				if (ImGui::MenuItem(resolutionsText[x]))
+				{
+					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first, resolutionsValue[x].second);
+				}
+			}
+
+			ImGui::EndMenu();
+		}
+	}
+	ImGui::EndMainMenuBar();
+
 	ImGui::DockSpaceOverViewport();
 	DrawAssetView();
 	DrawSceneHierachy();
@@ -818,8 +927,20 @@ void Editor::GameEditor::DrawDiagonostic()
 {
     ImGui::Begin("Diagnostics", NULL, CustomWindowFlags_Default);
     ImGuiIO& io = ImGui::GetIO();
-    ImGui::Text("FPS: %.1f", io.Framerate);
-    ImGui::Text("Frame Time: %.3f ms", 1000.0f / io.Framerate);
+	static float timer{};
+	static float framerate{};
+	static float frametime{};
+	timer += io.DeltaTime;
+	if (timer > 1.0f)
+	{
+		framerate = io.Framerate;
+		frametime = 1000.0f / framerate;
+		timer = 0.0f;
+	}
+    ImGui::Text("Editor FPS: %.1f", framerate);
+    ImGui::Text("Editor Frame Time: %.3f ms", frametime);
+	ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
+	ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
     size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation();
     ImGui::Text("Memory Usage for Components: %zu KB", totalMemory / 1024);
     ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());

@@ -49,8 +49,8 @@ Window::Config Window::LoadConfig(std::string const& configFilePath)
 
 		// Load window name
 		configFile.title = jsonWindowSettings.contains("name") ? jsonWindowSettings["name"].get<std::string>() : "default";
-		configFile.width = jsonWindowSettings.contains("width") ? jsonWindowSettings["width"].get<int>() : 800;
-		configFile.height = jsonWindowSettings.contains("height") ? jsonWindowSettings["height"].get<int>() : 600;
+		configFile.width = jsonWindowSettings.contains("width") ? jsonWindowSettings["width"].get<int>() : Window::GLFWApplication::windowDefaultWidth;
+		configFile.height = jsonWindowSettings.contains("height") ? jsonWindowSettings["height"].get<int>() : Window::GLFWApplication::windowDefaultHeight;
 	}
 
 	/*=================*/
@@ -87,6 +87,7 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	windowWidth = windowsConfig.width;
 	windowHeight = windowsConfig.height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
+	windowScale = windowWidth / windowDefaultWidth;
 	windowTitle = windowsConfig.title;
 
 	// remove any null character from windowTitle
@@ -225,4 +226,13 @@ void Window::GLFWApplication::SetFpsLimit(double fpsLimit)
 {
 	Window::GLFWApplication::targetFps = fpsLimit;
 	Window::GLFWApplication::targetFrameTime = 1.0 / fpsLimit;
+}
+
+void Window::GLFWApplication::SetWindowSize(int width, int height)
+{
+	glfwSetWindowSize(Window::GLFWApplication::ptrWindow, width, height);
+	windowWidth = width;
+	windowHeight = height;
+	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
+	windowScale = windowWidth / windowDefaultWidth;
 }

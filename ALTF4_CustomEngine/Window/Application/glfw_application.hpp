@@ -73,10 +73,13 @@ namespace Window
 		// GLFW Set FPS Limit for Application
 		static void SetFpsLimit(double fpsLimit);
 
+		// Sets the window size
+		static void SetWindowSize(int width, int height);
+
 		//===================//
 		// Data Members
 		//===================//
-		
+				
 		// Pointer to the GLFW window
 		static inline GLFWwindow* ptrWindow;
 
@@ -94,6 +97,13 @@ namespace Window
 
 		// Height of the window
 		static inline GLint windowHeight;
+
+		// Scale of the window with respects to 1600, 900
+		static inline GLdouble windowScale;
+
+		// Hard coded values to represent when windowScale is 1.0
+		static const inline GLint windowDefaultWidth{ 1600 };
+		static const inline GLint windowDefaultHeight{ 900 };
 
 		// Aspect Ratio of the window
 		static inline GLdouble windowAspectRatio;

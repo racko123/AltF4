@@ -121,7 +121,13 @@ void Engine::ComponentManager::RegisterComponent(std::string const& componentNam
     componentTypeNames_.push_back(componentName);
     componentPools_.emplace_back(typeIndex, 
         std::make_unique<ObjectPool<T>>(componentName, componentPoolSize_));
-    totalAllocation += sizeof(T) * componentPoolSize_;
+    size_t allocated = sizeof(T) * componentPoolSize_;
+    totalAllocation += allocated;
+    std::ostringstream sstream;
+    float allocatedKB = allocated / 1024.0f;
+    sstream << "Allocated Data for " << componentName << ": "
+        << std::fixed << std::setprecision(2) << allocatedKB << " KB";
+    Window::Console::Log(sstream.str());
 }
 
 template<typename T>

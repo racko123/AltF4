@@ -80,6 +80,13 @@
 #include <filesystem>
 
 //===================//
+//  I/O CONSOLE
+//===================//
+
+// Provides the class to create a console for debug logging
+#include "../Window/Console/console.hpp"
+
+//===================//
 //  DATA STRUCTURES
 //===================//
 
