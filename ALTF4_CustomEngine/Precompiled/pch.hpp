@@ -57,6 +57,13 @@
 #include <misc/cpp/imgui_stdlib.h>
 
 //===================//
+//  SCRIPTING
+//===================//
+
+// Provides the sol library for lua scripts
+#include <sol/sol.hpp>
+
+//===================//
 //  ASSETS
 //===================//
 

@@ -24,6 +24,9 @@
 // Provides the system interface
 #include "../system.hpp"
 
+// Lua Behaviours for registeration
+#include "lua_behaviour.hpp"
+
 // Provides the logic component class
 #include "logic_component.hpp"
 
@@ -46,6 +49,10 @@ namespace Engine
 			template<typename T>
 			void RegisterBehaviour(std::string const& behaviourName);
 
+			void RegisterScript(std::string const& behaviourName, std::string const& path);
+			void LoadScripts();
+			void UnloadScripts();
+
 			// Initialise the logic system. This will register the components and behaviours
 			void Initialise() override;
 
@@ -56,6 +63,7 @@ namespace Engine
 			void Terminate() override;
 
 		private:
+			sol::state luaInterpretor_;
 			std::unordered_map<std::string, std::unique_ptr<Behaviour>> behaviours_;
 	};
 }

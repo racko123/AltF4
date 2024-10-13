@@ -62,15 +62,16 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;$(SolutionDir)Extern\imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;$(SolutionDir)Extern\imgui;$(SolutionDir)Extern\lua\include;$(SolutionDir)Extern\sol2\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\imgui;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;lua54.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\lua\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>/NODEFAULTLIB:LIBCMT %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <PostBuildEvent>
       <Command>xcopy "$(ProjectDir)Assets\*" "$(OutDir)Assets\" /s /r /y /q
@@ -87,7 +88,7 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;$(SolutionDir)Extern\imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Extern\glfw\include;$(SolutionDir)Extern\glew\include;$(SolutionDir)Extern\glm;$(SolutionDir)Extern\stb_image;$(SolutionDir)Extern\nlohmann-json\single_include;$(SolutionDir)Extern\imgui;$(SolutionDir)Extern\lua\include;$(SolutionDir)Extern\sol2\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
@@ -96,8 +97,8 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;lua54.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\lua\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
     <PostBuildEvent>
@@ -155,6 +156,7 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Events\event_manager.hpp" />
     <ClInclude Include="Engine\Inputs\input_manager.hpp" />
     <ClInclude Include="Engine\Objects\game_object_manager.hpp" />
+    <ClInclude Include="Engine\Scripting\scripting_manager.hpp" />
     <ClInclude Include="Engine\Serialisation\component_serialiser.hpp" />
     <ClInclude Include="Engine\Serialisation\serialise_manager.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision.hpp" />
@@ -169,6 +171,7 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Systems\Logic\logic_component.hpp" />
     <ClInclude Include="Engine\Systems\Logic\logic_system.hpp" />
     <ClInclude Include="Engine\Systems\Logic\behaviour.hpp" />
+    <ClInclude Include="Engine\Systems\Logic\lua_behaviour.hpp" />
     <ClInclude Include="Engine\Systems\Logic\player_behaviour.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_component.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_system.hpp" />

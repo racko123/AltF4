@@ -73,3 +73,18 @@ void Engine::SceneManager::LoadStressTestLevel()
 	Window::Console::Log("Loaded Level: Custom Level with 2500 objects");
 	Window::Console::Log("Total Object Count: " + std::to_string(gameObjectManager_.GetAllActiveGameObjects().size()));
 }
+
+void Engine::SceneManager::SetGameState(GameState newGameState, bool triggerEvent)
+{
+	if (triggerEvent)
+	{
+		eventManager_.Trigger<EventType::OnGameStateChange>(static_cast<char>(newGameState));
+	}
+
+	if (newGameState == GameState::Stopped)
+	{
+		LoadScene();
+	}
+
+	currentGameState = newGameState;
+}

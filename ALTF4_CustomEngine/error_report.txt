@@ -148,3 +148,148 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Serialisation\se
 Function: Engine::SerialiseManager::LoadLevel
 Line: 189
 ====================================
+====================================
+Error Message: sol: runtime error: Assets/Scripts/my_behaviour.lua:2: attempt to call a nil value (method 'extend')
+stack traceback:
+	Assets/Scripts/my_behaviour.lua:2: in main chunk
+====================================
+====================================
+Error Message: sol: runtime error: Assets/Scripts/my_behaviour.lua:2: attempt to call a nil value (method 'extend')
+stack traceback:
+	Assets/Scripts/my_behaviour.lua:2: in main chunk
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected table, received nil: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected table, received nil: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected table, received nil: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected table, received nil: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: Invalid Lua Behaviour methods: Assets/Scripts/my_behaviour.lua | MyBehaviour
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 45
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected number, received string: not a numeric type that fits exactly an integer (number maybe has significant decimals) 
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected number, received string: not a numeric type that fits exactly an integer (number maybe has significant decimals) 
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected number, received string: not a numeric type that fits exactly an integer (number maybe has significant decimals) 
+====================================
+====================================
+Error Message: lua: error: stack index -1, expected number, received string: not a numeric type that fits exactly an integer (number maybe has significant decimals) 
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:4: ')' expected near '='
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:4: <name> or '...' expected near 'local'
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:8: function arguments expected near ':'
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:4: unexpected symbol near '{'
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:17: syntax error near '+'
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:17: syntax error near '+'
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected table, received no value: value is not a table or a userdata that can behave like one (type check failed in constructor)
+====================================
+====================================
+Error Message: Invalid Lua Behaviour methods: Assets/Scripts/my_behaviour.lua | MyBehaviour
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 45
+====================================
+====================================
+Error Message: Invalid Lua Behaviour methods: Assets/Scripts/my_behaviour.lua | MyBehaviour
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 45
+====================================
+====================================
+Error Message: Invalid Lua Behaviour methods: Assets/Scripts/my_behaviour.lua | MyBehaviour
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 45
+====================================
+====================================
+Error Message: lua: error: stack index 2, expected string, received no value: bad get from protected_function_result (is not an error) 
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:3: unexpected symbol near '{'
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================
+====================================
+Error Message: Failed to load Lua script: Assets/Scripts/my_behaviour.lua:5: unexpected symbol near 'local'
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\logic_system.cpp
+Function: Engine::LogicSystem::RegisterScript
+Line: 31
+====================================

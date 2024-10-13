@@ -18,6 +18,9 @@
 //	HEADER
 //===================//
 
+// Pre-compiled header for standard libraries
+#include "../../Precompiled/pch.hpp"
+
 // Reference to the game object manager
 #include "../Objects/game_object_manager.hpp"
 
@@ -59,8 +62,11 @@ namespace Engine
 			void LoadScene();
 
 			// Hard coded level for m1 rubric
-			void LoadStressTestLevel();
-			
+			void LoadStressTestLevel();		
+
+			// Set the game state
+			void SetGameState(GameState newGameState, bool triggerEvent = true);
+
 			// Return the previous scene name
 			std::string const& GetPreviousSceneName() const { return previousScene; }
 
@@ -69,16 +75,6 @@ namespace Engine
 
 			// Return the current scene name
 			std::string const& GetCurrentSceneName() const { return currentScene; }
-
-			// Set the game state
-			void SetGameState(GameState newGameState, bool triggerEvent = true) 
-			{ 
-				if (triggerEvent)
-				{
-					eventManager_.Trigger<EventType::OnGameStateChange>(static_cast<char>(newGameState));
-				}
-				currentGameState = newGameState; 
-			}
 
 			// Return the current game state
 			GameState GetCurrentGameState() const { return currentGameState; }
