@@ -99,7 +99,7 @@ void Engine::LogicSystem::Update()
 	{
 		LogicComponent& component = GAME_OBJECT_MANAGER.GetComponent<LogicComponent>(identifier);
 
-		if (component.behaviour.empty() || SCRIPT_MANAGER.IsBehaviourRegistered(component.behaviour))
+		if (component.behaviour.empty() || SCRIPT_MANAGER.IsBehaviourRegistered(component.behaviour) == false)
 		{
 			continue;
 		}

@@ -4,15 +4,13 @@
 
 #pragma once
 
-#include "../behaviour.hpp"
-#include "../../Systems/system_services.hpp"
-
+#include "cpp_behaviour.hpp"
 using namespace Engine;
 using namespace Window;
 
-class EnemyBehaviour : public Behaviour
+class EnemyBehaviour : public CppBehaviour
 {
-	using Behaviour::Behaviour;
+	using CppBehaviour::CppBehaviour;
 	
 	GameObject target;
 
@@ -20,9 +18,10 @@ class EnemyBehaviour : public Behaviour
 	float const speed = 100.0f;
 
 	public:
-		void Start(Engine::GameObject) override
+		void Start(Engine::GameObject identifier) override
 		{
-			target = GetService().FindGameObjectByName("Player");
+			Console::Log("Enemy Behaviour Start for ID " + std::to_string(identifier));
+			target = GAME_OBJECT_MANAGER.FindGameObjectByName("Player");
 		}
 
 		void Update(Engine::GameObject identifier) override
@@ -46,5 +45,8 @@ class EnemyBehaviour : public Behaviour
 			}
 		}
 
-		void Exit(Engine::GameObject) override {}
+		void Exit(Engine::GameObject identifier) override
+		{
+			Console::Log("Enemy Behaviour Exit for ID " + std::to_string(identifier));
+		}
 };

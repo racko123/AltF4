@@ -5,23 +5,19 @@
 -- MyBehaviour class
 local MyBehaviour = {}
 
--- Local Parameters
-local speed = 400
-local targetTransform
-local transform
-
 -- Start Function
 function MyBehaviour:Start(identifier)
-    targetTransform = GetTransform(FindObject("Player"))
-    transform = GetTransform(identifier)
 end
 
 -- Update Function
 function MyBehaviour:Update(identifier)
+    local transform = GetTransform(identifier)
+    local target = FindObject("Player")
+    local targetTransform = GetTransform(target)
     local direction = targetTransform.position - transform.position
     local length =  math.sqrt(direction.x * direction.x + direction.y * direction.y)
     local normalisedDirection = direction / length
-    transform.position = transform.position + normalisedDirection * speed * DeltaTime()
+    transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
 end
 
 -- Exit Function

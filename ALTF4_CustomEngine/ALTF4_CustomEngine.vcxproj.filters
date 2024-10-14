@@ -117,10 +117,13 @@
     <ClCompile Include="Engine\Systems\Logic\logic_system.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Scripting\InternalScripts\internal_script_loader.cpp">
+    <ClCompile Include="Engine\Scripting\Cpp\cpp_helper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Scripting\scripting_manager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Scripting\Lua\lua_helper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -245,13 +248,25 @@
     <ClInclude Include="Engine\Scripting\scripting_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Scripting\InternalScripts\internal_script_loader.hpp">
+    <ClInclude Include="Engine\Scripting\Cpp\cpp_helper.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Scripting\behaviour.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Scripting\lua_behaviour.hpp">
+    <ClInclude Include="Engine\Scripting\Lua\lua_behaviour.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Scripting\Cpp\cpp_behaviour.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Scripting\Cpp\enemy_behaviour.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Scripting\Cpp\player_behaviour.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Scripting\Lua\lua_helper.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

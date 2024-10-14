@@ -154,7 +154,21 @@ void Editor::GameEditor::DrawAssetView()
     static std::string fileContent;
 
 	// Start of GUI
-    ImGui::Begin("Asset View", nullptr, CustomWindowFlags_Default);
+    ImGui::Begin("Asset View", nullptr, CustomWindowFlags_MenuBar);
+
+	// Menu Bar
+	if (ImGui::BeginMenuBar())
+	{
+		if (ImGui::BeginMenu("Options"))
+		{
+			if (ImGui::MenuItem("Reload Lua Scripts"))
+			{
+				gameEngine_.GetScriptingManager().LoadLuaScripts();
+			}
+			ImGui::EndMenu();
+		}
+	}
+	ImGui::EndMenuBar();
 
 	// Asset List
     ImGui::BeginChild("Asset List", ImVec2(250, 0), true);
@@ -199,7 +213,7 @@ void Editor::GameEditor::DrawAssetView()
 			selectedFilePath.extension() == ".txt")
 		{
 			ImGui::InputTextMultiline("##TextEditor", &fileContent,
-				ImVec2(FLT_MIN, -20),
+				ImVec2(-FLT_MIN, -20), // 20 is the buffer for the button height
 				ImGuiInputTextFlags_AllowTabInput);
 
 			if (ImGui::Button("Save Changes"))
@@ -668,20 +682,33 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Logic:");
 
 					int currentLogicIndex = -1;
-
-					char const* logicReferences[] = { "Player", "Enemy", "MyBehaviour"};
-					for (int x = 0; x < IM_ARRAYSIZE(logicReferences); ++x)
+					
+					// Get script names from scripting manager
+					static std::vector<char const*> scriptNames;
+					static size_t scriptNameCount = 0;
+					if (scriptNameCount != gameEngine_.GetScriptingManager().GetScriptNames().size())
 					{
-						if (logicReferences[x] == logic.behaviour)
+						scriptNameCount = 0;
+						scriptNames.clear();
+						for (auto& name : gameEngine_.GetScriptingManager().GetScriptNames())
+						{
+							scriptNames.push_back(name.c_str());
+							++scriptNameCount;
+						}
+					}
+
+					for (int x = 0; x < scriptNames.size(); ++x)
+					{
+						if (scriptNames[x] == logic.behaviour)
 						{
 							currentLogicIndex = x;
 							break;
 						}
 					}
 					if (ImGui::Combo("##Logic", &currentLogicIndex,
-						logicReferences, IM_ARRAYSIZE(logicReferences)))
+						scriptNames.data(), static_cast<int>(scriptNames.size())))
 					{
-						logic.behaviour = logicReferences[currentLogicIndex];
+						logic.behaviour = scriptNames[currentLogicIndex];
 					}
 
 					// Remove Component

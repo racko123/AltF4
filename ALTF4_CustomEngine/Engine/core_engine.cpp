@@ -38,9 +38,12 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 void Engine::GameEngine::Initialise()
 {
 	// Set up Scripting Manager
-	scriptingManager_.Initialise();
-	scriptingManager_.SetupLuaBindings(gameObjectManager_);
-	
+	// Cpp scripts are statically linked
+	scriptingManager_.LoadCppScripts(services_);
+	// Lua scripts are dynamically loaded
+	scriptingManager_.SetupLuaBindings(services_);
+	scriptingManager_.LoadLuaScripts();
+
 	// Register Systems
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager_.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");

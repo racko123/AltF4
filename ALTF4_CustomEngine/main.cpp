@@ -160,6 +160,9 @@ int main()
 	{
 		Window::Console::HandleException(exception);
 
+		// Terminate imgui interface
+		imguiHelper.Terminate();
+
 		// Terminate game engine
 		gameEngine.Terminate();
 	}

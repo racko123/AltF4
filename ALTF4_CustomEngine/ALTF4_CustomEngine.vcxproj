@@ -119,7 +119,8 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Events\event_manager.cpp" />
     <ClCompile Include="Engine\Inputs\input_manager.cpp" />
     <ClCompile Include="Engine\Objects\game_object_manager.cpp" />
-    <ClCompile Include="Engine\Scripting\InternalScripts\internal_script_loader.cpp" />
+    <ClCompile Include="Engine\Scripting\Cpp\cpp_helper.cpp" />
+    <ClCompile Include="Engine\Scripting\Lua\lua_helper.cpp" />
     <ClCompile Include="Engine\Scripting\scripting_manager.cpp" />
     <ClCompile Include="Engine\Serialisation\component_serialiser.cpp" />
     <ClCompile Include="Engine\Serialisation\serialise_manager.cpp" />
@@ -158,7 +159,11 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Events\event_manager.hpp" />
     <ClInclude Include="Engine\Inputs\input_manager.hpp" />
     <ClInclude Include="Engine\Objects\game_object_manager.hpp" />
-    <ClInclude Include="Engine\Scripting\InternalScripts\internal_script_loader.hpp" />
+    <ClInclude Include="Engine\Scripting\Cpp\cpp_behaviour.hpp" />
+    <ClInclude Include="Engine\Scripting\Cpp\enemy_behaviour.hpp" />
+    <ClInclude Include="Engine\Scripting\Cpp\cpp_helper.hpp" />
+    <ClInclude Include="Engine\Scripting\Cpp\player_behaviour.hpp" />
+    <ClInclude Include="Engine\Scripting\Lua\lua_helper.hpp" />
     <ClInclude Include="Engine\Scripting\scripting_manager.hpp" />
     <ClInclude Include="Engine\Serialisation\component_serialiser.hpp" />
     <ClInclude Include="Engine\Serialisation\serialise_manager.hpp" />
@@ -173,7 +178,7 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Systems\Logic\logic_component.hpp" />
     <ClInclude Include="Engine\Systems\Logic\logic_system.hpp" />
     <ClInclude Include="Engine\Scripting\behaviour.hpp" />
-    <ClInclude Include="Engine\Scripting\lua_behaviour.hpp" />
+    <ClInclude Include="Engine\Scripting\Lua\lua_behaviour.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_component.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_system.hpp" />
     <ClInclude Include="Engine\Systems\system.hpp" />

@@ -4,20 +4,20 @@
 
 #pragma once
 
-#include "../behaviour.hpp"
+#include "cpp_behaviour.hpp"
 using namespace Engine;
 using namespace Window;
 
-class PlayerBehaviour : public Behaviour
+class PlayerBehaviour : public CppBehaviour
 {
-	using Behaviour::Behaviour;
+	using CppBehaviour::CppBehaviour;
 
-	void Start(GameObject) override 
+	void Start(size_t identifier) override
 	{
-		Console::Log("Player Behaviour Start");
+		Console::Log("Player Behaviour Start for ID " + std::to_string(identifier));
 	}
 
-	void Update(GameObject identifier) override
+	void Update(size_t identifier) override
 	{
 		if (GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(identifier) == false ||
 			GAME_OBJECT_MANAGER.IsComponentActive<PhysicsComponent>(identifier) == false) return;
@@ -79,8 +79,8 @@ class PlayerBehaviour : public Behaviour
 		}
 	}
 
-	void Exit(GameObject) override 
+	void Exit(size_t identifier) override
 	{
-		Console::Log("Player Behaviour Exit");
+		Console::Log("Player Behaviour Exit for ID " + std::to_string(identifier));
 	}
 };
