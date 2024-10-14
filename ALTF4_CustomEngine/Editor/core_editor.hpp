@@ -56,22 +56,22 @@ namespace Editor
 	
 			// Preset Flags
 			// Name is based on ImGuiWindowFlags
-			// ImGuiWindowFlags const CustomWindowFlags_Default =
-			// 	ImGuiWindowFlags_NoMove |
-			// 	ImGuiWindowFlags_AlwaysAutoResize |
-			// 	ImGuiWindowFlags_NoCollapse;
-			// 
-			// // NOTE: You MUST implement the MenuBar if you choose
-			// // this option
-			// ImGuiWindowFlags const CustomWindowFlags_MenuBar =
-			// 	ImGuiWindowFlags_NoMove |
-			// 	ImGuiWindowFlags_AlwaysAutoResize |
-			// 	ImGuiWindowFlags_NoCollapse |
-			// 	ImGuiWindowFlags_MenuBar;
+			ImGuiWindowFlags const CustomWindowFlags_Default =
+				ImGuiWindowFlags_NoMove |
+				ImGuiWindowFlags_AlwaysAutoResize |
+				ImGuiWindowFlags_NoCollapse;
+			
+			// NOTE: You MUST implement the MenuBar if you choose
+			// this option
+			ImGuiWindowFlags const CustomWindowFlags_MenuBar =
+				ImGuiWindowFlags_NoMove |
+				ImGuiWindowFlags_AlwaysAutoResize |
+				ImGuiWindowFlags_NoCollapse |
+				ImGuiWindowFlags_MenuBar;
 
 			// Uncheck if you want to move windows
-			ImGuiWindowFlags const CustomWindowFlags_Default = ImGuiWindowFlags_None;
-			ImGuiWindowFlags const CustomWindowFlags_MenuBar = ImGuiWindowFlags_MenuBar;
+			// ImGuiWindowFlags const CustomWindowFlags_Default = ImGuiWindowFlags_None;
+			// ImGuiWindowFlags const CustomWindowFlags_MenuBar = ImGuiWindowFlags_MenuBar;
 
 			// Filter for characters that can be serialised as file names
 			// Use Case: ImGui::InputText("##", &string, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter));

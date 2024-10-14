@@ -102,7 +102,7 @@
                 "CollisionType": 2
             },
             "LogicComponent": {
-                "Behaviour": "LuaTest"
+                "Behaviour": "MyBehaviour"
             }
         },
         {
