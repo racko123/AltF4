@@ -95,34 +95,36 @@ void Editor::GameEditor::DrawEditorGUI()
 
 		if (ImGui::BeginMenu("Resolution"))
 		{
-			const std::vector<std::pair<int, int>> resolutionsValue = 
+			std::vector<std::pair<int, int>> const resolutionsValue =
 			{
-				{1920, 1080},
-				{1280, 720}, 
-				{2560, 1440},
 				{3840, 2160},
-				{1600, 900}, 
-				{1366, 768}, 
-				{1024, 576}, 
-				{854, 480}   
+				{2560, 1440},
+				{1920, 1080},
+				{1600, 900},
+				{1366, 768},
+				{1280, 720},
+				{1024, 576},
+				{854, 480}
 			};
 
-			const char* resolutionsText[] = {
-				"1920x1080",
-				"1280x720", 
-				"2560x1440",
+			const char* resolutionsText[] = 
+			{
 				"3840x2160",
-				"1600x900", 
-				"1366x768", 
-				"1024x576", 
-				"854x480"   
+				"2560x1440",
+				"1920x1080",
+				"1600x900",
+				"1366x768",
+				"1280x720",
+				"1024x576",
+				"854x480"
 			};
 
 			for (size_t x{}; x < resolutionsValue.size(); ++x)
 			{
 				if (ImGui::MenuItem(resolutionsText[x]))
 				{
-					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first, resolutionsValue[x].second);
+					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first, 
+						resolutionsValue[x].second);
 				}
 			}
 
@@ -156,7 +158,8 @@ void Editor::GameEditor::DrawAssetView()
 
 	// Asset List
     ImGui::BeginChild("Asset List", ImVec2(250, 0), true);
-    for (std::filesystem::directory_entry const& entry : std::filesystem::recursive_directory_iterator("Assets"))
+    for (std::filesystem::directory_entry const& entry : 
+		std::filesystem::recursive_directory_iterator("Assets"))
     {
         if (entry.is_regular_file())
         {
@@ -164,18 +167,14 @@ void Editor::GameEditor::DrawAssetView()
             {
                 selectedFilePath = entry.path();
 
-                if (selectedFilePath.extension() == ".json")
-                {
-                    std::ifstream file(selectedFilePath);
-                    if (file.is_open())
-                    {
-                        fileContent.assign((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
-                    }
-                }
-                else
-                {
-                    fileContent.clear();
-                }
+				std::ifstream file(selectedFilePath);
+
+				if (file.is_open() == true)
+				{
+					fileContent.assign((std::istreambuf_iterator<char>(file)),
+										std::istreambuf_iterator<char>());
+					file.close();
+				}
             }
         }
     }
@@ -194,16 +193,31 @@ void Editor::GameEditor::DrawAssetView()
         std::uintmax_t fileSize = std::filesystem::file_size(selectedFilePath);
         ImGui::Text("File Size: %lld bytes", static_cast<long long>(fileSize));
 
-        if (selectedFilePath.extension() == ".json")
-        {
-            ImGui::InputTextMultiline("##jsonEditor", &fileContent[0], fileSize + 1,
-                ImVec2(FLT_MIN, FLT_MIN),
-                ImGuiInputTextFlags_ReadOnly);
-        }
-        else
-        {
-            ImGui::Text("No preview available for this file type.");
-        }
+		// Allow editing of file content
+		if (selectedFilePath.extension() == ".json" || 
+			selectedFilePath.extension() == ".lua" ||
+			selectedFilePath.extension() == ".txt")
+		{
+			ImGui::InputTextMultiline("##TextEditor", &fileContent,
+				ImVec2(FLT_MIN, -20),
+				ImGuiInputTextFlags_AllowTabInput);
+
+			if (ImGui::Button("Save Changes"))
+			{
+				std::ofstream jsonFile(selectedFilePath);
+
+				if (jsonFile.is_open())
+				{
+					jsonFile << fileContent;
+					jsonFile.close();
+					Window::Console::Log("Saved changes to " + selectedFilePath.string());
+				}
+			}
+		}
+		else
+		{
+			ImGui::Text("No preview available for this file type.");
+		}
     }
     else
     {
@@ -223,7 +237,8 @@ void Editor::GameEditor::DrawSceneHierachy()
 	// Current Level Name
 	std::string stringName = gameEngine_.GetSceneManager().GetCurrentSceneName();
 	ImGui::Text("Current Level: ");
-	if (ImGui::InputText("##Name", &stringName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter))
+	if (ImGui::InputText("##Name", &stringName, ImGuiInputTextFlags_CallbackCharFilter, 
+		FileNameFilter))
 	{
 		gameEngine_.GetSceneManager().SetCurrentSceneName(stringName);
 	}
@@ -370,11 +385,14 @@ void Editor::GameEditor::DrawInspector()
 	bool validObjectFlag = false;
 	bool isObjectPrefab = false;
 
-	for (size_t gameObject : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
+	// Reference to the game object manager
+	Engine::GameObjectManager& gameObjectManager = gameEngine_.GetGameObjectManager();
+
+	for (size_t gameObject : gameObjectManager.GetAllActiveGameObjects())
 	{
 		if (gameObject == selectedIdentifier_) validObjectFlag = true;
 	}
-	for (auto& prefab : gameEngine_.GetGameObjectManager().GetPrefabList())
+	for (auto& prefab : gameObjectManager.GetPrefabList())
 	{
 		if (prefab.second == selectedIdentifier_) isObjectPrefab = validObjectFlag = true;
 	}
@@ -384,17 +402,17 @@ void Editor::GameEditor::DrawInspector()
 	{
 		// Game Object Name
 		ImGui::Text("Name:");
-		std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(selectedIdentifier_);
+		std::string objectName = gameObjectManager.GetObjectName(selectedIdentifier_);
 
 		if (ImGui::InputText("##Name", &objectName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter))
 		{
 			if (isObjectPrefab == true)
 			{
-				gameEngine_.GetGameObjectManager().RenamePrefab(selectedIdentifier_, objectName);		
+				gameObjectManager.RenamePrefab(selectedIdentifier_, objectName);		
 			}
 			else
 			{
-				gameEngine_.GetGameObjectManager().RenameObject(selectedIdentifier_, objectName);
+				gameObjectManager.RenameObject(selectedIdentifier_, objectName);
 			}
 		}
 
@@ -413,7 +431,7 @@ void Editor::GameEditor::DrawInspector()
 			if (ImGui::Button("Delete Prefab"))
 			{
 				gameEngine_.GetSerialiseManager().DeletePrefab(selectedIdentifier_);
-				gameEngine_.GetGameObjectManager().DeletePrefab(selectedIdentifier_);
+				gameObjectManager.DeletePrefab(selectedIdentifier_);
 				selectedIdentifier_ = SIZE_MAX;
 				validObjectFlag = false;
 			}
@@ -422,7 +440,7 @@ void Editor::GameEditor::DrawInspector()
 		{
 			if (ImGui::Button("Delete"))
 			{
-				gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);
+				gameObjectManager.DestroyGameObject(selectedIdentifier_);
 			}
 		}
 	}
@@ -440,7 +458,7 @@ void Editor::GameEditor::DrawInspector()
 
 			if (component == "TransformComponent")
 			{
-				if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(selectedIdentifier_) == false)
+				if (gameObjectManager.IsComponentActive<Engine::TransformComponent>(selectedIdentifier_) == false)
 				{
 					continue;
 				}
@@ -448,7 +466,7 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::TransformComponent& transform = 
-						gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(selectedIdentifier_);
+						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_);
 
 					// Position
 					ImGui::Text("Position:");
@@ -472,13 +490,13 @@ void Editor::GameEditor::DrawInspector()
 					// Remove Component
 					if (ImGui::Button("Remove Transform"))
 					{
-						gameEngine_.GetGameObjectManager().RemoveComponent<Engine::TransformComponent>(selectedIdentifier_);
+						gameObjectManager.RemoveComponent<Engine::TransformComponent>(selectedIdentifier_);
 					}
 				}
 			}
 			else if (component == "PhysicsComponent")
 			{
-				if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::PhysicsComponent>(selectedIdentifier_) == false)
+				if (gameObjectManager.IsComponentActive<Engine::PhysicsComponent>(selectedIdentifier_) == false)
 				{
 					continue;
 				}
@@ -486,7 +504,7 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::PhysicsComponent& physics = 
-						gameEngine_.GetGameObjectManager().GetComponent<Engine::PhysicsComponent>(selectedIdentifier_);
+						gameObjectManager.GetComponent<Engine::PhysicsComponent>(selectedIdentifier_);
 
 					// Friction Factor
 					ImGui::Text("Friction Factor:");
@@ -503,13 +521,13 @@ void Editor::GameEditor::DrawInspector()
 					// Remove Component
 					if (ImGui::Button("Remove Physics"))
 					{
-						gameEngine_.GetGameObjectManager().RemoveComponent<Engine::PhysicsComponent>(selectedIdentifier_);
+						gameObjectManager.RemoveComponent<Engine::PhysicsComponent>(selectedIdentifier_);
 					}
 				}
 			}
 			else if (component == "CollisionComponent")
 			{
-				if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CollisionComponent>(selectedIdentifier_) == false)
+				if (gameObjectManager.IsComponentActive<Engine::CollisionComponent>(selectedIdentifier_) == false)
 				{
 					continue;
 				}
@@ -517,14 +535,15 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::CollisionComponent& collision =
-						gameEngine_.GetGameObjectManager().GetComponent<Engine::CollisionComponent>(selectedIdentifier_);
+						gameObjectManager.GetComponent<Engine::CollisionComponent>(selectedIdentifier_);
 
 					// Collision Type
 					char const* collisionTypeOptions[] = { "None", "Rectangle", "Circle" };
 
 					ImGui::Text("Collision Type:");
 					int collisionTypeIndex = static_cast<int>(collision.GetCollisionType());
-					if (ImGui::Combo("##CollisionType", &collisionTypeIndex, collisionTypeOptions, IM_ARRAYSIZE(collisionTypeOptions)))
+					if (ImGui::Combo("##CollisionType", &collisionTypeIndex, collisionTypeOptions, 
+						IM_ARRAYSIZE(collisionTypeOptions)))
 					{
 						collision.SetCollisionType(static_cast<CollisionType>(collisionTypeIndex));
 					}
@@ -546,13 +565,13 @@ void Editor::GameEditor::DrawInspector()
 					// Remove Component
 					if (ImGui::Button("Remove Collision"))
 					{
-						gameEngine_.GetGameObjectManager().RemoveComponent<Engine::CollisionComponent>(selectedIdentifier_);
+						gameObjectManager.RemoveComponent<Engine::CollisionComponent>(selectedIdentifier_);
 					}
 				}			
 			}
 			else if (component == "TextureComponent")
 			{
-				if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
+				if (gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
 				{
 					continue;
 				}
@@ -560,7 +579,7 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::TextureComponent& texture =
-						gameEngine_.GetGameObjectManager().GetComponent<Engine::TextureComponent>(selectedIdentifier_);
+						gameObjectManager.GetComponent<Engine::TextureComponent>(selectedIdentifier_);
 
 					// Texture Reference
 					// Dropdown
@@ -582,18 +601,19 @@ void Editor::GameEditor::DrawInspector()
 					}
 					// Text Input
 					ImGui::Text("Texture (By Text Input):");
-					ImGui::InputText("##Texture (By Text Input)", &texture.modelRef_, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+					ImGui::InputText("##Texture (By Text Input)", &texture.modelRef_, 
+						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
 
 					// Remove Component
 					if (ImGui::Button("Remove Texture"))
 					{
-						gameEngine_.GetGameObjectManager().RemoveComponent<Engine::TextureComponent>(selectedIdentifier_);
+						gameObjectManager.RemoveComponent<Engine::TextureComponent>(selectedIdentifier_);
 					}
 				}
 			}
 			else if (component == "ColorComponent")
 			{
-				if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false)
+				if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false)
 				{
 					continue;
 				}
@@ -601,7 +621,7 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::ColorComponent& color =
-						gameEngine_.GetGameObjectManager().GetComponent<Engine::ColorComponent>(selectedIdentifier_);
+						gameObjectManager.GetComponent<Engine::ColorComponent>(selectedIdentifier_);
 
 					// Model Reference
 					ImGui::Text("Model:");
@@ -628,13 +648,13 @@ void Editor::GameEditor::DrawInspector()
 					// Remove Component
 					if (ImGui::Button("Remove Color"))
 					{
-						gameEngine_.GetGameObjectManager().RemoveComponent<Engine::ColorComponent>(selectedIdentifier_);
+						gameObjectManager.RemoveComponent<Engine::ColorComponent>(selectedIdentifier_);
 					}
 				}
 			}
 			else if (component == "LogicComponent")
 			{
-				if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_) == false)
+				if (gameObjectManager.IsComponentActive<Engine::LogicComponent>(selectedIdentifier_) == false)
 				{
 					continue;
 				}
@@ -642,7 +662,7 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::LogicComponent& logic =
-						gameEngine_.GetGameObjectManager().GetComponent<Engine::LogicComponent>(selectedIdentifier_);
+						gameObjectManager.GetComponent<Engine::LogicComponent>(selectedIdentifier_);
 
 					// Logic
 					ImGui::Text("Logic:");
@@ -667,7 +687,7 @@ void Editor::GameEditor::DrawInspector()
 					// Remove Component
 					if (ImGui::Button("Remove Logic"))
 					{
-						gameEngine_.GetGameObjectManager().RemoveComponent<Engine::LogicComponent>(selectedIdentifier_);
+						gameObjectManager.RemoveComponent<Engine::LogicComponent>(selectedIdentifier_);
 					}
 				}
 			}
@@ -687,63 +707,63 @@ void Editor::GameEditor::DrawInspector()
 			ImGui::Separator();
 
 			// Add Transform Component
-			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(selectedIdentifier_) == false)
+			if (gameObjectManager.IsComponentActive<Engine::TransformComponent>(selectedIdentifier_) == false)
 			{
 				if (ImGui::MenuItem("Add Transform"))
 				{
-					gameEngine_.GetGameObjectManager().AddComponent<Engine::TransformComponent>(selectedIdentifier_);
+					gameObjectManager.AddComponent<Engine::TransformComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup(); // Close the popup after action
 				}
 			}
 
 			// Add Physics Component
-			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::PhysicsComponent>(selectedIdentifier_) == false)
+			if (gameObjectManager.IsComponentActive<Engine::PhysicsComponent>(selectedIdentifier_) == false)
 			{
 				if (ImGui::MenuItem("Add Physics"))
 				{
-					gameEngine_.GetGameObjectManager().AddComponent<Engine::PhysicsComponent>(selectedIdentifier_);
+					gameObjectManager.AddComponent<Engine::PhysicsComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
 
 			// Add Collision Component
-			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CollisionComponent>(selectedIdentifier_) == false)
+			if (gameObjectManager.IsComponentActive<Engine::CollisionComponent>(selectedIdentifier_) == false)
 			{
 				if (ImGui::MenuItem("Add Collision"))
 				{
-					gameEngine_.GetGameObjectManager().AddComponent<Engine::CollisionComponent>(selectedIdentifier_);
+					gameObjectManager.AddComponent<Engine::CollisionComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
 
 			// Add Texture Component 
-			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false &&
-				gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
+			if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false &&
+				gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
 			{
 				if (ImGui::MenuItem("Add Texture"))
 				{
-					gameEngine_.GetGameObjectManager().AddComponent<Engine::TextureComponent>(selectedIdentifier_);
+					gameObjectManager.AddComponent<Engine::TextureComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
 
 			// Add Color Component
-			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false &&
-				gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
+			if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false &&
+				gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
 			{
 				if (ImGui::MenuItem("Add Color"))
 				{
-					gameEngine_.GetGameObjectManager().AddComponent<Engine::ColorComponent>(selectedIdentifier_);
+					gameObjectManager.AddComponent<Engine::ColorComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
 
 			// Add Logic Component
-			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_) == false)
+			if (gameObjectManager.IsComponentActive<Engine::LogicComponent>(selectedIdentifier_) == false)
 			{
 				if (ImGui::MenuItem("Add Logic"))
 				{
-					gameEngine_.GetGameObjectManager().AddComponent<Engine::LogicComponent>(selectedIdentifier_);
+					gameObjectManager.AddComponent<Engine::LogicComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -773,8 +793,16 @@ void Editor::GameEditor::DrawSceneView()
 				if (ImGui::MenuItem("Play"))
 				{
 					gameEngine_.GetSceneManager().LoadScene();
-					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
-					ImGui::SetWindowFocus("Game View");
+
+					if (gameEngine_.GetScriptingManager().LoadLuaScripts() == true)
+					{
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
+						ImGui::SetWindowFocus("Game View");
+					}
+					else
+					{
+						Window::Console::Log("Game will not execute if Lua scripts cannot be compiled.");
+					}
 				}
 			}
 			else
@@ -833,61 +861,25 @@ void Editor::GameEditor::DrawGameView()
 	// Debug Draw
 	if (ImGui::BeginMenuBar())
 	{
-		// Game State Controls
-		if (ImGui::BeginMenu("Controls"))
-		{
-			// Depending on the current game state, Play, Resume, Pause and Stop options become available
-			if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopped)
-			{
-				if (ImGui::MenuItem("Play"))
-				{
-					gameEngine_.GetSceneManager().LoadScene();
-					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
-				}
-			}
-			else
-			{
-				if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Paused)
-				{
-					if (ImGui::MenuItem("Resume"))
-					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Playing);
-					}
-				}
-				else if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
-				{
-					if (ImGui::MenuItem("Pause"))
-					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused);
-					}
-				}
-
-				if (ImGui::MenuItem("Stop"))
-				{
-					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
-					ImGui::SetWindowFocus("Scene View");
-				}
-			}
-
-			ImGui::EndMenu();
-		}
-		
 		// Debug Controls
 		if (ImGui::BeginMenu("Debug"))
 		{
 			if (ImGui::MenuItem("Draw Collider"))
 			{
-				gameEngine_.GetEventManager().Trigger<Engine::EventType::SetDebugDraw>(static_cast<char>(Engine::DebugDrawType::DebugDrawCollider));
+				gameEngine_.GetEventManager().Trigger<Engine::EventType::SetDebugDraw>
+					(static_cast<char>(Engine::DebugDrawType::DebugDrawCollider));
 			}
 
 			if (ImGui::MenuItem("Draw Velocity"))
 			{
-				gameEngine_.GetEventManager().Trigger<Engine::EventType::SetDebugDraw>(static_cast<char>(Engine::DebugDrawType::DebugDrawVelocity));
+				gameEngine_.GetEventManager().Trigger<Engine::EventType::SetDebugDraw>
+					(static_cast<char>(Engine::DebugDrawType::DebugDrawVelocity));
 			}
 
 			if (ImGui::MenuItem("Disable"))
 			{
-				gameEngine_.GetEventManager().Trigger<Engine::EventType::SetDebugDraw>(static_cast<char>(Engine::DebugDrawType::DebugDrawNone));
+				gameEngine_.GetEventManager().Trigger<Engine::EventType::SetDebugDraw>
+					(static_cast<char>(Engine::DebugDrawType::DebugDrawNone));
 			}
 
 			ImGui::EndMenu();

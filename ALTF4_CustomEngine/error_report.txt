@@ -293,3 +293,33 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Logic\lo
 Function: Engine::LogicSystem::RegisterScript
 Line: 31
 ====================================
+====================================
+Error Message: Attempted to call a behaviour that is not registered
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Scripting\scripting_manager.cpp
+Function: Engine::ScriptingManager::CallBehaviour
+Line: 115
+====================================
+====================================
+Error Message: Attempted to call a behaviour that is not registered
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Scripting\scripting_manager.cpp
+Function: Engine::ScriptingManager::CallBehaviour
+Line: 129
+====================================
+====================================
+Error Message: Attempted to call a behaviour that is not registered
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Scripting\scripting_manager.cpp
+Function: Engine::ScriptingManager::CallBehaviour
+Line: 129
+====================================
+====================================
+Error Message: Attempted to call a behaviour that is not registered
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Scripting\scripting_manager.cpp
+Function: Engine::ScriptingManager::CallBehaviour
+Line: 138
+====================================
+====================================
+Error Message: Attempted to call a behaviour that is not registered
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Scripting\scripting_manager.cpp
+Function: Engine::ScriptingManager::CallBehaviour
+Line: 138
+====================================

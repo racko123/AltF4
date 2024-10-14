@@ -1,23 +1,29 @@
+//////////////////////////////////////////////////
+// EXAMPLE OF NATIVE PLAYER BEHAVIOUR C++ SCRIPT
+//////////////////////////////////////////////////
+
 #pragma once
 
-#include "behaviour.hpp"
+#include "../behaviour.hpp"
+using namespace Engine;
+using namespace Window;
 
-class PlayerBehaviour : public Engine::Behaviour
+class PlayerBehaviour : public Behaviour
 {
 	using Behaviour::Behaviour;
 
-	void Start(Engine::GameObject) override 
+	void Start(GameObject) override 
 	{
-		Window::Console::Log("Player Behaviour Start");
+		Console::Log("Player Behaviour Start");
 	}
 
-	void Update(Engine::GameObject identifier) override
+	void Update(GameObject identifier) override
 	{
-		if (GAME_OBJECT_MANAGER.IsComponentActive<Engine::TransformComponent>(identifier) == false ||
-			GAME_OBJECT_MANAGER.IsComponentActive<Engine::PhysicsComponent>(identifier) == false) return;
+		if (GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(identifier) == false ||
+			GAME_OBJECT_MANAGER.IsComponentActive<PhysicsComponent>(identifier) == false) return;
 
-		Engine::TransformComponent& playerTransform = GAME_OBJECT_MANAGER.GetComponent<Engine::TransformComponent>(identifier);
-		Engine::PhysicsComponent& playerPhysics = GAME_OBJECT_MANAGER.GetComponent<Engine::PhysicsComponent>(identifier);
+		TransformComponent& playerTransform = GAME_OBJECT_MANAGER.GetComponent<TransformComponent>(identifier);
+		PhysicsComponent& playerPhysics = GAME_OBJECT_MANAGER.GetComponent<PhysicsComponent>(identifier);
 		
 		playerPhysics.velocity.SetZero();
 		float transformSpeed = 50.f;
@@ -73,8 +79,8 @@ class PlayerBehaviour : public Engine::Behaviour
 		}
 	}
 
-	void Exit(Engine::GameObject) override 
+	void Exit(GameObject) override 
 	{
-		Window::Console::Log("Player Behaviour Exit");
+		Console::Log("Player Behaviour Exit");
 	}
 };

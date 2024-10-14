@@ -1,16 +1,22 @@
--- my_behaviour.lua
+--------------------------------------------------
+-- EXAMPLE OF MYBEHAVIOUR BEHAVIOUR LUA SCRIPT
+--------------------------------------------------
 
+-- MyBehaviour class
 local MyBehaviour = {}
 
-local speed = 300
+-- Local Parameters
+local speed = 400
 local targetTransform
 local transform
 
+-- Start Function
 function MyBehaviour:Start(identifier)
     targetTransform = GetTransform(FindObject("Player"))
     transform = GetTransform(identifier)
 end
 
+-- Update Function
 function MyBehaviour:Update(identifier)
     local direction = targetTransform.position - transform.position
     local length =  math.sqrt(direction.x * direction.x + direction.y * direction.y)
@@ -18,7 +24,9 @@ function MyBehaviour:Update(identifier)
     transform.position = transform.position + normalisedDirection * speed * DeltaTime()
 end
 
+-- Exit Function
 function MyBehaviour:Exit(identifier)
 end
 
+-- End of MyBehaviour class
 return MyBehaviour

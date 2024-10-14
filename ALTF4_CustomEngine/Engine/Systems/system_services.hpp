@@ -33,6 +33,8 @@
 #include "../Objects/game_object_manager.hpp"
 #include "../Events/event_manager.hpp"
 #include "../Inputs/input_manager.hpp"
+#include "../Scenes/scene_manager.hpp"
+#include "../Scripting/scripting_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -41,7 +43,6 @@
 #include "Graphics/color_component.hpp"
 #include "Collision/collision_component.hpp"
 #include "Logic/logic_component.hpp"
-#include "../Scenes/scene_manager.hpp"
 
 //===================//
 //  DEFINES
@@ -53,6 +54,7 @@
 #define COMPONENT_MANAGER   services_.GetComponentManager()
 #define INPUT_MANAGER       services_.GetInputManager()
 #define SCENE_MANAGER       services_.GetSceneManager()
+#define SCRIPT_MANAGER      services_.GetScriptingManager()
 
 #define DELTA_TIME          services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -72,12 +74,14 @@ namespace Engine
                 ComponentManager& componentManager,
                 EventManager& eventManager,
                 InputManager& inputManager,
-                SceneManager& sceneManager)
+                SceneManager& sceneManager,
+                ScriptingManager& scriptingManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
                 inputManager_(inputManager),
-                sceneManager_(sceneManager)
+                sceneManager_(sceneManager),
+                scriptingManager_(scriptingManager)
             {
             
             }
@@ -97,6 +101,9 @@ namespace Engine
             // Getter for SceneManager
             SceneManager& GetSceneManager() { return sceneManager_; }
 
+            // Getter for ScriptingManager
+            ScriptingManager& GetScriptingManager() { return scriptingManager_; }
+
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
 
@@ -107,6 +114,7 @@ namespace Engine
             EventManager& eventManager_;
             InputManager& inputManager_;
             SceneManager& sceneManager_;
+            ScriptingManager& scriptingManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

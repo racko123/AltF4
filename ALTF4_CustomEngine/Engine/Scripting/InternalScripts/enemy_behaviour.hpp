@@ -1,8 +1,14 @@
+//////////////////////////////////////////////////
+// EXAMPLE OF NATIVE ENEMY BEHAVIOUR C++ SCRIPT
+//////////////////////////////////////////////////
+
 #pragma once
 
-#include "behaviour.hpp"
+#include "../behaviour.hpp"
+#include "../../Systems/system_services.hpp"
 
 using namespace Engine;
+using namespace Window;
 
 class EnemyBehaviour : public Behaviour
 {
@@ -16,7 +22,7 @@ class EnemyBehaviour : public Behaviour
 	public:
 		void Start(Engine::GameObject) override
 		{
-			target = GAME_OBJECT_MANAGER.FindGameObjectByName("Player");
+			target = GetService().FindGameObjectByName("Player");
 		}
 
 		void Update(Engine::GameObject identifier) override

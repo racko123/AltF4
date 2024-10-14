@@ -37,7 +37,7 @@ namespace Editor
 		public:
 			// Parameterised constructor to handle dependencies
 			GameEditor(GameViewBuffer& gameViewBuffer, Engine::GameEngine& gameEngine, Window::ImGuiHelper& imguiHelper)
-				: selectedIdentifier_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
+				: fileFinder_(), selectedIdentifier_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
 				gameEngine_(gameEngine), imguiHelper_(imguiHelper) {}
 
 			// Draw the GUI

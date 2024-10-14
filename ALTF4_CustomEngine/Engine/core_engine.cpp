@@ -28,7 +28,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 	inputManager_(),
 	serialiseManager_(gameObjectManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
-	services_(gameObjectManager_, componentManager_, eventManager_, inputManager_, sceneManager_),
+	scriptingManager_(),
+	services_(gameObjectManager_, componentManager_, eventManager_, inputManager_, sceneManager_, scriptingManager_),
 	systemManager_(services_)
 {
 
@@ -36,6 +37,10 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 
 void Engine::GameEngine::Initialise()
 {
+	// Set up Scripting Manager
+	scriptingManager_.Initialise();
+	scriptingManager_.SetupLuaBindings(gameObjectManager_);
+	
 	// Register Systems
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager_.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");

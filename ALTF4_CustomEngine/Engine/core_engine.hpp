@@ -60,6 +60,9 @@
 // Provides the class to the scene manager
 #include "Scenes/scene_manager.hpp"
 
+// Provides the class to the scripting manager
+#include "Scripting/scripting_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -106,15 +109,32 @@ namespace Engine
 			// Terminate managers and systems
 			void Terminate();
 
-			// Getters for managers
+			// Getter for EventManager
 			EventManager& GetEventManager() { return eventManager_; }
+
+			// Getter for ComponentManager
 			ComponentManager& GetComponentManager() { return componentManager_; }
+
+			// Getter for GameObjectManager
 			GameObjectManager& GetGameObjectManager() { return gameObjectManager_; }
+
+			// Getter for InputManager
 			InputManager& GetInputManager() { return inputManager_; }
-			SystemServices& GetServices() { return services_; }
-			SystemManager& GetSystemManager() { return systemManager_; }
+
+			// Getter for SerialiseManager
 			SerialiseManager& GetSerialiseManager() { return serialiseManager_; }
+
+			// Getter for SceneManager
 			SceneManager& GetSceneManager() { return sceneManager_; }
+
+			// Getter for SystemServices
+			SystemServices& GetServices() { return services_; }
+
+			// Getter for SystemManager
+			SystemManager& GetSystemManager() { return systemManager_; }
+
+			// Getter for ScriptingManager
+			ScriptingManager& GetScriptingManager() { return scriptingManager_; }
 
 		private:
 			// Max objects that can be allocated
@@ -127,8 +147,9 @@ namespace Engine
 			InputManager inputManager_;		
 			SerialiseManager serialiseManager_;
 			SceneManager sceneManager_;
+			ScriptingManager scriptingManager_;
 			SystemServices services_;
-			SystemManager systemManager_;
+			SystemManager systemManager_;		
 	};
 }
 #endif// __CORE_ENGINE__

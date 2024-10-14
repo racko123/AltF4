@@ -21,9 +21,6 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Includes for services system can access
-#include "../system_services.hpp"
-
 //===================//
 //  DECLARATION
 //===================//
@@ -33,24 +30,17 @@ namespace Engine
 	class Behaviour
 	{
 		public:
-			// Parameterised constructor for dependencies
-			Behaviour(Engine::SystemServices& services) : services_(services) {}
-
 			// Pure virtual function for when Behaviour is added to object
-			virtual void Start(GameObject identifier) = 0;
+			virtual void Start(size_t identifier) = 0;
 
 			// Pure virtual function for object update
-			virtual void Update(GameObject identifier) = 0;
+			virtual void Update(size_t identifier) = 0;
 
 			// Pure virtual function for when Behaviour is removed from object
-			virtual void Exit(GameObject identifier) = 0;
+			virtual void Exit(size_t identifier) = 0;
 
 			// Virtual destructor for base classes
 			virtual ~Behaviour() = default;
-
-		protected:
-			// Dependency for referencing system
-			Engine::SystemServices& services_;
 	};
 }
 

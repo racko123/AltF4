@@ -24,14 +24,8 @@
 // Provides the system interface
 #include "../system.hpp"
 
-// Lua Behaviours for registeration
-#include "lua_behaviour.hpp"
-
 // Provides the logic component class
 #include "logic_component.hpp"
-
-// Object Behaviours for registeration
-#include "player_behaviour.hpp"
 
 //===================//
 //  DECLARATIONS
@@ -45,14 +39,6 @@ namespace Engine
 		using System::System;
 
 		public:
-			// Register behaviour into the logic system
-			template<typename T>
-			void RegisterBehaviour(std::string const& behaviourName);
-
-			void RegisterScript(std::string const& behaviourName, std::string const& path);
-			void LoadScripts();
-			void UnloadScripts();
-
 			// Initialise the logic system. This will register the components and behaviours
 			void Initialise() override;
 
@@ -60,29 +46,8 @@ namespace Engine
 			void Update() override;
 
 			// Terminate the logic system.
-			void Terminate() override;
-
-		private:
-			sol::state luaInterpretor_;
-			std::unordered_map<std::string, std::unique_ptr<Behaviour>> behaviours_;
+			void Terminate() override;			
 	};
-}
-
-//===================//
-//  DEFINTIONS
-//===================//
-
-template<typename T>
-void Engine::LogicSystem::RegisterBehaviour(std::string const& behaviourName)
-{
-	static_assert(std::is_base_of<Behaviour, T>::value, "T must be derived from Behaviour");
-
-	if (behaviours_.find(behaviourName) != behaviours_.end())
-	{
-		THROW_ERROR("Referenced behaviour " + behaviourName + " is already registered.");
-	}
-
-	behaviours_[behaviourName] = std::make_unique<T>(services_);
 }
 
 #endif // end of __LOGIC_SYSTEM__
