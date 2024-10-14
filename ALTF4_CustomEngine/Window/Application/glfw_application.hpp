@@ -59,7 +59,8 @@ namespace Window
 		static bool Initialise(Config windowsConfig);
 
 		// Updates the delta time, and FPS with the given interval (also prints the FPS to console)
-		static void UpdateTime(double fpsInterval = 1.0);
+		// If reset is enabled, this will ensure the next frame will be treated as the first frame of the application
+		static void UpdateTime(double fpsInterval = 1.0, bool reset = false);
 
 		// Sets the window title
 		static void SetWindowTitle();

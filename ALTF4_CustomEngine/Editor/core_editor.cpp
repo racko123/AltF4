@@ -240,6 +240,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 			{
 				gameEngine_.GetSceneManager().SetScene(fileName);
 				gameEngine_.GetSceneManager().LoadScene();
+				Window::Console::Log("Loaded Level: " + fileName);
 			});
 	}
 
@@ -772,7 +773,7 @@ void Editor::GameEditor::DrawSceneView()
 				if (ImGui::MenuItem("Play"))
 				{
 					gameEngine_.GetSceneManager().LoadScene();
-					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Playing);
+					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
 					ImGui::SetWindowFocus("Game View");
 				}
 			}
@@ -841,7 +842,7 @@ void Editor::GameEditor::DrawGameView()
 				if (ImGui::MenuItem("Play"))
 				{
 					gameEngine_.GetSceneManager().LoadScene();
-					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Playing);
+					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
 				}
 			}
 			else

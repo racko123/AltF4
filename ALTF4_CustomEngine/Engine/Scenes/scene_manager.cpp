@@ -45,8 +45,8 @@ void Engine::SceneManager::LoadScene()
 
 	// Load level
 	serialiseManager_.LoadLevel(currentScene);
-	Window::Console::Log("Loaded Level: " + currentScene);
-	Window::Console::Log("Total Object Count: " + std::to_string(gameObjectManager_.GetAllActiveGameObjects().size()));
+	// Window::Console::Log("Loaded Level: " + currentScene);
+	// Window::Console::Log("Total Object Count: " + std::to_string(gameObjectManager_.GetAllActiveGameObjects().size()));
 }
 
 void Engine::SceneManager::LoadStressTestLevel()
@@ -70,13 +70,13 @@ void Engine::SceneManager::LoadStressTestLevel()
 		gameObjectManager_.GetComponent<TransformComponent>(id).position.Set(distW(dre), distH(dre));
 	}
 
-	Window::Console::Log("Loaded Level: Custom Level with 2500 objects");
-	Window::Console::Log("Total Object Count: " + std::to_string(gameObjectManager_.GetAllActiveGameObjects().size()));
+	// Window::Console::Log("Loaded Level: Custom Level with 2500 objects");
+	// Window::Console::Log("Total Object Count: " + std::to_string(gameObjectManager_.GetAllActiveGameObjects().size()));
 }
 
 void Engine::SceneManager::SetGameState(GameState newGameState, bool triggerEvent)
 {
-	if (triggerEvent)
+	if (triggerEvent == true)
 	{
 		eventManager_.Trigger<EventType::OnGameStateChange>(static_cast<char>(newGameState));
 	}
@@ -87,4 +87,23 @@ void Engine::SceneManager::SetGameState(GameState newGameState, bool triggerEven
 	}
 
 	currentGameState = newGameState;
+
+	switch (currentGameState)
+	{
+		case GameState::Ready:
+			Window::Console::Log("------ Game is Initialising ------");
+			break;
+
+		case GameState::Playing:
+			Window::Console::Log("------ Game is Playing ------");
+			break;
+
+		case GameState::Paused:
+			Window::Console::Log("------ Game is Paused ------");
+			break;
+
+		case GameState::Stopped:
+			Window::Console::Log("------ Game has Stopped ------");
+			break;
+	}
 }

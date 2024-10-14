@@ -161,10 +161,12 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	return true;
 }
 
-void Window::GLFWApplication::UpdateTime(double fpsInterval)
+void Window::GLFWApplication::UpdateTime(double fpsInterval, bool reset)
 {
 	// Calculate delta time (time between previous frame and current frame)
 	static double previousTime = glfwGetTime();
+	// to prevent a huge time step due to paused game state
+	if (reset) previousTime = glfwGetTime(); 
 	double currentTime = glfwGetTime();
 	deltaTime = currentTime - previousTime;
 	previousTime = currentTime;

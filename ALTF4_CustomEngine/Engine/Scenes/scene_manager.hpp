@@ -38,6 +38,7 @@ namespace Engine
 {
 	enum class GameState : char
 	{
+		Ready,
 		Playing,
 		Paused,
 		Stopped

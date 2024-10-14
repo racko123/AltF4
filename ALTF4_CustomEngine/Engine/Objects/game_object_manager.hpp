@@ -103,6 +103,9 @@ namespace Engine
 			// Get the first object in the memory with the name
 			GameObject FindGameObjectByName(std::string const& name);
 
+			// Returns true if the game objet is active.
+			bool IsGameObjectActive(GameObject identifier) const;
+
 			// Returns a constant reference to the list of all active game objects.
 			std::vector<GameObject> const& GetAllActiveGameObjects() const;
 

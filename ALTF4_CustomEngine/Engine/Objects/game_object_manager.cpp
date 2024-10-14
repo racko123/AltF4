@@ -176,6 +176,12 @@ Engine::GameObject Engine::GameObjectManager::FindGameObjectByName(std::string c
 	THROW_ERROR("Failed to find game object with the name: " + name);
 }
 
+bool Engine::GameObjectManager::IsGameObjectActive(GameObject identifier) const
+{
+	auto it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), identifier);
+	return it != activeGameObjects_.end();
+}
+
 std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllActiveGameObjects() const
 {
 	return activeGameObjects_;

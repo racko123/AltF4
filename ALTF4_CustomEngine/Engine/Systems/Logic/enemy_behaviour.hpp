@@ -21,7 +21,7 @@ class EnemyBehaviour : public Behaviour
 
 		void Update(Engine::GameObject identifier) override
 		{
-			std::cout << ">..<" << std::endl;
+			if (GAME_OBJECT_MANAGER.IsGameObjectActive(target) == false) return;
 
 			if (GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(target) == false ||
 				GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(identifier) == false)

@@ -195,7 +195,7 @@ void Engine::EventManager::Trigger(typename EventTypeTraits<Type>::ContextType c
 	{
 		size_t identifier = it->second;
 
-		if (callbacks_.count(identifier))
+		if (callbacks_.find(identifier) != callbacks_.end())
 		{
 			callbacks_[identifier](eventContext);
 		}

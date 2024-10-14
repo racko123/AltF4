@@ -75,8 +75,10 @@ int main()
 		// Set and load scene
 		gameEngine.GetSceneManager().SetScene(configFile.scene);
 		gameEngine.GetSceneManager().LoadScene();
+		Window::Console::Log("Loaded Level: " + configFile.scene);
+
 		gameEngine.GetSceneManager().SetGameState(mode == Window::LaunchMode::Standalone ? 
-			Engine::GameState::Playing : Engine::GameState::Stopped, false);
+			Engine::GameState::Ready : Engine::GameState::Stopped, false);
 
 		// Initialise imgui interface
 		imguiHelper.Initialise(Window::GLFWApplication::ptrWindow);
@@ -107,7 +109,13 @@ int main()
 					gameViewBuffer.GameViewBufferStart();
 				}
 
-				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
+				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Ready)
+				{
+					// reset glfw time
+					Window::GLFWApplication::UpdateTime(1.0, true);
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Playing);
+				}
+				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
 				{				
 					Window::GLFWApplication::UpdateTime();
 					gameEngine.Update();		
