@@ -18,6 +18,8 @@
 // Main header
 #include "lua_helper.hpp"
 
+#include "../../Systems/Physics/physics_system.hpp"
+
 //===================//
 //  DEFINTIIONS
 //===================//
@@ -52,22 +54,70 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 	luaInterpretor.set_function("Log", &Window::Console::Log);
 
+	//===================//
+	//  VECTOR 2D
+	//===================//
+
 	luaInterpretor.new_usertype<Vector2D>(
-		"Vector2D", sol::no_constructor,
+		// Vector2D has a default constructor and a parameterised contructor
+		"Vector2D", sol::no_constructor, //sol::constructors<Vector2D(), Vector2D(float, float)>(),
+		// Variables for Vector2D
 		"x", &Vector2D::x,
 		"y", &Vector2D::y,
+		// Operator overloads for Vector2D
 		sol::meta_function::addition, static_cast<Vector2D(*)(Vector2D const&, Vector2D const&)>(operator+),
 		sol::meta_function::subtraction, static_cast<Vector2D(*)(Vector2D const&, Vector2D const&)>(operator-),
 		sol::meta_function::multiplication, static_cast<Vector2D(*)(Vector2D const&, float)>(operator*),
 		sol::meta_function::division, static_cast<Vector2D(*)(Vector2D const&, float)>(operator/)
 	);
+	luaInterpretor.set_function("CreateVector2D", [](){ return Vector2D(); });
+	luaInterpretor.set_function("CreateVector2D", [](float x, float y) { return Vector2D(x, y); });
+
+	//===================//
+	//  TRANSFORM CMP
+	//===================//
 
 	luaInterpretor.new_usertype<TransformComponent>(
+		// TransformComponent is not allowed to be constructed
 		"TransformComponent", sol::no_constructor,
+		// Variables for TransformComponent
 		"position", &TransformComponent::position,
 		"rotation", &TransformComponent::rotation,
 		"scale", &TransformComponent::scale
 	);
+
+	// Get Transform function
+	luaInterpretor.set_function("GetTransform", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<TransformComponent>(identifier);
+		});
+
+	//===================//
+	//  PHYSICS CMP
+	//===================//
+
+	luaInterpretor.new_usertype<PhysicsComponent>(
+		// PhysicsComponent is not allowed to be constructed
+		"PhysicsComponent", sol::no_constructor,
+		// Variables for PhysicsComponent
+		"frictionFactor", &PhysicsComponent::frictionFactor,
+		"isUsingExternalForces", &PhysicsComponent::isUsingExternalForces,
+		"mass", &PhysicsComponent::mass,
+		"velocity", &PhysicsComponent::velocity
+	);
+
+	// Apply force function
+	luaInterpretor.set_function("ApplyForce", &ApplyForce);
+
+	// Get Physics function
+	luaInterpretor.set_function("GetPhysics", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<PhysicsComponent>(identifier);
+		});
+
+	//===================//
+	//  OTHER
+	//===================//
 
 	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
 		{
@@ -79,8 +129,5 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return static_cast<float>(Window::GLFWApplication::deltaTime);
 		});
 
-	luaInterpretor.set_function("GetTransform", [&services](size_t identifier)
-		{
-			return &services.GetGameObjectManager().GetComponent<TransformComponent>(identifier);
-		});
+	
 }
