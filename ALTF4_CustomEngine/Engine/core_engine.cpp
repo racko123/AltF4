@@ -29,7 +29,19 @@ Engine::GameEngine::GameEngine(size_t maxObjects)
 	serialiseManager_(gameObjectManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
 	scriptingManager_(),
-	services_(gameObjectManager_, componentManager_, eventManager_, inputManager_, sceneManager_, scriptingManager_),
+	assetManager_(gameObjectManager_),
+	graphicsManager_(assetManager_),
+	services_
+	(
+		gameObjectManager_, 
+		componentManager_, 
+		eventManager_, 
+		inputManager_, 
+		sceneManager_, 
+		scriptingManager_, 
+		assetManager_,
+		graphicsManager_
+	),
 	systemManager_(services_)
 {
 

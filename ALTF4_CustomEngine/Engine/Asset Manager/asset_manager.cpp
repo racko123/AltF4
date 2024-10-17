@@ -13,22 +13,41 @@
 //  HEADERS
 //===================//
 #define STB_IMAGE_IMPLEMENTATION
-#include "texture_loader.hpp"
+#include "asset_manager.hpp"
 
-std::unordered_map<std::string, GLuint> textureImageMap{};
 
-namespace Engine 
+namespace Engine
 {
-    void LoadTexture() 
+
+    AssetManager::AssetManager(GameObjectManager& gameObjectManager)
     {
-        std::string image_path = std::filesystem::current_path().string() + "/Assets/Textures";
-        if (!std::filesystem::exists(image_path)) 
+        LoadTexture();
+        LoadPrefab(gameObjectManager);
+    }
+
+
+    void AssetManager::LoadTexture()
+    {
+        std::string imagePath = std::filesystem::current_path().string() + "/Assets/Textures";
+        int counter = 0;
+        while (!std::filesystem::exists(imagePath))
         {
             std::cout << "Image path ERROR" << std::endl;
-            std::exit(EXIT_FAILURE);
+            std::string backUpPath = std::filesystem::current_path().string();
+            for (int i = 0; i < counter; ++i)
+            {
+                backUpPath += "../";
+            }
+            backUpPath += "Assets/Textures";
+            imagePath = backUpPath;
+            ++counter;
+            if (counter == 3)
+            {
+                std::exit(EXIT_FAILURE);
+            }
         }
 
-        for (const auto& entry : std::filesystem::directory_iterator(image_path)) 
+        for (const auto& entry : std::filesystem::directory_iterator(imagePath))
         {
             // Full file path 
             std::string filePath = entry.path().string();
@@ -36,7 +55,7 @@ namespace Engine
             std::string fileName = entry.path().stem().string();
 
             // tell stb_image.h to flip loaded texture's on the y-axis.
-            stbi_set_flip_vertically_on_load(true); 
+            stbi_set_flip_vertically_on_load(true);
 
             // Generate and bind texture
             GLuint texture;
@@ -55,13 +74,13 @@ namespace Engine
             // Load image, create texture and generate mipmaps
             int width, height, nrChannels;
             unsigned char* data = stbi_load(filePath.c_str(), &width, &height, &nrChannels, 0);
-            if (data) 
+            if (data)
             {
                 GLenum format = (nrChannels == 4) ? GL_RGBA : GL_RGB;
                 glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
                 glGenerateMipmap(GL_TEXTURE_2D);
             }
-            else 
+            else
             {
                 std::cout << "Failed to load texture: " << fileName << std::endl;
                 std::exit(EXIT_FAILURE);
@@ -73,14 +92,14 @@ namespace Engine
             // Store texture in map
             textureImageMap[fileName] = texture;
         }
-        //// Print file under image folder 
-        //for (const auto& [textureName, textureID] : textureImageMap) 
-        //{
-        //    std::cout << "Image Name: " << textureName << ", Texture ID: " << textureID << std::endl;
-        //}
+    }
+
+    void AssetManager::LoadPrefab(GameObjectManager& gameObjectManager)
+    {
+        std::vector<std::pair<std::string, GameObject>> const& prefabList = gameObjectManager.GetPrefabList();
+        for (size_t i = 0; i < prefabList.size(); ++i)
+        {
+
+        }
     }
 }
-
-
-
-
