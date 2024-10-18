@@ -122,6 +122,9 @@ namespace Engine
             // Getter for AssetManager
             AssetManager& GetAssetManager() { return assetManager_; }
 
+            // Getter for GraphicsManager
+            GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
+
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
 

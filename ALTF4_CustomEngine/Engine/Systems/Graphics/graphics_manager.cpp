@@ -405,6 +405,7 @@ namespace Engine
 		models_["circle"] = model;
 	}
 
+
 	glm::mat3 GraphicsManager::CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation)
 	{
 		// Calculate World Position to account for origin at top left
@@ -540,4 +541,79 @@ namespace Engine
 			break;
 		}
 	}
+
+
+	void Engine::GraphicsManager::DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth, PresetColour presetColour)
+	{
+		Vector2D direction = endPos - startPos;
+		Vector2D scale{};
+		scale.Set(ComputeLength(direction), lineWidth);
+		float rotation = -1.0f * atan2f(direction.y, direction.x) * (180.0f / PI);
+		Vector2D position = startPos + direction * 0.5f;
+		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
+		glm::vec4 color = 
+		{ 
+			Colour4D(presetColour).red, 
+			Colour4D(presetColour).green, 
+			Colour4D(presetColour).blue, 
+			0.5f 
+		};
+		DrawColor(transform, "square", color);
+	}
+
+
+	void Engine::GraphicsManager::DebugDrawCircle(Vector2D pos, float radius, PresetColour presetColour)
+	{
+		Colour4D colour4d = Colour4D(presetColour);
+		glm::vec4 color =
+		{
+			colour4d.red,
+			colour4d.green,
+			colour4d.blue,
+			0.5f
+		};
+		Vector2D scale{ radius, radius };
+		float rotation = 0.0f;
+		Vector2D position = pos;
+		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
+
+		DrawColor(transform, "circle", color);
+	}
+
+
+	void Engine::GraphicsManager::DebugDrawDot(Vector2D pos, float dotScale, PresetColour presetColour)
+	{
+		Colour4D colour4d = Colour4D(presetColour);
+		glm::vec4 color =
+		{
+			colour4d.red,
+			colour4d.green,
+			colour4d.blue,
+			0.5f
+		};
+		Vector2D scale{ dotScale, dotScale };
+		float rotation = 0;
+		Vector2D position = pos;
+		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
+
+		DrawColor(transform, "dot", color);
+	}
+
+
+	void Engine::GraphicsManager::DebugDrawSquare(Vector2D pos, Vector2D size, float rotation, PresetColour presetColour)
+	{
+		Colour4D colour4d = Colour4D(presetColour);
+		glm::vec4 color =
+		{
+			colour4d.red,
+			colour4d.green,
+			colour4d.blue,
+			0.5f
+		};
+
+		glm::mat3 transform = CalculateTransformationMatrix(pos, size, rotation);
+		DrawColor(transform, "square", color);
+
+	}
+
 }

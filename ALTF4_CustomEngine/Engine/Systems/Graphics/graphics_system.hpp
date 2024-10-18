@@ -64,6 +64,8 @@ namespace Engine
 		//===================//
 		// Data Member
 		//===================//
+		bool debugDrawVelocity = false;
+		bool debugDrawCollider = false;
 	};
 
 }

@@ -18,9 +18,6 @@
 // Main header
 #include "collision_system.hpp"
 
-// For debugging
-#include "../../Debug/debug_draw_component.hpp"
-
 //===================//
 //  DEFINITIONS
 //===================//
@@ -140,12 +137,6 @@ namespace Engine
         {
             CollisionComponent& collision = collisionPool.GetObjectReference(index);
             collision.SetColliding(false);
-
-            // draw collider
-            DEBUG_DRAW_SQUARE(DebugDrawType::DebugDrawCollider, PresetColour::COLOUR_RED, index, 
-                collision.GetPosition(),
-                Vector2D(collision.GetSize().x * collision.GetScale().x, 
-                    collision.GetSize().y * collision.GetScale().y));
         }
 
         // Detect collisions using pre-calculated AABBs
@@ -169,12 +160,6 @@ namespace Engine
 
                     // Store collision pair for later processing
                     collisionPairs.emplace_back(objectA, objectB);
-
-                    // Debug drawing for colliding objects
-                    DEBUG_DRAW_SQUARE(DebugDrawType::DebugDrawCollider, PresetColour::COLOUR_GREEN, objectA, 
-                        collisionA.GetPosition(), collisionA.GetSize());
-                    DEBUG_DRAW_SQUARE(DebugDrawType::DebugDrawCollider, PresetColour::COLOUR_GREEN, objectB, 
-                        collisionB.GetPosition(), collisionB.GetSize());
                 }
             }
         }

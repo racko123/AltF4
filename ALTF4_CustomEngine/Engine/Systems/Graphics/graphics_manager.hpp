@@ -62,6 +62,18 @@ namespace Engine
 
 		static void DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4& color);
 
+		// Draw a line with the specified start and end positions, color, and line width
+		static void DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColour presetColour = PresetColour::COLOUR_RED);
+
+		// Draw a circle with the specified position and radius
+		static void DebugDrawCircle(Vector2D pos, float radius, PresetColour presetColour = PresetColour::COLOUR_RED);
+
+		// Draw a dot at the specified position with the given scale
+		static void DebugDrawDot(Vector2D pos, float dotScale = 1.0f, PresetColour presetColour = PresetColour::COLOUR_RED);
+
+		// Draw a square at the specified position and size
+		static void DebugDrawSquare(Vector2D pos, Vector2D size, float rotation = 0, PresetColour presetColour = PresetColour::COLOUR_RED);
+
 		// Calculate the transform for the model_to_display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
 
@@ -85,6 +97,8 @@ namespace Engine
 
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
+
+		// Reference to asset manager for the assets
 		AssetManager& assetManager_;
 	};
 }

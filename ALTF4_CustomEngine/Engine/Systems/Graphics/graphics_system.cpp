@@ -29,7 +29,6 @@ namespace Engine
 	{
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
-		COMPONENT_MANAGER.RegisterComponent<Engine::DebugDrawComponent>("DebugDrawComponent");
 		SetDebugEvent();
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
@@ -46,12 +45,16 @@ namespace Engine
 
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& TexturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
+		auto& PhysicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 		auto& ColorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& CollisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
 
 		// iterating all ACTIVE transform components
 		for (size_t index : transformPool.GetAllActiveObjectIndexes())
 		{
 			TransformComponent& transform = transformPool.GetObjectReference(index);
+			PhysicsComponent& physicsComponent = PhysicsPool.GetObjectReference(index);
+			CollisionComponent& collisionComponent = CollisionPool.GetObjectReference(index);
 			glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
 										(
 											transform.position, 
@@ -64,8 +67,47 @@ namespace Engine
 				// reference to the texture components
 				TextureComponent& textureComponent = TexturePool.GetObjectReference(index);
 				Engine::GraphicsManager::DrawTexture(transformMatrix, textureComponent.GetModelRef());
+				if (debugDrawVelocity && PhysicsPool.IsObjectActive(index))
+				{
+					Engine::GraphicsManager::DebugDrawLine(transform.position, transform.position + physicsComponent.velocity);
+				}
+
+				else if (debugDrawCollider && CollisionPool.IsObjectActive(index))
+				{
+					if (collisionComponent.IsColliding())
+					{
+						Engine::GraphicsManager::DebugDrawSquare
+						(
+							collisionComponent.GetPosition(),
+							Vector2D
+							(
+								collisionComponent.GetSize().x * collisionComponent.GetScale().x, 
+								collisionComponent.GetSize().y * collisionComponent.GetScale().y
+							),
+							0.0f,
+							PresetColour::COLOUR_GREEN
+						);
+					}
+
+					else
+					{
+						Engine::GraphicsManager::DebugDrawSquare
+						(
+							collisionComponent.GetPosition(),
+							Vector2D
+							(
+								collisionComponent.GetSize().x * collisionComponent.GetScale().x,
+								collisionComponent.GetSize().y * collisionComponent.GetScale().y
+							),
+							0.0f,
+							PresetColour::COLOUR_RED
+						);
+					}
+				}
+
+
 			}
-			else if (ColorPool.IsObjectActive(index))
+			if (ColorPool.IsObjectActive(index))
 			{
 				ColorComponent& ColorComponent = ColorPool.GetObjectReference(index);
 				Engine::GraphicsManager::DrawColor(transformMatrix, ColorComponent.GetModelRef(), ColorComponent.color_);
@@ -79,23 +121,29 @@ namespace Engine
 	void Engine::GraphicsSystem::SetDebugEvent()
 	{
 		Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback(
-			[](Engine::EventContext const& context)
+			[this](Engine::EventContext const& context)
 			{
-				DebugDrawComponent::currentDebugDraw = 
+				currentDebugDraw = 
 					static_cast<DebugDrawType>(context.GetContext<Engine::EventType::SetDebugDraw>());
 
-				switch (DebugDrawComponent::currentDebugDraw)
+				switch (currentDebugDraw)
 				{
 					case DebugDrawType::DebugDrawCollider:
 						Window::Console::Log("Debug Draw Mode is enabled: Collider");
+						debugDrawCollider = true;
+						debugDrawVelocity = false;
 						break;
 
 					case DebugDrawType::DebugDrawVelocity:
 						Window::Console::Log("Debug Draw Mode is enabled: Velocity");
+						debugDrawCollider = false;
+						debugDrawVelocity = true;
 						break;
 
 					case DebugDrawType::DebugDrawNone:
 						Window::Console::Log("Debug Draw Mode is disabled");
+						debugDrawCollider = false;
+						debugDrawVelocity = false;
 						break;
 
 					default:
