@@ -23,6 +23,8 @@ namespace Engine
 {
 	std::unordered_map<std::string, Engine::GraphicsManager::Model> Engine::GraphicsManager::models_;
 	std::unordered_map<std::string, Engine::Shader> Engine::GraphicsManager::shaderProgramContainer_;
+	std::unordered_map <std::string, std::vector<size_t>> Engine::GraphicsManager::renderLayer;
+	std::vector<std::string> Engine::GraphicsManager::renderOrder;
 }
 
 
@@ -31,6 +33,15 @@ namespace Engine
 	GraphicsManager::GraphicsManager(AssetManager& assetManager)
 		: assetManager_(assetManager)
 	{
+		renderOrder = { "background", "middleground", "foreground", "debug", "UI" };
+		renderLayer =
+		{
+			{"background", {}},		// Background layer
+			{"middleground", {}},	// Middle layer
+			{"foreground", {}},		// Foreground layer
+			{"debug", {}},			// Debug layer
+			{"UI", {}}				// UI layer
+		};
 		InitialiseShaderProgram();
 		InitialiseModel();
 	}
@@ -615,5 +626,4 @@ namespace Engine
 		DrawColor(transform, "square", color);
 
 	}
-
 }

@@ -60,6 +60,11 @@ namespace Engine
 		// Set up the debug event, where debug draw will be enabled or disabled with a button push
 		void SetDebugEvent();
 
+		// Update the object index into the different layers for rendering
+		void UpdateRenderLayer();
+
+		// Render the active object based on the layers 
+		void RenderLayers();
 
 		//===================//
 		// Data Member

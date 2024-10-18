@@ -98,6 +98,8 @@ namespace Engine
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
 
+		static std::unordered_map <std::string, std::vector<size_t>> renderLayer;
+		static std::vector<std::string> renderOrder;
 		// Reference to asset manager for the assets
 		AssetManager& assetManager_;
 	};

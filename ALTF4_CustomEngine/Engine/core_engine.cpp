@@ -74,7 +74,7 @@ void Engine::GameEngine::Update()
 {
 	// Update Inputs
 	inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
-
+	
 	// Update All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 }
