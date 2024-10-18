@@ -71,7 +71,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;lua54.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\lua\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalOptions>/NODEFAULTLIB:LIBCMT %(AdditionalOptions)</AdditionalOptions>
+      <IgnoreSpecificDefaultLibraries>LIBCMT</IgnoreSpecificDefaultLibraries>
     </Link>
     <PostBuildEvent>
       <Command>xcopy "$(ProjectDir)Assets\*" "$(OutDir)Assets\" /s /r /y /q
@@ -100,6 +100,7 @@ xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"</Command>
       <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;lua54.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\lua\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+      <IgnoreSpecificDefaultLibraries>LIBCMT</IgnoreSpecificDefaultLibraries>
     </Link>
     <PostBuildEvent>
       <Command>xcopy "$(ProjectDir)Assets\*" "$(OutDir)Assets\" /s /r /y /q
