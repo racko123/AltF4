@@ -34,9 +34,8 @@ namespace Engine
 		//===================//
 		// Interface
 		//===================//
+		// Parameterized constructor that takes in the asset manager for the texture
 		GraphicsManager(AssetManager& assetManager);
-
-
 
 		// Initialise the shader program and store it in shaderProgramContainer
 		void InitialiseShaderProgram();
@@ -46,22 +45,25 @@ namespace Engine
 
 		// Helper function to initialise texture model
 		void InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID);
+
 		// Helper function to initialise color model
 		void InitialiseColorModel();
+
 		// Initialise Square mesh. Note that Line mesh uses the same model. This is because glLineWidth()
 		// is deprecated in OpenGL 4.5. To get lines of thicker width, a square mesh is used.
 		// Use "line" and "square" to signal which type of mesh is intended to be used
 		void InitialiseColorSquare();
+
 		// Initialise Dot mesh
 		void InitialiseColorDot();
+
 		// Initialise Circle mesh
 		void InitialiseColorCircle();
 
-		
+		// Render with texture
+		static void DrawTexture(std::vector<glm::mat3>& transformMatrix, std::string model);
 
-
-		static void DrawTexture(glm::mat3& transformMatrix, std::string model);
-
+		// Render with color
 		static void DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4& color);
 
 		// Draw a line with the specified start and end positions, color, and line width
@@ -79,7 +81,11 @@ namespace Engine
 		// Calculate the transform for the model_to_display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
 
+		// Set currentShader pointer to null so that next frame it can check
+		// with the shader program used.
 		static void ClearRender();
+
+		static void ClearInstanceTransform();
 
 		// Model or Mesh 
 		struct Model
@@ -102,8 +108,9 @@ namespace Engine
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
 		static Shader* currentShader;
-		static std::unordered_map <std::string, std::vector<size_t>> renderLayer;
+		static std::unordered_map <std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
 		static std::vector<std::string> renderOrder;
+		static std::vector<glm::mat3> instanceTransformMatrix;
 		// Reference to asset manager for the assets
 		AssetManager& assetManager_;
 

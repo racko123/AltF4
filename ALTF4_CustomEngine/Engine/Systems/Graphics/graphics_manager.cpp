@@ -23,9 +23,10 @@ namespace Engine
 {
 	std::unordered_map<std::string, GraphicsManager::Model> GraphicsManager::models_;
 	std::unordered_map<std::string, Shader> Engine::GraphicsManager::shaderProgramContainer_;
-	std::unordered_map <std::string, std::vector<size_t>> GraphicsManager::renderLayer;
+	std::unordered_map <std::string, std::vector<std::pair<std::string, size_t>>> GraphicsManager::renderLayer;
 	std::vector<std::string> GraphicsManager::renderOrder;
 	Shader* GraphicsManager::currentShader = nullptr;
+	std::vector<glm::mat3> GraphicsManager::instanceTransformMatrix;
 }
 
 
@@ -465,7 +466,7 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DrawTexture(glm::mat3& transformMatrix, std::string model)
+	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3>& transformMatrix, std::string model)
 	{
 
 		Shader& componentShader = shaderProgramContainer_["texture"];
@@ -477,15 +478,6 @@ namespace Engine
 
 		Model& componentModel = models_[model];
 		glBindVertexArray(componentModel.vaoID_);
-
-		static GLint modelTextureUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
-		if (modelTextureUniformLocation < 0)
-		{
-			Window::Console::Log("Uniform variable doesn't exist!!!");
-			std::exit(EXIT_FAILURE);
-		}
-		glUniformMatrix3fv(modelTextureUniformLocation, 1, GL_FALSE, glm::value_ptr(transformMatrix));
-
 
 
 		// Set uniform value
@@ -510,7 +502,48 @@ namespace Engine
 			glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		}
 
-		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
+		GLuint instanceVBO;
+		glGenBuffers(1, &instanceVBO);
+		glBindBuffer(GL_ARRAY_BUFFER, instanceVBO);
+		// Create storage for VBO
+		glNamedBufferStorage
+		(
+			instanceVBO,
+			transformMatrix.size() * sizeof(glm::mat3),
+			nullptr,
+			GL_DYNAMIC_STORAGE_BIT
+		);
+
+		// Position data
+		glNamedBufferSubData
+		(
+			instanceVBO,
+			0,
+			transformMatrix.size() * sizeof(glm::mat3),
+			transformMatrix.data()
+		);
+		glBindVertexArray(componentModel.vaoID_);
+		
+
+		// Step 2: Setup instancing attributes for transformation matrix
+		// Each matrix will take up 3 attributes (since it's a 3x3 matrix)
+		GLsizei vec3Size = sizeof(glm::vec3);
+		for (int i = 0; i < 3; ++i)
+		{
+			glEnableVertexAttribArray(2 + i); // Assuming you have 3 pre-existing attributes (e.g., position, texture coordinates, etc.)
+			glVertexAttribPointer(2 + i, 3, GL_FLOAT, GL_FALSE, vec3Size * 3, (void*)(uintptr_t)(i * vec3Size));
+			glVertexAttribDivisor(2 + i, 1); // Set attribute divisor for instancing
+		}
+		// Step 3: Perform instanced draw call
+		glDrawElementsInstanced
+		(
+			componentModel.primitiveType_, 
+			componentModel.drawElementCount_, 
+			GL_UNSIGNED_SHORT, 
+			NULL, 
+			static_cast<GLsizei>(transformMatrix.size())
+		);
+		glDeleteBuffers(1, &instanceVBO);
 	}
 
 
@@ -518,7 +551,11 @@ namespace Engine
 	{
 
 		Shader& componentShader = shaderProgramContainer_["color"];
-		componentShader.UseShaderProgram();
+		if (currentShader != &componentShader)
+		{
+			componentShader.UseShaderProgram();
+			currentShader = &componentShader;
+		}
 
 		Model& componentModel = models_[drawShape];
 		glBindVertexArray(componentModel.vaoID_);
@@ -633,8 +670,16 @@ namespace Engine
 
 	}
 
+
 	void Engine::GraphicsManager::ClearRender()
 	{
 		currentShader = nullptr;
+	}
+
+
+	void Engine::GraphicsManager::ClearInstanceTransform()
+	{
+		instanceTransformMatrix.clear();
+		instanceTransformMatrix.reserve(16);
 	}
 }

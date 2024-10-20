@@ -109,21 +109,30 @@ namespace Engine
 		for (size_t index : transformPool.GetAllActiveObjectIndexes())
 		{
 			std::string layerName;
-			Engine::GraphicsManager::renderLayer["debug"].push_back(index);
+			Engine::GraphicsManager::renderLayer["debug"].emplace_back(std::make_pair("debug", index));
 			if (texturePool.IsObjectActive(index))
 			{
 				TextureComponent& textureComponent = texturePool.GetObjectReference(index);
 				layerName = textureComponent.layer;  // Determine the layer
-				Engine::GraphicsManager::renderLayer[layerName].push_back(index);
+				Engine::GraphicsManager::renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
 				continue;
 			}
 			if (colorPool.IsObjectActive(index))
 			{
 				ColorComponent& colorComponent = colorPool.GetObjectReference(index);
 				layerName = colorComponent.layer;  // Determine the layer
-				Engine::GraphicsManager::renderLayer[layerName].push_back(index);
+				Engine::GraphicsManager::renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 			}
 		}
+		for (auto& layer : GraphicsManager::renderLayer)
+		{
+			std::sort(layer.second.begin(), layer.second.end(),
+				[](std::pair<std::string, size_t> const& a, std::pair<std::string, size_t> const& b)
+				{
+					return a.first < b.first;
+				});
+		}
+		
 	}
 
 	void Engine::GraphicsSystem::RenderLayers()
@@ -134,22 +143,26 @@ namespace Engine
 		auto& ColorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& CollisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
 
+		Engine::GraphicsManager::ClearInstanceTransform();
 		// For each layer
 		for (const std::string& layerName : Engine::GraphicsManager::renderOrder)
 		{
 			// Get the objects in this layer
-			std::vector<size_t>& objectIndices = Engine::GraphicsManager::renderLayer[layerName];
-
+			std::vector<std::pair<std::string, size_t>>& objectIndices = Engine::GraphicsManager::renderLayer[layerName];
+			if (objectIndices.size() == 0)
+			{
+				continue;
+			}
 
 			// Render the debug layer
 			if (layerName == "debug")
 			{
-				for (size_t index : objectIndices)
+				for (std::pair<std::string, size_t> pair : objectIndices)
 				{
 					// Reference to the components needed for rendering
-					TransformComponent& transform = transformPool.GetObjectReference(index);
-					PhysicsComponent& physicsComponent = PhysicsPool.GetObjectReference(index);
-					CollisionComponent& collisionComponent = CollisionPool.GetObjectReference(index);
+					TransformComponent& transform = transformPool.GetObjectReference(pair.second);
+					PhysicsComponent& physicsComponent = PhysicsPool.GetObjectReference(pair.second);
+					CollisionComponent& collisionComponent = CollisionPool.GetObjectReference(pair.second);
 
 					// Calculate the transformation matrix
 					glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
@@ -159,13 +172,13 @@ namespace Engine
 						transform.rotation
 					);
 					// Debug Draw for Velocity
-					if (debugDrawVelocity && PhysicsPool.IsObjectActive(index))
+					if (debugDrawVelocity && PhysicsPool.IsObjectActive(pair.second))
 					{
 						Engine::GraphicsManager::DebugDrawLine(transform.position, transform.position + physicsComponent.velocity);
 					}
 
 					// Debug Draw for Collider
-					else if (debugDrawCollider && CollisionPool.IsObjectActive(index))
+					else if (debugDrawCollider && CollisionPool.IsObjectActive(pair.second))
 					{
 						// Draw green if colliding
 						if (collisionComponent.IsColliding())
@@ -203,30 +216,58 @@ namespace Engine
 				continue;
 			}
 
+			std::string currentTexture = TexturePool.GetObjectReference(objectIndices[0].second).GetModelRef();
 			// Render each active object in the current layer
-			for (size_t index : objectIndices)
+			for (size_t i{}; i < objectIndices.size(); ++i)
 			{
+				std::pair<std::string, size_t>& pair = objectIndices[i];
 				// Reference to the components needed for rendering
-				TransformComponent& transform = transformPool.GetObjectReference(index);
-				TextureComponent& textureComponent = TexturePool.GetObjectReference(index);
+				TransformComponent& transform = transformPool.GetObjectReference(pair.second);
+				TextureComponent& textureComponent = TexturePool.GetObjectReference(pair.second);
+
+
 
 				// Calculate the transformation matrix
-				glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
-				(
-					transform.position,
-					transform.scale,
-					transform.rotation
-				);
+				if (currentTexture == textureComponent.GetModelRef())
+				{
+					glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
+					(
+						transform.position,
+						transform.scale,
+						transform.rotation
+					);
+					GraphicsManager::instanceTransformMatrix.push_back(transformMatrix);
+				}
+
 
 				// Draw the texture for this object
-				Engine::GraphicsManager::DrawTexture(transformMatrix, textureComponent.GetModelRef());
+				else if (textureComponent.GetModelRef() != currentTexture)
+				{
+					Engine::GraphicsManager::DrawTexture(GraphicsManager::instanceTransformMatrix, currentTexture);
+					currentTexture = textureComponent.GetModelRef();
+					Engine::GraphicsManager::ClearInstanceTransform();
+					glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
+					(
+						transform.position,
+						transform.scale,
+						transform.rotation
+					);
+					GraphicsManager::instanceTransformMatrix.push_back(transformMatrix);
+				}		
+
+				if (i == objectIndices.size() - 1)
+				{
+					Engine::GraphicsManager::DrawTexture(GraphicsManager::instanceTransformMatrix, currentTexture);
+					currentTexture = textureComponent.GetModelRef();
+					Engine::GraphicsManager::ClearInstanceTransform();
+				}
 
 				// Draw the color for this object
-				if (ColorPool.IsObjectActive(index))
-				{
-					ColorComponent& ColorComponent = ColorPool.GetObjectReference(index);
-					Engine::GraphicsManager::DrawColor(transformMatrix, ColorComponent.GetModelRef(), ColorComponent.color_);
-				}
+				//if (ColorPool.IsObjectActive(pair.second))
+				//{
+				//	ColorComponent& ColorComponent = ColorPool.GetObjectReference(pair.second);
+				//	Engine::GraphicsManager::DrawColor(transformMatrix, ColorComponent.GetModelRef(), ColorComponent.color_);
+				//}
 			}
 		}
 		Engine::GraphicsManager::ClearRender();

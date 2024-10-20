@@ -1,15 +1,17 @@
 #version 450 core
 
-layout (location = 0) in vec2 aVertexPosition;
-layout (location = 1) in vec2 aTexCoord;
+layout (location = 0) in vec2 aVertexPosition;	// Vertex position
+layout (location = 1) in vec2 aTexCoord;	// Texture coordinates
+layout (location = 2) in mat3 instanceMatrix; 	// Instance transformation matrix
 
-layout (location = 0) out vec2 vTexCoord;
-
-uniform mat3 uModel_to_NDC;
+layout (location = 0) out vec2 vTexCoord;	// Texture coordinates to 
+						//fragment shader
 
 void main()
 {
     // Transform the vertex position from model space to NDC space
-    gl_Position = vec4(vec2(uModel_to_NDC * vec3(aVertexPosition, 1.0)), 0.0, 1.0);
+    vec3 worldPosition = instanceMatrix * vec3(aVertexPosition, 1.0);
+    gl_Position = vec4(worldPosition.xy, 0.0, 1.0);
+
     vTexCoord = aTexCoord;
 }
