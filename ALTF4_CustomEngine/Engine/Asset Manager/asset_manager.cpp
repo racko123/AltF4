@@ -19,10 +19,10 @@
 namespace Engine
 {
 
-    AssetManager::AssetManager(GameObjectManager& gameObjectManager)
+    AssetManager::AssetManager(GameObjectManager& gameObjectManager_, ComponentManager& componentManager_)
+        : gameObjectManager(gameObjectManager_), componentManager(componentManager_)
     {
         LoadTexture();
-        LoadPrefab(gameObjectManager);
     }
 
 
@@ -94,12 +94,52 @@ namespace Engine
         }
     }
 
-    void AssetManager::LoadPrefab(GameObjectManager& gameObjectManager)
+    void AssetManager::LoadPrefab()
     {
+        prefab.clear();
         std::vector<std::pair<std::string, GameObject>> const& prefabList = gameObjectManager.GetPrefabList();
+
         for (size_t i = 0; i < prefabList.size(); ++i)
         {
+            Prefab objectPrefab;
 
+            GameObject gameIndex = prefabList[i].second;
+            if (gameObjectManager.IsComponentActive<TransformComponent>(gameIndex))
+            {
+                objectPrefab.transformComponent = gameObjectManager.GetComponent<TransformComponent>(gameIndex);
+                objectPrefab.componentsName.emplace_back("TransformComponent");
+            }
+
+            if (gameObjectManager.IsComponentActive<ColorComponent>(gameIndex))
+            {
+                objectPrefab.colorComponent = gameObjectManager.GetComponent<ColorComponent>(gameIndex);
+                objectPrefab.componentsName.emplace_back("ColorComponent");
+            }
+
+            if (gameObjectManager.IsComponentActive<TextureComponent>(gameIndex))
+            {
+                objectPrefab.textureComponent = gameObjectManager.GetComponent<TextureComponent>(gameIndex);
+                objectPrefab.componentsName.emplace_back("TextureComponent");
+            }
+
+            if (gameObjectManager.IsComponentActive<CollisionComponent>(gameIndex))
+            {
+                objectPrefab.collisionComponent = gameObjectManager.GetComponent<CollisionComponent>(gameIndex);
+                objectPrefab.componentsName.emplace_back("CollisionComponent");
+            }
+
+            if (gameObjectManager.IsComponentActive<PhysicsComponent>(gameIndex))
+            {
+                objectPrefab.physicsComponent = gameObjectManager.GetComponent<PhysicsComponent>(gameIndex);
+                objectPrefab.componentsName.emplace_back("PhysicsComponent");
+            }
+
+            if (gameObjectManager.IsComponentActive<LogicComponent>(gameIndex))
+            {
+                objectPrefab.logicComponent = gameObjectManager.GetComponent<LogicComponent>(gameIndex);
+                objectPrefab.componentsName.emplace_back("LogicComponent");
+            }
+            prefab[prefabList[i].first] = objectPrefab;
         }
     }
 }

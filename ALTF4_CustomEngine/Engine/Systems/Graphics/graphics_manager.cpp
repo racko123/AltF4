@@ -21,10 +21,11 @@
 //===================//
 namespace Engine
 {
-	std::unordered_map<std::string, Engine::GraphicsManager::Model> Engine::GraphicsManager::models_;
-	std::unordered_map<std::string, Engine::Shader> Engine::GraphicsManager::shaderProgramContainer_;
-	std::unordered_map <std::string, std::vector<size_t>> Engine::GraphicsManager::renderLayer;
-	std::vector<std::string> Engine::GraphicsManager::renderOrder;
+	std::unordered_map<std::string, GraphicsManager::Model> GraphicsManager::models_;
+	std::unordered_map<std::string, Shader> Engine::GraphicsManager::shaderProgramContainer_;
+	std::unordered_map <std::string, std::vector<size_t>> GraphicsManager::renderLayer;
+	std::vector<std::string> GraphicsManager::renderOrder;
+	Shader* GraphicsManager::currentShader = nullptr;
 }
 
 
@@ -468,7 +469,11 @@ namespace Engine
 	{
 
 		Shader& componentShader = shaderProgramContainer_["texture"];
-		componentShader.UseShaderProgram();
+		if (currentShader != &componentShader)
+		{
+			componentShader.UseShaderProgram();
+			currentShader = &componentShader;
+		}
 
 		Model& componentModel = models_[model];
 		glBindVertexArray(componentModel.vaoID_);
@@ -499,11 +504,12 @@ namespace Engine
 			// Set the uniform value only if it has changed
 			glUniform1i(uniformVariableLocation, static_cast<GLint>(componentModel.textureUnit_));
 			lastTextureUnit = static_cast<GLint>(componentModel.textureUnit_);
+
+			// Set texture and render
+			glActiveTexture(GL_TEXTURE0 + componentModel.textureUnit_);
+			glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		}
 
-		// Set texture and render
-		glActiveTexture(GL_TEXTURE0 + componentModel.textureUnit_);
-		glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 	}
 
@@ -625,5 +631,10 @@ namespace Engine
 		glm::mat3 transform = CalculateTransformationMatrix(pos, size, rotation);
 		DrawColor(transform, "square", color);
 
+	}
+
+	void Engine::GraphicsManager::ClearRender()
+	{
+		currentShader = nullptr;
 	}
 }

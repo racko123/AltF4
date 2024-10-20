@@ -92,12 +92,15 @@ namespace Engine
 	{
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
-		auto& ColorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 
 		// Clear the previous frame's layer data
+		// Reserve memory for each layer to avoid frequent reallocations
+		size_t totalActiveObjects = transformPool.GetAllActiveObjectIndexes().size();
 		for (auto& layer : Engine::GraphicsManager::renderLayer)
 		{
 			layer.second.clear();  // Clear the vector for each layer
+			layer.second.reserve(totalActiveObjects); // Reserve enough space based on estimated active objects
 		}
 
 
@@ -105,17 +108,19 @@ namespace Engine
 		// Recategorize objects for the current frame
 		for (size_t index : transformPool.GetAllActiveObjectIndexes())
 		{
+			std::string layerName;
 			Engine::GraphicsManager::renderLayer["debug"].push_back(index);
 			if (texturePool.IsObjectActive(index))
 			{
 				TextureComponent& textureComponent = texturePool.GetObjectReference(index);
-				std::string layerName = textureComponent.layer;  // Determine the layer
+				layerName = textureComponent.layer;  // Determine the layer
 				Engine::GraphicsManager::renderLayer[layerName].push_back(index);
 				continue;
 			}
-			if (ColorPool.IsObjectActive(index))
+			if (colorPool.IsObjectActive(index))
 			{
-				std::string layerName = "debug";  // Determine the layer
+				ColorComponent& colorComponent = colorPool.GetObjectReference(index);
+				layerName = colorComponent.layer;  // Determine the layer
 				Engine::GraphicsManager::renderLayer[layerName].push_back(index);
 			}
 		}
@@ -224,6 +229,7 @@ namespace Engine
 				}
 			}
 		}
+		Engine::GraphicsManager::ClearRender();
 	}
 
 

@@ -57,6 +57,8 @@ namespace Engine
 		// Initialise Circle mesh
 		void InitialiseColorCircle();
 
+		
+
 
 		static void DrawTexture(glm::mat3& transformMatrix, std::string model);
 
@@ -76,6 +78,8 @@ namespace Engine
 
 		// Calculate the transform for the model_to_display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
+
+		static void ClearRender();
 
 		// Model or Mesh 
 		struct Model
@@ -97,11 +101,12 @@ namespace Engine
 
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
-
+		static Shader* currentShader;
 		static std::unordered_map <std::string, std::vector<size_t>> renderLayer;
 		static std::vector<std::string> renderOrder;
 		// Reference to asset manager for the assets
 		AssetManager& assetManager_;
+
 	};
 }
 
