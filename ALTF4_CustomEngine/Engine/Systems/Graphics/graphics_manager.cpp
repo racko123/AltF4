@@ -468,17 +468,16 @@ namespace Engine
 
 	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3>& transformMatrix, std::string model)
 	{
-
+		// Get the Shader and use the shader program if it is not the same
 		Shader& componentShader = shaderProgramContainer_["texture"];
 		if (currentShader != &componentShader)
 		{
 			componentShader.UseShaderProgram();
 			currentShader = &componentShader;
 		}
-
+		// Get the model and bind the VAO
 		Model& componentModel = models_[model];
 		glBindVertexArray(componentModel.vaoID_);
-
 
 		// Set uniform value
 		// Cache uniform location if not already cached
@@ -502,9 +501,11 @@ namespace Engine
 			glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		}
 
+		// The instance VBO
 		GLuint instanceVBO;
 		glGenBuffers(1, &instanceVBO);
 		glBindBuffer(GL_ARRAY_BUFFER, instanceVBO);
+
 		// Create storage for VBO
 		glNamedBufferStorage
 		(

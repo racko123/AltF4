@@ -226,35 +226,36 @@ namespace Engine
 				TextureComponent& textureComponent = TexturePool.GetObjectReference(pair.second);
 
 
-
+				glm::mat3 componentTransformMatrix;
 				// Calculate the transformation matrix
 				if (currentTexture == textureComponent.GetModelRef())
 				{
-					glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
+					componentTransformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
 					(
 						transform.position,
 						transform.scale,
 						transform.rotation
 					);
-					GraphicsManager::instanceTransformMatrix.push_back(transformMatrix);
+					GraphicsManager::instanceTransformMatrix.push_back(componentTransformMatrix);
 				}
 
 
-				// Draw the texture for this object
+				// Draw the texture for this object when the texture has changed
 				else if (textureComponent.GetModelRef() != currentTexture)
 				{
 					Engine::GraphicsManager::DrawTexture(GraphicsManager::instanceTransformMatrix, currentTexture);
 					currentTexture = textureComponent.GetModelRef();
 					Engine::GraphicsManager::ClearInstanceTransform();
-					glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
+					componentTransformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
 					(
 						transform.position,
 						transform.scale,
 						transform.rotation
 					);
-					GraphicsManager::instanceTransformMatrix.push_back(transformMatrix);
+					GraphicsManager::instanceTransformMatrix.push_back(componentTransformMatrix);
 				}		
 
+				// If it is the last object, draw the remaining object and clear the instance transform
 				if (i == objectIndices.size() - 1)
 				{
 					Engine::GraphicsManager::DrawTexture(GraphicsManager::instanceTransformMatrix, currentTexture);
@@ -262,12 +263,12 @@ namespace Engine
 					Engine::GraphicsManager::ClearInstanceTransform();
 				}
 
-				// Draw the color for this object
-				//if (ColorPool.IsObjectActive(pair.second))
-				//{
-				//	ColorComponent& ColorComponent = ColorPool.GetObjectReference(pair.second);
-				//	Engine::GraphicsManager::DrawColor(transformMatrix, ColorComponent.GetModelRef(), ColorComponent.color_);
-				//}
+				//Draw the color for this object
+				if (ColorPool.IsObjectActive(pair.second))
+				{
+					ColorComponent& ColorComponent = ColorPool.GetObjectReference(pair.second);
+					Engine::GraphicsManager::DrawColor(componentTransformMatrix, ColorComponent.GetModelRef(), ColorComponent.color_);
+				}
 			}
 		}
 		Engine::GraphicsManager::ClearRender();
