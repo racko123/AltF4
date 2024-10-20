@@ -139,6 +139,14 @@ namespace Engine
 			// Getter for ScriptingManager
 			ScriptingManager& GetScriptingManager() { return scriptingManager_; }
 
+			// Getter for AssetManager
+			AssetManager& GetAssetManager() { return assetManager_; }
+
+			// Getter for GraphicsManager
+			GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
+
+
+
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;
