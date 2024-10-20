@@ -21,11 +21,10 @@
 //===================//
 namespace Engine
 {
-	std::unordered_map<std::string, GraphicsManager::Model> GraphicsManager::models_;
-	std::unordered_map<std::string, Shader> Engine::GraphicsManager::shaderProgramContainer_;
-	std::unordered_map <std::string, std::vector<size_t>> GraphicsManager::renderLayer;
-	std::vector<std::string> GraphicsManager::renderOrder;
-	Shader* GraphicsManager::currentShader = nullptr;
+	std::unordered_map<std::string, Engine::GraphicsManager::Model> Engine::GraphicsManager::models_;
+	std::unordered_map<std::string, Engine::Shader> Engine::GraphicsManager::shaderProgramContainer_;
+	std::unordered_map <std::string, std::vector<size_t>> Engine::GraphicsManager::renderLayer;
+	std::vector<std::string> Engine::GraphicsManager::renderOrder;
 }
 
 
@@ -469,11 +468,7 @@ namespace Engine
 	{
 
 		Shader& componentShader = shaderProgramContainer_["texture"];
-		if (currentShader != &componentShader)
-		{
-			componentShader.UseShaderProgram();
-			currentShader = &componentShader;
-		}
+		componentShader.UseShaderProgram();
 
 		Model& componentModel = models_[model];
 		glBindVertexArray(componentModel.vaoID_);
@@ -504,12 +499,11 @@ namespace Engine
 			// Set the uniform value only if it has changed
 			glUniform1i(uniformVariableLocation, static_cast<GLint>(componentModel.textureUnit_));
 			lastTextureUnit = static_cast<GLint>(componentModel.textureUnit_);
-			// Set texture and render
-			glActiveTexture(GL_TEXTURE0 + componentModel.textureUnit_);
-			glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		}
 
-
+		// Set texture and render
+		glActiveTexture(GL_TEXTURE0 + componentModel.textureUnit_);
+		glBindTexture(GL_TEXTURE_2D, componentModel.textureID_);
 		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 	}
 

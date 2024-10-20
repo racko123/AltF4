@@ -21,11 +21,7 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Contain the game object manager for the prefab list
 #include "../Objects/game_object_manager.hpp"
-
-// Contain the include for the different components
-#include "../Serialisation/component_serialiser.hpp"
 
 //===================//
 //  DECLARATION
@@ -40,47 +36,24 @@ namespace Engine
 		//===================//
 		// Interface
 		//===================//
+		AssetManager(GameObjectManager& gameObjectManager);
 
-		// Default constructor that initialize the game object manager and component manager
-		AssetManager(GameObjectManager& gameObjectManager_, ComponentManager& componentManager_);
 
-		// Load the texture in the Assets/Texture folder
 		void LoadTexture();
+		void LoadPrefab(GameObjectManager& gameObjectManager);
 
-		// Load the prefab in the current prefab list of the game object manager
-		void LoadPrefab();
-
-		// The prefab that is stored
 		class Prefab
 		{
 		public:
-			TransformComponent transformComponent;
-			PhysicsComponent physicsComponent;
-			CollisionComponent collisionComponent;
-			TextureComponent textureComponent;
-			ColorComponent colorComponent;
-			LogicComponent logicComponent;
-
-			// The names of the component that the Prefab contains
-			std::vector<std::string> componentsName;
+			std::vector<std::shared_ptr<Component>> components;
 		};
 
 
 		//===================//
 		// Data
 		//===================//
-
-		// Contains the name of the texture and the GLuint of the texture in OpenGL
 		std::unordered_map<std::string, GLuint> textureImageMap;
-
-		// Contains the name of the prefab object and the Prefab object
 		std::unordered_map < std::string, Prefab> prefab;
-		
-		// Reference to the game object manager
-		GameObjectManager& gameObjectManager;
-
-		// Reference to the component manager
-		ComponentManager& componentManager;
 	};
 
 }

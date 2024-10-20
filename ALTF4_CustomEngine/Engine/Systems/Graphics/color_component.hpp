@@ -48,7 +48,7 @@ namespace Engine
 		// Set the color of the component
 		void SetColor(float r, float g, float b, float a);
 
-		std::string layer;
+
 		//===================//
 		// Data Member
 		//===================//
