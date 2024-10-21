@@ -21,45 +21,139 @@
 //===================//
 namespace Engine
 {
+	PerformanceViewer::PerformanceViewer() :displayMethod_{ DisplayMethod::Value }
+	{
+	}
+
 	void PerformanceViewer::drawPerfViewer()
 	{
-		static std::unordered_map<std::string, float> display{};
 		ImGuiIO& io = ImGui::GetIO();
-		static float timer{}, displayTime{};
+		static float timer{};
 		timer += io.DeltaTime;
 
-		if (timer > 1.0f) {
-			for (auto it : systemPerf_) {
-				display[it.first] = it.second;
-				displayTime = calculateTotalTime();
+		if (timer > 1.0f)
+		{
+			displayGraph_.push_back(systemPerf_);
+
+			for (const auto& it : systemPerf_)
+			{
+				displayValue_[it.first] = it.second;
+				displayTotalTime_.push_back(calculateTotalTime());
 			}
 			timer = 0;
 		}
 
 		ImGui::Begin("Diagnostics");
+		ImGui::BeginTabBar("Diagnostics");
 
-		ImGui::Text("%-20s: %.3fms", "Total Time Taken", displayTime);
+		if (ImGui::BeginTabItem("Performance Viewer"))
+		{
+			if (ImGui::Button("Display Value"))
+			{
+				displayMethod_ = DisplayMethod::Value;
+			}
 
-		if (display["GraphicsSystem"] != 0.0) {
-			ImGui::Text("%-20s: %.3fms, %.2f%%", "Graphic System", display["GraphicsSystem"], calculatePercent(displayTime, display["GraphicsSystem"]));
+			ImGui::SameLine();
+
+			if (ImGui::Button("Display Graph"))
+			{
+				displayMethod_ = DisplayMethod::Graph;
+			}
+
+			drawDisplayType(displayMethod_);
+
+
+			//ImGui::Checkbox("lmao", &bool);
+
+			ImGui::EndTabItem();
 		}
 
-		if (display["TransformSystem"] != 0.0) {
-			ImGui::Text("%-20s: %.3fms, %.2f%%", "Transform System", display["TransformSystem"], calculatePercent(displayTime, display["TransformSystem"]));
-		}
-
-		if (display["PhysicsSystem"] != 0.0) {
-			ImGui::Text("%-20s: %.3fms, %.2f%%", "Physics System", display["PhysicsSystem"], calculatePercent(displayTime, display["PhysicsSystem"]));
-		}
-
-		if (display["CollisionSystem"] != 0.0) {
-			ImGui::Text("%-20s: %.3fms, %.2f%%", "Collision System", display["CollisionSystem"], calculatePercent(displayTime, display["CollisionSystem"]));
-		}
-
-		if (display["LogicSystem"] != 0.0) {
-			ImGui::Text("%-20s: %.3fms, %.2f%%", "Logic System", display["LogicSystem"], calculatePercent(displayTime, display["LogicSystem"]));
-		}
+		ImGui::EndTabBar();
 		ImGui::End();
+	}
+
+	void PerformanceViewer::drawDisplayType(DisplayMethod display)
+	{
+		switch (display)
+		{
+		case Engine::DisplayMethod::Value:
+			drawValue();
+			return;
+
+		case Engine::DisplayMethod::Graph:
+			drawGraph();
+			return;
+
+		default:
+			return;
+		}
+	}
+
+	void PerformanceViewer::drawValue()
+	{
+		ImGui::Text("%-20s: %.3f ms", "Total Time Taken", displayTotalTime_.back());
+
+		if (displayValue_["GraphicsSystem"] != 0.0)
+		{
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Graphic System", displayValue_["GraphicsSystem"], calculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]));
+		}
+
+		if (displayValue_["TransformSystem"] != 0.0)
+		{
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Transform System", displayValue_["TransformSystem"], calculatePercent(displayTotalTime_, displayValue_["TransformSystem"]));
+		}
+
+		if (displayValue_["PhysicsSystem"] != 0.0)
+		{
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Physics System", displayValue_["PhysicsSystem"], calculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]));
+		}
+
+		if (displayValue_["CollisionSystem"] != 0.0)
+		{
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Collision System", displayValue_["CollisionSystem"], calculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]));
+		}
+
+		if (displayValue_["LogicSystem"] != 0.0)
+		{
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Logic System", displayValue_["LogicSystem"], calculatePercent(displayTotalTime_, displayValue_["LogicSystem"]));
+		}
+	}
+
+	void PerformanceViewer::drawGraph()
+	{
+		ImDrawList* drawList = ImGui::GetWindowDrawList();
+		ImVec2 graphPos = ImGui::GetCursorScreenPos();  // Get starting position
+		ImVec2 graphSize = ImVec2(300, 100);  // Define graph size
+		// Draw the background frame
+		ImU32 bgColor = IM_COL32(50, 50, 50, 255);  // Dark gray background color
+		drawList->AddRectFilled(graphPos, ImVec2(graphPos.x + graphSize.x, graphPos.y + graphSize.y), bgColor);
+		drawList->AddRect(graphPos, ImVec2(graphPos.x + graphSize.x, graphPos.y + graphSize.y), IM_COL32(100, 100, 100, 255));  // White border
+		// Calculate scaling factors
+		float maxVal = GetMaxValue(displayTotalTime_);  // Maximum Y-axis value for scaling
+		float scaleX = graphSize.x / (100 - 1);  // X scaling
+		float scaleY = graphSize.y / maxVal;             // Y scaling
+
+		for (int i = 1; i < displayGraph_.size(); ++i) {
+			ImVec2 p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["GraphicsSystem"]) * scaleY);
+			ImVec2 p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["GraphicsSystem"]) * scaleY);
+			drawList->AddLine(p1, p2, IM_COL32(255, 0, 0, 255), 2.0f);
+
+			p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["TransformSystem"]) * scaleY);
+			p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["TransformSystem"]) * scaleY);
+			drawList->AddLine(p1, p2, IM_COL32(255, 255, 0, 255), 2.0f);
+
+			p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["PhysicsSystem"]) * scaleY);
+			p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["PhysicsSystem"]) * scaleY);
+			drawList->AddLine(p1, p2, IM_COL32(255, 255, 255, 255), 2.0f);
+
+			p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["CollisionSystem"]) * scaleY);
+			p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["CollisionSystem"]) * scaleY);
+			drawList->AddLine(p1, p2, IM_COL32(0, 255, 0, 255), 2.0f);
+
+			p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["LogicSystem"]) * scaleY);
+			p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["LogicSystem"]) * scaleY);
+			drawList->AddLine(p1, p2, IM_COL32(0, 255, 255, 255), 2.0f);
+		}
 	}
 
 	void PerformanceViewer::startTimer(std::string name)
@@ -82,8 +176,15 @@ namespace Engine
 		return totalTime;
 	}
 
-	float PerformanceViewer::calculatePercent(float totaltime, float systime)
+	float PerformanceViewer::calculatePercent(const std::vector<float>& totaltime, float systime)
 	{
-		return (systime / totaltime) * 100.f;
+		if (totaltime.empty())
+		{
+			return 0.0f;
+		}
+		else
+		{
+			return (systime / totaltime.back()) * 100.f;
+		}
 	}
 }

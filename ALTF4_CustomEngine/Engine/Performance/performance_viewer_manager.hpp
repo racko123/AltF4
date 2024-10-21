@@ -25,10 +25,27 @@
 //===================//
 namespace Engine
 {
-	class PerformanceViewer {
+
+	// A list of identifiers to call any system functions implemented in the interface. 
+	enum class DisplayMethod : char
+	{
+		Value,
+		Graph
+	};
+
+	class PerformanceViewer 
+	{
 	public:
+		PerformanceViewer();
+
 		// Draws the performance viewer part of the diagnostics page
 		void drawPerfViewer();
+
+		void drawDisplayType(DisplayMethod display);
+
+		void drawValue();
+
+		void drawGraph();
 
 		// Starts counting the time taken for the system using the name given
 		void startTimer(std::string name);
@@ -40,11 +57,30 @@ namespace Engine
 		float calculateTotalTime();
 
 		// Calculates the percentage of time taken by each system
-		float calculatePercent(float totaltime, float systime);
+		float calculatePercent(const std::vector<float>& totaltime, float systime);
+
+		// Use only if plotting overlayed graph
+		float GetMaxValue(const std::vector<float>& data) {
+			// Check if the vector is empty to avoid invalid iterator dereferencing
+			if (data.empty()) {
+				return 0.0f;  // Return a default value (like 0.0f) if the vector is empty
+			}
+
+			// Use std::max_element to find the maximum value
+			return *std::max_element(data.begin(), data.end());
+		}
 
 	private:
 		// Stores all the systems performance time under their name
 		std::unordered_map<std::string, float> systemPerf_;
+
+		std::unordered_map<std::string, float> displayValue_;
+
+		std::vector<std::unordered_map<std::string, float>> displayGraph_;
+
+		std::vector<float> displayTotalTime_;
+
+		DisplayMethod displayMethod_;
 	};
 }
 

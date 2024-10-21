@@ -988,6 +988,8 @@ void Editor::GameEditor::DrawConsole()
 void Editor::GameEditor::DrawDiagonostic()
 {
 	ImGui::Begin("Diagnostics", NULL, CustomWindowFlags_Default);
+	ImGui::BeginTabBar("Diagnostics");
+
 	ImGuiIO& io = ImGui::GetIO();
 	static float timer{};
 	static float framerate{};
@@ -999,16 +1001,35 @@ void Editor::GameEditor::DrawDiagonostic()
 		frametime = 1000.0f / framerate;
 		timer = 0.0f;
 	}
-	ImGui::Text("Editor FPS: %.1f", framerate);
-	ImGui::Text("Editor Frame Time: %.3f ms", frametime);
-	ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
-	ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
-	size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation();
-	ImGui::Text("Memory Usage for Components: %zu KB", totalMemory / 1024);
-	ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
+
+	if (ImGui::BeginTabItem("FPS")) {
+
+		ImGui::Text("Editor FPS: %.1f", framerate);
+		ImGui::Text("Editor Frame Time: %.3f ms", frametime);
+		ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
+		ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
+
+		ImGui::EndTabItem();
+	}
+
+	if (ImGui::BeginTabItem("Memory")) {
+
+		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation();
+		ImGui::Text("Memory Usage for Components: %zu KB", totalMemory / 1024);
+
+		ImGui::EndTabItem();
+	}
+
+	if (ImGui::BeginTabItem("Objects")) {
+
+		ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
+
+		ImGui::EndTabItem();
+	}
+
+	ImGui::EndTabBar();
 
 	gameEngine_.GetPerformanceViewer().drawPerfViewer();
-
 	ImGui::End();
 }
 
