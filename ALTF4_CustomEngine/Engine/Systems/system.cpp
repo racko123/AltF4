@@ -20,7 +20,6 @@
 //===================//
 //  DECLARATION
 //===================//
-
 Engine::System::System(SystemServices& services)
 	: services_(services), typeIndex_(std::type_index(typeid(*this)))
 {
@@ -36,7 +35,9 @@ void Engine::System::ReceiveSystemMessage(SystemMessageIdentifier messageId)
 			break;
 
 		case SystemMessageIdentifier::Update:
+			services_.GetPerformanceViewer().startTimer(GetName());
 			Update();
+			services_.GetPerformanceViewer().endTimer(GetName());
 			break;
 
 		case SystemMessageIdentifier::Terminate:

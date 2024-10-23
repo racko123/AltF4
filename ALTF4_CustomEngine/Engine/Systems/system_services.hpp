@@ -35,6 +35,7 @@
 #include "../Inputs/input_manager.hpp"
 #include "../Scenes/scene_manager.hpp"
 #include "../Scripting/scripting_manager.hpp"
+#include "../Performance/performance_viewer_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -55,6 +56,7 @@
 #define INPUT_MANAGER       services_.GetInputManager()
 #define SCENE_MANAGER       services_.GetSceneManager()
 #define SCRIPT_MANAGER      services_.GetScriptingManager()
+#define PERFORMANCE_VIEWER_MANAGER services_.GetPerformanceManager()
 
 #define DELTA_TIME          services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -75,13 +77,15 @@ namespace Engine
                 EventManager& eventManager,
                 InputManager& inputManager,
                 SceneManager& sceneManager,
-                ScriptingManager& scriptingManager)
+                ScriptingManager& scriptingManager,
+                PerformanceViewer& performanceManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
                 inputManager_(inputManager),
                 sceneManager_(sceneManager),
-                scriptingManager_(scriptingManager)
+                scriptingManager_(scriptingManager),
+                performanceManager_(performanceManager)
             {
             
             }
@@ -104,6 +108,9 @@ namespace Engine
             // Getter for ScriptingManager
             ScriptingManager& GetScriptingManager() { return scriptingManager_; }
 
+            // Getter for PerformanceManager
+            PerformanceViewer& GetPerformanceViewer() { return performanceManager_; }
+
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
 
@@ -115,6 +122,7 @@ namespace Engine
             InputManager& inputManager_;
             SceneManager& sceneManager_;
             ScriptingManager& scriptingManager_;
+            PerformanceViewer& performanceManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

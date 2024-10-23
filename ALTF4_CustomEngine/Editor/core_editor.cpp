@@ -107,7 +107,7 @@ void Editor::GameEditor::DrawEditorGUI()
 				{854, 480}
 			};
 
-			const char* resolutionsText[] = 
+			const char* resolutionsText[] =
 			{
 				"3840x2160",
 				"2560x1440",
@@ -123,7 +123,7 @@ void Editor::GameEditor::DrawEditorGUI()
 			{
 				if (ImGui::MenuItem(resolutionsText[x]))
 				{
-					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first, 
+					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first,
 						resolutionsValue[x].second);
 				}
 			}
@@ -150,11 +150,11 @@ void Editor::GameEditor::DrawAssetView()
 {
 	// Static variable for Asset View
 	// Local to this function
-    static std::filesystem::path selectedFilePath;
-    static std::string fileContent;
+	static std::filesystem::path selectedFilePath;
+	static std::string fileContent;
 
 	// Start of GUI
-    ImGui::Begin("Asset View", nullptr, CustomWindowFlags_MenuBar);
+	ImGui::Begin("Asset View", nullptr, CustomWindowFlags_MenuBar);
 
 	// Menu Bar
 	if (ImGui::BeginMenuBar())
@@ -171,44 +171,44 @@ void Editor::GameEditor::DrawAssetView()
 	ImGui::EndMenuBar();
 
 	// Asset List
-    ImGui::BeginChild("Asset List", ImVec2(250, 0), true);
-    for (std::filesystem::directory_entry const& entry : 
+	ImGui::BeginChild("Asset List", ImVec2(250, 0), true);
+	for (std::filesystem::directory_entry const& entry :
 		std::filesystem::recursive_directory_iterator("Assets"))
-    {
-        if (entry.is_regular_file())
-        {
-            if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
-            {
-                selectedFilePath = entry.path();
+	{
+		if (entry.is_regular_file())
+		{
+			if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+			{
+				selectedFilePath = entry.path();
 
 				std::ifstream file(selectedFilePath);
 
 				if (file.is_open() == true)
 				{
 					fileContent.assign((std::istreambuf_iterator<char>(file)),
-										std::istreambuf_iterator<char>());
+						std::istreambuf_iterator<char>());
 					file.close();
 				}
-            }
-        }
-    }
+			}
+		}
+	}
 
-    ImGui::EndChild();
+	ImGui::EndChild();
 
-    // Set next GUI to right side of the asset view
-    ImGui::SameLine();
+	// Set next GUI to right side of the asset view
+	ImGui::SameLine();
 
 	// Preview
-    ImGui::BeginChild("Preview", ImVec2(0, 0), true);
-    if (selectedFilePath.empty() == false)
-    {
-        ImGui::Text("Preview of: %s", selectedFilePath.filename().string().c_str());
+	ImGui::BeginChild("Preview", ImVec2(0, 0), true);
+	if (selectedFilePath.empty() == false)
+	{
+		ImGui::Text("Preview of: %s", selectedFilePath.filename().string().c_str());
 
-        std::uintmax_t fileSize = std::filesystem::file_size(selectedFilePath);
-        ImGui::Text("File Size: %lld bytes", static_cast<long long>(fileSize));
+		std::uintmax_t fileSize = std::filesystem::file_size(selectedFilePath);
+		ImGui::Text("File Size: %lld bytes", static_cast<long long>(fileSize));
 
 		// Allow editing of file content
-		if (selectedFilePath.extension() == ".json" || 
+		if (selectedFilePath.extension() == ".json" ||
 			selectedFilePath.extension() == ".lua" ||
 			selectedFilePath.extension() == ".txt")
 		{
@@ -232,15 +232,15 @@ void Editor::GameEditor::DrawAssetView()
 		{
 			ImGui::Text("No preview available for this file type.");
 		}
-    }
-    else
-    {
-        ImGui::Text("No file selected.");
-    }
-    ImGui::EndChild();
+	}
+	else
+	{
+		ImGui::Text("No file selected.");
+	}
+	ImGui::EndChild();
 
 	// End of GUI
-    ImGui::End();
+	ImGui::End();
 }
 
 void Editor::GameEditor::DrawSceneHierachy()
@@ -251,7 +251,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 	// Current Level Name
 	std::string stringName = gameEngine_.GetSceneManager().GetCurrentSceneName();
 	ImGui::Text("Current Level: ");
-	if (ImGui::InputText("##Name", &stringName, ImGuiInputTextFlags_CallbackCharFilter, 
+	if (ImGui::InputText("##Name", &stringName, ImGuiInputTextFlags_CallbackCharFilter,
 		FileNameFilter))
 	{
 		gameEngine_.GetSceneManager().SetCurrentSceneName(stringName);
@@ -300,7 +300,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 		}
 	}
 	ImGui::EndMenuBar();
-	
+
 	// Game Object Hierachy
 	// flag to check if an item is clicked in the editor
 	bool itemClicked = false;
@@ -324,7 +324,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 
 	// Pop Up Menus
 	// Reset if an item is not clicked
-	if (ImGui::IsWindowHovered(ImGuiHoveredFlags_None) && 
+	if (ImGui::IsWindowHovered(ImGuiHoveredFlags_None) &&
 		ImGui::IsMouseClicked(ImGuiMouseButton_Left) && itemClicked == false)
 	{
 		selectedIdentifier_ = SIZE_MAX;
@@ -422,7 +422,7 @@ void Editor::GameEditor::DrawInspector()
 		{
 			if (isObjectPrefab == true)
 			{
-				gameObjectManager.RenamePrefab(selectedIdentifier_, objectName);		
+				gameObjectManager.RenamePrefab(selectedIdentifier_, objectName);
 			}
 			else
 			{
@@ -479,7 +479,7 @@ void Editor::GameEditor::DrawInspector()
 
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
-					Engine::TransformComponent& transform = 
+					Engine::TransformComponent& transform =
 						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_);
 
 					// Position
@@ -517,7 +517,7 @@ void Editor::GameEditor::DrawInspector()
 
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
-					Engine::PhysicsComponent& physics = 
+					Engine::PhysicsComponent& physics =
 						gameObjectManager.GetComponent<Engine::PhysicsComponent>(selectedIdentifier_);
 
 					// Friction Factor
@@ -556,7 +556,7 @@ void Editor::GameEditor::DrawInspector()
 
 					ImGui::Text("Collision Type:");
 					int collisionTypeIndex = static_cast<int>(collision.GetCollisionType());
-					if (ImGui::Combo("##CollisionType", &collisionTypeIndex, collisionTypeOptions, 
+					if (ImGui::Combo("##CollisionType", &collisionTypeIndex, collisionTypeOptions,
 						IM_ARRAYSIZE(collisionTypeOptions)))
 					{
 						collision.SetCollisionType(static_cast<CollisionType>(collisionTypeIndex));
@@ -581,7 +581,7 @@ void Editor::GameEditor::DrawInspector()
 					{
 						gameObjectManager.RemoveComponent<Engine::CollisionComponent>(selectedIdentifier_);
 					}
-				}			
+				}
 			}
 			else if (component == "TextureComponent")
 			{
@@ -615,7 +615,7 @@ void Editor::GameEditor::DrawInspector()
 					}
 					// Text Input
 					ImGui::Text("Texture (By Text Input):");
-					ImGui::InputText("##Texture (By Text Input)", &texture.modelRef_, 
+					ImGui::InputText("##Texture (By Text Input)", &texture.modelRef_,
 						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
 
 					// Remove Component
@@ -682,7 +682,7 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Logic:");
 
 					int currentLogicIndex = -1;
-					
+
 					// Get script names from scripting manager
 					static std::vector<char const*> scriptNames;
 					static size_t scriptNameCount = 0;
@@ -720,7 +720,7 @@ void Editor::GameEditor::DrawInspector()
 			}
 		}
 
-		if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) && 
+		if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) &&
 			ImGui::IsWindowHovered(ImGuiBackendFlags_None))
 		{
 			ImGui::OpenPopup("Component Menu");
@@ -798,7 +798,7 @@ void Editor::GameEditor::DrawInspector()
 			ImGui::EndPopup();
 		}
 	}
-	
+
 	// End of GUI
 	ImGui::End();
 }
@@ -942,7 +942,7 @@ void Editor::GameEditor::DrawGameView()
 			ImVec2(overlayPosition.x + overlaySize.x, overlayPosition.y + overlaySize.y),
 			IM_COL32(0, 0, 0, 200));
 
-		std::string textOverlay = (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Paused) 
+		std::string textOverlay = (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Paused)
 			? "Game Paused" : "Game Stopped";
 
 		ImGui::SetCursorPos(ImVec2(overlaySize.x * 0.5f - ImGui::CalcTextSize(textOverlay.c_str()).x * 0.5f,
@@ -960,7 +960,7 @@ void Editor::GameEditor::DrawConsole()
 	ImGui::Begin("Console", NULL, CustomWindowFlags_Default);
 
 	// Menu Option to Clear Logs
-	if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) && 
+	if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) &&
 		ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows))
 	{
 		ImGui::OpenPopup("Clear Logs Menu");
@@ -976,19 +976,21 @@ void Editor::GameEditor::DrawConsole()
 	}
 
 	// Console Output
-    ImGui::BeginChild("Console Output", ImVec2(0, 0), true);
-    for (std::string const& message : Window::Console::GetLogs()) ImGui::Text("%s", message.c_str());
-    ImGui::SetScrollHereY(1.0f);
-    ImGui::EndChild();
+	ImGui::BeginChild("Console Output", ImVec2(0, 0), true);
+	for (std::string const& message : Window::Console::GetLogs()) ImGui::Text("%s", message.c_str());
+	ImGui::SetScrollHereY(1.0f);
+	ImGui::EndChild();
 
 	// End of GUI
-    ImGui::End();
+	ImGui::End();
 }
 
 void Editor::GameEditor::DrawDiagonostic()
 {
-    ImGui::Begin("Diagnostics", NULL, CustomWindowFlags_Default);
-    ImGuiIO& io = ImGui::GetIO();
+	ImGui::Begin("Diagnostics", NULL, CustomWindowFlags_Default);
+	ImGui::BeginTabBar("Diagnostics");
+
+	ImGuiIO& io = ImGui::GetIO();
 	static float timer{};
 	static float framerate{};
 	static float frametime{};
@@ -999,14 +1001,36 @@ void Editor::GameEditor::DrawDiagonostic()
 		frametime = 1000.0f / framerate;
 		timer = 0.0f;
 	}
-    ImGui::Text("Editor FPS: %.1f", framerate);
-    ImGui::Text("Editor Frame Time: %.3f ms", frametime);
-	ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
-	ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
-    size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation();
-    ImGui::Text("Memory Usage for Components: %zu KB", totalMemory / 1024);
-    ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
-    ImGui::End();
+
+	if (ImGui::BeginTabItem("FPS")) {
+
+		ImGui::Text("Editor FPS: %.1f", framerate);
+		ImGui::Text("Editor Frame Time: %.3f ms", frametime);
+		ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
+		ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
+
+		ImGui::EndTabItem();
+	}
+
+	if (ImGui::BeginTabItem("Memory")) {
+
+		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation();
+		ImGui::Text("Memory Usage for Components: %zu KB", totalMemory / 1024);
+
+		ImGui::EndTabItem();
+	}
+
+	if (ImGui::BeginTabItem("Objects")) {
+
+		ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
+
+		ImGui::EndTabItem();
+	}
+
+	ImGui::EndTabBar();
+
+	gameEngine_.GetPerformanceViewer().drawPerfViewer();
+	ImGui::End();
 }
 
 int Editor::GameEditor::FileNameFilter(ImGuiInputTextCallbackData* data)

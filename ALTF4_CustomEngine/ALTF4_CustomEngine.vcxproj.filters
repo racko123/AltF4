@@ -126,6 +126,9 @@
     <ClCompile Include="Engine\Scripting\Lua\lua_helper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Performance\performance_viewer_manager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Precompiled\Extensions\error_info.hpp">
@@ -267,6 +270,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Scripting\Lua\lua_helper.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Performance\performance_viewer_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

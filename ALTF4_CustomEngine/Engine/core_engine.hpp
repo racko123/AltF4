@@ -63,6 +63,8 @@
 // Provides the class to the scripting manager
 #include "Scripting/scripting_manager.hpp"
 
+#include "Performance/performance_viewer_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -149,6 +151,9 @@ namespace Engine
 			// Setter for Debug Mode to tell the engine to draw debug information if enabled.
 			void SetDebugMode(DebugMode debugMode) { debugMode_ = debugMode; }
 
+			// Getter for PerformanceManager
+			PerformanceViewer& GetPerformanceViewer() { return performanceManager_; }
+
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;
@@ -165,7 +170,8 @@ namespace Engine
 			SceneManager sceneManager_;
 			ScriptingManager scriptingManager_;
 			SystemServices services_;
-			SystemManager systemManager_;		
+			SystemManager systemManager_;
+			PerformanceViewer performanceManager_;
 	};
 }
 #endif// __CORE_ENGINE__
