@@ -27,6 +27,9 @@
 // Header for helper classes and functions
 #include "../Serialisation/component_serialiser.hpp"
 
+// Asset Manager reference
+#include "../Assets/asset_manager.hpp"
+
 //===================//
 //  DECLARATION
 //===================//
@@ -36,20 +39,17 @@ namespace Engine
 	{
 		public:
 
-			// Initialises the reference to game object manager
-			SerialiseManager(GameObjectManager& gameObjectManager);
+			// Initialises the reference to game object manager and asset manager
+			SerialiseManager(GameObjectManager& gameObjectManager, AssetManager& assetManager);
 
 			// Save prefab
-			void SavePrefab(size_t prefab);
+			void SavePrefab(std::string const& prefabName);
 
 			// Load prefab from file
-			void LoadPrefab(size_t prefab, nlohmann::ordered_json& jsonFile);
+			void LoadPrefab(nlohmann::ordered_json& jsonFile);
 
 			// Refresh prefab and reset data to its original values
-			void RefreshPrefab(size_t prefab);
-
-			// Delete prefab and file
-			void DeletePrefab(size_t prefab);
+			void RefreshPrefab(std::string const& prefabName);
 
 			// Delete prefab file
 			void DeletePrefabFile(std::string const& prefabName);
@@ -80,7 +80,10 @@ namespace Engine
 			std::string const fileFormat{ ".json" };
 
 			// reference to game object manager
-			GameObjectManager& manager;
+			GameObjectManager& gameObjectManager_;
+
+			// reference to asset manager
+			AssetManager& assetManager_;
 	};
 }
 

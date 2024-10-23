@@ -22,10 +22,10 @@
 //===================//
 
 Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager, 
-	EventManager& eventManager, size_t defaultSize)
-	: poolMarker_(0), componentManager_(componentManager), eventManager_(eventManager)
+	EventManager& eventManager, AssetManager& assetManager, size_t defaultSize)
+	: poolMarker_(1), componentManager_(componentManager), eventManager_(eventManager), assetManager_(assetManager)
 {
-	gameObjectPool_.resize(defaultSize, false);
+	gameObjectPool_.resize(defaultSize, FALSE);
 	gameObjectNames_.resize(defaultSize, "UNASSIGNED");
 	activeGameObjects_.reserve(defaultSize);
 }
@@ -34,9 +34,9 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 {
 	for (size_t x = poolMarker_; x < gameObjectPool_.size(); ++x)
 	{
-		if (gameObjectPool_[x] == 0)
+		if (gameObjectPool_[x] == FALSE)
 		{
-			gameObjectPool_[x] = true;
+			gameObjectPool_[x] = TRUE;
 			gameObjectNames_[x] = "NewGameObject_" + std::to_string(x);
 			poolMarker_ = x + 1;
 			activeGameObjects_.push_back(x);
@@ -51,7 +51,7 @@ void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 {
 	componentManager_.RemoveAllComponentsAtIndex(gameObject);
 	gameObjectNames_[gameObject] = "";
-	gameObjectPool_[gameObject] = false;
+	gameObjectPool_[gameObject] = FALSE;
 	poolMarker_ = gameObject;
 
 	std::vector<size_t>::iterator it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), gameObject);
@@ -61,23 +61,49 @@ void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 	}
 }
 
-Engine::GameObject Engine::GameObjectManager::CreateInstanceByName(std::string const& name)
+Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string const& name)
 {
-	for (size_t x = 0; x < prefabList_.size(); ++x)
+	if (assetManager_.IsPrefabRegistered(name) == true)
 	{
-		if (prefabList_[x].first == name)
+		Prefab const& prefab = assetManager_.GetPrefab(name);
+		GameObject gameObject = CreateGameObject();
+		gameObjectNames_[gameObject] = name;
+
+		for (std::string const& componentName : prefab.activeComponents)
 		{
-			GameObject gameObject = CreateGameObject();
-			gameObjectNames_[gameObject] = name;
-			componentManager_.CopyAllComponentsAtIndex(gameObject, prefabList_[x].second);
-			return gameObject;
+			if (componentName == "PhysicsComponent")
+			{
+				AddComponent<PhysicsComponent>(gameObject) = prefab.physicsComponent;
+			}
+			else if (componentName == "TransformComponent")
+			{
+				AddComponent<TransformComponent>(gameObject) = prefab.transformComponent;
+			}
+			else if (componentName == "TextureComponent")
+			{
+				AddComponent<TextureComponent>(gameObject) = prefab.textureComponent;
+			}
+			else if (componentName == "CollisionComponent")
+			{
+				AddComponent<CollisionComponent>(gameObject) = prefab.collisionComponent;
+			}
+			else if (componentName == "ColorComponent")
+			{
+				AddComponent<ColorComponent>(gameObject) = prefab.colorComponent;
+			}
+			else if (componentName == "LogicComponent")
+			{
+				AddComponent<LogicComponent>(gameObject) = prefab.logicComponent;
+			}
 		}
+
+		return gameObject;
 	}
 		
 	THROW_ERROR("Attempted to make an instance of a prefab that is not registered.");	
 }
 
-Engine::GameObject Engine::GameObjectManager::CreateInstance(GameObject source)
+Engine::GameObject Engine::GameObjectManager::CreateCloneInstance(GameObject source)
 {
 	GameObject gameObject = CreateGameObject();
 	gameObjectNames_[gameObject] = gameObjectNames_[source];
@@ -85,77 +111,9 @@ Engine::GameObject Engine::GameObjectManager::CreateInstance(GameObject source)
 	return gameObject;
 }
 
-void Engine::GameObjectManager::RegisterPrefab(std::string const& name, GameObject gameObject)
-{
-	std::vector<size_t>::iterator it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), gameObject);
-	if (it == activeGameObjects_.end())
-	{
-		THROW_ERROR("Attempted to make a prefab of an inactive object.");
-	}
-
-	activeGameObjects_.erase(it);	
-	componentManager_.MarkAllComponentsAtIndex(gameObject);
-
-	// Discard the previous prefab if it already exist in the system
-	for (size_t x = 0; x < prefabList_.size(); ++x)
-	{
-		if (prefabList_[x].first == name)
-		{
-			DestroyGameObject(prefabList_[x].second);
-			prefabList_[x].second = gameObject;
-		}
-	}
-
-	gameObjectNames_[gameObject] = name;
-	prefabList_.push_back(std::make_pair(name, gameObject));
-}
-
-void Engine::GameObjectManager::DeletePrefab(GameObject source)
-{
-	for (size_t x = 0; x < prefabList_.size(); ++x)
-	{
-		auto& prefab = prefabList_[x];
-
-		if (prefab.second == source)
-		{
-			DestroyGameObject(prefab.second);
-			gameObjectNames_[prefabList_[x].second] = "";
-			prefabList_.erase(prefabList_.begin() + x);		
-			return;
-		}
-	}
-
-	THROW_ERROR("Attempted to delete a prefab that is not registered.");
-}
-
-bool Engine::GameObjectManager::IsPrefabRegistered(std::string const& name)
-{
-	for (size_t x = 0; x < prefabList_.size(); ++x)
-	{
-		if (prefabList_[x].first == name)
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
 std::string const& Engine::GameObjectManager::GetObjectName(GameObject gameObject)
 {
 	return gameObjectNames_[gameObject];
-}
-
-void Engine::GameObjectManager::RenamePrefab(GameObject gameObject, std::string const& name)
-{
-	for (size_t x = 0; x < prefabList_.size(); ++x)
-	{
-		if (prefabList_[x].second == gameObject)
-		{
-			prefabList_[x].first = name;
-			gameObjectNames_[gameObject] = name;
-		}
-	}
 }
 
 void Engine::GameObjectManager::RenameObject(GameObject gameObject, std::string const& name)
@@ -187,11 +145,6 @@ std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllActiveGa
 	return activeGameObjects_;
 }
 
-std::vector<std::pair<std::string, Engine::GameObject>> const& Engine::GameObjectManager::GetPrefabList() const
-{
-	return prefabList_;
-}
-
 bool Engine::GameObjectManager::ResizePool(size_t newSize)
 {
 	if (gameObjectPool_.size() >= newSize)
@@ -199,7 +152,7 @@ bool Engine::GameObjectManager::ResizePool(size_t newSize)
 		return false;
 	}
 
-	gameObjectPool_.resize(newSize, false);
+	gameObjectPool_.resize(newSize, FALSE);
 	gameObjectNames_.resize(newSize, "UNASSIGNED");
 	activeGameObjects_.reserve(newSize);
 	componentManager_.ResizePools(newSize);
@@ -219,8 +172,6 @@ void Engine::GameObjectManager::Reset()
 		name = "UNASSIGNED";
 	}
 
-	prefabList_.clear();
-	
 	// Reset components
 	componentManager_.Reset();
 }

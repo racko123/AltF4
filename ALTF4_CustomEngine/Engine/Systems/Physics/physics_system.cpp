@@ -56,6 +56,26 @@ namespace Engine
 		}
 	}
 
+	void PhysicsSystem::DrawDebug()
+	{
+		//retrieve object pool for transform
+		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+		//retrieve object pool for physics
+		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+
+		//iterate through all active objects in the physics pool
+		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
+		{
+			if (transformPool.IsObjectActive(index))
+			{
+				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
+				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
+
+				Engine::GraphicsManager::DebugDrawLine(transformComponent.position, transformComponent.position + physicsComponent.velocity);
+			}
+		}
+	}
+
 	//cleans up or finalizes any resources when the physics system is no longer needed
 	void PhysicsSystem::Terminate() {}
 

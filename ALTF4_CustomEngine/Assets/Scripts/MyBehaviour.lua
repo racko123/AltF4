@@ -8,8 +8,6 @@ local MyBehaviour = {}
 -- Start Function
 function MyBehaviour:Start(identifier)
 	local physics = GetPhysics(identifier)
-	local force = Vector2D(100.0, 0.0)
-	ApplyForce(physics, force)
 end
 
 -- Update Function

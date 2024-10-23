@@ -44,6 +44,55 @@ namespace Engine
         ProcessCollisions();
     }
 
+    void CollisionSystem::DrawDebug()
+    {
+        // update collider positions for debug even if the game is not playing
+        if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing)
+        {
+            UpdateColliderPositions();
+            DetectCollisions();
+        }
+
+        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+
+        for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+        {
+            CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
+
+            // Draw green if colliding
+            if (collisionComponent.IsColliding())
+            {
+                Engine::GraphicsManager::DebugDrawSquare
+                (
+                    collisionComponent.GetPosition(),
+                    Vector2D
+                    (
+                        collisionComponent.GetSize().x * collisionComponent.GetScale().x,
+                        collisionComponent.GetSize().y * collisionComponent.GetScale().y
+                    ),
+                    0.0f,
+                    PresetColor::COLOR_GREEN
+                );
+            }
+
+            // Draw red if not colliding
+            else
+            {
+                Engine::GraphicsManager::DebugDrawSquare
+                (
+                    collisionComponent.GetPosition(),
+                    Vector2D
+                    (
+                        collisionComponent.GetSize().x * collisionComponent.GetScale().x,
+                        collisionComponent.GetSize().y * collisionComponent.GetScale().y
+                    ),
+                    0.0f,
+                    PresetColor::COLOR_RED
+                );
+            }
+        }
+    }
+
     void CollisionSystem::Terminate()
     {
         // clear previous frame collision pair

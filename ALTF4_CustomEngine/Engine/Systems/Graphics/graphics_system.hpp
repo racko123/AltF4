@@ -23,11 +23,13 @@
 
 // Provides the system base class
 #include "../system.hpp"
-#include "renderer.hpp"
+
+#include "../../Graphics/graphics_manager.hpp"
+
+#include "texture_component.hpp"
 #include "color_component.hpp"
 #include "../Transform/transform_component.hpp"
-#include "../../Debug/debug_draw_component.hpp"
-#include "graphics_manager.hpp"
+
 
 //===================//
 //  DECLARATION
@@ -55,22 +57,11 @@ namespace Engine
 		// System termination and clean up
 		void Terminate() override {};
 
-
-
-		// Set up the debug event, where debug draw will be enabled or disabled with a button push
-		void SetDebugEvent();
-
 		// Update the object index into the different layers for rendering
 		void UpdateRenderLayer();
 
 		// Render the active object based on the layers 
 		void RenderLayers();
-
-		//===================//
-		// Data Member
-		//===================//
-		bool debugDrawVelocity = false;
-		bool debugDrawCollider = false;
 	};
 
 }

@@ -21,100 +21,129 @@
 //===================//
 namespace Engine
 {
-	SerialiseManager::SerialiseManager(GameObjectManager& gameObjectManager)
-		: manager(gameObjectManager)
+	SerialiseManager::SerialiseManager(GameObjectManager& gameObjectManager, AssetManager& assetManager)
+		: gameObjectManager_(gameObjectManager), assetManager_(assetManager)
 	{
 
 	}
 
-	void SerialiseManager::SavePrefab(size_t prefab)
+	void SerialiseManager::SavePrefab(std::string const& prefabName)
 	{
+		if (assetManager_.IsPrefabRegistered(prefabName) == false)
+		{
+			THROW_ERROR("Attempted to save a prefab that is not registered: " + prefabName);
+		}
+
 		nlohmann::ordered_json jsonFile;
-		GameObjectToJson(prefab, jsonFile);
-		std::string objectName = manager.GetObjectName(prefab);
-		std::string fileName = prefabFilePath + objectName + fileFormat;
+		Prefab const& prefabObject = assetManager_.GetPrefab(prefabName);
+
+		jsonFile["Name"] = prefabName;
+
+		for (std::string const& componentName : prefabObject.activeComponents)
+		{
+			if (componentName == "PhysicsComponent")
+			{
+				ComponentSerialiser::Serialise(prefabObject.physicsComponent, jsonFile["PhysicsComponent"]);
+			}
+			else if (componentName == "TransformComponent")
+			{
+				ComponentSerialiser::Serialise(prefabObject.transformComponent, jsonFile["TransformComponent"]);
+			}
+			else if (componentName == "TextureComponent")
+			{
+				ComponentSerialiser::Serialise(prefabObject.textureComponent, jsonFile["TextureComponent"]);
+			}
+			else if (componentName == "CollisionComponent")
+			{
+				ComponentSerialiser::Serialise(prefabObject.collisionComponent, jsonFile["CollisionComponent"]);
+			}
+			else if (componentName == "ColorComponent")
+			{
+				ComponentSerialiser::Serialise(prefabObject.colorComponent, jsonFile["ColorComponent"]);
+			}
+			else if (componentName == "LogicComponent")
+			{
+				ComponentSerialiser::Serialise(prefabObject.logicComponent, jsonFile["LogicComponent"]);
+			}
+		}
+
+		std::string fileName = prefabFilePath + prefabName + fileFormat;
 		std::ofstream file(fileName);
+
 		if (!file.is_open())
 		{
 			THROW_ERROR("Unable to open Output File");
 		}
+
 		file << jsonFile.dump(4);
 		file.close();
 	}
 
-	void SerialiseManager::LoadPrefab(size_t prefab, nlohmann::ordered_json& jsonFile)
+	void SerialiseManager::LoadPrefab(nlohmann::ordered_json& jsonFile)
 	{
-		std::string gameObjectName = jsonFile["Name"];
+		if (jsonFile.contains("Name") == false)
+		{
+			Window::Console::Log("Failed to load prefab: " + jsonFile);
+			return;
+		}
+
+		std::string prefabName = jsonFile["Name"];
+		
+		Prefab prefabObject{};
+
+		if (assetManager_.IsPrefabRegistered(prefabName) == true)
+		{
+			// note that this makes a copy
+			prefabObject = assetManager_.GetPrefab(prefabName);
+		}
 
 		if (jsonFile.contains("PhysicsComponent"))
 		{
-			if (manager.IsComponentActive<PhysicsComponent>(prefab) == false)
-			{
-				manager.AddComponent<PhysicsComponent>(prefab);
-			}
-			ComponentSerialiser::Deserialise(manager.GetComponent<PhysicsComponent>(prefab), jsonFile["PhysicsComponent"]);
+			prefabObject.activeComponents.push_back("PhysicsComponent");
+			ComponentSerialiser::Deserialise(prefabObject.physicsComponent, jsonFile["PhysicsComponent"]);
 		}
 
 		if (jsonFile.contains("TransformComponent"))
 		{
-			if (manager.IsComponentActive<TransformComponent>(prefab) == false)
-			{
-				manager.AddComponent<TransformComponent>(prefab);
-			}
-
-			ComponentSerialiser::Deserialise(manager.GetComponent<TransformComponent>(prefab), jsonFile["TransformComponent"]);
+			prefabObject.activeComponents.push_back("TransformComponent");
+			ComponentSerialiser::Deserialise(prefabObject.transformComponent, jsonFile["TransformComponent"]);
 		}
 
-		// Kept just to see if the object is rendered at correct position
 		if (jsonFile.contains("TextureComponent"))
 		{
-			if (manager.IsComponentActive<TextureComponent>(prefab) == false)
-			{
-				manager.AddComponent<TextureComponent>(prefab);
-			}
-
-			ComponentSerialiser::Deserialise(manager.GetComponent<TextureComponent>(prefab), jsonFile["TextureComponent"]);
+			prefabObject.activeComponents.push_back("TextureComponent");
+			ComponentSerialiser::Deserialise(prefabObject.textureComponent, jsonFile["TextureComponent"]);
 		}
 
 		if (jsonFile.contains("CollisionComponent"))
 		{
-			if (manager.IsComponentActive<CollisionComponent>(prefab) == false)
-			{
-				manager.AddComponent<CollisionComponent>(prefab);
-			}
-
-			ComponentSerialiser::Deserialise(manager.GetComponent<CollisionComponent>(prefab), jsonFile["CollisionComponent"]);
+			prefabObject.activeComponents.push_back("CollisionComponent");
+			ComponentSerialiser::Deserialise(prefabObject.collisionComponent, jsonFile["CollisionComponent"]);
 		}
 
 		if (jsonFile.contains("ColorComponent"))
 		{
-			if (manager.IsComponentActive<ColorComponent>(prefab) == false)
-			{
-				manager.AddComponent<ColorComponent>(prefab);
-			}
-
-			ComponentSerialiser::Deserialise(manager.GetComponent<ColorComponent>(prefab), jsonFile["ColorComponent"]);
+			prefabObject.activeComponents.push_back("ColorComponent");
+			ComponentSerialiser::Deserialise(prefabObject.colorComponent, jsonFile["ColorComponent"]);
 		}
 
 		if (jsonFile.contains("LogicComponent"))
 		{
-			if (manager.IsComponentActive<LogicComponent>(prefab) == false)
-			{
-				manager.AddComponent<LogicComponent>(prefab);
-			}
-
-			ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(prefab), jsonFile["LogicComponent"]);
+			prefabObject.activeComponents.push_back("LogicComponent");
+			ComponentSerialiser::Deserialise(prefabObject.logicComponent, jsonFile["ColorComponent"]);
 		}
 
-		if (manager.IsPrefabRegistered(gameObjectName) == false)
-		{
-			manager.RegisterPrefab(gameObjectName, prefab);
-		}
+		// remove duplicates
+		std::sort(prefabObject.activeComponents.begin(), prefabObject.activeComponents.end());
+		auto last = std::unique(prefabObject.activeComponents.begin(), prefabObject.activeComponents.end());
+		prefabObject.activeComponents.erase(last, prefabObject.activeComponents.end());
+
+		// this will override if the prefab already exist in the map
+		assetManager_.RegisterPrefab(prefabName, prefabObject);
 	}
 
-	void SerialiseManager::RefreshPrefab(size_t prefab)
+	void SerialiseManager::RefreshPrefab(std::string const& prefabName)
 	{
-		std::string prefabName = manager.GetObjectName(prefab);
 		std::string fileName = prefabFilePath + prefabName + fileFormat;
 		std::ifstream file(fileName);
 
@@ -127,13 +156,7 @@ namespace Engine
 		file >> jsonArray;
 		file.close();
 		
-		LoadPrefab(prefab, jsonArray);
-	}
-
-	void SerialiseManager::DeletePrefab(size_t prefab)
-	{
-		std::string prefabName = manager.GetObjectName(prefab);
-		DeletePrefabFile(prefabName);
+		LoadPrefab(jsonArray);
 	}
 
 	void SerialiseManager::DeletePrefabFile(std::string const& prefabName)
@@ -166,7 +189,7 @@ namespace Engine
 			THROW_ERROR("Unable to open Output File");
 		}
 
-		std::vector<Engine::GameObject> objects = manager.GetAllActiveGameObjects();
+		std::vector<Engine::GameObject> objects = gameObjectManager_.GetAllActiveGameObjects();
 
 		for (size_t i{}; i < objects.size(); i++)
 		{
@@ -201,72 +224,72 @@ namespace Engine
 
 				// if game object name is referencing a prefab, create an instance instead
 				GameObject gameObject;
-				if (manager.IsPrefabRegistered(gameObjectName))
+				if (assetManager_.IsPrefabRegistered(gameObjectName))
 				{
-					gameObject = manager.CreateInstanceByName(gameObjectName);
+					gameObject = gameObjectManager_.CreatePrefabInstance(gameObjectName);
 				}
 				else
 				{
-					gameObject = manager.CreateGameObject();
+					gameObject = gameObjectManager_.CreateGameObject();
 				}
 
 				if (jsonFile.contains("PhysicsComponent"))
 				{
-					if (manager.IsComponentActive<PhysicsComponent>(gameObject) == false)
+					if (gameObjectManager_.IsComponentActive<PhysicsComponent>(gameObject) == false)
 					{
-						manager.AddComponent<PhysicsComponent>(gameObject);
+						gameObjectManager_.AddComponent<PhysicsComponent>(gameObject);
 					}
-					ComponentSerialiser::Deserialise(manager.GetComponent<PhysicsComponent>(gameObject), jsonFile["PhysicsComponent"]);
+					ComponentSerialiser::Deserialise(gameObjectManager_.GetComponent<PhysicsComponent>(gameObject), jsonFile["PhysicsComponent"]);
 				}
-
+				
 				if (jsonFile.contains("TransformComponent"))
 				{
-					if (manager.IsComponentActive<TransformComponent>(gameObject) == false)
+					if (gameObjectManager_.IsComponentActive<TransformComponent>(gameObject) == false)
 					{
-						manager.AddComponent<TransformComponent>(gameObject);
+						gameObjectManager_.AddComponent<TransformComponent>(gameObject);
 					}
-
-					ComponentSerialiser::Deserialise(manager.GetComponent<TransformComponent>(gameObject), jsonFile["TransformComponent"]);
+				
+					ComponentSerialiser::Deserialise(gameObjectManager_.GetComponent<TransformComponent>(gameObject), jsonFile["TransformComponent"]);
 				}
-
+				
 				if (jsonFile.contains("TextureComponent"))
 				{
-					if (manager.IsComponentActive<TextureComponent>(gameObject) == false)
+					if (gameObjectManager_.IsComponentActive<TextureComponent>(gameObject) == false)
 					{
-						manager.AddComponent<TextureComponent>(gameObject);
+						gameObjectManager_.AddComponent<TextureComponent>(gameObject);
 					}
-
-					ComponentSerialiser::Deserialise(manager.GetComponent<TextureComponent>(gameObject), jsonFile["TextureComponent"]);
+				
+					ComponentSerialiser::Deserialise(gameObjectManager_.GetComponent<TextureComponent>(gameObject), jsonFile["TextureComponent"]);
 				}
-
+				
 				if (jsonFile.contains("CollisionComponent"))
 				{
-					if (manager.IsComponentActive<CollisionComponent>(gameObject) == false)
+					if (gameObjectManager_.IsComponentActive<CollisionComponent>(gameObject) == false)
 					{
-						manager.AddComponent<CollisionComponent>(gameObject);
+						gameObjectManager_.AddComponent<CollisionComponent>(gameObject);
 					}
-
-					ComponentSerialiser::Deserialise(manager.GetComponent<CollisionComponent>(gameObject), jsonFile["CollisionComponent"]);
+				
+					ComponentSerialiser::Deserialise(gameObjectManager_.GetComponent<CollisionComponent>(gameObject), jsonFile["CollisionComponent"]);
 				}
-
+				
 				if (jsonFile.contains("ColorComponent"))
 				{
-					if (manager.IsComponentActive<ColorComponent>(gameObject) == false)
+					if (gameObjectManager_.IsComponentActive<ColorComponent>(gameObject) == false)
 					{
-						manager.AddComponent<ColorComponent>(gameObject);
+						gameObjectManager_.AddComponent<ColorComponent>(gameObject);
 					}
-
-					ComponentSerialiser::Deserialise(manager.GetComponent<ColorComponent>(gameObject), jsonFile["ColorComponent"]);
+				
+					ComponentSerialiser::Deserialise(gameObjectManager_.GetComponent<ColorComponent>(gameObject), jsonFile["ColorComponent"]);
 				}
-
+				
 				if (jsonFile.contains("LogicComponent"))
 				{
-					if (manager.IsComponentActive<LogicComponent>(gameObject) == false)
+					if (gameObjectManager_.IsComponentActive<LogicComponent>(gameObject) == false)
 					{
-						manager.AddComponent<LogicComponent>(gameObject);
+						gameObjectManager_.AddComponent<LogicComponent>(gameObject);
 					}
-
-					ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(gameObject), jsonFile["LogicComponent"]);
+				
+					ComponentSerialiser::Deserialise(gameObjectManager_.GetComponent<LogicComponent>(gameObject), jsonFile["LogicComponent"]);
 				}
 			}
 		}
@@ -289,75 +312,65 @@ namespace Engine
 				file >> jsonFile;
 				file.close();
 
-				GameObject prefab = manager.CreateGameObject();
-				LoadPrefab(prefab, jsonFile);
+				LoadPrefab(jsonFile);
 			}
 		}
 	}
 
 	void SerialiseManager::RefreshAllPrefabs()
 	{
-		for (const auto& entry : std::filesystem::directory_iterator(prefabFilePath))
-		{
-			if (entry.path().extension() == ".json")
-			{
-				std::ifstream file(entry.path());
-
-				if (!file.is_open())
-				{
-					THROW_ERROR("Unable to open Intput File");
-				}
-
-				nlohmann::ordered_json jsonFile;
-				file >> jsonFile;
-				file.close();
-
-				bool prefabExist = false;
-				for (auto& prefab : manager.GetPrefabList())
-				{
-					if (prefab.first == jsonFile["name"])
-					{
-						LoadPrefab(prefab.second, jsonFile);
-						prefabExist = true;
-						break;
-					}
-				}
-			}
-		}
+		LoadAllPrefabs();
+		// for (const auto& entry : std::filesystem::directory_iterator(prefabFilePath))
+		// {
+		// 	if (entry.path().extension() == ".json")
+		// 	{
+		// 		std::ifstream file(entry.path());
+		// 
+		// 		if (!file.is_open())
+		// 		{
+		// 			THROW_ERROR("Unable to open Intput File");
+		// 		}
+		// 
+		// 		nlohmann::ordered_json jsonFile;
+		// 		file >> jsonFile;
+		// 		file.close();
+		// 		LoadPrefab(jsonFile);
+		// 	}
+		// }
 	}
 
 	void SerialiseManager::GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile)
 	{
-		jsonFile["Name"] = manager.GetObjectName(obj);
+		jsonFile["Name"] = gameObjectManager_.GetObjectName(obj);
 
-		if (manager.IsComponentActive<PhysicsComponent>(obj))
+		if (gameObjectManager_.IsComponentActive<PhysicsComponent>(obj))
 		{
-			ComponentSerialiser::Serialise(manager.GetComponent<PhysicsComponent>(obj), jsonFile["PhysicsComponent"]);
+			ComponentSerialiser::Serialise(gameObjectManager_.GetComponent<PhysicsComponent>(obj), jsonFile["PhysicsComponent"]);
 		}
 
-		if (manager.IsComponentActive<TransformComponent>(obj))
+		if (gameObjectManager_.IsComponentActive<TransformComponent>(obj))
 		{
-			ComponentSerialiser::Serialise(manager.GetComponent<TransformComponent>(obj), jsonFile["TransformComponent"]);
+			ComponentSerialiser::Serialise(gameObjectManager_.GetComponent<TransformComponent>(obj), jsonFile["TransformComponent"]);
 		}
 
-		if (manager.IsComponentActive<TextureComponent>(obj))
+		if (gameObjectManager_.IsComponentActive<TextureComponent>(obj))
 		{
-			ComponentSerialiser::Serialise(manager.GetComponent<TextureComponent>(obj), jsonFile["TextureComponent"]);
+			ComponentSerialiser::Serialise(gameObjectManager_.GetComponent<TextureComponent>(obj), jsonFile["TextureComponent"]);
 		}
 
-		if (manager.IsComponentActive<CollisionComponent>(obj))
+		if (gameObjectManager_.IsComponentActive<CollisionComponent>(obj))
 		{
-			ComponentSerialiser::Serialise(manager.GetComponent<CollisionComponent>(obj), jsonFile["CollisionComponent"]);
+			ComponentSerialiser::Serialise(gameObjectManager_.GetComponent<CollisionComponent>(obj), jsonFile["CollisionComponent"]);
 		}
 
-		if (manager.IsComponentActive<ColorComponent>(obj))
+		if (gameObjectManager_.IsComponentActive<ColorComponent>(obj))
 		{
-			ComponentSerialiser::Serialise(manager.GetComponent<ColorComponent>(obj), jsonFile["ColorComponent"]);
+			ComponentSerialiser::Serialise(gameObjectManager_.GetComponent<ColorComponent>(obj), jsonFile["ColorComponent"]);
 		}
 
-		if (manager.IsComponentActive<LogicComponent>(obj))
+		if (gameObjectManager_.IsComponentActive<LogicComponent>(obj))
 		{
-			ComponentSerialiser::Serialise(manager.GetComponent<LogicComponent>(obj), jsonFile["LogicComponent"]);
+			ComponentSerialiser::Serialise(gameObjectManager_.GetComponent<LogicComponent>(obj), jsonFile["LogicComponent"]);
 		}
 	}
 

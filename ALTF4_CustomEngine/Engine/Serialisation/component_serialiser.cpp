@@ -110,8 +110,8 @@ namespace Engine
 		// Places the data in the written container before writing data
 		jsonFile["ModelReference"] = component.GetModelRef();
 		jsonFile["ShaderReference"] = component.GetShaderRef();
-		jsonFile["RGBAColor"] = { component.color_.r ,component.color_.g,
-								component.color_.b ,component.color_.a };
+		jsonFile["RGBAColor"] = { component.color_.red ,component.color_.green,
+								component.color_.blue ,component.color_.alpha };
 	}
 
 	// Deserialises the data in ColorComponent
@@ -120,10 +120,10 @@ namespace Engine
 		// Uses GetData for safer derefencing, uses default values if key is missing
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
-		component.color_.r = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.color_.r);
-		component.color_.g = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.color_.g);
-		component.color_.b = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.color_.b);
-		component.color_.a = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.color_.a);
+		component.color_.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.color_.red);
+		component.color_.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.color_.green);
+		component.color_.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.color_.blue);
+		component.color_.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.color_.alpha);
 	}
 
 	// Serialises the data in LogicComponent

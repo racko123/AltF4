@@ -58,7 +58,7 @@
 #include "Scenes/scene_manager.hpp"
 
 // Provides the class to the graphics manager
-#include "Systems/Graphics/graphics_manager.hpp"
+#include "Graphics/graphics_manager.hpp"
 
 // Provides the class to the scripting manager
 #include "Scripting/scripting_manager.hpp"
@@ -67,7 +67,7 @@
 #include "Performance/performance_viewer_manager.hpp"
 
 // Provides the class to the asset manager
-#include "Asset Manager/asset_manager.hpp"
+#include "Assets/asset_manager.hpp"
 
 //===================//
 //	SYSTEMS
@@ -122,6 +122,9 @@ namespace Engine
 			// Update managers and systems
 			void Update();
 
+			// Draw debug information for systems
+			void DebugDraw();
+
 			// Terminate managers and systems
 			void Terminate();
 
@@ -172,17 +175,20 @@ namespace Engine
 			DebugMode debugMode_;
 
 			// Engine managers
+			// Requires no dependencies
 			EventManager eventManager_;
-			ComponentManager componentManager_;
-			GameObjectManager gameObjectManager_;
-			InputManager inputManager_;		
-			SerialiseManager serialiseManager_;
-			SceneManager sceneManager_;
-			ScriptingManager scriptingManager_;
-			
-			GraphicsManager graphicsManager_;
 			AssetManager assetManager_;
+			InputManager inputManager_;
+			ScriptingManager scriptingManager_;
 			PerformanceViewer performanceManager_;
+			ComponentManager componentManager_;
+			// Requires Depedencies
+			GameObjectManager gameObjectManager_;		
+			SerialiseManager serialiseManager_;
+			SceneManager sceneManager_;			
+			GraphicsManager graphicsManager_;	
+			// System Services consolidate ALL managers
+			// Dont define any managers after services
 			SystemServices services_;
 			SystemManager systemManager_;
 			

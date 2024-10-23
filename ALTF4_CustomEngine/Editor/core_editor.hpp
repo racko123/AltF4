@@ -37,7 +37,7 @@ namespace Editor
 		public:
 			// Parameterised constructor to handle dependencies
 			GameEditor(GameViewBuffer& gameViewBuffer, Engine::GameEngine& gameEngine, Window::ImGuiHelper& imguiHelper)
-				: fileFinder_(), selectedIdentifier_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
+				: fileFinder_(), selectedGameObject_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
 				gameEngine_(gameEngine), imguiHelper_(imguiHelper) {}
 
 			// Draw the GUI
@@ -82,7 +82,8 @@ namespace Editor
 			EditorFileFinder fileFinder_;
 
 			// Selected identifier
-			size_t selectedIdentifier_;
+			size_t selectedGameObject_;
+			std::string selectedPrefab_;
 
 			// Game View Buffer reference
 			GameViewBuffer& gameViewBuffer_;

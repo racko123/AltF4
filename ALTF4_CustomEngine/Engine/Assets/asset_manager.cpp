@@ -12,15 +12,14 @@
 //===================//
 //  HEADERS
 //===================//
+
 #define STB_IMAGE_IMPLEMENTATION
 #include "asset_manager.hpp"
-
 
 namespace Engine
 {
 
-    AssetManager::AssetManager(GameObjectManager& gameObjectManager_, ComponentManager& componentManager_)
-        : gameObjectManager(gameObjectManager_), componentManager(componentManager_)
+    AssetManager::AssetManager()
     {
         LoadTexture();
     }
@@ -90,56 +89,96 @@ namespace Engine
             stbi_image_free(data);
 
             // Store texture in map
-            textureImageMap[fileName] = texture;
+            textureImageMap_[fileName] = texture;
         }
     }
 
-    void AssetManager::LoadPrefab()
+    std::string AssetManager::GenerateUniquePrefabName()
     {
-        prefab.clear();
-        std::vector<std::pair<std::string, GameObject>> const& prefabList = gameObjectManager.GetPrefabList();
-
-        for (size_t i = 0; i < prefabList.size(); ++i)
+        static size_t index = 0;
+        std::string name;
+        auto it = prefabMap_.end();
+        do
         {
-            Prefab objectPrefab;
+            name = "Prefab_" + std::to_string(index);
+            it = prefabMap_.find(name);
+            ++index;
+        } while (it != prefabMap_.end());
 
-            GameObject gameIndex = prefabList[i].second;
-            if (gameObjectManager.IsComponentActive<TransformComponent>(gameIndex))
-            {
-                objectPrefab.transformComponent = gameObjectManager.GetComponent<TransformComponent>(gameIndex);
-                objectPrefab.componentsName.emplace_back("TransformComponent");
-            }
+        return name;
+    }
 
-            if (gameObjectManager.IsComponentActive<ColorComponent>(gameIndex))
-            {
-                objectPrefab.colorComponent = gameObjectManager.GetComponent<ColorComponent>(gameIndex);
-                objectPrefab.componentsName.emplace_back("ColorComponent");
-            }
+    void AssetManager::RegisterPrefab(std::string const& name, Prefab const& prefab)
+    {
+        prefabMap_[name] = prefab;
+    }
 
-            if (gameObjectManager.IsComponentActive<TextureComponent>(gameIndex))
-            {
-                objectPrefab.textureComponent = gameObjectManager.GetComponent<TextureComponent>(gameIndex);
-                objectPrefab.componentsName.emplace_back("TextureComponent");
-            }
+    bool AssetManager::IsPrefabRegistered(std::string const& name)
+    {
+        auto it = prefabMap_.find(name);
+        return it != prefabMap_.end();
+    }
 
-            if (gameObjectManager.IsComponentActive<CollisionComponent>(gameIndex))
-            {
-                objectPrefab.collisionComponent = gameObjectManager.GetComponent<CollisionComponent>(gameIndex);
-                objectPrefab.componentsName.emplace_back("CollisionComponent");
-            }
+    Prefab const& AssetManager::GetPrefab(std::string const& name) const
+    {
+        auto it = prefabMap_.find(name);
 
-            if (gameObjectManager.IsComponentActive<PhysicsComponent>(gameIndex))
-            {
-                objectPrefab.physicsComponent = gameObjectManager.GetComponent<PhysicsComponent>(gameIndex);
-                objectPrefab.componentsName.emplace_back("PhysicsComponent");
-            }
-
-            if (gameObjectManager.IsComponentActive<LogicComponent>(gameIndex))
-            {
-                objectPrefab.logicComponent = gameObjectManager.GetComponent<LogicComponent>(gameIndex);
-                objectPrefab.componentsName.emplace_back("LogicComponent");
-            }
-            prefab[prefabList[i].first] = objectPrefab;
+        if (it != prefabMap_.end()) 
+        {
+            return it->second;
         }
+
+        THROW_ERROR("Prefab not found: " + name);
+    }
+
+    bool AssetManager::DeletePrefab(std::string const& name)
+    {
+        auto it = prefabMap_.find(name);
+        if (it != prefabMap_.end())
+        {
+            prefabMap_.erase(it);
+            GetPrefabNames(); // update names
+            return true;
+        }
+
+        return false;
+    }
+
+    bool AssetManager::RenamePrefab(std::string const& oldName, std::string const& newName)
+    {
+        auto it = prefabMap_.find(oldName);
+        if (it != prefabMap_.end())
+        {
+            // check if the new name set does not already exist
+            if (prefabMap_.find(newName) != prefabMap_.end())
+            {
+                return false;
+            }
+
+            Prefab prefab = it->second;
+            prefabMap_.erase(it);
+            prefabMap_[newName] = prefab;
+
+            return true;
+        }
+
+        return false; 
+    }
+    std::vector<std::string> AssetManager::GetPrefabNames() const
+    {
+        static std::vector<std::string> names;
+        
+        if (names.size() != prefabMap_.size())
+        {
+            names.clear();
+            names.reserve(prefabMap_.size());
+
+            for (auto const& pair : prefabMap_)
+            {
+                names.push_back(pair.first);
+            }
+        }
+       
+        return names;
     }
 }

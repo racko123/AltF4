@@ -19,6 +19,7 @@
 //===================//
 //  DEFINITION
 //===================//
+
 namespace Engine
 {
 	std::unordered_map<std::string, GraphicsManager::Model> GraphicsManager::models_;
@@ -52,9 +53,9 @@ namespace Engine
 	void Engine::GraphicsManager::InitialiseShaderProgram()
 	{
 		// Get shader folder
-		std::string imagePath = std::filesystem::current_path().string() + "/Assets/Shaders";
+		std::string shaderPath = std::filesystem::current_path().string() + "/Assets/Shaders";
 		int counter = 1;
-		while (!std::filesystem::exists(imagePath))
+		while (!std::filesystem::exists(shaderPath))
 		{
 			std::string backUpPath = std::filesystem::current_path().string();
 			for (int i{}; i < counter; ++i)
@@ -62,7 +63,7 @@ namespace Engine
 				backUpPath += "../";
 			}
 			++counter;
-			imagePath = backUpPath + "Assets/Shaders";
+			shaderPath = backUpPath + "Assets/Shaders";
 			if (counter == 3)
 			{
 				std::cout << "ERROR: SHADER PATH NOT FOUND" << std::endl;
@@ -71,7 +72,7 @@ namespace Engine
 		}
 
 		// For each file in the folder
-		for (const auto& entry : std::filesystem::directory_iterator(imagePath))
+		for (const auto& entry : std::filesystem::directory_iterator(shaderPath))
 		{
 			// Full file path 
 			std::string filePath = entry.path().string();
@@ -82,7 +83,7 @@ namespace Engine
 			{
 				if (shaderProgramContainer_.find("color") == shaderProgramContainer_.end())
 				{
-					std::string filePathExtension = imagePath + "/" + fileName;
+					std::string filePathExtension = shaderPath + "/" + fileName;
 					std::string vertexSourceFile = filePathExtension + ".vert";
 					std::string fragmentSourceFile = filePathExtension + ".frag";
 					shaderProgramContainer_["color"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
@@ -93,7 +94,7 @@ namespace Engine
 			{
 				if (shaderProgramContainer_.find("texture") == shaderProgramContainer_.end())
 				{
-					std::string filePathExtension = imagePath + "/" + fileName;
+					std::string filePathExtension = shaderPath + "/" + fileName;
 					std::string vertexSourceFile = filePathExtension + ".vert";
 					std::string fragmentSourceFile = filePathExtension + ".frag";
 					shaderProgramContainer_["texture"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
@@ -106,7 +107,7 @@ namespace Engine
 	void Engine::GraphicsManager::InitialiseModel()
 	{
 		GLuint textureUnit = 1;
-		for (const auto& [texture_name, textureID] : assetManager_.textureImageMap)
+		for (const auto& [texture_name, textureID] : assetManager_.GetTextureImageMap())
 		{
 			InitialiseTextureModel(texture_name, textureUnit, textureID);
 			++textureUnit;
@@ -548,7 +549,7 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4& color)
+	void Engine::GraphicsManager::DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4 const& color)
 	{
 
 		Shader& componentShader = shaderProgramContainer_["color"];
@@ -598,8 +599,11 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth, PresetColour presetColour)
+	void Engine::GraphicsManager::DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth, PresetColor presetcolor)
 	{
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
 		Vector2D direction = endPos - startPos;
 		Vector2D scale{};
 		scale.Set(ComputeLength(direction), lineWidth);
@@ -608,23 +612,28 @@ namespace Engine
 		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
 		glm::vec4 color = 
 		{ 
-			Colour4D(presetColour).red, 
-			Colour4D(presetColour).green, 
-			Colour4D(presetColour).blue, 
+			Color4D(presetcolor).red, 
+			Color4D(presetcolor).green, 
+			Color4D(presetcolor).blue, 
 			0.5f 
 		};
 		DrawColor(transform, "square", color);
+
+		glDisable(GL_BLEND);
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawCircle(Vector2D pos, float radius, PresetColour presetColour)
+	void Engine::GraphicsManager::DebugDrawCircle(Vector2D pos, float radius, PresetColor presetcolor)
 	{
-		Colour4D colour4d = Colour4D(presetColour);
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		Color4D color4d = Color4D(presetcolor);
 		glm::vec4 color =
 		{
-			colour4d.red,
-			colour4d.green,
-			colour4d.blue,
+			color4d.red,
+			color4d.green,
+			color4d.blue,
 			0.5f
 		};
 		Vector2D scale{ radius, radius };
@@ -633,17 +642,22 @@ namespace Engine
 		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
 
 		DrawColor(transform, "circle", color);
+
+		glDisable(GL_BLEND);
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawDot(Vector2D pos, float dotScale, PresetColour presetColour)
+	void Engine::GraphicsManager::DebugDrawDot(Vector2D pos, float dotScale, PresetColor presetcolor)
 	{
-		Colour4D colour4d = Colour4D(presetColour);
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		Color4D color4d = Color4D(presetcolor);
 		glm::vec4 color =
 		{
-			colour4d.red,
-			colour4d.green,
-			colour4d.blue,
+			color4d.red,
+			color4d.green,
+			color4d.blue,
 			0.5f
 		};
 		Vector2D scale{ dotScale, dotScale };
@@ -652,23 +666,29 @@ namespace Engine
 		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
 
 		DrawColor(transform, "dot", color);
+
+		glDisable(GL_BLEND);
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawSquare(Vector2D pos, Vector2D size, float rotation, PresetColour presetColour)
+	void Engine::GraphicsManager::DebugDrawSquare(Vector2D pos, Vector2D size, float rotation, PresetColor presetcolor)
 	{
-		Colour4D colour4d = Colour4D(presetColour);
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		Color4D color4d = Color4D(presetcolor);
 		glm::vec4 color =
 		{
-			colour4d.red,
-			colour4d.green,
-			colour4d.blue,
+			color4d.red,
+			color4d.green,
+			color4d.blue,
 			0.5f
 		};
 
 		glm::mat3 transform = CalculateTransformationMatrix(pos, size, rotation);
 		DrawColor(transform, "square", color);
 
+		glDisable(GL_BLEND);
 	}
 
 

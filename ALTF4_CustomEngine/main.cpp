@@ -25,57 +25,56 @@ int main()
 	// Enable memory leak detection
 	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 
-	// Initialise console
-	if (Window::Console::Initialise() == false)
-	{
-		Window::Console::GenerateErrorReport("Failed to initialise console!");
-		return 0;
-	}
-
-	Window::Console::Log("Console Initialised");
-
-	Window::Config configFile = Window::LoadConfig("Assets/config.json");
-	Window::LaunchMode mode = configFile.mode;
-
-	if (configFile.success == true)
-	{
-		Window::Console::Log("Using window settings from Assets/config.json");
-	}
-
-	if (!Window::GLFWApplication::Initialise(configFile))
-	{
-		Window::Console::Log("Failed to initialize GLFW window!");
-		return 0;
-	}
-
-	// Initialise ImGui interface
-	Window::ImGuiHelper imguiHelper;
-
-	// Initialise game engine
-	Engine::GameEngine gameEngine(configFile.maxObjects);
-
-	// Initialise game view buffer
-	Editor::GameViewBuffer gameViewBuffer;
-	gameViewBuffer.CreateGameViewBuffer();
-
-	// Initialise game editor
-	Editor::GameEditor gameEditor(gameViewBuffer, gameEngine, imguiHelper);
-
-	// Set FPS
-	Window::GLFWApplication::SetFpsLimit(configFile.fps);
-	double previousTime = glfwGetTime();
-	double accumulatedTime = 0.0;
-
-	// Run application
 	try
 	{
+		// Initialise console
+		if (Window::Console::Initialise() == false)
+		{
+			Window::Console::GenerateErrorReport("Failed to initialise console!");
+			return 0;
+		}
+
+		Window::Console::Log("Console Initialised");
+
+		Window::Config configFile = Window::LoadConfig("Assets/config.json");
+		Window::LaunchMode mode = configFile.mode;
+
+		if (configFile.success == true)
+		{
+			Window::Console::Log("Using window settings from Assets/config.json");
+		}
+
+		if (!Window::GLFWApplication::Initialise(configFile))
+		{
+			Window::Console::Log("Failed to initialize GLFW window!");
+			return 0;
+		}
+
+		// Initialise ImGui interface
+		Window::ImGuiHelper imguiHelper;
+
+		// Initialise game engine
+		Engine::GameEngine gameEngine(configFile.maxObjects);
+
+		// Initialise game view buffer
+		Editor::GameViewBuffer gameViewBuffer;
+		gameViewBuffer.CreateGameViewBuffer();
+
+		// Initialise game editor
+		Editor::GameEditor gameEditor(gameViewBuffer, gameEngine, imguiHelper);
+
+		// Set FPS
+		Window::GLFWApplication::SetFpsLimit(configFile.fps);
+		double previousTime = glfwGetTime();
+		double accumulatedTime = 0.0;
+
 		// Initialise game engine
 		gameEngine.Initialise();
 
 		// Set and load scene
 		gameEngine.GetSceneManager().SetScene(configFile.scene);
+		gameEngine.GetSerialiseManager().LoadAllPrefabs();
 		gameEngine.GetSceneManager().LoadScene();
-		gameEngine.GetAssetManager().LoadPrefab();
 		Window::Console::Log("Loaded Level: " + configFile.scene);
 
 		gameEngine.GetSceneManager().SetGameState(mode == Window::LaunchMode::Standalone ? 
@@ -119,12 +118,14 @@ int main()
 				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
 				{				
 					Window::GLFWApplication::UpdateTime();
-					gameEngine.Update();		
+					gameEngine.Update();
+					gameEngine.DebugDraw();
 				}
 				else
 				{
 					// For Scene View
 					gameEngine.GetSystemManager().SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::Update);
+					gameEngine.DebugDraw();
 				}
 
 				// Game View Buffer will store the frame buffer instead
@@ -156,27 +157,21 @@ int main()
 
 		// Terminate game engine
 		gameEngine.Terminate();
+
+		// Clean resources
+		Window::Console::Log("Clearing resources...");
+		gameViewBuffer.DeleteGameViewBuffer();
+		glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
+		glfwTerminate();
+		Window::Console::Log("Windows application terminated");
+
+		// Terminate console
+		Window::Console::Terminate();
 	}
 	catch (std::exception const& exception)
 	{
 		Window::Console::HandleException(exception);
-
-		// Terminate imgui interface
-		imguiHelper.Terminate();
-
-		// Terminate game engine
-		gameEngine.Terminate();
 	}
-
-	// Clean resources
-	Window::Console::Log("Clearing resources...");
-	gameViewBuffer.DeleteGameViewBuffer();
-	glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
-	glfwTerminate();
-	Window::Console::Log("Windows application terminated");
-
-	// Terminate console
-	Window::Console::Terminate();
 
 	return 0;
 }

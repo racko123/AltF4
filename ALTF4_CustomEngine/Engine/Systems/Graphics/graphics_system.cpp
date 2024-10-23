@@ -29,7 +29,6 @@ namespace Engine
 	{
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
-		SetDebugEvent();
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 	}
@@ -48,45 +47,6 @@ namespace Engine
 		// Clean up
 		glDisable(GL_BLEND);
 	}
-
-
-	void Engine::GraphicsSystem::SetDebugEvent()
-	{
-		Engine::EventCallbackIdentifier id = services_.GetEventManager().RegisterCallback(
-			[this](Engine::EventContext const& context)
-			{
-				currentDebugDraw = 
-					static_cast<DebugDrawType>(context.GetContext<Engine::EventType::SetDebugDraw>());
-
-				switch (currentDebugDraw)
-				{
-					case DebugDrawType::DebugDrawCollider:
-						Window::Console::Log("Debug Draw Mode is enabled: Collider");
-						debugDrawCollider = true;
-						debugDrawVelocity = false;
-						break;
-
-					case DebugDrawType::DebugDrawVelocity:
-						Window::Console::Log("Debug Draw Mode is enabled: Velocity");
-						debugDrawCollider = false;
-						debugDrawVelocity = true;
-						break;
-
-					case DebugDrawType::DebugDrawNone:
-						Window::Console::Log("Debug Draw Mode is disabled");
-						debugDrawCollider = false;
-						debugDrawVelocity = false;
-						break;
-
-					default:
-						Window::Console::Log("Debug Draw Mode is enabled");
-						break;
-				}
-			});
-
-		services_.GetEventManager().Subscribe<Engine::EventType::SetDebugDraw>(id);
-	}
-
 
 	void Engine::GraphicsSystem::UpdateRenderLayer()
 	{
@@ -138,10 +98,8 @@ namespace Engine
 	void Engine::GraphicsSystem::RenderLayers()
 	{
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-		auto& TexturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
-		auto& PhysicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-		auto& ColorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
-		auto& CollisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
+		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 
 		Engine::GraphicsManager::ClearInstanceTransform();
 		// For each layer
@@ -153,77 +111,15 @@ namespace Engine
 			{
 				continue;
 			}
-
-			// Render the debug layer
-			if (layerName == "debug")
-			{
-				for (std::pair<std::string, size_t> pair : objectIndices)
-				{
-					// Reference to the components needed for rendering
-					TransformComponent& transform = transformPool.GetObjectReference(pair.second);
-					PhysicsComponent& physicsComponent = PhysicsPool.GetObjectReference(pair.second);
-					CollisionComponent& collisionComponent = CollisionPool.GetObjectReference(pair.second);
-
-					// Calculate the transformation matrix
-					glm::mat3 transformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
-					(
-						transform.position,
-						transform.scale,
-						transform.rotation
-					);
-					// Debug Draw for Velocity
-					if (debugDrawVelocity && PhysicsPool.IsObjectActive(pair.second))
-					{
-						Engine::GraphicsManager::DebugDrawLine(transform.position, transform.position + physicsComponent.velocity);
-					}
-
-					// Debug Draw for Collider
-					else if (debugDrawCollider && CollisionPool.IsObjectActive(pair.second))
-					{
-						// Draw green if colliding
-						if (collisionComponent.IsColliding())
-						{
-							Engine::GraphicsManager::DebugDrawSquare
-							(
-								collisionComponent.GetPosition(),
-								Vector2D
-								(
-									collisionComponent.GetSize().x * collisionComponent.GetScale().x,
-									collisionComponent.GetSize().y * collisionComponent.GetScale().y
-								),
-								0.0f,
-								PresetColour::COLOUR_GREEN
-							);
-						}
-
-						// Draw red if not colliding
-						else
-						{
-							Engine::GraphicsManager::DebugDrawSquare
-							(
-								collisionComponent.GetPosition(),
-								Vector2D
-								(
-									collisionComponent.GetSize().x * collisionComponent.GetScale().x,
-									collisionComponent.GetSize().y * collisionComponent.GetScale().y
-								),
-								0.0f,
-								PresetColour::COLOUR_RED
-							);
-						}
-					}
-				}
-				continue;
-			}
-
-			std::string currentTexture = TexturePool.GetObjectReference(objectIndices[0].second).GetModelRef();
+			
+			std::string currentTexture = texturePool.GetObjectReference(objectIndices[0].second).GetModelRef();
 			// Render each active object in the current layer
 			for (size_t i{}; i < objectIndices.size(); ++i)
 			{
 				std::pair<std::string, size_t>& pair = objectIndices[i];
 				// Reference to the components needed for rendering
 				TransformComponent& transform = transformPool.GetObjectReference(pair.second);
-				TextureComponent& textureComponent = TexturePool.GetObjectReference(pair.second);
+				TextureComponent& textureComponent = texturePool.GetObjectReference(pair.second);
 
 
 				glm::mat3 componentTransformMatrix;
@@ -264,10 +160,10 @@ namespace Engine
 				}
 
 				//Draw the color for this object
-				if (ColorPool.IsObjectActive(pair.second))
+				if (colorPool.IsObjectActive(pair.second))
 				{
-					ColorComponent& ColorComponent = ColorPool.GetObjectReference(pair.second);
-					Engine::GraphicsManager::DrawColor(componentTransformMatrix, ColorComponent.GetModelRef(), ColorComponent.color_);
+					ColorComponent& colorComponent = colorPool.GetObjectReference(pair.second);
+					Engine::GraphicsManager::DrawColor(componentTransformMatrix, colorComponent.GetModelRef(), colorComponent.color_);
 				}
 			}
 		}

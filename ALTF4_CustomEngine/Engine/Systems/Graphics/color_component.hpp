@@ -34,7 +34,7 @@ namespace Engine
 		// Interface
 		//===================//
 		// Default constructor thaat initialize the model and shader ref to color
-		ColorComponent() : modelRef_(), shaderRef_("color") {}
+		ColorComponent() : modelRef_(), shaderRef_("color"), color_(PresetColor::COLOR_BLACK) {}
 
 		// Get the reference to the shader program
 		const std::string& GetShaderRef() const { return shaderRef_; };
@@ -43,10 +43,7 @@ namespace Engine
 		const std::string& GetModelRef() const { return modelRef_; };
 
 		// Get the color of the component
-		const glm::vec4& GetColor() const { return color_; };
-
-		// Set the color of the component
-		void SetColor(float r, float g, float b, float a);
+		const Color4D GetColor() const { return color_; };
 
 		std::string layer;
 		//===================//
@@ -54,7 +51,7 @@ namespace Engine
 		//===================//
 		std::string modelRef_;
 		std::string shaderRef_;
-		glm::vec4 color_{};
+		Color4D color_;
 	};
 }
 

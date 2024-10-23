@@ -17,13 +17,19 @@
 //===================//
 //  HEADERS
 //===================//
-// Pre-compiled header for standard libraries
-#include "../../../Precompiled/pch.hpp"
 
-// Provides the system base class
-#include "../system.hpp"
+// Pre-compiled header for standard libraries
+#include "../../Precompiled/pch.hpp"
+
+// Asset Manager reference
+#include "../Assets/asset_manager.hpp"
+
+// Helper class for rendering
 #include "renderer.hpp"
 
+//===================//
+//  DECLARATION
+//===================//
 
 namespace Engine
 {
@@ -64,19 +70,19 @@ namespace Engine
 		static void DrawTexture(std::vector<glm::mat3>& transformMatrix, std::string model);
 
 		// Render with color
-		static void DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4& color);
+		static void DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4 const& color);
 
 		// Draw a line with the specified start and end positions, color, and line width
-		static void DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColour presetColour = PresetColour::COLOUR_RED);
+		static void DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a circle with the specified position and radius
-		static void DebugDrawCircle(Vector2D pos, float radius, PresetColour presetColour = PresetColour::COLOUR_RED);
+		static void DebugDrawCircle(Vector2D pos, float radius, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a dot at the specified position with the given scale
-		static void DebugDrawDot(Vector2D pos, float dotScale = 1.0f, PresetColour presetColour = PresetColour::COLOUR_RED);
+		static void DebugDrawDot(Vector2D pos, float dotScale = 1.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a square at the specified position and size
-		static void DebugDrawSquare(Vector2D pos, Vector2D size, float rotation = 0, PresetColour presetColour = PresetColour::COLOUR_RED);
+		static void DebugDrawSquare(Vector2D pos, Vector2D size, float rotation = 0, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Calculate the transform for the model_to_display matrix for rendering
 		static glm::mat3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
@@ -111,9 +117,9 @@ namespace Engine
 		static std::unordered_map <std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
 		static std::vector<std::string> renderOrder;
 		static std::vector<glm::mat3> instanceTransformMatrix;
+		
 		// Reference to asset manager for the assets
 		AssetManager& assetManager_;
-
 	};
 }
 

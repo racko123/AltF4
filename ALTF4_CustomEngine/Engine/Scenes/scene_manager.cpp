@@ -66,7 +66,7 @@ void Engine::SceneManager::LoadStressTestLevel()
 	// 2500 objects with randomised values
 	for (size_t x{}; x < 2500; ++x)
 	{
-		GameObject id = gameObjectManager_.CreateInstanceByName("StressTest-Object");
+		GameObject id = gameObjectManager_.CreatePrefabInstance("StressTest-Object");
 		gameObjectManager_.GetComponent<TransformComponent>(id).position.Set(distW(dre), distH(dre));
 	}
 

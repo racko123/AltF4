@@ -45,6 +45,9 @@ namespace Engine
 			//updates the physics system for all active objects
 			void Update() override;
 
+			// draw debug objects
+			void DrawDebug() override;
+
 			//cleans up or finalizes any resources when the physics system is no longer needed
 			void Terminate() override;
 

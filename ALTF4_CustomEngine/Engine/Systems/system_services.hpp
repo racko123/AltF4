@@ -36,8 +36,8 @@
 #include "../Scenes/scene_manager.hpp"
 #include "../Scripting/scripting_manager.hpp"
 #include "../Performance/performance_viewer_manager.hpp"
-#include "../Asset Manager/asset_manager.hpp"
-#include "Graphics/graphics_manager.hpp"
+#include "../Assets/asset_manager.hpp"
+#include "../Graphics/graphics_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -88,7 +88,7 @@ namespace Engine
                 InputManager& inputManager,
                 SceneManager& sceneManager,
                 ScriptingManager& scriptingManager,
-                PerformanceViewer& performanceManager),
+                PerformanceViewer& performanceManager,
                 AssetManager& assetManager,
                 GraphicsManager& graphicsManager)
                 : gameObjectManager_(gameObjectManager),
@@ -97,7 +97,7 @@ namespace Engine
                 inputManager_(inputManager),
                 sceneManager_(sceneManager),
                 scriptingManager_(scriptingManager),
-                performanceManager_(performanceManager)
+                performanceManager_(performanceManager),
                 assetManager_(assetManager),
                 graphicsManager_(graphicsManager)
             {

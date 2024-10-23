@@ -365,3 +365,135 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Scripting\script
 Function: Engine::ScriptingManager::CallBehaviour
 Line: 140
 ====================================
+====================================
+Error Message: Prefab not found: Background
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetPrefab
+Line: 131
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be string, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be string, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is null
+====================================
+====================================
+Error Message: [json.exception.type_error.302] type must be number, but is null
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TextureComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 267
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 267
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 269
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
+Line: 266
+====================================

@@ -172,8 +172,8 @@
 // Provides a 3 by 3 matrix class
 #include "Math/matrix3x3.hpp"
 
-// Provides the colour 4d class
-#include "Math/colour4d.hpp"
+// Provides the color 4d class
+#include "Math/color4d.hpp"
 
 #define PI 3.141592653589f
 

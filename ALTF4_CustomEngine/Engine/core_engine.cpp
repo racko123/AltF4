@@ -21,18 +21,25 @@
 //===================//
 
 Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
-	: maxObjects_(maxObjects),
+	: 
+	// No dependencies
+	maxObjects_(maxObjects),
 	debugMode_(debugMode),
 	eventManager_(),
-	componentManager_(maxObjects),
-	gameObjectManager_(componentManager_, eventManager_, maxObjects),
-	inputManager_(),
-	serialiseManager_(gameObjectManager_),
-	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
+	assetManager_(),	
+	inputManager_(),	
 	scriptingManager_(),
 	performanceManager_(),
-	assetManager_(gameObjectManager_, componentManager_),
+	componentManager_(maxObjects),
+
+	// Require dependencies
+	gameObjectManager_(componentManager_, eventManager_, assetManager_, maxObjects),
+	serialiseManager_(gameObjectManager_, assetManager_),
+	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
 	graphicsManager_(assetManager_),
+
+	// System Services consolidate ALL managers
+	// Dont define any managers after services
 	services_
 	(
 		gameObjectManager_, 
@@ -40,7 +47,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		eventManager_, 
 		inputManager_, 
 		sceneManager_, 
-		scriptingManager_, 
+		scriptingManager_,
+		performanceManager_,
 		assetManager_,
 		graphicsManager_
 	),
@@ -77,15 +85,12 @@ void Engine::GameEngine::Update()
 	// Update Inputs
 	inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
-	// Commands for Toggling Debug Mode
-	// This is part of the core engine
-#if DEBUG
-	debugMode_ = true;
-#endif
-
 	// Update All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
+}
 
+void Engine::GameEngine::DebugDraw()
+{
 	// Debug Draw
 	switch (debugMode_)
 	{
@@ -103,7 +108,7 @@ void Engine::GameEngine::Update()
 			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
-	
+
 		case DebugMode::Logic:
 			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
