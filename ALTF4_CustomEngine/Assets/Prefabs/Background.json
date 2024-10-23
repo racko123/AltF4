@@ -10,6 +10,7 @@
 
     "TextureComponent": {
         "ModelReference": "Background",
-        "ShaderReference": "texture"
+        "ShaderReference": "texture",
+        "Layer": "background"
     }
 }

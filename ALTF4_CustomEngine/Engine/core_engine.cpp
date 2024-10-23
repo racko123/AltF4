@@ -31,7 +31,19 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
 	scriptingManager_(),
 	performanceManager_(),
-	services_(gameObjectManager_, componentManager_, eventManager_, inputManager_, sceneManager_, scriptingManager_, performanceManager_),
+	assetManager_(gameObjectManager_, componentManager_),
+	graphicsManager_(assetManager_),
+	services_
+	(
+		gameObjectManager_, 
+		componentManager_, 
+		eventManager_, 
+		inputManager_, 
+		sceneManager_, 
+		scriptingManager_, 
+		assetManager_,
+		graphicsManager_
+	),
 	systemManager_(services_)
 {
 

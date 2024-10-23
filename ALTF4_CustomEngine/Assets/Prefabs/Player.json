@@ -29,7 +29,8 @@
     },
     "TextureComponent": {
         "ModelReference": "Player",
-        "ShaderReference": "texture"
+        "ShaderReference": "texture",
+        "Layer": "foreground"
     },
     "CollisionComponent": {
         "CollisionType": 2

@@ -42,12 +42,14 @@ namespace Engine
 		// Get the reference to the model or mesh
 		std::string GetModelRef() const { return modelRef_; };
 
+		std::string layer;
 	//private:
 		//===================//
 		// Data Member
 		//===================//
 		std::string modelRef_;
 		std::string shaderRef_;
+		
 	};
 }
 

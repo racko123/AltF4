@@ -36,6 +36,8 @@
 #include "../Scenes/scene_manager.hpp"
 #include "../Scripting/scripting_manager.hpp"
 #include "../Performance/performance_viewer_manager.hpp"
+#include "../Asset Manager/asset_manager.hpp"
+#include "Graphics/graphics_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -50,20 +52,28 @@
 //===================//
 
 // Preprocessor for easier accessing
-#define GAME_OBJECT_MANAGER services_.GetGameObjectManager()
-#define EVENT_MANAGER       services_.GetEventManager()
-#define COMPONENT_MANAGER   services_.GetComponentManager()
-#define INPUT_MANAGER       services_.GetInputManager()
-#define SCENE_MANAGER       services_.GetSceneManager()
-#define SCRIPT_MANAGER      services_.GetScriptingManager()
-#define PERFORMANCE_VIEWER_MANAGER services_.GetPerformanceManager()
+#define GAME_OBJECT_MANAGER         services_.GetGameObjectManager()
+#define EVENT_MANAGER               services_.GetEventManager()
+#define COMPONENT_MANAGER           services_.GetComponentManager()
+#define INPUT_MANAGER               services_.GetInputManager()
+#define SCENE_MANAGER               services_.GetSceneManager()
+#define SCRIPT_MANAGER              services_.GetScriptingManager()
+#define PERFORMANCE_VIEWER_MANAGER  services_.GetPerformanceManager()
+#define ASSET_MANAGER               services_.GetAssetManager()
+#define GRAPHICS_MANAGER            services_.GetGraphicsManager()
 
-#define DELTA_TIME          services_.GetDeltaTime()
-#define DELTA_TIME_EXPLICIT static_cast<float>(Window::GLFWApplication::deltaTime)
+#define DELTA_TIME                  services_.GetDeltaTime()
+#define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)
 
 //===================//
 //  DECLARATIONS
 //===================//
+
+// forward declaration
+namespace Engine
+{
+    class GraphicsManager;
+}
 
 namespace Engine
 {
@@ -78,7 +88,9 @@ namespace Engine
                 InputManager& inputManager,
                 SceneManager& sceneManager,
                 ScriptingManager& scriptingManager,
-                PerformanceViewer& performanceManager)
+                PerformanceViewer& performanceManager),
+                AssetManager& assetManager,
+                GraphicsManager& graphicsManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
@@ -86,6 +98,8 @@ namespace Engine
                 sceneManager_(sceneManager),
                 scriptingManager_(scriptingManager),
                 performanceManager_(performanceManager)
+                assetManager_(assetManager),
+                graphicsManager_(graphicsManager)
             {
             
             }
@@ -111,6 +125,12 @@ namespace Engine
             // Getter for PerformanceManager
             PerformanceViewer& GetPerformanceViewer() { return performanceManager_; }
 
+            // Getter for AssetManager
+            AssetManager& GetAssetManager() { return assetManager_; }
+
+            // Getter for GraphicsManager
+            GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
+
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
 
@@ -123,6 +143,8 @@ namespace Engine
             SceneManager& sceneManager_;
             ScriptingManager& scriptingManager_;
             PerformanceViewer& performanceManager_;
+            AssetManager& assetManager_;
+            GraphicsManager& graphicsManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

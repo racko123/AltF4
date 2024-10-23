@@ -51,19 +51,23 @@
 // Provides the class to manage and create events with callbacks
 #include "Events/event_manager.hpp"
 
-// Provides the function to load texture files
-#include "Systems/Graphics/texture_loader.hpp"
-
 // Provides the class to the serialiser manager
 #include "Serialisation/serialise_manager.hpp"
 
 // Provides the class to the scene manager
 #include "Scenes/scene_manager.hpp"
 
+// Provides the class to the graphics manager
+#include "Systems/Graphics/graphics_manager.hpp"
+
 // Provides the class to the scripting manager
 #include "Scripting/scripting_manager.hpp"
 
+// Provides the class to the performance viewer manager
 #include "Performance/performance_viewer_manager.hpp"
+
+// Provides the class to the asset manager
+#include "Asset Manager/asset_manager.hpp"
 
 //===================//
 //	SYSTEMS
@@ -154,6 +158,12 @@ namespace Engine
 			// Getter for PerformanceManager
 			PerformanceViewer& GetPerformanceViewer() { return performanceManager_; }
 
+			// Getter for AssetManager
+			AssetManager& GetAssetManager() { return assetManager_; }
+
+			// Getter for GraphicsManager
+			GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
+
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;
@@ -169,9 +179,13 @@ namespace Engine
 			SerialiseManager serialiseManager_;
 			SceneManager sceneManager_;
 			ScriptingManager scriptingManager_;
+			
+			GraphicsManager graphicsManager_;
+			AssetManager assetManager_;
+			PerformanceViewer performanceManager_;
 			SystemServices services_;
 			SystemManager systemManager_;
-			PerformanceViewer performanceManager_;
+			
 	};
 }
 #endif// __CORE_ENGINE__
