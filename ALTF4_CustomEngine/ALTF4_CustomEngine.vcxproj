@@ -71,7 +71,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;lua54.lib;fmodL_vc.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\lua\lib;$(SolutionDir)Extern\fmod\lib</AdditionalLibraryDirectories>
-      <AdditionalOptions>/NODEFAULTLIB:LIBCMT %(AdditionalOptions)</AdditionalOptions>
+      <IgnoreSpecificDefaultLibraries>LIBCMT.lib</IgnoreSpecificDefaultLibraries>
     </Link>
     <PostBuildEvent>
       <Command>xcopy "$(ProjectDir)Assets\*" "$(OutDir)Assets\" /s /r /y /q
@@ -101,6 +101,7 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
       <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;lua54.lib;fmod_vc.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(SolutionDir)Extern\glfw\lib;$(SolutionDir)Extern\glew\lib;$(SolutionDir)Extern\lua\lib;$(SolutionDir)Extern\fmod\lib</AdditionalLibraryDirectories>
       <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+      <IgnoreSpecificDefaultLibraries>LIBCMT.lib</IgnoreSpecificDefaultLibraries>
     </Link>
     <PostBuildEvent>
       <Command>xcopy "$(ProjectDir)Assets\*" "$(OutDir)Assets\" /s /r /y /q
