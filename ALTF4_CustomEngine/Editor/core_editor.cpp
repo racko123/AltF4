@@ -258,30 +258,6 @@ void Editor::GameEditor::DrawSceneHierachy()
 			itemClicked = true;
 			selectedGameObject_ = identifier;
 		}
-
-		if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
-		{
-			selectedGameObject_ = identifier;
-			ImGui::OpenPopup("Object Item Menu");
-		}
-	}
-
-	// Pop Up Menus
-	// Reset if an item is not clicked
-	if (ImGui::IsWindowHovered(ImGuiHoveredFlags_None) &&
-		ImGui::IsMouseClicked(ImGuiMouseButton_Left) && itemClicked == false)
-	{
-		selectedGameObject_ = SIZE_MAX;
-	}
-	if (ImGui::BeginPopup("Object Item Menu"))
-	{
-		if (ImGui::MenuItem("Delete"))
-		{
-			gameEngine_.GetGameObjectManager().DestroyGameObject(selectedGameObject_);
-			ImGui::CloseCurrentPopup();
-		}
-
-		ImGui::EndPopup();
 	}
 
 	// End of GUI
@@ -317,12 +293,15 @@ void Editor::GameEditor::DrawPrefabList()
 	ImGui::EndMenuBar();
 
 	// Prefab Hierachy
+	// flag to check if an item is clicked in the editor
+	bool itemClicked = false;
 	for (auto& prefab : gameEngine_.GetAssetManager().GetPrefabNames())
 	{
 		std::string displayName = prefab + "##(Prefab)";
-		if (ImGui::Selectable(displayName.c_str()))
+		if (ImGui::Selectable(displayName.c_str(), selectedPrefab_ == displayName))
 		{
-
+			itemClicked = true;
+			selectedPrefab_ = displayName;
 		}
 	}
 
@@ -355,10 +334,28 @@ void Editor::GameEditor::DrawInspector()
 		// Game Object Name
 		ImGui::Text("Name:");
 		std::string objectName = gameObjectManager.GetObjectName(selectedGameObject_);
+		Engine::GameObjectData objectData = gameObjectManager.GetGameObjectData(selectedGameObject_);
 
 		if (ImGui::InputText("##Name", &objectName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter))
 		{
 			gameObjectManager.RenameObject(selectedGameObject_, objectName);
+		}
+
+		if (objectData.isInstancedFromPrefab == true)
+		{
+			if (ImGui::Button("Convert to Non-Prefab"))
+			{
+				objectData.isInstancedFromPrefab = false;
+				objectData.prefabReference = "";
+			}
+
+			if (ImGui::Button("Revert Prefab"))
+			{
+				gameObjectManager.DestroyGameObject(selectedGameObject_);
+				Engine::GameObject newId = gameObjectManager.CreatePrefabInstance(objectData.prefabReference);
+				gameObjectManager.RenameObject(newId, objectName);
+				selectedGameObject_ = newId;
+			}
 		}
 
 		if (ImGui::Button("Delete"))
@@ -374,334 +371,33 @@ void Editor::GameEditor::DrawInspector()
 		// Game Object Components
 		ImGui::Text("Components");
 		std::vector<std::string> const& components = gameEngine_.GetComponentManager().GetComponentTypeNames();
+
 		for (std::string const& component : components)
 		{
 			if (component == "TransformComponent")
 			{
-				if (gameObjectManager.IsComponentActive<Engine::TransformComponent>(selectedGameObject_) == false)
-				{
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::TransformComponent& transform =
-						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedGameObject_);
-
-					// Position
-					ImGui::Text("Position:");
-					ImGui::DragFloat("##PositionX", &transform.position.x, 0.1f);
-					ImGui::DragFloat("##PositionY", &transform.position.y, 0.1f);
-
-					// Rotation
-					ImGui::Text("Rotation:");
-					ImGui::DragFloat("##Rotation", &transform.rotation, 0.1f);
-
-					// Scale
-					ImGui::Text("Scale:");
-					ImGui::DragFloat("##ScaleX", &transform.scale.x, 0.1f);
-					ImGui::DragFloat("##ScaleY", &transform.scale.y, 0.1f);
-
-					// Tag
-					ImGui::Text("Tag:");
-					int tagInt = static_cast<int>(transform.tag);
-					if (ImGui::InputInt("##Tag", &tagInt)) transform.tag = static_cast<size_t>(tagInt);
-
-					// Remove Component
-					if (ImGui::Button("Remove Transform"))
-					{
-						gameObjectManager.RemoveComponent<Engine::TransformComponent>(selectedGameObject_);
-					}
-				}
+				DrawSubComponentHeader<Engine::TransformComponent>("Transform", &GameEditor::DrawSubTransformComponent);
 			}
 			else if (component == "PhysicsComponent")
 			{
-				if (gameObjectManager.IsComponentActive<Engine::PhysicsComponent>(selectedGameObject_) == false)
-				{
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::PhysicsComponent& physics =
-						gameObjectManager.GetComponent<Engine::PhysicsComponent>(selectedGameObject_);
-
-					// Friction Factor
-					ImGui::Text("Friction Factor:");
-					ImGui::SliderFloat("##FrictionFactor", &physics.frictionFactor, 0.0f, 1.0f);
-
-					// Is Using External Forces
-					ImGui::Text("Is Using External Forces:");
-					ImGui::Checkbox("##IsUsingExternalForces", &physics.isUsingExternalForces);
-
-					// Mass
-					ImGui::Text("Mass:");
-					ImGui::DragFloat("##Mass", &physics.mass, 0.1f);
-
-					// Remove Component
-					if (ImGui::Button("Remove Physics"))
-					{
-						gameObjectManager.RemoveComponent<Engine::PhysicsComponent>(selectedGameObject_);
-					}
-				}
+				DrawSubComponentHeader<Engine::PhysicsComponent>("Physics", &GameEditor::DrawSubPhysicsComponent);
 			}
 			else if (component == "CollisionComponent")
 			{
-				if (gameObjectManager.IsComponentActive<Engine::CollisionComponent>(selectedGameObject_) == false)
-				{
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::CollisionComponent& collision =
-						gameObjectManager.GetComponent<Engine::CollisionComponent>(selectedGameObject_);
-
-					// Collision Type
-					char const* collisionTypeOptions[] = { "None", "Rectangle", "Circle" };
-
-					ImGui::Text("Collision Type:");
-					int collisionTypeIndex = static_cast<int>(collision.GetCollisionType());
-					if (ImGui::Combo("##CollisionType", &collisionTypeIndex, collisionTypeOptions,
-						IM_ARRAYSIZE(collisionTypeOptions)))
-					{
-						collision.SetCollisionType(static_cast<CollisionType>(collisionTypeIndex));
-					}
-
-					// Collision Scale
-					ImGui::Text("Collision Scale:");
-					float scaleX = collision.GetScale().x;
-					float scaleY = collision.GetScale().y;
-					if (ImGui::DragFloat("##CollisionScaleX", &scaleX, 0.1f))
-					{
-						collision.SetScale(Vector2D(scaleX, scaleY));
-					}
-
-					if (ImGui::DragFloat("##CollisionScaleY", &scaleY, 0.1f))
-					{
-						collision.SetScale(Vector2D(scaleX, scaleY));
-					}
-
-					// Remove Component
-					if (ImGui::Button("Remove Collision"))
-					{
-						gameObjectManager.RemoveComponent<Engine::CollisionComponent>(selectedGameObject_);
-					}
-				}
+				DrawSubComponentHeader<Engine::CollisionComponent>("Collision", &GameEditor::DrawSubCollisionComponent);
 			}
 			else if (component == "TextureComponent")
 			{
-				if (gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedGameObject_) == false)
-				{
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::TextureComponent& texture =
-						gameObjectManager.GetComponent<Engine::TextureComponent>(selectedGameObject_);
-
-					// Texture Reference
-					// Dropdown
-					ImGui::Text("Texture (By Dropdown):");
-					char const* textureReferences[] = { "Player", "Slime", "Wraith", "Background" };
-					int currentTextureIndex = -1;
-					for (int x = 0; x < IM_ARRAYSIZE(textureReferences); ++x)
-					{
-						if (textureReferences[x] == texture.modelRef_)
-						{
-							currentTextureIndex = x;
-							break;
-						}
-					}
-					if (ImGui::Combo("##Texture (By Dropdown)", &currentTextureIndex,
-						textureReferences, IM_ARRAYSIZE(textureReferences)))
-					{
-						texture.modelRef_ = textureReferences[currentTextureIndex];
-					}
-					// Text Input
-					ImGui::Text("Texture (By Text Input):");
-					ImGui::InputText("##Texture (By Text Input)", &texture.modelRef_,
-						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
-
-					// Remove Component
-					if (ImGui::Button("Remove Texture"))
-					{
-						gameObjectManager.RemoveComponent<Engine::TextureComponent>(selectedGameObject_);
-					}
-				}
+				DrawSubComponentHeader<Engine::TextureComponent>("Texture", &GameEditor::DrawSubTextureComponent);
 			}
 			else if (component == "ColorComponent")
 			{
-				if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedGameObject_) == false)
-				{
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::ColorComponent& color =
-						gameObjectManager.GetComponent<Engine::ColorComponent>(selectedGameObject_);
-
-					// Model Reference
-					ImGui::Text("Model:");
-					char const* modelReferences[] = { "line", "dot", "circle", "square" };
-					int currentModelIndex = -1;
-					for (int x = 0; x < IM_ARRAYSIZE(modelReferences); ++x)
-					{
-						if (modelReferences[x] == color.modelRef_)
-						{
-							currentModelIndex = x;
-							break;
-						}
-					}
-					if (ImGui::Combo("##Model", &currentModelIndex,
-						modelReferences, IM_ARRAYSIZE(modelReferences)))
-					{
-						color.modelRef_ = modelReferences[currentModelIndex];
-					}
-
-					// Color
-					ImGui::Text("Color:");
-					ImGui::InputFloat4("##Color", color.color_);
-
-					// Remove Component
-					if (ImGui::Button("Remove Color"))
-					{
-						gameObjectManager.RemoveComponent<Engine::ColorComponent>(selectedGameObject_);
-					}
-				}
+				DrawSubComponentHeader<Engine::ColorComponent>("Color", &GameEditor::DrawSubColorComponent);
 			}
 			else if (component == "LogicComponent")
 			{
-				if (gameObjectManager.IsComponentActive<Engine::LogicComponent>(selectedGameObject_) == false)
-				{
-					continue;
-				}
-
-				if (ImGui::CollapsingHeader(component.c_str()))
-				{
-					Engine::LogicComponent& logic =
-						gameObjectManager.GetComponent<Engine::LogicComponent>(selectedGameObject_);
-
-					// Logic
-					ImGui::Text("Logic:");
-
-					int currentLogicIndex = -1;
-
-					// Get script names from scripting manager
-					static std::vector<char const*> scriptNames;
-					static size_t scriptNameCount = 0;
-					if (scriptNameCount != gameEngine_.GetScriptingManager().GetScriptNames().size())
-					{
-						scriptNameCount = 0;
-						scriptNames.clear();
-						for (auto& name : gameEngine_.GetScriptingManager().GetScriptNames())
-						{
-							scriptNames.push_back(name.c_str());
-							++scriptNameCount;
-						}
-					}
-
-					for (int x = 0; x < scriptNames.size(); ++x)
-					{
-						if (scriptNames[x] == logic.behaviour)
-						{
-							currentLogicIndex = x;
-							break;
-						}
-					}
-					if (ImGui::Combo("##Logic", &currentLogicIndex,
-						scriptNames.data(), static_cast<int>(scriptNames.size())))
-					{
-						logic.behaviour = scriptNames[currentLogicIndex];
-					}
-
-					// Remove Component
-					if (ImGui::Button("Remove Logic"))
-					{
-						gameObjectManager.RemoveComponent<Engine::LogicComponent>(selectedGameObject_);
-					}
-				}
+				DrawSubComponentHeader<Engine::LogicComponent>("Logic", &GameEditor::DrawSubLogicComponent);
 			}
-		}
-
-		if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) &&
-			ImGui::IsWindowHovered(ImGuiBackendFlags_None))
-		{
-			ImGui::OpenPopup("Component Menu");
-		}
-
-		if (ImGui::BeginPopup("Component Menu"))
-		{
-			// Header
-			ImGui::Text("Component Menu");
-
-			ImGui::Separator();
-
-			// Add Transform Component
-			if (gameObjectManager.IsComponentActive<Engine::TransformComponent>(selectedGameObject_) == false)
-			{
-				if (ImGui::MenuItem("Add Transform"))
-				{
-					gameObjectManager.AddComponent<Engine::TransformComponent>(selectedGameObject_);
-					ImGui::CloseCurrentPopup(); // Close the popup after action
-				}
-			}
-
-			// Add Physics Component
-			if (gameObjectManager.IsComponentActive<Engine::PhysicsComponent>(selectedGameObject_) == false)
-			{
-				if (ImGui::MenuItem("Add Physics"))
-				{
-					gameObjectManager.AddComponent<Engine::PhysicsComponent>(selectedGameObject_);
-					ImGui::CloseCurrentPopup();
-				}
-			}
-
-			// Add Collision Component
-			if (gameObjectManager.IsComponentActive<Engine::CollisionComponent>(selectedGameObject_) == false)
-			{
-				if (ImGui::MenuItem("Add Collision"))
-				{
-					gameObjectManager.AddComponent<Engine::CollisionComponent>(selectedGameObject_);
-					ImGui::CloseCurrentPopup();
-				}
-			}
-
-			// Add Texture Component 
-			if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedGameObject_) == false &&
-				gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedGameObject_) == false)
-			{
-				if (ImGui::MenuItem("Add Texture"))
-				{
-					gameObjectManager.AddComponent<Engine::TextureComponent>(selectedGameObject_);
-					ImGui::CloseCurrentPopup();
-				}
-			}
-
-			// Add Color Component
-			if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedGameObject_) == false &&
-				gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedGameObject_) == false)
-			{
-				if (ImGui::MenuItem("Add Color"))
-				{
-					gameObjectManager.AddComponent<Engine::ColorComponent>(selectedGameObject_);
-					ImGui::CloseCurrentPopup();
-				}
-			}
-
-			// Add Logic Component
-			if (gameObjectManager.IsComponentActive<Engine::LogicComponent>(selectedGameObject_) == false)
-			{
-				if (ImGui::MenuItem("Add Logic"))
-				{
-					gameObjectManager.AddComponent<Engine::LogicComponent>(selectedGameObject_);
-					ImGui::CloseCurrentPopup();
-				}
-			}
-
-			ImGui::EndPopup();
 		}
 	}
 
@@ -965,6 +661,176 @@ void Editor::GameEditor::DrawDiagonostic()
 
 	gameEngine_.GetPerformanceViewer().drawPerfViewer();
 	ImGui::End();
+}
+
+void Editor::GameEditor::DrawSubTransformComponent(Engine::TransformComponent& component)
+{
+	// Position
+	ImGui::Text("Position:");
+	ImGui::DragFloat("##PositionX", &component.position.x, 0.1f);
+	ImGui::DragFloat("##PositionY", &component.position.y, 0.1f);
+
+	// Rotation
+	ImGui::Text("Rotation:");
+	ImGui::DragFloat("##Rotation", &component.rotation, 0.1f);
+
+	// Scale
+	ImGui::Text("Scale:");
+	ImGui::DragFloat("##ScaleX", &component.scale.x, 0.1f);
+	ImGui::DragFloat("##ScaleY", &component.scale.y, 0.1f);
+
+	// Tag
+	ImGui::Text("Tag:");
+	int tagInt = static_cast<int>(component.tag);
+	if (ImGui::InputInt("##Tag", &tagInt)) component.tag = static_cast<size_t>(tagInt);
+}
+
+void Editor::GameEditor::DrawSubPhysicsComponent(Engine::PhysicsComponent& component)
+{
+	// Friction Factor
+	ImGui::Text("Friction Factor:");
+	ImGui::SliderFloat("##FrictionFactor", &component.frictionFactor, 0.0f, 1.0f);
+
+	// Is Using External Forces
+	ImGui::Text("Is Using External Forces:");
+	ImGui::Checkbox("##IsUsingExternalForces", &component.isUsingExternalForces);
+
+	// Mass
+	ImGui::Text("Mass:");
+	ImGui::DragFloat("##Mass", &component.mass, 0.1f);
+
+}
+
+void Editor::GameEditor::DrawSubCollisionComponent(Engine::CollisionComponent& component)
+{
+	// Collision Type
+	char const* collisionTypeOptions[] = { "None", "Rectangle", "Circle" };
+
+	ImGui::Text("Collision Type:");
+	int collisionTypeIndex = static_cast<int>(component.GetCollisionType());
+	if (ImGui::Combo("##CollisionType", &collisionTypeIndex, collisionTypeOptions,
+		IM_ARRAYSIZE(collisionTypeOptions)))
+	{
+		component.SetCollisionType(static_cast<CollisionType>(collisionTypeIndex));
+	}
+
+	// Collision Scale
+	ImGui::Text("Collision Scale:");
+	float scaleX = component.GetScale().x;
+	float scaleY = component.GetScale().y;
+	if (ImGui::DragFloat("##CollisionScaleX", &scaleX, 0.1f))
+	{
+		component.SetScale(Vector2D(scaleX, scaleY));
+	}
+
+	if (ImGui::DragFloat("##CollisionScaleY", &scaleY, 0.1f))
+	{
+		component.SetScale(Vector2D(scaleX, scaleY));
+	}
+}
+
+void Editor::GameEditor::DrawSubTextureComponent(Engine::TextureComponent& component)
+{
+	// Texture Reference
+	// Dropdown
+	ImGui::Text("Texture (By Dropdown):");
+
+	int currentTextureIndex = -1;
+
+	// Get script names from scripting manager
+	static std::vector<char const*> textureNames;
+	static size_t textureCount = 0;
+	if (textureCount != gameEngine_.GetAssetManager().GetTextureImageMap().size())
+	{
+		textureCount = 0;
+		textureNames.clear();
+		for (auto& pair : gameEngine_.GetAssetManager().GetTextureImageMap())
+		{
+			textureNames.push_back(pair.first.c_str());
+			++textureCount;
+		}
+	}
+
+	for (int x = 0; x < textureNames.size(); ++x)
+	{
+		if (textureNames[x] == component.modelRef_)
+		{
+			currentTextureIndex = x;
+			break;
+		}
+	}
+	if (ImGui::Combo("##Texture (By Dropdown)", &currentTextureIndex,
+		textureNames.data(), static_cast<int>(textureNames.size())))
+	{
+		component.modelRef_ = textureNames[currentTextureIndex];
+	}
+	// Text Input
+	ImGui::Text("Texture (By Text Input):");
+	ImGui::InputText("##Texture (By Text Input)", &component.modelRef_,
+		ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+
+}
+
+void Editor::GameEditor::DrawSubColorComponent(Engine::ColorComponent& component)
+{
+	// Model Reference
+	ImGui::Text("Model:");
+	char const* modelReferences[] = { "line", "dot", "circle", "square" };
+	int currentModelIndex = -1;
+	for (int x = 0; x < IM_ARRAYSIZE(modelReferences); ++x)
+	{
+		if (modelReferences[x] == component.modelRef_)
+		{
+			currentModelIndex = x;
+			break;
+		}
+	}
+	if (ImGui::Combo("##Model", &currentModelIndex,
+		modelReferences, IM_ARRAYSIZE(modelReferences)))
+	{
+		component.modelRef_ = modelReferences[currentModelIndex];
+	}
+
+	// Color
+	ImGui::Text("Color:");
+	ImGui::InputFloat4("##Color", component.color_);
+}
+
+void Editor::GameEditor::DrawSubLogicComponent(Engine::LogicComponent& component)
+{
+	// Logic
+	ImGui::Text("Logic:");
+
+	int currentLogicIndex = -1;
+
+	// Get script names from scripting manager
+	static std::vector<char const*> scriptNames;
+	static size_t scriptNameCount = 0;
+	if (scriptNameCount != gameEngine_.GetScriptingManager().GetScriptNames().size())
+	{
+		scriptNameCount = 0;
+		scriptNames.clear();
+		for (auto& name : gameEngine_.GetScriptingManager().GetScriptNames())
+		{
+			scriptNames.push_back(name.c_str());
+			++scriptNameCount;
+		}
+	}
+
+	for (int x = 0; x < scriptNames.size(); ++x)
+	{
+		if (scriptNames[x] == component.behaviour)
+		{
+			currentLogicIndex = x;
+			break;
+		}
+	}
+	if (ImGui::Combo("##Logic", &currentLogicIndex,
+		scriptNames.data(), static_cast<int>(scriptNames.size())))
+	{
+		component.behaviour = scriptNames[currentLogicIndex];
+	}
+
 }
 
 int Editor::GameEditor::FileNameFilter(ImGuiInputTextCallbackData* data)

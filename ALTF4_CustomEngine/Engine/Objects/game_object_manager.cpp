@@ -25,8 +25,7 @@ Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager,
 	EventManager& eventManager, AssetManager& assetManager, size_t defaultSize)
 	: poolMarker_(1), componentManager_(componentManager), eventManager_(eventManager), assetManager_(assetManager)
 {
-	gameObjectPool_.resize(defaultSize, FALSE);
-	gameObjectNames_.resize(defaultSize, "UNASSIGNED");
+	gameObjectPool_.resize(defaultSize);
 	activeGameObjects_.reserve(defaultSize);
 }
 
@@ -34,10 +33,11 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 {
 	for (size_t x = poolMarker_; x < gameObjectPool_.size(); ++x)
 	{
-		if (gameObjectPool_[x] == FALSE)
+		if (gameObjectPool_[x].active == false)
 		{
-			gameObjectPool_[x] = TRUE;
-			gameObjectNames_[x] = "NewGameObject_" + std::to_string(x);
+			gameObjectPool_[x] = GameObjectData(); // reset data
+			gameObjectPool_[x].active = true;
+			gameObjectPool_[x].name = "NewGameObject_" + std::to_string(x);
 			poolMarker_ = x + 1;
 			activeGameObjects_.push_back(x);
 			return x;
@@ -50,8 +50,7 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 {
 	componentManager_.RemoveAllComponentsAtIndex(gameObject);
-	gameObjectNames_[gameObject] = "";
-	gameObjectPool_[gameObject] = FALSE;
+	gameObjectPool_[gameObject] = GameObjectData();
 	poolMarker_ = gameObject;
 
 	std::vector<size_t>::iterator it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), gameObject);
@@ -67,7 +66,10 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 	{
 		Prefab const& prefab = assetManager_.GetPrefab(name);
 		GameObject gameObject = CreateGameObject();
-		gameObjectNames_[gameObject] = name;
+		gameObjectPool_[gameObject] = GameObjectData(); // reset data
+		gameObjectPool_[gameObject].name = name + "_Instance";
+		gameObjectPool_[gameObject].isInstancedFromPrefab = true;
+		gameObjectPool_[gameObject].prefabReference = name;
 
 		for (std::string const& componentName : prefab.activeComponents)
 		{
@@ -103,29 +105,50 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 	THROW_ERROR("Attempted to make an instance of a prefab that is not registered.");	
 }
 
-Engine::GameObject Engine::GameObjectManager::CreateCloneInstance(GameObject source)
+void Engine::GameObjectManager::UpdatePrefabNames(std::string const& oldPrefabName, std::string const& newPrefabName)
+{
+	for (GameObjectData& data : gameObjectPool_)
+	{
+		if (data.prefabReference == oldPrefabName)
+		{
+			if (newPrefabName == "")
+			{
+				data.isInstancedFromPrefab = false;
+			}
+
+			data.prefabReference = newPrefabName;
+		}
+	}
+}
+
+Engine::GameObject Engine::GameObjectManager::CreateClone(GameObject source)
 {
 	GameObject gameObject = CreateGameObject();
-	gameObjectNames_[gameObject] = gameObjectNames_[source];
+	gameObjectPool_[gameObject].name = gameObjectPool_[source].name;
 	componentManager_.CopyAllComponentsAtIndex(gameObject, source);
 	return gameObject;
 }
 
 std::string const& Engine::GameObjectManager::GetObjectName(GameObject gameObject)
 {
-	return gameObjectNames_[gameObject];
+	return gameObjectPool_[gameObject].name;
 }
 
 void Engine::GameObjectManager::RenameObject(GameObject gameObject, std::string const& name)
 {
-	gameObjectNames_[gameObject] = name;
+	gameObjectPool_[gameObject].name = name;
+}
+
+Engine::GameObjectData& Engine::GameObjectManager::GetGameObjectData(GameObject gameObject)
+{
+	return gameObjectPool_[gameObject];
 }
 
 Engine::GameObject Engine::GameObjectManager::FindGameObjectByName(std::string const& name)
 {
 	for (size_t x{}; x < activeGameObjects_.size(); ++x)
 	{
-		if (gameObjectNames_[activeGameObjects_[x]] == name)
+		if (gameObjectPool_[activeGameObjects_[x]].name == name)
 		{
 			return activeGameObjects_[x];
 		}
@@ -152,8 +175,7 @@ bool Engine::GameObjectManager::ResizePool(size_t newSize)
 		return false;
 	}
 
-	gameObjectPool_.resize(newSize, FALSE);
-	gameObjectNames_.resize(newSize, "UNASSIGNED");
+	gameObjectPool_.resize(newSize);
 	activeGameObjects_.reserve(newSize);
 	componentManager_.ResizePools(newSize);
 	return true;
@@ -163,13 +185,9 @@ void Engine::GameObjectManager::Reset()
 {
 	poolMarker_ = 0;
 	activeGameObjects_.clear();
-	for (char& flag : gameObjectPool_)
+	for (auto& obj : gameObjectPool_)
 	{
-		flag = false;
-	}
-	for (std::string& name : gameObjectNames_)
-	{
-		name = "UNASSIGNED";
+		obj = GameObjectData();
 	}
 
 	// Reset components
@@ -181,5 +199,4 @@ void Engine::GameObjectManager::Clear()
 	poolMarker_ = 0;
 	activeGameObjects_.clear();
 	gameObjectPool_.clear();
-	gameObjectNames_.clear();
 }

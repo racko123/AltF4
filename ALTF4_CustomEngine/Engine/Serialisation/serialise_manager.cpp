@@ -220,18 +220,35 @@ namespace Engine
 		{
 			for (nlohmann::ordered_json const& jsonFile : jsonArray["GameObjects"])
 			{
+				if (jsonFile.contains("Name") == false)
+				{
+					continue;
+				}
+
 				std::string gameObjectName = jsonFile["Name"];
 
 				// if game object name is referencing a prefab, create an instance instead
 				GameObject gameObject;
-				if (assetManager_.IsPrefabRegistered(gameObjectName))
+
+				if (jsonFile.contains("Prefab") == true)
 				{
-					gameObject = gameObjectManager_.CreatePrefabInstance(gameObjectName);
+					std::string prefabName = jsonFile["Prefab"];
+
+					if (assetManager_.IsPrefabRegistered(prefabName))
+					{
+						gameObject = gameObjectManager_.CreatePrefabInstance(prefabName);
+					}
+					else
+					{
+						gameObject = gameObjectManager_.CreateGameObject();
+					}
 				}
 				else
 				{
 					gameObject = gameObjectManager_.CreateGameObject();
 				}
+
+				gameObjectManager_.RenameObject(gameObject, gameObjectName);
 
 				if (jsonFile.contains("PhysicsComponent"))
 				{
@@ -341,7 +358,14 @@ namespace Engine
 
 	void SerialiseManager::GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile)
 	{
-		jsonFile["Name"] = gameObjectManager_.GetObjectName(obj);
+		GameObjectData const& data = gameObjectManager_.GetGameObjectData(obj);
+
+		jsonFile["Name"] = data.name;
+
+		if (data.isInstancedFromPrefab == true)
+		{
+			jsonFile["Prefab"] = data.prefabReference;
+		}
 
 		if (gameObjectManager_.IsComponentActive<PhysicsComponent>(obj))
 		{

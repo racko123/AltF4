@@ -39,6 +39,16 @@ namespace Engine
 	// Handle to represent an identifier to an element in the game object pool
 	using GameObject = size_t;
 
+	struct GameObjectData
+	{
+		bool active = false;
+		std::string name = "";
+		
+		// for prefabs
+		bool isInstancedFromPrefab = false;
+		std::string prefabReference = "";
+	};
+
 	// This class manages the lifecycle and components of game objects.
 	class GameObjectManager
 	{
@@ -59,14 +69,20 @@ namespace Engine
 			// an instance of that prefab if found.
 			GameObject CreatePrefabInstance(std::string const& name);
 
+			// Update all instanced objects with the old prefab name to the new prefab name
+			void UpdatePrefabNames(std::string const& oldPrefabName, std::string const& newPrefabName);
+
 			// Creates a clone of an existing game object
-			GameObject CreateCloneInstance(GameObject source);
+			GameObject CreateClone(GameObject source);
 
 			// Name of the game object stored in the pool.
 			std::string const& GetObjectName(GameObject gameObject);
 
 			// Rename game object
 			void RenameObject(GameObject gameObject, std::string const& name);
+
+			// Get game object details, primarily for prefab references
+			GameObjectData& GetGameObjectData(GameObject gameObject);
 
 			// Adds a specified component to the game object.
 			template<typename T>
@@ -108,10 +124,7 @@ namespace Engine
 
 		protected:
 			// Pool for storing game objects.
-			std::vector<char> gameObjectPool_;
-
-			// List of object names;
-			std::vector<std::string> gameObjectNames_;
+			std::vector<GameObjectData> gameObjectPool_;
 
 			// Marker for managing the current state of the object pool.
 			size_t poolMarker_;
