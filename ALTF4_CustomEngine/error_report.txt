@@ -503,3 +503,15 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_obj
 Function: Engine::GameObjectManager::GetPrefabIdentifier
 Line: 143
 ====================================
+====================================
+Error Message: Attempted to make an instance of a prefab that is not registered.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreatePrefabInstance
+Line: 78
+====================================
+====================================
+Error Message: Attempted to make an instance of a prefab that is not registered.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::CreatePrefabInstance
+Line: 78
+====================================

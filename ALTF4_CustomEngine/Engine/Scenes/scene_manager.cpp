@@ -62,16 +62,18 @@ void Engine::SceneManager::LoadStressTestLevel()
 	std::default_random_engine dre(rd());
 	std::uniform_real_distribution<float> distH(0, static_cast<float>(Window::GLFWApplication::windowHeight));
 	std::uniform_real_distribution<float> distW(0, static_cast<float>(Window::GLFWApplication::windowWidth));
+	std::uniform_real_distribution<float> vel(-5.0f, 5.0f);
 
 	// 2500 objects with randomised values
 	for (size_t x{}; x < 2500; ++x)
 	{
-		GameObject id = gameObjectManager_.CreatePrefabInstance("StressTest-Object");
+		GameObject id = gameObjectManager_.CreatePrefabInstance("DefaultPrefab");
 		gameObjectManager_.GetComponent<TransformComponent>(id).position.Set(distW(dre), distH(dre));
+		gameObjectManager_.GetComponent<PhysicsComponent>(id).velocity.Set(vel(dre), vel(dre));
 	}
 
-	// Window::Console::Log("Loaded Level: Custom Level with 2500 objects");
-	// Window::Console::Log("Total Object Count: " + std::to_string(gameObjectManager_.GetAllActiveGameObjects().size()));
+	Window::Console::Log("Loaded Level: Custom Level with 2500 objects");
+	Window::Console::Log("Total Object Count: " + std::to_string(gameObjectManager_.GetAllActiveGameObjects().size()));
 }
 
 void Engine::SceneManager::SetGameState(GameState newGameState, bool triggerEvent)

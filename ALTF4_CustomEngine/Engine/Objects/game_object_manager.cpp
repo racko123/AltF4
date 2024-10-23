@@ -161,6 +161,11 @@ std::string const& Engine::GameObjectManager::GetObjectName(GameObject gameObjec
 	return gameObjectPool_[gameObject].name;
 }
 
+bool Engine::GameObjectManager::IsPrefabInstanced(GameObject gameObject)
+{
+	return gameObjectPool_[gameObject].isPrefabInstance;
+}
+
 Engine::GameObjectData& Engine::GameObjectManager::GetObjectData(GameObject gameObject)
 {
 	return gameObjectPool_[gameObject];

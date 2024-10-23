@@ -1,6 +1,6 @@
 {
-    "Name": "NewPrefab",
-    "TransformComponent": {
+     "Name": "DefaultPrefab",
+     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
             0.0,
@@ -8,15 +8,24 @@
         ],
         "Parent": 0,
         "Position": [
-            800.0,
-            450.0
+            300.0,
+            300.0
         ],
         "Rotation": 0.0,
         "Scale": [
-            100.0,
-            100.0
+            90.0,
+            90.0
         ],
         "Tag": 0
+    },
+    "PhysicsComponent": {
+        "FrictionFactor": 1.0,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
     },
     "TextureComponent": {
         "ModelReference": "Player",

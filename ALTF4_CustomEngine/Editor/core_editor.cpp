@@ -217,6 +217,11 @@ void Editor::GameEditor::DrawSceneHierachy()
 			});
 	}
 
+	if (ImGui::Button("Hot Load Stress Test Level"))
+	{
+		gameEngine_.GetSceneManager().LoadStressTestLevel();
+	}
+
 	ImGui::Separator();
 
 	// Menu Bar
@@ -273,6 +278,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 	{
 		selectedIdentifier_ = SIZE_MAX;
 	}
+
 	if (ImGui::BeginPopup("Object Item Menu"))
 	{
 		if (ImGui::MenuItem("Delete"))
@@ -280,10 +286,8 @@ void Editor::GameEditor::DrawSceneHierachy()
 			gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);
 			ImGui::CloseCurrentPopup();
 		}
-
-		ImGui::EndPopup();
+		ImGui::EndMenu();
 	}
-
 	// End of GUI
 	ImGui::End();
 }
@@ -570,7 +574,7 @@ void Editor::GameEditor::DrawInspector()
 
 					// Texture Reference
 					// Dropdown
-					ImGui::Text("Texture (By Dropdown):");
+					ImGui::Text("Texture:");
 
 					int currentTextureIndex = -1;
 
@@ -596,16 +600,12 @@ void Editor::GameEditor::DrawInspector()
 							break;
 						}
 					}
-					if (ImGui::Combo("##Texture (By Dropdown)", &currentTextureIndex,
+
+					if (ImGui::Combo("##Texture", &currentTextureIndex,
 						textureList.data(), static_cast<int>(textureList.size())))
 					{
 						texture.modelRef_ = textureList[currentTextureIndex];
 					}
-
-					// Text Input
-					ImGui::Text("Texture (By Text Input):");
-					ImGui::InputText("##Texture (By Text Input)", &texture.modelRef_,
-						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
 
 					// Remove Component
 					if (ImGui::Button("Remove Texture"))

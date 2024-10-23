@@ -95,6 +95,9 @@ namespace Engine
 			// Returns the name of the game object stored in the pool.
 			std::string const& GetObjectName(GameObject gameObject) const;
 
+			// Returns true if the game object reference is an instance of a prefab.
+			bool IsPrefabInstanced(GameObject gameObject);
+
 			// Returns the game object data in the pool.
 			GameObjectData& GetObjectData(GameObject gameObject);
 
