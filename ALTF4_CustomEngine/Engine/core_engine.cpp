@@ -20,8 +20,9 @@
 //	DEFINITIONS
 //===================//
 
-Engine::GameEngine::GameEngine(size_t maxObjects)
+Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	: maxObjects_(maxObjects),
+	debugMode_(debugMode),
 	eventManager_(),
 	componentManager_(maxObjects),
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
@@ -63,8 +64,47 @@ void Engine::GameEngine::Update()
 	// Update Inputs
 	inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
+	// Commands for Toggling Debug Mode
+	// This is part of the core engine
+#if DEBUG
+	debugMode_ = true;
+#endif
+
 	// Update All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
+
+	// Debug Draw
+	switch (debugMode_)
+	{
+		case DebugMode::Transform:
+			systemManager_.SendSystemMessage<Engine::TransformSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			break;
+
+		case DebugMode::Collision:
+			systemManager_.SendSystemMessage<Engine::CollisionSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			break;
+
+		case DebugMode::Physics:
+			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			break;
+	
+		case DebugMode::Logic:
+			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			break;
+
+		case DebugMode::Enabled:
+			systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::DrawDebug);
+			break;
+
+		default:
+		case DebugMode::Disabled:
+			/* No debug to draw */
+			break;
+	}
 }
 
 void Engine::GameEngine::Terminate()

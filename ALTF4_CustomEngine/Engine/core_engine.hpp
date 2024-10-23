@@ -94,11 +94,21 @@ namespace Editor
 
 namespace Engine
 {
+	enum class DebugMode : char
+	{
+		Transform,
+		Collision,
+		Physics,
+		Logic,
+		Enabled,	// debug draw for all systems
+		Disabled	// default setting, nothing is drawn
+	};
+
 	class GameEngine
 	{
 		public:
 			// Parameterised constructor for game engine
-			GameEngine(size_t maxObjects = 1024);
+			GameEngine(size_t maxObjects = 1024, DebugMode debugMode = DebugMode::Disabled);
 
 			// Initialise managers and systems
 			void Initialise();
@@ -136,9 +146,15 @@ namespace Engine
 			// Getter for ScriptingManager
 			ScriptingManager& GetScriptingManager() { return scriptingManager_; }
 
+			// Setter for Debug Mode to tell the engine to draw debug information if enabled.
+			void SetDebugMode(DebugMode debugMode) { debugMode_ = debugMode; }
+
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;
+
+			// Mode for debugging
+			DebugMode debugMode_;
 
 			// Engine managers
 			EventManager eventManager_;

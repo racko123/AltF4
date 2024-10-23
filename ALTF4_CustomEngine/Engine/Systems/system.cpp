@@ -43,6 +43,10 @@ void Engine::System::ReceiveSystemMessage(SystemMessageIdentifier messageId)
 			Terminate();
 			break;
 
+		case SystemMessageIdentifier::DrawDebug:
+			DrawDebug();
+			break;
+
 		case SystemMessageIdentifier::PrintName:
 			Window::Console::Log("System: " + GetName());
 			break;

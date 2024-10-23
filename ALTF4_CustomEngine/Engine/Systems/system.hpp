@@ -36,7 +36,8 @@ namespace Engine
 		Initialise,
 		Update,
 		Terminate,
-		PrintName
+		PrintName,
+		DrawDebug
 	};
 
 	// A base class with a common interface for all systems in the engine
@@ -60,6 +61,11 @@ namespace Engine
 
 			// Pure virtual function for system update
 			virtual void Update() = 0;
+			
+			// Virtual function for drawing debug information for the system
+			// Note that derived systems may choose not to implement this function
+			// This is meant for drawing debug information such as collisions, velocities
+			virtual void DrawDebug() { /* Placeholder: Include draw functions here for override */ };
 
 			// Pure virtual function for system termination and clean up
 			virtual void Terminate() = 0;
