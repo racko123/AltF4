@@ -71,6 +71,13 @@
 #include <stb_image.h>
 
 //===================//
+//	FMOD
+//===================//
+
+// Manage sound creation, playback, and audio system control
+#include <fmod.hpp>
+
+//===================//
 //  I/O STREAMS
 //===================//
 
