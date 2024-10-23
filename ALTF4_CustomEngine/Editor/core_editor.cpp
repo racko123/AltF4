@@ -484,17 +484,17 @@ void Editor::GameEditor::DrawInspector()
 
 					// Position
 					ImGui::Text("Position:");
-					ImGui::InputFloat("##PositionX", &transform.position.x);
-					ImGui::InputFloat("##PositionY", &transform.position.y);
+					ImGui::DragFloat("##PositionX", &transform.position.x, 0.1f);
+					ImGui::DragFloat("##PositionY", &transform.position.y, 0.1f);
 
 					// Rotation
 					ImGui::Text("Rotation:");
-					ImGui::InputFloat("##Rotation", &transform.rotation);
+					ImGui::DragFloat("##Rotation", &transform.rotation, 0.1f);
 
 					// Scale
 					ImGui::Text("Scale:");
-					ImGui::InputFloat("##ScaleX", &transform.scale.x);
-					ImGui::InputFloat("##ScaleY", &transform.scale.y);
+					ImGui::DragFloat("##ScaleX", &transform.scale.x, 0.1f);
+					ImGui::DragFloat("##ScaleY", &transform.scale.y, 0.1f);
 
 					// Tag
 					ImGui::Text("Tag:");
@@ -522,7 +522,7 @@ void Editor::GameEditor::DrawInspector()
 
 					// Friction Factor
 					ImGui::Text("Friction Factor:");
-					ImGui::InputFloat("##FrictionFactor", &physics.frictionFactor);
+					ImGui::SliderFloat("##FrictionFactor", &physics.frictionFactor, 0.0f, 1.0f);
 
 					// Is Using External Forces
 					ImGui::Text("Is Using External Forces:");
@@ -530,7 +530,7 @@ void Editor::GameEditor::DrawInspector()
 
 					// Mass
 					ImGui::Text("Mass:");
-					ImGui::InputFloat("##Mass", &physics.mass);
+					ImGui::DragFloat("##Mass", &physics.mass, 0.1f);
 
 					// Remove Component
 					if (ImGui::Button("Remove Physics"))
@@ -566,12 +566,12 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Collision Scale:");
 					float scaleX = collision.GetScale().x;
 					float scaleY = collision.GetScale().y;
-					if (ImGui::InputFloat("##CollisionScaleX", &scaleX))
+					if (ImGui::DragFloat("##CollisionScaleX", &scaleX, 0.1f))
 					{
 						collision.SetScale(Vector2D(scaleX, scaleY));
 					}
 
-					if (ImGui::InputFloat("##CollisionScaleY", &scaleY))
+					if (ImGui::DragFloat("##CollisionScaleY", &scaleY, 0.1f))
 					{
 						collision.SetScale(Vector2D(scaleX, scaleY));
 					}
