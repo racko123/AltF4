@@ -37,7 +37,7 @@ namespace Editor
 		public:
 			// Parameterised constructor to handle dependencies
 			GameEditor(GameViewBuffer& gameViewBuffer, Engine::GameEngine& gameEngine, Window::ImGuiHelper& imguiHelper)
-				: fileFinder_(), selectedGameObject_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
+				: fileFinder_(), selectedIdentifier_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
 				gameEngine_(gameEngine), imguiHelper_(imguiHelper) {}
 
 			// Draw the GUI
@@ -48,24 +48,11 @@ namespace Editor
 			void DrawAssetView();
 			void DrawSceneHierachy();
 			void DrawPrefabList();
-			void DrawPrefabEditor();
 			void DrawInspector();			
 			void DrawSceneView();
 			void DrawGameView();
 			void DrawConsole();
 			void DrawDiagonostic();
-			
-			// Functions to draw each sub element of the GUI
-			// Do not call this function directly without ImGui::Start or ImgUI::End
-			template<typename T>
-			void DrawSubComponentHeader(std::string const& componentName, void (GameEditor::*function)(T&));
-
-			void DrawSubTransformComponent(Engine::TransformComponent& component);
-			void DrawSubPhysicsComponent(Engine::PhysicsComponent& component);
-			void DrawSubCollisionComponent(Engine::CollisionComponent& component);
-			void DrawSubTextureComponent(Engine::TextureComponent& component);
-			void DrawSubColorComponent(Engine::ColorComponent& component);
-			void DrawSubLogicComponent(Engine::LogicComponent& component);
 
 			// Preset Flags
 			// Name is based on ImGuiWindowFlags
@@ -95,8 +82,7 @@ namespace Editor
 			EditorFileFinder fileFinder_;
 
 			// Selected identifier
-			size_t selectedGameObject_;
-			std::string selectedPrefab_;
+			size_t selectedIdentifier_;
 
 			// Game View Buffer reference
 			GameViewBuffer& gameViewBuffer_;
@@ -107,43 +93,6 @@ namespace Editor
 			// Imgui helper reference
 			Window::ImGuiHelper& imguiHelper_;
 	};
-}
-
-//===================//
-//	DEFINITIONS
-//===================//
-
-template<typename T>
-void Editor::GameEditor::DrawSubComponentHeader(std::string const& componentName, void (GameEditor::* function)(T&))
-{
-	Engine::GameObjectData& data = gameEngine_.GetGameObjectManager().GetGameObjectData(selectedGameObject_);
-	if (gameEngine_.GetGameObjectManager().IsComponentActive<T>(selectedGameObject_) == false)
-	{
-		if (data.isInstancedFromPrefab == false)
-		{
-			std::string addText = "Add " + componentName;
-			if (ImGui::Button(addText.c_str()))
-			{
-				gameEngine_.GetGameObjectManager().AddComponent<T>(selectedGameObject_);
-			}
-		}
-		return;
-	}
-
-	if (ImGui::CollapsingHeader(componentName.c_str()))
-	{
-		T& component = gameEngine_.GetGameObjectManager().GetComponent<T>(selectedGameObject_);
-		(this->*function)(component);
-
-		if (data.isInstancedFromPrefab == false)
-		{
-			std::string removeText = "Remove " + componentName;
-			if (ImGui::Button(removeText.c_str()))
-			{
-				gameEngine_.GetGameObjectManager().RemoveComponent<T>(selectedGameObject_);
-			}
-		}
-	}
 }
 
 #endif // __CORE_EDITOR__

@@ -1,7 +1,8 @@
 {
     "GameObjects": [
         {
-            "Name": "NewGameObject_4",
+            "Name": "NewPrefab_Instance",
+            "Prefab": "NewPrefab",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -10,8 +11,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    0.0,
-                    0.0
+                    800.0,
+                    450.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -20,8 +21,9 @@
                 ],
                 "Tag": 0
             },
-            "LogicComponent": {
-                "Behaviour": "MyBehaviour"
+            "TextureComponent": {
+                "ModelReference": "Player",
+                "ShaderReference": "texture"
             }
         }
     ]

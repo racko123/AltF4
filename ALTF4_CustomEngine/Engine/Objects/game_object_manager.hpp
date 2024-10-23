@@ -27,9 +27,6 @@
 // Reference to the event manager
 #include "../Events/event_manager.hpp"
 
-// Reference to the asset manager
-#include "../Assets/asset_manager.hpp"
-
 //===================//
 //  DECLARATIONS
 //===================//
@@ -41,12 +38,20 @@ namespace Engine
 
 	struct GameObjectData
 	{
-		bool active = false;
-		std::string name = "";
-		
-		// for prefabs
-		bool isInstancedFromPrefab = false;
-		std::string prefabReference = "";
+		bool active{ false };
+		std::string name{};
+
+		// Prefab properties
+		bool isPrefabInstance{ false };
+		std::string prefabName{};
+
+		void Reset()
+		{
+			active = false;
+			name = "";
+			isPrefabInstance = false;
+			prefabName = "";
+		}
 	};
 
 	// This class manages the lifecycle and components of game objects.
@@ -56,33 +61,48 @@ namespace Engine
 			// Parameterised constructor for GameObjectManager with default pool sizes and
 			// reference to the component manager.
 			GameObjectManager(ComponentManager& componentManager, EventManager& eventManager, 
-				AssetManager& assetManager, size_t defaultSize = 1024);
+				size_t defaultSize = 1024);
 
 			// Creates and returns a new game object identifier.
 			GameObject CreateGameObject();
 
 			// Destroys the specified game object
 			void DestroyGameObject(GameObject gameObject);
-
-			// Creates an instance of the specified prefab by name. This will
-			// search the prefab map in asset manager and return
-			// an instance of that prefab if found.
+	
+			// Creates a new instance of the specified game object by name. This will
+			// search the prefab list for the game object source if available and return
+			// an new instance of that game object.
 			GameObject CreatePrefabInstance(std::string const& name);
 
-			// Update all instanced objects with the old prefab name to the new prefab name
-			void UpdatePrefabNames(std::string const& oldPrefabName, std::string const& newPrefabName);
-
-			// Creates a clone of an existing game object
+			// Creates a clone of the specified game object.
 			GameObject CreateClone(GameObject source);
 
-			// Name of the game object stored in the pool.
-			std::string const& GetObjectName(GameObject gameObject);
+			// Marks the specified game object as a prefab. Marked game objects will remain 
+			// in the pool but will not be considered active for updates in the system.
+			// Note that if you register a prefab with the same name, the previous prefab
+			// registered will be discarded. This may lead to unexpected results.
+			void RegisterPrefab(std::string const& name, GameObject gameObject);
+
+			// Delete prefab from registry. Note that this does not delete the prefab file
+			void DeletePrefab(GameObject source);
+
+			// Returns an identifier to the prefab
+			GameObject GetPrefabIdentifier(std::string const& name);
+
+			// Returns true if prefab with that name is registered in the game object manager.
+			bool IsPrefabRegistered(std::string const& name);
+
+			// Returns the name of the game object stored in the pool.
+			std::string const& GetObjectName(GameObject gameObject) const;
+
+			// Returns the game object data in the pool.
+			GameObjectData& GetObjectData(GameObject gameObject);
+
+			// Rename prefab
+			void RenamePrefab(GameObject gameObject, std::string const& name);
 
 			// Rename game object
 			void RenameObject(GameObject gameObject, std::string const& name);
-
-			// Get game object details, primarily for prefab references
-			GameObjectData& GetGameObjectData(GameObject gameObject);
 
 			// Adds a specified component to the game object.
 			template<typename T>
@@ -113,6 +133,9 @@ namespace Engine
 			// Returns a constant reference to the list of all active game objects.
 			std::vector<GameObject> const& GetAllActiveGameObjects() const;
 
+			// Returns the prefab list
+			std::vector<std::pair<std::string, GameObject>> const& GetPrefabList() const;
+
 			// Resizes the pool of game objects and components to the specified new size.
 			bool ResizePool(size_t newSize);
 
@@ -131,15 +154,15 @@ namespace Engine
 
 			// List of currently active game objects.
 			std::vector<GameObject> activeGameObjects_;
-			
+
+			// Stores the list of prefabs
+			std::vector<std::pair<std::string, GameObject>> prefabList_;
+
 			// Reference to the component manager
 			ComponentManager& componentManager_;
 
 			// Reference to the event manager
 			EventManager& eventManager_;
-
-			// Reference to the event manager
-			AssetManager& assetManager_;
 	};
 }
 

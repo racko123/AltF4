@@ -38,17 +38,6 @@
 
 namespace Engine
 {
-	struct Prefab
-	{
-		std::vector<std::string> activeComponents;
-		TransformComponent transformComponent;
-		PhysicsComponent physicsComponent;
-		CollisionComponent collisionComponent;
-		TextureComponent textureComponent;
-		ColorComponent colorComponent;
-		LogicComponent logicComponent;
-	};
-
 	class AssetManager
 	{
 		public:
@@ -63,22 +52,8 @@ namespace Engine
 			// Load the texture in the Assets/Texture folder
 			void LoadTexture();
 
-			std::string GenerateUniquePrefabName();
-
-			void RegisterPrefab(std::string const& name, Prefab const& prefab);
-
-			// Returns true if prefab with that name is registered in the asset manager.
-			bool IsPrefabRegistered(std::string const& name);
-
-			Prefab const& GetPrefab(std::string const& name) const;
-
-			bool DeletePrefab(std::string const& name);
-
-			bool RenamePrefab(std::string const& oldName, std::string const& newName);
-
-			std::vector<std::string> GetPrefabNames() const;
-
 			std::unordered_map<std::string, GLuint> const& GetTextureImageMap() const { return textureImageMap_; }
+
 		private:
 			//===================//
 			// Data
@@ -86,9 +61,6 @@ namespace Engine
 
 			// Contains the name of the texture and the GLuint of the texture in OpenGL
 			std::unordered_map<std::string, GLuint> textureImageMap_;
-
-			// Contains the name of the prefab object and the Prefab object
-			std::unordered_map<std::string, Prefab> prefabMap_;
 	};
 
 }

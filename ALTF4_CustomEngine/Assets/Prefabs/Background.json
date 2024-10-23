@@ -1,16 +1,25 @@
 {
     "Name": "Background",
-
     "TransformComponent": {
-        "Position": [ 800, 450 ],
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            800.0,
+            450.0
+        ],
         "Rotation": 0.0,
-        "Scale": [ 1600.0, 900.0 ],
+        "Scale": [
+            1600.0,
+            900.0
+        ],
         "Tag": 0
     },
-
     "TextureComponent": {
         "ModelReference": "Background",
-        "ShaderReference": "texture",
-        "Layer": "background"
+        "ShaderReference": "texture"
     }
 }

@@ -18,12 +18,10 @@
 
 namespace Engine
 {
-
     AssetManager::AssetManager()
     {
         LoadTexture();
     }
-
 
     void AssetManager::LoadTexture()
     {
@@ -91,94 +89,5 @@ namespace Engine
             // Store texture in map
             textureImageMap_[fileName] = texture;
         }
-    }
-
-    std::string AssetManager::GenerateUniquePrefabName()
-    {
-        static size_t index = 0;
-        std::string name;
-        auto it = prefabMap_.end();
-        do
-        {
-            name = "Prefab_" + std::to_string(index);
-            it = prefabMap_.find(name);
-            ++index;
-        } while (it != prefabMap_.end());
-
-        return name;
-    }
-
-    void AssetManager::RegisterPrefab(std::string const& name, Prefab const& prefab)
-    {
-        prefabMap_[name] = prefab;
-    }
-
-    bool AssetManager::IsPrefabRegistered(std::string const& name)
-    {
-        auto it = prefabMap_.find(name);
-        return it != prefabMap_.end();
-    }
-
-    Prefab const& AssetManager::GetPrefab(std::string const& name) const
-    {
-        auto it = prefabMap_.find(name);
-
-        if (it != prefabMap_.end()) 
-        {
-            return it->second;
-        }
-
-        THROW_ERROR("Prefab not found: " + name);
-    }
-
-    bool AssetManager::DeletePrefab(std::string const& name)
-    {
-        auto it = prefabMap_.find(name);
-        if (it != prefabMap_.end())
-        {
-            prefabMap_.erase(it);
-            GetPrefabNames(); // update names
-            return true;
-        }
-
-        return false;
-    }
-
-    bool AssetManager::RenamePrefab(std::string const& oldName, std::string const& newName)
-    {
-        auto it = prefabMap_.find(oldName);
-        if (it != prefabMap_.end())
-        {
-            // check if the new name set does not already exist
-            if (prefabMap_.find(newName) != prefabMap_.end())
-            {
-                return false;
-            }
-
-            Prefab prefab = it->second;
-            prefabMap_.erase(it);
-            prefabMap_[newName] = prefab;
-
-            return true;
-        }
-
-        return false; 
-    }
-    std::vector<std::string> AssetManager::GetPrefabNames() const
-    {
-        static std::vector<std::string> names;
-        
-        if (names.size() != prefabMap_.size())
-        {
-            names.clear();
-            names.reserve(prefabMap_.size());
-
-            for (auto const& pair : prefabMap_)
-            {
-                names.push_back(pair.first);
-            }
-        }
-       
-        return names;
     }
 }

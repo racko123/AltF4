@@ -1,5 +1,5 @@
 {
-    "Name": "StressTest-Object",
+    "Name": "NewPrefab",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -8,19 +8,18 @@
         ],
         "Parent": 0,
         "Position": [
-            0.0,
-            0.0
+            800.0,
+            450.0
         ],
         "Rotation": 0.0,
         "Scale": [
-            90.0,
-            90.0
+            100.0,
+            100.0
         ],
         "Tag": 0
     },
     "TextureComponent": {
         "ModelReference": "Player",
-        "ShaderReference": "texture",
-        "Layer": "foreground"
+        "ShaderReference": "texture"
     }
 }

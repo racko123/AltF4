@@ -497,3 +497,9 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\po
 Function: ObjectPool<class Engine::TransformComponent>::CreateObjectAtIndex
 Line: 266
 ====================================
+====================================
+Error Message: Failed to find prefab with the name: Slime
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::GetPrefabIdentifier
+Line: 143
+====================================
