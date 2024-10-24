@@ -409,6 +409,18 @@ void Editor::GameEditor::DrawInspector()
 			if (ImGui::Button("Save Prefab"))
 			{
 				gameEngine_.GetSerialiseManager().SavePrefab(selectedIdentifier_);
+				std::string const& prefabName = gameEngine_.GetGameObjectManager().GetObjectName(selectedIdentifier_);
+
+				for (size_t index : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
+				{
+					Engine::GameObjectData& data = gameEngine_.GetGameObjectManager().GetObjectData(index);
+					if (data.prefabName != prefabName) continue;
+					if (data.lockTransform)
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TransformComponent>
+							(index, selectedIdentifier_);
+					}
+				}
 			}
 
 			if (ImGui::Button("Reset Prefab"))
@@ -466,6 +478,8 @@ void Editor::GameEditor::DrawInspector()
 		// Game Object Components
 		ImGui::Text("Components");
 
+		Engine::GameObjectData& objectData = gameEngine_.GetGameObjectManager().GetObjectData(selectedIdentifier_);
+
 		std::vector<std::string> const& components = gameEngine_.GetComponentManager().GetComponentTypeNames();
 		for (std::string const& component : components)
 		{
@@ -482,6 +496,16 @@ void Editor::GameEditor::DrawInspector()
 				{
 					Engine::TransformComponent& transform =
 						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_);
+
+					if (objectData.isPrefabInstance == true)
+					{
+						if (ImGui::Button(objectData.lockTransform ? "Unlock" : "Lock")) 
+						{
+							objectData.lockTransform = !objectData.lockTransform;
+						}
+					}
+
+					ImGui::BeginDisabled(objectData.lockTransform);
 
 					// Position
 					ImGui::Text("Position:");
@@ -507,6 +531,8 @@ void Editor::GameEditor::DrawInspector()
 					{
 						gameObjectManager.RemoveComponent<Engine::TransformComponent>(selectedIdentifier_);
 					}
+
+					ImGui::EndDisabled();
 				}
 			}
 			else if (component == "PhysicsComponent")

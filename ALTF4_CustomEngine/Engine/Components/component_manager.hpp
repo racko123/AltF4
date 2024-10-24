@@ -49,6 +49,10 @@ namespace Engine
             // Returns true if component is already registered.
             bool IsComponentRegistered(std::string const& componentName);
 
+            // Copy a specific component in the pool from the source index to the destination index
+            template<typename T>
+            void CopySpecificComponentAtIndex(size_t destination, size_t source);
+
             // Copy all components from pools from the source index to the destination index
             void CopyAllComponentsAtIndex(size_t destination, size_t source);
 
@@ -149,6 +153,13 @@ ObjectPool<T>& Engine::ComponentManager::GetComponentPool()
     }
 
     THROW_ERROR("Referenced component " + std::string(typeIndex.name()) + " is not registered.");
+}
+
+template<typename T>
+void Engine::ComponentManager::CopySpecificComponentAtIndex(size_t destination, size_t source)
+{
+    ObjectPool<T>& componentPool = GetComponentPool<T>();
+    componentPool.CopyObject(destination, source);
 }
 
 template<typename T, typename Function>

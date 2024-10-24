@@ -44,13 +44,16 @@ namespace Engine
 		// Prefab properties
 		bool isPrefabInstance{ false };
 		std::string prefabName{};
+		bool lockTransform{ false };
 
 		void Reset()
 		{
 			active = false;
 			name = "";
+
 			isPrefabInstance = false;
 			prefabName = "";
+			lockTransform = false;
 		}
 	};
 
