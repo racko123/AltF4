@@ -206,8 +206,8 @@ namespace Engine
 
 				// if game object name is referencing a prefab, create an instance instead
 				GameObject gameObject;
-
-				if (jsonFile.contains("Prefab") == true)
+				bool isPrefab = jsonFile.contains("Prefab");
+				if (isPrefab == true)
 				{
 					std::string prefabName = jsonFile["Prefab"];
 					
@@ -234,6 +234,7 @@ namespace Engine
 						manager.AddComponent<PhysicsComponent>(gameObject);
 					}
 					ComponentSerialiser::Deserialise(manager.GetComponent<PhysicsComponent>(gameObject), jsonFile["PhysicsComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockPhysics = false;
 				}
 
 				if (jsonFile.contains("TransformComponent"))
@@ -244,6 +245,7 @@ namespace Engine
 					}
 
 					ComponentSerialiser::Deserialise(manager.GetComponent<TransformComponent>(gameObject), jsonFile["TransformComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockTransform = false;
 				}
 
 				if (jsonFile.contains("TextureComponent"))
@@ -254,6 +256,7 @@ namespace Engine
 					}
 
 					ComponentSerialiser::Deserialise(manager.GetComponent<TextureComponent>(gameObject), jsonFile["TextureComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockTexture = false;
 				}
 
 				if (jsonFile.contains("CollisionComponent"))
@@ -264,6 +267,7 @@ namespace Engine
 					}
 
 					ComponentSerialiser::Deserialise(manager.GetComponent<CollisionComponent>(gameObject), jsonFile["CollisionComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockCollision = false;
 				}
 
 				if (jsonFile.contains("ColorComponent"))
@@ -274,6 +278,7 @@ namespace Engine
 					}
 
 					ComponentSerialiser::Deserialise(manager.GetComponent<ColorComponent>(gameObject), jsonFile["ColorComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockColor = false;
 				}
 
 				if (jsonFile.contains("LogicComponent"))
@@ -284,6 +289,7 @@ namespace Engine
 					}
 
 					ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(gameObject), jsonFile["LogicComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockLogic = false;
 				}
 			}
 		}
@@ -355,31 +361,37 @@ namespace Engine
 
 		if (manager.IsComponentActive<PhysicsComponent>(obj))
 		{
+			if (data.isPrefabInstance == false || data.lockPhysics == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<PhysicsComponent>(obj), jsonFile["PhysicsComponent"]);
 		}
 
 		if (manager.IsComponentActive<TransformComponent>(obj))
 		{
+			if (data.isPrefabInstance == false || data.lockTransform == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<TransformComponent>(obj), jsonFile["TransformComponent"]);
 		}
 
 		if (manager.IsComponentActive<TextureComponent>(obj))
 		{
+			if (data.isPrefabInstance == false || data.lockTexture == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<TextureComponent>(obj), jsonFile["TextureComponent"]);
 		}
 
 		if (manager.IsComponentActive<CollisionComponent>(obj))
 		{
+			if (data.isPrefabInstance == false || data.lockCollision == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<CollisionComponent>(obj), jsonFile["CollisionComponent"]);
 		}
 
 		if (manager.IsComponentActive<ColorComponent>(obj))
 		{
+			if (data.isPrefabInstance == false || data.lockColor == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<ColorComponent>(obj), jsonFile["ColorComponent"]);
 		}
 
 		if (manager.IsComponentActive<LogicComponent>(obj))
 		{
+			if (data.isPrefabInstance == false || data.lockLogic == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<LogicComponent>(obj), jsonFile["LogicComponent"]);
 		}
 	}

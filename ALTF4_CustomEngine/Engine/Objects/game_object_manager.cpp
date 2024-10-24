@@ -67,9 +67,12 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 		if (prefabList_[x].first == name)
 		{
 			GameObject gameObject = CreateGameObject();
-			gameObjectPool_[gameObject].name = name + "_Instance";
-			gameObjectPool_[gameObject].isPrefabInstance = true;
-			gameObjectPool_[gameObject].prefabName = name;
+			GameObjectData& data = gameObjectPool_[gameObject];
+			data.name = name + "_Instance";
+			data.isPrefabInstance = true;
+			data.prefabName = name;
+			data.lockPhysics = data.lockTransform = data.lockTexture = 
+				data.lockColor = data.lockCollision = data.lockLogic = true;
 			componentManager_.CopyAllComponentsAtIndex(gameObject, prefabList_[x].second);
 			return gameObject;
 		}

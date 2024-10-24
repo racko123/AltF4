@@ -1,6 +1,15 @@
 {
-     "Name": "DefaultPrefab",
-     "TransformComponent": {
+    "Name": "DefaultPrefab",
+    "PhysicsComponent": {
+        "FrictionFactor": 1.0,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
+    "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
             0.0,
@@ -17,15 +26,6 @@
             90.0
         ],
         "Tag": 0
-    },
-    "PhysicsComponent": {
-        "FrictionFactor": 1.0,
-        "IsUsingExternalForces": false,
-        "Mass": 1.0,
-        "Velocity": [
-            0.0,
-            0.0
-        ]
     },
     "TextureComponent": {
         "ModelReference": "Player",

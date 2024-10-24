@@ -171,6 +171,22 @@ void Editor::GameEditor::DrawAssetView()
 					Window::Console::Log("Saved changes to " + selectedFilePath.string());
 				}
 			}
+
+			ImGui::SameLine();
+			if (ImGui::Button("Open In Visual Studio Code"))
+			{
+				std::ostringstream oss;
+				oss << "code " << selectedFilePath.string();
+				std::system(oss.str().c_str());
+			}
+
+			ImGui::SameLine();
+			if (ImGui::Button("Open In Notepad"))
+			{
+				std::ostringstream oss;
+				oss << "notepad " << selectedFilePath.string();
+				std::system(oss.str().c_str());
+			}
 		}
 		else
 		{
@@ -420,6 +436,36 @@ void Editor::GameEditor::DrawInspector()
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TransformComponent>
 							(index, selectedIdentifier_);
 					}
+
+					if (data.lockPhysics)
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::PhysicsComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockTexture)
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TextureComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockColor)
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ColorComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockCollision)
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CollisionComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockLogic)
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LogicComponent>
+							(index, selectedIdentifier_);
+					}
 				}
 			}
 
@@ -492,18 +538,25 @@ void Editor::GameEditor::DrawInspector()
 					continue;
 				}
 
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockTransform ? "Unlock##Transform" : "Lock##Transform"))
+					{
+						objectData.lockTransform = !objectData.lockTransform;
+						if (objectData.lockTransform == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TransformComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::TransformComponent& transform =
-						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_);
-
-					if (objectData.isPrefabInstance == true)
-					{
-						if (ImGui::Button(objectData.lockTransform ? "Unlock" : "Lock")) 
-						{
-							objectData.lockTransform = !objectData.lockTransform;
-						}
-					}
+						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_);	
 
 					ImGui::BeginDisabled(objectData.lockTransform);
 
@@ -542,10 +595,27 @@ void Editor::GameEditor::DrawInspector()
 					continue;
 				}
 
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockPhysics ? "Unlock##Physics" : "Lock##Physics"))
+					{
+						objectData.lockPhysics = !objectData.lockPhysics;
+						if (objectData.lockPhysics == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::PhysicsComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::PhysicsComponent& physics =
 						gameObjectManager.GetComponent<Engine::PhysicsComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockPhysics);
 
 					// Friction Factor
 					ImGui::Text("Friction Factor:");
@@ -564,6 +634,8 @@ void Editor::GameEditor::DrawInspector()
 					{
 						gameObjectManager.RemoveComponent<Engine::PhysicsComponent>(selectedIdentifier_);
 					}
+
+					ImGui::EndDisabled();
 				}
 			}
 			else if (component == "CollisionComponent")
@@ -573,10 +645,27 @@ void Editor::GameEditor::DrawInspector()
 					continue;
 				}
 
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockCollision ? "Unlock##Collision" : "Lock##Collision"))
+					{
+						objectData.lockCollision = !objectData.lockCollision;
+						if (objectData.lockCollision == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CollisionComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::CollisionComponent& collision =
 						gameObjectManager.GetComponent<Engine::CollisionComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockCollision);
 
 					// Collision Type
 					// Based on Enum CollisionType
@@ -609,6 +698,8 @@ void Editor::GameEditor::DrawInspector()
 					{
 						gameObjectManager.RemoveComponent<Engine::CollisionComponent>(selectedIdentifier_);
 					}
+
+					ImGui::EndDisabled();
 				}
 			}
 			else if (component == "TextureComponent")
@@ -618,10 +709,27 @@ void Editor::GameEditor::DrawInspector()
 					continue;
 				}
 
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockTexture ? "Unlock##Texture" : "Lock##Texture"))
+					{
+						objectData.lockTexture = !objectData.lockTexture;
+						if (objectData.lockTexture == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TextureComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::TextureComponent& texture =
 						gameObjectManager.GetComponent<Engine::TextureComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockTexture);
 
 					// Texture Reference
 					// Dropdown
@@ -663,6 +771,8 @@ void Editor::GameEditor::DrawInspector()
 					{
 						gameObjectManager.RemoveComponent<Engine::TextureComponent>(selectedIdentifier_);
 					}
+
+					ImGui::EndDisabled();
 				}
 			}
 			else if (component == "ColorComponent")
@@ -672,10 +782,27 @@ void Editor::GameEditor::DrawInspector()
 					continue;
 				}
 
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockColor ? "Unlock##Color" : "Lock##Color"))
+					{
+						objectData.lockColor = !objectData.lockColor;
+						if (objectData.lockColor == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ColorComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::ColorComponent& color =
 						gameObjectManager.GetComponent<Engine::ColorComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockColor);
 
 					// Model Reference
 					ImGui::Text("Model:");
@@ -721,6 +848,8 @@ void Editor::GameEditor::DrawInspector()
 					{
 						gameObjectManager.RemoveComponent<Engine::ColorComponent>(selectedIdentifier_);
 					}
+
+					ImGui::EndDisabled();
 				}
 			}
 			else if (component == "LogicComponent")
@@ -730,10 +859,27 @@ void Editor::GameEditor::DrawInspector()
 					continue;
 				}
 
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockLogic ? "Unlock##Logic" : "Lock##Logic"))
+					{
+						objectData.lockLogic = !objectData.lockLogic;
+						if (objectData.lockLogic == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LogicComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::LogicComponent& logic =
 						gameObjectManager.GetComponent<Engine::LogicComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockLogic);
 
 					// Logic
 					ImGui::Text("Logic:");
@@ -773,6 +919,8 @@ void Editor::GameEditor::DrawInspector()
 					{
 						gameObjectManager.RemoveComponent<Engine::LogicComponent>(selectedIdentifier_);
 					}
+
+					ImGui::EndDisabled();
 				}
 			}
 		}

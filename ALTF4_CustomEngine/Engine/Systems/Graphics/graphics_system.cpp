@@ -81,9 +81,8 @@ namespace Engine
 				TextureComponent& textureComponent = texturePool.GetObjectReference(index);
 				layerName = textureComponent.layer;  // Determine the layer
 				Engine::GraphicsManager::renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
-				continue;
 			}
-			if (colorPool.IsObjectActive(index))
+			else if (colorPool.IsObjectActive(index))
 			{
 				ColorComponent& colorComponent = colorPool.GetObjectReference(index);
 				layerName = colorComponent.layer;  // Determine the layer

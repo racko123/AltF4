@@ -45,6 +45,11 @@ namespace Engine
 		bool isPrefabInstance{ false };
 		std::string prefabName{};
 		bool lockTransform{ false };
+		bool lockPhysics{ false };
+		bool lockTexture{ false };
+		bool lockColor{ false };
+		bool lockCollision{ false };
+		bool lockLogic{ false };
 
 		void Reset()
 		{
@@ -53,7 +58,8 @@ namespace Engine
 
 			isPrefabInstance = false;
 			prefabName = "";
-			lockTransform = false;
+			lockPhysics = lockTransform = lockTexture =
+				lockColor = lockCollision = lockLogic = false;
 		}
 	};
 

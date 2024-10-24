@@ -1,8 +1,8 @@
 {
     "GameObjects": [
         {
-            "Name": "NewPrefab_Instance",
-            "Prefab": "NewPrefab",
+            "Name": "DefaultPrefab_Instance",
+            "Prefab": "DefaultPrefab",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -11,19 +11,41 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    800.0,
-                    450.0
+                    239.3000030517578,
+                    300.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    100.0,
-                    100.0
+                    90.0,
+                    90.0
                 ],
                 "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Player",
-                "ShaderReference": "texture"
+            }
+        },
+        {
+            "Name": "DefaultPrefab_Instance",
+            "Prefab": "DefaultPrefab"
+        },
+        {
+            "Name": "DefaultPrefab_Instance",
+            "Prefab": "DefaultPrefab",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    300.0,
+                    487.3999938964844
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    90.0,
+                    90.0
+                ],
+                "Tag": 0
             }
         }
     ]
