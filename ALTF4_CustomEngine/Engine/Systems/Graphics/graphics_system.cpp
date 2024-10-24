@@ -50,13 +50,14 @@ namespace Engine
 
 	void Engine::GraphicsSystem::UpdateRenderLayer()
 	{
+		auto& activeObjects = GAME_OBJECT_MANAGER.GetAllActiveGameObjects();
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 
 		// Clear the previous frame's layer data
 		// Reserve memory for each layer to avoid frequent reallocations
-		size_t totalActiveObjects = transformPool.GetAllActiveObjectIndexes().size();
+		size_t totalActiveObjects = activeObjects.size();
 		for (auto& layer : Engine::GraphicsManager::renderLayer)
 		{
 			layer.second.clear();  // Clear the vector for each layer
@@ -66,8 +67,13 @@ namespace Engine
 
 
 		// Recategorize objects for the current frame
-		for (size_t index : transformPool.GetAllActiveObjectIndexes())
+		for (size_t index : activeObjects)
 		{
+			if (transformPool.IsObjectActive(index) == false)
+			{
+				continue;
+			}
+
 			std::string layerName;
 			Engine::GraphicsManager::renderLayer["debug"].emplace_back(std::make_pair("debug", index));
 			if (texturePool.IsObjectActive(index))

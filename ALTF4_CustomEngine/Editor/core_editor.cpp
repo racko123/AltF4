@@ -256,7 +256,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 	for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 	{
 		std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-		std::string displayName = objectName + " (ID: " + std::to_string(identifier) + ")";
+		std::string displayName = objectName + "##(ID: " + std::to_string(identifier) + ")";
 
 		if (ImGui::Selectable(displayName.c_str(), selectedIdentifier_ == identifier))
 		{
@@ -286,7 +286,32 @@ void Editor::GameEditor::DrawSceneHierachy()
 			gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);
 			ImGui::CloseCurrentPopup();
 		}
-		ImGui::EndMenu();
+
+		if (ImGui::MenuItem("Shift Up"))
+		{
+			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, -1);
+			ImGui::CloseCurrentPopup();
+		}
+
+		if (ImGui::MenuItem("Shift Down"))
+		{
+			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, 1);
+			ImGui::CloseCurrentPopup();
+		}
+
+		if (ImGui::MenuItem("Shift To Top"))
+		{
+			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, std::numeric_limits<int>::min());
+			ImGui::CloseCurrentPopup();
+		}
+
+		if (ImGui::MenuItem("Shift To Bottom"))
+		{
+			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, std::numeric_limits<int>::max());
+			ImGui::CloseCurrentPopup();
+		}
+
+		ImGui::EndPopup();
 	}
 	// End of GUI
 	ImGui::End();
@@ -321,7 +346,7 @@ void Editor::GameEditor::DrawPrefabList()
 
 	ImGui::EndMenuBar();
 
-	// Game Object Hierachy
+	// Prefab Hierachy
 	// flag to check if an item is clicked in the editor
 	bool itemClicked = false;
 	for (auto& prefab : gameEngine_.GetGameObjectManager().GetPrefabList())

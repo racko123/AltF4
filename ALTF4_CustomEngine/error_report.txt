@@ -515,3 +515,39 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_obj
 Function: Engine::GameObjectManager::CreatePrefabInstance
 Line: 78
 ====================================
+====================================
+Error Message: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::SwapActivePositions
+Line: 224
+====================================
+====================================
+Error Message: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::SwapActivePositions
+Line: 224
+====================================
+====================================
+Error Message: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::SwapActivePositions
+Line: 224
+====================================
+====================================
+Error Message: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::SwapActivePositions
+Line: 224
+====================================
+====================================
+Error Message: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::SwapActivePositions
+Line: 224
+====================================
+====================================
+Error Message: Target GameObject is not active or out of range: 18446744073709551615
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::SwapActivePositions
+Line: 224
+====================================

@@ -136,6 +136,14 @@ namespace Engine
 			// Returns a constant reference to the list of all active game objects.
 			std::vector<GameObject> const& GetAllActiveGameObjects() const;
 
+			// Moves the position of the target in the active game object list.
+			// moveCount refers to the amount of steps to take.
+			// If you want to move the target towards the front of the list, use a negative value.
+			// If you want to move the target towards the back of the list, use a positive value.
+			// If the value given exceeds the size of the list, the target will be placed at either
+			// end of the list instead depending if it is a positive or negative value.
+			void SwapActivePositions(GameObject target, int moveCount);
+
 			// Returns the prefab list
 			std::vector<std::pair<std::string, GameObject>> const& GetPrefabList() const;
 

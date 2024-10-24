@@ -212,6 +212,43 @@ std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllActiveGa
 	return activeGameObjects_;
 }
 
+void Engine::GameObjectManager::SwapActivePositions(GameObject target, int moveCount)
+{
+	auto iterator = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), target);
+	
+	// No move
+	if (moveCount == 0) return;
+
+	if (iterator == activeGameObjects_.end())
+	{
+		THROW_ERROR("Target GameObject is not active or out of range: " + std::to_string(target));
+	}
+
+	auto newIterator = iterator;
+
+	if (moveCount > 0)
+	{
+		for (int x = 0; x < moveCount; ++x)
+		{
+			if (newIterator == activeGameObjects_.end() - 1) break;
+			++newIterator;
+		}
+	}
+	else
+	{
+		for (int x = moveCount; x < 0 ; ++x)
+		{
+			if (newIterator == activeGameObjects_.begin()) break;
+			--newIterator;
+		}
+	}
+
+	if (newIterator != iterator)
+	{
+		std::iter_swap(iterator, newIterator);
+	}
+}
+
 std::vector<std::pair<std::string, Engine::GameObject>> const& Engine::GameObjectManager::GetPrefabList() const
 {
 	return prefabList_;
