@@ -76,6 +76,8 @@ namespace Engine
 
 		std::unordered_map<std::string, float> displayValue_;
 
+		std::unordered_map<std::string, bool> viewSystem_;
+
 		std::vector<std::unordered_map<std::string, float>> displayGraph_;
 
 		std::vector<float> displayTotalTime_;

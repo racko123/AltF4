@@ -995,6 +995,7 @@ void Editor::GameEditor::DrawDiagonostic()
 	static float framerate{};
 	static float frametime{};
 	timer += io.DeltaTime;
+
 	if (timer > 1.0f)
 	{
 		framerate = io.Framerate;
