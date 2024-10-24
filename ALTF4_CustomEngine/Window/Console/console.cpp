@@ -69,7 +69,21 @@ void Window::Console::GenerateErrorReport(std::string const& errorMessage)
 		return;
 	}
 
+	struct tm newtime;
+	time_t now = time(0);
+	localtime_s(&newtime, &now);
+
+	
 	errorReportFile << "====================================" << std::endl;
+	errorReportFile << "Error Report: " << std::put_time(&newtime, "%Y-%m-%d %H:%M:%S") << std::endl;
+	errorReportFile << std::endl;
+
+	for (std::string const& str : consoleLogs_)
+	{
+		errorReportFile << str << std::endl;
+	}
+
+	errorReportFile << std::endl;
 	errorReportFile << "Error Message: " << errorMessage << std::endl;
 	errorReportFile << "====================================" << std::endl;
 
@@ -111,8 +125,13 @@ void Window::Console::PrintFps()
 
 void Window::Console::Log(std::string const& message)
 {
-	consoleLogs_.push_back(message);
-	std::cout << message << std::endl;
+	struct tm newtime;
+	time_t now = time(0);
+	localtime_s(&newtime, &now);
+	std::ostringstream oss;
+	oss << "[" << std::put_time(&newtime, "%Y-%m-%d %H:%M:%S") << "] " << message;
+	consoleLogs_.push_back(oss.str());
+	std::cout << oss.str() << std::endl;
 }
 
 void Window::Console::ClearLogs()
