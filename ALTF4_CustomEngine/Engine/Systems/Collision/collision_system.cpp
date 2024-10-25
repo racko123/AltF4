@@ -34,14 +34,17 @@ namespace Engine
 
     void CollisionSystem::Update()
     {
-        // update the positions of all colliders based on their transform components
-        UpdateColliderPositions();
+        for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
+        {
+            // update the positions of all colliders based on their transform components
+            UpdateColliderPositions();
 
-        // detect collisions between all active colliders
-        DetectCollisions();
+            // detect collisions between all active colliders
+            DetectCollisions();
 
-        // process and resolve the detected collisions
-        ProcessCollisions();
+            // process and resolve the detected collisions
+            ProcessCollisions();
+        }
     }
 
     void CollisionSystem::DrawDebug()
@@ -106,8 +109,8 @@ namespace Engine
         float firstTimeOfCollision = 0.f;
 
         // Use pre-calculated AABBs stored in collision components
-        return CheckAABBCollision(collider1.GetAABB(), physics1.velocity * DELTA_TIME_EXPLICIT,
-                                  collider2.GetAABB(), physics2.velocity * DELTA_TIME_EXPLICIT,
+        return CheckAABBCollision(collider1.GetAABB(), physics1.velocity * FIXED_DELTA_TIME,
+                                  collider2.GetAABB(), physics2.velocity * FIXED_DELTA_TIME,
                                   firstTimeOfCollision);
     }
 

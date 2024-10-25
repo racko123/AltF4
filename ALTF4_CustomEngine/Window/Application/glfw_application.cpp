@@ -73,6 +73,9 @@ Window::Config Window::LoadConfig(std::string const& configFilePath)
 
 		// Load scene name
 		configFile.scene = jsonEngineSettings.contains("scene") ? jsonEngineSettings["scene"].get<std::string>() : "DefaultLevel";
+
+		// Load fixed delta time
+		configFile.fixedDeltaTime = jsonEngineSettings.contains("fixedDeltaTime") ? jsonEngineSettings["fixedDeltaTime"].get<float>() : 0.02f;
 	}
 
 	// Check if configuration successfully loaded
@@ -228,6 +231,12 @@ void Window::GLFWApplication::SetFpsLimit(double fpsLimit)
 {
 	Window::GLFWApplication::targetFps = fpsLimit;
 	Window::GLFWApplication::targetFrameTime = 1.0 / fpsLimit;
+}
+
+void Window::GLFWApplication::SetFixedDeltaTime(double fixedDt)
+{
+	Window::GLFWApplication::fixedDeltaTime = fixedDt;
+	Window::GLFWApplication::fixedTimeSteps = 0;
 }
 
 void Window::GLFWApplication::SetWindowSize(int width, int height)

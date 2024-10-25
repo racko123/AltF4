@@ -68,6 +68,7 @@
 
 #define DELTA_TIME                  services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)
+#define FIXED_DELTA_TIME            static_cast<float>(Window::GLFWApplication::fixedDeltaTime)
 
 //===================//
 //  DECLARATIONS

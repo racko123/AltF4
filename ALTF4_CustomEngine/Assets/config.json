@@ -9,6 +9,7 @@
         "launch_as_editor" : true,
         "scene": "SampleLevel",
         "fps": 60,
+        "fixedDeltaTime": 0.02,
         "maxObjects": 3000
     }
 }

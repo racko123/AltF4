@@ -48,6 +48,7 @@ namespace Window
 		std::string scene;
 		int fps;
 		int maxObjects;
+		float fixedDeltaTime;
 	};
 
 	// Loads configuration settings from path.
@@ -74,6 +75,9 @@ namespace Window
 		// GLFW Set FPS Limit for Application
 		static void SetFpsLimit(double fpsLimit);
 
+		// GLFW Set Fixed Delta Time for Application
+		static void SetFixedDeltaTime(double fixedDt);
+
 		// Sets the window size
 		static void SetWindowSize(int width, int height);
 
@@ -92,6 +96,12 @@ namespace Window
 
 		// Calculated FPS of the application
 		static inline GLdouble fps;
+
+		// Calculated FPS of the application
+		static inline GLdouble fixedDeltaTime;
+
+		// Calculated FPS of the application
+		static inline GLint fixedTimeSteps;
 
 		// Width of the window
 		static inline GLint windowWidth;

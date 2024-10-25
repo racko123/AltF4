@@ -551,3 +551,37 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: Engine::GameObjectManager::SwapActivePositions
 Line: 224
 ====================================
+====================================
+Error Report: 2024-10-25 13:38:47
+
+[2024-10-25 13:38:31] Console Initialised
+[2024-10-25 13:38:31] Using window settings from Assets/config.json
+[2024-10-25 13:38:32] Loaded Lua Script: LuaTest
+[2024-10-25 13:38:32] Loaded Lua Script: MyBehaviour
+[2024-10-25 13:38:32] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-25 13:38:32] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-25 13:38:32] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-25 13:38:32] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-25 13:38:32] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-25 13:38:32] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-25 13:38:32] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-25 13:38:32] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-25 13:38:32] System: TransformSystem
+[2024-10-25 13:38:32] System: PhysicsSystem
+[2024-10-25 13:38:32] System: CollisionSystem
+[2024-10-25 13:38:32] System: LogicSystem
+[2024-10-25 13:38:32] System: TimerSystem
+[2024-10-25 13:38:32] System: AnimationSystem
+[2024-10-25 13:38:32] System: GraphicsSystem
+[2024-10-25 13:38:32] Loaded Level: SampleLevel
+[2024-10-25 13:38:32] ------ Game has Stopped ------
+[2024-10-25 13:38:35] Loaded Lua Script: LuaTest
+[2024-10-25 13:38:35] Loaded Lua Script: MyBehaviour
+[2024-10-25 13:38:35] ------ Game is Initialising ------
+[2024-10-25 13:38:47] Enemy Behaviour Exit for ID 5
+
+Error Message: Attempted to destroy an inactive Object.
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::DestroyObject
+Line: 242
+====================================

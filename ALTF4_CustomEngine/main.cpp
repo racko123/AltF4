@@ -65,8 +65,11 @@ int main()
 
 		// Set FPS
 		Window::GLFWApplication::SetFpsLimit(configFile.fps);
+		Window::GLFWApplication::SetFixedDeltaTime(configFile.fixedDeltaTime);
+
 		double previousTime = glfwGetTime();
 		double accumulatedTime = 0.0;
+		double accumulatedFixedTime = 0.0;
 
 		// Initialise game engine
 		gameEngine.Initialise();
@@ -100,6 +103,11 @@ int main()
 			previousTime = currentTime;
 			accumulatedTime += elapsedTime;
 
+			if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
+			{
+				accumulatedFixedTime += elapsedTime;
+			}
+
 			if (accumulatedTime >= Window::GLFWApplication::targetFrameTime)
 			{
 				// Game View Buffer to store the frame buffer created by Graphics System when
@@ -116,10 +124,18 @@ int main()
 					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Playing);
 				}
 				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
-				{				
+				{
+					Window::GLFWApplication::fixedTimeSteps = 0;
+
+					while (accumulatedFixedTime >= Window::GLFWApplication::fixedDeltaTime)
+					{
+						accumulatedFixedTime -= Window::GLFWApplication::fixedDeltaTime;
+						++Window::GLFWApplication::fixedTimeSteps;
+					}
+
 					Window::GLFWApplication::UpdateTime();
 					gameEngine.Update();
-					gameEngine.DebugDraw();
+					gameEngine.DebugDraw();				
 				}
 				else
 				{
