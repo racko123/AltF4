@@ -16,6 +16,10 @@
 // Main header  
 #include "audio_manager.hpp"
 
+// Provides the FMOD Error Checks
+// Included here since it can only be included where FMOD_ErrorString is used
+#include <fmod_errors.h>
+
 //===================//
 //  DEFINITION
 //===================//
@@ -27,41 +31,31 @@ namespace Engine
         // Load sound
         FMOD::Sound* soundFile;
         
-        FMOD_MODE mode;
-        switch (type)
-        {
-            case AudioType::BGM:
-                mode = FMOD_LOOP_NORMAL;
-                break;
-
-            case AudioType::SFX:
-                mode = FMOD_LOOP_NORMAL;
-                break;
-        }
-
+        // use default unless it is a BGM
+        FMOD_MODE mode = (type == AudioType::BGM) ? FMOD_LOOP_NORMAL : FMOD_DEFAULT;
         FMOD_RESULT result = system->createSound(fileName.c_str(), mode, nullptr, &soundFile);
-        if (result != FMOD_OK) 
+        HandleResult(result);     
+    }
+
+    void AudioManager::HandleResult(FMOD_RESULT result)
+    {
+        if (result != FMOD_OK)
         {
-            THROW_ERROR("FMOD Error: " + std::string(FMOD_ErrorString(result)));
+            std::ostringstream oss;
+            oss << "FMOD Error: " << FMOD_ErrorString(result);
+            THROW_ERROR(oss.str());
         }
     }
 
-    void AudioManager::Initialise()
+    void AudioManager::Initialise(int maxChannels)
 	{
         // Create FMOD system
         FMOD_RESULT result = FMOD::System_Create(&system);
-        if (result != FMOD_OK) 
-        {
-            THROW_ERROR("FMOD Error: " + std::string(FMOD_ErrorString(result)));
-        }
+        HandleResult(result);
 
         // Initialize FMOD system
-        result = system->init(512, FMOD_INIT_NORMAL, nullptr);
-
-        if (result != FMOD_OK) 
-        {
-            THROW_ERROR("FMOD Error: " + std::string(FMOD_ErrorString(result)));
-        }
+        result = system->init(maxChannels, FMOD_INIT_NORMAL, nullptr);
+        HandleResult(result);
 	}
 
     void AudioManager::Terminate()

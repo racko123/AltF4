@@ -24,24 +24,24 @@
 
 namespace Engine
 {
-    class AudioManager;
-
-    class AudioLoader
-    {
-        public:
-            //constructor that takes an fmod system reference
-            //AudioLoader();
-
-            //loads an audio file and stores it in the map
-            static void LoadAudio(AudioManager& manager, size_t assetID, const std::string& filePath);
-
-            //provides access to the audio
-            static FMOD::Sound& GetAudio(size_t assetID);
-
-        private:
-            static std::unordered_map<size_t, std::unique_ptr<FMOD::Sound>> audioMap_; //stores audio
-
-    };  //end of class AudioLoader
+    //class AudioManager;
+    //
+    //class AudioLoader
+    //{
+    //    public:
+    //        //constructor that takes an fmod system reference
+    //        //AudioLoader();
+    //
+    //        //loads an audio file and stores it in the map
+    //        static void LoadAudio(AudioManager& manager, size_t assetID, const std::string& filePath);
+    //
+    //        //provides access to the audio
+    //        static FMOD::Sound& GetAudio(size_t assetID);
+    //
+    //    private:
+    //        static std::unordered_map<size_t, std::unique_ptr<FMOD::Sound>> audioMap_; //stores audio
+    //
+    //};  //end of class AudioLoader
 
 }//end of namespace Engine
 

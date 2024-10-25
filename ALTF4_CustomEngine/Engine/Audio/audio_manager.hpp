@@ -19,14 +19,12 @@
 //  HEADERS
 //===================//
 
-#include <string>
-#include <unordered_map>
-#include <iostream>
+// Pre-compiled header for standard libraries
+#include "../../Precompiled/pch.hpp"
 
-#include "audio_loader.hpp"
-
-// temporary implementation
-inline static Engine::AudioLoader TEMP_AUDIO_LOADER;
+//===================//
+//  DECLARATIONS
+//===================//
 
 namespace Engine
 {
@@ -42,10 +40,11 @@ namespace Engine
 			AudioManager() { Initialise(); }
 			~AudioManager() { Terminate(); }
 
-			void LoadAudioFile(std::string const& fileName, AudioType type);
+			void LoadAudioFile(std::string const& fileName, AudioType type = AudioType::SFX);
 
 		protected:
-			void Initialise();
+			void HandleResult(FMOD_RESULT result);
+			void Initialise(int maxChannels = 512);
 			void Terminate();
 
 		private:

@@ -74,9 +74,6 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::LogicSystem>("LogicSystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
-	// Audio Manager
-	TEMP_AUDIO_LOADER.LoadAudio(audioManager_, 0, "Assets/Sounds/test.mp3");
-
 	// Initialise All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Initialise);
 
@@ -88,11 +85,6 @@ void Engine::GameEngine::Update()
 {
 	// Update Inputs
 	inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
-
-	if (inputManager_.CheckKeyTriggered(GLFW_KEY_0))
-	{
-		audioManager_.PlayAudio(0, AudioLayer::Master);
-	}
 
 	// Update All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
