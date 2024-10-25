@@ -37,10 +37,16 @@ namespace Engine
 	class AudioManager
 	{
 		public:
-			AudioManager() { Initialise(); }
-			~AudioManager() { Terminate(); }
+			//default constructor for AudioManager class
+			AudioManager();
 
+			//default destructor for AudioManager class
+			~AudioManager();
+
+			//this function loads an audio file
 			void LoadAudioFile(std::string const& fileName, AudioType type = AudioType::SFX);
+
+			//this function plays an audio file
 			void PlayAudioFile(std::string const& fileName, float volume = 1.0f);
 
 		//functions under protected can only be called by the AudioManager class and any classes that inherit from it
