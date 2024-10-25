@@ -108,11 +108,26 @@ void Engine::LogicSystem::Update()
 		if (component.newStartFlag == true)
 		{
 			SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Start);
+			component.prevBehaviour = component.behaviour;
 			component.newStartFlag = false;
 		}
 		else
 		{
-			SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Update);
+			if (component.prevBehaviour == component.behaviour)
+			{
+				SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Update);
+			}
+			else if (component.prevBehaviour == "")
+			{
+				component.prevBehaviour = component.behaviour;
+				SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Update);
+			}
+			else if (component.prevBehaviour != component.behaviour)
+			{				
+				SCRIPT_MANAGER.CallBehaviour(identifier, component.prevBehaviour, BehaviourFunctionType::Exit);
+				SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Start);
+				component.prevBehaviour = component.behaviour;
+			}
 		}
 	}
 }

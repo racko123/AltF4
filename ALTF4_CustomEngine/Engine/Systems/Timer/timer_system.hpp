@@ -49,28 +49,25 @@ namespace Engine
         // cleans up or finalizes any resources when the timer system is no longer needed
         void Terminate() override;
 
-        // add timer to system
-        void RegisterTimer(TimerComponent* timer);
-
-        // remove timer from system
-        void UnregisterTimer(TimerComponent* timer);
+        //// add timer to system
+        //void RegisterTimer(TimerComponent* timer);
+        //
+        //// remove timer from system
+        //void UnregisterTimer(TimerComponent* timer);
 
         // update respective timer with delta time
-        void UpdateTimer(TimerComponent* timer, float deltaTime);
+        void UpdateTimer(TimerComponent& timer, float deltaTime);
 
-        // clean up any completed or inactive timers
-        void CleanupInactiveTimers();
+        //// clean up any completed or inactive timers
+        //void CleanupInactiveTimers();
+        //
+        //// get number of active timers
+        //size_t GetActiveTimerCount() const;
 
-        // get number of active timers
-        size_t GetActiveTimerCount() const;
-
-    private:
+    //private:
 
         // Storage for all timer components
-        std::vector<TimerComponent*> timers_;
-
-        float currentGameTime_ = 0.f;
-
+        //std::vector<TimerComponent*> timers_;
     };
 }
 

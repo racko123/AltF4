@@ -131,6 +131,8 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Serialisation\serialise_manager.cpp" />
     <ClCompile Include="Engine\Audio\audio_loader.cpp" />
     <ClCompile Include="Engine\Audio\audio_manager.cpp" />
+    <ClCompile Include="Engine\Systems\Animation\animation_component.cpp" />
+    <ClCompile Include="Engine\Systems\Animation\animation_system.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_component.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_system.cpp" />
@@ -141,6 +143,8 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Systems\Physics\physics_system.cpp" />
     <ClCompile Include="Engine\Systems\system.cpp" />
     <ClCompile Include="Engine\Systems\system_manager.cpp" />
+    <ClCompile Include="Engine\Systems\Timer\timer_component.cpp" />
+    <ClCompile Include="Engine\Systems\Timer\timer_system.cpp" />
     <ClCompile Include="Engine\Systems\Transform\transform_system.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Precompiled\Extensions\error_info.cpp" />
@@ -176,6 +180,8 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Serialisation\serialise_manager.hpp" />
     <ClInclude Include="Engine\Audio\audio_loader.hpp" />
     <ClInclude Include="Engine\Audio\audio_manager.hpp" />
+    <ClInclude Include="Engine\Systems\Animation\animation_component.hpp" />
+    <ClInclude Include="Engine\Systems\Animation\animation_system.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_component.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_system.hpp" />
@@ -193,6 +199,8 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Systems\system.hpp" />
     <ClInclude Include="Engine\Systems\system_manager.hpp" />
     <ClInclude Include="Engine\Systems\system_services.hpp" />
+    <ClInclude Include="Engine\Systems\Timer\timer_component.hpp" />
+    <ClInclude Include="Engine\Systems\Timer\timer_system.hpp" />
     <ClInclude Include="Engine\Systems\Transform\transform_component.hpp" />
     <ClInclude Include="Engine\Systems\Transform\transform_system.hpp" />
     <ClInclude Include="Precompiled\Extensions\error_info.hpp" />

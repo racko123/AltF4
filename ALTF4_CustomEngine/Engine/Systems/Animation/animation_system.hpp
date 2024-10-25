@@ -50,24 +50,24 @@ namespace Engine
         void Terminate() override;
 
         // add animation to system
-        void RegisterAnimation(AnimationComponent* animation);
+        //void RegisterAnimation(AnimationComponent* animation);
 
         // remove respective animation from system
-        void UnregisterAnimation(AnimationComponent* animation);
+        //void UnregisterAnimation(AnimationComponent* animation);
 
         // get current active animation counts
-        size_t GetActiveAnimationCount() const;
+        //size_t GetActiveAnimationCount() const;
 
         // update respective animations
-        void UpdateAnimation(AnimationComponent* animation, float deltaTime);
+        void UpdateAnimation(AnimationComponent& animation, float deltaTime);
 
         // clean up any completed or inactive animations
-        void CleanupInactiveAnimations();
+        //void CleanupInactiveAnimations();
 
     private:
 
         // list of ACTIVE animations
-        std::vector<AnimationComponent*> animations_;
+        //std::vector<AnimationComponent*> animations_;
 
     };
 }

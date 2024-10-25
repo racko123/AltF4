@@ -45,6 +45,9 @@ namespace Engine
 			// This flag will be set to active and call Start() on the first frame
 			// that a valid behaviour is assigned when playing.
 			bool newStartFlag{ false };
+
+			// to cache the behaviour in case it get changed in run time
+			std::string prevBehaviour{};
 	};
 }
 

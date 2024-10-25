@@ -91,6 +91,12 @@
 // Provides the class to the logic system
 #include "Systems/Logic/logic_system.hpp"
 
+// Provides the class to the timer system
+#include "Systems/Timer/timer_system.hpp"
+
+// Provides the class to the animation system
+#include "Systems/Animation/animation_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//

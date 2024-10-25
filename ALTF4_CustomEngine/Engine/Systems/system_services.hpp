@@ -47,6 +47,8 @@
 #include "Graphics/color_component.hpp"
 #include "Collision/collision_component.hpp"
 #include "Logic/logic_component.hpp"
+#include "Timer/timer_component.hpp"
+#include "Animation/animation_component.hpp"
 
 //===================//
 //  DEFINES

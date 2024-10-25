@@ -183,5 +183,6 @@
 #include "Math/color4d.hpp"
 
 #define PI 3.141592653589f
+#define UNREFERENCED_PARAMETER(x) (void)x
 
 #endif// __PCH__

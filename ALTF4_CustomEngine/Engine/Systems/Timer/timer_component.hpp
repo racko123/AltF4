@@ -44,7 +44,7 @@ namespace Engine
             : duration(duration), startTime(0.0f), endTime(duration), elapsedTime_(0.0f), isActive_(false) {}
 
         // start timer
-        void Start(float currentGameTime);
+        void Start();
 
         // pause timer
         void Pause();

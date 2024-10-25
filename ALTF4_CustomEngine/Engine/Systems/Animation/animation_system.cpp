@@ -41,49 +41,53 @@ namespace Engine {
     {
         float deltaTime = DELTA_TIME_EXPLICIT;
 
+        auto& componentPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
+
         // Update all active animations
-        for (auto* animation : animations_)
+        for (size_t index : componentPool.GetAllActiveObjectIndexes())
         {
-            if (animation && animation->isActive)
+            AnimationComponent& component = componentPool.GetObjectReference(index);
+            if (component.isActive)
             {
-                UpdateAnimation(animation, deltaTime);
+                UpdateAnimation(component, deltaTime);
             }
         }
 
-        CleanupInactiveAnimations();
+        //CleanupInactiveAnimations();
     }
 
     void AnimationSystem::Terminate()
     {
-        animations_.clear();
+        //animations_.clear();
     }
 
-    void AnimationSystem::UpdateAnimation(AnimationComponent* animation, float deltaTime)
+    void AnimationSystem::UpdateAnimation(AnimationComponent& animation, float deltaTime)
     {
-        if (!animation || !animation->isActive) return;
+        if (!animation.isActive) return;
 
         // Update elapsed time
-        animation->elapsedTime += deltaTime;
+        animation.elapsedTime += deltaTime;
 
-        float frameDuration = animation->GetFrameDuration();
-        std::string currentTexture = animation->GetCurrentTextureName();
+        float frameDuration = animation.GetFrameDuration();
+        std::string currentTexture = animation.GetCurrentTextureName();
 
         // Calculate new frame based on elapsed time
-        size_t newFrame = static_cast<size_t>(animation->elapsedTime / frameDuration);
-        const SpriteFrame& currentFrameData = animation->GetCurrentFrame();
+        size_t newFrame = static_cast<size_t>(animation.elapsedTime / frameDuration);
+        UNREFERENCED_PARAMETER(newFrame);
+        const SpriteFrame& currentFrameData = animation.GetCurrentFrame();
 
         // Check if we need to advance to next frame
-        if (animation->elapsedTime >= animation->GetTotalDuration()) {
-            if (animation->isLooping) {
+        if (animation.elapsedTime >= animation.GetTotalDuration()) {
+            if (animation.isLooping) {
                 // Loop back to start
-                animation->elapsedTime = fmod(animation->elapsedTime, animation->GetTotalDuration());
-                animation->Reset();
+                animation.elapsedTime = fmod(animation.elapsedTime, animation.GetTotalDuration());
+                animation.Reset();
             }
             else {
                 // End animation
-                animation->isActive = false;
+                animation.isActive = false;
 
-                auto endCallback = animation->GetEndCallback();
+                auto endCallback = animation.GetEndCallback();
                 if (endCallback) {
                     endCallback();
                 }
@@ -91,42 +95,42 @@ namespace Engine {
         }
 
         // Update frame if changed
-        auto updateCallback = animation->GetUpdateCallback();
+        auto updateCallback = animation.GetUpdateCallback();
         if (updateCallback) {
             updateCallback(currentFrameData);
         }
     }
 
-    void AnimationSystem::RegisterAnimation(AnimationComponent* animation)
-    {
-        if (animation && std::find(animations_.begin(), animations_.end(), animation) == animations_.end()) {
-            animations_.push_back(animation);
-        }
-    }
-
-    void AnimationSystem::UnregisterAnimation(AnimationComponent* animation)
-    {
-        auto it = std::remove(animations_.begin(), animations_.end(), animation);
-        if (it != animations_.end()) {
-            animations_.erase(it, animations_.end());
-        }
-    }
-
-    void AnimationSystem::CleanupInactiveAnimations()
-    {
-        animations_.erase(
-            std::remove_if(animations_.begin(), animations_.end(),
-                [](const AnimationComponent* animation) { return animation == nullptr; }),
-            animations_.end());
-    }
-
-    size_t AnimationSystem::GetActiveAnimationCount() const
-    {
-        return std::count_if(animations_.begin(), animations_.end(),
-            [](const AnimationComponent* animation) {
-                return animation && animation->isActive;
-            });
-    }
+    //void AnimationSystem::RegisterAnimation(AnimationComponent* animation)
+    //{
+    //    if (animation && std::find(animations_.begin(), animations_.end(), animation) == animations_.end()) {
+    //        animations_.push_back(animation);
+    //    }
+    //}
+    //
+    //void AnimationSystem::UnregisterAnimation(AnimationComponent* animation)
+    //{
+    //    auto it = std::remove(animations_.begin(), animations_.end(), animation);
+    //    if (it != animations_.end()) {
+    //        animations_.erase(it, animations_.end());
+    //    }
+    //}
+    //
+    //void AnimationSystem::CleanupInactiveAnimations()
+    //{
+    //    animations_.erase(
+    //        std::remove_if(animations_.begin(), animations_.end(),
+    //            [](const AnimationComponent* animation) { return animation == nullptr; }),
+    //        animations_.end());
+    //}
+    //
+    //size_t AnimationSystem::GetActiveAnimationCount() const
+    //{
+    //    return std::count_if(animations_.begin(), animations_.end(),
+    //        [](const AnimationComponent* animation) {
+    //            return animation && animation->isActive;
+    //        });
+    //}
 
 } // namespace Engine
 

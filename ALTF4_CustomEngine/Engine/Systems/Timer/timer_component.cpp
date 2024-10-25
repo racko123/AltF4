@@ -28,11 +28,11 @@
 namespace Engine
 {   
     // start the timer
-    void TimerComponent::Start(float currentGameTime)
+    void TimerComponent::Start()
     {
         if (!isActive_) 
         {
-            startTime = currentGameTime;
+            startTime = 0.0f;
             endTime = startTime + duration;
             isActive_ = true;
             elapsedTime_ = 0.0f;

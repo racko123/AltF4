@@ -62,7 +62,7 @@
                 "CollisionType": 2
             },
             "LogicComponent": {
-                "Behaviour": "MyBehaviour"
+                "Behaviour": "Enemy"
             }
         },
         {

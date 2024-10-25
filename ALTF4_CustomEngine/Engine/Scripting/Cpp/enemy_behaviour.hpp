@@ -11,8 +11,6 @@ using namespace Window;
 class EnemyBehaviour : public CppBehaviour
 {
 	using CppBehaviour::CppBehaviour;
-	
-	GameObject target;
 
 	float const bufferDistance = 50.0f;
 	float const speed = 100.0f;
@@ -21,12 +19,24 @@ class EnemyBehaviour : public CppBehaviour
 		void Start(Engine::GameObject identifier) override
 		{
 			Console::Log("Enemy Behaviour Start for ID " + std::to_string(identifier));
-			target = GAME_OBJECT_MANAGER.FindGameObjectByName("Player");
+			TimerComponent& c = GAME_OBJECT_MANAGER.AddComponent<TimerComponent>(identifier);
+			c.duration = 1.0f;
+			c.SetEndCallback([]() { Window::Console::Log("PING"); });
+			c.Start();
 		}
 
 		void Update(Engine::GameObject identifier) override
 		{
-			if (GAME_OBJECT_MANAGER.IsGameObjectActive(target) == false) return;
+			GameObject target;
+			try
+			{
+				target = GAME_OBJECT_MANAGER.FindGameObjectByName("Player");
+			}
+			catch (std::exception const& exception)
+			{
+				Window::Console::Log(exception.what());
+				return;
+			}
 
 			if (GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(target) == false ||
 				GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(identifier) == false)
@@ -48,5 +58,6 @@ class EnemyBehaviour : public CppBehaviour
 		void Exit(Engine::GameObject identifier) override
 		{
 			Console::Log("Enemy Behaviour Exit for ID " + std::to_string(identifier));
+			GAME_OBJECT_MANAGER.RemoveComponent<TimerComponent>(identifier);
 		}
 };
