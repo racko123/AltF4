@@ -585,3 +585,127 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: ObjectPool<class Engine::TimerComponent>::DestroyObject
 Line: 242
 ====================================
+====================================
+Error Report: 2024-10-26 01:08:18
+
+[2024-10-26 01:08:05] Console Initialised
+[2024-10-26 01:08:05] Using window settings from Assets/config.json
+[2024-10-26 01:08:06] Loaded Lua Script: LuaTest
+[2024-10-26 01:08:06] Loaded Lua Script: MyBehaviour
+[2024-10-26 01:08:06] Loaded Texture [ID: 2] Background.png
+[2024-10-26 01:08:06] Loaded Texture [ID: 3] Player.png
+[2024-10-26 01:08:06] Loaded Texture [ID: 4] Slime.png
+[2024-10-26 01:08:06] Loaded Texture [ID: 5] Wraith.png
+[2024-10-26 01:08:06] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 01:08:06] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 01:08:06] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 01:08:06] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 01:08:06] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 01:08:06] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 01:08:06] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 01:08:06] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 01:08:06] System: TransformSystem
+[2024-10-26 01:08:06] System: PhysicsSystem
+[2024-10-26 01:08:06] System: CollisionSystem
+[2024-10-26 01:08:06] System: LogicSystem
+[2024-10-26 01:08:06] System: TimerSystem
+[2024-10-26 01:08:06] System: AnimationSystem
+[2024-10-26 01:08:06] System: GraphicsSystem
+[2024-10-26 01:08:06] Loaded Level: SampleLevel
+[2024-10-26 01:08:06] ------ Game has Stopped ------
+[2024-10-26 01:08:09] Loaded Lua Script: LuaTest
+[2024-10-26 01:08:09] Loaded Lua Script: MyBehaviour
+[2024-10-26 01:08:09] ------ Game is Initialising ------
+[2024-10-26 01:08:09] Enemy Behaviour Start for ID 5
+[2024-10-26 01:08:09] Lua Test STARTO: 6
+[2024-10-26 01:08:09] Player Behaviour Start for ID 7
+[2024-10-26 01:08:09] ------ Game is Playing ------
+[2024-10-26 01:08:10] PING
+[2024-10-26 01:08:11] PING
+[2024-10-26 01:08:14] PING
+[2024-10-26 01:08:15] PING
+[2024-10-26 01:08:16] PING
+[2024-10-26 01:08:17] PING
+[2024-10-26 01:08:18] PING
+
+Error Message: Sound not found: Roblox_Oof
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetSound
+Line: 142
+====================================
+====================================
+Error Report: 2024-10-26 01:08:29
+
+[2024-10-26 01:08:21] Console Initialised
+[2024-10-26 01:08:21] Using window settings from Assets/config.json
+[2024-10-26 01:08:22] Loaded Lua Script: LuaTest
+[2024-10-26 01:08:22] Loaded Lua Script: MyBehaviour
+[2024-10-26 01:08:22] Loaded Texture [ID: 2] Background.png
+[2024-10-26 01:08:22] Loaded Texture [ID: 3] Player.png
+[2024-10-26 01:08:22] Loaded Texture [ID: 4] Slime.png
+[2024-10-26 01:08:22] Loaded Texture [ID: 5] Wraith.png
+[2024-10-26 01:08:22] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 01:08:22] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 01:08:22] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 01:08:22] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 01:08:22] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 01:08:22] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 01:08:22] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 01:08:22] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 01:08:22] System: TransformSystem
+[2024-10-26 01:08:22] System: PhysicsSystem
+[2024-10-26 01:08:22] System: CollisionSystem
+[2024-10-26 01:08:22] System: LogicSystem
+[2024-10-26 01:08:22] System: TimerSystem
+[2024-10-26 01:08:22] System: AnimationSystem
+[2024-10-26 01:08:22] System: GraphicsSystem
+[2024-10-26 01:08:22] Loaded Level: SampleLevel
+[2024-10-26 01:08:22] ------ Game has Stopped ------
+[2024-10-26 01:08:28] Loaded Lua Script: LuaTest
+[2024-10-26 01:08:28] Loaded Lua Script: MyBehaviour
+[2024-10-26 01:08:28] ------ Game is Initialising ------
+[2024-10-26 01:08:28] Enemy Behaviour Start for ID 5
+[2024-10-26 01:08:28] Lua Test STARTO: 6
+[2024-10-26 01:08:28] Player Behaviour Start for ID 7
+[2024-10-26 01:08:28] ------ Game is Playing ------
+[2024-10-26 01:08:29] PING
+
+Error Message: Sound not found: Roblox_Oof
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetSound
+Line: 142
+====================================
+====================================
+Error Report: 2024-10-26 01:54:25
+
+[2024-10-26 01:54:23] Console Initialised
+[2024-10-26 01:54:23] Using window settings from Assets/config.json
+[2024-10-26 01:54:24] Loaded Lua Script: LuaTest
+[2024-10-26 01:54:24] Loaded Lua Script: MyBehaviour
+[2024-10-26 01:54:24] Loaded Texture File: Background
+[2024-10-26 01:54:24] Loaded Texture File: Player
+[2024-10-26 01:54:24] Loaded Texture File: Slime
+[2024-10-26 01:54:24] Loaded Texture File: Wraith
+[2024-10-26 01:54:24] Loaded Music File: Megalovania
+[2024-10-26 01:54:24] Loaded Sound File: Roblox_Oof
+[2024-10-26 01:54:24] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 01:54:24] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 01:54:24] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 01:54:24] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 01:54:24] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 01:54:24] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 01:54:24] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 01:54:25] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 01:54:25] System: TransformSystem
+[2024-10-26 01:54:25] System: PhysicsSystem
+[2024-10-26 01:54:25] System: CollisionSystem
+[2024-10-26 01:54:25] System: LogicSystem
+[2024-10-26 01:54:25] System: TimerSystem
+[2024-10-26 01:54:25] System: AnimationSystem
+[2024-10-26 01:54:25] System: GraphicsSystem
+
+Error Message: Sound not found: Megalovania
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetSound
+Line: 151
+====================================

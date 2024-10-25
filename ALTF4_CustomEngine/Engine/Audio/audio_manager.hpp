@@ -28,35 +28,60 @@
 
 namespace Engine
 {
-	enum class AudioType : char
+	// unique ptr wrapper for system
+	struct FMODSystemDeleter 
 	{
-		BGM,
-		SFX
+		inline void operator()(FMOD::System* system) const 
+		{
+			if (system != nullptr)
+			{
+				system->close();
+				system->release();
+				system = nullptr;
+			}
+		}
 	};
+	using FMODSystemPtr = std::unique_ptr<FMOD::System, FMODSystemDeleter>;
+
+	// unique ptr wrapper for channels
+	struct FMODChannelDeleter
+	{
+		inline void operator()(FMOD::Channel*) const
+		{
+			// do not delete directly
+			// handled by fmod
+		}
+	};
+	using FMODChannelPtr = std::unique_ptr<FMOD::Channel, FMODChannelDeleter>;
 
 	class AudioManager
 	{
 		public:
-			AudioManager() { Initialise(); }
-			~AudioManager() { Terminate(); }
+			AudioManager(int maxChannels = 512);
 
-			void LoadAudioFile(std::string const& fileName, AudioType type = AudioType::SFX);
-			void PlayAudioFile(std::string const& fileName, float volume = 1.0f);
+			//play the sound directly
+			//useful if you do not need a channel
+			void PlayAudioOneShot(FMOD::Sound const& sound, float volume = 1.0f);
 
-		//functions under protected can only be called by the AudioManager class and any classes that inherit from it
-		protected:
+			//create and return an audio channel
+			//allows the audio system to directly change the properties
+			//store channel in each audio component
+			//channel->setVolume(1.0f);
+			//channel->setPitch(1.0f);
+			//channel->setPan(0.0f);
+			//channel->stop();
+			//channel->setPaused(true);
+			//channel->setPaused(false);
+			FMODChannelPtr CreateAudioChannel(FMOD::Sound const& sound);
+
 			//this function checks the result of FMOD functions
 			void CheckFMODResult(FMOD_RESULT result);
 
-			//this function initialises the FMOD system
-			void Initialise(int maxChannels = 512);
-
-			//this function terminates the FMOD system
-			void Terminate();
+			//returns the FMOD::System by reference
+			FMOD::System& GetSystem() { return *system; };
 
 		private:
-			FMOD::System* system;
-			std::map<std::string, FMOD::Sound*> audioMap;	//map to store audio by their name
+			FMODSystemPtr system;
 	};	//end of class AudioManager
 
 } //end of namespace Engine

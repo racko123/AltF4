@@ -2,92 +2,196 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-@file    	texture_loader.cpp
-@author  	junkiat.lim@digipen.edu
-@brief    	This file contains the definition for the functions that
-            will automatically load images from the image folder
-@log		26/08/2024 - Created file
+@file    	
+@author  	
+@brief    	
+@log		
 *//*__________________________________________________________________________*/
 
 //===================//
 //  HEADERS
 //===================//
 
-#define STB_IMAGE_IMPLEMENTATION
 #include "asset_manager.hpp"
 
-namespace Engine
+//===================//
+//  DEFINITIONS
+//===================//
+
+std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory)
 {
-    AssetManager::AssetManager()
+    if (std::filesystem::exists(directory) == false) 
     {
-        LoadTexture();
+        THROW_ERROR("Directory does not exist: " + directory);
     }
 
-    void AssetManager::LoadTexture()
+    std::vector<FileDirectory> directories;
+    for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(directory))
     {
-        std::string imagePath = std::filesystem::current_path().string() + "/Assets/Textures";
-        int counter = 0;
-        while (!std::filesystem::exists(imagePath))
+        if (entry.is_regular_file())
         {
-            std::cout << "Image path ERROR" << std::endl;
-            std::string backUpPath = std::filesystem::current_path().string();
-            for (int i = 0; i < counter; ++i)
-            {
-                backUpPath += "../";
-            }
-            backUpPath += "Assets/Textures";
-            imagePath = backUpPath;
-            ++counter;
-            if (counter == 3)
-            {
-                std::exit(EXIT_FAILURE);
-            }
-        }
-
-        for (const auto& entry : std::filesystem::directory_iterator(imagePath))
-        {
-            // Full file path 
-            std::string filePath = entry.path().string();
-            // Extract the filename without extension
-            std::string fileName = entry.path().stem().string();
-
-            // tell stb_image.h to flip loaded texture's on the y-axis.
-            stbi_set_flip_vertically_on_load(true);
-
-            // Generate and bind texture
-            GLuint texture;
-            glGenTextures(1, &texture);
-            glBindTexture(GL_TEXTURE_2D, texture);
-
-            // Set texture wrapping parameters
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-
-            // Set texture filtering parameters
-            // GL_NEAREST instead of GL_LINEAR scales up the textures by enlarging the pixels
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-
-            // Load image, create texture and generate mipmaps
-            int width, height, nrChannels;
-            unsigned char* data = stbi_load(filePath.c_str(), &width, &height, &nrChannels, 0);
-            if (data)
-            {
-                GLenum format = (nrChannels == 4) ? GL_RGBA : GL_RGB;
-                glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
-                glGenerateMipmap(GL_TEXTURE_2D);
-            }
-            else
-            {
-                std::cout << "Failed to load texture: " << fileName << std::endl;
-                std::exit(EXIT_FAILURE);
-            }
-
-            // Free the data 
-            stbi_image_free(data);
-
-            // Store texture in map
-            textureImageMap_[fileName] = texture;
+            directories.emplace_back(std::make_pair(entry.path().string(), entry.path().stem().string()));
         }
     }
+    return directories;
+}
+
+std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory, std::string const& fileExtension)
+{
+    if (std::filesystem::exists(directory) == false)
+    {
+        THROW_ERROR("Directory does not exist: " + directory);
+    }
+
+    std::vector<FileDirectory> directories;
+    for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(directory))
+    {
+        if (entry.is_regular_file() && entry.path().extension() == fileExtension)
+        {
+            directories.emplace_back(std::make_pair(entry.path().string(), entry.path().stem().string()));
+        }
+    }
+    return directories;
+}
+
+void Engine::AssetManager::LoadTextureFile(std::string const& filePath)
+{
+    if (std::filesystem::exists(filePath) == false)
+    {
+        THROW_ERROR("Texture File does not exist: " + filePath);
+    }
+
+    std::filesystem::path path(filePath);
+    std::string fileName = path.stem().string();
+
+    textures_.emplace(fileName,
+        std::move(TextureLoader::LoadTextureFile(filePath)));
+    Window::Console::Log("Loaded Texture File: " + fileName);
+}
+
+void Engine::AssetManager::LoadTextureFiles()
+{
+    textures_.clear();
+
+    for (FileDirectory const& directory : FindFiles(textureFileDirectory))
+    {
+        textures_.emplace(directory.second,
+            std::move(TextureLoader::LoadTextureFile(directory.first)));
+        Window::Console::Log("Loaded Texture File: " + directory.second);
+    }
+}
+
+void Engine::AssetManager::LoadAudioFile(AudioManager& manager, std::string const& filePath, AudioType audioType)
+{
+    if (std::filesystem::exists(filePath) == false)
+    {
+        THROW_ERROR("Audio File does not exist: " + filePath);
+    }
+
+    std::filesystem::path path(filePath);
+    std::string fileName = path.stem().string();
+
+    if (audioType == AudioType::BGM)
+    {
+        music_.emplace(fileName, 
+            std::move(AudioLoader::LoadAudioFile(manager, filePath, AudioType::BGM)));
+        Window::Console::Log("Loaded Music File: " + fileName);
+    }
+    else
+    {
+        sounds_.emplace(fileName,
+            std::move(AudioLoader::LoadAudioFile(manager, filePath, AudioType::SFX)));
+        Window::Console::Log("Loaded Sound File: " + fileName);
+    }
+}
+
+void Engine::AssetManager::LoadAudioFiles(AudioManager& manager)
+{
+    music_.clear();
+    sounds_.clear();  
+
+    for (FileDirectory const& directory : FindFiles(musicFileDirectory, ".mp3"))
+    {
+        music_.emplace(directory.second,
+            std::move(AudioLoader::LoadAudioFile(manager, directory.first, AudioType::BGM)));
+        Window::Console::Log("Loaded Music File: " + directory.second);
+    }
+
+    for (FileDirectory const& directory : FindFiles(soundFileDirectory, ".mp3"))
+    {
+        sounds_.emplace(directory.second, 
+            std::move(AudioLoader::LoadAudioFile(manager, directory.first, AudioType::SFX)));
+        Window::Console::Log("Loaded Sound File: " + directory.second);
+    }  
+}
+
+std::unordered_map<std::string, GLuint> const& Engine::AssetManager::GetAllTextures() const
+{
+    return textures_;
+}
+
+GLuint Engine::AssetManager::GetTexture(std::string const& fileName) const
+{
+    auto it = textures_.find(fileName);
+    if (it == textures_.end())
+    {
+        THROW_ERROR("Texture not found: " + fileName);
+    }
+    return it->second;
+}
+
+bool Engine::AssetManager::HasTexture(std::string const& fileName) const
+{
+    auto it = textures_.find(fileName);
+    return (it != textures_.end());
+}
+
+std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllSounds() const
+{
+    return sounds_;
+}
+
+FMOD::Sound const& Engine::AssetManager::GetSound(std::string const& fileName) const
+{
+    auto it = sounds_.find(fileName);
+    if (it == sounds_.end()) 
+    {
+       THROW_ERROR("Sound not found: " + fileName);
+    }
+    
+    return *(it->second);
+}
+
+bool Engine::AssetManager::HasSound(std::string const& fileName) const
+{
+    auto it = sounds_.find(fileName);
+    return (it != sounds_.end());
+}
+
+std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllMusic() const
+{
+    return music_;
+}
+
+FMOD::Sound const& Engine::AssetManager::GetMusic(std::string const& fileName) const
+{
+    auto it = music_.find(fileName);
+    if (it == music_.end())
+    {
+        THROW_ERROR("Music not found: " + fileName);
+    }
+    return *(it->second);
+}
+
+bool Engine::AssetManager::HasMusic(std::string const& fileName) const
+{
+    auto it = music_.find(fileName);
+    return (it != music_.end());
+}
+
+void Engine::AssetManager::Clear()
+{
+    textures_.clear();
+    music_.clear();
+    sounds_.clear();  
 }

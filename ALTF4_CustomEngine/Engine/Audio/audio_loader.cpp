@@ -2,50 +2,50 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-@file    	audio_loader.hpp
-@author  	Ang Zi Hui (a.zihui@digipen.edu)
-@brief    	This file contains function declarations for functions that will
-			deal with loading audio files.
-@log		26/08/2024 - Created file
-*//*__________________________________________________________________________*/
+\file       
+\author     Ang Zi Hui (a.zihui@digipen.edu)
+\brief      
+\log        
+*/
+//========================================================================================//
 
 //===================//
 //  HEADERS
 //===================//
 
-// Main header
 #include "audio_loader.hpp"
+#include "audio_manager.hpp"
 
-namespace Engine
+//===================//
+//  DEFINITION
+//===================//
+
+Engine::FMODSoundPtr Engine::AudioLoader::LoadAudioFile(
+    AudioManager& manager, 
+    std::string const& filePath,
+    AudioType type)
 {
-    //AudioLoader::AudioLoader();
+    // Load sound
+    FMOD::Sound* audioFile;
 
-    //this function loads audio into the map using the asset id as the key
-    //void AudioLoader::LoadAudio(AudioManager& manager, size_t assetID, const std::string& filePath)
-    //{
-    //    FMOD::Sound* sound = nullptr;
-    //
-    //    //load the audio file
-    //    FMOD_RESULT result = manager.fmodSystem_->createSound(filePath.c_str(), FMOD_DEFAULT, nullptr, &sound);
-    //
-    //    if (result != FMOD_OK)
-    //    {
-    //        throw std::runtime_error("Failed to load audio file: " + filePath);
-    //    }
-    //
-    //    //store the loaded sound in the map using unique_ptr
-    //    audioMap_[assetID] = std::make_unique<FMOD::Sound>(sound);
-    //}
-    //
-    ////this function gets a reference to the loaded audio file based on the asset id
-    //FMOD::Sound& AudioLoader::GetAudio(size_t assetID)
-    //{
-    //    auto it = audioMap_.find(assetID);
-    //    if (it == audioMap_.end())
-    //    {
-    //        throw std::runtime_error("Audio asset could not be found for the asset id: " + std::to_string(assetID));
-    //    }
-    //
-    //    return *(it->second); //returns a reference to the sound
-    //}
+    //determine the mode of the audio to be played based on the audio type
+    FMOD_MODE mode;
+    if (type == AudioType::BGM)     //if the audio type is a BGM,
+    {
+        mode = FMOD_LOOP_NORMAL;    //set the mode to loop
+    }
+    else                            //otherwise,
+    {
+        mode = FMOD_DEFAULT;        //set the mode to default, which is FMOD_LOOP_OFF
+    }
+
+    //loads a sound from a file and prepares it for playback
+        //first param contains a path to the audio file
+        //second param is the FMOD mode
+        //third param is advanced sound settings
+        //fourth param is where the newly created sound object will be stored in
+    FMOD_RESULT result = manager.GetSystem().createSound(filePath.c_str(), mode, nullptr, &audioFile);
+    manager.CheckFMODResult(result);
+
+    return FMODSoundPtr(audioFile, FMODSoundDeleter());
 }
