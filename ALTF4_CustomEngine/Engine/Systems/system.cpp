@@ -37,9 +37,9 @@ void Engine::System::ReceiveSystemMessage(SystemMessageIdentifier messageId)
 		break;
 
 	case SystemMessageIdentifier::Update:
-		services_.GetPerformanceViewer().startTimer(GetName());
+		services_.GetPerformanceViewer().StartTimer(GetName());
 		Update();
-		services_.GetPerformanceViewer().endTimer(GetName());
+		services_.GetPerformanceViewer().EndTimer(GetName());
 		break;
 
 	case SystemMessageIdentifier::Terminate:

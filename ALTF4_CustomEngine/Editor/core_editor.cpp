@@ -1030,7 +1030,14 @@ void Editor::GameEditor::DrawDiagonostic()
 
 	ImGui::EndTabBar();
 
-	gameEngine_.GetPerformanceViewer().drawPerfViewer();
+	//Need something to check if triggered change
+	//if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopped)
+	//{
+	//	gameEngine_.GetPerformanceViewer().ResetContainers();
+	//}
+
+	gameEngine_.GetPerformanceViewer().DrawPerfViewer();
+
 	ImGui::End();
 }
 

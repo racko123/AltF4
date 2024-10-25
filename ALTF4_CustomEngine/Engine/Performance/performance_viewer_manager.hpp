@@ -36,28 +36,31 @@ namespace Engine
 	class PerformanceViewer 
 	{
 	public:
+
 		PerformanceViewer();
 
 		// Draws the performance viewer part of the diagnostics page
-		void drawPerfViewer();
+		void DrawPerfViewer();
 
-		void drawDisplayType(DisplayMethod display);
+		void DrawDisplayType(DisplayMethod display);
 
-		void drawValue();
+		void DrawValue();
 
-		void drawGraph();
+		void DrawGraph();
+
+		void ResetContainers();
 
 		// Starts counting the time taken for the system using the name given
-		void startTimer(std::string name);
+		void StartTimer(std::string name);
 
 		// Ends the timer for the system using the name given
-		void endTimer(std::string name);
+		void EndTimer(std::string name);
 
 		// Calculates the total time taken by all the systems
-		float calculateTotalTime();
+		float CalculateTotalTime();
 
 		// Calculates the percentage of time taken by each system
-		float calculatePercent(const std::vector<float>& totaltime, float systime);
+		float CalculatePercent(const std::vector<float>& totaltime, float systime);
 
 		// Use only if plotting overlayed graph
 		float GetMaxValue(const std::vector<float>& data) {
@@ -83,6 +86,8 @@ namespace Engine
 		std::vector<float> displayTotalTime_;
 
 		DisplayMethod displayMethod_;
+
+		bool Reset;
 	};
 }
 

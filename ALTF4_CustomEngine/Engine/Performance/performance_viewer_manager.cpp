@@ -27,7 +27,7 @@ namespace Engine
 		viewSystem_["test again"] = false;
 	}
 
-	void PerformanceViewer::drawPerfViewer()
+	void PerformanceViewer::DrawPerfViewer()
 	{
 		ImGuiIO& io = ImGui::GetIO();
 		static float timer{};
@@ -48,7 +48,7 @@ namespace Engine
 			for (const auto& it : systemPerf_)
 			{
 				displayValue_[it.first] = it.second;
-				displayTotalTime_.push_back(calculateTotalTime());
+				displayTotalTime_.push_back(CalculateTotalTime());
 			}
 			timer = 0;
 		}
@@ -78,7 +78,7 @@ namespace Engine
 			}
 
 
-			drawDisplayType(displayMethod_);
+			DrawDisplayType(displayMethod_);
 
 			ImGui::EndTabItem();
 		}
@@ -87,16 +87,16 @@ namespace Engine
 		ImGui::End();
 	}
 
-	void PerformanceViewer::drawDisplayType(DisplayMethod display)
+	void PerformanceViewer::DrawDisplayType(DisplayMethod display)
 	{
 		switch (display)
 		{
 		case Engine::DisplayMethod::Value:
-			drawValue();
+			DrawValue();
 			return;
 
 		case Engine::DisplayMethod::Graph:
-			drawGraph();
+			DrawGraph();
 			return;
 
 		default:
@@ -104,7 +104,7 @@ namespace Engine
 		}
 	}
 
-	void PerformanceViewer::drawValue()
+	void PerformanceViewer::DrawValue()
 	{
 		if (displayTotalTime_.empty()) {
 			ImGui::Text("%-20s: %.3f ms", "Total Time Taken", 0.0f);
@@ -117,41 +117,41 @@ namespace Engine
 
 		if (displayValue_["GraphicsSystem"] != 0.0f)
 		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Graphic System", displayValue_["GraphicsSystem"], calculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]));
-			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]) / 100.0f);
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Graphic System", displayValue_["GraphicsSystem"], CalculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]));
+			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]) / 100.0f);
 			ImGui::Spacing();
 		}
 
 		if (displayValue_["TransformSystem"] != 0.0f)
 		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Transform System", displayValue_["TransformSystem"], calculatePercent(displayTotalTime_, displayValue_["TransformSystem"]));
-			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["TransformSystem"]) / 100.0f);
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Transform System", displayValue_["TransformSystem"], CalculatePercent(displayTotalTime_, displayValue_["TransformSystem"]));
+			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["TransformSystem"]) / 100.0f);
 			ImGui::Spacing();
 		}
 
 		if (displayValue_["PhysicsSystem"] != 0.0f)
 		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Physics System", displayValue_["PhysicsSystem"], calculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]));
-			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]) / 100.0f);
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Physics System", displayValue_["PhysicsSystem"], CalculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]));
+			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]) / 100.0f);
 			ImGui::Spacing();
 		}
 
 		if (displayValue_["CollisionSystem"] != 0.0f)
 		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Collision System", displayValue_["CollisionSystem"], calculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]));
-			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]) / 100.0f);
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Collision System", displayValue_["CollisionSystem"], CalculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]));
+			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]) / 100.0f);
 			ImGui::Spacing();
 		}
 
 		if (displayValue_["LogicSystem"] != 0.0f)
 		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Logic System", displayValue_["LogicSystem"], calculatePercent(displayTotalTime_, displayValue_["LogicSystem"]));
-			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["LogicSystem"]) / 100.0f);
+			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Logic System", displayValue_["LogicSystem"], CalculatePercent(displayTotalTime_, displayValue_["LogicSystem"]));
+			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["LogicSystem"]) / 100.0f);
 			ImGui::Spacing();
 		}
 	}
 
-	void PerformanceViewer::drawGraph()
+	void PerformanceViewer::DrawGraph()
 	{
 		ImDrawList* drawList = ImGui::GetWindowDrawList();
 		ImVec2 graphPos = ImGui::GetCursorScreenPos();  // Get starting position
@@ -189,27 +189,38 @@ namespace Engine
 		}
 	}
 
-	void PerformanceViewer::startTimer(std::string name)
+	void PerformanceViewer::ResetContainers()
+	{
+		for (auto& it : systemPerf_) 
+		{
+			displayValue_[it.first] = .0f;
+		}
+
+		displayGraph_.clear();
+		displayTotalTime_.clear();
+	}
+
+	void PerformanceViewer::StartTimer(std::string name)
 	{
 		systemPerf_[name] = static_cast<float>(glfwGetTime()) * 1000.0f;
 	}
 
-	void PerformanceViewer::endTimer(std::string name)
+	void PerformanceViewer::EndTimer(std::string name)
 	{
 		float time = static_cast<float>(glfwGetTime()) * 1000.0f;
 		systemPerf_[name] = time - systemPerf_[name];
 	}
 
-	float PerformanceViewer::calculateTotalTime()
+	float PerformanceViewer::CalculateTotalTime()
 	{
 		float totalTime{};
-		for (auto it : systemPerf_) {
+		for (auto& it : systemPerf_) {
 			totalTime += it.second;
 		}
 		return totalTime;
 	}
 
-	float PerformanceViewer::calculatePercent(const std::vector<float>& totaltime, float systime)
+	float PerformanceViewer::CalculatePercent(const std::vector<float>& totaltime, float systime)
 	{
 		if (totaltime.empty())
 		{
