@@ -23,6 +23,8 @@ namespace Engine
 {
 	PerformanceViewer::PerformanceViewer() :displayMethod_{ DisplayMethod::Value }
 	{
+		viewSystem_["test"] = false;
+		viewSystem_["test again"] = false;
 	}
 
 	void PerformanceViewer::drawPerfViewer()
@@ -33,6 +35,14 @@ namespace Engine
 
 		if (timer > 1.0f)
 		{
+			if (displayGraph_.size() >= 100) {
+				displayGraph_.erase(displayGraph_.begin());
+			}
+
+			if (displayTotalTime_.size() >= 100) {
+				displayTotalTime_.erase(displayTotalTime_.begin());
+			}
+
 			displayGraph_.push_back(systemPerf_);
 
 			for (const auto& it : systemPerf_)
@@ -60,10 +70,15 @@ namespace Engine
 				displayMethod_ = DisplayMethod::Graph;
 			}
 
+			if (ImGui::BeginMenu("View Systems")) {
+				for (auto& it : viewSystem_) {
+					ImGui::Checkbox(it.first.c_str(), &it.second);
+				}
+				ImGui::EndMenu();
+			}
+
+
 			drawDisplayType(displayMethod_);
-
-
-			//ImGui::Checkbox("lmao", &bool);
 
 			ImGui::EndTabItem();
 		}
@@ -91,31 +106,48 @@ namespace Engine
 
 	void PerformanceViewer::drawValue()
 	{
-		ImGui::Text("%-20s: %.3f ms", "Total Time Taken", displayTotalTime_.back());
+		if (displayTotalTime_.empty()) {
+			ImGui::Text("%-20s: %.3f ms", "Total Time Taken", 0.0f);
+			ImGui::Spacing();
+		}
+		else {
+			ImGui::Text("%-20s: %.3f ms", "Total Time Taken", displayTotalTime_.back());
+			ImGui::Spacing();
+		}
 
-		if (displayValue_["GraphicsSystem"] != 0.0)
+		if (displayValue_["GraphicsSystem"] != 0.0f)
 		{
 			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Graphic System", displayValue_["GraphicsSystem"], calculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]));
+			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]) / 100.0f);
+			ImGui::Spacing();
 		}
 
-		if (displayValue_["TransformSystem"] != 0.0)
+		if (displayValue_["TransformSystem"] != 0.0f)
 		{
 			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Transform System", displayValue_["TransformSystem"], calculatePercent(displayTotalTime_, displayValue_["TransformSystem"]));
+			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["TransformSystem"]) / 100.0f);
+			ImGui::Spacing();
 		}
 
-		if (displayValue_["PhysicsSystem"] != 0.0)
+		if (displayValue_["PhysicsSystem"] != 0.0f)
 		{
 			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Physics System", displayValue_["PhysicsSystem"], calculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]));
+			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]) / 100.0f);
+			ImGui::Spacing();
 		}
 
-		if (displayValue_["CollisionSystem"] != 0.0)
+		if (displayValue_["CollisionSystem"] != 0.0f)
 		{
 			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Collision System", displayValue_["CollisionSystem"], calculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]));
+			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]) / 100.0f);
+			ImGui::Spacing();
 		}
 
-		if (displayValue_["LogicSystem"] != 0.0)
+		if (displayValue_["LogicSystem"] != 0.0f)
 		{
 			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Logic System", displayValue_["LogicSystem"], calculatePercent(displayTotalTime_, displayValue_["LogicSystem"]));
+			ImGui::ProgressBar(calculatePercent(displayTotalTime_, displayValue_["LogicSystem"]) / 100.0f);
+			ImGui::Spacing();
 		}
 	}
 
@@ -130,10 +162,11 @@ namespace Engine
 		drawList->AddRect(graphPos, ImVec2(graphPos.x + graphSize.x, graphPos.y + graphSize.y), IM_COL32(100, 100, 100, 255));  // White border
 		// Calculate scaling factors
 		float maxVal = GetMaxValue(displayTotalTime_);  // Maximum Y-axis value for scaling
-		float scaleX = graphSize.x / (100 - 1);  // X scaling
+		float scaleX = graphSize.x / 100;  // X scaling
 		float scaleY = graphSize.y / maxVal;             // Y scaling
 
 		for (int i = 1; i < displayGraph_.size(); ++i) {
+
 			ImVec2 p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["GraphicsSystem"]) * scaleY);
 			ImVec2 p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["GraphicsSystem"]) * scaleY);
 			drawList->AddLine(p1, p2, IM_COL32(255, 0, 0, 255), 2.0f);
