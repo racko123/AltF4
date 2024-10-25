@@ -29,40 +29,89 @@ namespace Engine
     void AudioManager::LoadAudioFile(std::string const& fileName, AudioType type)
     {
         // Load sound
-        FMOD::Sound* soundFile;
+        FMOD::Sound* audioFile;
         
-        // use default unless it is a BGM
-        FMOD_MODE mode = (type == AudioType::BGM) ? FMOD_LOOP_NORMAL : FMOD_DEFAULT;
-        FMOD_RESULT result = system->createSound(fileName.c_str(), mode, nullptr, &soundFile);
-        HandleResult(result);     
+        //determine the mode of the audio to be played based on the audio type
+        FMOD_MODE mode;
+        if (type == AudioType::BGM)     //if the audio type is a BGM,
+        {
+            mode = FMOD_LOOP_NORMAL;    //set the mode to loop
+        }
+        else                            //otherwise,
+        {
+            mode = FMOD_DEFAULT;        //set the mode to default, which is FMOD_LOOP_OFF
+        }
+
+        //loads a sound from a file and prepares it for playback
+            //first param contains a path to the audio file
+            //second param is the FMOD mode
+            //third param is advanced sound settings
+            //fourth param is where the newly created sound object will be stored in
+        FMOD_RESULT result = system->createSound(fileName.c_str(), mode, nullptr, &audioFile);
+        CheckFMODResult(result);
+
+        audioMap[fileName] = audioFile; //store the audioFile into the soundMap
     }
 
-    void AudioManager::HandleResult(FMOD_RESULT result)
+
+    void AudioManager::PlayAudioFile(std::string const& fileName, float volume)
     {
-        if (result != FMOD_OK)
+        auto audioFinder = audioMap.find(fileName);
+        if (audioFinder == audioMap.end())                                      //if cannot find the audio,
+        {
+            throw("Audio file cannot be found in the audio map: " + fileName);  //throw error message
+        }
+        FMOD::Channel* channel = nullptr;
+
+        //plays a sound
+        //(Sound *sound, ChannelGroup *channelgroup, bool paused, Channel **channel);
+        FMOD_RESULT result = system->playSound(audioFinder->second, nullptr, false, &channel);
+        //set volume later
+        CheckFMODResult(result);    //check if the audio was played successfully
+        if (channel != nullptr)         //if something is playing,
+        {
+            if (volume >= 0.f && volume <= 1.f)
+            {
+                channel->setVolume(volume); //set the volume of that channel
+            }
+            else
+            {
+                channel->setVolume(1.f);
+            }
+        }
+    }   
+
+
+    void AudioManager::CheckFMODResult(FMOD_RESULT result)
+    {
+        if (result != FMOD_OK)  //FMOD_OK means no errors. if there are errors,
         {
             std::ostringstream oss;
-            oss << "FMOD Error: " << FMOD_ErrorString(result);
-            THROW_ERROR(oss.str());
+            oss << "FMOD Error: " << FMOD_ErrorString(result);  //print error string to the output stream
+            THROW_ERROR(oss.str());                             //and throw error
         }
     }
 
+
     void AudioManager::Initialise(int maxChannels)
 	{
-        // Create FMOD system
+        //create the FMOD system
         FMOD_RESULT result = FMOD::System_Create(&system);
-        HandleResult(result);
+        CheckFMODResult(result);    //check if the system was created successfully
 
-        // Initialize FMOD system
+        //initialize FMOD system
         result = system->init(maxChannels, FMOD_INIT_NORMAL, nullptr);
-        HandleResult(result);
+        CheckFMODResult(result);    //check if the system was initialised successfully
 	}
+
 
     void AudioManager::Terminate()
     {
-        // Clean up
-        system->close();
-        system->release();
+        if (system != nullptr)  //check if the system pointer is valid before cleaning up
+        {
+            system->close();    //close the FMOD system
+            system->release();  //release resources for FMOD system
+        }
     }
 
 } // end of namespace Engine

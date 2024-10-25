@@ -16,6 +16,10 @@
 
 #include "core_engine.hpp"
 
+//FOR TESTING AUDIO ONLY
+#include "Inputs/input_manager.hpp"
+#include "Audio/audio_manager.hpp"
+
 //===================//
 //	DEFINITIONS
 //===================//
@@ -81,6 +85,11 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
+
+	//FOR TESTING AUDIO ONLY
+	audioManager_.LoadAudioFile("Assets/Audio/Roblox_Oof.mp3", Engine::AudioType::SFX);
+	audioManager_.LoadAudioFile("Assets/Audio/Megalovania.mp3", Engine::AudioType::BGM);
+	audioManager_.PlayAudioFile("Assets/Audio/Megalovania.mp3", 0.1f);
 }
 
 void Engine::GameEngine::Update()
@@ -90,6 +99,12 @@ void Engine::GameEngine::Update()
 
 	// Update All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
+
+	//FOR TESTING AUDIO ONLY
+	if (inputManager_.CheckKeyTriggered(GLFW_KEY_Q))
+	{
+		audioManager_.PlayAudioFile("Assets/Audio/Roblox_Oof.mp3", 0.5f);
+	}
 }
 
 void Engine::GameEngine::DebugDraw()
@@ -139,4 +154,7 @@ void Engine::GameEngine::Terminate()
 	gameObjectManager_.Clear();
 	eventManager_.Clear();
 	inputManager_.Clear();
+
+	//FOR TESTING AUDIO ONLY
+	audioManager_.~AudioManager();
 }

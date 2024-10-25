@@ -203,7 +203,6 @@ namespace Engine
 			// Dont define any managers after services
 			SystemServices services_;
 			SystemManager systemManager_;
-			
 	};
 }
 #endif// __CORE_ENGINE__

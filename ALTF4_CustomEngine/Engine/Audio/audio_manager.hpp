@@ -41,14 +41,22 @@ namespace Engine
 			~AudioManager() { Terminate(); }
 
 			void LoadAudioFile(std::string const& fileName, AudioType type = AudioType::SFX);
+			void PlayAudioFile(std::string const& fileName, float volume = 1.0f);
 
+		//functions under protected can only be called by the AudioManager class and any classes that inherit from it
 		protected:
-			void HandleResult(FMOD_RESULT result);
+			//this function checks the result of FMOD functions
+			void CheckFMODResult(FMOD_RESULT result);
+
+			//this function initialises the FMOD system
 			void Initialise(int maxChannels = 512);
+
+			//this function terminates the FMOD system
 			void Terminate();
 
 		private:
 			FMOD::System* system;
+			std::map<std::string, FMOD::Sound*> audioMap;	//map to store audio by their name
 	};	//end of class AudioManager
 
 } //end of namespace Engine
