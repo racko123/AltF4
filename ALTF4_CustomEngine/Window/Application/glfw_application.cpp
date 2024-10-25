@@ -236,5 +236,5 @@ void Window::GLFWApplication::SetWindowSize(int width, int height)
 	windowWidth = width;
 	windowHeight = height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
-	windowScale = windowWidth / windowDefaultWidth;
+	windowScale = static_cast<GLdouble>(windowWidth) / windowDefaultWidth;
 }

@@ -48,6 +48,7 @@ void Editor::GameEditor::DrawEditorGUI()
 			std::vector<std::pair<int, int>> const resolutionsValue =
 			{
 				{3840, 2160},
+				{3200, 1800},
 				{2560, 1440},
 				{1920, 1080},
 				{1600, 900},
@@ -57,6 +58,7 @@ void Editor::GameEditor::DrawEditorGUI()
 			const char* resolutionsText[] =
 			{
 				"3840x2160",
+				"3200x1800",
 				"2560x1440",
 				"1920x1080",
 				"1600x900",
@@ -69,6 +71,8 @@ void Editor::GameEditor::DrawEditorGUI()
 				{
 					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first,
 						resolutionsValue[x].second);
+					float scaleFactor = static_cast<float>(Window::GLFWApplication::windowScale);
+					ImGui::GetIO().FontGlobalScale = scaleFactor;
 				}
 			}
 
