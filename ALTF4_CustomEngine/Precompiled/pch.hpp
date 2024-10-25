@@ -71,13 +71,6 @@
 #include <stb_image.h>
 
 //===================//
-//	FMOD
-//===================//
-
-// Manage sound creation, playback, and audio system control
-#include <fmod.hpp>
-
-//===================//
 //  I/O STREAMS
 //===================//
 
@@ -168,6 +161,13 @@
 // Provides a template class to provide a defined number of elements that can be recycled 
 // without constantly allocating memory.
 #include "Patterns/pool.hpp"
+
+//===================//
+//	FMOD
+//===================//
+
+// Provides the FMOD Library.
+#include <fmod.hpp>
 
 //===================//
 //	MATH
