@@ -63,6 +63,9 @@
 // Provides the class to the scripting manager
 #include "Scripting/scripting_manager.hpp"
 
+// Provides the class to the audio manager
+#include "Audio/audio_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//

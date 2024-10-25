@@ -126,6 +126,9 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Scripting\scripting_manager.cpp" />
     <ClCompile Include="Engine\Serialisation\component_serialiser.cpp" />
     <ClCompile Include="Engine\Serialisation\serialise_manager.cpp" />
+    <ClCompile Include="Engine\Audio\audio_loader.cpp" />
+    <ClCompile Include="Engine\Audio\audio_manager.cpp" />
+    <ClCompile Include="Engine\Systems\Audio\audio_system.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_component.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_system.cpp" />
@@ -169,6 +172,9 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Scripting\scripting_manager.hpp" />
     <ClInclude Include="Engine\Serialisation\component_serialiser.hpp" />
     <ClInclude Include="Engine\Serialisation\serialise_manager.hpp" />
+    <ClInclude Include="Engine\Audio\audio_loader.hpp" />
+    <ClInclude Include="Engine\Audio\audio_manager.hpp" />
+    <ClInclude Include="Engine\Systems\Audio\audio_system.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_component.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_system.hpp" />
