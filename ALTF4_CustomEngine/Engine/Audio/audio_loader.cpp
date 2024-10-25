@@ -35,7 +35,7 @@ namespace Engine
         }
 
         //store the loaded sound in the map using unique_ptr
-        audioMap_[assetID] = std::unique_ptr<FMOD::Sound>(sound);
+        audioMap_[assetID] = std::make_unique<FMOD::Sound>(sound);
     }
 
     //this function gets a reference to the loaded audio file based on the asset id

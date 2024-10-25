@@ -169,6 +169,9 @@
 // Provides the FMOD Library.
 #include <fmod.hpp>
 
+// Provides the FMOD Error Checks
+#include <fmod_errors.h>
+
 //===================//
 //	MATH
 //===================//

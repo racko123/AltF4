@@ -38,6 +38,7 @@
 #include "../Performance/performance_viewer_manager.hpp"
 #include "../Assets/asset_manager.hpp"
 #include "../Graphics/graphics_manager.hpp"
+#include "../Audio/audio_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -61,6 +62,7 @@
 #define PERFORMANCE_VIEWER_MANAGER  services_.GetPerformanceManager()
 #define ASSET_MANAGER               services_.GetAssetManager()
 #define GRAPHICS_MANAGER            services_.GetGraphicsManager()
+#define AUDIO_MANAGER               services_.GetAudioManager()
 
 #define DELTA_TIME                  services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -90,7 +92,8 @@ namespace Engine
                 ScriptingManager& scriptingManager,
                 PerformanceViewer& performanceManager,
                 AssetManager& assetManager,
-                GraphicsManager& graphicsManager)
+                GraphicsManager& graphicsManager,
+                AudioManager& audioManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
@@ -99,7 +102,8 @@ namespace Engine
                 scriptingManager_(scriptingManager),
                 performanceManager_(performanceManager),
                 assetManager_(assetManager),
-                graphicsManager_(graphicsManager)
+                graphicsManager_(graphicsManager),
+                audioManager_(audioManager)
             {
             
             }
@@ -131,6 +135,9 @@ namespace Engine
             // Getter for GraphicsManager
             GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
 
+            // Getter for AudioManager
+            AudioManager& GetAudioManager() { return audioManager_; }
+            
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
 
@@ -145,6 +152,7 @@ namespace Engine
             PerformanceViewer& performanceManager_;
             AssetManager& assetManager_;
             GraphicsManager& graphicsManager_;
+            AudioManager& audioManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

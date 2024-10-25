@@ -13,7 +13,7 @@
 //  HEADERS
 //===================//
 
-// Main header
+// Main header  
 #include "audio_manager.hpp"
 
 //===================//
@@ -22,104 +22,53 @@
 
 namespace Engine
 {
-
-    //constructor for AudioManager
-    AudioManager::AudioManager() : fmodSystem_(std::make_unique<FMOD::System>(system)) {}
-
-    //helper function to help check whether fmod operations are successful
-    void AudioManager::CheckFMODResult(FMOD_RESULT result)
+    void AudioManager::LoadAudioFile(std::string const& fileName, AudioType type)
     {
-        if (result != FMOD_OK)
+        // Load sound
+        FMOD::Sound* soundFile;
+        
+        FMOD_MODE mode;
+        switch (type)
         {
-            throw ("Error in FMOD.");
+            case AudioType::BGM:
+                mode = FMOD_LOOP_NORMAL;
+                break;
+
+            case AudioType::SFX:
+                mode = FMOD_LOOP_NORMAL;
+                break;
+        }
+
+        FMOD_RESULT result = system->createSound(fileName.c_str(), mode, nullptr, &soundFile);
+        if (result != FMOD_OK) 
+        {
+            THROW_ERROR("FMOD Error: " + std::string(FMOD_ErrorString(result)));
         }
     }
 
-
-    //initialize the FMOD system
     void AudioManager::Initialise()
-    {   
-        FMOD_RESULT result = fmodSystem_->init(512, FMOD_INIT_NORMAL, nullptr);
-        CheckFMODResult(result);
-        ApplyVolumeSettings();
-    }
+	{
+        // Create FMOD system
+        FMOD_RESULT result = FMOD::System_Create(&system);
+        if (result != FMOD_OK) 
+        {
+            THROW_ERROR("FMOD Error: " + std::string(FMOD_ErrorString(result)));
+        }
 
-    //play audio
-    FMOD::Channel* AudioManager::PlayAudio(size_t assetid, AudioLayer layer, float volume, bool loop)
+        // Initialize FMOD system
+        result = system->init(512, FMOD_INIT_NORMAL, nullptr);
+
+        if (result != FMOD_OK) 
+        {
+            THROW_ERROR("FMOD Error: " + std::string(FMOD_ErrorString(result)));
+        }
+	}
+
+    void AudioManager::Terminate()
     {
-        FMOD::Sound* sound; //= audioLoader_.GetAudio(assetid);    //how to get the asset id :(
-        FMOD::Channel* channel = nullptr;
-
-        FMOD_RESULT result = fmodSystem_->playSound(sound, nullptr, false, &channel);
-        CheckFMODResult(result);
-
-        if (loop)
-        {
-            sound->setMode(FMOD_LOOP_NORMAL);
-        }
-        else
-        {
-            sound->setMode(FMOD_LOOP_OFF);
-        }
-
-        //set volume for the channel based on the provided volume or layer volume
-        if (volume > 0.0f)
-        {
-            SetChannelVolume(channel, volume);
-        }
-        else
-        {
-            SetChannelVolume(channel, volumeData_.layerVolumes[layer]);
-        }
-
-        return channel;
-    }
-
-    //stop the audio in a specific channel
-    void AudioManager::StopAudio(FMOD::Channel* channel)
-    {
-        if (channel)
-        {
-            channel->stop();
-        }
-    }
-
-    void AudioManager::StopAllAudio()
-    {
-        FMOD::ChannelGroup* masterChannelGroup;
-        fmodSystem_->getMasterChannelGroup(&masterChannelGroup);
-        masterChannelGroup->stop();
-    }
-
-    //void FadeIn(FMOD::Channel* channel, float duration);
-    //void FadeOut(FMOD::Channel* channel, float duration);
-
-    //set the global master volume
-    void AudioManager::SetMasterVolume(float volume) { volumeData_.masterVolume = volume; }
-
-    //set volume for specific audio layers
-    void AudioManager::SetLayerVolume(AudioLayer layer, float volume) { volumeData_.layerVolumes[layer] = volume; }
-
-    void AudioManager::SetChannelVolume(FMOD::Channel* channel, float volume)
-    {
-        if (channel)
-        {
-            channel->setVolume(volume);
-        }
-    }
-
-    //accessor for volume data
-    VolumeData AudioManager::GetVolumeData() const { return volumeData_; }
-
-    //modifier for volume data
-    void AudioManager::SetVolumeData(const VolumeData& volumeData) { volumeData_ = volumeData; }
-
-    void ApplyVolumeSettings()
-    {
-        for (const auto& [layer, volume] : volumeData_.layerVolumes)
-        {
-
-        }
+        // Clean up
+        system->close();
+        system->release();
     }
 
 } // end of namespace Engine

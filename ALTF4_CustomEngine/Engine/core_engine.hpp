@@ -169,7 +169,9 @@ namespace Engine
 
 			// Getter for GraphicsManager
 			GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
-
+			
+			// Getter for AudioManager
+			AudioManager& GetAudioManager() { return audioManager_; }
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;
@@ -185,6 +187,7 @@ namespace Engine
 			ScriptingManager scriptingManager_;
 			PerformanceViewer performanceManager_;
 			ComponentManager componentManager_;
+			AudioManager audioManager_;
 			// Requires Depedencies
 			GameObjectManager gameObjectManager_;		
 			SerialiseManager serialiseManager_;
