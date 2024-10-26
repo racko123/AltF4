@@ -9,6 +9,7 @@
 @log		18/10/2024 - Created file
 */
 //========================================================================================//
+
 //===================//
 //  HEADERS
 //===================//
@@ -33,8 +34,7 @@ namespace Engine
 
 namespace Engine
 {
-	GraphicsManager::GraphicsManager(AssetManager& assetManager)
-		: assetManager_(assetManager)
+	GraphicsManager::GraphicsManager()
 	{
 		renderOrder = { "background", "middleground", "foreground", "debug", "UI" };
 		renderLayer =
@@ -45,8 +45,6 @@ namespace Engine
 			{"debug", {}},			// Debug layer
 			{"UI", {}}				// UI layer
 		};
-		InitialiseShaderProgram();
-		InitialiseModel();
 	}
 
 
@@ -103,21 +101,12 @@ namespace Engine
 		}
 	}
 
-
-	void Engine::GraphicsManager::InitialiseModel()
+	void Engine::GraphicsManager::InitialiseTextureModel(std::string textureName, GLuint textureID)
 	{
-		GLuint textureUnit = 1;
-		for (const auto& [texture_name, textureID] : assetManager_.GetTextureImageMap())
-		{
-			InitialiseTextureModel(texture_name, textureUnit, textureID);
-			++textureUnit;
-		}
-		InitialiseColorModel();
-	}
+		// unique id for each texture
+		static GLuint textureUnit = 0;
+		++textureUnit;
 
-
-	void Engine::GraphicsManager::InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID)
-	{
 		// vertex position attributes
 		std::array<glm::vec2, 4> positionVertex
 		{

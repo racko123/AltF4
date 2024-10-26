@@ -2,11 +2,10 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		asset_manager.hpp
-@author  	junkiat.lim@digipen.edu
-@brief    	This file contains the declaration for the asset manager. It will contain the
-			data for texture, audio, prefabs, level loaded etc.
-@log		17/10/2024 - Created file
+\file		
+@author  	
+@brief    	
+@log		
 */
 //========================================================================================//
 
@@ -21,16 +20,11 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Individual components for Prefabs
-#include "../Systems/Collision/collision_component.hpp"
-#include "../Systems/Graphics/color_component.hpp"
-#include "../Systems/Graphics/texture_component.hpp"
-#include "../Systems/Physics/physics_component.hpp"
-#include "../Systems/Logic/logic_component.hpp"
-#include "../Systems/Transform/transform_component.hpp"
+// Helper class to load audio files
+#include "../Audio/audio_loader.hpp"
 
-// GLFW application
-#include "../../Window/Application/glfw_application.hpp"
+// Helper class to load texture files
+#include "texture_loader.hpp"
 
 //===================//
 //  DECLARATION
@@ -38,29 +32,65 @@
 
 namespace Engine
 {
+	// forward declaration for audio manager to resolve dependencies
+	class AudioManager;
+
+	// alias for pair of strings, first = file path, second = file name
+	using FileDirectory = std::pair<std::string, std::string>;
+
 	class AssetManager
 	{
 		public:
+			// Load texture files
+			void LoadTextureFile(std::string const& filePath);
+			void LoadTextureFiles();
 
-			//===================//
-			// Interface
-			//===================//
-		
-			// Default constructor
-			AssetManager();
+			// Load audio files
+			void LoadAudioFile(AudioManager& manager, std::string const& filePath, AudioType audioType = AudioType::SFX);
+			void LoadAudioFiles(AudioManager& manager);
 
-			// Load the texture in the Assets/Texture folder
-			void LoadTexture();
+			// Load shader files (Requires both .vert and .frag with the same file name)
+			// void LoadShaderFiles();
+			// shaders_.emplace(fileName, std::move(ShaderLoader::LoadShaderFile(fileName)));
+			
+			// Load animation files
+			// void LoadAnimationFiles();
+			// animations_.emplace(fileName, std::move(AnimationLoader::LoadAnimationFile(fileName)));
 
-			std::unordered_map<std::string, GLuint> const& GetTextureImageMap() const { return textureImageMap_; }
+			// Get assets
+			std::unordered_map<std::string, GLuint> const& GetAllTextures() const;
+			GLuint GetTexture(std::string const& fileName) const;
+			bool HasTexture(std::string const& fileName) const;
+
+			std::unordered_map<std::string, FMODSoundPtr> const& GetAllSounds() const;
+			FMOD::Sound const& GetSound(std::string const& fileName) const;
+			bool HasSound(std::string const& fileName) const;
+
+			std::unordered_map<std::string, FMODSoundPtr> const& GetAllMusic() const;
+			FMOD::Sound const& GetMusic(std::string const& fileName) const;
+			bool HasMusic(std::string const& fileName) const;
+
+			// Clear all assets
+			void Clear();
+
+		protected:
+			// Directories for all the assets
+			static inline std::string soundFileDirectory = "Assets/Audio/SFX";
+			static inline std::string musicFileDirectory = "Assets/Audio/BGM";
+			static inline std::string textureFileDirectory = "Assets/Textures/";
+			static inline std::string shaderFileDirectory = "Assets/Shaders/";
+
+			// Helper functions to find files in directory
+			std::vector<FileDirectory> FindFiles(std::string const& directory);
+			std::vector<FileDirectory> FindFiles(std::string const& directory, std::string const& fileExtension);
 
 		private:
-			//===================//
-			// Data
-			//===================//
-
-			// Contains the name of the texture and the GLuint of the texture in OpenGL
-			std::unordered_map<std::string, GLuint> textureImageMap_;
+			// Storage for assets
+			std::unordered_map<std::string, GLuint> textures_;
+			std::unordered_map<std::string, FMODSoundPtr> music_;
+			std::unordered_map<std::string, FMODSoundPtr> sounds_;
+			//std::unordered_map<std::string, GLShader> shaders_;
+			//std::unordered_map<std::string, Animation> animations_;
 	};
 
 }

@@ -48,7 +48,7 @@ namespace Editor
 			void DrawAssetView();
 			void DrawSceneHierachy();
 			void DrawPrefabList();
-			void DrawInspector();			
+			void DrawInspector();
 			void DrawSceneView();
 			void DrawGameView();
 			void DrawConsole();

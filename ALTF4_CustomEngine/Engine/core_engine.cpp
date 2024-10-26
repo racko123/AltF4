@@ -24,6 +24,13 @@
 //	DEFINITIONS
 //===================//
 
+//FOR TESTING AUDIO ONLY
+namespace
+{
+	Engine::FMODChannelPtr channelPtr;
+}
+//FOR TESTING AUDIO ONLY
+
 Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	: 
 	// No dependencies
@@ -35,13 +42,13 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	scriptingManager_(),
 	performanceManager_(),
 	componentManager_(maxObjects),
+	graphicsManager_(),
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
 	serialiseManager_(gameObjectManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
-	graphicsManager_(assetManager_),
-
+	
 	// System Services consolidate ALL managers
 	// Dont define any managers after services
 	services_
@@ -62,6 +69,11 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 
 }
 
+Engine::GameEngine::~GameEngine()
+{
+	Terminate();
+}
+
 void Engine::GameEngine::Initialise()
 {
 	// Set up Scripting Manager
@@ -70,6 +82,18 @@ void Engine::GameEngine::Initialise()
 	// Lua scripts are dynamically loaded
 	scriptingManager_.SetupLuaBindings(services_);
 	scriptingManager_.LoadLuaScripts();
+
+	// Load assets
+	assetManager_.LoadTextureFiles();
+	assetManager_.LoadAudioFiles(audioManager_);
+	
+	// Setup graphics
+	graphicsManager_.InitialiseShaderProgram();
+	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
+	{
+		graphicsManager_.InitialiseTextureModel(textureName, textureId);
+	}
+	graphicsManager_.InitialiseColorModel();
 
 	// Register Systems
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
@@ -87,9 +111,9 @@ void Engine::GameEngine::Initialise()
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
 	//FOR TESTING AUDIO ONLY
-	audioManager_.LoadAudioFile("Assets/Audio/Roblox_Oof.mp3", Engine::AudioType::SFX);
-	audioManager_.LoadAudioFile("Assets/Audio/Megalovania.mp3", Engine::AudioType::BGM);
-	audioManager_.PlayAudioFile("Assets/Audio/Megalovania.mp3", 0.1f);
+	channelPtr = audioManager_.CreateAudioChannel(assetManager_.GetMusic("Megalovania"));
+	channelPtr->setVolume(0.3f);
+	channelPtr->setPaused(true);
 }
 
 void Engine::GameEngine::Update()
@@ -103,7 +127,14 @@ void Engine::GameEngine::Update()
 	//FOR TESTING AUDIO ONLY
 	if (inputManager_.CheckKeyTriggered(GLFW_KEY_Q))
 	{
-		audioManager_.PlayAudioFile("Assets/Audio/Roblox_Oof.mp3", 0.5f);
+		audioManager_.PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
+	}
+
+	if (inputManager_.CheckKeyTriggered(GLFW_KEY_P))
+	{
+		bool state;
+		channelPtr->getPaused(&state);
+		channelPtr->setPaused(!state);
 	}
 }
 
@@ -154,7 +185,5 @@ void Engine::GameEngine::Terminate()
 	gameObjectManager_.Clear();
 	eventManager_.Clear();
 	inputManager_.Clear();
-
-	//FOR TESTING AUDIO ONLY
-	audioManager_.~AudioManager();
+	assetManager_.Clear();
 }

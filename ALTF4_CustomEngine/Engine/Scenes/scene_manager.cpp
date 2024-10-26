@@ -68,6 +68,7 @@ void Engine::SceneManager::LoadStressTestLevel()
 	for (size_t x{}; x < 2500; ++x)
 	{
 		GameObject id = gameObjectManager_.CreatePrefabInstance("DefaultPrefab");
+		gameObjectManager_.GetObjectData(id).lockTransform = false;
 		gameObjectManager_.GetComponent<TransformComponent>(id).position.Set(distW(dre), distH(dre));
 		gameObjectManager_.GetComponent<PhysicsComponent>(id).velocity.Set(vel(dre), vel(dre));
 	}

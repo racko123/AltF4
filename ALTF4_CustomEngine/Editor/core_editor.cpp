@@ -113,6 +113,23 @@ void Editor::GameEditor::DrawAssetView()
 			{
 				gameEngine_.GetScriptingManager().LoadLuaScripts();
 			}
+
+			if (ImGui::MenuItem("Reload Audio"))
+			{
+				gameEngine_.GetAssetManager().LoadAudioFiles(gameEngine_.GetAudioManager());
+			}
+
+			if (ImGui::MenuItem("Reload Textures"))
+			{
+				gameEngine_.GetAssetManager().LoadTextureFiles();
+				// gameEngine_.GetGraphicsManager().InitialiseTextureModel();
+			}
+
+			if (ImGui::MenuItem("Reload Prefabs"))
+			{
+				gameEngine_.GetSerialiseManager().RefreshAllPrefabs();
+			}
+
 			ImGui::EndMenu();
 		}
 	}
@@ -151,6 +168,7 @@ void Editor::GameEditor::DrawAssetView()
 	if (selectedFilePath.empty() == false)
 	{
 		ImGui::Text("Preview of: %s", selectedFilePath.filename().string().c_str());
+		std::string fileName = selectedFilePath.stem().string();
 
 		std::uintmax_t fileSize = std::filesystem::file_size(selectedFilePath);
 		ImGui::Text("File Size: %lld bytes", static_cast<long long>(fileSize));
@@ -158,7 +176,9 @@ void Editor::GameEditor::DrawAssetView()
 		// Allow editing of file content
 		if (selectedFilePath.extension() == ".json" ||
 			selectedFilePath.extension() == ".lua" ||
-			selectedFilePath.extension() == ".txt")
+			selectedFilePath.extension() == ".txt" ||
+			selectedFilePath.extension() == ".vert" ||
+			selectedFilePath.extension() == ".frag")
 		{
 			ImGui::InputTextMultiline("##TextEditor", &fileContent,
 				ImVec2(-FLT_MIN, -20), // 20 is the buffer for the button height
@@ -190,6 +210,78 @@ void Editor::GameEditor::DrawAssetView()
 				std::ostringstream oss;
 				oss << "notepad " << selectedFilePath.string();
 				std::system(oss.str().c_str());
+			}
+		}
+		else if (selectedFilePath.extension() == ".png") // Handle PNG files
+		{
+			ImGui::Text("Image Preview:");
+
+			if (gameEngine_.GetAssetManager().HasTexture(fileName))
+			{
+				GLuint textureHandle = gameEngine_.GetAssetManager().GetTexture(fileName);
+				if (textureHandle > 0)
+				{
+					ImVec2 imageSize = ImVec2(200, 200);
+					ImVec2 uv0 = ImVec2(0.0f, 1.0f);
+					ImVec2 uv1 = ImVec2(1.0f, 0.0f);
+					ImGui::Image((ImTextureID)(intptr_t)textureHandle, imageSize, uv0, uv1);
+				}
+				else
+				{
+					ImGui::Text("Failed to load image.");
+				}
+			}
+			else
+			{
+				ImGui::Text("Failed to load image.");
+			}
+		}
+		else if (selectedFilePath.extension() == ".mp3")
+		{
+			ImGui::Text("Audio Preview:");
+
+			if (gameEngine_.GetAssetManager().HasSound(fileName))
+			{
+				if (ImGui::Button("Play"))
+				{
+					gameEngine_.GetAudioManager().PlayAudioOneShot(gameEngine_.GetAssetManager().GetSound(fileName));
+				}
+			}
+			else if (gameEngine_.GetAssetManager().HasMusic(fileName))
+			{
+				static Engine::FMODChannelPtr channelPtr;
+				unsigned int duration = 0;
+				unsigned int currentTime = 0;
+
+				if (ImGui::Button("Play"))
+				{
+					if (channelPtr != nullptr) channelPtr->stop();
+					channelPtr = gameEngine_.GetAudioManager().CreateAudioChannel(gameEngine_.GetAssetManager().GetMusic(fileName));
+				}
+
+				ImGui::SameLine();
+				if (ImGui::Button("Stop"))
+				{
+					if (channelPtr != nullptr) channelPtr->stop();
+					channelPtr = nullptr;
+				}
+
+				if (channelPtr != nullptr)
+				{
+					FMOD::Sound* sound;
+					channelPtr->getCurrentSound(&sound);
+					sound->getLength(&duration, FMOD_TIMEUNIT_MS);
+					channelPtr->getPosition(&currentTime, FMOD_TIMEUNIT_MS);
+					float progress = (duration > 0) ? (static_cast<float>(currentTime) / duration) : 0.0f;
+
+					ImGui::Text("Duration: %.2f s", duration / 1000.0f);
+					ImGui::Text("Current Time: %.2f s", currentTime / 1000.0f);
+					ImGui::ProgressBar(progress, ImVec2(0.0f, 0.0f));
+				}
+			}
+			else
+			{
+				ImGui::Text("Failed to load audio.");
 			}
 		}
 		else
@@ -237,10 +329,10 @@ void Editor::GameEditor::DrawSceneHierachy()
 			});
 	}
 
-	if (ImGui::Button("Hot Load Stress Test Level"))
-	{
-		gameEngine_.GetSceneManager().LoadStressTestLevel();
-	}
+	//if (ImGui::Button("Hot Load Stress Test Level"))
+	//{
+	//	gameEngine_.GetSceneManager().LoadStressTestLevel();
+	//}
 
 	ImGui::Separator();
 
@@ -354,12 +446,7 @@ void Editor::GameEditor::DrawPrefabList()
 				gameEngine_.GetGameObjectManager().RegisterPrefab(defaultName, id);
 				gameEngine_.GetSerialiseManager().SavePrefab(id);
 			}
-
-			if (ImGui::MenuItem("Refresh Prefabs"))
-			{
-				gameEngine_.GetSerialiseManager().RefreshAllPrefabs();
-			}
-
+		
 			ImGui::EndMenu();
 		}
 	}
@@ -744,11 +831,11 @@ void Editor::GameEditor::DrawInspector()
 					// Get texture names from asset manager
 					static std::vector<char const*> textureList;
 					static size_t textureCount = 0;
-					if (textureCount != gameEngine_.GetAssetManager().GetTextureImageMap().size())
+					if (textureCount != gameEngine_.GetAssetManager().GetAllTextures().size())
 					{
 						textureCount = 0;
 						textureList.clear();
-						for (auto& pair : gameEngine_.GetAssetManager().GetTextureImageMap())
+						for (auto& pair : gameEngine_.GetAssetManager().GetAllTextures())
 						{
 							textureList.push_back(pair.first.c_str());
 							++textureCount;

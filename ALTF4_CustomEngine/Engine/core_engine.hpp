@@ -125,6 +125,9 @@ namespace Engine
 			// Parameterised constructor for game engine
 			GameEngine(size_t maxObjects = 1024, DebugMode debugMode = DebugMode::Disabled);
 
+			// Destructor to automatically call Terminate() when Game Engine goes out of scope
+			~GameEngine();
+
 			// Initialise managers and systems
 			void Initialise();
 			
@@ -135,6 +138,7 @@ namespace Engine
 			void DebugDraw();
 
 			// Terminate managers and systems
+			// Handled by destructor and does not need to be manually called
 			void Terminate();
 
 			// Getter for EventManager

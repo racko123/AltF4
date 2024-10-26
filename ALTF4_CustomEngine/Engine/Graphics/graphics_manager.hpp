@@ -21,11 +21,11 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Asset Manager reference
-#include "../Assets/asset_manager.hpp"
-
 // Helper class for rendering
 #include "renderer.hpp"
+
+// Reference to GLFW Application
+#include "../../Window/Application/glfw_application.hpp"
 
 //===================//
 //  DECLARATION
@@ -40,17 +40,20 @@ namespace Engine
 		//===================//
 		// Interface
 		//===================//
-		// Parameterized constructor that takes in the asset manager for the texture
-		GraphicsManager(AssetManager& assetManager);
+		// Default constructor
+		GraphicsManager();
 
 		// Initialise the shader program and store it in shaderProgramContainer
 		void InitialiseShaderProgram();
 
 		// Initialise all texture and color model
-		void InitialiseModel();
+		// void InitialiseModel();
 
 		// Helper function to initialise texture model
-		void InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID);
+		void InitialiseTextureModel(std::string textureName, GLuint textureID);
+
+		// Helper function to initialise texture model
+		// void InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID);
 
 		// Helper function to initialise color model
 		void InitialiseColorModel();
@@ -117,9 +120,6 @@ namespace Engine
 		static std::unordered_map <std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
 		static std::vector<std::string> renderOrder;
 		static std::vector<glm::mat3> instanceTransformMatrix;
-		
-		// Reference to asset manager for the assets
-		AssetManager& assetManager_;
 	};
 }
 

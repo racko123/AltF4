@@ -172,7 +172,8 @@ int main()
 		imguiHelper.Terminate();
 
 		// Terminate game engine
-		gameEngine.Terminate();
+		// Handled by destructor for proper cleanup after an exception
+		// gameEngine.Terminate();
 
 		// Clean resources
 		Window::Console::Log("Clearing resources...");

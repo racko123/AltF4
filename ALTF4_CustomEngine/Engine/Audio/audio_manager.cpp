@@ -26,46 +26,29 @@
 
 namespace Engine
 {
-    void AudioManager::LoadAudioFile(std::string const& fileName, AudioType type)
+    AudioManager::AudioManager(int maxChannels) : system(nullptr, FMODSystemDeleter())
     {
-        // Load sound
-        FMOD::Sound* audioFile;
-        
-        //determine the mode of the audio to be played based on the audio type
-        FMOD_MODE mode;
-        if (type == AudioType::BGM)     //if the audio type is a BGM,
-        {
-            mode = FMOD_LOOP_NORMAL;    //set the mode to loop
-        }
-        else                            //otherwise,
-        {
-            mode = FMOD_DEFAULT;        //set the mode to default, which is FMOD_LOOP_OFF
-        }
+        FMOD::System* newSystem = nullptr;
 
-        //loads a sound from a file and prepares it for playback
-            //first param contains a path to the audio file
-            //second param is the FMOD mode
-            //third param is advanced sound settings
-            //fourth param is where the newly created sound object will be stored in
-        FMOD_RESULT result = system->createSound(fileName.c_str(), mode, nullptr, &audioFile);
+        //create FMOD system
+        FMOD_RESULT result = FMOD::System_Create(&newSystem);
         CheckFMODResult(result);
 
-        audioMap[fileName] = audioFile; //store the audioFile into the soundMap
+        //initialize FMOD system
+        result = newSystem->init(maxChannels, FMOD_INIT_NORMAL, nullptr);
+        CheckFMODResult(result);
+
+        //move newSystem to system
+        system.reset(newSystem);
     }
 
-
-    void AudioManager::PlayAudioFile(std::string const& fileName, float volume)
+    void AudioManager::PlayAudioOneShot(FMOD::Sound const& sound, float volume)
     {
-        auto audioFinder = audioMap.find(fileName);
-        if (audioFinder == audioMap.end())                                      //if cannot find the audio,
-        {
-            throw("Audio file cannot be found in the audio map: " + fileName);  //throw error message
-        }
         FMOD::Channel* channel = nullptr;
 
         //plays a sound
         //(Sound *sound, ChannelGroup *channelgroup, bool paused, Channel **channel);
-        FMOD_RESULT result = system->playSound(audioFinder->second, nullptr, false, &channel);
+        FMOD_RESULT result = system->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
         //set volume later
         CheckFMODResult(result);    //check if the audio was played successfully
         if (channel != nullptr)         //if something is playing,
@@ -79,8 +62,21 @@ namespace Engine
                 channel->setVolume(1.f);
             }
         }
+
+        // channel is discarded
+        // the audio will be played until the end and cannot be modified
     }   
 
+    FMODChannelPtr AudioManager::CreateAudioChannel(FMOD::Sound const& sound)
+    {
+        FMOD::Channel* channel = nullptr;
+        //plays a sound
+        //(Sound *sound, ChannelGroup *channelgroup, bool paused, Channel **channel);
+        FMOD_RESULT result = system->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
+        CheckFMODResult(result);    //check if the audio was played successfully
+        //return the channel for this audio channel, can be used to modify
+        return FMODChannelPtr(channel, FMODChannelDeleter());
+    }
 
     void AudioManager::CheckFMODResult(FMOD_RESULT result)
     {
@@ -89,28 +85,6 @@ namespace Engine
             std::ostringstream oss;
             oss << "FMOD Error: " << FMOD_ErrorString(result);  //print error string to the output stream
             THROW_ERROR(oss.str());                             //and throw error
-        }
-    }
-
-
-    void AudioManager::Initialise(int maxChannels)
-	{
-        //create the FMOD system
-        FMOD_RESULT result = FMOD::System_Create(&system);
-        CheckFMODResult(result);    //check if the system was created successfully
-
-        //initialize FMOD system
-        result = system->init(maxChannels, FMOD_INIT_NORMAL, nullptr);
-        CheckFMODResult(result);    //check if the system was initialised successfully
-	}
-
-
-    void AudioManager::Terminate()
-    {
-        if (system != nullptr)  //check if the system pointer is valid before cleaning up
-        {
-            system->close();    //close the FMOD system
-            system->release();  //release resources for FMOD system
         }
     }
 
