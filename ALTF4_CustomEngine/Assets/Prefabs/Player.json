@@ -32,7 +32,7 @@
         "ShaderReference": "texture"
     },
     "CollisionComponent": {
-        "CollisionType": 2
+        "CollisionType": 1
     },
     "LogicComponent": {
         "Behaviour": "Player"

@@ -42,6 +42,7 @@ namespace Engine
 		std::string name{};
 
 		// Prefab properties
+		bool isAPrefab{ false };
 		bool isPrefabRenamed{ false };
 		std::string oldName{};
 
@@ -60,6 +61,7 @@ namespace Engine
 			active = false;
 			name = "";
 
+			isAPrefab = false;
 			isPrefabRenamed = false;
 			oldName = "";
 
@@ -210,8 +212,15 @@ T& Engine::GameObjectManager::AddComponent(GameObject gameObject)
 
 	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
 	pool.CreateObjectAtIndex(gameObject);
-	eventManager_.Trigger<EventType::OnAddComponent>(
-		std::make_pair(componentManager_.GetComponentName(std::type_index(typeid(T))), gameObject));
+	if (GetObjectData(gameObject).isAPrefab == true)
+	{
+		pool.MarkObject(gameObject);
+	}
+	else
+	{
+		eventManager_.Trigger<EventType::OnAddComponent>(
+			std::make_pair(componentManager_.GetComponentName(std::type_index(typeid(T))), gameObject));
+	}
 	return pool.GetObjectReference(gameObject);
 }
 
@@ -220,8 +229,11 @@ void Engine::GameObjectManager::RemoveComponent(GameObject gameObject)
 {
 	static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component");
 	ObjectPool<T>& pool = componentManager_.GetComponentPool<T>();
-	eventManager_.Trigger<EventType::OnRemoveComponent>(
-		std::make_pair(componentManager_.GetComponentName(std::type_index(typeid(T))), gameObject));
+	if (GetObjectData(gameObject).isAPrefab == false)
+	{
+		eventManager_.Trigger<EventType::OnRemoveComponent>(
+			std::make_pair(componentManager_.GetComponentName(std::type_index(typeid(T))), gameObject));
+	}
 	pool.DestroyObject(gameObject);
 }
 

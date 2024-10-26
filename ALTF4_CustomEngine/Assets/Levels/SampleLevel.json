@@ -2,6 +2,33 @@
     "GameObjects": [
         {
             "Name": "Background",
+            "Prefab": "Background"
+        },
+        {
+            "Name": "Player",
+            "Prefab": "Player",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    926.37353515625,
+                    385.7144775390625
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    90.0,
+                    90.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "Name": "TopCollider",
+            "Prefab": "Collider",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -11,31 +38,41 @@
                 "Parent": 0,
                 "Position": [
                     800.0,
-                    450.0
+                    0.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     1600.0,
+                    50.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "Name": "BottomCollider",
+            "Prefab": "Collider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
                     900.0
                 ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    50.0
+                ],
                 "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Background",
-                "ShaderReference": "texture"
             }
         },
         {
             "Name": "Slime",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.75,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
+            "Prefab": "Slime",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -44,8 +81,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    305.1162109375,
-                    407.67437744140625
+                    324.17559814453125,
+                    434.06573486328125
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -53,29 +90,11 @@
                     75.0
                 ],
                 "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Slime",
-                "ShaderReference": "texture"
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "Enemy"
             }
         },
         {
             "Name": "Slime",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.75,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
+            "Prefab": "Slime",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -84,8 +103,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    752.0923461914063,
-                    449.0696716308594
+                    1091.2093505859375,
+                    627.471923828125
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -93,29 +112,11 @@
                     75.0
                 ],
                 "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Slime",
-                "ShaderReference": "texture"
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "LuaTest"
             }
         },
         {
-            "Name": "Player",
-            "PhysicsComponent": {
-                "FrictionFactor": 1.0,
-                "IsUsingExternalForces": false,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
+            "Name": "LeftCollider",
+            "Prefab": "Collider",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -124,29 +125,20 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1212.55712890625,
-                    555.3493041992188
+                    0.0,
+                    450.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    90.0,
-                    90.0
+                    50.0,
+                    850.0
                 ],
                 "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Player",
-                "ShaderReference": "texture"
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "Player"
             }
         },
         {
-            "Name": "DefaultPrefab_Instance",
+            "Name": "RightCollider",
+            "Prefab": "Collider",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -155,18 +147,37 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    854.5455322265625,
-                    481.8185119628906
+                    1600.0,
+                    450.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    90.0,
-                    90.0
+                    50.0,
+                    849.9998779296875
                 ],
                 "Tag": 0
-            },
-            "LogicComponent": {
-                "Behaviour": "Enemy"
+            }
+        },
+        {
+            "Name": "Wraith",
+            "Prefab": "Wraith",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    639.5609130859375,
+                    104.39561462402344
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    50.0,
+                    50.0
+                ],
+                "Tag": 0
             }
         }
     ]

@@ -70,6 +70,7 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 			GameObject gameObject = CreateGameObject();
 			GameObjectData& data = gameObjectPool_[gameObject];
 			data.name = name + "_Instance";
+			data.isAPrefab = false;
 			data.isPrefabInstance = true;
 			data.prefabName = name;
 			data.lockPhysics = data.lockTransform = data.lockTexture = 
@@ -86,7 +87,7 @@ Engine::GameObject Engine::GameObjectManager::CreateClone(GameObject source)
 {
 	GameObject gameObject = CreateGameObject();
 	gameObjectPool_[gameObject] = gameObjectPool_[source];
-	gameObjectPool_[gameObject].name += "_Instance";
+	gameObjectPool_[gameObject].name += "_Clone";
 	componentManager_.CopyAllComponentsAtIndex(gameObject, source);
 	return gameObject;
 }
@@ -112,6 +113,7 @@ void Engine::GameObjectManager::RegisterPrefab(std::string const& name, GameObje
 		}
 	}
 
+	gameObjectPool_[gameObject].isAPrefab = true;
 	gameObjectPool_[gameObject].name = name;
 	prefabList_.push_back(std::make_pair(name, gameObject));
 }

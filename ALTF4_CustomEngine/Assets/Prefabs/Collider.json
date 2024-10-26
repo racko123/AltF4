@@ -1,5 +1,5 @@
 {
-    "Name": "TestPrefab",
+    "Name": "Collider",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -13,9 +13,12 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            0.0,
-            0.0
+            100.0,
+            100.0
         ],
         "Tag": 0
+    },
+    "CollisionComponent": {
+        "CollisionType": 1
     }
 }

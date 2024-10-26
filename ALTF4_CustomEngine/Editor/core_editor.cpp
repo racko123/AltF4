@@ -417,6 +417,12 @@ void Editor::GameEditor::DrawSceneHierachy()
 
 	if (ImGui::BeginPopup("Object Item Menu"))
 	{
+		if (ImGui::MenuItem("Clone"))
+		{
+			gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
+			ImGui::CloseCurrentPopup();
+		}
+
 		if (ImGui::MenuItem("Delete"))
 		{
 			gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);
@@ -579,37 +585,37 @@ void Editor::GameEditor::DrawInspector()
 						if (data.prefabName != prefabData.name) continue;
 					}
 					
-					if (data.lockTransform)
+					if (data.lockTransform && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TransformComponent>
 							(index, selectedIdentifier_);
 					}
-
-					if (data.lockPhysics)
+					
+					if (data.lockPhysics && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::PhysicsComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::PhysicsComponent>
 							(index, selectedIdentifier_);
 					}
-
-					if (data.lockTexture)
+					
+					if (data.lockTexture && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TextureComponent>
 							(index, selectedIdentifier_);
 					}
-
-					if (data.lockColor)
+					
+					if (data.lockColor && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ColorComponent>
 							(index, selectedIdentifier_);
 					}
-
-					if (data.lockCollision)
+					
+					if (data.lockCollision && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CollisionComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CollisionComponent>
 							(index, selectedIdentifier_);
 					}
-
-					if (data.lockLogic)
+					
+					if (data.lockLogic && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LogicComponent>
 							(index, selectedIdentifier_);
@@ -1161,7 +1167,7 @@ void Editor::GameEditor::DrawInspector()
 void Editor::GameEditor::DrawSceneView()
 {
 	// Start of GUI
-	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_Default | 
+	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_MenuBar | 
 		ImGuiWindowFlags_AlwaysHorizontalScrollbar |
 		ImGuiWindowFlags_AlwaysVerticalScrollbar);
 
@@ -1259,7 +1265,7 @@ void Editor::GameEditor::DrawSceneView()
 		// Game Coords -> Normalised Coords -> Scene View Coords
 		Engine::TransformComponent& transformComponent = 
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(selectedIdentifier_);
-
+	
 		ImVec2 normalisedPosition = ImVec2(transformComponent.position.x / Window::GLFWApplication::windowWidth, 
 			transformComponent.position.y / Window::GLFWApplication::windowHeight);
 		ImVec2 scenePosition = ImVec2(
@@ -1371,11 +1377,14 @@ void Editor::GameEditor::DrawSceneView()
 	for (size_t x = activeGameObjects.size(); x > 0; --x)
 	{
 		size_t gameObject = activeGameObjects[x - 1];
-		if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(gameObject) == false) 
+		if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(gameObject) == false)
 			continue;
 
 		Engine::TransformComponent& transformComponent =
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(gameObject);
+
+		// scale cannot be 0
+		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0) continue;
 
 		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x / Window::GLFWApplication::windowWidth,
 			transformComponent.scale.y / Window::GLFWApplication::windowHeight);

@@ -180,8 +180,12 @@ size_t ObjectPool<T>::CreateObject()
         if (poolObjectStatus_[x] == FALSE)
         {
             poolObjects_[x] = T();
-            poolObjectStatus_[x] = TRUE;
-            activePoolIndexes_.push_back(x);
+            poolObjectStatus_[x] = TRUE;          
+            auto it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), x);
+            if (it == activePoolIndexes_.end())
+            {
+                activePoolIndexes_.push_back(x);
+            }
             return x;
         }
     }
@@ -279,7 +283,11 @@ void ObjectPool<T>::CopyObject(size_t destination, size_t source)
 
     if (poolObjectStatus_[destination] == TRUE)
     {
-        activePoolIndexes_.push_back(destination);
+        auto it = std::find(activePoolIndexes_.begin(), activePoolIndexes_.end(), destination);
+        if (it == activePoolIndexes_.end())
+        {
+            activePoolIndexes_.push_back(destination);
+        }
     }
 }
 

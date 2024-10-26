@@ -1,0 +1,40 @@
+{
+    "Name": "Wraith",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.9900000095367432,
+        "IsUsingExternalForces": true,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            400.0,
+            300.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            50.0,
+            50.0
+        ],
+        "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "Wraith",
+        "ShaderReference": "texture"
+    },
+    "CollisionComponent": {
+        "CollisionType": 1
+    },
+    "LogicComponent": {
+        "Behaviour": "LuaTest"
+    }
+}
