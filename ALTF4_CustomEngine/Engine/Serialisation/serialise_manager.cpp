@@ -40,11 +40,14 @@ namespace Engine
 		}
 		file << jsonFile.dump(4);
 		file.close();
+		Window::Console::Log("Saved Prefab: " + objectName);
 	}
 
 	void SerialiseManager::LoadPrefab(size_t prefab, nlohmann::ordered_json& jsonFile)
 	{
-		std::string gameObjectName = jsonFile["Name"];
+		std::string prefabName = jsonFile["Name"];
+
+		Window::Console::Log("Load Prefab: " + prefabName);
 
 		if (jsonFile.contains("PhysicsComponent"))
 		{
@@ -106,9 +109,9 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(prefab), jsonFile["LogicComponent"]);
 		}
 
-		if (manager.IsPrefabRegistered(gameObjectName) == false)
+		if (manager.IsPrefabRegistered(prefabName) == false)
 		{
-			manager.RegisterPrefab(gameObjectName, prefab);
+			manager.RegisterPrefab(prefabName, prefab);
 		}
 	}
 
@@ -144,7 +147,7 @@ namespace Engine
 		{
 			if (std::filesystem::remove(fileName))
 			{
-				Window::Console::Log("Deleted prefab: " + prefabName);
+				Window::Console::Log("Deleted Prefab: " + prefabName);
 			}
 			else
 			{
@@ -318,35 +321,37 @@ namespace Engine
 		}
 	}
 
-	void SerialiseManager::RefreshAllPrefabs()
+	void SerialiseManager::ReloadAllPrefabs()
 	{
-		for (const auto& entry : std::filesystem::directory_iterator(prefabFilePath))
-		{
-			if (entry.path().extension() == ".json")
-			{
-				std::ifstream file(entry.path());
-
-				if (!file.is_open())
-				{
-					THROW_ERROR("Unable to open Intput File");
-				}
-
-				nlohmann::ordered_json jsonFile;
-				file >> jsonFile;
-				file.close();
-
-				bool prefabExist = false;
-				for (auto& prefab : manager.GetPrefabList())
-				{
-					if (prefab.first == jsonFile["name"])
-					{
-						LoadPrefab(prefab.second, jsonFile);
-						prefabExist = true;
-						break;
-					}
-				}
-			}
-		}
+		manager.ResetPrefabs();
+		LoadAllPrefabs();
+		//for (const auto& entry : std::filesystem::directory_iterator(prefabFilePath))
+		//{
+		//	if (entry.path().extension() == ".json")
+		//	{
+		//		std::ifstream file(entry.path());
+		//
+		//		if (!file.is_open())
+		//		{
+		//			THROW_ERROR("Unable to open Intput File");
+		//		}
+		//
+		//		nlohmann::ordered_json jsonFile;
+		//		file >> jsonFile;
+		//		file.close();
+		//
+		//		bool prefabExist = false;
+		//		for (auto& prefab : manager.GetPrefabList())
+		//		{
+		//			if (prefab.first == jsonFile["name"])
+		//			{	
+		//				LoadPrefab(prefab.second, jsonFile);
+		//				prefabExist = true;
+		//				break;
+		//			}
+		//		}
+		//	}
+		//}
 	}
 
 	void SerialiseManager::GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile)

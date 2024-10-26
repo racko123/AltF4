@@ -709,3 +709,75 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_man
 Function: Engine::AssetManager::GetSound
 Line: 151
 ====================================
+====================================
+Error Report: 2024-10-26 19:02:51
+
+[2024-10-26 19:02:49] Console Initialised
+[2024-10-26 19:02:49] Using window settings from Assets/config.json
+[2024-10-26 19:02:50] Loaded Lua Script: LuaTest
+[2024-10-26 19:02:50] Loaded Lua Script: MyBehaviour
+[2024-10-26 19:02:50] Loaded Texture File: Background
+[2024-10-26 19:02:50] Loaded Texture File: Player
+[2024-10-26 19:02:50] Loaded Texture File: Slime
+[2024-10-26 19:02:50] Loaded Texture File: Wraith
+[2024-10-26 19:02:51] Loaded Music File: Megalovania
+[2024-10-26 19:02:51] Loaded Sound File: Roblox_Oof
+[2024-10-26 19:02:51] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 19:02:51] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 19:02:51] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 19:02:51] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 19:02:51] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 19:02:51] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 19:02:51] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 19:02:51] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 19:02:51] System: TransformSystem
+[2024-10-26 19:02:51] System: PhysicsSystem
+[2024-10-26 19:02:51] System: CollisionSystem
+[2024-10-26 19:02:51] System: LogicSystem
+[2024-10-26 19:02:51] System: TimerSystem
+[2024-10-26 19:02:51] System: AnimationSystem
+[2024-10-26 19:02:51] System: GraphicsSystem
+[2024-10-26 19:02:51] Loaded Level: SampleLevel
+[2024-10-26 19:02:51] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-26 19:03:47
+
+[2024-10-26 19:03:45] Console Initialised
+[2024-10-26 19:03:45] Using window settings from Assets/config.json
+[2024-10-26 19:03:45] Loaded Lua Script: LuaTest
+[2024-10-26 19:03:45] Loaded Lua Script: MyBehaviour
+[2024-10-26 19:03:45] Loaded Texture File: Background
+[2024-10-26 19:03:45] Loaded Texture File: Player
+[2024-10-26 19:03:45] Loaded Texture File: Slime
+[2024-10-26 19:03:45] Loaded Texture File: Wraith
+[2024-10-26 19:03:47] Loaded Music File: Megalovania
+[2024-10-26 19:03:47] Loaded Sound File: Roblox_Oof
+[2024-10-26 19:03:47] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 19:03:47] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 19:03:47] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 19:03:47] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 19:03:47] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 19:03:47] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 19:03:47] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 19:03:47] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 19:03:47] System: TransformSystem
+[2024-10-26 19:03:47] System: PhysicsSystem
+[2024-10-26 19:03:47] System: CollisionSystem
+[2024-10-26 19:03:47] System: LogicSystem
+[2024-10-26 19:03:47] System: TimerSystem
+[2024-10-26 19:03:47] System: AnimationSystem
+[2024-10-26 19:03:47] System: GraphicsSystem
+[2024-10-26 19:03:47] Loaded Level: SampleLevel
+[2024-10-26 19:03:47] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::GetObjectReference
+Line: 203
+====================================

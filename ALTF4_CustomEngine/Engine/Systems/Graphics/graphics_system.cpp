@@ -75,6 +75,7 @@ namespace Engine
 			}
 
 			std::string layerName;
+			if (texturePool.IsObjectActive(index) || colorPool.IsObjectActive(index))
 			Engine::GraphicsManager::renderLayer["debug"].emplace_back(std::make_pair("debug", index));
 			if (texturePool.IsObjectActive(index))
 			{

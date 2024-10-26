@@ -78,8 +78,6 @@ int main()
 		gameEngine.GetSceneManager().SetScene(configFile.scene);
 		gameEngine.GetSerialiseManager().LoadAllPrefabs();
 		gameEngine.GetSceneManager().LoadScene();
-		Window::Console::Log("Loaded Level: " + configFile.scene);
-
 		gameEngine.GetSceneManager().SetGameState(mode == Window::LaunchMode::Standalone ? 
 			Engine::GameState::Ready : Engine::GameState::Stopped, false);
 

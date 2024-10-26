@@ -122,12 +122,20 @@ void Editor::GameEditor::DrawAssetView()
 			if (ImGui::MenuItem("Reload Textures"))
 			{
 				gameEngine_.GetAssetManager().LoadTextureFiles();
-				// gameEngine_.GetGraphicsManager().InitialiseTextureModel();
+
+				for (auto [textureName, textureId] : gameEngine_.GetAssetManager().GetAllTextures())
+				{
+					auto it = Engine::GraphicsManager::models_.find(textureName);
+					if (it == Engine::GraphicsManager::models_.end())
+					{
+						gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureId);
+					}
+				}
 			}
 
 			if (ImGui::MenuItem("Reload Prefabs"))
 			{
-				gameEngine_.GetSerialiseManager().RefreshAllPrefabs();
+				gameEngine_.GetSerialiseManager().ReloadAllPrefabs();
 			}
 
 			ImGui::EndMenu();
@@ -181,7 +189,7 @@ void Editor::GameEditor::DrawAssetView()
 			selectedFilePath.extension() == ".frag")
 		{
 			ImGui::InputTextMultiline("##TextEditor", &fileContent,
-				ImVec2(-FLT_MIN, -20), // 20 is the buffer for the button height
+				ImVec2(-FLT_MIN, -45), // 45 is the buffer for the button height
 				ImGuiInputTextFlags_AllowTabInput);
 
 			if (ImGui::Button("Save Changes"))
@@ -234,7 +242,7 @@ void Editor::GameEditor::DrawAssetView()
 			else
 			{
 				ImGui::Text("Failed to load image.");
-			}
+			}			
 		}
 		else if (selectedFilePath.extension() == ".mp3")
 		{
@@ -252,12 +260,27 @@ void Editor::GameEditor::DrawAssetView()
 				static Engine::FMODChannelPtr channelPtr;
 				unsigned int duration = 0;
 				unsigned int currentTime = 0;
-
+			
 				if (ImGui::Button("Play"))
 				{
 					if (channelPtr != nullptr) channelPtr->stop();
 					channelPtr = gameEngine_.GetAudioManager().CreateAudioChannel(gameEngine_.GetAssetManager().GetMusic(fileName));
 				}
+
+				bool paused = false;
+				if (channelPtr)
+				{
+					channelPtr->getPaused(&paused);
+					ImGui::SameLine();
+					if (paused == true && ImGui::Button("Resume"))
+					{
+						channelPtr->setPaused(false);
+					}
+					else if (paused == false && ImGui::Button("Pause"))
+					{
+						channelPtr->setPaused(true);
+					}
+				}	
 
 				ImGui::SameLine();
 				if (ImGui::Button("Stop"))
@@ -287,6 +310,13 @@ void Editor::GameEditor::DrawAssetView()
 		else
 		{
 			ImGui::Text("No preview available for this file type.");
+		}
+		
+		if (ImGui::Button("Open File Location"))
+		{
+			std::ostringstream oss;
+			oss << "explorer /select,\"" << selectedFilePath.string() << "\"";
+			std::system(oss.str().c_str());
 		}
 	}
 	else
@@ -325,14 +355,8 @@ void Editor::GameEditor::DrawSceneHierachy()
 			{
 				gameEngine_.GetSceneManager().SetScene(fileName);
 				gameEngine_.GetSceneManager().LoadScene();
-				Window::Console::Log("Loaded Level: " + fileName);
 			});
 	}
-
-	//if (ImGui::Button("Hot Load Stress Test Level"))
-	//{
-	//	gameEngine_.GetSceneManager().LoadStressTestLevel();
-	//}
 
 	ImGui::Separator();
 
@@ -368,7 +392,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 	for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 	{
 		std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-		std::string displayName = objectName + "##(ID: " + std::to_string(identifier) + ")";
+		std::string displayName = objectName + " (ID: " + std::to_string(identifier) + ")";
 
 		if (ImGui::Selectable(displayName.c_str(), selectedIdentifier_ == identifier))
 		{
@@ -473,7 +497,7 @@ void Editor::GameEditor::DrawPrefabList()
 void Editor::GameEditor::DrawInspector()
 {
 	// Start of GUI
-	ImGui::Begin("Inspector", NULL, CustomWindowFlags_Default);
+	ImGui::Begin("Inspector", NULL, CustomWindowFlags_MenuBar);
 
 	// Game Object Details
 	bool validObjectFlag = false;
@@ -513,15 +537,48 @@ void Editor::GameEditor::DrawInspector()
 
 		if (isObjectPrefab == true)
 		{
-			if (ImGui::Button("Save Prefab"))
-			{
-				gameEngine_.GetSerialiseManager().SavePrefab(selectedIdentifier_);
-				std::string const& prefabName = gameEngine_.GetGameObjectManager().GetObjectName(selectedIdentifier_);
+			Engine::GameObjectData& prefabData = gameEngine_.GetGameObjectManager().GetObjectData(selectedIdentifier_);
 
+			if (prefabData.isPrefabRenamed == true)
+			{
+				ImGui::Text("Warning: This Prefab has been Renamed");
+				ImGui::Text("Prefabs should NOT be renamed if instances of it are already made.");
+				ImGui::Text("Renaming will break instances of this Prefab from other scenes.");
+
+				if (ImGui::Button("Undo Prefab Rename"))
+				{
+					prefabData.isPrefabRenamed = false;
+					prefabData.name = prefabData.oldName;
+				}
+			}
+
+			if (ImGui::Button("Save Prefab"))
+			{								
+				// delete the old prefab file if the new name is saved
+				if (prefabData.isPrefabRenamed == true)
+				{
+					Window::Console::Log("Renaming Prefab: " + prefabData.oldName + " to " + prefabData.name);
+					gameEngine_.GetSerialiseManager().DeletePrefabFile(prefabData.oldName);
+				}
+
+				// save the prefab
+				gameEngine_.GetSerialiseManager().SavePrefab(selectedIdentifier_);
+
+				// update all objects that uses this prefab
 				for (size_t index : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 				{
 					Engine::GameObjectData& data = gameEngine_.GetGameObjectManager().GetObjectData(index);
-					if (data.prefabName != prefabName) continue;
+
+					if (prefabData.isPrefabRenamed == true)
+					{
+						if (data.prefabName != prefabData.oldName) continue;
+						data.prefabName = prefabData.name;
+					}
+					else
+					{
+						if (data.prefabName != prefabData.name) continue;
+					}
+					
 					if (data.lockTransform)
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TransformComponent>
@@ -558,6 +615,8 @@ void Editor::GameEditor::DrawInspector()
 							(index, selectedIdentifier_);
 					}
 				}
+
+				prefabData.isPrefabRenamed = false;
 			}
 
 			if (ImGui::Button("Reset Prefab"))
@@ -596,7 +655,7 @@ void Editor::GameEditor::DrawInspector()
 				}
 				else
 				{
-					ImGui::Text("Warning: Associated Prefab is Unregistered or Deleted");
+					ImGui::Text("Warning: Associated Prefab has been Deleted or Renamed");
 					ImGui::Text("Saving without resolving warnings will discard Prefab properties");
 				}
 			}
@@ -1102,7 +1161,9 @@ void Editor::GameEditor::DrawInspector()
 void Editor::GameEditor::DrawSceneView()
 {
 	// Start of GUI
-	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_MenuBar);
+	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_Default | 
+		ImGuiWindowFlags_AlwaysHorizontalScrollbar |
+		ImGuiWindowFlags_AlwaysVerticalScrollbar);
 
 	// Menu Bar Controls for Game View
 	if (ImGui::BeginMenuBar())
@@ -1168,9 +1229,180 @@ void Editor::GameEditor::DrawSceneView()
 	}
 	ImVec2 windowSize(newWidth, newHeight);
 
+	// Position of image from the top left
+	ImVec2 imagePosition = ImGui::GetCursorScreenPos();
+
 	// Render Scene View
 	ImGui::Image(reinterpret_cast<ImTextureID>(static_cast<uintptr_t>(gameViewBuffer_.GetTexture())),
 		ImVec2(windowSize.x, windowSize.y), ImVec2(0, 1), ImVec2(1, 0));
+
+	// Position Gizmo
+	bool validObjectFlag = false;
+
+	// Check if object selected is active and valid
+	for (size_t gameObject : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
+	{
+		if (gameObject == selectedIdentifier_ &&
+			gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(gameObject))
+		{
+			validObjectFlag = true;
+			break;
+		}
+	}
+
+	if (validObjectFlag == true)
+	{
+		// Using draw list to draw gizmo
+		ImDrawList* drawList = ImGui::GetWindowDrawList();
+		
+		// Calculate position of object in the scene view
+		// Game Coords -> Normalised Coords -> Scene View Coords
+		Engine::TransformComponent& transformComponent = 
+			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(selectedIdentifier_);
+
+		ImVec2 normalisedPosition = ImVec2(transformComponent.position.x / Window::GLFWApplication::windowWidth, 
+			transformComponent.position.y / Window::GLFWApplication::windowHeight);
+		ImVec2 scenePosition = ImVec2(
+			normalisedPosition.x * windowSize.x + imagePosition.x,
+			normalisedPosition.y * windowSize.y + imagePosition.y);
+
+		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y / Window::GLFWApplication::windowHeight);
+		ImVec2 sceneScale = ImVec2(
+			normalisedScale.x * windowSize.x,
+			normalisedScale.y * windowSize.y);
+
+		static bool isDraggingXAxis = false;
+		static bool isDraggingYAxis = false;
+
+		// Arrow params
+		float arrowLength = 50.0f;
+		float arrowThickness = 2.0f;
+		float arrowDragBuffer = 20.0f;
+		float outlineThickness = 2.0f;
+
+		ImU32 outlineColor = IM_COL32(255, 255, 255, 255); // white
+		ImU32 colorXAxis = IM_COL32(255, 0, 0, 255); // red
+		ImU32 colorYAxis = IM_COL32(0, 255, 0, 255); // green
+
+		// Object outline
+		ImVec2 topLeft(scenePosition.x - (sceneScale.x / 2), scenePosition.y - (sceneScale.y / 2));
+		ImVec2 topRight(scenePosition.x + (sceneScale.x / 2), scenePosition.y - (sceneScale.y / 2));
+		ImVec2 bottomLeft(scenePosition.x - (sceneScale.x / 2), scenePosition.y + (sceneScale.y / 2));
+		ImVec2 bottomRight(scenePosition.x + (sceneScale.x / 2), scenePosition.y + (sceneScale.y / 2));
+
+		drawList->AddLine(topLeft, topRight, outlineColor, outlineThickness);
+		drawList->AddLine(topRight, bottomRight, outlineColor, outlineThickness);
+		drawList->AddLine(bottomRight, bottomLeft, outlineColor, outlineThickness);
+		drawList->AddLine(bottomLeft, topLeft, outlineColor, outlineThickness);
+
+		// check if position is modifable
+		if (gameEngine_.GetGameObjectManager().GetObjectData(selectedIdentifier_).lockTransform == false)
+		{
+			// X Axis		
+			ImVec2 arrowEndXAxis = ImVec2(scenePosition.x + arrowLength, scenePosition.y);
+
+			ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f), scenePosition.y - (arrowDragBuffer / 2.0f)));
+			ImGui::InvisibleButton("XAxisPosition", ImVec2(arrowLength + arrowDragBuffer, arrowDragBuffer));
+			if (ImGui::IsItemHovered())
+			{
+				if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+				{
+					isDraggingXAxis = true;
+				}
+			}
+
+			drawList->AddLine(scenePosition, arrowEndXAxis, colorXAxis, arrowThickness);
+			drawList->AddTriangleFilled(
+				ImVec2(arrowEndXAxis.x, arrowEndXAxis.y - 5),
+				ImVec2(arrowEndXAxis.x, arrowEndXAxis.y + 5),
+				ImVec2(arrowEndXAxis.x + 10, arrowEndXAxis.y),
+				colorXAxis
+			);
+
+			// Draw Y-axis arrow
+			ImVec2 arrowEndYAxis = ImVec2(scenePosition.x, scenePosition.y - arrowLength);
+
+			ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f),
+				scenePosition.y - arrowLength - (arrowDragBuffer / 2.0f)));
+			ImGui::InvisibleButton("YAxisPosition", ImVec2(arrowDragBuffer, arrowDragBuffer + arrowLength));
+			if (ImGui::IsItemHovered())
+			{
+				if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+				{
+					isDraggingYAxis = true;
+				}
+			}
+
+			drawList->AddLine(scenePosition, arrowEndYAxis, colorYAxis, arrowThickness);
+			drawList->AddTriangleFilled(
+				ImVec2(arrowEndYAxis.x - 5, arrowEndYAxis.y),
+				ImVec2(arrowEndYAxis.x + 5, arrowEndYAxis.y),
+				ImVec2(arrowEndYAxis.x, arrowEndYAxis.y - 10),
+				colorYAxis
+			);
+
+			if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+			{
+				isDraggingXAxis = isDraggingYAxis = false;
+			}
+
+			if (isDraggingXAxis || isDraggingYAxis)
+			{
+				ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
+				if (isDraggingXAxis)
+				{
+					transformComponent.position.x += mouseDelta.x *
+						(Window::GLFWApplication::windowWidth / windowSize.x);
+				}
+				if (isDraggingYAxis)
+				{
+					transformComponent.position.y += mouseDelta.y *
+						(Window::GLFWApplication::windowHeight / windowSize.y);
+				}
+				ImGui::ResetMouseDragDelta(ImGuiMouseButton_Left);
+			}
+		}
+	}
+
+	// Clickable object to change selected identifier
+	// Doing it in reverse to ensure the buttons are stacked from the front to the back
+	auto const& activeGameObjects = gameEngine_.GetGameObjectManager().GetAllActiveGameObjects();
+	for (size_t x = activeGameObjects.size(); x > 0; --x)
+	{
+		size_t gameObject = activeGameObjects[x - 1];
+		if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(gameObject) == false) 
+			continue;
+
+		Engine::TransformComponent& transformComponent =
+			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(gameObject);
+
+		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y / Window::GLFWApplication::windowHeight);
+		ImVec2 sceneScale = ImVec2(
+			normalisedScale.x * windowSize.x,
+			normalisedScale.y * windowSize.y);
+
+		ImVec2 normalisedPosition = ImVec2(transformComponent.position.x / Window::GLFWApplication::windowWidth,
+			transformComponent.position.y / Window::GLFWApplication::windowHeight);
+		ImVec2 scenePosition = ImVec2(
+			normalisedPosition.x * windowSize.x + imagePosition.x - (sceneScale.x / 2.0f),
+			normalisedPosition.y * windowSize.y + imagePosition.y - (sceneScale.y / 2.0f));
+
+		ImGui::SetCursorScreenPos(scenePosition);
+		std::string buttonName = "ObjectButton##" + std::to_string(gameObject);
+		if (ImGui::InvisibleButton(buttonName.c_str(), sceneScale))
+		{
+			if (selectedIdentifier_ == gameObject)
+			{
+				selectedIdentifier_ = SIZE_MAX;
+			}
+			else
+			{
+				selectedIdentifier_ = gameObject;
+			}
+		}
+	}
 
 	// End of GUI
 	ImGui::End();

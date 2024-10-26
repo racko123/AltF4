@@ -44,8 +44,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    100.0,
-                    100.0
+                    305.1162109375,
+                    407.67437744140625
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -84,8 +84,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    300.0,
-                    200.0
+                    752.0923461914063,
+                    449.0696716308594
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -124,8 +124,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    300.0,
-                    300.0
+                    1212.55712890625,
+                    555.3493041992188
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -143,6 +143,30 @@
             },
             "LogicComponent": {
                 "Behaviour": "Player"
+            }
+        },
+        {
+            "Name": "DefaultPrefab_Instance",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    854.5455322265625,
+                    481.8185119628906
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    90.0,
+                    90.0
+                ],
+                "Tag": 0
+            },
+            "LogicComponent": {
+                "Behaviour": "Enemy"
             }
         }
     ]

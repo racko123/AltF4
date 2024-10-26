@@ -42,6 +42,10 @@ namespace Engine
 		std::string name{};
 
 		// Prefab properties
+		bool isPrefabRenamed{ false };
+		std::string oldName{};
+
+		// Instances properties
 		bool isPrefabInstance{ false };
 		std::string prefabName{};
 		bool lockTransform{ false };
@@ -55,6 +59,9 @@ namespace Engine
 		{
 			active = false;
 			name = "";
+
+			isPrefabRenamed = false;
+			oldName = "";
 
 			isPrefabInstance = false;
 			prefabName = "";
@@ -159,7 +166,13 @@ namespace Engine
 			// Resizes the pool of game objects and components to the specified new size.
 			bool ResizePool(size_t newSize);
 
-			// Resets all game objects.
+			// Resets all game objects. (Excluding Prefabs)
+			void ResetActiveObjects();
+
+			// Reset all prefabs
+			void ResetPrefabs();
+
+			// Resets all game objects. (Including Prefabs)
 			void Reset();
 
 			// Clears all game objects.
