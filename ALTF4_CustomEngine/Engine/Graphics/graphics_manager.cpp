@@ -25,8 +25,8 @@ namespace Engine
 {
 	std::unordered_map<std::string, GraphicsManager::Model> GraphicsManager::models_;
 	std::unordered_map<std::string, Shader> Engine::GraphicsManager::shaderProgramContainer_;
-	std::unordered_map <std::string, std::vector<std::pair<std::string, size_t>>> GraphicsManager::renderLayer;
-	std::vector<std::string> GraphicsManager::renderOrder;
+	std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> GraphicsManager::renderLayer;
+	std::vector<RenderOrder> GraphicsManager::renderOrder;
 	Shader* GraphicsManager::currentShader = nullptr;
 	std::vector<glm::mat3> GraphicsManager::instanceTransformMatrix;
 }
@@ -36,14 +36,14 @@ namespace Engine
 {
 	GraphicsManager::GraphicsManager()
 	{
-		renderOrder = { "background", "middleground", "foreground", "debug", "UI" };
+		renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, DEBUG, UI };
 		renderLayer =
 		{
-			{"background", {}},		// Background layer
-			{"middleground", {}},	// Middle layer
-			{"foreground", {}},		// Foreground layer
-			{"debug", {}},			// Debug layer
-			{"UI", {}}				// UI layer
+			{BACKGROUND, {}},		// Background layer
+			{MIDDLEGROUND, {}},		// Middle layer
+			{FOREGROUND, {}},		// Foreground layer
+			{DEBUG, {}},			// Debug layer
+			{UI, {}}				// UI layer
 		};
 	}
 
@@ -214,6 +214,7 @@ namespace Engine
 	void Engine::GraphicsManager::InitialiseColorModel()
 	{
 		InitialiseColorSquare();
+		InitialiseColorLine();
 		InitialiseColorDot();
 		InitialiseColorCircle();
 	}
@@ -289,8 +290,61 @@ namespace Engine
 		glVertexArrayElementBuffer(model.vaoID_, ebo_hdl);
 		glBindVertexArray(0);
 
-		model.textureUnit_ = 0;
 		models_["square"] = model;
+	}
+
+
+	void Engine::GraphicsManager::InitialiseColorLine()
+	{
+		// Vertex position attributes
+		std::array<glm::vec2, 2> positionVertex
+		{
+			glm::vec2(-0.5f, 0.0f),					// start point
+			glm::vec2(0.5f, 0.0f)					// end point
+		};
+
+		// Set up the VBO (vertex buffer object)
+		GLsizei positionDataOffset = 0;
+		GLsizei positionAttributeSize = sizeof(glm::vec2);
+		GLsizei positionDataSize = positionAttributeSize * static_cast<GLsizei>(positionVertex.size());
+
+		// VBO handle
+		GLuint vboHandle;
+		glCreateBuffers(1, &vboHandle);
+		// Create storage for VBO
+		glNamedBufferStorage
+		(
+			vboHandle,
+			positionDataSize,
+			nullptr,
+			GL_DYNAMIC_STORAGE_BIT
+		);
+
+		// Position data
+		glNamedBufferSubData
+		(
+			vboHandle,
+			positionDataOffset,
+			positionDataSize,
+			positionVertex.data()
+		);
+
+		// Set up the model model
+		Model model{};
+
+		// Set up the VAO and VBO
+		glCreateVertexArrays(1, &model.vaoID_);
+		glEnableVertexArrayAttrib(model.vaoID_, 0);
+		glVertexArrayVertexBuffer(model.vaoID_, 0, vboHandle, positionDataOffset, positionAttributeSize);
+		glVertexArrayAttribFormat(model.vaoID_, 0, 2, GL_FLOAT, GL_FALSE, 0);
+		glVertexArrayAttribBinding(model.vaoID_, 0, 0);
+		glBindVertexArray(0);
+
+		// Set the data member of model
+		model.primitiveType_ = GL_LINES;
+		model.drawElementCount_ = static_cast<GLuint>(positionVertex.size());           // number of vertices
+		model.primitiveCount = 1;														// number of primitives
+
 		models_["line"] = model;
 	}
 
@@ -577,6 +631,10 @@ namespace Engine
 			glPointSize(1.f);
 			break;
 
+		case GL_LINES:
+			glDrawArrays(componentModel.primitiveType_, 0, componentModel.drawElementCount_);
+			break;
+
 		case GL_TRIANGLE_FAN:
 			glDrawArrays(componentModel.primitiveType_, 0, componentModel.drawElementCount_);
 			break;
@@ -593,6 +651,8 @@ namespace Engine
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
+		glLineWidth(lineWidth);
+
 		Vector2D direction = endPos - startPos;
 		Vector2D scale{};
 		scale.Set(ComputeLength(direction), lineWidth);
@@ -606,7 +666,7 @@ namespace Engine
 			Color4D(presetcolor).blue, 
 			0.5f 
 		};
-		DrawColor(transform, "square", color);
+		DrawColor(transform, "line", color);
 
 		glDisable(GL_BLEND);
 	}

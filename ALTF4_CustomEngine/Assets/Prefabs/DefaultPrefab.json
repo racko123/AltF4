@@ -29,6 +29,7 @@
     },
     "TextureComponent": {
         "ModelReference": "Player",
-        "ShaderReference": "texture"
+        "ShaderReference": "texture",
+        "Layer" : 1
     }
 }

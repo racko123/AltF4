@@ -74,8 +74,8 @@ namespace Engine
 				continue;
 			}
 
-			std::string layerName;
-			Engine::GraphicsManager::renderLayer["debug"].emplace_back(std::make_pair("debug", index));
+			RenderOrder layerName;
+			Engine::GraphicsManager::renderLayer[RenderOrder::DEBUG].emplace_back(std::make_pair("debug", index));
 			if (texturePool.IsObjectActive(index))
 			{
 				TextureComponent& textureComponent = texturePool.GetObjectReference(index);
@@ -89,6 +89,8 @@ namespace Engine
 				Engine::GraphicsManager::renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 			}
 		}
+
+		// Sort the object based on the object mesh name 
 		for (auto& layer : GraphicsManager::renderLayer)
 		{
 			std::sort(layer.second.begin(), layer.second.end(),
@@ -100,6 +102,7 @@ namespace Engine
 		
 	}
 
+
 	void Engine::GraphicsSystem::RenderLayers()
 	{
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
@@ -108,7 +111,7 @@ namespace Engine
 
 		Engine::GraphicsManager::ClearInstanceTransform();
 		// For each layer
-		for (const std::string& layerName : Engine::GraphicsManager::renderOrder)
+		for (const RenderOrder& layerName : Engine::GraphicsManager::renderOrder)
 		{
 			// Get the objects in this layer
 			std::vector<std::pair<std::string, size_t>>& objectIndices = Engine::GraphicsManager::renderLayer[layerName];

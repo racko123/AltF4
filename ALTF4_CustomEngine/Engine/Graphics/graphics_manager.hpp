@@ -58,10 +58,11 @@ namespace Engine
 		// Helper function to initialise color model
 		void InitialiseColorModel();
 
-		// Initialise Square mesh. Note that Line mesh uses the same model. This is because glLineWidth()
-		// is deprecated in OpenGL 4.5. To get lines of thicker width, a square mesh is used.
-		// Use "line" and "square" to signal which type of mesh is intended to be used
+		// Initialise Square mesh.
 		void InitialiseColorSquare();
+
+		// Initialise Line mesh.
+		void InitialiseColorLine();
 
 		// Initialise Dot mesh
 		void InitialiseColorDot();
@@ -117,8 +118,8 @@ namespace Engine
 		// Map container that holds all the shader program
 		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
 		static Shader* currentShader;
-		static std::unordered_map <std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
-		static std::vector<std::string> renderOrder;
+		static std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> renderLayer;
+		static std::vector<RenderOrder> renderOrder;
 		static std::vector<glm::mat3> instanceTransformMatrix;
 	};
 }

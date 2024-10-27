@@ -86,7 +86,8 @@ namespace Engine
 		// Uses GetData for safer derefencing, uses default values if key is missing
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
-		component.layer = GetData<std::string>(jsonFile, "Layer", component.layer);
+		int layer = GetData<int>(jsonFile, "Layer", static_cast<int>(component.layer));
+		component.layer = static_cast<RenderOrder>(layer);
 	}
 
 	// Serialises the data in CollisionComponent

@@ -45,7 +45,7 @@ namespace Engine
 		// Get the color of the component
 		const Color4D GetColor() const { return color_; };
 
-		std::string layer;
+		RenderOrder layer;
 		//===================//
 		// Data Member
 		//===================//
