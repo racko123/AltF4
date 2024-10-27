@@ -26,6 +26,9 @@
 // Helper class to load texture files
 #include "texture_loader.hpp"
 
+// Helper class to load shader files
+#include "shader_loader.hpp"
+
 //===================//
 //  DECLARATION
 //===================//
@@ -50,7 +53,7 @@ namespace Engine
 			void LoadAudioFiles(AudioManager& manager);
 
 			// Load shader files (Requires both .vert and .frag with the same file name)
-			// void LoadShaderFiles();
+			void LoadShaderFiles();
 			// shaders_.emplace(fileName, std::move(ShaderLoader::LoadShaderFile(fileName)));
 			
 			// Load animation files
@@ -61,6 +64,8 @@ namespace Engine
 			std::unordered_map<std::string, GLuint> const& GetAllTextures() const;
 			GLuint GetTexture(std::string const& fileName) const;
 			bool HasTexture(std::string const& fileName) const;
+
+			static std::unordered_map<std::string, Shader>& GetAllShaders();
 
 			std::unordered_map<std::string, FMODSoundPtr> const& GetAllSounds() const;
 			FMOD::Sound const& GetSound(std::string const& fileName) const;
@@ -89,7 +94,7 @@ namespace Engine
 			std::unordered_map<std::string, GLuint> textures_;
 			std::unordered_map<std::string, FMODSoundPtr> music_;
 			std::unordered_map<std::string, FMODSoundPtr> sounds_;
-			//std::unordered_map<std::string, GLShader> shaders_;
+			static std::unordered_map<std::string, Shader> shaders_;
 			//std::unordered_map<std::string, Animation> animations_;
 	};
 

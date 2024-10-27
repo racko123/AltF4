@@ -21,8 +21,8 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Helper class for rendering
-#include "renderer.hpp"
+// Helper class for asset manager for data
+#include "../Assets/asset_manager.hpp"
 
 // Reference to GLFW Application
 #include "../../Window/Application/glfw_application.hpp"
@@ -42,9 +42,6 @@ namespace Engine
 		//===================//
 		// Default constructor
 		GraphicsManager();
-
-		// Initialise the shader program and store it in shaderProgramContainer
-		void InitialiseShaderProgram();
 
 		// Initialise all texture and color model
 		// void InitialiseModel();
@@ -115,8 +112,6 @@ namespace Engine
 		// Map container that holds all the model
 		static std::unordered_map<std::string, Model> models_;
 
-		// Map container that holds all the shader program
-		static std::unordered_map<std::string, Shader> shaderProgramContainer_;
 		static Shader* currentShader;
 		static std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> renderLayer;
 		static std::vector<RenderOrder> renderOrder;

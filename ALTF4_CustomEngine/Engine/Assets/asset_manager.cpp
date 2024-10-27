@@ -17,6 +17,11 @@
 //===================//
 //  DEFINITIONS
 //===================//
+namespace Engine
+{
+    std::unordered_map<std::string, Shader> AssetManager::shaders_;
+}
+
 
 std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory)
 {
@@ -125,6 +130,37 @@ void Engine::AssetManager::LoadAudioFiles(AudioManager& manager)
     }  
 }
 
+
+void Engine::AssetManager::LoadShaderFiles()
+{
+    shaders_.clear();
+
+    for (FileDirectory const& directory : FindFiles(shaderFileDirectory))
+    {
+        std::string const& fileName = directory.second;
+        if (fileName.find("color") != std::string::npos)
+        {
+            if (shaders_.find("color") == shaders_.end())
+            {
+                std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+                std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+                shaders_["color"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+            }
+        }
+        else if (fileName.find("texture") != std::string::npos)
+        {
+            if (shaders_.find("texture") == shaders_.end())
+            {
+                std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+                std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+                shaders_["texture"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+            }
+        }
+    }
+}
+
+
+
 std::unordered_map<std::string, GLuint> const& Engine::AssetManager::GetAllTextures() const
 {
     return textures_;
@@ -146,10 +182,18 @@ bool Engine::AssetManager::HasTexture(std::string const& fileName) const
     return (it != textures_.end());
 }
 
+
+std::unordered_map<std::string, Engine::Shader>& Engine::AssetManager::GetAllShaders()
+{
+    return shaders_;
+}
+
+
 std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllSounds() const
 {
     return sounds_;
 }
+
 
 FMOD::Sound const& Engine::AssetManager::GetSound(std::string const& fileName) const
 {

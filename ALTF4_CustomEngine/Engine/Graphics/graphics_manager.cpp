@@ -24,7 +24,6 @@
 namespace Engine
 {
 	std::unordered_map<std::string, GraphicsManager::Model> GraphicsManager::models_;
-	std::unordered_map<std::string, Shader> Engine::GraphicsManager::shaderProgramContainer_;
 	std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> GraphicsManager::renderLayer;
 	std::vector<RenderOrder> GraphicsManager::renderOrder;
 	Shader* GraphicsManager::currentShader = nullptr;
@@ -34,7 +33,7 @@ namespace Engine
 
 namespace Engine
 {
-	GraphicsManager::GraphicsManager()
+	GraphicsManager::GraphicsManager() 
 	{
 		renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, DEBUG, UI };
 		renderLayer =
@@ -47,59 +46,6 @@ namespace Engine
 		};
 	}
 
-
-	void Engine::GraphicsManager::InitialiseShaderProgram()
-	{
-		// Get shader folder
-		std::string shaderPath = std::filesystem::current_path().string() + "/Assets/Shaders";
-		int counter = 1;
-		while (!std::filesystem::exists(shaderPath))
-		{
-			std::string backUpPath = std::filesystem::current_path().string();
-			for (int i{}; i < counter; ++i)
-			{
-				backUpPath += "../";
-			}
-			++counter;
-			shaderPath = backUpPath + "Assets/Shaders";
-			if (counter == 3)
-			{
-				std::cout << "ERROR: SHADER PATH NOT FOUND" << std::endl;
-				exit(EXIT_FAILURE);
-			}
-		}
-
-		// For each file in the folder
-		for (const auto& entry : std::filesystem::directory_iterator(shaderPath))
-		{
-			// Full file path 
-			std::string filePath = entry.path().string();
-			// Extract the filename without extension
-			std::string fileName = entry.path().stem().string();
-			// Find shader source file for color
-			if (fileName.find("color") != std::string::npos)
-			{
-				if (shaderProgramContainer_.find("color") == shaderProgramContainer_.end())
-				{
-					std::string filePathExtension = shaderPath + "/" + fileName;
-					std::string vertexSourceFile = filePathExtension + ".vert";
-					std::string fragmentSourceFile = filePathExtension + ".frag";
-					shaderProgramContainer_["color"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
-				}
-			}
-			// Find shader source file for texture
-			else if (fileName.find("texture") != std::string::npos)
-			{
-				if (shaderProgramContainer_.find("texture") == shaderProgramContainer_.end())
-				{
-					std::string filePathExtension = shaderPath + "/" + fileName;
-					std::string vertexSourceFile = filePathExtension + ".vert";
-					std::string fragmentSourceFile = filePathExtension + ".frag";
-					shaderProgramContainer_["texture"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
-				}
-			}
-		}
-	}
 
 	void Engine::GraphicsManager::InitialiseTextureModel(std::string textureName, GLuint textureID)
 	{
@@ -513,7 +459,8 @@ namespace Engine
 	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3>& transformMatrix, std::string model)
 	{
 		// Get the Shader and use the shader program if it is not the same
-		Shader& componentShader = shaderProgramContainer_["texture"];
+		auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
+		Shader& componentShader = shaderProgramContainer["texture"];
 		if (currentShader != &componentShader)
 		{
 			componentShader.UseShaderProgram();
@@ -594,8 +541,8 @@ namespace Engine
 
 	void Engine::GraphicsManager::DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4 const& color)
 	{
-
-		Shader& componentShader = shaderProgramContainer_["color"];
+		std::unordered_map<std::string, Shader>& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
+		Shader& componentShader = shaderProgramContainer["color"];
 		if (currentShader != &componentShader)
 		{
 			componentShader.UseShaderProgram();

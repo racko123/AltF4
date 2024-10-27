@@ -85,10 +85,10 @@ void Engine::GameEngine::Initialise()
 
 	// Load assets
 	assetManager_.LoadTextureFiles();
+	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
 	
 	// Setup graphics
-	graphicsManager_.InitialiseShaderProgram();
 	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
 	{
 		graphicsManager_.InitialiseTextureModel(textureName, textureId);
