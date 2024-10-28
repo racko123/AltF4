@@ -49,8 +49,8 @@ namespace Engine
 		//===================//
 		// Interface
 		//===================//
-		// Parameterised constructor
-		GraphicsManager(AssetManager& assetManager);
+		// Default constructor
+		GraphicsManager();
 
 		// Initialise all texture and color model
 		// void InitialiseModel();
@@ -77,22 +77,22 @@ namespace Engine
 		void InitialiseColorCircle();
 
 		// Render with texture
-		void DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model);
+		void DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader);
 
 		// Render with color
-		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color);
+		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader);
 
 		// Draw a line with the specified start and end positions, color, and line width
-		void DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawLine(Shader& componentShader, Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a circle with the specified position and radius
-		void DebugDrawCircle(Vector2D pos, float radius, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawCircle(Shader& componentShader, Vector2D pos, float radius, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a dot at the specified position with the given scale
-		void DebugDrawDot(Vector2D pos, float dotScale = 1.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawDot(Shader& componentShader, Vector2D pos, float dotScale = 1.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a square at the specified position and size
-		void DebugDrawSquare(Vector2D pos, Vector2D size, float rotation = 0, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawSquare(Shader& componentShader, Vector2D pos, Vector2D size, float rotation = 0, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Calculate the transform for the model_to_display matrix for rendering
 		Matrix3x3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
@@ -122,14 +122,11 @@ namespace Engine
 
 		// Map container that holds all the model
 		std::unordered_map<std::string, Model> models_;
-		Shader* currentShader;
+		GLuint currentShader;
 		std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> renderLayer;
 		std::vector<RenderOrder> renderOrder;
 		std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
-
-	private:
-		AssetManager& assetManager_;
 	};
 }
 

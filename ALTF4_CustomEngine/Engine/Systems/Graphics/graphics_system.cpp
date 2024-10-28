@@ -146,7 +146,8 @@ namespace Engine
 				// Draw the texture for this object when the texture has changed
 				else if (textureComponent.GetModelRef() != currentTexture)
 				{
-					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture);
+					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture, 
+						ASSET_MANAGER.GetShader("texture"));
 					currentTexture = textureComponent.GetModelRef();
 					GRAPHICS_MANAGER.ClearInstanceTransform();
 					componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
@@ -161,7 +162,8 @@ namespace Engine
 				// If it is the last object, draw the remaining object and clear the instance transform
 				if (i == objectIndices.size() - 1)
 				{
-					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture);
+					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture, 
+						ASSET_MANAGER.GetShader("texture"));
 					currentTexture = textureComponent.GetModelRef();
 					GRAPHICS_MANAGER.ClearInstanceTransform();
 				}
@@ -170,7 +172,8 @@ namespace Engine
 				if (colorPool.IsObjectActive(pair.second))
 				{
 					ColorComponent& colorComponent = colorPool.GetObjectReference(pair.second);
-					GRAPHICS_MANAGER.DrawColor(componentTransformMatrix, colorComponent.GetModelRef(), colorComponent.color_);
+					GRAPHICS_MANAGER.DrawColor(componentTransformMatrix, colorComponent.GetModelRef(), 
+						colorComponent.color_, ASSET_MANAGER.GetShader("color"));
 				}
 			}
 		}

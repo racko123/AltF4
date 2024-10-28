@@ -42,9 +42,9 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	scriptingManager_(),
 	performanceManager_(),
 	componentManager_(maxObjects),	
+	graphicsManager_(),
 
 	// Require dependencies
-	graphicsManager_(assetManager_),
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
 	serialiseManager_(gameObjectManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),

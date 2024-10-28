@@ -23,8 +23,7 @@
 
 namespace Engine
 {
-	GraphicsManager::GraphicsManager(AssetManager& assetManager)
-		: assetManager_(assetManager)
+	GraphicsManager::GraphicsManager()
 	{
 		renderOrderNames = { "[0] Background", "[1] Middleground", "[2] Foreground", "[3] UI" };
 		renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, UI };
@@ -468,15 +467,15 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model)
+	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader)
 	{
 		// Get the Shader and use the shader program if it is not the same
 		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
-		Shader& componentShader = assetManager_.GetShader("texture");
-		if (currentShader != &componentShader)
+		//Shader& componentShader = assetManager_.GetShader("texture");
+		if (currentShader != componentShader.GetProgramHandle())
 		{
 			componentShader.UseShaderProgram();
-			currentShader = &componentShader;
+			currentShader = componentShader.GetProgramHandle();
 		}
 		// Get the model and bind the VAO
 		Model& componentModel = models_[model];
@@ -551,14 +550,14 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color)
+	void Engine::GraphicsManager::DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader)
 	{
 		// std::unordered_map<std::string, Shader>& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
-		Shader& componentShader = assetManager_.GetShader("color");
-		if (currentShader != &componentShader)
+		// Shader& componentShader = assetManager_.GetShader("color");
+		if (currentShader != componentShader.GetProgramHandle())
 		{
 			componentShader.UseShaderProgram();
-			currentShader = &componentShader;
+			currentShader = componentShader.GetProgramHandle();
 		}
 
 		Model& componentModel = models_[drawShape];
@@ -605,7 +604,7 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawLine(Shader& componentShader, Vector2D startPos, Vector2D endPos, float lineWidth, PresetColor presetcolor)
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -622,13 +621,13 @@ namespace Engine
 		Color4D color4d(presetcolor);
 		color4d.alpha = 0.5f;
 
-		DrawColor(transform, "line", color4d);
+		DrawColor(transform, "line", color4d, componentShader);
 
 		glDisable(GL_BLEND);
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawCircle(Vector2D pos, float radius, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawCircle(Shader& componentShader, Vector2D pos, float radius, PresetColor presetcolor)
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -641,13 +640,13 @@ namespace Engine
 		Vector2D position = pos;
 		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
 
-		DrawColor(transform, "circle", color4d);
+		DrawColor(transform, "circle", color4d, componentShader);
 
 		glDisable(GL_BLEND);
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawDot(Vector2D pos, float dotScale, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawDot(Shader& componentShader, Vector2D pos, float dotScale, PresetColor presetcolor)
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -660,13 +659,13 @@ namespace Engine
 		Vector2D position = pos;
 		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
 
-		DrawColor(transform, "dot", color4d);
+		DrawColor(transform, "dot", color4d, componentShader);
 
 		glDisable(GL_BLEND);
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawSquare(Vector2D pos, Vector2D size, float rotation, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawSquare(Shader& componentShader, Vector2D pos, Vector2D size, float rotation, PresetColor presetcolor)
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -675,7 +674,7 @@ namespace Engine
 		color4d.alpha = 0.5f;
 
 		Matrix3x3 transform = CalculateTransformationMatrix(pos, size, rotation);
-		DrawColor(transform, "square", color4d);
+		DrawColor(transform, "square", color4d, componentShader);
 
 		glDisable(GL_BLEND);
 	}
@@ -683,7 +682,7 @@ namespace Engine
 
 	void Engine::GraphicsManager::ClearRender()
 	{
-		currentShader = nullptr;
+		currentShader = std::numeric_limits<GLuint>::max();
 	}
 
 
@@ -696,7 +695,7 @@ namespace Engine
 	void GraphicsManager::Clear()
 	{
 		models_.clear();
-		currentShader = nullptr;
+		currentShader = std::numeric_limits<GLuint>::max();
 		renderLayer.clear();
 		renderOrder.clear();
 		instanceTransformMatrix.clear();

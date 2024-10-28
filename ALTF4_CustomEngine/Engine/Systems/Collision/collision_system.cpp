@@ -67,6 +67,7 @@ namespace Engine
             {
                 GRAPHICS_MANAGER.DebugDrawSquare
                 (
+                    ASSET_MANAGER.GetShader("color"),
                     collisionComponent.GetPosition(),
                     Vector2D
                     (
@@ -83,6 +84,7 @@ namespace Engine
             {
                 GRAPHICS_MANAGER.DebugDrawSquare
                 (
+                    ASSET_MANAGER.GetShader("color"),
                     collisionComponent.GetPosition(),
                     Vector2D
                     (
