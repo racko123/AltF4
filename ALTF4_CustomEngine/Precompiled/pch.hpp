@@ -182,6 +182,10 @@
 // Provides the color 4d class
 #include "Math/color4d.hpp"
 
+//===================//
+//	OTHER DEFINES
+//===================//
+
 #define PI 3.141592653589f
 #define UNREFERENCED_PARAMETER(x) (void)x
 

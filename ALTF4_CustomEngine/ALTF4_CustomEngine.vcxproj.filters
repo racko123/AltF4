@@ -123,7 +123,7 @@
     <ClCompile Include="Engine\Performance\performance_viewer_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Graphics\renderer.cpp">
+    <ClCompile Include="Engine\Assets\shader_loader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Precompiled\Math\color4d.cpp">
@@ -290,7 +290,7 @@
     <ClInclude Include="Engine\Performance\performance_viewer_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Graphics\renderer.hpp">
+    <ClInclude Include="Engine\Assets\shader_loader.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Precompiled\Math\color4d.hpp">

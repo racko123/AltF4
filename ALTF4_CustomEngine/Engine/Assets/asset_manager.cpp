@@ -125,6 +125,41 @@ void Engine::AssetManager::LoadAudioFiles(AudioManager& manager)
     }  
 }
 
+
+void Engine::AssetManager::LoadShaderFiles()
+{
+    shaders_.clear();
+
+    for (FileDirectory const& directory : FindFiles(shaderFileDirectory))
+    {
+        std::string const& fileName = directory.second;
+        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+
+        //if (fileName.find("color") != std::string::npos)
+        //{
+        //    if (shaders_.find("color") == shaders_.end())
+        //    {
+        //        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        //        std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        //        shaders_["color"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+        //    }
+        //}
+        //else if (fileName.find("texture") != std::string::npos)
+        //{
+        //    if (shaders_.find("texture") == shaders_.end())
+        //    {
+        //        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        //        std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        //        shaders_["texture"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+        //    }
+        //}
+    }
+}
+
+
+
 std::unordered_map<std::string, GLuint> const& Engine::AssetManager::GetAllTextures() const
 {
     return textures_;
@@ -146,10 +181,35 @@ bool Engine::AssetManager::HasTexture(std::string const& fileName) const
     return (it != textures_.end());
 }
 
+
+std::unordered_map<std::string, Engine::Shader>& Engine::AssetManager::GetAllShaders()
+{
+    return shaders_;
+}
+
+Engine::Shader& Engine::AssetManager::GetShader(std::string const& fileName)
+{
+    auto it = shaders_.find(fileName);
+    if (it == shaders_.end())
+    {
+        THROW_ERROR("Shader not found: " + fileName);
+    }
+
+    return it->second;
+}
+
+bool Engine::AssetManager::HasShader(std::string const& fileName) const
+{
+    auto it = shaders_.find(fileName);
+    return (it != shaders_.end());
+}
+
+
 std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllSounds() const
 {
     return sounds_;
 }
+
 
 FMOD::Sound const& Engine::AssetManager::GetSound(std::string const& fileName) const
 {
@@ -213,5 +273,6 @@ void Engine::AssetManager::Clear()
 {
     textures_.clear();
     music_.clear();
-    sounds_.clear();  
+    sounds_.clear();
+    shaders_.clear();
 }

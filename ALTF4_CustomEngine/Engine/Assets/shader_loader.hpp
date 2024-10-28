@@ -2,17 +2,16 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		renderer.hpp
+\file		shader_loader.hpp
 @author  	junkiat.lim@digipen.edu
-@brief    	This file contains the declaration for the Renderer. This will
-			contain the various functions for rendering.
+@brief    	This file contains the definition for the loading of shader.
 @log		18/09/2024 - Created file
 */
 //========================================================================================//
 
 // Header Guard
-#ifndef __RENDERER__ 
-#define __RENDERER__ 
+#ifndef __SHADER_LOADER__ 
+#define __SHADER_LOADER__ 
 
 //===================//
 //  HEADERS
@@ -90,4 +89,4 @@ namespace Engine
 	Shader CreateShaderProgram(ShaderSourceFiles const&);
 }
 
-#endif// __RENDERER__  
+#endif// __SHADER_LOADER__  

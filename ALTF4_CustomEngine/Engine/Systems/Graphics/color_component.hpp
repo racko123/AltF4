@@ -34,7 +34,7 @@ namespace Engine
 		// Interface
 		//===================//
 		// Default constructor thaat initialize the model and shader ref to color
-		ColorComponent() : modelRef_(), shaderRef_("color"), color_(PresetColor::COLOR_BLACK) {}
+		ColorComponent() : modelRef_(), shaderRef_("color"), color_(PresetColor::COLOR_BLACK), layer(0) {}
 
 		// Get the reference to the shader program
 		const std::string& GetShaderRef() const { return shaderRef_; };
@@ -44,14 +44,15 @@ namespace Engine
 
 		// Get the color of the component
 		const Color4D GetColor() const { return color_; };
-
-		std::string layer;
+	
 		//===================//
 		// Data Member
 		//===================//
 		std::string modelRef_;
-		std::string shaderRef_;
+		std::string shaderRef_;	
 		Color4D color_;
+
+		int layer;
 	};
 }
 

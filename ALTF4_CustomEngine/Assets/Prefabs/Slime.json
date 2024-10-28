@@ -30,7 +30,7 @@
     "TextureComponent": {
         "ModelReference": "Slime",
         "ShaderReference": "texture",
-        "Layer": "foreground"
+        "Layer": 1
     },
     "CollisionComponent": {
         "CollisionType": 2

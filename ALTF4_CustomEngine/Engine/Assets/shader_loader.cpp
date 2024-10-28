@@ -2,10 +2,9 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		renderer.cpp
+\file		shader_loader.cpp
 @author  	junkiat.lim@digipen.edu
-@brief    	This file contains the definition for the Renderer. This will
-			contain the various functions for rendering.
+@brief    	This file contains the definition for the loading of shader. 
 @log		18/09/2024 - Created file
 */
 //========================================================================================//
@@ -15,7 +14,7 @@
 //===================//
 
 // Main header
-#include "renderer.hpp"
+#include "shader_loader.hpp"
 
 
 //===================//

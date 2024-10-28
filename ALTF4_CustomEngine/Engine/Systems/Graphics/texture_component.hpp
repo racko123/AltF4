@@ -33,8 +33,8 @@ namespace Engine
 		// Interface
 		//===================//
 		
-		// Default constructor thaat initialize the shader ref to texture
-		TextureComponent() : modelRef_(), shaderRef_("texture") {}
+		// Default constructor that initialize the shader ref to texture
+		TextureComponent() : modelRef_(), shaderRef_("texture"), layer(0) {}
 
 		// Get the reference to the shader program
 		std::string GetShaderRef() const { return shaderRef_; };
@@ -42,7 +42,7 @@ namespace Engine
 		// Get the reference to the model or mesh
 		std::string GetModelRef() const { return modelRef_; };
 
-		std::string layer;
+		
 	//private:
 		//===================//
 		// Data Member
@@ -50,6 +50,7 @@ namespace Engine
 		std::string modelRef_;
 		std::string shaderRef_;
 		
+		int layer;
 	};
 }
 

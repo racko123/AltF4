@@ -58,7 +58,7 @@ namespace Engine
 		// Clear the previous frame's layer data
 		// Reserve memory for each layer to avoid frequent reallocations
 		size_t totalActiveObjects = activeObjects.size();
-		for (auto& layer : Engine::GraphicsManager::renderLayer)
+		for (auto& layer : GRAPHICS_MANAGER.renderLayer)
 		{
 			layer.second.clear();  // Clear the vector for each layer
 			layer.second.reserve(totalActiveObjects); // Reserve enough space based on estimated active objects
@@ -74,31 +74,33 @@ namespace Engine
 				continue;
 			}
 
-			std::string layerName;
-			Engine::GraphicsManager::renderLayer["debug"].emplace_back(std::make_pair("debug", index));
+			RenderOrder layerName;
+			//GRAPHICS_MANAGER.renderLayer[RenderOrder::DEBUG].emplace_back(std::make_pair("debug", index));
 			if (texturePool.IsObjectActive(index))
 			{
 				TextureComponent& textureComponent = texturePool.GetObjectReference(index);
-				layerName = textureComponent.layer;  // Determine the layer
-				Engine::GraphicsManager::renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
+				layerName = static_cast<RenderOrder>(textureComponent.layer);  // Determine the layer
+				GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
 			}
 			else if (colorPool.IsObjectActive(index))
 			{
 				ColorComponent& colorComponent = colorPool.GetObjectReference(index);
-				layerName = colorComponent.layer;  // Determine the layer
-				Engine::GraphicsManager::renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
+				layerName = static_cast<RenderOrder>(colorComponent.layer);  // Determine the layer
+				GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 			}
 		}
-		for (auto& layer : GraphicsManager::renderLayer)
+
+		// Sort the object based on the object mesh name 
+		for (auto& layer : GRAPHICS_MANAGER.renderLayer)
 		{
 			std::sort(layer.second.begin(), layer.second.end(),
 				[](std::pair<std::string, size_t> const& a, std::pair<std::string, size_t> const& b)
 				{
 					return a.first < b.first;
 				});
-		}
-		
+		}		
 	}
+
 
 	void Engine::GraphicsSystem::RenderLayers()
 	{
@@ -106,12 +108,12 @@ namespace Engine
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 
-		Engine::GraphicsManager::ClearInstanceTransform();
+		GRAPHICS_MANAGER.ClearInstanceTransform();
 		// For each layer
-		for (const std::string& layerName : Engine::GraphicsManager::renderOrder)
+		for (const RenderOrder& layerName : GRAPHICS_MANAGER.renderOrder)
 		{
 			// Get the objects in this layer
-			std::vector<std::pair<std::string, size_t>>& objectIndices = Engine::GraphicsManager::renderLayer[layerName];
+			std::vector<std::pair<std::string, size_t>>& objectIndices = GRAPHICS_MANAGER.renderLayer[layerName];
 			if (objectIndices.size() == 0)
 			{
 				continue;
@@ -127,52 +129,55 @@ namespace Engine
 				TextureComponent& textureComponent = texturePool.GetObjectReference(pair.second);
 
 
-				glm::mat3 componentTransformMatrix;
+				Matrix3x3 componentTransformMatrix;
 				// Calculate the transformation matrix
 				if (currentTexture == textureComponent.GetModelRef())
 				{
-					componentTransformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
+					componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
 					(
 						transform.position,
 						transform.scale,
 						transform.rotation
 					);
-					GraphicsManager::instanceTransformMatrix.push_back(componentTransformMatrix);
+					GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 				}
 
 
 				// Draw the texture for this object when the texture has changed
 				else if (textureComponent.GetModelRef() != currentTexture)
 				{
-					Engine::GraphicsManager::DrawTexture(GraphicsManager::instanceTransformMatrix, currentTexture);
+					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture, 
+						ASSET_MANAGER.GetShader("texture"));
 					currentTexture = textureComponent.GetModelRef();
-					Engine::GraphicsManager::ClearInstanceTransform();
-					componentTransformMatrix = Engine::GraphicsManager::CalculateTransformationMatrix
+					GRAPHICS_MANAGER.ClearInstanceTransform();
+					componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
 					(
 						transform.position,
 						transform.scale,
 						transform.rotation
 					);
-					GraphicsManager::instanceTransformMatrix.push_back(componentTransformMatrix);
+					GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 				}		
 
 				// If it is the last object, draw the remaining object and clear the instance transform
 				if (i == objectIndices.size() - 1)
 				{
-					Engine::GraphicsManager::DrawTexture(GraphicsManager::instanceTransformMatrix, currentTexture);
+					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture, 
+						ASSET_MANAGER.GetShader("texture"));
 					currentTexture = textureComponent.GetModelRef();
-					Engine::GraphicsManager::ClearInstanceTransform();
+					GRAPHICS_MANAGER.ClearInstanceTransform();
 				}
 
 				//Draw the color for this object
 				if (colorPool.IsObjectActive(pair.second))
 				{
 					ColorComponent& colorComponent = colorPool.GetObjectReference(pair.second);
-					Engine::GraphicsManager::DrawColor(componentTransformMatrix, colorComponent.GetModelRef(), colorComponent.color_);
+					GRAPHICS_MANAGER.DrawColor(componentTransformMatrix, colorComponent.GetModelRef(), 
+						colorComponent.color_, ASSET_MANAGER.GetShader("color"));
 				}
 			}
 		}
-		Engine::GraphicsManager::ClearRender();
+		GRAPHICS_MANAGER.ClearRender();
 	}
 
 

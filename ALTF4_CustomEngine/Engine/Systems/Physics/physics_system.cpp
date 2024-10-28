@@ -71,7 +71,8 @@ namespace Engine
 				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
 				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
 
-				Engine::GraphicsManager::DebugDrawLine(transformComponent.position, transformComponent.position + physicsComponent.velocity);
+				GRAPHICS_MANAGER.DebugDrawLine(ASSET_MANAGER.GetShader("color"), transformComponent.position, 
+					transformComponent.position + physicsComponent.velocity);
 			}
 		}
 	}

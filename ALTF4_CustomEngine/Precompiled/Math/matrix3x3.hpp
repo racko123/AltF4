@@ -28,15 +28,17 @@
 #include <cstddef>          //for size_t
 #include <stdexcept>        //for exception
 #include <initializer_list> //for initializer_list
+#include <glm/glm.hpp>      //for glm::mat3
 
 //===================//
 //  DECLARATIONS
 //===================//
 
-class Matrix
+class Matrix3x3
 {
     public:
         using size_type = std::size_t;
+        using raw_pointer = float*;
         using pointer = std::unique_ptr<float[]>;
 
         //Proxy class for the matrix
@@ -44,13 +46,13 @@ class Matrix
         {
             public:
                 //constructor for Proxy class
-                Proxy(Matrix& matrix, size_type row);
+                Proxy(Matrix3x3& matrix, size_type row);
 
                 //overload subscript operator to access matrix elements
                 float& operator[] (size_type column);
 
             private:
-                Matrix& matrix_;        //reference to the matrix being accessed
+                Matrix3x3& matrix_;        //reference to the matrix being accessed
                 size_type proxy_row_;   //row index being accessed
         };
 
@@ -59,36 +61,39 @@ class Matrix
         {
             public:
                 //constructor for ConstProxy class
-                ConstProxy(Matrix const& matrix, size_type row);
+                ConstProxy(Matrix3x3 const& matrix, size_type row);
 
                 //overload const subscript operator to access matrix elements (read-only)
                 float const& operator[](size_type column) const;
 
             private:
-                const Matrix& matrix_;  //const reference to the matrix being accessed
+                const Matrix3x3& matrix_;  //const reference to the matrix being accessed
                 size_type proxy_row_;   //row index being accessed
         };
 
         //default constructor
-        Matrix();                                                       
+        Matrix3x3();                                                       
 
         //initializer list constructor
-        Matrix(std::initializer_list<std::initializer_list<float>>);
+        Matrix3x3(std::initializer_list<std::initializer_list<float>>);
+
+        //glm::mat3 constructor
+        Matrix3x3(glm::mat3 const&);
 
         //copy constructor
-        Matrix(Matrix const& rhs);
+        Matrix3x3(Matrix3x3 const& rhs);
 
         //move constructor
-        Matrix(Matrix&& rhs) noexcept;
+        Matrix3x3(Matrix3x3&& rhs) noexcept;
 
         //destructor
-        ~Matrix() = default;
+        ~Matrix3x3() = default;
 
         //copy assignment operator
-        Matrix& operator=(Matrix const& rhs);
+        Matrix3x3& operator=(Matrix3x3 const& rhs);
 
         //move assignment operator
-        Matrix& operator=(Matrix&& rhs) noexcept;
+        Matrix3x3& operator=(Matrix3x3&& rhs) noexcept;
 
         //subscript operator
         Proxy operator[](size_type row);
@@ -99,53 +104,59 @@ class Matrix
         size_type row;      //number of rows
         size_type column;   //number of columns
 
+        //implicit conversion to glm::mat3
+        operator glm::mat3() const;
+
+        //return raw pointer to data
+        raw_pointer data() const;
+
     private:
         pointer data_;      //unique pointer to matrix data
 };
 
 //addition operator
-Matrix operator+(const Matrix& lhs, const Matrix& rhs);
+Matrix3x3 operator+(const Matrix3x3& lhs, const Matrix3x3& rhs);
 
 //subtraction operator
-Matrix operator-(const Matrix& lhs, const Matrix& rhs);
+Matrix3x3 operator-(const Matrix3x3& lhs, const Matrix3x3& rhs);
 
 //scalar multiplication (scalar * matrix)
-Matrix operator*(const float lhs, const Matrix& rhs);
+Matrix3x3 operator*(const float lhs, const Matrix3x3& rhs);
 
 //matrix multiplication (matrix * matrix)
-Matrix operator*(const Matrix& lhs, const Matrix& rhs);
+Matrix3x3 operator*(const Matrix3x3& lhs, const Matrix3x3& rhs);
 
 //matrix equality
-bool operator==(const Matrix& lhs, const Matrix& rhs);
+bool operator==(const Matrix3x3& lhs, const Matrix3x3& rhs);
 
 /*Sets the matrix to an identity matrix.
 [1, 0, 0]
 [0, 1, 0]
 [0, 0, 1]*/
-void SetIdentityMatrix(Matrix& inputMatrix);
+void SetIdentityMatrix(Matrix3x3& inputMatrix);
 
 /*Creates a 3x3 translation matrix (moving by translationX units along the x-axis and translationY units along the y-axis).
 [ 1, 0, translationX ]
 [ 0, 1, translationY ]
 [ 0, 0,        1     ]*/
-void CreateTranslationMatrix(Matrix& resultMatrix, float translationX, float translationY);
+void CreateTranslationMatrix(Matrix3x3& resultMatrix, float translationX, float translationY);
 
 /*Creates a 3x3 scaling matrix (scaling by scaleX units along the x-axis and scaleY units along the y-axis).
 [ scaleX,    0,     0 ]
 [    0,   scaleY,   0 ]
 [    0,      0,     1 ]*/
-void CreateScalingMatrix(Matrix& inputMatrix, float scaleX, float scaleY);
+void CreateScalingMatrix(Matrix3x3& inputMatrix, float scaleX, float scaleY);
 
 /*Creates a 3x3 rotation matrix for a specified angle in radians.*/
-void CreateRadianRotationMatrix(Matrix& inputMatrix, float radianAngle);
+void CreateRadianRotationMatrix(Matrix3x3& inputMatrix, float radianAngle);
 
 /*Creates a 3x3 rotation matrix for a specified angle in degrees.*/
-void CreateDegreeRotationMatrix(Matrix& inputMatrix, float degreeAngle);
+void CreateDegreeRotationMatrix(Matrix3x3& inputMatrix, float degreeAngle);
 
 /*Computes the transpose of a 3x3 matrix.*/
-void ComputeTransposeMatrix(Matrix& resultMatrix, const Matrix& inputMatrix);
+void ComputeTransposeMatrix(Matrix3x3& resultMatrix, const Matrix3x3& inputMatrix);
 
 /*This function computes the inverse of a 3x3 matrix*/
-void ComputeInverseMatrix(Matrix* resultMatrix, const Matrix& inputMatrix, float* determinant);
+void ComputeInverseMatrix(Matrix3x3* resultMatrix, const Matrix3x3& inputMatrix, float* determinant);
 
 #endif// __MATRIX__

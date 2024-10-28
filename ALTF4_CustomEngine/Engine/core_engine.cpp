@@ -41,7 +41,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	inputManager_(),	
 	scriptingManager_(),
 	performanceManager_(),
-	componentManager_(maxObjects),
+	componentManager_(maxObjects),	
 	graphicsManager_(),
 
 	// Require dependencies
@@ -85,10 +85,10 @@ void Engine::GameEngine::Initialise()
 
 	// Load assets
 	assetManager_.LoadTextureFiles();
+	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
 	
 	// Setup graphics
-	graphicsManager_.InitialiseShaderProgram();
 	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
 	{
 		graphicsManager_.InitialiseTextureModel(textureName, textureId);
@@ -186,4 +186,5 @@ void Engine::GameEngine::Terminate()
 	eventManager_.Clear();
 	inputManager_.Clear();
 	assetManager_.Clear();
+	graphicsManager_.Clear();
 }
