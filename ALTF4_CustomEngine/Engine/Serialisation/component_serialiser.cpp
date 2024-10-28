@@ -113,6 +113,7 @@ namespace Engine
 		jsonFile["ShaderReference"] = component.GetShaderRef();
 		jsonFile["RGBAColor"] = { component.color_.red ,component.color_.green,
 								component.color_.blue ,component.color_.alpha };
+		jsonFile["Layer"] = component.layer;
 	}
 
 	// Deserialises the data in ColorComponent
@@ -125,6 +126,7 @@ namespace Engine
 		component.color_.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.color_.green);
 		component.color_.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.color_.blue);
 		component.color_.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.color_.alpha);
+		component.layer = GetData<int>(jsonFile, "Layer", component.layer);
 	}
 
 	// Serialises the data in LogicComponent
