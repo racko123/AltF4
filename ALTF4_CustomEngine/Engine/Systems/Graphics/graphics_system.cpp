@@ -76,6 +76,7 @@ namespace Engine
 
 			RenderOrder layerName;
 			//GRAPHICS_MANAGER.renderLayer[RenderOrder::DEBUG].emplace_back(std::make_pair("debug", index));
+
 			if (texturePool.IsObjectActive(index))
 			{
 				TextureComponent& textureComponent = texturePool.GetObjectReference(index);

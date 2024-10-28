@@ -19,10 +19,6 @@ class EnemyBehaviour : public CppBehaviour
 		void Start(Engine::GameObject identifier) override
 		{
 			Console::Log("Enemy Behaviour Start for ID " + std::to_string(identifier));
-			TimerComponent& c = GAME_OBJECT_MANAGER.AddComponent<TimerComponent>(identifier);
-			c.duration = 1.0f;
-			c.SetEndCallback([]() { Window::Console::Log("PING"); });
-			c.Start();
 		}
 
 		void Update(Engine::GameObject identifier) override
@@ -58,6 +54,5 @@ class EnemyBehaviour : public CppBehaviour
 		void Exit(Engine::GameObject identifier) override
 		{
 			Console::Log("Enemy Behaviour Exit for ID " + std::to_string(identifier));
-			GAME_OBJECT_MANAGER.RemoveComponent<TimerComponent>(identifier);
 		}
 };

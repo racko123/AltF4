@@ -709,3 +709,717 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_man
 Function: Engine::AssetManager::GetSound
 Line: 151
 ====================================
+====================================
+Error Report: 2024-10-26 19:02:51
+
+[2024-10-26 19:02:49] Console Initialised
+[2024-10-26 19:02:49] Using window settings from Assets/config.json
+[2024-10-26 19:02:50] Loaded Lua Script: LuaTest
+[2024-10-26 19:02:50] Loaded Lua Script: MyBehaviour
+[2024-10-26 19:02:50] Loaded Texture File: Background
+[2024-10-26 19:02:50] Loaded Texture File: Player
+[2024-10-26 19:02:50] Loaded Texture File: Slime
+[2024-10-26 19:02:50] Loaded Texture File: Wraith
+[2024-10-26 19:02:51] Loaded Music File: Megalovania
+[2024-10-26 19:02:51] Loaded Sound File: Roblox_Oof
+[2024-10-26 19:02:51] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 19:02:51] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 19:02:51] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 19:02:51] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 19:02:51] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 19:02:51] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 19:02:51] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 19:02:51] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 19:02:51] System: TransformSystem
+[2024-10-26 19:02:51] System: PhysicsSystem
+[2024-10-26 19:02:51] System: CollisionSystem
+[2024-10-26 19:02:51] System: LogicSystem
+[2024-10-26 19:02:51] System: TimerSystem
+[2024-10-26 19:02:51] System: AnimationSystem
+[2024-10-26 19:02:51] System: GraphicsSystem
+[2024-10-26 19:02:51] Loaded Level: SampleLevel
+[2024-10-26 19:02:51] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-26 19:03:47
+
+[2024-10-26 19:03:45] Console Initialised
+[2024-10-26 19:03:45] Using window settings from Assets/config.json
+[2024-10-26 19:03:45] Loaded Lua Script: LuaTest
+[2024-10-26 19:03:45] Loaded Lua Script: MyBehaviour
+[2024-10-26 19:03:45] Loaded Texture File: Background
+[2024-10-26 19:03:45] Loaded Texture File: Player
+[2024-10-26 19:03:45] Loaded Texture File: Slime
+[2024-10-26 19:03:45] Loaded Texture File: Wraith
+[2024-10-26 19:03:47] Loaded Music File: Megalovania
+[2024-10-26 19:03:47] Loaded Sound File: Roblox_Oof
+[2024-10-26 19:03:47] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 19:03:47] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 19:03:47] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 19:03:47] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 19:03:47] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 19:03:47] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 19:03:47] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 19:03:47] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 19:03:47] System: TransformSystem
+[2024-10-26 19:03:47] System: PhysicsSystem
+[2024-10-26 19:03:47] System: CollisionSystem
+[2024-10-26 19:03:47] System: LogicSystem
+[2024-10-26 19:03:47] System: TimerSystem
+[2024-10-26 19:03:47] System: AnimationSystem
+[2024-10-26 19:03:47] System: GraphicsSystem
+[2024-10-26 19:03:47] Loaded Level: SampleLevel
+[2024-10-26 19:03:47] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TransformComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-26 22:38:19
+
+[2024-10-26 22:30:52] Console Initialised
+[2024-10-26 22:30:52] Using window settings from Assets/config.json
+[2024-10-26 22:30:53] Loaded Lua Script: LuaTest
+[2024-10-26 22:30:53] Loaded Lua Script: MyBehaviour
+[2024-10-26 22:30:53] Loaded Texture File: Background
+[2024-10-26 22:30:53] Loaded Texture File: Player
+[2024-10-26 22:30:53] Loaded Texture File: Slime
+[2024-10-26 22:30:53] Loaded Texture File: Wraith
+[2024-10-26 22:30:54] Loaded Music File: Megalovania
+[2024-10-26 22:30:54] Loaded Sound File: Roblox_Oof
+[2024-10-26 22:30:54] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 22:30:54] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 22:30:54] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 22:30:54] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 22:30:54] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 22:30:54] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 22:30:54] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 22:30:54] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 22:30:54] System: TransformSystem
+[2024-10-26 22:30:54] System: PhysicsSystem
+[2024-10-26 22:30:54] System: CollisionSystem
+[2024-10-26 22:30:54] System: LogicSystem
+[2024-10-26 22:30:54] System: TimerSystem
+[2024-10-26 22:30:54] System: AnimationSystem
+[2024-10-26 22:30:54] System: GraphicsSystem
+[2024-10-26 22:30:54] Load Prefab: Background
+[2024-10-26 22:30:54] Load Prefab: Collider
+[2024-10-26 22:30:54] Load Prefab: DefaultPrefab
+[2024-10-26 22:30:54] Load Prefab: Player
+[2024-10-26 22:30:54] Load Prefab: Slime
+[2024-10-26 22:30:54] Loaded Level: SampleLevel
+[2024-10-26 22:30:54] Total Object Count: 5
+[2024-10-26 22:30:54] ------ Game has Stopped ------
+[2024-10-26 22:31:17] Debug Mode: Collision
+[2024-10-26 22:32:20] Current Level Saved: SampleLevel
+[2024-10-26 22:32:20] Total Object Count: 4
+[2024-10-26 22:34:16] Current Level Saved: SampleLevel
+[2024-10-26 22:34:16] Total Object Count: 8
+[2024-10-26 22:34:18] Saved Prefab: NewGameObject_13
+[2024-10-26 22:34:41] Saved Prefab: Collider
+[2024-10-26 22:34:54] Saved Prefab: Collider
+[2024-10-26 22:35:11] Current Level Saved: SampleLevel
+[2024-10-26 22:35:11] Total Object Count: 8
+[2024-10-26 22:35:24] Current Level Saved: SampleLevel
+[2024-10-26 22:35:24] Total Object Count: 8
+[2024-10-26 22:35:25] Loaded Level: SampleLevel
+[2024-10-26 22:35:25] Total Object Count: 8
+[2024-10-26 22:35:25] Loaded Lua Script: LuaTest
+[2024-10-26 22:35:25] Loaded Lua Script: MyBehaviour
+[2024-10-26 22:35:25] ------ Game is Initialising ------
+[2024-10-26 22:35:25] Player Behaviour Start for ID 6
+[2024-10-26 22:35:25] Enemy Behaviour Start for ID 9
+[2024-10-26 22:35:25] Enemy Behaviour Start for ID 10
+[2024-10-26 22:35:25] ------ Game is Playing ------
+[2024-10-26 22:35:26] PING
+[2024-10-26 22:35:26] PING
+[2024-10-26 22:35:27] PING
+[2024-10-26 22:35:27] PING
+[2024-10-26 22:35:28] PING
+[2024-10-26 22:35:28] PING
+[2024-10-26 22:35:29] PING
+[2024-10-26 22:35:29] PING
+[2024-10-26 22:35:30] PING
+[2024-10-26 22:35:30] PING
+[2024-10-26 22:35:31] PING
+[2024-10-26 22:35:31] PING
+[2024-10-26 22:35:32] PING
+[2024-10-26 22:35:32] PING
+[2024-10-26 22:35:33] Player Behaviour Exit for ID 6
+[2024-10-26 22:35:33] Enemy Behaviour Exit for ID 9
+[2024-10-26 22:35:33] Enemy Behaviour Exit for ID 10
+[2024-10-26 22:35:33] Loaded Level: SampleLevel
+[2024-10-26 22:35:33] Total Object Count: 8
+[2024-10-26 22:35:33] ------ Game has Stopped ------
+[2024-10-26 22:35:44] Renaming Prefab: NewGameObject_13 to SlimeLua
+[2024-10-26 22:35:44] Deleted Prefab: NewGameObject_13
+[2024-10-26 22:35:44] Saved Prefab: SlimeLua
+[2024-10-26 22:36:04] Renaming Prefab: SlimeLua to Wraith
+[2024-10-26 22:36:04] Deleted Prefab: SlimeLua
+[2024-10-26 22:36:04] Saved Prefab: Wraith
+[2024-10-26 22:36:33] Saved Prefab: Wraith
+[2024-10-26 22:36:42] Current Level Saved: SampleLevel
+[2024-10-26 22:36:42] Total Object Count: 9
+[2024-10-26 22:36:43] Loaded Level: SampleLevel
+[2024-10-26 22:36:43] Total Object Count: 9
+[2024-10-26 22:36:43] Loaded Lua Script: LuaTest
+[2024-10-26 22:36:43] Loaded Lua Script: MyBehaviour
+[2024-10-26 22:36:43] ------ Game is Initialising ------
+[2024-10-26 22:36:43] Player Behaviour Start for ID 6
+[2024-10-26 22:36:43] Enemy Behaviour Start for ID 9
+[2024-10-26 22:36:43] Enemy Behaviour Start for ID 10
+[2024-10-26 22:36:43] ------ Game is Playing ------
+[2024-10-26 22:36:44] PING
+[2024-10-26 22:36:44] PING
+[2024-10-26 22:36:45] PING
+[2024-10-26 22:36:45] PING
+[2024-10-26 22:36:46] PING
+[2024-10-26 22:36:46] PING
+[2024-10-26 22:36:47] PING
+[2024-10-26 22:36:47] PING
+[2024-10-26 22:36:48] PING
+[2024-10-26 22:36:48] PING
+[2024-10-26 22:36:48] Player Behaviour Exit for ID 6
+[2024-10-26 22:36:48] Enemy Behaviour Exit for ID 9
+[2024-10-26 22:36:48] Enemy Behaviour Exit for ID 10
+[2024-10-26 22:36:48] Loaded Level: SampleLevel
+[2024-10-26 22:36:48] Total Object Count: 9
+[2024-10-26 22:36:48] ------ Game has Stopped ------
+[2024-10-26 22:37:22] Saved Prefab: Wraith
+[2024-10-26 22:37:29] Saved Prefab: Wraith
+[2024-10-26 22:37:31] Saved Prefab: Wraith
+[2024-10-26 22:37:35] Saved Prefab: Wraith
+[2024-10-26 22:37:43] Saved Prefab: Player
+[2024-10-26 22:37:46] Saved Prefab: Slime
+[2024-10-26 22:38:00] Saved Prefab: Collider
+[2024-10-26 22:38:17] Current Level Saved: SampleLevel
+[2024-10-26 22:38:17] Total Object Count: 9
+[2024-10-26 22:38:18] Loaded Level: SampleLevel
+[2024-10-26 22:38:18] Total Object Count: 9
+[2024-10-26 22:38:18] Loaded Lua Script: LuaTest
+[2024-10-26 22:38:18] Loaded Lua Script: MyBehaviour
+[2024-10-26 22:38:18] ------ Game is Initialising ------
+[2024-10-26 22:38:18] Lua Test STARTO: 14
+[2024-10-26 22:38:18] Lua Test STARTO: 14
+[2024-10-26 22:38:18] Lua Test STARTO: 14
+[2024-10-26 22:38:18] Player Behaviour Start for ID 6
+[2024-10-26 22:38:18] Enemy Behaviour Start for ID 9
+[2024-10-26 22:38:18] Enemy Behaviour Start for ID 10
+[2024-10-26 22:38:18] Player Behaviour Start for ID 6
+[2024-10-26 22:38:18] Enemy Behaviour Start for ID 9
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Report: 2024-10-26 22:55:13
+
+[2024-10-26 22:54:52] Console Initialised
+[2024-10-26 22:54:52] Using window settings from Assets/config.json
+[2024-10-26 22:54:52] Loaded Lua Script: LuaTest
+[2024-10-26 22:54:52] Loaded Lua Script: MyBehaviour
+[2024-10-26 22:54:52] Loaded Texture File: Background
+[2024-10-26 22:54:52] Loaded Texture File: Player
+[2024-10-26 22:54:52] Loaded Texture File: Slime
+[2024-10-26 22:54:52] Loaded Texture File: Wraith
+[2024-10-26 22:54:54] Loaded Music File: Megalovania
+[2024-10-26 22:54:54] Loaded Sound File: Roblox_Oof
+[2024-10-26 22:54:54] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 22:54:54] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 22:54:54] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 22:54:54] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 22:54:54] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 22:54:54] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 22:54:54] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 22:54:54] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 22:54:54] System: TransformSystem
+[2024-10-26 22:54:54] System: PhysicsSystem
+[2024-10-26 22:54:54] System: CollisionSystem
+[2024-10-26 22:54:54] System: LogicSystem
+[2024-10-26 22:54:54] System: TimerSystem
+[2024-10-26 22:54:54] System: AnimationSystem
+[2024-10-26 22:54:54] System: GraphicsSystem
+[2024-10-26 22:54:54] Load Prefab: Background
+[2024-10-26 22:54:54] Load Prefab: Collider
+[2024-10-26 22:54:54] Load Prefab: DefaultPrefab
+[2024-10-26 22:54:54] Load Prefab: Player
+[2024-10-26 22:54:54] Load Prefab: Slime
+[2024-10-26 22:54:54] Load Prefab: Wraith
+[2024-10-26 22:54:54] Loaded Level: SampleLevel
+[2024-10-26 22:54:54] Total Object Count: 9
+[2024-10-26 22:54:54] ------ Game has Stopped ------
+[2024-10-26 22:54:58] Debug Mode: Collision
+[2024-10-26 22:55:00] Saved Prefab: Player
+[2024-10-26 22:55:05] Saved Prefab: DefaultPrefab
+[2024-10-26 22:55:07] Saved Prefab: Slime
+[2024-10-26 22:55:09] Saved Prefab: Wraith
+[2024-10-26 22:55:10] Saved Prefab: Collider
+[2024-10-26 22:55:12] Saved Prefab: Background
+[2024-10-26 22:55:13] Loaded Level: SampleLevel
+[2024-10-26 22:55:13] Total Object Count: 9
+[2024-10-26 22:55:13] Loaded Lua Script: LuaTest
+[2024-10-26 22:55:13] Loaded Lua Script: MyBehaviour
+[2024-10-26 22:55:13] ------ Game is Initialising ------
+[2024-10-26 22:55:13] Player Behaviour Start for ID 7
+[2024-10-26 22:55:13] Enemy Behaviour Start for ID 10
+[2024-10-26 22:55:13] Enemy Behaviour Start for ID 11
+[2024-10-26 22:55:13] Lua Test STARTO: 14
+[2024-10-26 22:55:13] Player Behaviour Start for ID 7
+[2024-10-26 22:55:13] Enemy Behaviour Start for ID 10
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Report: 2024-10-26 23:00:33
+
+[2024-10-26 23:00:01] Console Initialised
+[2024-10-26 23:00:01] Using window settings from Assets/config.json
+[2024-10-26 23:00:02] Loaded Lua Script: LuaTest
+[2024-10-26 23:00:02] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:00:02] Loaded Texture File: Background
+[2024-10-26 23:00:02] Loaded Texture File: Player
+[2024-10-26 23:00:02] Loaded Texture File: Slime
+[2024-10-26 23:00:02] Loaded Texture File: Wraith
+[2024-10-26 23:00:03] Loaded Music File: Megalovania
+[2024-10-26 23:00:03] Loaded Sound File: Roblox_Oof
+[2024-10-26 23:00:03] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 23:00:03] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 23:00:03] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 23:00:03] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 23:00:03] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 23:00:03] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 23:00:03] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 23:00:03] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 23:00:03] System: TransformSystem
+[2024-10-26 23:00:03] System: PhysicsSystem
+[2024-10-26 23:00:03] System: CollisionSystem
+[2024-10-26 23:00:03] System: LogicSystem
+[2024-10-26 23:00:03] System: TimerSystem
+[2024-10-26 23:00:03] System: AnimationSystem
+[2024-10-26 23:00:03] System: GraphicsSystem
+[2024-10-26 23:00:03] Load Prefab: Background
+[2024-10-26 23:00:03] Load Prefab: Collider
+[2024-10-26 23:00:03] Load Prefab: DefaultPrefab
+[2024-10-26 23:00:03] Load Prefab: Player
+[2024-10-26 23:00:03] Load Prefab: Slime
+[2024-10-26 23:00:03] Load Prefab: Wraith
+[2024-10-26 23:00:03] Loaded Level: SampleLevel
+[2024-10-26 23:00:03] Total Object Count: 9
+[2024-10-26 23:00:03] ------ Game has Stopped ------
+[2024-10-26 23:00:11] Saved Prefab: Player
+[2024-10-26 23:00:17] Debug Mode: Collision
+[2024-10-26 23:00:19] Saved Prefab: Player
+[2024-10-26 23:00:21] Loaded Level: SampleLevel
+[2024-10-26 23:00:21] Total Object Count: 9
+[2024-10-26 23:00:21] Loaded Lua Script: LuaTest
+[2024-10-26 23:00:21] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:00:21] ------ Game is Initialising ------
+[2024-10-26 23:00:21] Player Behaviour Start for ID 7
+[2024-10-26 23:00:21] Player Behaviour Start for ID 7
+[2024-10-26 23:00:21] Player Behaviour Start for ID 7
+[2024-10-26 23:00:21] Enemy Behaviour Start for ID 10
+[2024-10-26 23:00:21] Enemy Behaviour Start for ID 11
+[2024-10-26 23:00:21] Lua Test STARTO: 14
+[2024-10-26 23:00:21] ------ Game is Playing ------
+[2024-10-26 23:00:22] PING
+[2024-10-26 23:00:22] PING
+[2024-10-26 23:00:23] PING
+[2024-10-26 23:00:23] PING
+[2024-10-26 23:00:23] Player Behaviour Exit for ID 7
+[2024-10-26 23:00:23] Player Behaviour Exit for ID 7
+[2024-10-26 23:00:23] Player Behaviour Exit for ID 7
+[2024-10-26 23:00:23] Enemy Behaviour Exit for ID 10
+[2024-10-26 23:00:23] Enemy Behaviour Exit for ID 11
+[2024-10-26 23:00:23] Lua Test ENDO: 14
+[2024-10-26 23:00:23] Loaded Level: SampleLevel
+[2024-10-26 23:00:23] Total Object Count: 9
+[2024-10-26 23:00:23] ------ Game has Stopped ------
+[2024-10-26 23:00:25] Saved Prefab: Slime
+[2024-10-26 23:00:27] Saved Prefab: Wraith
+[2024-10-26 23:00:29] Saved Prefab: DefaultPrefab
+[2024-10-26 23:00:30] Saved Prefab: Collider
+[2024-10-26 23:00:31] Saved Prefab: Background
+[2024-10-26 23:00:33] Loaded Level: SampleLevel
+[2024-10-26 23:00:33] Total Object Count: 9
+[2024-10-26 23:00:33] Loaded Lua Script: LuaTest
+[2024-10-26 23:00:33] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:00:33] ------ Game is Initialising ------
+[2024-10-26 23:00:33] Player Behaviour Start for ID 7
+[2024-10-26 23:00:33] Player Behaviour Start for ID 7
+[2024-10-26 23:00:33] Enemy Behaviour Start for ID 10
+[2024-10-26 23:00:33] Enemy Behaviour Start for ID 11
+[2024-10-26 23:00:33] Lua Test STARTO: 14
+[2024-10-26 23:00:33] Player Behaviour Start for ID 7
+[2024-10-26 23:00:33] Enemy Behaviour Start for ID 10
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Report: 2024-10-26 23:01:05
+
+[2024-10-26 23:00:39] Console Initialised
+[2024-10-26 23:00:39] Using window settings from Assets/config.json
+[2024-10-26 23:00:40] Loaded Lua Script: LuaTest
+[2024-10-26 23:00:40] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:00:40] Loaded Texture File: Background
+[2024-10-26 23:00:40] Loaded Texture File: Player
+[2024-10-26 23:00:40] Loaded Texture File: Slime
+[2024-10-26 23:00:40] Loaded Texture File: Wraith
+[2024-10-26 23:00:41] Loaded Music File: Megalovania
+[2024-10-26 23:00:41] Loaded Sound File: Roblox_Oof
+[2024-10-26 23:00:41] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 23:00:41] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 23:00:41] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 23:00:41] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 23:00:41] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 23:00:41] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 23:00:42] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 23:00:42] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 23:00:42] System: TransformSystem
+[2024-10-26 23:00:42] System: PhysicsSystem
+[2024-10-26 23:00:42] System: CollisionSystem
+[2024-10-26 23:00:42] System: LogicSystem
+[2024-10-26 23:00:42] System: TimerSystem
+[2024-10-26 23:00:42] System: AnimationSystem
+[2024-10-26 23:00:42] System: GraphicsSystem
+[2024-10-26 23:00:42] Load Prefab: Background
+[2024-10-26 23:00:42] Load Prefab: Collider
+[2024-10-26 23:00:42] Load Prefab: DefaultPrefab
+[2024-10-26 23:00:42] Load Prefab: Player
+[2024-10-26 23:00:42] Load Prefab: Slime
+[2024-10-26 23:00:42] Load Prefab: Wraith
+[2024-10-26 23:00:42] Loaded Level: SampleLevel
+[2024-10-26 23:00:42] Total Object Count: 9
+[2024-10-26 23:00:42] ------ Game has Stopped ------
+[2024-10-26 23:00:44] Saved Prefab: Background
+[2024-10-26 23:00:46] Loaded Level: SampleLevel
+[2024-10-26 23:00:46] Total Object Count: 9
+[2024-10-26 23:00:46] Loaded Lua Script: LuaTest
+[2024-10-26 23:00:46] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:00:46] ------ Game is Initialising ------
+[2024-10-26 23:00:46] Player Behaviour Start for ID 7
+[2024-10-26 23:00:46] Enemy Behaviour Start for ID 10
+[2024-10-26 23:00:46] Enemy Behaviour Start for ID 11
+[2024-10-26 23:00:46] Lua Test STARTO: 14
+[2024-10-26 23:00:46] ------ Game is Playing ------
+[2024-10-26 23:00:47] PING
+[2024-10-26 23:00:47] PING
+[2024-10-26 23:00:48] Player Behaviour Exit for ID 7
+[2024-10-26 23:00:48] Enemy Behaviour Exit for ID 10
+[2024-10-26 23:00:48] Enemy Behaviour Exit for ID 11
+[2024-10-26 23:00:48] Lua Test ENDO: 14
+[2024-10-26 23:00:48] Loaded Level: SampleLevel
+[2024-10-26 23:00:48] Total Object Count: 9
+[2024-10-26 23:00:48] ------ Game has Stopped ------
+[2024-10-26 23:00:50] Saved Prefab: Collider
+[2024-10-26 23:00:51] Loaded Level: SampleLevel
+[2024-10-26 23:00:51] Total Object Count: 9
+[2024-10-26 23:00:51] Loaded Lua Script: LuaTest
+[2024-10-26 23:00:51] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:00:51] ------ Game is Initialising ------
+[2024-10-26 23:00:51] Player Behaviour Start for ID 7
+[2024-10-26 23:00:51] Enemy Behaviour Start for ID 10
+[2024-10-26 23:00:51] Enemy Behaviour Start for ID 11
+[2024-10-26 23:00:51] Lua Test STARTO: 14
+[2024-10-26 23:00:51] ------ Game is Playing ------
+[2024-10-26 23:00:52] PING
+[2024-10-26 23:00:52] PING
+[2024-10-26 23:00:53] PING
+[2024-10-26 23:00:53] PING
+[2024-10-26 23:00:53] Player Behaviour Exit for ID 7
+[2024-10-26 23:00:53] Enemy Behaviour Exit for ID 10
+[2024-10-26 23:00:53] Enemy Behaviour Exit for ID 11
+[2024-10-26 23:00:53] Lua Test ENDO: 14
+[2024-10-26 23:00:53] Loaded Level: SampleLevel
+[2024-10-26 23:00:53] Total Object Count: 9
+[2024-10-26 23:00:53] ------ Game has Stopped ------
+[2024-10-26 23:00:55] Saved Prefab: DefaultPrefab
+[2024-10-26 23:00:56] Loaded Level: SampleLevel
+[2024-10-26 23:00:56] Total Object Count: 9
+[2024-10-26 23:00:56] Loaded Lua Script: LuaTest
+[2024-10-26 23:00:56] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:00:56] ------ Game is Initialising ------
+[2024-10-26 23:00:56] Player Behaviour Start for ID 7
+[2024-10-26 23:00:56] Enemy Behaviour Start for ID 10
+[2024-10-26 23:00:56] Enemy Behaviour Start for ID 11
+[2024-10-26 23:00:56] Lua Test STARTO: 14
+[2024-10-26 23:00:56] ------ Game is Playing ------
+[2024-10-26 23:00:57] PING
+[2024-10-26 23:00:57] PING
+[2024-10-26 23:00:58] Player Behaviour Exit for ID 7
+[2024-10-26 23:00:58] Enemy Behaviour Exit for ID 10
+[2024-10-26 23:00:58] Enemy Behaviour Exit for ID 11
+[2024-10-26 23:00:58] Lua Test ENDO: 14
+[2024-10-26 23:00:58] Loaded Level: SampleLevel
+[2024-10-26 23:00:58] Total Object Count: 9
+[2024-10-26 23:00:58] ------ Game has Stopped ------
+[2024-10-26 23:00:59] Saved Prefab: Player
+[2024-10-26 23:01:00] Loaded Level: SampleLevel
+[2024-10-26 23:01:00] Total Object Count: 9
+[2024-10-26 23:01:00] Loaded Lua Script: LuaTest
+[2024-10-26 23:01:00] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:01:00] ------ Game is Initialising ------
+[2024-10-26 23:01:00] Player Behaviour Start for ID 7
+[2024-10-26 23:01:00] Player Behaviour Start for ID 7
+[2024-10-26 23:01:00] Enemy Behaviour Start for ID 10
+[2024-10-26 23:01:00] Enemy Behaviour Start for ID 11
+[2024-10-26 23:01:00] Lua Test STARTO: 14
+[2024-10-26 23:01:00] ------ Game is Playing ------
+[2024-10-26 23:01:01] PING
+[2024-10-26 23:01:01] PING
+[2024-10-26 23:01:01] Player Behaviour Exit for ID 7
+[2024-10-26 23:01:01] Player Behaviour Exit for ID 7
+[2024-10-26 23:01:01] Enemy Behaviour Exit for ID 10
+[2024-10-26 23:01:01] Enemy Behaviour Exit for ID 11
+[2024-10-26 23:01:01] Lua Test ENDO: 14
+[2024-10-26 23:01:01] Loaded Level: SampleLevel
+[2024-10-26 23:01:01] Total Object Count: 9
+[2024-10-26 23:01:01] ------ Game has Stopped ------
+[2024-10-26 23:01:03] Load Prefab: Slime
+[2024-10-26 23:01:04] Saved Prefab: Slime
+[2024-10-26 23:01:05] Loaded Level: SampleLevel
+[2024-10-26 23:01:05] Total Object Count: 9
+[2024-10-26 23:01:05] Loaded Lua Script: LuaTest
+[2024-10-26 23:01:05] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:01:05] ------ Game is Initialising ------
+[2024-10-26 23:01:05] Player Behaviour Start for ID 7
+[2024-10-26 23:01:05] Enemy Behaviour Start for ID 10
+[2024-10-26 23:01:05] Enemy Behaviour Start for ID 11
+[2024-10-26 23:01:05] Player Behaviour Start for ID 7
+[2024-10-26 23:01:05] Enemy Behaviour Start for ID 10
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Report: 2024-10-26 23:01:27
+
+[2024-10-26 23:01:10] Console Initialised
+[2024-10-26 23:01:10] Using window settings from Assets/config.json
+[2024-10-26 23:01:11] Loaded Lua Script: LuaTest
+[2024-10-26 23:01:11] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:01:11] Loaded Texture File: Background
+[2024-10-26 23:01:11] Loaded Texture File: Player
+[2024-10-26 23:01:11] Loaded Texture File: Slime
+[2024-10-26 23:01:11] Loaded Texture File: Wraith
+[2024-10-26 23:01:12] Loaded Music File: Megalovania
+[2024-10-26 23:01:12] Loaded Sound File: Roblox_Oof
+[2024-10-26 23:01:12] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 23:01:12] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 23:01:12] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 23:01:12] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 23:01:12] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 23:01:12] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 23:01:12] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 23:01:12] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 23:01:12] System: TransformSystem
+[2024-10-26 23:01:12] System: PhysicsSystem
+[2024-10-26 23:01:12] System: CollisionSystem
+[2024-10-26 23:01:12] System: LogicSystem
+[2024-10-26 23:01:12] System: TimerSystem
+[2024-10-26 23:01:12] System: AnimationSystem
+[2024-10-26 23:01:12] System: GraphicsSystem
+[2024-10-26 23:01:12] Load Prefab: Background
+[2024-10-26 23:01:12] Load Prefab: Collider
+[2024-10-26 23:01:12] Load Prefab: DefaultPrefab
+[2024-10-26 23:01:12] Load Prefab: Player
+[2024-10-26 23:01:12] Load Prefab: Slime
+[2024-10-26 23:01:12] Load Prefab: Wraith
+[2024-10-26 23:01:12] Loaded Level: SampleLevel
+[2024-10-26 23:01:12] Total Object Count: 9
+[2024-10-26 23:01:12] ------ Game has Stopped ------
+[2024-10-26 23:01:16] Saved Prefab: Slime
+[2024-10-26 23:01:27] Loaded Level: SampleLevel
+[2024-10-26 23:01:27] Total Object Count: 9
+[2024-10-26 23:01:27] Loaded Lua Script: LuaTest
+[2024-10-26 23:01:27] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:01:27] ------ Game is Initialising ------
+[2024-10-26 23:01:27] Enemy Behaviour Start for ID 10
+[2024-10-26 23:01:27] Enemy Behaviour Start for ID 11
+[2024-10-26 23:01:27] Player Behaviour Start for ID 7
+[2024-10-26 23:01:27] Enemy Behaviour Start for ID 10
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Report: 2024-10-26 23:03:36
+
+[2024-10-26 23:03:14] Console Initialised
+[2024-10-26 23:03:14] Using window settings from Assets/config.json
+[2024-10-26 23:03:15] Loaded Lua Script: LuaTest
+[2024-10-26 23:03:15] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:03:15] Loaded Texture File: Background
+[2024-10-26 23:03:15] Loaded Texture File: Player
+[2024-10-26 23:03:15] Loaded Texture File: Slime
+[2024-10-26 23:03:15] Loaded Texture File: Wraith
+[2024-10-26 23:03:16] Loaded Music File: Megalovania
+[2024-10-26 23:03:17] Loaded Sound File: Roblox_Oof
+[2024-10-26 23:03:17] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 23:03:17] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 23:03:17] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 23:03:17] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 23:03:17] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 23:03:17] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 23:03:17] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 23:03:17] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 23:03:17] System: TransformSystem
+[2024-10-26 23:03:17] System: PhysicsSystem
+[2024-10-26 23:03:17] System: CollisionSystem
+[2024-10-26 23:03:17] System: LogicSystem
+[2024-10-26 23:03:17] System: TimerSystem
+[2024-10-26 23:03:17] System: AnimationSystem
+[2024-10-26 23:03:17] System: GraphicsSystem
+[2024-10-26 23:03:17] Load Prefab: Background
+[2024-10-26 23:03:17] Load Prefab: Collider
+[2024-10-26 23:03:17] Load Prefab: DefaultPrefab
+[2024-10-26 23:03:17] Load Prefab: Player
+[2024-10-26 23:03:17] Load Prefab: Slime
+[2024-10-26 23:03:17] Load Prefab: Wraith
+[2024-10-26 23:03:17] Loaded Level: SampleLevel
+[2024-10-26 23:03:17] Total Object Count: 9
+[2024-10-26 23:03:17] ------ Game has Stopped ------
+[2024-10-26 23:03:35] Saved Prefab: Slime
+[2024-10-26 23:03:36] Loaded Level: SampleLevel
+[2024-10-26 23:03:36] Total Object Count: 9
+[2024-10-26 23:03:36] Loaded Lua Script: LuaTest
+[2024-10-26 23:03:36] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:03:36] ------ Game is Initialising ------
+[2024-10-26 23:03:36] Enemy Behaviour Start for ID 10
+[2024-10-26 23:03:36] Enemy Behaviour Start for ID 11
+[2024-10-26 23:03:36] Player Behaviour Start for ID 7
+[2024-10-26 23:03:36] Enemy Behaviour Start for ID 10
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Report: 2024-10-26 23:04:58
+
+[2024-10-26 23:04:50] Console Initialised
+[2024-10-26 23:04:50] Using window settings from Assets/config.json
+[2024-10-26 23:04:50] Loaded Lua Script: LuaTest
+[2024-10-26 23:04:50] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:04:50] Loaded Texture File: Background
+[2024-10-26 23:04:50] Loaded Texture File: Player
+[2024-10-26 23:04:51] Loaded Texture File: Slime
+[2024-10-26 23:04:51] Loaded Texture File: Wraith
+[2024-10-26 23:04:52] Loaded Music File: Megalovania
+[2024-10-26 23:04:52] Loaded Sound File: Roblox_Oof
+[2024-10-26 23:04:52] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 23:04:52] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 23:04:52] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 23:04:52] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 23:04:52] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 23:04:52] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 23:04:52] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 23:04:52] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 23:04:52] System: TransformSystem
+[2024-10-26 23:04:52] System: PhysicsSystem
+[2024-10-26 23:04:52] System: CollisionSystem
+[2024-10-26 23:04:52] System: LogicSystem
+[2024-10-26 23:04:52] System: TimerSystem
+[2024-10-26 23:04:52] System: AnimationSystem
+[2024-10-26 23:04:52] System: GraphicsSystem
+[2024-10-26 23:04:52] Load Prefab: Background
+[2024-10-26 23:04:52] Load Prefab: Collider
+[2024-10-26 23:04:52] Load Prefab: DefaultPrefab
+[2024-10-26 23:04:52] Load Prefab: Player
+[2024-10-26 23:04:52] Load Prefab: Slime
+[2024-10-26 23:04:52] Load Prefab: Wraith
+[2024-10-26 23:04:52] Loaded Level: SampleLevel
+[2024-10-26 23:04:52] Total Object Count: 9
+[2024-10-26 23:04:52] ------ Game has Stopped ------
+[2024-10-26 23:04:57] Saved Prefab: Slime
+[2024-10-26 23:04:58] Loaded Level: SampleLevel
+[2024-10-26 23:04:58] Total Object Count: 9
+[2024-10-26 23:04:58] Loaded Lua Script: LuaTest
+[2024-10-26 23:04:58] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:04:58] ------ Game is Initialising ------
+[2024-10-26 23:04:58] Enemy Behaviour Start for ID 10
+[2024-10-26 23:04:58] Enemy Behaviour Start for ID 11
+[2024-10-26 23:04:58] Player Behaviour Start for ID 7
+[2024-10-26 23:04:58] Enemy Behaviour Start for ID 10
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 266
+====================================
+====================================
+Error Report: 2024-10-26 23:11:53
+
+[2024-10-26 23:11:30] Console Initialised
+[2024-10-26 23:11:30] Using window settings from Assets/config.json
+[2024-10-26 23:11:31] Loaded Lua Script: LuaTest
+[2024-10-26 23:11:31] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:11:31] Loaded Texture File: Background
+[2024-10-26 23:11:31] Loaded Texture File: Player
+[2024-10-26 23:11:31] Loaded Texture File: Slime
+[2024-10-26 23:11:31] Loaded Texture File: Wraith
+[2024-10-26 23:11:32] Loaded Music File: Megalovania
+[2024-10-26 23:11:32] Loaded Sound File: Roblox_Oof
+[2024-10-26 23:11:32] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-26 23:11:32] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-26 23:11:32] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-26 23:11:32] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-26 23:11:32] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-26 23:11:32] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-26 23:11:32] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-26 23:11:32] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-26 23:11:32] System: TransformSystem
+[2024-10-26 23:11:32] System: PhysicsSystem
+[2024-10-26 23:11:32] System: CollisionSystem
+[2024-10-26 23:11:32] System: LogicSystem
+[2024-10-26 23:11:32] System: TimerSystem
+[2024-10-26 23:11:32] System: AnimationSystem
+[2024-10-26 23:11:32] System: GraphicsSystem
+[2024-10-26 23:11:32] Load Prefab: Background
+[2024-10-26 23:11:32] Load Prefab: Collider
+[2024-10-26 23:11:32] Load Prefab: DefaultPrefab
+[2024-10-26 23:11:32] Load Prefab: Player
+[2024-10-26 23:11:32] Load Prefab: Slime
+[2024-10-26 23:11:32] Load Prefab: Wraith
+[2024-10-26 23:11:32] Loaded Level: SampleLevel
+[2024-10-26 23:11:32] Total Object Count: 9
+[2024-10-26 23:11:32] ------ Game has Stopped ------
+[2024-10-26 23:11:40] Debug Mode: Collision
+[2024-10-26 23:11:43] Saved Prefab: Player
+[2024-10-26 23:11:51] Saved Prefab: Slime
+[2024-10-26 23:11:53] Loaded Level: SampleLevel
+[2024-10-26 23:11:53] Total Object Count: 9
+[2024-10-26 23:11:53] Loaded Lua Script: LuaTest
+[2024-10-26 23:11:53] Loaded Lua Script: MyBehaviour
+[2024-10-26 23:11:53] ------ Game is Initialising ------
+[2024-10-26 23:11:53] Player Behaviour Start for ID 7
+[2024-10-26 23:11:53] Enemy Behaviour Start for ID 10
+[2024-10-26 23:11:53] Enemy Behaviour Start for ID 11
+[2024-10-26 23:11:53] Player Behaviour Start for ID 7
+[2024-10-26 23:11:53] Enemy Behaviour Start for ID 10
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
+Line: 271
+====================================

@@ -35,6 +35,7 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 	{
 		if (gameObjectPool_[x].active == false)
 		{
+			// componentManager_.RemoveAllComponentsAtIndex(x);
 			gameObjectPool_[x].Reset();
 			gameObjectPool_[x].active = true;
 			gameObjectPool_[x].name = "NewGameObject_" + std::to_string(x);
@@ -51,7 +52,7 @@ void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 {
 	componentManager_.RemoveAllComponentsAtIndex(gameObject);
 	gameObjectPool_[gameObject].Reset();
-	poolMarker_ = gameObject;
+	if (poolMarker_ > gameObject) poolMarker_ = gameObject;
 
 	std::vector<size_t>::iterator it = std::find(activeGameObjects_.begin(), activeGameObjects_.end(), gameObject);
 	if (it != activeGameObjects_.end())
@@ -69,6 +70,7 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 			GameObject gameObject = CreateGameObject();
 			GameObjectData& data = gameObjectPool_[gameObject];
 			data.name = name + "_Instance";
+			data.isAPrefab = false;
 			data.isPrefabInstance = true;
 			data.prefabName = name;
 			data.lockPhysics = data.lockTransform = data.lockTexture = 
@@ -85,7 +87,7 @@ Engine::GameObject Engine::GameObjectManager::CreateClone(GameObject source)
 {
 	GameObject gameObject = CreateGameObject();
 	gameObjectPool_[gameObject] = gameObjectPool_[source];
-	gameObjectPool_[gameObject].name += "_Instance";
+	gameObjectPool_[gameObject].name += "_Clone";
 	componentManager_.CopyAllComponentsAtIndex(gameObject, source);
 	return gameObject;
 }
@@ -111,6 +113,7 @@ void Engine::GameObjectManager::RegisterPrefab(std::string const& name, GameObje
 		}
 	}
 
+	gameObjectPool_[gameObject].isAPrefab = true;
 	gameObjectPool_[gameObject].name = name;
 	prefabList_.push_back(std::make_pair(name, gameObject));
 }
@@ -180,6 +183,13 @@ void Engine::GameObjectManager::RenamePrefab(GameObject gameObject, std::string 
 	{
 		if (prefabList_[x].second == gameObject)
 		{
+			// save the prefab previous name if is it getting renamed
+			if (gameObjectPool_[gameObject].isPrefabRenamed == false)
+			{
+				gameObjectPool_[gameObject].isPrefabRenamed = true;
+				gameObjectPool_[gameObject].oldName = gameObjectPool_[gameObject].name;
+			}
+
 			prefabList_[x].first = name;
 			gameObjectPool_[gameObject].name = name;
 		}
@@ -268,6 +278,30 @@ bool Engine::GameObjectManager::ResizePool(size_t newSize)
 	activeGameObjects_.reserve(newSize);
 	componentManager_.ResizePools(newSize);
 	return true;
+}
+
+void Engine::GameObjectManager::ResetActiveObjects()
+{
+	for (size_t gameObject : activeGameObjects_)
+	{
+		componentManager_.RemoveAllComponentsAtIndex(gameObject);
+		gameObjectPool_[gameObject].Reset();
+		if (poolMarker_ > gameObject) poolMarker_ = gameObject;
+	}
+
+	activeGameObjects_.clear();
+}
+
+void Engine::GameObjectManager::ResetPrefabs()
+{
+	for (auto [prefabName, prefabId] : prefabList_)
+	{
+		componentManager_.RemoveAllComponentsAtIndex(prefabId);
+		gameObjectPool_[prefabId].Reset();
+		if (poolMarker_ > prefabId) poolMarker_ = prefabId;
+	}
+
+	prefabList_.clear();
 }
 
 void Engine::GameObjectManager::Reset()

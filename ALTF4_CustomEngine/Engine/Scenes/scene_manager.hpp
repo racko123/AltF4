@@ -62,9 +62,6 @@ namespace Engine
 			// Load the current scene
 			void LoadScene();
 
-			// Hard coded level for m1 rubric
-			void LoadStressTestLevel();		
-
 			// Set the game state
 			void SetGameState(GameState newGameState, bool triggerEvent = true);
 
