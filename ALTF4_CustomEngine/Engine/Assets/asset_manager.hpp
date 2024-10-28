@@ -70,13 +70,29 @@ namespace Engine
 			FMOD::Sound const& GetMusic(std::string const& fileName) const;
 			bool HasMusic(std::string const& fileName) const;
 
+			std::unordered_map<std::string, Shader>& GetAllShaders();
+			Shader& GetShader(std::string const& fileName);
+			bool HasShader(std::string const& fileName) const;
+
+			// Getter for sound file directory
+			std::string const& GetSoundFileDirectory() const;
+
+			// Getter for music file directory
+			std::string const& GetMusicFileDirectory() const;
+
+			// Getter for texture file directory
+			std::string const& GetTextureFileDirectory() const;
+
+			// Getter for shader file directory
+			 std::string const& GetShaderFileDirectory() const;
+
 			// Clear all assets
 			void Clear();
 
 		protected:
 			// Directories for all the assets
-			static inline std::string soundFileDirectory = "Assets/Audio/SFX";
-			static inline std::string musicFileDirectory = "Assets/Audio/BGM";
+			static inline std::string soundFileDirectory = "Assets/Audio/SFX/";
+			static inline std::string musicFileDirectory = "Assets/Audio/BGM/";
 			static inline std::string textureFileDirectory = "Assets/Textures/";
 			static inline std::string shaderFileDirectory = "Assets/Shaders/";
 

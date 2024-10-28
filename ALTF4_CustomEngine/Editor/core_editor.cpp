@@ -122,7 +122,14 @@ void Editor::GameEditor::DrawAssetView()
 			if (ImGui::MenuItem("Reload Textures"))
 			{
 				gameEngine_.GetAssetManager().LoadTextureFiles();
-				// gameEngine_.GetGraphicsManager().InitialiseTextureModel();
+				for (auto const& [textureName, textureId] : gameEngine_.GetAssetManager().GetAllTextures())
+				{
+					auto it = gameEngine_.GetGraphicsManager().models_.find(textureName);
+					if (it == gameEngine_.GetGraphicsManager().models_.end())
+					{
+						gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureId);
+					}
+				}			
 			}
 
 			if (ImGui::MenuItem("Reload Prefabs"))
@@ -134,33 +141,145 @@ void Editor::GameEditor::DrawAssetView()
 		}
 	}
 	ImGui::EndMenuBar();
+	
+	// Split the window into two columns
+	ImGui::Columns(2, nullptr, true);
 
 	// Asset List
-	ImGui::BeginChild("Asset List", ImVec2(250, 0), true);
-	for (std::filesystem::directory_entry const& entry :
-		std::filesystem::recursive_directory_iterator("Assets"))
+	ImGui::BeginChild("Asset List", ImVec2(0, 0), true);
+
+	if (ImGui::BeginTabBar("Asset Categories"))
 	{
-		if (entry.is_regular_file())
+		// Textures Tab
+		if (ImGui::BeginTabItem("Textures"))
 		{
-			if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetTextureFileDirectory()))
 			{
-				selectedFilePath = entry.path();
-
-				std::ifstream file(selectedFilePath);
-
-				if (file.is_open() == true)
+				if (entry.path().extension() == ".png")
 				{
-					fileContent.assign((std::istreambuf_iterator<char>(file)),
-						std::istreambuf_iterator<char>());
-					file.close();
+					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+					{
+						selectedFilePath = entry.path();
+					}
 				}
 			}
+			ImGui::EndTabItem();
 		}
-	}
 
+		// Music Tab
+		if (ImGui::BeginTabItem("Music"))
+		{
+			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetMusicFileDirectory()))
+			{
+				if (entry.path().extension() == ".mp3")
+				{
+					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+					{
+						selectedFilePath = entry.path();
+					}
+				}
+			}
+			ImGui::EndTabItem();
+		}
+
+		// Sound Tab
+		if (ImGui::BeginTabItem("Sound"))
+		{
+			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetSoundFileDirectory()))
+			{
+				if (entry.path().extension() == ".mp3")
+				{
+					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+					{
+						selectedFilePath = entry.path();
+					}
+				}
+			}
+			ImGui::EndTabItem();
+		}
+
+		// Shaders Tab
+		if (ImGui::BeginTabItem("Shaders"))
+		{
+			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetShaderFileDirectory()))
+			{
+				if (entry.path().extension() == ".vert" ||
+					entry.path().extension() == ".frag")
+				{
+					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+					{
+						selectedFilePath = entry.path();
+
+						std::ifstream file(selectedFilePath);
+						if (file.is_open())
+						{
+							fileContent.assign((std::istreambuf_iterator<char>(file)),
+								std::istreambuf_iterator<char>());
+							file.close();
+						}
+					}
+				}
+			}
+			ImGui::EndTabItem();
+		}
+
+		// Scripts Tab
+		if (ImGui::BeginTabItem("Scripts"))
+		{
+			for (const auto& entry : std::filesystem::directory_iterator("Assets/Scripts/"))
+			{
+				if (entry.path().extension() == ".lua")
+				{
+					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+					{
+						selectedFilePath = entry.path();
+
+						std::ifstream file(selectedFilePath);
+						if (file.is_open())
+						{
+							fileContent.assign((std::istreambuf_iterator<char>(file)),
+								std::istreambuf_iterator<char>());
+							file.close();
+						}
+					}
+				}
+			}
+			ImGui::EndTabItem();
+		}
+
+		// Json File Tab
+		if (ImGui::BeginTabItem("Json"))
+		{
+			for (std::filesystem::directory_entry const& entry : std::filesystem::recursive_directory_iterator("Assets/"))
+			{
+				if (entry.is_regular_file())
+				{
+					if (entry.path().extension() == ".json")
+					{
+						if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+						{
+							selectedFilePath = entry.path();
+
+							std::ifstream file(selectedFilePath);
+							if (file.is_open())
+							{
+								fileContent.assign((std::istreambuf_iterator<char>(file)),
+									std::istreambuf_iterator<char>());
+								file.close();
+							}
+						}
+					}
+				}
+			}
+			ImGui::EndTabItem();
+		}
+
+		ImGui::EndTabBar();
+	}
 	ImGui::EndChild();
 
 	// Set next GUI to right side of the asset view
+	ImGui::Columns(1);
 	ImGui::SameLine();
 
 	// Preview
@@ -181,7 +300,7 @@ void Editor::GameEditor::DrawAssetView()
 			selectedFilePath.extension() == ".frag")
 		{
 			ImGui::InputTextMultiline("##TextEditor", &fileContent,
-				ImVec2(-FLT_MIN, -20), // 20 is the buffer for the button height
+				ImVec2(-FLT_MIN, -25), // 25 is the buffer for the button height
 				ImGuiInputTextFlags_AllowTabInput);
 
 			if (ImGui::Button("Save Changes"))
@@ -228,12 +347,12 @@ void Editor::GameEditor::DrawAssetView()
 				}
 				else
 				{
-					ImGui::Text("Failed to load image.");
+					ImGui::Text("Failed to load image. Try Options/Reload Textures.");
 				}
 			}
 			else
 			{
-				ImGui::Text("Failed to load image.");
+				ImGui::Text("Failed to load image. Try Options/Reload Textures.");
 			}
 		}
 		else if (selectedFilePath.extension() == ".mp3")
@@ -281,7 +400,7 @@ void Editor::GameEditor::DrawAssetView()
 			}
 			else
 			{
-				ImGui::Text("Failed to load audio.");
+				ImGui::Text("Failed to load audio. Try Options/Reload Audio.");
 			}
 		}
 		else

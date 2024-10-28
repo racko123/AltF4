@@ -189,6 +189,26 @@ bool Engine::AssetManager::HasMusic(std::string const& fileName) const
     return (it != music_.end());
 }
 
+std::string const& Engine::AssetManager::GetSoundFileDirectory() const
+{
+    return Engine::AssetManager::soundFileDirectory;
+}
+
+std::string const& Engine::AssetManager::GetMusicFileDirectory() const
+{
+    return Engine::AssetManager::musicFileDirectory;
+}
+
+std::string const& Engine::AssetManager::GetTextureFileDirectory() const
+{
+    return Engine::AssetManager::textureFileDirectory;
+}
+
+std::string const& Engine::AssetManager::GetShaderFileDirectory() const
+{
+    return Engine::AssetManager::shaderFileDirectory;
+}
+
 void Engine::AssetManager::Clear()
 {
     textures_.clear();
