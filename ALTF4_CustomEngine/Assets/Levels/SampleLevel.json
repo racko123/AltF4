@@ -148,6 +148,28 @@
             "LogicComponent": {
                 "Behaviour": "Enemy"
             }
+        },
+        {
+            "Name": "Collider_Instance",
+            "Prefab": "Collider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    0.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    50.0
+                ],
+                "Tag": 0
+            }
         }
     ]
 }
