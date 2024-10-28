@@ -41,10 +41,10 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	inputManager_(),	
 	scriptingManager_(),
 	performanceManager_(),
-	componentManager_(maxObjects),
-	graphicsManager_(),
+	componentManager_(maxObjects),	
 
 	// Require dependencies
+	graphicsManager_(assetManager_),
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
 	serialiseManager_(gameObjectManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
@@ -186,4 +186,5 @@ void Engine::GameEngine::Terminate()
 	eventManager_.Clear();
 	inputManager_.Clear();
 	assetManager_.Clear();
+	graphicsManager_.Clear();
 }

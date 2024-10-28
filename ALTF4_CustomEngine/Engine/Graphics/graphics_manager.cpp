@@ -23,27 +23,15 @@
 
 namespace Engine
 {
-	std::unordered_map<std::string, GraphicsManager::Model> GraphicsManager::models_;
-	std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> GraphicsManager::renderLayer;
-	std::vector<RenderOrder> GraphicsManager::renderOrder;
-	Shader* GraphicsManager::currentShader = nullptr;
-	std::vector<glm::mat3> GraphicsManager::instanceTransformMatrix;
-}
-
-
-namespace Engine
-{
-	GraphicsManager::GraphicsManager() 
+	GraphicsManager::GraphicsManager(AssetManager& assetManager)
+		: assetManager_(assetManager)
 	{
-		renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, DEBUG, UI };
-		renderLayer =
+		renderOrderNames = { "[0] Background", "[1] Middleground", "[2] Foreground", "[3] UI" };
+		renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, UI };
+		for (RenderOrder order : renderOrder)
 		{
-			{BACKGROUND, {}},		// Background layer
-			{MIDDLEGROUND, {}},		// Middle layer
-			{FOREGROUND, {}},		// Foreground layer
-			{DEBUG, {}},			// Debug layer
-			{UI, {}}				// UI layer
-		};
+			renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
+		}
 	}
 
 
@@ -409,58 +397,82 @@ namespace Engine
 	}
 
 
-	glm::mat3 GraphicsManager::CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation)
+	Matrix3x3 GraphicsManager::CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation)
 	{
 		// Calculate World Position to account for origin at top left
-		glm::vec2 worldPosition = glm::vec2
+		Vector2D worldPosition = Vector2D
 		(
 			position.x - (Window::GLFWApplication::windowWidth / 2.0f),
 			(Window::GLFWApplication::windowHeight / 2.0f) - position.y
 		);
 
-		// Model matrix
-		glm::mat4 modelMatrix(1.0f);
+		//// Using GLM Lib
+		//// Model matrix
+		//glm::mat4 modelMatrix(1.0f);
+		//
+		//// Translation
+		//glm::vec3 translateMatrix{ worldPosition.x, worldPosition.y, 0.0f };
+		//
+		//// Scaling
+		//glm::vec3 scaleMatrix{ scale.x , scale.y, 1.0f };
+		//
+		//// Rotation
+		//GLfloat rotationAngle = rotation;
+		//
+		//// Apply transformations
+		//modelMatrix = glm::translate(modelMatrix, translateMatrix); // Translation
+		//modelMatrix = glm::rotate(modelMatrix, glm::radians(rotationAngle), glm::vec3(0.0f, 0.0f, 1.0f)); // Rotation (0 degrees)
+		//modelMatrix = glm::scale(modelMatrix, scaleMatrix); // Scaling
+		//
+		//// Set up world to NDC matrix
+		//glm::mat4 world_to_NDC_matrix(1.0f);
+		//glm::vec3 world_scaling_matrix{ 2.0f / Window::GLFWApplication::windowWidth, 2.0f / Window::GLFWApplication::windowHeight, 1.0f };
+		//world_to_NDC_matrix = glm::scale(world_to_NDC_matrix, world_scaling_matrix);
+		//
+		//// Combine transformations (model to NDC)
+		//glm::mat4 model_to_NDC_matrix(1.0f);
+		//model_to_NDC_matrix = world_to_NDC_matrix * modelMatrix;
+		// 
+		// Convert to 3x3 matrix for further operations (for 2D transformations)
+		//Matrix modelToDisplayTransform({
+		//	model_to_NDC_matrix[0][0], model_to_NDC_matrix[0][1], 0.0f,
+		//	model_to_NDC_matrix[1][0], model_to_NDC_matrix[1][1], 0.0f,
+		//	model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f });
 
-		// Translation
-		glm::vec3 translateMatrix{ worldPosition.x, worldPosition.y, 0.0f };
+		// Using Matrix3x3 Lib
+		// Create translation matrix
+		Matrix3x3 translateMatrix;
+		CreateTranslationMatrix(translateMatrix, worldPosition.x, worldPosition.y);
 
-		// Scaling
-		glm::vec3 scaleMatrix{ scale.x , scale.y, 1.0f };
+		// Create rotation matrix
+		Matrix3x3 rotationMatrix;
+		CreateDegreeRotationMatrix(rotationMatrix, rotation);
 
-		// Rotation
-		GLfloat rotationAngle = rotation;
+		// Create scaling matrix
+		Matrix3x3 scaleMatrix;
+		CreateScalingMatrix(scaleMatrix, scale.x, scale.y);
 
 		// Apply transformations
-		modelMatrix = glm::translate(modelMatrix, translateMatrix); // Translation
-		modelMatrix = glm::rotate(modelMatrix, glm::radians(rotationAngle), glm::vec3(0.0f, 0.0f, 1.0f)); // Rotation (0 degrees)
-		modelMatrix = glm::scale(modelMatrix, scaleMatrix); // Scaling
+		Matrix3x3 modelMatrix = translateMatrix * rotationMatrix * scaleMatrix;
 
 		// Set up world to NDC matrix
-		glm::mat4 world_to_NDC_matrix(1.0f);
-		glm::vec3 world_scaling_matrix{ 2.0f / Window::GLFWApplication::windowWidth, 2.0f / Window::GLFWApplication::windowHeight, 1.0f };
-		world_to_NDC_matrix = glm::scale(world_to_NDC_matrix, world_scaling_matrix);
+		Matrix3x3 world_to_NDC_matrix;
+		CreateScalingMatrix(world_to_NDC_matrix, 
+			2.0f / Window::GLFWApplication::windowWidth, 
+			2.0f / Window::GLFWApplication::windowHeight);
 
-		// Combine transformations (model to NDC)
-		glm::mat4 model_to_NDC_matrix(1.0f);
-		model_to_NDC_matrix = world_to_NDC_matrix * modelMatrix;
-
-		// Convert to 3x3 matrix for further operations (for 2D transformations)
-		glm::mat3 modelToDisplayTransform = glm::mat3
-		(
-			model_to_NDC_matrix[0][0], model_to_NDC_matrix[0][1], 0,
-			model_to_NDC_matrix[1][0], model_to_NDC_matrix[1][1], 0,
-			model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f
-		);
-
-		return modelToDisplayTransform;
+		// Apply transformations
+		Matrix3x3 model_to_NDC_matrix = world_to_NDC_matrix * modelMatrix;
+		
+		return model_to_NDC_matrix;
 	}
 
 
-	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3>& transformMatrix, std::string model)
+	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model)
 	{
 		// Get the Shader and use the shader program if it is not the same
-		auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
-		Shader& componentShader = shaderProgramContainer["texture"];
+		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
+		Shader& componentShader = assetManager_.GetShader("texture");
 		if (currentShader != &componentShader)
 		{
 			componentShader.UseShaderProgram();
@@ -515,7 +527,7 @@ namespace Engine
 			transformMatrix.data()
 		);
 		glBindVertexArray(componentModel.vaoID_);
-		
+
 
 		// Step 2: Setup instancing attributes for transformation matrix
 		// Each matrix will take up 3 attributes (since it's a 3x3 matrix)
@@ -529,20 +541,20 @@ namespace Engine
 		// Step 3: Perform instanced draw call
 		glDrawElementsInstanced
 		(
-			componentModel.primitiveType_, 
-			componentModel.drawElementCount_, 
-			GL_UNSIGNED_SHORT, 
-			NULL, 
+			componentModel.primitiveType_,
+			componentModel.drawElementCount_,
+			GL_UNSIGNED_SHORT,
+			NULL,
 			static_cast<GLsizei>(transformMatrix.size())
 		);
 		glDeleteBuffers(1, &instanceVBO);
 	}
 
 
-	void Engine::GraphicsManager::DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4 const& color)
+	void Engine::GraphicsManager::DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color)
 	{
-		std::unordered_map<std::string, Shader>& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
-		Shader& componentShader = shaderProgramContainer["color"];
+		// std::unordered_map<std::string, Shader>& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
+		Shader& componentShader = assetManager_.GetShader("color");
 		if (currentShader != &componentShader)
 		{
 			componentShader.UseShaderProgram();
@@ -605,15 +617,12 @@ namespace Engine
 		scale.Set(ComputeLength(direction), lineWidth);
 		float rotation = -1.0f * atan2f(direction.y, direction.x) * (180.0f / PI);
 		Vector2D position = startPos + direction * 0.5f;
-		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
-		glm::vec4 color = 
-		{ 
-			Color4D(presetcolor).red, 
-			Color4D(presetcolor).green, 
-			Color4D(presetcolor).blue, 
-			0.5f 
-		};
-		DrawColor(transform, "line", color);
+		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
+		
+		Color4D color4d(presetcolor);
+		color4d.alpha = 0.5f;
+
+		DrawColor(transform, "line", color4d);
 
 		glDisable(GL_BLEND);
 	}
@@ -624,20 +633,15 @@ namespace Engine
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-		Color4D color4d = Color4D(presetcolor);
-		glm::vec4 color =
-		{
-			color4d.red,
-			color4d.green,
-			color4d.blue,
-			0.5f
-		};
+		Color4D color4d(presetcolor);
+		color4d.alpha = 0.5f;
+
 		Vector2D scale{ radius, radius };
 		float rotation = 0.0f;
 		Vector2D position = pos;
-		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
+		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
 
-		DrawColor(transform, "circle", color);
+		DrawColor(transform, "circle", color4d);
 
 		glDisable(GL_BLEND);
 	}
@@ -648,20 +652,15 @@ namespace Engine
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-		Color4D color4d = Color4D(presetcolor);
-		glm::vec4 color =
-		{
-			color4d.red,
-			color4d.green,
-			color4d.blue,
-			0.5f
-		};
+		Color4D color4d(presetcolor);
+		color4d.alpha = 0.5f;
+
 		Vector2D scale{ dotScale, dotScale };
 		float rotation = 0;
 		Vector2D position = pos;
-		glm::mat3 transform = CalculateTransformationMatrix(position, scale, rotation);
+		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
 
-		DrawColor(transform, "dot", color);
+		DrawColor(transform, "dot", color4d);
 
 		glDisable(GL_BLEND);
 	}
@@ -672,17 +671,11 @@ namespace Engine
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-		Color4D color4d = Color4D(presetcolor);
-		glm::vec4 color =
-		{
-			color4d.red,
-			color4d.green,
-			color4d.blue,
-			0.5f
-		};
+		Color4D color4d(presetcolor);
+		color4d.alpha = 0.5f;
 
-		glm::mat3 transform = CalculateTransformationMatrix(pos, size, rotation);
-		DrawColor(transform, "square", color);
+		Matrix3x3 transform = CalculateTransformationMatrix(pos, size, rotation);
+		DrawColor(transform, "square", color4d);
 
 		glDisable(GL_BLEND);
 	}
@@ -698,5 +691,15 @@ namespace Engine
 	{
 		instanceTransformMatrix.clear();
 		instanceTransformMatrix.reserve(16);
+	}
+
+	void GraphicsManager::Clear()
+	{
+		models_.clear();
+		currentShader = nullptr;
+		renderLayer.clear();
+		renderOrder.clear();
+		instanceTransformMatrix.clear();
+		renderOrderNames.clear();
 	}
 }

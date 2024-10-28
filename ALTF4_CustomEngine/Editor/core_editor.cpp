@@ -857,6 +857,11 @@ void Editor::GameEditor::DrawInspector()
 						texture.modelRef_ = textureList[currentTextureIndex];
 					}
 
+					// Layer
+					ImGui::Text("Render Layer:");
+					ImGui::Combo("##TextureRenderLayer", &texture.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
+						static_cast<int>(gameEngine_.GetGraphicsManager().renderOrderNames.size()));
+
 					// Remove Component
 					if (ImGui::Button("Remove Texture"))
 					{
@@ -933,6 +938,11 @@ void Editor::GameEditor::DrawInspector()
 					// Color
 					ImGui::Text("Color:");
 					ImGui::InputFloat4("##Color", color.color_);
+
+					// Layer
+					ImGui::Text("Render Layer:");
+					ImGui::Combo("##ColorRenderLayer", &color.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
+						static_cast<int>(gameEngine_.GetGraphicsManager().renderOrderNames.size()));
 
 					// Remove Component
 					if (ImGui::Button("Remove Color"))

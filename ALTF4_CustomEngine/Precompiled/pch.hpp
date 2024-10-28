@@ -183,16 +183,8 @@
 #include "Math/color4d.hpp"
 
 //===================//
-//	Graphics
+//	OTHER DEFINES
 //===================//
-enum RenderOrder : char
-{
-	BACKGROUND = 0,
-	MIDDLEGROUND,
-	FOREGROUND,
-	DEBUG,
-	UI
-};
 
 #define PI 3.141592653589f
 #define UNREFERENCED_PARAMETER(x) (void)x

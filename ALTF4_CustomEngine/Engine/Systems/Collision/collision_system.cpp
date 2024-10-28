@@ -65,7 +65,7 @@ namespace Engine
             // Draw green if colliding
             if (collisionComponent.IsColliding())
             {
-                Engine::GraphicsManager::DebugDrawSquare
+                GRAPHICS_MANAGER.DebugDrawSquare
                 (
                     collisionComponent.GetPosition(),
                     Vector2D
@@ -81,7 +81,7 @@ namespace Engine
             // Draw red if not colliding
             else
             {
-                Engine::GraphicsManager::DebugDrawSquare
+                GRAPHICS_MANAGER.DebugDrawSquare
                 (
                     collisionComponent.GetPosition(),
                     Vector2D

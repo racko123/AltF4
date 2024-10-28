@@ -17,11 +17,6 @@
 //===================//
 //  DEFINITIONS
 //===================//
-namespace Engine
-{
-    std::unordered_map<std::string, Shader> AssetManager::shaders_;
-}
-
 
 std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory)
 {
@@ -138,24 +133,28 @@ void Engine::AssetManager::LoadShaderFiles()
     for (FileDirectory const& directory : FindFiles(shaderFileDirectory))
     {
         std::string const& fileName = directory.second;
-        if (fileName.find("color") != std::string::npos)
-        {
-            if (shaders_.find("color") == shaders_.end())
-            {
-                std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
-                std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
-                shaders_["color"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
-            }
-        }
-        else if (fileName.find("texture") != std::string::npos)
-        {
-            if (shaders_.find("texture") == shaders_.end())
-            {
-                std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
-                std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
-                shaders_["texture"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
-            }
-        }
+        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+
+        //if (fileName.find("color") != std::string::npos)
+        //{
+        //    if (shaders_.find("color") == shaders_.end())
+        //    {
+        //        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        //        std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        //        shaders_["color"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+        //    }
+        //}
+        //else if (fileName.find("texture") != std::string::npos)
+        //{
+        //    if (shaders_.find("texture") == shaders_.end())
+        //    {
+        //        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        //        std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        //        shaders_["texture"] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+        //    }
+        //}
     }
 }
 
@@ -186,6 +185,23 @@ bool Engine::AssetManager::HasTexture(std::string const& fileName) const
 std::unordered_map<std::string, Engine::Shader>& Engine::AssetManager::GetAllShaders()
 {
     return shaders_;
+}
+
+Engine::Shader& Engine::AssetManager::GetShader(std::string const& fileName)
+{
+    auto it = shaders_.find(fileName);
+    if (it == shaders_.end())
+    {
+        THROW_ERROR("Shader not found: " + fileName);
+    }
+
+    return it->second;
+}
+
+bool Engine::AssetManager::HasShader(std::string const& fileName) const
+{
+    auto it = shaders_.find(fileName);
+    return (it != shaders_.end());
 }
 
 
@@ -237,5 +253,6 @@ void Engine::AssetManager::Clear()
 {
     textures_.clear();
     music_.clear();
-    sounds_.clear();  
+    sounds_.clear();
+    shaders_.clear();
 }

@@ -23,89 +23,7 @@
             "TextureComponent": {
                 "ModelReference": "Background",
                 "ShaderReference": "texture",
-                "Layer" : 0
-            }
-        },
-        {
-            "Name": "Slime",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.75,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    100.0,
-                    100.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    75.0,
-                    75.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Slime",
-                "ShaderReference": "texture",
-                "Layer" : 1
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "Enemy"
-            }
-        },
-        {
-            "Name": "Slime",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.75,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    300.0,
-                    200.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    75.0,
-                    75.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Slime",
-                "ShaderReference": "texture",
-                "Layer" : 1
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "LuaTest"
+                "Layer": 1
             }
         },
         {
@@ -140,13 +58,95 @@
             "TextureComponent": {
                 "ModelReference": "Player",
                 "ShaderReference": "texture",
-                "Layer": 2
+                "Layer": 1
             },
             "CollisionComponent": {
                 "CollisionType": 2
             },
             "LogicComponent": {
                 "Behaviour": "Player"
+            }
+        },
+        {
+            "Name": "Slime",
+            "PhysicsComponent": {
+                "FrictionFactor": 0.75,
+                "IsUsingExternalForces": true,
+                "Mass": 1.0,
+                "Velocity": [
+                    0.0,
+                    0.0
+                ]
+            },
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    300.0,
+                    200.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    75.0,
+                    75.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Slime",
+                "ShaderReference": "texture",
+                "Layer": 1
+            },
+            "CollisionComponent": {
+                "CollisionType": 2
+            },
+            "LogicComponent": {
+                "Behaviour": "LuaTest"
+            }
+        },
+        {
+            "Name": "Slime",
+            "PhysicsComponent": {
+                "FrictionFactor": 0.75,
+                "IsUsingExternalForces": true,
+                "Mass": 1.0,
+                "Velocity": [
+                    0.0,
+                    0.0
+                ]
+            },
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    100.0,
+                    100.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    75.0,
+                    75.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Slime",
+                "ShaderReference": "texture",
+                "Layer": 1
+            },
+            "CollisionComponent": {
+                "CollisionType": 2
+            },
+            "LogicComponent": {
+                "Behaviour": "Enemy"
             }
         }
     ]

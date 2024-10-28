@@ -33,6 +33,15 @@
 
 namespace Engine
 {
+	enum RenderOrder : char
+	{
+		BACKGROUND = 0,
+		MIDDLEGROUND,
+		FOREGROUND,
+		DEBUG,
+		UI
+	};
+
 	class GraphicsManager
 	{
 	public:
@@ -40,8 +49,8 @@ namespace Engine
 		//===================//
 		// Interface
 		//===================//
-		// Default constructor
-		GraphicsManager();
+		// Parameterised constructor
+		GraphicsManager(AssetManager& assetManager);
 
 		// Initialise all texture and color model
 		// void InitialiseModel();
@@ -68,31 +77,33 @@ namespace Engine
 		void InitialiseColorCircle();
 
 		// Render with texture
-		static void DrawTexture(std::vector<glm::mat3>& transformMatrix, std::string model);
+		void DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model);
 
 		// Render with color
-		static void DrawColor(glm::mat3& transformMatrix, std::string drawShape, glm::vec4 const& color);
+		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color);
 
 		// Draw a line with the specified start and end positions, color, and line width
-		static void DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawLine(Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a circle with the specified position and radius
-		static void DebugDrawCircle(Vector2D pos, float radius, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawCircle(Vector2D pos, float radius, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a dot at the specified position with the given scale
-		static void DebugDrawDot(Vector2D pos, float dotScale = 1.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawDot(Vector2D pos, float dotScale = 1.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Draw a square at the specified position and size
-		static void DebugDrawSquare(Vector2D pos, Vector2D size, float rotation = 0, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawSquare(Vector2D pos, Vector2D size, float rotation = 0, PresetColor presetcolor = PresetColor::COLOR_RED);
 
 		// Calculate the transform for the model_to_display matrix for rendering
-		static glm::mat3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
+		Matrix3x3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
 
 		// Set currentShader pointer to null so that next frame it can check
 		// with the shader program used.
-		static void ClearRender();
+		void ClearRender();
 
-		static void ClearInstanceTransform();
+		void ClearInstanceTransform();
+
+		void Clear();
 
 		// Model or Mesh 
 		struct Model
@@ -110,12 +121,15 @@ namespace Engine
 		//===================//
 
 		// Map container that holds all the model
-		static std::unordered_map<std::string, Model> models_;
+		std::unordered_map<std::string, Model> models_;
+		Shader* currentShader;
+		std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> renderLayer;
+		std::vector<RenderOrder> renderOrder;
+		std::vector<const char*> renderOrderNames;
+		std::vector<glm::mat3> instanceTransformMatrix;
 
-		static Shader* currentShader;
-		static std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> renderLayer;
-		static std::vector<RenderOrder> renderOrder;
-		static std::vector<glm::mat3> instanceTransformMatrix;
+	private:
+		AssetManager& assetManager_;
 	};
 }
 
