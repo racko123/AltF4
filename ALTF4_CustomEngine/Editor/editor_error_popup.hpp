@@ -40,7 +40,7 @@ namespace Editor
 			void DrawErrorPopUp();
 
 			// Create the pop up error message in the editor
-			void ShowErrorPopUp(ErrorType type, std::string errorMessage);
+			void ShowErrorPopUp(ErrorType type = ErrorType::Default, std::string errorMessage = "");
 
 		private:
 			bool showError_ = false;

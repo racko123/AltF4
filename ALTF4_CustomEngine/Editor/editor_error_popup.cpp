@@ -36,9 +36,10 @@ void Editor::ErrorPopUpHelper::DrawErrorPopUp()
 		showError_ = false;
 	}
 
-	if (ImGui::BeginPopupModal("Error"))
+	if (ImGui::BeginPopupModal("Error", nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove))
 	{
-		ImVec2 popupSize = ImGui::GetWindowSize();
+		ImVec2 popupSize(800, 90);
+		ImGui::SetWindowSize(popupSize);
 		ImVec2 center = ImGui::GetMainViewport()->Size;
 		ImVec2 popupPos((center.x - popupSize.x) * 0.5f, (center.y - popupSize.y) * 0.5f);
 		ImGui::SetWindowPos(popupPos);
@@ -51,7 +52,8 @@ void Editor::ErrorPopUpHelper::DrawErrorPopUp()
 				break;
 
 			default:
-				ImGui::Text("ERROR ENCOUNTERED");
+				ImGui::Text("UNKNOWN ERROR ENCOUNTERED");
+				ImGui::Text(errorMessage_.c_str());
 				break;
 		}
 		
