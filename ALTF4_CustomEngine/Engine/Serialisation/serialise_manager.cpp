@@ -291,6 +291,17 @@ namespace Engine
 					ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(gameObject), jsonFile["LogicComponent"]);
 					if (isPrefab) manager.GetObjectData(gameObject).lockLogic = false;
 				}
+
+				if (jsonFile.contains("CameraComponent"))
+				{
+					if (manager.IsComponentActive<CameraComponent>(gameObject) == false)
+					{
+						manager.AddComponent<CameraComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<CameraComponent>(gameObject), jsonFile["CameraComponent"], gameObject);
+					if (isPrefab) manager.GetObjectData(gameObject).lockLogic = false;
+				}
 			}
 		}
 	}

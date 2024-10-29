@@ -107,6 +107,25 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+		
+		Matrix3x3 cameraTransform;
+
+		// Get active camera index
+		int activeCameraIndex = services_.GetCameraManager().activeCamera;
+		if (activeCameraIndex >= 0)
+		{
+			CameraComponent& activeCamera = cameraPool.GetObjectReference(activeCameraIndex);
+			cameraTransform = activeCamera.worldToNDCTransform;
+		}
+		// Use the default camera transform if there is no active camera: For Editor mode
+		else
+		{
+			CreateScalingMatrix(cameraTransform,
+				2.0f / Window::GLFWApplication::windowWidth,
+				2.0f / Window::GLFWApplication::windowHeight);
+		}
+
 
 		GRAPHICS_MANAGER.ClearInstanceTransform();
 		// For each layer
@@ -128,7 +147,6 @@ namespace Engine
 				TransformComponent& transform = transformPool.GetObjectReference(pair.second);
 				TextureComponent& textureComponent = texturePool.GetObjectReference(pair.second);
 
-
 				Matrix3x3 componentTransformMatrix;
 				// Calculate the transformation matrix
 				if (currentTexture == textureComponent.GetModelRef())
@@ -137,7 +155,8 @@ namespace Engine
 					(
 						transform.position,
 						transform.scale,
-						transform.rotation
+						transform.rotation,
+						cameraTransform
 					);
 					GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 				}
@@ -154,7 +173,8 @@ namespace Engine
 					(
 						transform.position,
 						transform.scale,
-						transform.rotation
+						transform.rotation,
+						cameraTransform
 					);
 					GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 				}		

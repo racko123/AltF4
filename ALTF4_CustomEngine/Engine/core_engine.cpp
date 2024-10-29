@@ -43,6 +43,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	performanceManager_(),
 	componentManager_(maxObjects),	
 	graphicsManager_(),
+	cameraManager_(),
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
@@ -62,7 +63,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		performanceManager_,
 		assetManager_,
 		graphicsManager_,
-		audioManager_
+		audioManager_,
+		cameraManager_
 	),
 	systemManager_(services_)
 {
@@ -102,6 +104,7 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::LogicSystem>("LogicSystem");
 	systemManager_.RegisterSystem<Engine::TimerSystem>("TimerSystem");
 	systemManager_.RegisterSystem<Engine::AnimationSystem>("AnimationSystem");
+	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems

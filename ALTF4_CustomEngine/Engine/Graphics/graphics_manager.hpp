@@ -27,6 +27,7 @@
 // Reference to GLFW Application
 #include "../../Window/Application/glfw_application.hpp"
 
+
 //===================//
 //  DECLARATION
 //===================//
@@ -83,26 +84,58 @@ namespace Engine
 		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader);
 
 		// Draw a line with the specified start and end positions, color, and line width
-		void DebugDrawLine(Shader& componentShader, Vector2D startPos, Vector2D endPos, float lineWidth = 10.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawLine
+		(
+			Shader& componentShader, 
+			Vector2D startPos, 
+			Vector2D endPos, 
+			Matrix3x3 worldToNDCTransform,
+			float lineWidth = 10.0f, 
+			PresetColor presetcolor = PresetColor::COLOR_RED
+		);
 
 		// Draw a circle with the specified position and radius
-		void DebugDrawCircle(Shader& componentShader, Vector2D pos, float radius, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawCircle
+		(
+			Shader& componentShader, 
+			Vector2D pos, 
+			float radius, 
+			Matrix3x3 worldToNDCTransform,
+			PresetColor presetcolor = PresetColor::COLOR_RED
+		);
 
 		// Draw a dot at the specified position with the given scale
-		void DebugDrawDot(Shader& componentShader, Vector2D pos, float dotScale = 1.0f, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawDot
+		(
+			Shader& componentShader, 
+			Vector2D pos, 
+			Matrix3x3 worldToNDCTransform,
+			float dotScale = 1.0f, 
+			PresetColor presetcolor = PresetColor::COLOR_RED
+		);
 
 		// Draw a square at the specified position and size
-		void DebugDrawSquare(Shader& componentShader, Vector2D pos, Vector2D size, float rotation = 0, PresetColor presetcolor = PresetColor::COLOR_RED);
+		void DebugDrawSquare
+		(
+			Shader& componentShader, 
+			Vector2D pos, 
+			Vector2D size, 
+			Matrix3x3 worldToNDCTransform,
+			float rotation = 0, 
+			PresetColor presetcolor = PresetColor::COLOR_RED
+		);
 
 		// Calculate the transform for the model_to_display matrix for rendering
-		Matrix3x3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation);
+		Matrix3x3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation, Matrix3x3 worldToNDCTransform);
 
 		// Set currentShader pointer to null so that next frame it can check
 		// with the shader program used.
 		void ClearRender();
 
+		// Clear the instanceTransformMatrix
 		void ClearInstanceTransform();
 
+		// Clear the varius containers 
 		void Clear();
 
 		// Model or Mesh 

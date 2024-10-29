@@ -709,3 +709,361 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_man
 Function: Engine::AssetManager::GetSound
 Line: 151
 ====================================
+====================================
+Error Report: 2024-10-29 19:32:45
+
+[2024-10-29 19:32:21] Console Initialised
+[2024-10-29 19:32:21] Using window settings from Assets/config.json
+[2024-10-29 19:32:21] Loaded Lua Script: LuaTest
+[2024-10-29 19:32:21] Loaded Lua Script: MyBehaviour
+[2024-10-29 19:32:21] Loaded Texture File: Background
+[2024-10-29 19:32:21] Loaded Texture File: Player
+[2024-10-29 19:32:21] Loaded Texture File: Slime
+[2024-10-29 19:32:21] Loaded Texture File: Wraith
+[2024-10-29 19:32:22] Loaded Music File: Megalovania
+[2024-10-29 19:32:22] Loaded Sound File: Roblox_Oof
+[2024-10-29 19:32:22] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 19:32:22] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 19:32:22] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 19:32:22] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 19:32:22] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 19:32:22] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 19:32:22] Allocated Data for CameraComponent: 281.25 KB
+
+Error Message: Failed to find game object with the name: Player
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 204
+====================================
+====================================
+Error Report: 2024-10-29 19:33:26
+
+[2024-10-29 19:33:24] Console Initialised
+[2024-10-29 19:33:24] Using window settings from Assets/config.json
+[2024-10-29 19:33:25] Loaded Lua Script: LuaTest
+[2024-10-29 19:33:25] Loaded Lua Script: MyBehaviour
+[2024-10-29 19:33:25] Loaded Texture File: Background
+[2024-10-29 19:33:25] Loaded Texture File: Player
+[2024-10-29 19:33:25] Loaded Texture File: Slime
+[2024-10-29 19:33:25] Loaded Texture File: Wraith
+[2024-10-29 19:33:25] Loaded Music File: Megalovania
+[2024-10-29 19:33:25] Loaded Sound File: Roblox_Oof
+[2024-10-29 19:33:25] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 19:33:25] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 19:33:25] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 19:33:25] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 19:33:25] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 19:33:25] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 19:33:25] Allocated Data for CameraComponent: 281.25 KB
+
+Error Message: Referenced component TextureComponent is already registered.
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::RegisterComponent
+Line: 124
+====================================
+====================================
+Error Report: 2024-10-29 19:35:25
+
+[2024-10-29 19:35:24] Console Initialised
+[2024-10-29 19:35:24] Using window settings from Assets/config.json
+[2024-10-29 19:35:24] Loaded Lua Script: LuaTest
+[2024-10-29 19:35:24] Loaded Lua Script: MyBehaviour
+[2024-10-29 19:35:24] Loaded Texture File: Background
+[2024-10-29 19:35:24] Loaded Texture File: Player
+[2024-10-29 19:35:24] Loaded Texture File: Slime
+[2024-10-29 19:35:24] Loaded Texture File: Wraith
+[2024-10-29 19:35:24] Loaded Music File: Megalovania
+[2024-10-29 19:35:24] Loaded Sound File: Roblox_Oof
+[2024-10-29 19:35:24] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 19:35:24] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 19:35:24] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 19:35:24] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 19:35:24] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 19:35:24] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 19:35:24] Allocated Data for CameraComponent: 421.88 KB
+
+Error Message: Failed to find game object with the name: Player
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 204
+====================================
+====================================
+Error Report: 2024-10-29 19:35:39
+
+[2024-10-29 19:35:38] Console Initialised
+[2024-10-29 19:35:38] Using window settings from Assets/config.json
+[2024-10-29 19:35:38] Loaded Lua Script: LuaTest
+[2024-10-29 19:35:38] Loaded Lua Script: MyBehaviour
+[2024-10-29 19:35:38] Loaded Texture File: Background
+[2024-10-29 19:35:38] Loaded Texture File: Player
+[2024-10-29 19:35:38] Loaded Texture File: Slime
+[2024-10-29 19:35:38] Loaded Texture File: Wraith
+[2024-10-29 19:35:39] Loaded Music File: Megalovania
+[2024-10-29 19:35:39] Loaded Sound File: Roblox_Oof
+[2024-10-29 19:35:39] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 19:35:39] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 19:35:39] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 19:35:39] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 19:35:39] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 19:35:39] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 19:35:39] Allocated Data for CameraComponent: 421.88 KB
+
+Error Message: Failed to find game object with the name: Player
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 204
+====================================
+====================================
+Error Report: 2024-10-29 19:35:56
+
+[2024-10-29 19:35:55] Console Initialised
+[2024-10-29 19:35:55] Using window settings from Assets/config.json
+[2024-10-29 19:35:56] Loaded Lua Script: LuaTest
+[2024-10-29 19:35:56] Loaded Lua Script: MyBehaviour
+[2024-10-29 19:35:56] Loaded Texture File: Background
+[2024-10-29 19:35:56] Loaded Texture File: Player
+[2024-10-29 19:35:56] Loaded Texture File: Slime
+[2024-10-29 19:35:56] Loaded Texture File: Wraith
+[2024-10-29 19:35:56] Loaded Music File: Megalovania
+[2024-10-29 19:35:56] Loaded Sound File: Roblox_Oof
+[2024-10-29 19:35:56] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 19:35:56] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 19:35:56] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 19:35:56] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 19:35:56] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 19:35:56] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 19:35:56] Allocated Data for CameraComponent: 421.88 KB
+
+Error Message: Failed to find game object with the name: Player
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 204
+====================================
+====================================
+Error Report: 2024-10-29 21:36:48
+
+[2024-10-29 21:36:47] Console Initialised
+[2024-10-29 21:36:47] Using window settings from Assets/config.json
+[2024-10-29 21:36:47] Loaded Lua Script: LuaTest
+[2024-10-29 21:36:47] Loaded Lua Script: MyBehaviour
+[2024-10-29 21:36:47] Loaded Texture File: Background
+[2024-10-29 21:36:47] Loaded Texture File: Player
+[2024-10-29 21:36:47] Loaded Texture File: Slime
+[2024-10-29 21:36:47] Loaded Texture File: Wraith
+[2024-10-29 21:36:48] Loaded Music File: Megalovania
+[2024-10-29 21:36:48] Loaded Sound File: Roblox_Oof
+[2024-10-29 21:36:48] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 21:36:48] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 21:36:48] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 21:36:48] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 21:36:48] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 21:36:48] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 21:36:48] Allocated Data for CameraComponent: 351.56 KB
+[2024-10-29 21:36:48] Allocated Data for TextureComponent: 281.25 KB
+[2024-10-29 21:36:48] Allocated Data for ColorComponent: 328.12 KB
+[2024-10-29 21:36:48] System: TransformSystem
+[2024-10-29 21:36:48] System: PhysicsSystem
+[2024-10-29 21:36:48] System: CollisionSystem
+[2024-10-29 21:36:48] System: LogicSystem
+[2024-10-29 21:36:48] System: TimerSystem
+[2024-10-29 21:36:48] System: AnimationSystem
+[2024-10-29 21:36:48] System: CameraSystem
+[2024-10-29 21:36:48] System: GraphicsSystem
+[2024-10-29 21:36:48] Loaded Level: SampleLevel
+[2024-10-29 21:36:48] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-29 21:37:50
+
+[2024-10-29 21:37:49] Console Initialised
+[2024-10-29 21:37:49] Using window settings from Assets/config.json
+[2024-10-29 21:37:49] Loaded Lua Script: LuaTest
+[2024-10-29 21:37:49] Loaded Lua Script: MyBehaviour
+[2024-10-29 21:37:49] Loaded Texture File: Background
+[2024-10-29 21:37:49] Loaded Texture File: Player
+[2024-10-29 21:37:49] Loaded Texture File: Slime
+[2024-10-29 21:37:49] Loaded Texture File: Wraith
+[2024-10-29 21:37:50] Loaded Music File: Megalovania
+[2024-10-29 21:37:50] Loaded Sound File: Roblox_Oof
+[2024-10-29 21:37:50] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 21:37:50] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 21:37:50] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 21:37:50] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 21:37:50] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 21:37:50] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 21:37:50] Allocated Data for CameraComponent: 351.56 KB
+[2024-10-29 21:37:50] Allocated Data for TextureComponent: 281.25 KB
+[2024-10-29 21:37:50] Allocated Data for ColorComponent: 328.12 KB
+[2024-10-29 21:37:50] System: TransformSystem
+[2024-10-29 21:37:50] System: PhysicsSystem
+[2024-10-29 21:37:50] System: CollisionSystem
+[2024-10-29 21:37:50] System: LogicSystem
+[2024-10-29 21:37:50] System: TimerSystem
+[2024-10-29 21:37:50] System: AnimationSystem
+[2024-10-29 21:37:50] System: CameraSystem
+[2024-10-29 21:37:50] System: GraphicsSystem
+[2024-10-29 21:37:50] Loaded Level: SampleLevel
+[2024-10-29 21:37:50] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-29 21:38:17
+
+[2024-10-29 21:38:16] Console Initialised
+[2024-10-29 21:38:16] Using window settings from Assets/config.json
+[2024-10-29 21:38:16] Loaded Lua Script: LuaTest
+[2024-10-29 21:38:16] Loaded Lua Script: MyBehaviour
+[2024-10-29 21:38:16] Loaded Texture File: Background
+[2024-10-29 21:38:16] Loaded Texture File: Player
+[2024-10-29 21:38:16] Loaded Texture File: Slime
+[2024-10-29 21:38:16] Loaded Texture File: Wraith
+[2024-10-29 21:38:17] Loaded Music File: Megalovania
+[2024-10-29 21:38:17] Loaded Sound File: Roblox_Oof
+[2024-10-29 21:38:17] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 21:38:17] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 21:38:17] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 21:38:17] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 21:38:17] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 21:38:17] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 21:38:17] Allocated Data for CameraComponent: 351.56 KB
+[2024-10-29 21:38:17] Allocated Data for TextureComponent: 281.25 KB
+[2024-10-29 21:38:17] Allocated Data for ColorComponent: 328.12 KB
+[2024-10-29 21:38:17] System: TransformSystem
+[2024-10-29 21:38:17] System: PhysicsSystem
+[2024-10-29 21:38:17] System: CollisionSystem
+[2024-10-29 21:38:17] System: LogicSystem
+[2024-10-29 21:38:17] System: TimerSystem
+[2024-10-29 21:38:17] System: AnimationSystem
+[2024-10-29 21:38:17] System: CameraSystem
+[2024-10-29 21:38:17] System: GraphicsSystem
+[2024-10-29 21:38:17] Loaded Level: SampleLevel
+[2024-10-29 21:38:17] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-29 21:40:06
+
+[2024-10-29 21:40:04] Console Initialised
+[2024-10-29 21:40:04] Using window settings from Assets/config.json
+[2024-10-29 21:40:05] Loaded Lua Script: LuaTest
+[2024-10-29 21:40:05] Loaded Lua Script: MyBehaviour
+[2024-10-29 21:40:05] Loaded Texture File: Background
+[2024-10-29 21:40:05] Loaded Texture File: Player
+[2024-10-29 21:40:05] Loaded Texture File: Slime
+[2024-10-29 21:40:05] Loaded Texture File: Wraith
+[2024-10-29 21:40:05] Loaded Music File: Megalovania
+[2024-10-29 21:40:05] Loaded Sound File: Roblox_Oof
+[2024-10-29 21:40:05] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 21:40:05] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 21:40:05] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 21:40:05] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 21:40:05] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 21:40:05] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 21:40:05] Allocated Data for CameraComponent: 351.56 KB
+[2024-10-29 21:40:05] Allocated Data for TextureComponent: 281.25 KB
+[2024-10-29 21:40:05] Allocated Data for ColorComponent: 328.12 KB
+[2024-10-29 21:40:05] System: TransformSystem
+[2024-10-29 21:40:05] System: PhysicsSystem
+[2024-10-29 21:40:05] System: CollisionSystem
+[2024-10-29 21:40:05] System: LogicSystem
+[2024-10-29 21:40:05] System: TimerSystem
+[2024-10-29 21:40:05] System: AnimationSystem
+[2024-10-29 21:40:05] System: CameraSystem
+[2024-10-29 21:40:05] System: GraphicsSystem
+[2024-10-29 21:40:05] Loaded Level: SampleLevel
+[2024-10-29 21:40:06] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-29 21:40:39
+
+[2024-10-29 21:40:38] Console Initialised
+[2024-10-29 21:40:38] Using window settings from Assets/config.json
+[2024-10-29 21:40:38] Loaded Lua Script: LuaTest
+[2024-10-29 21:40:38] Loaded Lua Script: MyBehaviour
+[2024-10-29 21:40:38] Loaded Texture File: Background
+[2024-10-29 21:40:38] Loaded Texture File: Player
+[2024-10-29 21:40:38] Loaded Texture File: Slime
+[2024-10-29 21:40:38] Loaded Texture File: Wraith
+[2024-10-29 21:40:38] Loaded Music File: Megalovania
+[2024-10-29 21:40:38] Loaded Sound File: Roblox_Oof
+[2024-10-29 21:40:38] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 21:40:38] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 21:40:38] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 21:40:38] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 21:40:38] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 21:40:38] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 21:40:38] Allocated Data for CameraComponent: 351.56 KB
+[2024-10-29 21:40:38] Allocated Data for TextureComponent: 281.25 KB
+[2024-10-29 21:40:38] Allocated Data for ColorComponent: 328.12 KB
+[2024-10-29 21:40:38] System: TransformSystem
+[2024-10-29 21:40:38] System: PhysicsSystem
+[2024-10-29 21:40:38] System: CollisionSystem
+[2024-10-29 21:40:38] System: LogicSystem
+[2024-10-29 21:40:38] System: TimerSystem
+[2024-10-29 21:40:38] System: AnimationSystem
+[2024-10-29 21:40:38] System: CameraSystem
+[2024-10-29 21:40:38] System: GraphicsSystem
+[2024-10-29 21:40:39] Loaded Level: SampleLevel
+[2024-10-29 21:40:39] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
+Line: 203
+====================================
+====================================
+Error Report: 2024-10-29 21:42:08
+
+[2024-10-29 21:42:07] Console Initialised
+[2024-10-29 21:42:07] Using window settings from Assets/config.json
+[2024-10-29 21:42:07] Loaded Lua Script: LuaTest
+[2024-10-29 21:42:07] Loaded Lua Script: MyBehaviour
+[2024-10-29 21:42:07] Loaded Texture File: Background
+[2024-10-29 21:42:07] Loaded Texture File: Player
+[2024-10-29 21:42:07] Loaded Texture File: Slime
+[2024-10-29 21:42:07] Loaded Texture File: Wraith
+[2024-10-29 21:42:08] Loaded Music File: Megalovania
+[2024-10-29 21:42:08] Loaded Sound File: Roblox_Oof
+[2024-10-29 21:42:08] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 21:42:08] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 21:42:08] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 21:42:08] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 21:42:08] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 21:42:08] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 21:42:08] Allocated Data for CameraComponent: 351.56 KB
+[2024-10-29 21:42:08] Allocated Data for TextureComponent: 281.25 KB
+[2024-10-29 21:42:08] Allocated Data for ColorComponent: 328.12 KB
+[2024-10-29 21:42:08] System: TransformSystem
+[2024-10-29 21:42:08] System: PhysicsSystem
+[2024-10-29 21:42:08] System: CollisionSystem
+[2024-10-29 21:42:08] System: LogicSystem
+[2024-10-29 21:42:08] System: TimerSystem
+[2024-10-29 21:42:08] System: AnimationSystem
+[2024-10-29 21:42:08] System: CameraSystem
+[2024-10-29 21:42:08] System: GraphicsSystem
+[2024-10-29 21:42:08] Loaded Level: SampleLevel
+[2024-10-29 21:42:08] ------ Game has Stopped ------
+
+Error Message: Index is out of bounds.
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
+Line: 203
+====================================

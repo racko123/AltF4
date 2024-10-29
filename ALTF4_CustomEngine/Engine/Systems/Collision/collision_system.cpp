@@ -56,7 +56,12 @@ namespace Engine
             DetectCollisions();
         }
 
+
         auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+        auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+
+		CameraComponent& activeCamera = cameraPool.GetObjectReference(services_.GetCameraManager().activeCamera);
+		Matrix3x3 cameraTransform = activeCamera.worldToNDCTransform;
 
         for (size_t index : collisionPool.GetAllActiveObjectIndexes())
         {
@@ -74,6 +79,7 @@ namespace Engine
                         collisionComponent.GetSize().x * collisionComponent.GetScale().x,
                         collisionComponent.GetSize().y * collisionComponent.GetScale().y
                     ),
+                    cameraTransform,
                     0.0f,
                     PresetColor::COLOR_GREEN
                 );
@@ -91,6 +97,7 @@ namespace Engine
                         collisionComponent.GetSize().x * collisionComponent.GetScale().x,
                         collisionComponent.GetSize().y * collisionComponent.GetScale().y
                     ),
+                    cameraTransform,
                     0.0f,
                     PresetColor::COLOR_RED
                 );

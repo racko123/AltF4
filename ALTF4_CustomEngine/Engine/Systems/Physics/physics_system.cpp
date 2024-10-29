@@ -63,6 +63,11 @@ namespace Engine
 		//retrieve object pool for physics
 		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
+		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+
+		CameraComponent& activeCamera = cameraPool.GetObjectReference(services_.GetCameraManager().activeCamera);
+		Matrix3x3 cameraTransform = activeCamera.worldToNDCTransform;
+
 		//iterate through all active objects in the physics pool
 		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
 		{
@@ -72,7 +77,7 @@ namespace Engine
 				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
 
 				GRAPHICS_MANAGER.DebugDrawLine(ASSET_MANAGER.GetShader("color"), transformComponent.position, 
-					transformComponent.position + physicsComponent.velocity);
+					transformComponent.position + physicsComponent.velocity, cameraTransform);
 			}
 		}
 	}
