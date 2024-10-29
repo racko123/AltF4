@@ -64,10 +64,14 @@ namespace Engine
 
 			std::unordered_map<std::string, FMODSoundPtr> const& GetAllSounds() const;
 			FMOD::Sound const& GetSound(std::string const& fileName) const;
+
+			//this function checks whether a specific sound file exists in the assetmanager's collection of sounds
 			bool HasSound(std::string const& fileName) const;
 
 			std::unordered_map<std::string, FMODSoundPtr> const& GetAllMusic() const;
 			FMOD::Sound const& GetMusic(std::string const& fileName) const;
+
+			//this function checks whether a specific music file exists in the assetmanager's collection of music
 			bool HasMusic(std::string const& fileName) const;
 
 			// Clear all assets
@@ -94,12 +98,6 @@ namespace Engine
 	};
 
 }
-
-
-
-
-
-
 
 
 

@@ -709,3 +709,105 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_man
 Function: Engine::AssetManager::GetSound
 Line: 151
 ====================================
+====================================
+Error Report: 2024-10-28 17:19:07
+
+[2024-10-28 17:19:06] Console Initialised
+[2024-10-28 17:19:06] Using window settings from Assets/config.json
+[2024-10-28 17:19:06] Loaded Lua Script: LuaTest
+[2024-10-28 17:19:06] Loaded Lua Script: MyBehaviour
+[2024-10-28 17:19:06] Loaded Texture File: Background
+[2024-10-28 17:19:06] Loaded Texture File: Player
+[2024-10-28 17:19:06] Loaded Texture File: Slime
+[2024-10-28 17:19:06] Loaded Texture File: Wraith
+[2024-10-28 17:19:06] Loaded Music File: BGM1_WIP
+[2024-10-28 17:19:07] Loaded Sound File: Roblox_Oof
+[2024-10-28 17:19:07] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-28 17:19:07] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-28 17:19:07] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-28 17:19:07] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-28 17:19:07] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-28 17:19:07] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-28 17:19:07] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-28 17:19:07] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-28 17:19:07] System: TransformSystem
+[2024-10-28 17:19:07] System: PhysicsSystem
+[2024-10-28 17:19:07] System: CollisionSystem
+[2024-10-28 17:19:07] System: LogicSystem
+[2024-10-28 17:19:07] System: TimerSystem
+[2024-10-28 17:19:07] System: AnimationSystem
+[2024-10-28 17:19:07] System: GraphicsSystem
+
+Error Message: Music not found: Megalovania
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetMusic
+Line: 184
+====================================
+====================================
+Error Report: 2024-10-28 17:19:34
+
+[2024-10-28 17:19:34] Console Initialised
+[2024-10-28 17:19:34] Using window settings from Assets/config.json
+[2024-10-28 17:19:34] Loaded Lua Script: LuaTest
+[2024-10-28 17:19:34] Loaded Lua Script: MyBehaviour
+[2024-10-28 17:19:34] Loaded Texture File: Background
+[2024-10-28 17:19:34] Loaded Texture File: Player
+[2024-10-28 17:19:34] Loaded Texture File: Slime
+[2024-10-28 17:19:34] Loaded Texture File: Wraith
+[2024-10-28 17:19:34] Loaded Music File: BGM1_WIP
+[2024-10-28 17:19:34] Loaded Sound File: Roblox_Oof
+[2024-10-28 17:19:34] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-28 17:19:34] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-28 17:19:34] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-28 17:19:34] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-28 17:19:34] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-28 17:19:34] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-28 17:19:34] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-28 17:19:34] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-28 17:19:34] System: TransformSystem
+[2024-10-28 17:19:34] System: PhysicsSystem
+[2024-10-28 17:19:34] System: CollisionSystem
+[2024-10-28 17:19:34] System: LogicSystem
+[2024-10-28 17:19:34] System: TimerSystem
+[2024-10-28 17:19:34] System: AnimationSystem
+[2024-10-28 17:19:34] System: GraphicsSystem
+
+Error Message: Music not found: Megalovania
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetMusic
+Line: 184
+====================================
+====================================
+Error Report: 2024-10-28 17:20:55
+
+[2024-10-28 17:20:54] Console Initialised
+[2024-10-28 17:20:54] Using window settings from Assets/config.json
+[2024-10-28 17:20:55] Loaded Lua Script: LuaTest
+[2024-10-28 17:20:55] Loaded Lua Script: MyBehaviour
+[2024-10-28 17:20:55] Loaded Texture File: Background
+[2024-10-28 17:20:55] Loaded Texture File: Player
+[2024-10-28 17:20:55] Loaded Texture File: Slime
+[2024-10-28 17:20:55] Loaded Texture File: Wraith
+[2024-10-28 17:20:55] Loaded Music File: BGM1_WIP
+[2024-10-28 17:20:55] Loaded Sound File: Roblox_Oof
+[2024-10-28 17:20:55] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-28 17:20:55] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-28 17:20:55] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-28 17:20:55] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-28 17:20:55] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-28 17:20:55] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-28 17:20:55] Allocated Data for TextureComponent: 375.00 KB
+[2024-10-28 17:20:55] Allocated Data for ColorComponent: 421.88 KB
+[2024-10-28 17:20:55] System: TransformSystem
+[2024-10-28 17:20:55] System: PhysicsSystem
+[2024-10-28 17:20:55] System: CollisionSystem
+[2024-10-28 17:20:55] System: LogicSystem
+[2024-10-28 17:20:55] System: TimerSystem
+[2024-10-28 17:20:55] System: AnimationSystem
+[2024-10-28 17:20:55] System: GraphicsSystem
+
+Error Message: Music not found: Megalovania
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetMusic
+Line: 184
+====================================

@@ -134,6 +134,9 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Audio\audio_manager.cpp" />
     <ClCompile Include="Engine\Systems\Animation\animation_component.cpp" />
     <ClCompile Include="Engine\Systems\Animation\animation_system.cpp" />
+    <ClCompile Include="Engine\Systems\Audio\audio_component.cpp" />
+    <ClCompile Include="Engine\Systems\Audio\audio_system.cpp" />
+    <ClCompile Include="Engine\Systems\Audio\audio_component.hpp" />
     <ClCompile Include="Engine\Systems\Collision\collision.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_component.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_system.cpp" />
@@ -184,6 +187,7 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Audio\audio_manager.hpp" />
     <ClInclude Include="Engine\Systems\Animation\animation_component.hpp" />
     <ClInclude Include="Engine\Systems\Animation\animation_system.hpp" />
+    <ClInclude Include="Engine\Systems\Audio\audio_system.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_component.hpp" />
     <ClInclude Include="Engine\Systems\Collision\collision_system.hpp" />

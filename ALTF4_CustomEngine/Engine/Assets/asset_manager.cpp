@@ -146,6 +146,8 @@ bool Engine::AssetManager::HasTexture(std::string const& fileName) const
     return (it != textures_.end());
 }
 
+// Audio
+
 std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllSounds() const
 {
     return sounds_;
@@ -162,10 +164,11 @@ FMOD::Sound const& Engine::AssetManager::GetSound(std::string const& fileName) c
     return *(it->second);
 }
 
+//this function checks whether a specific sound file exists in the assetmanager's collection of sounds
 bool Engine::AssetManager::HasSound(std::string const& fileName) const
 {
-    auto it = sounds_.find(fileName);
-    return (it != sounds_.end());
+    auto it = sounds_.find(fileName);   //search for the audio file in the sound_ map
+    return (it != sounds_.end());       //if the audio file was found, return true. else, return false
 }
 
 std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllMusic() const

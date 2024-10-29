@@ -26,20 +26,20 @@
 
 namespace Engine
 {
-    AudioManager::AudioManager(int maxChannels) : system(nullptr, FMODSystemDeleter())
+    AudioManager::AudioManager(int maxChannels) : system_(nullptr, FMODSystemDeleter())
     {
         FMOD::System* newSystem = nullptr;
 
         //create FMOD system
         FMOD_RESULT result = FMOD::System_Create(&newSystem);
-        CheckFMODResult(result);
+        CheckFMODResult(result);    //check if the FMOD system was created successfully
 
         //initialize FMOD system
         result = newSystem->init(maxChannels, FMOD_INIT_NORMAL, nullptr);
-        CheckFMODResult(result);
+        CheckFMODResult(result);    //check if the FMOD system was initialised successfully
 
         //move newSystem to system
-        system.reset(newSystem);
+        system_.reset(newSystem);
     }
 
     void AudioManager::PlayAudioOneShot(FMOD::Sound const& sound, float volume)
@@ -48,39 +48,37 @@ namespace Engine
 
         //plays a sound
         //(Sound *sound, ChannelGroup *channelgroup, bool paused, Channel **channel);
-        FMOD_RESULT result = system->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
-        //set volume later
+        FMOD_RESULT result = system_->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
         CheckFMODResult(result);    //check if the audio was played successfully
+
         if (channel != nullptr)         //if something is playing,
         {
-            if (volume >= 0.f && volume <= 1.f)
-            {
-                channel->setVolume(volume); //set the volume of that channel
-            }
-            else
-            {
-                channel->setVolume(1.f);
-            }
+            if (volume >= 0.f && volume <= 1.f) //if the provided volume is within the 0.f to 1.f range,
+            { channel->setVolume(volume); }     //set the volume of that channel according to the provided param
+            else                                //otherwise,
+            { channel->setVolume(1.f); }        //set volume to 1.f;  
         }
 
         // channel is discarded
         // the audio will be played until the end and cannot be modified
     }   
 
+    //this function creates and plays a new audio channel
     FMODChannelPtr AudioManager::CreateAudioChannel(FMOD::Sound const& sound)
     {
         FMOD::Channel* channel = nullptr;
         //plays a sound
         //(Sound *sound, ChannelGroup *channelgroup, bool paused, Channel **channel);
-        FMOD_RESULT result = system->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
+        FMOD_RESULT result = system_->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
         CheckFMODResult(result);    //check if the audio was played successfully
+
         //return the channel for this audio channel, can be used to modify
         return FMODChannelPtr(channel, FMODChannelDeleter());
     }
 
     void AudioManager::CheckFMODResult(FMOD_RESULT result)
     {
-        if (result != FMOD_OK)  //FMOD_OK means no errors. if there are errors,
+        if (result != FMOD_OK)  //FMOD_OK means no errors.      if there are errors,
         {
             std::ostringstream oss;
             oss << "FMOD Error: " << FMOD_ErrorString(result);  //print error string to the output stream
