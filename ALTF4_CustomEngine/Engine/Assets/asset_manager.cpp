@@ -54,7 +54,7 @@ std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string c
     return directories;
 }
 
-void Engine::AssetManager::LoadTextureFile(std::string const& filePath)
+size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
 {
     if (std::filesystem::exists(filePath) == false)
     {
@@ -64,9 +64,17 @@ void Engine::AssetManager::LoadTextureFile(std::string const& filePath)
     std::filesystem::path path(filePath);
     std::string fileName = path.stem().string();
 
+    if (textures_.find(fileName) != textures_.end())
+    {
+        Window::Console::Log("Replacing Texture File: " + fileName);
+        textures_.erase(fileName);
+    }
+
     textures_.emplace(fileName,
         std::move(TextureLoader::LoadTextureFile(filePath)));
     Window::Console::Log("Loaded Texture File: " + fileName);
+
+    return textures_.size() - 1;
 }
 
 void Engine::AssetManager::LoadTextureFiles()
@@ -81,7 +89,7 @@ void Engine::AssetManager::LoadTextureFiles()
     }
 }
 
-void Engine::AssetManager::LoadAudioFile(AudioManager& manager, std::string const& filePath, AudioType audioType)
+size_t Engine::AssetManager::LoadAudioFile(AudioManager& manager, std::string const& filePath, AudioType audioType)
 {
     if (std::filesystem::exists(filePath) == false)
     {
@@ -93,15 +101,29 @@ void Engine::AssetManager::LoadAudioFile(AudioManager& manager, std::string cons
 
     if (audioType == AudioType::BGM)
     {
+        if (music_.find(fileName) != music_.end())
+        {
+            Window::Console::Log("Replacing Music File: " + fileName);
+            music_.erase(fileName);
+        }
+
         music_.emplace(fileName, 
             std::move(AudioLoader::LoadAudioFile(manager, filePath, AudioType::BGM)));
         Window::Console::Log("Loaded Music File: " + fileName);
+        return music_.size() - 1;
     }
     else
     {
+        if (sounds_.find(fileName) != sounds_.end())
+        {
+            Window::Console::Log("Replacing Sound File: " + fileName);
+            sounds_.erase(fileName);
+        }
+
         sounds_.emplace(fileName,
             std::move(AudioLoader::LoadAudioFile(manager, filePath, AudioType::SFX)));
         Window::Console::Log("Loaded Sound File: " + fileName);
+        return sounds_.size() - 1;
     }
 }
 

@@ -26,6 +26,9 @@
 // Provides the helper class to find files
 #include "editor_file_finder.hpp"
 
+// Provides the helper class to show errors
+#include "editor_error_popup.hpp"
+
 //===================//
 //	DECLARATIONS
 //===================//
@@ -42,6 +45,10 @@ namespace Editor
 
 			// Draw the GUI
 			void DrawEditorGUI();
+	
+			// Initialise Drop Feature
+			void InitialiseFileDropCallback();
+			static void FileDropCallback(GLFWwindow* window, int count, const char** paths);
 
 		protected:
 			// Functions to draw each element of the GUI
@@ -77,9 +84,12 @@ namespace Editor
 			// Use Case: ImGui::InputText("##", &string, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter));
 			static int FileNameFilter(ImGuiInputTextCallbackData* data);
 
-		private:
+		private:			
 			// Helper class to find files
 			EditorFileFinder fileFinder_;
+
+			// Helper class to show error pop ups
+			ErrorPopUpHelper errorPopUp_;
 
 			// Selected identifier
 			size_t selectedIdentifier_;

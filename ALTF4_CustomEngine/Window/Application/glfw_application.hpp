@@ -66,6 +66,9 @@ namespace Window
 		// Sets the window title
 		static void SetWindowTitle();
 
+		// GLFW Callback function for when a file in dropped into the window
+		static void DropCallback(GLFWwindow* window, int count, const char** paths);
+
 		// GLFW Callback function for when a GLFW function fails
 		static void ErrorCallback(int error, char const* desctiption);
 

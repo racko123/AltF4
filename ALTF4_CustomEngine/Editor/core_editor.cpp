@@ -91,8 +91,62 @@ void Editor::GameEditor::DrawEditorGUI()
 	DrawGameView();
 	DrawInspector();
 
+	errorPopUp_.DrawErrorPopUp();
 	fileFinder_.DrawFileFinder();
 }
+
+void Editor::GameEditor::InitialiseFileDropCallback()
+{
+	glfwSetWindowUserPointer(Window::GLFWApplication::ptrWindow, this);
+	glfwSetDropCallback(Window::GLFWApplication::ptrWindow, FileDropCallback);
+}
+
+void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const char** paths)
+{
+	auto* editorInstance = static_cast<GameEditor*>(glfwGetWindowUserPointer(window));
+
+	for (int x = 0; x < count; ++x)
+	{	
+		std::filesystem::path filePath(paths[x]);
+		Window::Console::Log("Dropped file: " + filePath.string());
+
+		if (filePath.extension() == ".png" ||
+			filePath.extension() == ".JPG")
+		{
+			std::filesystem::path destinationPath = 
+				editorInstance->gameEngine_.GetAssetManager().GetTextureFileDirectory() + 
+				std::filesystem::path(filePath).filename().string();
+
+			std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
+
+			// ensure texture is loaded into graphics
+			std::string textureName{ filePath.stem().string() };
+			editorInstance->gameEngine_.GetAssetManager().LoadTextureFile(destinationPath.string());	
+			editorInstance->gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, 
+				editorInstance->gameEngine_.GetAssetManager().GetTexture(textureName));
+		}
+		else if (filePath.extension() == ".mp3")
+		{
+			std::filesystem::path destinationPath =
+				editorInstance->gameEngine_.GetAssetManager().GetSoundFileDirectory() +
+				std::filesystem::path(filePath).filename().string();
+			std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
+
+			// load audio into asset manager
+			editorInstance->gameEngine_.GetAssetManager().LoadAudioFile(editorInstance->gameEngine_.GetAudioManager(),
+				destinationPath.string());
+			
+		}
+		else
+		{
+			editorInstance->errorPopUp_.ShowErrorPopUp(ErrorType::InvalidFileFormat, 
+				filePath.string() + " does not have a supported file extension.");
+			Window::Console::Log("Invalid or unsupported file extension. Files supported are mp3, png, jpg.");
+		}
+	}
+}
+
+
 
 void Editor::GameEditor::DrawAssetView()
 {
@@ -125,10 +179,12 @@ void Editor::GameEditor::DrawAssetView()
 				for (auto const& [textureName, textureId] : gameEngine_.GetAssetManager().GetAllTextures())
 				{
 					auto it = gameEngine_.GetGraphicsManager().models_.find(textureName);
-					if (it == gameEngine_.GetGraphicsManager().models_.end())
+					if (it != gameEngine_.GetGraphicsManager().models_.end())
 					{
-						gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureId);
+						Window::Console::Log("Replaced Previous Texture: " + textureName);
 					}
+
+					gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureId);
 				}
 			}
 
@@ -155,7 +211,8 @@ void Editor::GameEditor::DrawAssetView()
 		{
 			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetTextureFileDirectory()))
 			{
-				if (entry.path().extension() == ".png")
+				if (entry.path().extension() == ".png" ||
+					entry.path().extension() == ".jpg")
 				{
 					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
 					{
@@ -284,7 +341,7 @@ void Editor::GameEditor::DrawAssetView()
 
 	// Preview
 	ImGui::BeginChild("Preview", ImVec2(0, 0), true);
-	if (selectedFilePath.empty() == false)
+	if (selectedFilePath.empty() == false && std::filesystem::exists(selectedFilePath))
 	{
 		ImGui::Text("Preview of: %s", selectedFilePath.filename().string().c_str());
 		std::string fileName = selectedFilePath.stem().string();
@@ -300,7 +357,7 @@ void Editor::GameEditor::DrawAssetView()
 			selectedFilePath.extension() == ".frag")
 		{
 			ImGui::InputTextMultiline("##TextEditor", &fileContent,
-				ImVec2(-FLT_MIN, -25), // 25 is the buffer for the button height
+				ImVec2(-FLT_MIN, -50), // 50 is the buffer for the button height
 				ImGuiInputTextFlags_AllowTabInput);
 
 			if (ImGui::Button("Save Changes"))
@@ -331,7 +388,8 @@ void Editor::GameEditor::DrawAssetView()
 				std::system(oss.str().c_str());
 			}
 		}
-		else if (selectedFilePath.extension() == ".png") // Handle PNG files
+		else if (selectedFilePath.extension() == ".png" ||	// Handle PNG files
+				 selectedFilePath.extension() == ".jpg")	// Handle JPG files
 		{
 			ImGui::Text("Image Preview:");
 
@@ -425,8 +483,9 @@ void Editor::GameEditor::DrawAssetView()
 		
 		if (ImGui::Button("Open File Location"))
 		{
+			std::filesystem::path absolutePath = std::filesystem::absolute(selectedFilePath);
 			std::ostringstream oss;
-			oss << "explorer /select,\"" << selectedFilePath.string() << "\"";
+			oss << "explorer /select, \"" << absolutePath.string() << "\"";
 			std::system(oss.str().c_str());
 		}
 	}

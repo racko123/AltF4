@@ -1423,3 +1423,45 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\po
 Function: ObjectPool<class Engine::TimerComponent>::CreateObjectAtIndex
 Line: 271
 ====================================
+====================================
+Error Report: 2024-10-29 16:45:15
+
+[2024-10-29 16:44:59] Console Initialised
+[2024-10-29 16:44:59] Using window settings from Assets/config.json
+[2024-10-29 16:44:59] Loaded Lua Script: LuaTest
+[2024-10-29 16:44:59] Loaded Lua Script: MyBehaviour
+[2024-10-29 16:45:00] Loaded Texture File: Background
+[2024-10-29 16:45:00] Loaded Texture File: Player
+[2024-10-29 16:45:00] Loaded Texture File: Slime
+[2024-10-29 16:45:00] Loaded Texture File: Wraith
+[2024-10-29 16:45:00] Loaded Music File: Megalovania
+[2024-10-29 16:45:00] Loaded Sound File: Roblox_Oof
+[2024-10-29 16:45:00] Allocated Data for TransformComponent: 187.50 KB
+[2024-10-29 16:45:00] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-10-29 16:45:00] Allocated Data for CollisionComponent: 210.94 KB
+[2024-10-29 16:45:00] Allocated Data for LogicComponent: 281.25 KB
+[2024-10-29 16:45:00] Allocated Data for TimerComponent: 468.75 KB
+[2024-10-29 16:45:00] Allocated Data for AnimationComponent: 820.31 KB
+[2024-10-29 16:45:00] Allocated Data for TextureComponent: 281.25 KB
+[2024-10-29 16:45:00] Allocated Data for ColorComponent: 328.12 KB
+[2024-10-29 16:45:00] System: TransformSystem
+[2024-10-29 16:45:00] System: PhysicsSystem
+[2024-10-29 16:45:00] System: CollisionSystem
+[2024-10-29 16:45:00] System: LogicSystem
+[2024-10-29 16:45:00] System: TimerSystem
+[2024-10-29 16:45:00] System: AnimationSystem
+[2024-10-29 16:45:00] System: GraphicsSystem
+[2024-10-29 16:45:00] Load Prefab: Background
+[2024-10-29 16:45:00] Load Prefab: Collider
+[2024-10-29 16:45:00] Load Prefab: DefaultPrefab
+[2024-10-29 16:45:00] Load Prefab: Player
+[2024-10-29 16:45:00] Load Prefab: Slime
+[2024-10-29 16:45:00] Load Prefab: Wraith
+[2024-10-29 16:45:01] Loaded Level: SampleLevel
+[2024-10-29 16:45:01] Total Object Count: 5
+[2024-10-29 16:45:01] ------ Game has Stopped ------
+[2024-10-29 16:45:06] Dropped file: C:\Users\Rui Huang\Desktop\Test.png
+[2024-10-29 16:45:06] Loaded Texture File: Test
+
+Error Message: file_size: The system cannot find the file specified.: "Assets/Textures/Test.png"
+====================================

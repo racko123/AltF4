@@ -138,6 +138,10 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	// Make the target window the current context
 	glfwMakeContextCurrent(ptrWindow);
 	
+	// Move to GameEditor
+	// Drop callback for when a file is dragged into the window
+	// glfwSetDropCallback(ptrWindow, DropCallback);
+
 	// Updates width and height of window when resized
 	glfwSetFramebufferSizeCallback(ptrWindow, FrameBufferSizeCallback);
 	
@@ -202,6 +206,17 @@ void Window::GLFWApplication::SetWindowTitle()
 	std::stringstream ss;
 	ss << windowTitle << " | FPS: " << std::fixed << std::setprecision(2) << fps;
 	glfwSetWindowTitle(ptrWindow, ss.str().c_str());
+}
+
+void Window::GLFWApplication::DropCallback(GLFWwindow* window, int count, const char** paths)
+{
+	UNREFERENCED_PARAMETER(window);
+
+	for (int x = 0; x < count; ++x) 
+	{
+		std::string filePath(paths[x]);
+		std::cout << "Dropped file: " << filePath << std::endl;
+	}
 }
 
 void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)

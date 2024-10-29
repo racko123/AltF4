@@ -45,11 +45,11 @@ namespace Engine
 	{
 		public:
 			// Load texture files
-			void LoadTextureFile(std::string const& filePath);
+			size_t LoadTextureFile(std::string const& filePath);
 			void LoadTextureFiles();
 
 			// Load audio files
-			void LoadAudioFile(AudioManager& manager, std::string const& filePath, AudioType audioType = AudioType::SFX);
+			size_t LoadAudioFile(AudioManager& manager, std::string const& filePath, AudioType audioType = AudioType::SFX);
 			void LoadAudioFiles(AudioManager& manager);
 
 			// Load shader files (Requires both .vert and .frag with the same file name)

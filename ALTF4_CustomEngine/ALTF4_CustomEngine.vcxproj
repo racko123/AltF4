@@ -113,6 +113,7 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Editor\core_editor.cpp" />
+    <ClCompile Include="Editor\editor_error_popup.cpp" />
     <ClCompile Include="Editor\editor_file_finder.cpp" />
     <ClCompile Include="Editor\game_view_buffer.cpp" />
     <ClCompile Include="Engine\Assets\asset_manager.cpp" />
@@ -159,6 +160,7 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor\core_editor.hpp" />
+    <ClInclude Include="Editor\editor_error_popup.hpp" />
     <ClInclude Include="Editor\editor_file_finder.hpp" />
     <ClInclude Include="Editor\game_view_buffer.hpp" />
     <ClInclude Include="Engine\Assets\texture_loader.hpp" />

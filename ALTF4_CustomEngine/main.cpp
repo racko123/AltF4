@@ -13,8 +13,13 @@
 //  HEADERS
 //===================//
 
-// Pre-compiled headers for the core editor
-#include "Editor/core_editor.hpp"
+#if _DEBUG
+	// Pre-compiled headers for the core editor
+	#include "Editor/core_editor.hpp"
+#else
+	// Pre-compiled headers for the core engine
+	#include "Engine/core_engine.hpp"
+#endif
 
 //===================//
 //  DEFINITIONS
@@ -50,18 +55,24 @@ int main()
 			return 0;
 		}
 
-		// Initialise ImGui interface
-		Window::ImGuiHelper imguiHelper;
-
 		// Initialise game engine
 		Engine::GameEngine gameEngine(configFile.maxObjects);
 
+#if _DEBUG
+		// Initialise ImGui interface
+		Window::ImGuiHelper imguiHelper;
+		
 		// Initialise game view buffer
 		Editor::GameViewBuffer gameViewBuffer;
 		gameViewBuffer.CreateGameViewBuffer();
 
 		// Initialise game editor
 		Editor::GameEditor gameEditor(gameViewBuffer, gameEngine, imguiHelper);
+		gameEditor.InitialiseFileDropCallback();
+
+		// Initialise imgui interface
+		imguiHelper.Initialise(Window::GLFWApplication::ptrWindow);
+#endif
 
 		// Set FPS
 		Window::GLFWApplication::SetFpsLimit(configFile.fps);
@@ -78,23 +89,27 @@ int main()
 		gameEngine.GetSceneManager().SetScene(configFile.scene);
 		gameEngine.GetSerialiseManager().LoadAllPrefabs();
 		gameEngine.GetSceneManager().LoadScene();
+
+#if _DEBUG
 		gameEngine.GetSceneManager().SetGameState(mode == Window::LaunchMode::Standalone ? 
 			Engine::GameState::Ready : Engine::GameState::Stopped, false);
-
-		// Initialise imgui interface
-		imguiHelper.Initialise(Window::GLFWApplication::ptrWindow);
+#else
+		gameEngine.GetSceneManager().SetGameState(Engine::GameState::Ready);
+#endif
 
 		// Game loop
 		while (glfwWindowShouldClose(Window::GLFWApplication::ptrWindow) == false)
 		{
 			glfwPollEvents();
 
+#if _DEBUG
 			// Start of Editor GUI
 			if (mode == Window::LaunchMode::Editor)
 			{
 				imguiHelper.UpdateStart();
 				gameEditor.DrawEditorGUI();
 			}
+#endif
 
 			double currentTime = glfwGetTime();
 			double elapsedTime = currentTime - previousTime;
@@ -108,13 +123,14 @@ int main()
 
 			if (accumulatedTime >= Window::GLFWApplication::targetFrameTime)
 			{
+#if _DEBUG
 				// Game View Buffer to store the frame buffer created by Graphics System when
 				// gameEngine.Update() is called
 				if (mode == Window::LaunchMode::Editor)
 				{
 					gameViewBuffer.GameViewBufferStart();
 				}
-
+#endif
 				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Ready)
 				{
 					// reset glfw time
@@ -142,6 +158,7 @@ int main()
 					gameEngine.DebugDraw();
 				}
 
+#if _DEBUG
 				// Game View Buffer will store the frame buffer instead
 				// For Standalone, since the frame buffer is not stored in gameViewBuffer,
 				// you can swap buffers immediately instead
@@ -150,13 +167,14 @@ int main()
 					gameViewBuffer.GameViewBufferEnd();
 				}
 				else
+#endif
 				{
 					glfwSwapBuffers(Window::GLFWApplication::ptrWindow);
 				}
 
 				accumulatedTime -= Window::GLFWApplication::targetFrameTime;
 			}
-
+#if _DEBUG
 			// End of Editor GUI
 			if (mode == Window::LaunchMode::Editor)
 			{
@@ -164,18 +182,20 @@ int main()
 				glfwSwapBuffers(Window::GLFWApplication::ptrWindow);
 				glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 			}
+#endif
 		}
 
+#if _DEBUG
 		// Terminate imgui interface
 		imguiHelper.Terminate();
-
+		gameViewBuffer.DeleteGameViewBuffer();
+#endif
 		// Terminate game engine
 		// Handled by destructor for proper cleanup after an exception
 		// gameEngine.Terminate();
 
 		// Clean resources
 		Window::Console::Log("Clearing resources...");
-		gameViewBuffer.DeleteGameViewBuffer();
 		glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
 		glfwTerminate();
 		Window::Console::Log("Windows application terminated");
