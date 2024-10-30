@@ -145,7 +145,7 @@ namespace Engine
 	void ComponentSerialiser::Serialise(CameraComponent const& component, nlohmann::ordered_json& jsonFile)
 	{
 		jsonFile["CameraHeight"] = component.cameraHeight;
-
+		jsonFile["Rotation"] = component.rotationInDegree;
 	}
 
 	// Deserialises the data in CameraComponent

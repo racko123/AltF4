@@ -73,10 +73,10 @@ namespace Engine
 		// Deserialiser for LogicComponent
 		static void Deserialise(LogicComponent& component, nlohmann::ordered_json const& jsonFile);
 
-		// Serialiser for LogicComponent
+		// Serialiser for CameraComponent
 		static void Serialise(CameraComponent const& component, nlohmann::ordered_json& jsonFile);
 
-		// Deserialiser for LogicComponent
+		// Deserialiser for CameraComponent
 		static void Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index);
 
 		// Get data from the json file by key. If key is missing, default value is used.

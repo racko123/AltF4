@@ -188,6 +188,10 @@ namespace Engine
 			
 			// Getter for AudioManager
 			AudioManager& GetAudioManager() { return audioManager_; }
+
+			// Getter for CameraManager
+			CameraManager& GetCameraManager() { return cameraManager_; }
+
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;

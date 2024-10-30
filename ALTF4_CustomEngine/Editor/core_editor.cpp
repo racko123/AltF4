@@ -111,7 +111,7 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 		Window::Console::Log("Dropped file: " + filePath.string());
 
 		if (filePath.extension() == ".png" ||
-			filePath.extension() == ".JPG")
+			filePath.extension() == ".jpg")
 		{
 			std::filesystem::path destinationPath = 
 				editorInstance->gameEngine_.GetAssetManager().GetTextureFileDirectory() + 
@@ -611,18 +611,6 @@ void Editor::GameEditor::DrawSceneHierachy()
 			ImGui::CloseCurrentPopup();
 		}
 
-		if (ImGui::MenuItem("Shift To Top"))
-		{
-			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, std::numeric_limits<int>::min());
-			ImGui::CloseCurrentPopup();
-		}
-
-		if (ImGui::MenuItem("Shift To Bottom"))
-		{
-			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, std::numeric_limits<int>::max());
-			ImGui::CloseCurrentPopup();
-		}
-
 		ImGui::EndPopup();
 	}
 	// End of GUI
@@ -788,6 +776,12 @@ void Editor::GameEditor::DrawInspector()
 					if (data.lockLogic && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LogicComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockCamera && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CameraComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CameraComponent>
 							(index, selectedIdentifier_);
 					}
 				}
@@ -1259,6 +1253,67 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::EndDisabled();
 				}
 			}
+			else if (component == "CameraComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::CameraComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockCamera ? "Unlock##Camera" : "Lock##Camera"))
+					{
+						objectData.lockCamera = !objectData.lockCamera;
+						if (objectData.lockCamera == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CameraComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::CameraComponent& camera =
+						gameObjectManager.GetComponent<Engine::CameraComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockLogic);
+
+					// Camera
+					ImGui::Text("Camera:");
+
+					// Height
+					ImGui::Text("Camera Height:");
+					ImGui::DragInt("##CameraHeight", &camera.cameraHeight, 1);
+
+					// Rotation
+					ImGui::Text("Camera Rotation:");
+					ImGui::DragFloat("##CameraRotation", &camera.rotationInDegree, 0.1f);
+
+					// Set current camera
+					if (ImGui::Button("Set as Active Camera"))
+					{
+						gameEngine_.GetCameraManager().activeCamera = static_cast<int>(camera.cameraIndex);
+					}
+
+					// Use default camera
+					if (ImGui::Button("Use Default Camera"))
+					{
+						gameEngine_.GetCameraManager().activeCamera = -1;
+					}
+
+					// Remove Component
+					if (ImGui::Button("Remove Camera"))
+					{
+						gameObjectManager.RemoveComponent<Engine::CameraComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
 		}
 
 		if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) &&
@@ -1332,6 +1387,16 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::MenuItem("Add Logic"))
 				{
 					gameObjectManager.AddComponent<Engine::LogicComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Camera Component
+			if (gameObjectManager.IsComponentActive<Engine::CameraComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Camera"))
+				{
+					gameObjectManager.AddComponent<Engine::CameraComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -1415,6 +1480,25 @@ void Editor::GameEditor::DrawSceneView()
 	}
 	ImVec2 windowSize(newWidth, newHeight);
 
+	// Get camera offsets if any
+	ImVec2 cameraOffset{}; // 0, 0 by default
+	float cameraScale{1.0f}; // using float since scale is linear based on aspect ratio
+	int activeCamera = gameEngine_.GetCameraManager().activeCamera;
+	if (activeCamera >= 0 &&
+		gameEngine_.GetComponentManager().GetComponentPool<Engine::CameraComponent>().IsObjectActive(activeCamera) &&
+		gameEngine_.GetComponentManager().GetComponentPool<Engine::TransformComponent>().IsObjectActive(activeCamera))
+	{
+		Engine::CameraComponent& camera = gameEngine_.GetComponentManager().
+			GetComponentPool<Engine::CameraComponent>().GetObjectReference(activeCamera);
+		Engine::TransformComponent& cameraTransform = gameEngine_.GetComponentManager().
+			GetComponentPool<Engine::TransformComponent>().GetObjectReference(activeCamera);
+		// calculates camera scale based on aspect ratio
+		cameraScale = Window::GLFWApplication::windowHeight / static_cast<float>(camera.cameraHeight);
+		// calculates camera offset to center
+		cameraOffset.x = cameraTransform.position.x - Window::GLFWApplication::windowWidth / 2.0f / cameraScale;
+		cameraOffset.y = cameraTransform.position.y - Window::GLFWApplication::windowHeight / 2.0f / cameraScale;
+	}
+
 	// Position of image from the top left
 	ImVec2 imagePosition = ImGui::GetCursorScreenPos();
 
@@ -1445,15 +1529,16 @@ void Editor::GameEditor::DrawSceneView()
 		// Game Coords -> Normalised Coords -> Scene View Coords
 		Engine::TransformComponent& transformComponent = 
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(selectedIdentifier_);
-	
-		ImVec2 normalisedPosition = ImVec2(transformComponent.position.x / Window::GLFWApplication::windowWidth, 
-			transformComponent.position.y / Window::GLFWApplication::windowHeight);
+
+		ImVec2 normalisedPosition = ImVec2(
+			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale,
+			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale);
 		ImVec2 scenePosition = ImVec2(
 			normalisedPosition.x * windowSize.x + imagePosition.x,
 			normalisedPosition.y * windowSize.y + imagePosition.y);
 
-		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x / Window::GLFWApplication::windowWidth,
-			transformComponent.scale.y / Window::GLFWApplication::windowHeight);
+		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
 		ImVec2 sceneScale = ImVec2(
 			normalisedScale.x * windowSize.x,
 			normalisedScale.y * windowSize.y);
@@ -1564,16 +1649,18 @@ void Editor::GameEditor::DrawSceneView()
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(gameObject);
 
 		// scale cannot be 0
-		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0) continue;
+		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0 || cameraScale == 0) continue;
 
-		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x / Window::GLFWApplication::windowWidth,
-			transformComponent.scale.y / Window::GLFWApplication::windowHeight);
+		ImVec2 normalisedScale = ImVec2(
+			transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
 		ImVec2 sceneScale = ImVec2(
 			normalisedScale.x * windowSize.x,
 			normalisedScale.y * windowSize.y);
 
-		ImVec2 normalisedPosition = ImVec2(transformComponent.position.x / Window::GLFWApplication::windowWidth,
-			transformComponent.position.y / Window::GLFWApplication::windowHeight);
+		ImVec2 normalisedPosition = ImVec2(
+			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale,
+			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale);
 		ImVec2 scenePosition = ImVec2(
 			normalisedPosition.x * windowSize.x + imagePosition.x - (sceneScale.x / 2.0f),
 			normalisedPosition.y * windowSize.y + imagePosition.y - (sceneScale.y / 2.0f));

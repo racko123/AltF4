@@ -38,24 +38,28 @@ namespace Engine
 		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 
-		// Get the camera manager
-		auto& cameraManager = services_.GetCameraManager();
-
 		// If there is no active camera
-		if (cameraManager.activeCamera < 0)
-		{
-			// Get the active camera based on the player
-			cameraManager.activeCamera = static_cast<int>(GAME_OBJECT_MANAGER.FindGameObjectByName("Player"));
+		//if (cameraManager.activeCamera < 0)
+		//{
+		//	// Get the active camera based on the player
+		//	cameraManager.activeCamera = static_cast<int>(GAME_OBJECT_MANAGER.FindGameObjectByName("Player"));
+		//
+		//	// Push the camera into the container
+		//	cameraManager.cameras.push_back(cameraManager.activeCamera);
+		//}
 
-			// Push the camera into the container
-			cameraManager.cameras.push_back(cameraManager.activeCamera);
-		}
+		// Ensures the cameras in camera manager is always valid
+		// Polling method
+		CAMERA_MANAGER.cameras.clear();
+		CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
 
 		// For each camera attached to an object
-		for (GLint index : cameraManager.cameras)
+		for (size_t index : cameraPool.GetAllActiveObjectIndexes())
 		{
+			if (transformPool.IsObjectActive(index) == false) continue;
 			CameraComponent& camera = cameraPool.GetObjectReference(index);
 			TransformComponent& transform = transformPool.GetObjectReference(index);
+			CAMERA_MANAGER.cameras.push_back(index);
 			UpdateCamera(camera, transform);
 		}
 	}

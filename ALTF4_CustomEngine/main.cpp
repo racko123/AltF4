@@ -154,6 +154,7 @@ int main()
 				else
 				{
 					// For Scene View
+					gameEngine.GetSystemManager().SendSystemMessage<Engine::CameraSystem>(Engine::SystemMessageIdentifier::Update);
 					gameEngine.GetSystemManager().SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::Update);
 					gameEngine.DebugDraw();
 				}

@@ -114,7 +114,7 @@ namespace Engine
 
 		// Get active camera index
 		int activeCameraIndex = services_.GetCameraManager().activeCamera;
-		if (activeCameraIndex >= 0)
+		if (activeCameraIndex >= 0 && cameraPool.IsObjectActive(activeCameraIndex))
 		{
 			CameraComponent& activeCamera = cameraPool.GetObjectReference(activeCameraIndex);
 			cameraTransform = activeCamera.worldToNDCTransform;
