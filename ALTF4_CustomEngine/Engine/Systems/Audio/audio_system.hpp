@@ -51,51 +51,52 @@ namespace Engine
 			void UpdateAudioComponent(AudioComponent& audioComponent);
 
 			//this function plays an audio
-			/*void PlayAudio(
+			void PlayAudio(
 				std::string const& fileName,
-				bool loop,
-				float volumedB = 1.0f);*/
-
-			//void PlayAudioOneShot(std::string const& fileName, float volumedB = 1.0f);
-
-			//void PlayAudio(AudioComponent& audioComponent);
-
-			//this function pauses audio
-			//void PauseAllAudio();
-
-			//this function resumes audio
-			//void ResumeAllAudio();
+				bool loop = true,
+				float volumedB = 1.0f);
 
 		private:
-			std::vector<size_t> audioList;
-			std::string cache_name;
 
 	}; //end of class AudioSystem
-
 
 } //end of namespace Engine
 
 #endif	// __AUDIO_SYSTEM__
 
-			//for 3D sound positioning later on
+			//old stuff and drafts
 
-			//useful because db represent volume in a logarithmic scale, means is closer to human perception of loudness
-			//fmod uses linear scale
-			//void Set3DListenerAndOrientation(const Vector3D& positionOfAudio = Vector3D{ 0, 0, 0 }, float volume = 0.0f);
-			//float dbToVolume(float db); //this function converts decibel values to linear volume values
-			//float VolumeTodb(float volume); //this function converts linear volume values to decibel values
-			//FMOD_VECTOR VectorToFmod(const Vector3D& vPosition);
+			//void PlayAudioOneShot(std::string const& fileName, float volumedB = 1.0f);
 
-
-			//void Play(AudioComponent& audioComponent, AudioManager& audioManager, float volume = 1.0f);
-
-			//loads a sound
+			//void PlayAudio(AudioComponent& audioComponent);
 
 			//plays a sound
 			//*void CreateAndPlayAudioComponent(AudioComponent& audioComponent,
 			//AudioManager& audioManager,
 			//FMOD::Sound const& sound,
 			//float volume);
+			
+			//this function pauses all currently playing audio
+			//void PauseAllAudio();
+
+			//this function resumes audio that was previously paused by PauseAllAudio()
+			//void ResumeAllAudio();
+
+			//std::vector<size_t> audioList;	//list to store audio, meant for PauseAllAudio and ResumeAllAudio
+			//std::string cache_name;			//to be used when checking if audio track is there
+
+
+			//for 3D sound positioning later on
+			//void Set3DListenerAndOrientation(const Vector3D& positionOfAudio = Vector3D{ 0, 0, 0 }, float volume = 0.0f);
+
+			//useful because fmod uses linear scale,
+			//db represents volume in a logarithmic scale, means is closer to human perception of loudness
+			//float dbToVolume(float db);		//this function converts decibel values to linear volume values
+			//float VolumeTodb(float volume);	//this function converts linear volume values to decibel values
+			//FMOD_VECTOR VectorToFmod(const Vector3D& position);
+
+
+			//void Play(AudioComponent& audioComponent, AudioManager& audioManager, float volume = 1.0f);
 
 			//void PlaySound(AudioComponent& audioComponent, AudioManager& audioManager, FMOD::Sound const& sound, float volume);
 
@@ -110,12 +111,7 @@ namespace Engine
 
 			/*void LoadSound(const std::string& SoundName, bool is3D = true, bool isLooping = false, bool bStream = false);
 			void UnLoadSound(const std::string& SoundName);
-			void Set3dListenerAndOrientation(const Vector3D& positionOfAudio = Vector3D{ 0, 0, 0 }, float volume = 0.0f);
 			void SetChannelvolume(int ChannelId, float volume);
 			void StopChannel(int ChannelId);
 			void StopAllChannels();
 			bool IsPlaying(int ChannelId) const;*/
-
-			//float dBToVolume(float dB) { return powf(10.f, 0.05f * dB); }
-			//float VolumeTodB(float volume) { return 20.0f * log10f(volume); }
-

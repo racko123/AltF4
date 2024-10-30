@@ -63,38 +63,37 @@ namespace Engine
 		(void)component;
 	}
 
-	//void AudioSystem::PlayAudio(
-	//	std::string const& fileName,
-	//	bool loop,
-	//	float volumedB)
-	//{
-	//	//reference the assetManager and audioManager from services
-	//	AssetManager& assetManager = services_.GetAssetManager();
-	//	AudioManager& audioManager = services_.GetAudioManager();
-	//	
-	//	AudioComponent audioComponent;			//create an audio component
-	//	if (assetManager.HasSound(fileName))	//check whether the assetmanager has this sound file. if have,
-	//	{
-	//		audioComponent.channel_ = audioManager.CreateAudioChannel(assetManager.GetMusic(fileName));	//create the audio channel
-	//		audioComponent.volume = volumedB;	//set volume according to provided input
-	//		audioComponent.isLooping = loop;	//set loop according to provided input
-	//		audioComponent.isPlaying = true;	//set isPlaying to true
-	//	}
-	//	else	//if cannot find sound
-	//	{ throw(fileName + " not found."); }
-
-	//}
+	//this function plays an audio
+	void AudioSystem::PlayAudio(
+		std::string const& fileName,
+		bool loop,
+		float volumedB)
+	{
+		//reference the assetManager and audioManager from services
+		AssetManager& assetManager = services_.GetAssetManager();
+		AudioManager& audioManager = services_.GetAudioManager();
+		
+		AudioComponent audioComponent;			//create an audio component
+		if (assetManager.HasSound(fileName))	//check whether the assetmanager has this sound file. if have,
+		{
+			audioManager.CreateAudioChannel(assetManager.GetMusic(fileName));	//create the audio channel
+			audioComponent.volume = volumedB;	//set volume according to provided input
+			audioComponent.isLooping = loop;	//set loop according to provided input
+			audioComponent.isPlaying = true;	//set isPlaying to true
+			
+			//if (loop == true)
+			//{ audioComponent.channel_->setMode(FMOD_LOOP_NORMAL); }
+			//else
+			//{ audioComponent.channel_->setMode(FMOD_LOOP_OFF); }
+			//audioComponent.channel_->setVolume(dBToVolume(volumedB));
+		}
+		else	//if cannot find sound
+		{ throw(fileName + " not found."); }
+	}
 
 } //end of namespace Engine
 
 	//void AudioSystem::PlayAudio(AudioComponent& audioComponent);
-
-	//int AddAudioComponent(AudioManager& audioManager, FMOD::Sound const& sound, float volume) {
-	//	auto audioComponent = std::make_unique<AudioComponent>();
-	//	audioComponent->PlaySound(audioManager, sound, volume);
-	//	audioComponents_.push_back(std::move(audioComponent));
-	//	return audioComponents_.size() - 1; // Return index of the new component
-	//}
 
 	//void AudioSystem::PlaySound(
 	//	AudioComponent& audioComponent, 
@@ -135,12 +134,5 @@ namespace Engine
 	//	audioComponent.
 	//}
 
-	//void Play(AudioComponent& audioComponent, AudioManager& audioManager, float volume = 1.0f)
-	//{
-	//	audioManager.CreateAudioChannel(FMOD::Sound const& sound)
-	//}
-
-	/*void AudioSystem::SetChannelVolume(AudioComponent& audioComponent, float volume)
-	{
-		audioComponent.GetChannel
-	}*/
+	//float dBToVolume(float dB)		{ return powf(10.f, 0.05f * dB); }
+	//float VolumeTodB(float volume)	{ return 20.0f * log10f(volume); }

@@ -19,8 +19,9 @@
 //===================//
 
 #include "../../Audio/audio_manager.hpp"
-//#include "../../Components/component.hpp"
-#include "../Transform/transform_component.hpp"	//for 3d sound later
+#include "../../Components/component.hpp"
+#include "../../Audio/audio_loader.hpp"
+//#include "../Transform/transform_component.hpp"	//for 3d sound later
 #include <algorithm>	//for std::swap
 //===================//
 //  DECLARATIONS
@@ -38,19 +39,10 @@ namespace Engine
 			AudioComponent();
 
 			//copy constructor
-			//AudioComponent(AudioComponent& other);
+			AudioComponent(AudioComponent& other);
 
 			//copy assignment
-			//AudioComponent& operator=(AudioComponent& other);
-
-			//move constructor
-			//AudioComponent(AudioComponent&& other) noexcept;
-
-			//move assignment
-			//AudioComponent& operator=(AudioComponent&& other) noexcept;
-
-			//move swap
-			//void swap(AudioComponent& other);
+			AudioComponent& operator=(AudioComponent& other);
 
 			//variables
 			float volume;
@@ -67,7 +59,6 @@ namespace Engine
 			void SetChannel(FMODChannelPtr channel);
 
 			FMODChannelPtr channel_;
-
 	};	//end of class AudioComponent
 
 } //end of namespace Engine

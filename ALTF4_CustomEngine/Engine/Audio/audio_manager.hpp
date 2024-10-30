@@ -96,7 +96,6 @@ namespace Engine
 			//typedef std::map<std::string, FMODSoundPtr> SoundMap;	//
 			//typedef std::map<int, FMODChannelPtr> ChannelMap;		//key int
 
-
 			//maps
 			//SoundMap mSounds;
 			//ChannelMap mChannels;//each FMODChannelPtr represents an audio instance currently being played
