@@ -54,6 +54,7 @@ namespace Engine
 		// Draws the performance of each system in Graphical format
 		void DrawGraph();
 
+		// Draws the line numbers for the user to estimate the values of the system on the graph
 		void DrawLineNumber(float maxval, float scale, ImVec2 pos, ImVec2 size, ImDrawList* drawlist);
 
 		// Resets the recorded performance values (Based on GameState in core_editor)

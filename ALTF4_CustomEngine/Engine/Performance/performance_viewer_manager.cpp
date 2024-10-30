@@ -253,6 +253,7 @@ namespace Engine
 	{
 		float linenum{ .1f };
 		// Draw horizontal lines at every 0.1 increment of Y
+
 		if (maxval > .5f)
 		{
 			linenum = .2f;
