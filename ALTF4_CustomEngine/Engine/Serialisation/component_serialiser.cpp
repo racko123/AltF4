@@ -140,4 +140,21 @@ namespace Engine
 	{
 		component.behaviour = GetData<std::string>(jsonFile, "Behaviour", component.behaviour);
 	}
+
+	// Serialises the data in CameraComponent
+	void ComponentSerialiser::Serialise(CameraComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["CameraHeight"] = component.cameraHeight;
+
+	}
+
+	// Deserialises the data in CameraComponent
+	void ComponentSerialiser::Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index)
+	{
+		
+		component.cameraIndex = index;
+		component.cameraHeight = GetData<int>(jsonFile, "CameraHeight", component.cameraHeight);
+		component.rotationInDegree = GetData<float>(jsonFile, "Rotation", 0);
+	}
+
 }

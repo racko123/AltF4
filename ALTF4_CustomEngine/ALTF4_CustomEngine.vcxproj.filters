@@ -147,7 +147,10 @@
     <ClCompile Include="Engine\Assets\texture_loader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Editor\editor_error_popup.cpp">
+    <ClCompile Include="Engine\Systems\Camera\camera_system.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Camera\camera_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -317,7 +320,13 @@
     <ClInclude Include="Engine\Assets\texture_loader.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Editor\editor_error_popup.hpp">
+    <ClInclude Include="Engine\Systems\Camera\camera_component.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\Camera\camera_system.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Camera\camera_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

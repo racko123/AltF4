@@ -396,7 +396,7 @@ namespace Engine
 	}
 
 
-	Matrix3x3 GraphicsManager::CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation)
+	Matrix3x3 GraphicsManager::CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation, Matrix3x3 worldToNDCTransform)
 	{
 		// Calculate World Position to account for origin at top left
 		Vector2D worldPosition = Vector2D
@@ -405,40 +405,6 @@ namespace Engine
 			(Window::GLFWApplication::windowHeight / 2.0f) - position.y
 		);
 
-		//// Using GLM Lib
-		//// Model matrix
-		//glm::mat4 modelMatrix(1.0f);
-		//
-		//// Translation
-		//glm::vec3 translateMatrix{ worldPosition.x, worldPosition.y, 0.0f };
-		//
-		//// Scaling
-		//glm::vec3 scaleMatrix{ scale.x , scale.y, 1.0f };
-		//
-		//// Rotation
-		//GLfloat rotationAngle = rotation;
-		//
-		//// Apply transformations
-		//modelMatrix = glm::translate(modelMatrix, translateMatrix); // Translation
-		//modelMatrix = glm::rotate(modelMatrix, glm::radians(rotationAngle), glm::vec3(0.0f, 0.0f, 1.0f)); // Rotation (0 degrees)
-		//modelMatrix = glm::scale(modelMatrix, scaleMatrix); // Scaling
-		//
-		//// Set up world to NDC matrix
-		//glm::mat4 world_to_NDC_matrix(1.0f);
-		//glm::vec3 world_scaling_matrix{ 2.0f / Window::GLFWApplication::windowWidth, 2.0f / Window::GLFWApplication::windowHeight, 1.0f };
-		//world_to_NDC_matrix = glm::scale(world_to_NDC_matrix, world_scaling_matrix);
-		//
-		//// Combine transformations (model to NDC)
-		//glm::mat4 model_to_NDC_matrix(1.0f);
-		//model_to_NDC_matrix = world_to_NDC_matrix * modelMatrix;
-		// 
-		// Convert to 3x3 matrix for further operations (for 2D transformations)
-		//Matrix modelToDisplayTransform({
-		//	model_to_NDC_matrix[0][0], model_to_NDC_matrix[0][1], 0.0f,
-		//	model_to_NDC_matrix[1][0], model_to_NDC_matrix[1][1], 0.0f,
-		//	model_to_NDC_matrix[3][0], model_to_NDC_matrix[3][1], 1.0f });
-
-		// Using Matrix3x3 Lib
 		// Create translation matrix
 		Matrix3x3 translateMatrix;
 		CreateTranslationMatrix(translateMatrix, worldPosition.x, worldPosition.y);
@@ -454,14 +420,8 @@ namespace Engine
 		// Apply transformations
 		Matrix3x3 modelMatrix = translateMatrix * rotationMatrix * scaleMatrix;
 
-		// Set up world to NDC matrix
-		Matrix3x3 world_to_NDC_matrix;
-		CreateScalingMatrix(world_to_NDC_matrix, 
-			2.0f / Window::GLFWApplication::windowWidth, 
-			2.0f / Window::GLFWApplication::windowHeight);
-
 		// Apply transformations
-		Matrix3x3 model_to_NDC_matrix = world_to_NDC_matrix * modelMatrix;
+		Matrix3x3 model_to_NDC_matrix = worldToNDCTransform * modelMatrix;
 		
 		return model_to_NDC_matrix;
 	}
@@ -604,7 +564,8 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawLine(Shader& componentShader, Vector2D startPos, Vector2D endPos, float lineWidth, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawLine
+	(Shader& componentShader, Vector2D startPos, Vector2D endPos, Matrix3x3 worldToNDCTransform, float lineWidth, PresetColor presetcolor)
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -616,7 +577,8 @@ namespace Engine
 		scale.Set(ComputeLength(direction), lineWidth);
 		float rotation = -1.0f * atan2f(direction.y, direction.x) * (180.0f / PI);
 		Vector2D position = startPos + direction * 0.5f;
-		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
+
+		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation, worldToNDCTransform);
 		
 		Color4D color4d(presetcolor);
 		color4d.alpha = 0.5f;
@@ -627,7 +589,8 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawCircle(Shader& componentShader, Vector2D pos, float radius, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawCircle
+	(Shader& componentShader, Vector2D pos, float radius, Matrix3x3 worldToNDCTransform, PresetColor presetcolor )
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -638,7 +601,7 @@ namespace Engine
 		Vector2D scale{ radius, radius };
 		float rotation = 0.0f;
 		Vector2D position = pos;
-		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
+		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation, worldToNDCTransform);
 
 		DrawColor(transform, "circle", color4d, componentShader);
 
@@ -646,7 +609,8 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawDot(Shader& componentShader, Vector2D pos, float dotScale, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawDot
+	(Shader& componentShader, Vector2D pos, Matrix3x3 worldToNDCTransform, float dotScale, PresetColor presetcolor)
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -657,7 +621,7 @@ namespace Engine
 		Vector2D scale{ dotScale, dotScale };
 		float rotation = 0;
 		Vector2D position = pos;
-		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation);
+		Matrix3x3 transform = CalculateTransformationMatrix(position, scale, rotation, worldToNDCTransform);
 
 		DrawColor(transform, "dot", color4d, componentShader);
 
@@ -665,7 +629,8 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DebugDrawSquare(Shader& componentShader, Vector2D pos, Vector2D size, float rotation, PresetColor presetcolor)
+	void Engine::GraphicsManager::DebugDrawSquare
+	(Shader& componentShader, Vector2D pos, Vector2D size, Matrix3x3 worldToNDCTransform, float rotation, PresetColor presetcolor)
 	{
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -673,7 +638,7 @@ namespace Engine
 		Color4D color4d(presetcolor);
 		color4d.alpha = 0.5f;
 
-		Matrix3x3 transform = CalculateTransformationMatrix(pos, size, rotation);
+		Matrix3x3 transform = CalculateTransformationMatrix(pos, size, rotation, worldToNDCTransform);
 		DrawColor(transform, "square", color4d, componentShader);
 
 		glDisable(GL_BLEND);

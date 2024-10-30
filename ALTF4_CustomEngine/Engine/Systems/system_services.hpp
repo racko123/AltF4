@@ -39,6 +39,7 @@
 #include "../Assets/asset_manager.hpp"
 #include "../Graphics/graphics_manager.hpp"
 #include "../Audio/audio_manager.hpp"
+#include "../Camera/camera_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -49,6 +50,7 @@
 #include "Logic/logic_component.hpp"
 #include "Timer/timer_component.hpp"
 #include "Animation/animation_component.hpp"
+#include "Camera/camera_component.hpp"
 
 //===================//
 //  DEFINES
@@ -65,6 +67,7 @@
 #define ASSET_MANAGER               services_.GetAssetManager()
 #define GRAPHICS_MANAGER            services_.GetGraphicsManager()
 #define AUDIO_MANAGER               services_.GetAudioManager()
+#define CAMERA_MANAGER              services_.GetCameraManager()
 
 #define DELTA_TIME                  services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -96,7 +99,8 @@ namespace Engine
                 PerformanceViewer& performanceManager,
                 AssetManager& assetManager,
                 GraphicsManager& graphicsManager,
-                AudioManager& audioManager)
+                AudioManager& audioManager,
+                CameraManager& cameraManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
@@ -106,7 +110,8 @@ namespace Engine
                 performanceManager_(performanceManager),
                 assetManager_(assetManager),
                 graphicsManager_(graphicsManager),
-                audioManager_(audioManager)
+                audioManager_(audioManager),
+                cameraManager_(cameraManager)
             {
             
             }
@@ -140,6 +145,9 @@ namespace Engine
 
             // Getter for AudioManager
             AudioManager& GetAudioManager() { return audioManager_; }
+
+            // Getter for CameraManager
+            CameraManager& GetCameraManager() { return cameraManager_; }
             
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
@@ -156,6 +164,7 @@ namespace Engine
             AssetManager& assetManager_;
             GraphicsManager& graphicsManager_;
             AudioManager& audioManager_;
+            CameraManager& cameraManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

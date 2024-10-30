@@ -65,6 +65,9 @@
             },
             "LogicComponent": {
                 "Behaviour": "Player"
+            },
+            "CameraComponent": {
+                "CameraHeight": 900
             }
         },
         {

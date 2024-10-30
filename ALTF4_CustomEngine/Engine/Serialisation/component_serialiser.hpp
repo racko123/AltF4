@@ -26,6 +26,7 @@
 #include "../Systems/Physics/physics_component.hpp"
 #include "../Systems/Logic/logic_component.hpp"
 #include "../Systems/Transform/transform_component.hpp"
+#include "../Systems/Camera/camera_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -71,6 +72,12 @@ namespace Engine
 
 		// Deserialiser for LogicComponent
 		static void Deserialise(LogicComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for LogicComponent
+		static void Serialise(CameraComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for LogicComponent
+		static void Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index);
 
 		// Get data from the json file by key. If key is missing, default value is used.
 		template<typename T>

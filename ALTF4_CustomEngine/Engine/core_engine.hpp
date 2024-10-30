@@ -72,6 +72,9 @@
 // Provides the class to the audio manager
 #include "Audio/audio_manager.hpp"
 
+// Provides the class to the audio manager
+#include "Camera/camera_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -96,6 +99,9 @@
 
 // Provides the class to the animation system
 #include "Systems/Animation/animation_system.hpp"
+
+// Provides the class to the camera system
+#include "Systems/Camera/camera_system.hpp"
 
 //===================//
 //	ENGINE
@@ -198,6 +204,7 @@ namespace Engine
 			PerformanceViewer performanceManager_;
 			ComponentManager componentManager_;
 			AudioManager audioManager_;
+			CameraManager cameraManager_;
 			// Requires Depedencies
 			GameObjectManager gameObjectManager_;		
 			SerialiseManager serialiseManager_;
