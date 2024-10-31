@@ -34,6 +34,7 @@ void Engine::System::ReceiveSystemMessage(SystemMessageIdentifier messageId)
 	{
 	case SystemMessageIdentifier::Initialise:
 		Initialise();
+		services_.GetPerformanceViewer().InitialiseView(GetName());
 		break;
 
 	case SystemMessageIdentifier::Update:

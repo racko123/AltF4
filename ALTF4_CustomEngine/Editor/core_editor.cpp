@@ -1003,40 +1003,64 @@ void Editor::GameEditor::DrawDiagonostic()
 		timer = 0.0f;
 	}
 
-	if (ImGui::BeginTabItem("FPS")) {
+	if (ImGui::BeginTabItem("FPS"))
+	{
 
 		ImGui::Text("Editor FPS: %.1f", framerate);
 		ImGui::Text("Editor Frame Time: %.3f ms", frametime);
-		ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
-		ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
+
+		if (Window::GLFWApplication::fps != .0f)
+		{
+			ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
+			ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
+		}
+		else
+		{
+			ImGui::Text("Simulation FPS: Not Started");
+			ImGui::Text("Simulation Frame Time: Not Started");
+		}
+
 
 		ImGui::EndTabItem();
 	}
 
-	if (ImGui::BeginTabItem("Memory")) {
-
-		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation();
-		ImGui::Text("Memory Usage for Components: %zu KB", totalMemory / 1024);
-
-		ImGui::EndTabItem();
-	}
-
-	if (ImGui::BeginTabItem("Objects")) {
-
+	if (ImGui::BeginTabItem("Memory"))
+	{
 		ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
+		ImGui::Spacing();
+
+		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation() / 1024;
+		ImGui::Text("Memory Usage for Components: %zu KB", totalMemory);
+		ImGui::Spacing();
+
+		for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
+		{
+			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
+			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): 0KB";
+			ImGui::TextUnformatted(displayName.c_str());
+			ImGui::ProgressBar(static_cast<float>(0 / totalMemory));
+			ImGui::Spacing();
+		}
 
 		ImGui::EndTabItem();
 	}
 
 	ImGui::EndTabBar();
 
-	//Need something to check if triggered change
-	if (gameEngine_.GetEventManager().)
+	if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
 	{
-		gameEngine_.GetPerformanceViewer().ResetContainers();
+		gameEngine_.GetPerformanceViewer().resetCalled = false;
 	}
 
-	gameEngine_.GetPerformanceViewer().DrawPerfViewer();
+	if ((gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopped ||
+		gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Paused) &&
+		!gameEngine_.GetPerformanceViewer().resetCalled)
+	{
+		gameEngine_.GetPerformanceViewer().ResetContainers();
+		gameEngine_.GetPerformanceViewer().resetCalled = true;
+	}
+
+	gameEngine_.GetPerformanceViewer().DrawPerformanceViewer();
 
 	ImGui::End();
 }
