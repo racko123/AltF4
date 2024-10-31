@@ -170,6 +170,13 @@
 #include <fmod.hpp>
 
 //===================//
+//  Freetype
+//===================//
+
+// Provides the Freetype Library
+#include <freetype/freetype.h>
+
+//===================//
 //	MATH
 //===================//
 
