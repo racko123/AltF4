@@ -50,42 +50,9 @@ namespace Engine
             }
         }
 
-        // clean up any completed or inactive timers
-        //CleanupInactiveTimers();
-
     }
 
-    void TimerSystem::Terminate()
-    {
-        // clear previous frame timers
-        //timers_.clear();
-    }
-    
-    //// add timer to system
-    //void TimerSystem::RegisterTimer(TimerComponent* timer) 
-    //{
-    //    if (timer) 
-    //    {
-    //        // check if timer already exists
-    //        if (std::find(timers_.begin(), timers_.end(), timer) == timers_.end())
-    //        {
-    //            timers_.push_back(timer);
-    //        }
-    //    }
-    //}
-    //
-    //// remove timer from system
-    //void TimerSystem::UnregisterTimer(TimerComponent* timer) 
-    //{
-    //    // find the timer
-    //    auto it = std::remove(timers_.begin(), timers_.end(), timer);
-    //
-    //    if (it != timers_.end()) 
-    //    {
-    //        // erase the timer from within list
-    //        timers_.erase(it);
-    //    }
-    //}
+    void TimerSystem::Terminate() {}
 
     // update timer with delta time
     void TimerSystem::UpdateTimer(TimerComponent& timer, float deltaTime)
@@ -114,21 +81,6 @@ namespace Engine
 
         }
     }
-
-    //// clean up any completed or inactive timers
-    //void TimerSystem::CleanupInactiveTimers() 
-    //{
-    //    timers_.erase(
-    //        std::remove_if(timers_.begin(), timers_.end(),
-    //        [](const TimerComponent* timer) { return timer == nullptr; }),
-    //        timers_.end());
-    //}
-    //
-    //// get number of active timers
-    //size_t TimerSystem::GetActiveTimerCount() const {
-    //    return std::count_if(timers_.begin(), timers_.end(),
-    //        [](const TimerComponent* timer) { return timer && timer->IsActive(); });
-    //}
 
 }
 

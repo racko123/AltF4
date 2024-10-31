@@ -27,50 +27,43 @@
 
 namespace Engine
 {
-    void AnimationComponent::Initialize(const std::string& animName, const AnimationData& data)
+
+    void AnimationComponent::AddAnimation(const std::string& animName, const std::vector<std::string>& textureNames, float frameDuration, bool isLooping)
     {
-        if (data.frames.empty()) return;
+        AnimationData animation;
+        animation.name = animName;
+        animation.isLooping = isLooping;
+        animation.totalDuration = 0.0f;
 
-        // store animation data
-        animations_[animName] = data;
-
-        // set initial values
-        currentAnimation_ = animName;
-        frameDuration_ = data.frameDuration;
-        totalDuration_ = data.frameDuration * data.frames.size();
-
-        // reset animation state
-        currentFrame_ = 0;
-        elapsedTime = 0.0f;
-        isLooping = data.isLooping;
-
-    }
-
-    void AnimationComponent::AddAnimation(const std::string& animName, const AnimationData& data)
-    {
-        // add new animation to the map
-        animations_[animName] = data;
-    }
-
-    void AnimationComponent::PlayAnimation(const std::string& animName)
-    {
-        // Check if animation exists
-        auto it = animations_.find(animName);
-        if (it != animations_.end()) {
-            // Switch to new animation
-            currentAnimation_ = animName;
-            const auto& data = it->second;
-
-            // Update timing data
-            frameDuration_ = data.frameDuration;
-            totalDuration_ = data.frameDuration * data.frames.size();
-
-            // Reset state for new animation
-            currentFrame_ = 0;
-            elapsedTime = 0.0f;
-            isLooping = data.isLooping;
-            isActive = true;
+        // create frames based on texture names
+        for (const auto& textureName : textureNames)
+        {
+            Frame frame;
+            frame.textureName = textureName;
+            frame.duration = frameDuration;
+            animation.frames.push_back(frame);
+            animation.totalDuration += frameDuration;
         }
+
+        animations_[animName] = std::move(animation);
+    }
+
+    void AnimationComponent::PlayAnimation(const std::string& name, bool restart)
+    {
+        auto it = animations_.find(name);
+        if (it == animations_.end())
+        {
+            THROW_ERROR("Animation not found: " + name);
+        }
+
+        if (currentAnimation_ != name || restart)
+        {
+            currentAnimation_ = name;
+            currentFrameIndex_ = 0;
+            currentTimeFrame_ = 0.0f;
+        }
+
+        isActive = true;
     }
 
     void AnimationComponent::Play()
@@ -90,43 +83,30 @@ namespace Engine
 
     void AnimationComponent::Reset()
     {
-        currentFrame_ = 0;
-        elapsedTime = 0.0f;
+        currentFrameIndex_ = 0;
+        //elapsedTime = 0.0f;
         isActive = false;
-    }
-
-    const SpriteFrame& AnimationComponent::GetCurrentFrame() const
-    {
-        const auto& currentAnim = animations_.at(currentAnimation_);
-        return currentAnim.frames[currentFrame_];
     }
 
     std::string AnimationComponent::GetCurrentTextureName() const
     {
-        const auto& currentAnim = animations_.at(currentAnimation_);
-        return currentAnim.textureName;
+        if (currentAnimation_.empty()) { return ""; }
+
+        const auto& animation = animations_.at(currentAnimation_);
+
+        if (animation.frames.empty()) { return ""; }
+
+        return animation.frames[currentFrameIndex_].textureName;
     }
 
-    float AnimationComponent::GetFrameDuration() const { return frameDuration_; }
-
-    float AnimationComponent::GetTotalDuration() const { return totalDuration_; }
-
-    void AnimationComponent::SetUpdateCallback(const std::function<void(const SpriteFrame&)>& callback)
+    std::string AnimationComponent::GetCurrentAnimationName() const
     {
-        updateCallback_ = callback;
+        return currentAnimation_;
     }
 
     void AnimationComponent::SetEndCallback(const std::function<void()>& callback)
     {
         endCallback_ = callback;
-    }
-
-    std::function<void(const SpriteFrame&)> AnimationComponent::GetUpdateCallback() const { return updateCallback_; }
-
-    std::function<void()> AnimationComponent::GetEndCallback() const { return endCallback_; }
-
-    bool AnimationComponent::HasAnimation(const std::string& animName) const {
-        return animations_.find(animName) != animations_.end();
     }
 
 }

@@ -1,0 +1,32 @@
+{
+    "Name": "Animated-Object-Test",
+    "AnimationComponent": {
+        "Animations": {
+            "idle": {
+                "frames": [
+                    "slime_idle1",
+                    "slime_idle2",
+                    "slime_idle3",
+                    "slime_idle4",
+                    "slime_idle5",
+                    "slime_idle6",
+                    "slime_idle7",
+                    "slime_idle8"
+                ],
+                "frameDuration": 0.2,
+                "isLooping": true
+            }
+        },
+        "defaultAnimation": "idle"
+    },
+    "TransformComponent": {
+        "Position": [1000.0, 300.0],
+        "Scale": [100.0, 100.0],
+        "Rotation": 0.0
+    },
+    "TextureComponent": {
+        "ModelReference": "slime_idle1",
+        "ShaderReference": "texture",
+        "Layer": 2
+    }
+}

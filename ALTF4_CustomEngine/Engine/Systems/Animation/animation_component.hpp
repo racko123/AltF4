@@ -31,33 +31,20 @@
 
 namespace Engine 
 {
-    // a single frame in a sprite sheet
-    struct SpriteFrame
+
+    struct Frame
     {
-        int x;          // x position in sprite sheet
-        int y;          // y position in sprite sheet
-        int width;      // width of frame
-        int height;     // height of frame
+        std::string textureName;                // texture name for current frame
+        float duration;                         // duration for current frame
     };
 
-    // all data needed for a single animation sequence (spritesheet)
-    
     struct AnimationData
     {
-        std::string textureName;           // reference to texture in AssetManager
-        std::vector<SpriteFrame> frames;   // list of frames in animation
-        float frameDuration;               // time each frame should display
-        bool isLooping;                    // if animation should loop
+        std::string name;                       // name of animation sequence
+        std::vector<Frame> frames;              // frames in animation
+        bool isLooping;                         // if animation should loop
+        float totalDuration;                    // total duration of all frames
     };
-    
-
-    // all data needed for a single animation sequence (single texture)
-    /*struct AnimationData
-    {
-        std::vector<std::string> textureNames;    // LIST of texture names for each frame
-        float frameDuration;                      // time each frame should display
-        bool isLooping;                           // if animation should loop
-    };*/
 
     class AnimationComponent : public Component
     {
@@ -65,25 +52,14 @@ namespace Engine
 
         // Default constructor
         AnimationComponent()
-            : frameDuration_(0.1f), totalDuration_(0.0f), elapsedTime(0.0f), currentFrame_(0)
-            , isActive(false), isLooping(false) {}
+            : currentFrameIndex_(0), currentTimeFrame_(0.0f), isActive(false), currentAnimation_("") {}
 
-        // Parameterized constructor
-        AnimationComponent(const std::string& animName, const AnimationData& data, float frameDuration, bool shouldLoop)
-            : frameDuration_(frameDuration), totalDuration_(frameDuration* data.frames.size()),
-            elapsedTime(0.0f), currentFrame_(0), isActive(false), isLooping(shouldLoop), currentAnimation_(animName)
-        {
-            animations_[animName] = data;  // Store the animation data in the map
-        }
+        // Add a new animation sequence
+        void AddAnimation(const std::string& animName, const std::vector<std::string>& textureNames,
+            float frameDuration, bool isLooping = true);
 
-        // initialize with single animation data
-        void Initialize(const std::string& animName, const AnimationData& data);
-
-        // add additional animation to component
-        void AddAnimation(const std::string& animName, const AnimationData& data);
-
-        // play the specified animation
-        void PlayAnimation(const std::string& animName);
+        // Play named animation
+        void PlayAnimation(const std::string& animName, bool restart = true);
 
         // play animation from first frame
         void Play();
@@ -97,48 +73,32 @@ namespace Engine
         // reset animation from beginning
         void Reset();
 
-        // get current frame image
-        const SpriteFrame& GetCurrentFrame() const;
-
-        // get current texture name
+        // get current frame texture name
         std::string GetCurrentTextureName() const;
 
-        // get frame duration
-        float GetFrameDuration() const;
-
-        // get total animation duration
-        float GetTotalDuration() const;
+        // get current animation name
+        std::string GetCurrentAnimationName() const;
 
         // ------- Callbacks -------
-        // set UPDATE callback
-        void SetUpdateCallback(const std::function<void(const SpriteFrame&)>& callback);
 
-        // set END callback
+        // set callback for when animation ends
         void SetEndCallback(const std::function<void()>& callback);
 
-        // get UPDATE callback
-        std::function<void(const SpriteFrame&)> GetUpdateCallback() const;
-
-        // get END callback
-        std::function<void()> GetEndCallback() const;
-
-        // check if animation exists
-        bool HasAnimation(const std::string& animName) const;
-
         // ------- public variables -------
-        float elapsedTime;                                          // elapsed time since animation started
-        bool isActive;                                              // whether animation is playing
-        bool isLooping;                                             // whether animation loops
+        //float elapsedTime;                                              // elapsed time since animation started
+        bool isActive;                                                  // whether animation is playing
+        //bool isLooping;                                                 // whether animation loops
 
     private:
 
-        std::unordered_map<std::string, AnimationData> animations_; // storage for all available animations
-        std::string currentAnimation_;                              // current playing animation name
-        float frameDuration_;                                       // duration of each frame
-        float totalDuration_;                                       // total animation duration
-        size_t currentFrame_;                                       // current frame index
-        std::function<void(const SpriteFrame&)> updateCallback_;    // callback during updates
-        std::function<void()> endCallback_;                         // callback when animation ends
+        std::unordered_map<std::string, AnimationData> animations_;    // storage for all available animations
+        std::string currentAnimation_;                                  // Current playing animation
+        size_t currentFrameIndex_;                                      // Current frame index
+        float currentTimeFrame_;                                        // Time spent in current frame
+        std::function<void()> endCallback_;                             // Callback when animation ends
+
+        friend class AnimationSystem;                                   // system access to private members
+        friend class ComponentSerialiser;                               // serializer access to private members
 
     };
 

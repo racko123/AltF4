@@ -49,26 +49,6 @@ namespace Engine
         // cleans up or finalizes any resources when the animation system is no longer needed
         void Terminate() override;
 
-        // add animation to system
-        //void RegisterAnimation(AnimationComponent* animation);
-
-        // remove respective animation from system
-        //void UnregisterAnimation(AnimationComponent* animation);
-
-        // get current active animation counts
-        //size_t GetActiveAnimationCount() const;
-
-        // update respective animations
-        void UpdateAnimation(AnimationComponent& animation, float deltaTime);
-
-        // clean up any completed or inactive animations
-        //void CleanupInactiveAnimations();
-
-    private:
-
-        // list of ACTIVE animations
-        //std::vector<AnimationComponent*> animations_;
-
     };
 }
 
