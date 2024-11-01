@@ -110,7 +110,7 @@ xcopy /Y /I "$(SolutionDir)Extern\glfw\lib\glfw3.dll" "$(OutDir)"
 xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"
 xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"
 xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Externf\freetype\lib\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
