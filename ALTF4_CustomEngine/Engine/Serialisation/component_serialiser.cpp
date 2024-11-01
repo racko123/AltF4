@@ -157,4 +157,75 @@ namespace Engine
 		component.rotationInDegree = GetData<float>(jsonFile, "Rotation", 0);
 	}
 
+	void ComponentSerialiser::Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		// serialize all animations
+		for (const auto& [animName, animData] : component.animations_)
+		{
+			auto& animJson = jsonFile["Animations"][animName];
+
+			// frame data
+			std::vector<std::string> frames;
+			for (const auto& frame : animData.frames)
+			{
+				frames.push_back(frame.textureName);
+			}
+			animJson["frames"] = frames;
+
+			// animation properties
+			animJson["frameDuration"] = animData.frames[0].duration;
+			animJson["isLooping"] = animData.isLooping;
+		}
+
+		// store current animation state
+		if (!component.currentAnimation_.empty())
+		{
+			jsonFile["defaultAnimation"] = component.currentAnimation_;
+		}
+	}
+
+	void ComponentSerialiser::Deserialise(AnimationComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		// if no animations
+		if (!jsonFile.contains("Animations")) {	return; }
+
+		const auto& animations = jsonFile["Animations"];
+
+		for (const auto& [animName, animData] : animations.items())
+		{
+			// check for any wrong animation data
+			if (!animData.contains("frames") ||
+				!animData.contains("frameDuration") ||
+				!animData.contains("isLooping"))
+			{
+				continue;
+			}
+
+			std::vector<std::string> frames;
+
+			for (const auto& frame : animData["frames"])
+			{
+				if (frame.is_string())
+				{
+					frames.push_back(frame.get<std::string>());
+				}
+			}
+
+			// GetData with default values
+			float frameDuration = GetData<float>(animData, "frameDuration", 0.1f);
+			bool isLooping = GetData<bool>(animData, "isLooping", false);
+
+			if (!frames.empty())
+			{
+				component.AddAnimation(animName, frames, frameDuration, isLooping);
+			}
+		}
+
+		// play default animation if it exists
+		if (jsonFile.contains("defaultAnimation") && jsonFile["defaultAnimation"].is_string())
+		{
+			component.PlayAnimation(jsonFile["defaultAnimation"].get<std::string>());
+		}
+	}
+
 }

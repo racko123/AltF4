@@ -24,6 +24,9 @@
 // Access timer system
 #include "../Timer/timer_system.hpp"
 
+// Access texture loader
+#include "../../Assets/texture_loader.hpp"
+
 //===================//
 //  DECLARATIONS
 //===================//
@@ -40,97 +43,51 @@ namespace Engine {
     void AnimationSystem::Update()
     {
         float deltaTime = DELTA_TIME_EXPLICIT;
-
         auto& componentPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
-        // Update all active animations
         for (size_t index : componentPool.GetAllActiveObjectIndexes())
         {
             AnimationComponent& component = componentPool.GetObjectReference(index);
-            if (component.isActive)
+
+            // skip if animation not active
+            if (!component.isActive || component.currentAnimation_.empty()) { continue; }
+
+            const auto& animation = component.animations_[component.currentAnimation_];
+            if (animation.frames.empty()) { continue; }
+
+            // update animation time
+            component.currentTimeFrame_ += deltaTime;
+
+            // check if need to advance to next frame
+            bool frameChanged = false;
+
+            while (component.currentTimeFrame_ >= animation.frames[component.currentFrameIndex_].duration)
             {
-                UpdateAnimation(component, deltaTime);
-            }
-        }
+                component.currentTimeFrame_ -= animation.frames[component.currentFrameIndex_].duration;
+                component.currentFrameIndex_++;
+                frameChanged = true;
 
-        //CleanupInactiveAnimations();
-    }
+                if (component.currentFrameIndex_ >= animation.frames.size())
+                {
+                    if (animation.isLooping)
+                    {
+                        component.currentFrameIndex_ = 0;
+                    }
+                    else
+                    {
+                        component.currentFrameIndex_ = animation.frames.size() - 1;
+                        component.isActive = false;
 
-    void AnimationSystem::Terminate()
-    {
-        //animations_.clear();
-    }
+                        if (component.endCallback_) {  component.endCallback_(); }
 
-    void AnimationSystem::UpdateAnimation(AnimationComponent& animation, float deltaTime)
-    {
-        if (!animation.isActive) return;
-
-        // Update elapsed time
-        animation.elapsedTime += deltaTime;
-
-        float frameDuration = animation.GetFrameDuration();
-        std::string currentTexture = animation.GetCurrentTextureName();
-
-        // Calculate new frame based on elapsed time
-        size_t newFrame = static_cast<size_t>(animation.elapsedTime / frameDuration);
-        UNREFERENCED_PARAMETER(newFrame);
-        const SpriteFrame& currentFrameData = animation.GetCurrentFrame();
-
-        // Check if we need to advance to next frame
-        if (animation.elapsedTime >= animation.GetTotalDuration()) {
-            if (animation.isLooping) {
-                // Loop back to start
-                animation.elapsedTime = fmod(animation.elapsedTime, animation.GetTotalDuration());
-                animation.Reset();
-            }
-            else {
-                // End animation
-                animation.isActive = false;
-
-                auto endCallback = animation.GetEndCallback();
-                if (endCallback) {
-                    endCallback();
+                        break;
+                    }
                 }
             }
         }
-
-        // Update frame if changed
-        auto updateCallback = animation.GetUpdateCallback();
-        if (updateCallback) {
-            updateCallback(currentFrameData);
-        }
     }
 
-    //void AnimationSystem::RegisterAnimation(AnimationComponent* animation)
-    //{
-    //    if (animation && std::find(animations_.begin(), animations_.end(), animation) == animations_.end()) {
-    //        animations_.push_back(animation);
-    //    }
-    //}
-    //
-    //void AnimationSystem::UnregisterAnimation(AnimationComponent* animation)
-    //{
-    //    auto it = std::remove(animations_.begin(), animations_.end(), animation);
-    //    if (it != animations_.end()) {
-    //        animations_.erase(it, animations_.end());
-    //    }
-    //}
-    //
-    //void AnimationSystem::CleanupInactiveAnimations()
-    //{
-    //    animations_.erase(
-    //        std::remove_if(animations_.begin(), animations_.end(),
-    //            [](const AnimationComponent* animation) { return animation == nullptr; }),
-    //        animations_.end());
-    //}
-    //
-    //size_t AnimationSystem::GetActiveAnimationCount() const
-    //{
-    //    return std::count_if(animations_.begin(), animations_.end(),
-    //        [](const AnimationComponent* animation) {
-    //            return animation && animation->isActive;
-    //        });
-    //}
+    void AnimationSystem::Terminate() {}
 
 } // namespace Engine
 

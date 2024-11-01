@@ -56,6 +56,7 @@ namespace Engine
 		bool lockCollision{ false };
 		bool lockLogic{ false };
 		bool lockCamera{ false };
+		bool lockAnimation{ false };
 
 		void Reset()
 		{
@@ -70,7 +71,7 @@ namespace Engine
 			prefabName = "";
 			lockPhysics = lockTransform = lockTexture =
 				lockColor = lockCollision = lockLogic = 
-				lockCamera = false;
+				lockCamera = lockAnimation = false;
 		}
 	};
 
