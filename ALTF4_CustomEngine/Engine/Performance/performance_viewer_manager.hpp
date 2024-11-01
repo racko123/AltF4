@@ -23,65 +23,84 @@
 //===================//
 //  DECLARATION
 //===================//
+#define MAX_HISTORY 100
+
 namespace Engine
 {
 
-	// A list of identifiers to call any system functions implemented in the interface. 
+	// A list of identifiers of Display Methods available to the user
 	enum class DisplayMethod : char
 	{
 		Value,
 		Graph
 	};
 
-	class PerformanceViewer 
+	class PerformanceViewer
 	{
 	public:
+
+		// Initialises some values of the class (Those not alr done by the system)
 		PerformanceViewer();
 
 		// Draws the performance viewer part of the diagnostics page
-		void drawPerfViewer();
+		void DrawPerformanceViewer();
 
-		void drawDisplayType(DisplayMethod display);
+		// Switch case to decide which method to display the values
+		void DrawDisplayType(DisplayMethod display);
 
-		void drawValue();
+		// Draws the performance of each system in Value format
+		void DrawValue();
 
-		void drawGraph();
+		// Draws the performance of each system in Graphical format
+		void DrawGraph();
+
+		// Resets the recorded performance values (Based on GameState in core_editor)
+		void ResetContainers();
+
+		// Called to initialise the viewSystem with the names of all current systems
+		void InitialiseView(std::string name);
+
+		// Updates the display value based on the timer given (Prob leave as 1s)
+		void UpdateDisplay(float time);
 
 		// Starts counting the time taken for the system using the name given
-		void startTimer(std::string name);
+		void StartTimer(std::string name);
 
 		// Ends the timer for the system using the name given
-		void endTimer(std::string name);
+		void EndTimer(std::string name);
 
 		// Calculates the total time taken by all the systems
-		float calculateTotalTime();
+		float CalculateTotalTime();
 
 		// Calculates the percentage of time taken by each system
-		float calculatePercent(const std::vector<float>& totaltime, float systime);
+		float CalculatePercent(const std::vector<float>& totaltime, float systime);
 
 		// Use only if plotting overlayed graph
-		float GetMaxValue(const std::vector<float>& data) {
-			// Check if the vector is empty to avoid invalid iterator dereferencing
-			if (data.empty()) {
-				return 0.0f;  // Return a default value (like 0.0f) if the vector is empty
-			}
+		float GetMaxValue(const std::vector<float>& data);
 
-			// Use std::max_element to find the maximum value
-			return *std::max_element(data.begin(), data.end());
-		}
-
+		// Variables
+		// Check to see if ResetContainers() has been called
+		bool resetCalled;
 	private:
 		// Stores all the systems performance time under their name
 		std::unordered_map<std::string, float> systemPerf_;
 
+		// Stores all the systems performance time under their name, Updated periodically
 		std::unordered_map<std::string, float> displayValue_;
 
+		// Check to allow User to select which system they want to view
 		std::unordered_map<std::string, bool> viewSystem_;
 
+		// Map of each system's color display on the graph and checkbox
+		std::unordered_map<std::string, ImU32> colorMap;
+
+		// Historical Data of each system and their performance to be drawn (Limited by MAX_HISTORY)
 		std::vector<std::unordered_map<std::string, float>> displayGraph_;
 
+		// Total Time taken for every system to execute (Limited by MAX_HISTORY)
 		std::vector<float> displayTotalTime_;
 
+		// Contains the display method of the systems
 		DisplayMethod displayMethod_;
 	};
 }
