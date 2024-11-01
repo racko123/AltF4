@@ -56,8 +56,14 @@ namespace Engine
 		// Initialise all texture and color model
 		// void InitialiseModel();
 
-		// Helper function to initialise texture model
-		void InitialiseTextureModel(std::string textureName, GLuint textureID);
+		// Helper function to initialise texture model. For UV coordinate, bottom left is {0, 0} while top right is {1, 1}
+		void InitialiseTextureModel
+		(
+			std::string textureName, 
+			GLuint textureID, 
+			Vector2D const& uvBottomLeft = Vector2D{0, 0}, 
+			Vector2D const& uvTopRight = Vector2D{1.0, 1.0}
+		);
 
 		// Helper function to initialise texture model
 		// void InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID);

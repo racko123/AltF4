@@ -88,6 +88,8 @@ namespace Engine
         //float elapsedTime;                                              // elapsed time since animation started
         bool isActive;                                                  // whether animation is playing
         //bool isLooping;                                                 // whether animation loops
+        // Layer
+        int layer;
 
     private:
 

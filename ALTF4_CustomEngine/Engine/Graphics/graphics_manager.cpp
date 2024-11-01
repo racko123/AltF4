@@ -35,7 +35,11 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::InitialiseTextureModel(std::string textureName, GLuint textureID)
+	void Engine::GraphicsManager::InitialiseTextureModel
+	(
+		std::string textureName, GLuint textureID,
+		Vector2D const& uvBottomLeft, Vector2D const& uvTopRight
+	)
 	{
 		// unique id for each texture
 		static GLuint textureUnit = 0;
@@ -54,10 +58,10 @@ namespace Engine
 		// texture coordinate attributes
 		std::array<glm::vec2, 4> textureVertex
 		{
-			glm::vec2(1.0f, 0.0f),				// btm right
-			glm::vec2(1.0f, 1.0f),				// top right
-			glm::vec2(0.0f, 1.0f),				// top left	
-			glm::vec2(0.0f, 0.0f)				// btm left	
+			glm::vec2(uvTopRight.x, uvBottomLeft.y),				// btm right
+			glm::vec2(uvTopRight.x, uvTopRight.y),					// top right
+			glm::vec2(uvBottomLeft.x, uvTopRight.y),				// top left	
+			glm::vec2(uvBottomLeft.x, uvBottomLeft.y)				// btm left	
 		};
 
 		// Need indices for triangle strip

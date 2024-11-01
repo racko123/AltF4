@@ -54,6 +54,7 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
 		// Clear the previous frame's layer data
 		// Reserve memory for each layer to avoid frequent reallocations
@@ -83,6 +84,12 @@ namespace Engine
 				layerName = static_cast<RenderOrder>(textureComponent.layer);  // Determine the layer
 				GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
 			}
+			else if (animationPool.IsObjectActive(index))
+			{
+				AnimationComponent& animationComponent = animationPool.GetObjectReference(index);
+				layerName = static_cast<RenderOrder>(animationComponent.layer);  // Determine the layer
+				GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(animationComponent.GetCurrentTextureName(), index));
+			}
 			else if (colorPool.IsObjectActive(index))
 			{
 				ColorComponent& colorComponent = colorPool.GetObjectReference(index);
@@ -109,6 +116,7 @@ namespace Engine
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 		
 		Matrix3x3 cameraTransform;
 
@@ -140,53 +148,63 @@ namespace Engine
 				continue;
 			}
 			
-			std::string currentTexture = texturePool.GetObjectReference(objectIndices[0].second).GetModelRef();
+			// Texture of the current batch / instance drawing
+			std::string currentTexture = objectIndices[0].first;
+
 			// Render each active object in the current layer
 			for (size_t i{}; i < objectIndices.size(); ++i)
 			{
+				// Object indice has is a pair with string as the texture name and size_t as the index
 				std::pair<std::string, size_t>& pair = objectIndices[i];
-				// Reference to the components needed for rendering
-				TransformComponent& transform = transformPool.GetObjectReference(pair.second);
-				TextureComponent& textureComponent = texturePool.GetObjectReference(pair.second);
 
-				Matrix3x3 componentTransformMatrix;
-				// Calculate the transformation matrix
-				if (currentTexture == textureComponent.GetModelRef())
+				// Texture of the current object
+				std::string objectTexture;
+
+			
+				// If it is using texture component
+				if (texturePool.IsObjectActive(pair.second))
 				{
-					componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
-					(
-						transform.position,
-						transform.scale,
-						transform.rotation,
-						cameraTransform
-					);
-					GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
+					objectTexture = texturePool.GetObjectReference(pair.second).GetModelRef();
+				}
+				// Else if it is using animation component
+				else if (animationPool.IsObjectActive(pair.second))
+				{
+					objectTexture = animationPool.GetObjectReference(pair.second).GetCurrentTextureName();
 				}
 
-
-				// Draw the texture for this object when the texture has changed
-				else if (textureComponent.GetModelRef() != currentTexture)
+				
+				// If texture has changed, batch / instance draw the previous object with that texture
+				if (currentTexture != objectTexture)
 				{
-					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture, 
+					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture,
 						ASSET_MANAGER.GetShader("texture"));
-					currentTexture = textureComponent.GetModelRef();
+					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
-					componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
-					(
-						transform.position,
-						transform.scale,
-						transform.rotation,
-						cameraTransform
-					);
-					GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
-				}		
+				}
+
+				// Calculate the transformation matrix
+				Matrix3x3 componentTransformMatrix;
+				TransformComponent& transform = transformPool.GetObjectReference(pair.second);
+				componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
+				(
+					transform.position,
+					transform.scale,
+					transform.rotation,
+					cameraTransform
+				);
+				// Push back the transform matrix for instance drawing
+				GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 
 				// If it is the last object, draw the remaining object and clear the instance transform
 				if (i == objectIndices.size() - 1)
 				{
-					GRAPHICS_MANAGER.DrawTexture(GRAPHICS_MANAGER.instanceTransformMatrix, currentTexture, 
-						ASSET_MANAGER.GetShader("texture"));
-					currentTexture = textureComponent.GetModelRef();
+					GRAPHICS_MANAGER.DrawTexture
+					(
+						GRAPHICS_MANAGER.instanceTransformMatrix, 
+						currentTexture, 
+						ASSET_MANAGER.GetShader("texture")
+					);
+					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
 				}
 
@@ -194,15 +212,17 @@ namespace Engine
 				if (colorPool.IsObjectActive(pair.second))
 				{
 					ColorComponent& colorComponent = colorPool.GetObjectReference(pair.second);
-					GRAPHICS_MANAGER.DrawColor(componentTransformMatrix, colorComponent.GetModelRef(), 
-						colorComponent.color_, ASSET_MANAGER.GetShader("color"));
+					GRAPHICS_MANAGER.DrawColor
+					(
+						componentTransformMatrix, 
+						colorComponent.GetModelRef(), 
+						colorComponent.color_, 
+						ASSET_MANAGER.GetShader("color")
+					);
 				}
 			}
 		}
 		GRAPHICS_MANAGER.ClearRender();
-		std::cout << "CALL NUM" << std::endl;
-		std::cout << GRAPHICS_MANAGER.drawCallNumber << std::endl;
-		
 	}
 
 
