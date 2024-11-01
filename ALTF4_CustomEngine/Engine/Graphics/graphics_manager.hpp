@@ -160,6 +160,8 @@ namespace Engine
 		std::vector<RenderOrder> renderOrder;
 		std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
+		GLuint drawCallNumber;
+
 	};
 }
 

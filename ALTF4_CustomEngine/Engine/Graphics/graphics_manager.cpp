@@ -31,6 +31,7 @@ namespace Engine
 		{
 			renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
 		}
+		drawCallNumber = 0;
 	}
 
 
@@ -507,6 +508,8 @@ namespace Engine
 			static_cast<GLsizei>(transformMatrix.size())
 		);
 		glDeleteBuffers(1, &instanceVBO);
+
+		++drawCallNumber;
 	}
 
 
@@ -561,6 +564,8 @@ namespace Engine
 			glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 			break;
 		}
+
+		++drawCallNumber;
 	}
 
 

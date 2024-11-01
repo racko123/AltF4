@@ -129,6 +129,7 @@ namespace Engine
 
 
 		GRAPHICS_MANAGER.ClearInstanceTransform();
+		GRAPHICS_MANAGER.drawCallNumber = 0;
 		// For each layer
 		for (const RenderOrder& layerName : GRAPHICS_MANAGER.renderOrder)
 		{
@@ -199,6 +200,9 @@ namespace Engine
 			}
 		}
 		GRAPHICS_MANAGER.ClearRender();
+		std::cout << "CALL NUM" << std::endl;
+		std::cout << GRAPHICS_MANAGER.drawCallNumber << std::endl;
+		
 	}
 
 
