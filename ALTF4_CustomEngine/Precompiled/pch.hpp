@@ -170,6 +170,14 @@
 #include <fmod.hpp>
 
 //===================//
+//  Freetype
+//===================//
+
+// Provides the Freetype Library
+#include <ft2build.h>
+#include FT_FREETYPE_H 
+
+//===================//
 //	MATH
 //===================//
 
