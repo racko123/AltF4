@@ -20,10 +20,9 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-#include <vector>
 #include "../system.hpp"
+
 #include "audio_component.hpp"
-#include "../../Audio/audio_loader.hpp"
 
 //===================//
 //  DECLARATIONS

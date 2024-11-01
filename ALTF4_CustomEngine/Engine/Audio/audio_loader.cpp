@@ -17,6 +17,7 @@
 // Main header
 #include "audio_loader.hpp"
 
+// Reference to the audio manager
 #include "audio_manager.hpp"
 
 //===================//

@@ -20,9 +20,6 @@
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
 
-// Reference to the audio manager
-#include "audio_manager.hpp"
-
 //===================//
 //  DECLARATIONS
 //===================//
@@ -42,6 +39,9 @@ namespace Engine
 		}
 	};
 	using FMODSoundPtr = std::unique_ptr<FMOD::Sound, FMODSoundDeleter>;
+
+	// Forward declaration
+	class AudioManager;
 
 	// audio type
 	enum class AudioType : char

@@ -83,7 +83,7 @@ namespace Engine
                 texture,
                 glm::ivec2(face_->glyph->bitmap.width, face_->glyph->bitmap.rows),
                 glm::ivec2(face_->glyph->bitmap_left, face_->glyph->bitmap_top),
-                face_->glyph->advance.x
+                static_cast<unsigned int>(face_->glyph->advance.x)
             };
             characters_.insert(std::pair<char, Character>(c, character));
         }

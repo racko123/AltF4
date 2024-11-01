@@ -13,22 +13,35 @@
 #ifndef __AUDIO_COMPONENT__
 #define __AUDIO_COMPONENT__
 
-
 //===================//
 //  headers
 //===================//
 
-#include "../../Audio/audio_manager.hpp"
+// Pre-compiled header for standard libraries
+#include "../../../Precompiled/pch.hpp"
+
 #include "../../Components/component.hpp"
-#include "../../Audio/audio_loader.hpp"
+
 //#include "../Transform/transform_component.hpp"	//for 3d sound later
-#include <algorithm>	//for std::swap
+
 //===================//
 //  DECLARATIONS
 //===================//
 
 namespace Engine
 {
+	// unique ptr wrapper for channels
+	//struct FMODChannelDeleter
+	//{
+	//	inline void operator()(FMOD::Channel*) const
+	//	{
+	//		// do not delete directly
+	//		// handled by fmod
+	//	}
+	//};
+	using FMODChannelPtr = FMOD::Channel*;// , FMODChannelDeleter > ;
+	// std::unique_ptr<Channel> 
+
 	class AudioComponent : public Component
 	{
 		public:
@@ -37,12 +50,6 @@ namespace Engine
 
 			//default constructor for audio component
 			AudioComponent();
-
-			//copy constructor
-			AudioComponent(AudioComponent& other);
-
-			//copy assignment
-			AudioComponent& operator=(AudioComponent& other);
 
 			//variables
 			float volume;

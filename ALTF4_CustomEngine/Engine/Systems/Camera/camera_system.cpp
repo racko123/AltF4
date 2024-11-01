@@ -59,7 +59,7 @@ namespace Engine
 			if (transformPool.IsObjectActive(index) == false) continue;
 			CameraComponent& camera = cameraPool.GetObjectReference(index);
 			TransformComponent& transform = transformPool.GetObjectReference(index);
-			CAMERA_MANAGER.cameras.push_back(index);
+			CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
 			UpdateCamera(camera, transform);
 		}
 	}

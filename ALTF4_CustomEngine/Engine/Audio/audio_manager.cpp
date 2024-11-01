@@ -64,7 +64,7 @@ namespace Engine
     }   
 
     //this function creates and plays a new audio channel
-    FMODChannelPtr AudioManager::CreateAudioChannel(FMOD::Sound const& sound)
+    FMOD::Channel* AudioManager::CreateAudioChannel(FMOD::Sound const& sound)
     {
         FMOD::Channel* channel = nullptr;
         //plays a sound
@@ -73,7 +73,7 @@ namespace Engine
         CheckFMODResult(result);    //check if the audio was played successfully
 
         //return the channel for this audio channel, can be used to modify
-        return FMODChannelPtr(channel, FMODChannelDeleter());
+        return channel;
     }
 
     void AudioManager::CheckFMODResult(FMOD_RESULT result)

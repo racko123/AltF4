@@ -42,17 +42,7 @@ namespace Engine
 	};
 	using FMODSystemPtr = std::unique_ptr<FMOD::System, FMODSystemDeleter>;
 
-	// unique ptr wrapper for channels
-	struct FMODChannelDeleter
-	{
-		inline void operator()(FMOD::Channel*) const
-		{
-			// do not delete directly
-			// handled by fmod
-		}
-	};
-	using FMODChannelPtr = std::unique_ptr<FMOD::Channel, FMODChannelDeleter>;
-	// std::unique_ptr<Channel> 
+	using FMODChannelPtr = FMOD::Channel*;
 
 	//struct to place sound in 3D space
 	struct Vector3D
@@ -80,7 +70,7 @@ namespace Engine
 				//channel->stop();
 				//channel->setPaused(true);
 				//channel->setPaused(false);
-			FMODChannelPtr CreateAudioChannel(FMOD::Sound const& sound);
+			FMOD::Channel* CreateAudioChannel(FMOD::Sound const& sound);
 
 			//this function checks the result of FMOD functions
 			void CheckFMODResult(FMOD_RESULT result);
