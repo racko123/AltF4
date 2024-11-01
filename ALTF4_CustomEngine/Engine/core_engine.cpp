@@ -16,10 +16,6 @@
 
 #include "core_engine.hpp"
 
-//FOR TESTING AUDIO ONLY
-#include "Inputs/input_manager.hpp"
-#include "Audio/audio_manager.hpp"
-
 //===================//
 //	DEFINITIONS
 //===================//
@@ -105,6 +101,7 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::TimerSystem>("TimerSystem");
 	systemManager_.RegisterSystem<Engine::AnimationSystem>("AnimationSystem");
 	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");
+	systemManager_.RegisterSystem<Engine::AudioSystem>("AudioSystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems

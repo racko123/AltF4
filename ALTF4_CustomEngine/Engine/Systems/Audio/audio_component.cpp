@@ -22,14 +22,11 @@
 
 namespace Engine
 {
-	AudioComponent::AudioComponent()
-		: volume(1.f), isPlaying(false), isMuted(false), isLooping(false), audioFile("") {}
+	void AudioComponent::SetChannel(FMODChannelPtr channel) { channel_ = channel; }
 
-	//FMODChannelPtr& AudioComponent::GetChannel() { return channel_; }
+	void AudioComponent::SetResume() { if (isPlaying && channel_ != nullptr) channel_->setPaused(false); }
 
-	void AudioComponent::SetChannel(FMODChannelPtr channel) { channel_ = std::move(channel); }
+	void AudioComponent::SetPause() { if (isPlaying && channel_ != nullptr) channel_->setPaused(true); }
 
-	void AudioComponent::SetPause(FMODChannelPtr channel) { channel->setPaused(true); }
-
-	void AudioComponent::SetStop(FMODChannelPtr channel) { channel->stop(); }
+	void AudioComponent::SetStop() { if (isPlaying && channel_ != nullptr) channel_->stop(); }
 }

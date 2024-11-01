@@ -12,13 +12,17 @@ class EnemyBehaviour : public CppBehaviour
 {
 	using CppBehaviour::CppBehaviour;
 
-	float const bufferDistance = 50.0f;
+	float const bufferDistance = 100.0f;
 	float const speed = 100.0f;
 
 	public:
 		void Start(Engine::GameObject identifier) override
 		{
 			Console::Log("Enemy Behaviour Start for ID " + std::to_string(identifier));
+			GAME_OBJECT_MANAGER.AddComponent<AudioComponent>(identifier);
+			GAME_OBJECT_MANAGER.GetComponent<AudioComponent>(identifier).audioFile = "BGM1_WIP";
+			GAME_OBJECT_MANAGER.GetComponent<AudioComponent>(identifier).isLooping = true;
+			GAME_OBJECT_MANAGER.GetComponent<AudioComponent>(identifier).volume = 0.4f;
 		}
 
 		void Update(Engine::GameObject identifier) override
@@ -48,11 +52,17 @@ class EnemyBehaviour : public CppBehaviour
 			{
 				NormalizeVector(direction, direction);
 				tf.position += direction * speed * DELTA_TIME_EXPLICIT;
+				GAME_OBJECT_MANAGER.GetComponent<AudioComponent>(identifier).SetPause();
+			}
+			else
+			{
+				GAME_OBJECT_MANAGER.GetComponent<AudioComponent>(identifier).SetResume();
 			}
 		}
 
 		void Exit(Engine::GameObject identifier) override
 		{
+			GAME_OBJECT_MANAGER.RemoveComponent<AudioComponent>(identifier);
 			Console::Log("Enemy Behaviour Exit for ID " + std::to_string(identifier));
 		}
 };

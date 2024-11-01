@@ -1067,3 +1067,138 @@ Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\te
 Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
 Line: 203
 ====================================
+====================================
+Error Report: 2024-11-01 21:16:01
+
+[2024-11-01 21:15:58] Console Initialised
+[2024-11-01 21:15:58] Using window settings from Assets/config.json
+[2024-11-01 21:15:58] Loaded Lua Script: LuaTest
+[2024-11-01 21:15:58] Loaded Lua Script: MyBehaviour
+[2024-11-01 21:15:58] Loaded Texture File: Background
+[2024-11-01 21:15:58] Loaded Texture File: Player
+[2024-11-01 21:15:58] Loaded Texture File: Slime
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle1
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle2
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle3
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle4
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle5
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle6
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle7
+[2024-11-01 21:15:58] Loaded Texture File: slime_idle8
+[2024-11-01 21:15:58] Loaded Texture File: Wraith
+[2024-11-01 21:15:58] Loaded Music File: BGM1_WIP
+[2024-11-01 21:15:59] Loaded Music File: Megalovania
+[2024-11-01 21:15:59] Loaded Sound File: Roblox_Oof
+[2024-11-01 21:15:59] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-01 21:15:59] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-01 21:15:59] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-01 21:15:59] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-01 21:15:59] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-01 21:15:59] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-01 21:15:59] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-01 21:15:59] Allocated Data for TextureComponent: 281.25 KB
+[2024-11-01 21:15:59] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-01 21:15:59] System: TransformSystem
+[2024-11-01 21:15:59] System: PhysicsSystem
+[2024-11-01 21:15:59] System: CollisionSystem
+[2024-11-01 21:15:59] System: LogicSystem
+[2024-11-01 21:15:59] System: TimerSystem
+[2024-11-01 21:15:59] System: AnimationSystem
+[2024-11-01 21:15:59] System: CameraSystem
+[2024-11-01 21:15:59] System: GraphicsSystem
+[2024-11-01 21:15:59] Load Prefab: Animated-Object-Test
+[2024-11-01 21:15:59] Load Prefab: Background
+[2024-11-01 21:15:59] Load Prefab: Collider
+[2024-11-01 21:15:59] Load Prefab: DefaultPrefab
+[2024-11-01 21:15:59] Load Prefab: NewGameObject_8
+[2024-11-01 21:15:59] Load Prefab: Player
+[2024-11-01 21:15:59] Load Prefab: Slime
+[2024-11-01 21:15:59] Load Prefab: Wraith
+[2024-11-01 21:15:59] Loaded Level: SampleLevel
+[2024-11-01 21:15:59] Total Object Count: 6
+[2024-11-01 21:15:59] ------ Game has Stopped ------
+[2024-11-01 21:16:01] Loaded Level: SampleLevel
+[2024-11-01 21:16:01] Total Object Count: 6
+[2024-11-01 21:16:01] Loaded Lua Script: LuaTest
+[2024-11-01 21:16:01] Loaded Lua Script: MyBehaviour
+[2024-11-01 21:16:01] ------ Game is Initialising ------
+[2024-11-01 21:16:01] Player Behaviour Start for ID 9
+[2024-11-01 21:16:01] Lua Test STARTO: 10
+[2024-11-01 21:16:01] Enemy Behaviour Start for ID 11
+
+Error Message: Referenced component class Engine::AudioComponent is not registered.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-01 21:33:47
+
+[2024-11-01 21:33:35] Console Initialised
+[2024-11-01 21:33:35] Using window settings from Assets/config.json
+[2024-11-01 21:33:35] Loaded Lua Script: LuaTest
+[2024-11-01 21:33:35] Loaded Lua Script: MyBehaviour
+[2024-11-01 21:33:35] Loaded Texture File: Background
+[2024-11-01 21:33:35] Loaded Texture File: Player
+[2024-11-01 21:33:35] Loaded Texture File: Slime
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle1
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle2
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle3
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle4
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle5
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle6
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle7
+[2024-11-01 21:33:35] Loaded Texture File: slime_idle8
+[2024-11-01 21:33:35] Loaded Texture File: Wraith
+[2024-11-01 21:33:35] Loaded Music File: BGM1_WIP
+[2024-11-01 21:33:36] Loaded Music File: Megalovania
+[2024-11-01 21:33:36] Loaded Sound File: Roblox_Oof
+[2024-11-01 21:33:36] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-01 21:33:36] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-01 21:33:36] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-01 21:33:36] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-01 21:33:36] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-01 21:33:36] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-01 21:33:36] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-01 21:33:36] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-01 21:33:36] Allocated Data for TextureComponent: 281.25 KB
+[2024-11-01 21:33:36] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-01 21:33:36] System: TransformSystem
+[2024-11-01 21:33:36] System: PhysicsSystem
+[2024-11-01 21:33:36] System: CollisionSystem
+[2024-11-01 21:33:36] System: LogicSystem
+[2024-11-01 21:33:36] System: TimerSystem
+[2024-11-01 21:33:36] System: AnimationSystem
+[2024-11-01 21:33:36] System: CameraSystem
+[2024-11-01 21:33:36] System: AudioSystem
+[2024-11-01 21:33:36] System: GraphicsSystem
+[2024-11-01 21:33:36] Load Prefab: Animated-Object-Test
+[2024-11-01 21:33:36] Load Prefab: Background
+[2024-11-01 21:33:36] Load Prefab: Collider
+[2024-11-01 21:33:36] Load Prefab: DefaultPrefab
+[2024-11-01 21:33:36] Load Prefab: NewGameObject_8
+[2024-11-01 21:33:36] Load Prefab: Player
+[2024-11-01 21:33:36] Load Prefab: Slime
+[2024-11-01 21:33:36] Load Prefab: Wraith
+[2024-11-01 21:33:36] Loaded Level: SampleLevel
+[2024-11-01 21:33:36] Total Object Count: 6
+[2024-11-01 21:33:36] ------ Game has Stopped ------
+[2024-11-01 21:33:37] Loaded Level: SampleLevel
+[2024-11-01 21:33:37] Total Object Count: 6
+[2024-11-01 21:33:37] Loaded Lua Script: LuaTest
+[2024-11-01 21:33:37] Loaded Lua Script: MyBehaviour
+[2024-11-01 21:33:37] ------ Game is Initialising ------
+[2024-11-01 21:33:37] Player Behaviour Start for ID 9
+[2024-11-01 21:33:37] Lua Test STARTO: 10
+[2024-11-01 21:33:37] Enemy Behaviour Start for ID 11
+[2024-11-01 21:33:37] ------ Game is Playing ------
+[2024-11-01 21:33:45] ------ Game is Paused ------
+[2024-11-01 21:33:47] Player Behaviour Start for ID 9
+[2024-11-01 21:33:47] Lua Test STARTO: 10
+[2024-11-01 21:33:47] Enemy Behaviour Start for ID 11
+
+Error Message: Object is already assigned.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::AudioComponent>::CreateObjectAtIndex
+Line: 270
+====================================

@@ -22,6 +22,13 @@
 
 namespace Engine
 {
+	// anonymous namespace // helper functions
+	namespace
+	{
+		float dBToVolume(float dB) { return powf(10.f, 0.05f * dB); }
+		float VolumeTodB(float volume) { return 20.0f * log10f(volume); }
+	}
+
 	//initializes the audio system by registering the AudioComponent,
 	//this allows the system to interact with audio components
 	void AudioSystem::Initialise()
@@ -41,11 +48,11 @@ namespace Engine
 		ObjectPool<AudioComponent>& audioPool = COMPONENT_MANAGER.GetComponentPool<AudioComponent>();
 
 		//iterate through all active objects in the audio pool
-			for (size_t index : audioPool.GetAllActiveObjectIndexes())
-			{
-				AudioComponent& audioComponent = audioPool.GetObjectReference(index);	//retrieve reference to audioComponent
-				UpdateAudioComponent(audioComponent);
-			}
+		for (size_t index : audioPool.GetAllActiveObjectIndexes())
+		{
+			AudioComponent& audioComponent = audioPool.GetObjectReference(index);	//retrieve reference to audioComponent
+			UpdateAudioComponent(audioComponent);
+		}
 	}
 
 	//cleans up or finalizes any resources when the audio system is no longer needed
@@ -59,37 +66,56 @@ namespace Engine
 	//	}
 	//}
 
-	void AudioSystem::UpdateAudioComponent(AudioComponent& component) {
-		(void)component;
-	}
-
-	//this function plays an audio
-	void AudioSystem::PlayAudio(
-		std::string const& fileName,
-		bool loop,
-		float volumedB)
+	void AudioSystem::UpdateAudioComponent(AudioComponent& component)
 	{
-		//reference the assetManager and audioManager from services
+		if (component.audioFile == component.audioFileCache) return;
+		component.audioFileCache = component.audioFile;
+
 		AssetManager& assetManager = services_.GetAssetManager();
 		AudioManager& audioManager = services_.GetAudioManager();
-		
-		AudioComponent audioComponent;			//create an audio component
-		if (assetManager.HasSound(fileName))	//check whether the assetmanager has this sound file. if have,
+
+		if (assetManager.HasSound(component.audioFile))
 		{
-			audioManager.CreateAudioChannel(assetManager.GetMusic(fileName));	//create the audio channel
-			audioComponent.volume = volumedB;	//set volume according to provided input
-			audioComponent.isLooping = loop;	//set loop according to provided input
-			audioComponent.isPlaying = true;	//set isPlaying to true
-			
-			//if (loop == true)
-			//{ audioComponent.channel_->setMode(FMOD_LOOP_NORMAL); }
-			//else
-			//{ audioComponent.channel_->setMode(FMOD_LOOP_OFF); }
-			//audioComponent.channel_->setVolume(dBToVolume(volumedB));
+			component.SetChannel(audioManager.CreateAudioChannel(assetManager.GetSound(component.audioFile)));
+			component.isPlaying = true;
+			component.channel_->setMode(component.isLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF);
+			component.channel_->setVolume(component.volume);
 		}
-		else	//if cannot find sound
-		{ throw(fileName + " not found."); }
+		else if (assetManager.HasMusic(component.audioFile))
+		{
+			component.SetChannel(audioManager.CreateAudioChannel(assetManager.GetMusic(component.audioFile)));
+			component.isPlaying = true;
+			component.channel_->setMode(component.isLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF);
+			component.channel_->setVolume(component.volume);
+		}
 	}
+	//this function plays an audio
+	//void AudioSystem::PlayAudio(
+	//	std::string const& fileName,
+	//	bool loop,
+	//	float volumedB)
+	//{
+	//	//reference the assetManager and audioManager from services
+	//	AssetManager& assetManager = services_.GetAssetManager();
+	//	AudioManager& audioManager = services_.GetAudioManager();
+	//	
+	//	AudioComponent audioComponent;			//create an audio component
+	//	if (assetManager.HasSound(fileName))	//check whether the assetmanager has this sound file. if have,
+	//	{
+	//		audioManager.CreateAudioChannel(assetManager.GetMusic(fileName));	//create the audio channel
+	//		audioComponent.volume = volumedB;	//set volume according to provided input
+	//		audioComponent.isLooping = loop;	//set loop according to provided input
+	//		audioComponent.isPlaying = true;	//set isPlaying to true
+	//		
+	//		//if (loop == true)
+	//		//{ audioComponent.channel_->setMode(FMOD_LOOP_NORMAL); }
+	//		//else
+	//		//{ audioComponent.channel_->setMode(FMOD_LOOP_OFF); }
+	//		//audioComponent.channel_->setVolume(dBToVolume(volumedB));
+	//	}
+	//	else	//if cannot find sound
+	//	{ throw(fileName + " not found."); }
+	//}
 
 } //end of namespace Engine
 
@@ -134,5 +160,4 @@ namespace Engine
 	//	audioComponent.
 	//}
 
-	//float dBToVolume(float dB)		{ return powf(10.f, 0.05f * dB); }
-	//float VolumeTodB(float volume)	{ return 20.0f * log10f(volume); }
+	

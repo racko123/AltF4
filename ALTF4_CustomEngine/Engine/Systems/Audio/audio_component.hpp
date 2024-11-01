@@ -45,11 +45,8 @@ namespace Engine
 	class AudioComponent : public Component
 	{
 		public:
-			
+			// private variables exposed to system
 			friend class AudioSystem;
-
-			//default constructor for audio component
-			AudioComponent();
 
 			//variables
 			float volume;
@@ -58,13 +55,15 @@ namespace Engine
 			bool isLooping;
 			std::string audioFile;
 
-			void SetPause(FMODChannelPtr channel);
-			void SetStop(FMODChannelPtr channel);
+			void SetPause();
+			void SetResume();
+			void SetStop();
 
 		private:
 			//this function assigns a specific audio channel to the audio component
 			void SetChannel(FMODChannelPtr channel);
 
+			std::string audioFileCache;
 			FMODChannelPtr channel_;
 	};	//end of class AudioComponent
 

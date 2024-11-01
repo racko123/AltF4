@@ -51,6 +51,7 @@
 #include "Timer/timer_component.hpp"
 #include "Animation/animation_component.hpp"
 #include "Camera/camera_component.hpp"
+#include "Audio/audio_component.hpp"
 
 //===================//
 //  DEFINES

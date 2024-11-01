@@ -103,6 +103,9 @@
 // Provides the class to the camera system
 #include "Systems/Camera/camera_system.hpp"
 
+// Provides the class to the audio system
+#include "Systems/Audio/audio_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//

@@ -1446,14 +1446,14 @@ void Editor::GameEditor::DrawSceneView()
 				{
 					if (ImGui::MenuItem("Resume"))
 					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Playing);
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Playing, false);
 					}
 				}
 				else if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
 				{
 					if (ImGui::MenuItem("Pause"))
 					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused);
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused, false);
 					}
 				}
 

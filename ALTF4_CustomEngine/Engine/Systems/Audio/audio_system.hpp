@@ -50,10 +50,10 @@ namespace Engine
 			void UpdateAudioComponent(AudioComponent& audioComponent);
 
 			//this function plays an audio
-			void PlayAudio(
-				std::string const& fileName,
-				bool loop = true,
-				float volumedB = 1.0f);
+			//void PlayAudio(
+			//	std::string const& fileName,
+			//	bool loop = true,
+			//	float volumedB = 1.0f);
 
 		private:
 

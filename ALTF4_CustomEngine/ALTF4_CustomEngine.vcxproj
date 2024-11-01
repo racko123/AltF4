@@ -78,7 +78,8 @@
 xcopy /Y /I "$(SolutionDir)Extern\glfw\lib\glfw3.dll" "$(OutDir)"
 xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"
 xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -108,7 +109,8 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
 xcopy /Y /I "$(SolutionDir)Extern\glfw\lib\glfw3.dll" "$(OutDir)"
 xcopy /Y /I "$(SolutionDir)Extern\glew\lib\glew32.dll" "$(OutDir)"
 xcopy /Y /I "$(ProjectDir)imgui.ini" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
+xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)Externf\freetype\lib\*.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -141,7 +143,6 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Systems\Animation\animation_system.cpp" />
     <ClCompile Include="Engine\Systems\Audio\audio_component.cpp" />
     <ClCompile Include="Engine\Systems\Audio\audio_system.cpp" />
-    <ClCompile Include="Engine\Systems\Audio\audio_component.hpp" />
     <ClCompile Include="Engine\Systems\Camera\camera_system.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision.cpp" />
     <ClCompile Include="Engine\Systems\Collision\collision_component.cpp" />
@@ -199,6 +200,7 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Audio\audio_manager.hpp" />
     <ClInclude Include="Engine\Systems\Animation\animation_component.hpp" />
     <ClInclude Include="Engine\Systems\Animation\animation_system.hpp" />
+    <ClInclude Include="Engine\Systems\Audio\audio_component.hpp" />
     <ClInclude Include="Engine\Systems\Audio\audio_system.hpp" />
     <ClInclude Include="Engine\Systems\Camera\camera_component.hpp" />
     <ClInclude Include="Engine\Systems\Camera\camera_system.hpp" />
