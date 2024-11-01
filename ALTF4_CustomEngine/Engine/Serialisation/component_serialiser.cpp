@@ -150,11 +150,11 @@ namespace Engine
 
 	// Deserialises the data in CameraComponent
 	void ComponentSerialiser::Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index)
-	{
-		
+	{	
 		component.cameraIndex = index;
 		component.cameraHeight = GetData<int>(jsonFile, "CameraHeight", component.cameraHeight);
 		component.rotationInDegree = GetData<float>(jsonFile, "Rotation", 0);
+		component.mainCamera = GetData<bool>(jsonFile, "MainCamera", false);
 	}
 
 	void ComponentSerialiser::Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile)

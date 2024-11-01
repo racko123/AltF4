@@ -47,21 +47,48 @@ namespace Engine
 		//	// Push the camera into the container
 		//	cameraManager.cameras.push_back(cameraManager.activeCamera);
 		//}
+		GameState gameState = services_.GetSceneManager().GetCurrentGameState();
 
-		// Ensures the cameras in camera manager is always valid
-		// Polling method
-		CAMERA_MANAGER.cameras.clear();
-		CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
-
-		// For each camera attached to an object
-		for (size_t index : cameraPool.GetAllActiveObjectIndexes())
+		switch (gameState)
 		{
-			if (transformPool.IsObjectActive(index) == false) continue;
-			CameraComponent& camera = cameraPool.GetObjectReference(index);
-			TransformComponent& transform = transformPool.GetObjectReference(index);
-			CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
-			UpdateCamera(camera, transform);
+		case GameState::Stopped:
+		{
+			if (CAMERA_MANAGER.activeCamera >= 0)
+			{
+				CAMERA_MANAGER.activeCamera = -1;
+			}
+			break;
 		}
+		case GameState::Paused:
+		{
+
+		}
+		case GameState::Playing:
+		{
+			// Ensures the cameras in camera manager is always valid
+			// Polling method
+			CAMERA_MANAGER.cameras.clear();
+			CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
+
+			// For each camera attached to an object
+			for (size_t index : cameraPool.GetAllActiveObjectIndexes())
+			{
+				if (transformPool.IsObjectActive(index) == false) continue;
+				CameraComponent& camera = cameraPool.GetObjectReference(index);
+				TransformComponent& transform = transformPool.GetObjectReference(index);
+				CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
+				UpdateCamera(camera, transform);
+				if (camera.mainCamera)
+				{
+					CAMERA_MANAGER.activeCamera = index;
+				}
+			}
+			break;
+		}
+		}
+
+
+
 	}
 
 
