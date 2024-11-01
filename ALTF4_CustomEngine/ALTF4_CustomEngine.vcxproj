@@ -143,6 +143,8 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Systems\Graphics\graphics_system.cpp" />
     <ClCompile Include="Engine\Assets\shader_loader.cpp" />
     <ClCompile Include="Engine\Systems\Logic\logic_system.cpp" />
+    <ClCompile Include="Engine\Systems\Physics\forces_component.cpp" />
+    <ClCompile Include="Engine\Systems\Physics\forces_system.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_component.cpp" />
     <ClCompile Include="Engine\Systems\Physics\physics_system.cpp" />
     <ClCompile Include="Engine\Systems\system.cpp" />
@@ -202,6 +204,8 @@ xcopy /y /d "$(SolutionDir)Extern\fmod\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Systems\Logic\logic_system.hpp" />
     <ClInclude Include="Engine\Scripting\behaviour.hpp" />
     <ClInclude Include="Engine\Scripting\Lua\lua_behaviour.hpp" />
+    <ClInclude Include="Engine\Systems\Physics\forces_component.hpp" />
+    <ClInclude Include="Engine\Systems\Physics\forces_system.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_component.hpp" />
     <ClInclude Include="Engine\Systems\Physics\physics_system.hpp" />
     <ClInclude Include="Engine\Systems\system.hpp" />
