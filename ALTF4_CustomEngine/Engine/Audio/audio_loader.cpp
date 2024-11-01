@@ -2,10 +2,11 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file       
+\file       audio_loader.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      
-\log        
+\brief      This file contains the implementation of the AudioLoader class.
+            It is responsible for loading audio files.
+\log        22/10/24 - Created file
 */
 //========================================================================================//
 
@@ -13,7 +14,9 @@
 //  HEADERS
 //===================//
 
+// Main header
 #include "audio_loader.hpp"
+
 #include "audio_manager.hpp"
 
 //===================//

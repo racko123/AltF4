@@ -2,10 +2,10 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file       
+\file       audio_loader.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
 \brief      
-\log        
+\log        22/10/24 - Created file
 */
 //========================================================================================//
 
@@ -50,6 +50,7 @@ namespace Engine
 		SFX
 	};
 
+	//this struct loads the audio
 	struct AudioLoader
 	{
 		//loads the audio file and returns a unique pointer by rvo
