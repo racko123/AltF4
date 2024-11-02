@@ -71,8 +71,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		sol::meta_function::multiplication, static_cast<Vector2D(*)(Vector2D const&, float)>(operator*),
 		sol::meta_function::division, static_cast<Vector2D(*)(Vector2D const&, float)>(operator/)
 	);
-	luaInterpretor.set_function("CreateVector2D", [](){ return Vector2D(); });
-	luaInterpretor.set_function("CreateVector2D", [](float x, float y) { return Vector2D(x, y); });
+	luaInterpretor.set_function("Vector2D", [](){ return Vector2D(); });
+	luaInterpretor.set_function("Vector2D", [](float x, float y) { return Vector2D(x, y); });
 
 	//===================//
 	//  TRANSFORM CMP

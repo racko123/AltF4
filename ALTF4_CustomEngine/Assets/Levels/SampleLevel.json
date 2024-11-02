@@ -12,14 +12,14 @@
                 14
             ]
         },
-        "Foreground": {
-            "ID": [
-                11
-            ]
-        },
         "MainCollision": {
             "ID": [
                 14,
+                11
+            ]
+        },
+        "Foreground": {
+            "ID": [
                 11
             ]
         }
@@ -148,6 +148,15 @@
             "ID": 14,
             "Name": "Wraith_Instance",
             "Prefab": "Wraith",
+            "PhysicsComponent": {
+                "FrictionFactor": 0.7820000052452087,
+                "IsUsingExternalForces": true,
+                "Mass": 1.0,
+                "Velocity": [
+                    0.0,
+                    0.0
+                ]
+            },
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [

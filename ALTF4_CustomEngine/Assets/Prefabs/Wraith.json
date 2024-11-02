@@ -1,7 +1,7 @@
 {
     "Name": "Wraith",
     "PhysicsComponent": {
-        "FrictionFactor": 0.9900000095367432,
+        "FrictionFactor": 0.5,
         "IsUsingExternalForces": true,
         "Mass": 1.0,
         "Velocity": [

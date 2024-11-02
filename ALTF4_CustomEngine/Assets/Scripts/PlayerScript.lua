@@ -5,24 +5,28 @@ end
 
 function PlayerScript :Update(identifier)
 	local transform = GetTransform(identifier)
-    local moveSpeed = 100 * DeltaTime()
+	local physics = GetPhysics(identifier)
+    local moveSpeed = 100
     local scaleSpeed = 50 * DeltaTime()
     local rotationSpeed = 180 * DeltaTime()
 
+    -- reset velocity every frame
+    physics.velocity = Vector2D(0, 0)
+
 	if Input:CheckKeyHeld(KEY_W) then
-        transform.position.y = transform.position.y - moveSpeed
+        physics.velocity.y = -moveSpeed
     end
 
     if Input:CheckKeyHeld(KEY_A) then
-        transform.position.x = transform.position.x - moveSpeed
+		physics.velocity.x = -moveSpeed
     end
 
     if Input:CheckKeyHeld(KEY_S) then
-        transform.position.y = transform.position.y + moveSpeed
+		physics.velocity.y = moveSpeed
     end
 
     if Input:CheckKeyHeld(KEY_D) then
-        transform.position.x = transform.position.x + moveSpeed
+		physics.velocity.x = moveSpeed
     end
 
     if Input:CheckKeyHeld(KEY_UP) then
