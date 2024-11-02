@@ -1695,11 +1695,11 @@ void Editor::GameEditor::DrawGameView()
 		// Debug Controls
 		if (ImGui::BeginMenu("Debug"))
 		{
-			if (ImGui::MenuItem("Draw Transform"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Transform);
-				Window::Console::Log("Debug Mode: Transform");
-			}
+			//if (ImGui::MenuItem("Draw Transform"))
+			//{
+			//	gameEngine_.SetDebugMode(Engine::DebugMode::Transform);
+			//	Window::Console::Log("Debug Mode: Transform");
+			//}
 
 			if (ImGui::MenuItem("Draw Collision"))
 			{
@@ -1713,11 +1713,11 @@ void Editor::GameEditor::DrawGameView()
 				Window::Console::Log("Debug Mode: Physics");
 			}
 
-			if (ImGui::MenuItem("Draw Logic"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Logic);
-				Window::Console::Log("Debug Mode: Logic");
-			}
+			//if (ImGui::MenuItem("Draw Logic"))
+			//{
+			//	gameEngine_.SetDebugMode(Engine::DebugMode::Logic);
+			//	Window::Console::Log("Debug Mode: Logic");
+			//}
 
 			if (ImGui::MenuItem("Enable All"))
 			{
@@ -1927,7 +1927,7 @@ void Editor::GameEditor::DrawDiagonostic()
 			}
 
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory / 1024) + "KB";
+			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory / 1024) + " KB";
 			ImGui::TextUnformatted(displayName.c_str());
 			ImGui::Spacing();
 		}
