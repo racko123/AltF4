@@ -50,44 +50,40 @@ namespace Engine
 
 	void Engine::GraphicsSystem::UpdateRenderLayer()
 	{
-		auto& activeObjects = GAME_OBJECT_MANAGER.GetAllActiveGameObjects();
+		//auto& activeObjects = GAME_OBJECT_MANAGER.GetAllActiveGameObjects();
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 
 		// Clear the previous frame's layer data
 		// Reserve memory for each layer to avoid frequent reallocations
-		size_t totalActiveObjects = activeObjects.size();
+		//size_t totalActiveObjects = activeObjects.size();
 		for (auto& layer : GRAPHICS_MANAGER.renderLayer)
 		{
-			layer.second.clear();  // Clear the vector for each layer
-			layer.second.reserve(totalActiveObjects); // Reserve enough space based on estimated active objects
+			layer.second.clear(); // Clear the vector for each layer
+			//layer.second.reserve(totalActiveObjects); // Reserve enough space based on estimated active objects
 		}
 
-
-
-		// Recategorize objects for the current frame
-		for (size_t index : activeObjects)
+		for (int x{}; x < GRAPHICS_MANAGER.renderOrder.size(); ++x)
 		{
-			if (transformPool.IsObjectActive(index) == false)
+			std::string layerName = GRAPHICS_MANAGER.renderOrder[x];
+			for (size_t index : GAME_OBJECT_MANAGER.GetAllGameObjectsFromLayer(layerName))
 			{
-				continue;
-			}
+				if (transformPool.IsObjectActive(index) == false)
+				{
+					continue;
+				}
 
-			RenderOrder layerName;
-			//GRAPHICS_MANAGER.renderLayer[RenderOrder::DEBUG].emplace_back(std::make_pair("debug", index));
-
-			if (texturePool.IsObjectActive(index))
-			{
-				TextureComponent& textureComponent = texturePool.GetObjectReference(index);
-				layerName = static_cast<RenderOrder>(textureComponent.layer);  // Determine the layer
-				GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
-			}
-			else if (colorPool.IsObjectActive(index))
-			{
-				ColorComponent& colorComponent = colorPool.GetObjectReference(index);
-				layerName = static_cast<RenderOrder>(colorComponent.layer);  // Determine the layer
-				GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
+				if (texturePool.IsObjectActive(index))
+				{
+					TextureComponent& textureComponent = texturePool.GetObjectReference(index);
+					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
+				}
+				else if (colorPool.IsObjectActive(index))
+				{
+					ColorComponent& colorComponent = colorPool.GetObjectReference(index);
+					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
+				}
 			}
 		}
 
@@ -130,7 +126,7 @@ namespace Engine
 
 		GRAPHICS_MANAGER.ClearInstanceTransform();
 		// For each layer
-		for (const RenderOrder& layerName : GRAPHICS_MANAGER.renderOrder)
+		for (std::string const& layerName : GRAPHICS_MANAGER.renderOrder)
 		{
 			// Get the objects in this layer
 			std::vector<std::pair<std::string, size_t>>& objectIndices = GRAPHICS_MANAGER.renderLayer[layerName];

@@ -34,14 +34,14 @@
 
 namespace Engine
 {
-	enum RenderOrder : char
-	{
-		BACKGROUND = 0,
-		MIDDLEGROUND,
-		FOREGROUND,
-		DEBUG,
-		UI
-	};
+	//enum RenderOrder : char
+	//{
+	//	BACKGROUND = 0,
+	//	MIDDLEGROUND,
+	//	FOREGROUND,
+	//	DEBUG,
+	//	UI
+	//};
 
 	class GraphicsManager
 	{
@@ -155,10 +155,10 @@ namespace Engine
 
 		// Map container that holds all the model
 		std::unordered_map<std::string, Model> models_;
-		GLuint currentShader;
-		std::unordered_map <RenderOrder, std::vector<std::pair<std::string, size_t>>> renderLayer;
-		std::vector<RenderOrder> renderOrder;
-		std::vector<const char*> renderOrderNames;
+		GLuint currentShader = std::numeric_limits<GLuint>().max();
+		std::unordered_map<std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
+		std::vector<std::string> const renderOrder{ "Background", "Middleground", "Foreground", "UserInterface" };
+		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
 	};
 }

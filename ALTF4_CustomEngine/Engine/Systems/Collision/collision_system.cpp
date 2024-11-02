@@ -191,36 +191,50 @@ namespace Engine
         auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
         auto& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
-        std::vector<size_t> activeCollisionObjects = collisionPool.GetAllActiveObjectIndexes();
-
-        // Reset collision states and prepare for new detections
-        for (size_t index : activeCollisionObjects)
+        for (auto const& [layerName, layer] : GAME_OBJECT_MANAGER.GetLayers())
         {
-            CollisionComponent& collision = collisionPool.GetObjectReference(index);
-            collision.SetColliding(false);
-        }
+            // layer name must have the "Collision" to be processed
+            if (layerName.find("Collision") == std::string::npos) continue;
 
-        // Detect collisions using pre-calculated AABBs
-        for (size_t i = 0; i < activeCollisionObjects.size(); ++i)
-        {
-            size_t objectA = activeCollisionObjects[i];
-            auto& collisionA = collisionPool.GetObjectReference(objectA);
-            auto& physicsA = physicsPool.GetObjectReference(objectA);
+            std::vector<size_t> gameObjects = layer.GetAllGameObjects();
 
-            for (size_t j = i + 1; j < activeCollisionObjects.size(); ++j)
+            // Reset collision states and prepare for new detections
+            for (size_t index : gameObjects)
             {
-                size_t objectB = activeCollisionObjects[j];
-                auto& collisionB = collisionPool.GetObjectReference(objectB);
-                auto& physicsB = physicsPool.GetObjectReference(objectB);
+                if (collisionPool.IsObjectActive(index) == false) continue;
+                CollisionComponent& collision = collisionPool.GetObjectReference(index);
+                collision.SetColliding(false);
+            }
 
-                if (CheckCollision(collisionA, collisionB, physicsA, physicsB))
+            // Detect collisions using pre-calculated AABBs
+            for (size_t i = 0; i < gameObjects.size(); ++i)
+            {
+                size_t objectA = gameObjects[i];
+                if (collisionPool.IsObjectActive(objectA) == false || 
+                    physicsPool.IsObjectActive(objectA) == false) continue;
+
+                auto& collisionA = collisionPool.GetObjectReference(objectA);
+                auto& physicsA = physicsPool.GetObjectReference(objectA);
+
+                for (size_t j = i + 1; j < gameObjects.size(); ++j)
                 {
-                    // Mark both objects as colliding
-                    collisionA.SetColliding(true);
-                    collisionB.SetColliding(true);
+                    size_t objectB = gameObjects[j];
 
-                    // Store collision pair for later processing
-                    collisionPairs.emplace_back(objectA, objectB);
+                    if (collisionPool.IsObjectActive(objectB) == false ||
+                        physicsPool.IsObjectActive(objectB) == false) continue;
+
+                    auto& collisionB = collisionPool.GetObjectReference(objectB);
+                    auto& physicsB = physicsPool.GetObjectReference(objectB);
+
+                    if (CheckCollision(collisionA, collisionB, physicsA, physicsB))
+                    {
+                        // Mark both objects as colliding
+                        collisionA.SetColliding(true);
+                        collisionB.SetColliding(true);
+
+                        // Store collision pair for later processing
+                        collisionPairs.emplace_back(objectA, objectB);
+                    }
                 }
             }
         }

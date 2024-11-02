@@ -1,6 +1,17 @@
 {
+    "Layers": {
+        "Background": {
+            "ID": [
+                8,
+                9,
+                10,
+                11
+            ]
+        }
+    },
     "GameObjects": [
         {
+            "ID": 8,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -26,6 +37,7 @@
             }
         },
         {
+            "ID": 9,
             "Name": "Slime",
             "PhysicsComponent": {
                 "FrictionFactor": 0.75,
@@ -63,6 +75,7 @@
             }
         },
         {
+            "ID": 10,
             "Name": "Slime",
             "PhysicsComponent": {
                 "FrictionFactor": 0.75,
@@ -100,6 +113,7 @@
             }
         },
         {
+            "ID": 11,
             "Name": "Player",
             "PhysicsComponent": {
                 "FrictionFactor": 1.0,

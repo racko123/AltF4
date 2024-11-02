@@ -79,7 +79,7 @@ namespace Engine
 		static void Serialise(CameraComponent const& component, nlohmann::ordered_json& jsonFile);
 
 		// Deserialiser for CameraComponent
-		static void Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index);
+		static void Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Serialiser for AudioComponent
 		static void Serialise(AudioComponent const& component, nlohmann::ordered_json& jsonFile);

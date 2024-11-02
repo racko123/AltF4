@@ -84,6 +84,7 @@ void Editor::GameEditor::DrawEditorGUI()
 	ImGui::DockSpaceOverViewport();
 	DrawAssetView();
 	DrawSceneHierachy();
+	DrawLayerEditor();
 	DrawPrefabList();
 	DrawConsole();
 	DrawDiagonostic();
@@ -621,6 +622,123 @@ void Editor::GameEditor::DrawSceneHierachy()
 	ImGui::End();
 }
 
+void Editor::GameEditor::DrawLayerEditor()
+{
+	// Start of GUI
+	ImGui::Begin("Layer Manager", NULL);
+
+	// UI to select a layer
+	ImGui::Text("Selected Layer:");
+	static std::string selectedLayer;
+	if (ImGui::BeginCombo("##SelectedLayer", selectedLayer.empty() ? "Choose a Layer" : selectedLayer.c_str()))
+	{
+		for (const auto& [layerName, layer] : gameEngine_.GetGameObjectManager().GetLayers())
+		{
+			bool isSelected = (selectedLayer == layerName);
+
+			if (ImGui::Selectable(layerName.c_str(), isSelected))
+			{
+				selectedLayer = layerName;
+			}
+
+			if (isSelected)
+			{
+				ImGui::SetItemDefaultFocus();
+			}
+		}
+		ImGui::EndCombo();
+	}
+
+	// check if layer exist and a layer is selected
+	if (selectedLayer.empty() == false && gameEngine_.GetGameObjectManager().HasLayer(selectedLayer))
+	{
+		//ImGui::Text("Layer Priority");
+		//int layerPriority = gameEngine_.GetGameObjectManager().GetLayerPriority(selectedLayer);
+		//if (ImGui::InputInt("##LayerPriority", &layerPriority))
+		//{
+		//	gameEngine_.GetGameObjectManager().SetLayerPriority(selectedLayer, layerPriority);
+		//}
+
+		auto& objectIds = gameEngine_.GetGameObjectManager().GetLayers().at(selectedLayer);
+		for (size_t objectId : objectIds.GetAllGameObjects())
+		{
+			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(objectId);
+			std::string displayName = " - " + objectName + " (ID: " + std::to_string(objectId) + ")";
+			ImGui::Text(displayName.c_str());
+		}
+
+		// ensure selected identifier is valid
+		bool validObjectFlag = false;
+		for (size_t gameObject : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
+		{
+			if (gameObject == selectedIdentifier_)
+			{
+				validObjectFlag = true;
+				break;
+			}
+		}
+
+		// options to add the object to the layer
+		if (validObjectFlag == true)
+		{
+			if (ImGui::Button("Add Object to Layer"))
+			{
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(selectedIdentifier_, selectedLayer);
+			}
+
+			if (ImGui::Button("Remove Object from Layer"))
+			{
+				gameEngine_.GetGameObjectManager().RemoveGameObjectFromLayer(selectedIdentifier_, selectedLayer);
+			}
+		}
+
+		if (ImGui::Button("Add All Scene Objects to Layer"))
+		{
+			for (size_t gameObject : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
+			{
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, selectedLayer);
+			}
+		}
+
+		if (ImGui::Button("Remove All Objects"))
+		{
+			gameEngine_.GetGameObjectManager().RemoveLayerGameObjects(selectedLayer);
+		}
+
+		// remove layer
+		if (ImGui::Button("Remove Layer"))
+		{
+			gameEngine_.GetGameObjectManager().RemoveLayer(selectedLayer);
+			selectedLayer.clear();
+		}
+	}
+	else
+	{
+		selectedLayer.clear();
+	}
+
+	// Add spacing to move the rest of the button to the bottom
+	ImGui::Dummy(ImVec2(0.0f, ImGui::GetContentRegionAvail().y - 70));
+
+	ImGui::Separator();
+
+	// Input and button to add a new layer
+	static std::string newLayerName;
+	ImGui::Text("New Layer Name:");
+	ImGui::InputText("##NewLayerName", &newLayerName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+	if (ImGui::Button("Add Layer"))
+	{
+		if (!newLayerName.empty())
+		{
+			gameEngine_.GetGameObjectManager().AddLayer(newLayerName);
+			newLayerName.clear();
+		}
+	}
+
+	// End of GUI
+	ImGui::End();
+}
+
 void Editor::GameEditor::DrawPrefabList()
 {
 	// Start of GUI
@@ -665,7 +783,7 @@ void Editor::GameEditor::DrawPrefabList()
 void Editor::GameEditor::DrawInspector()
 {
 	// Start of GUI
-	ImGui::Begin("Inspector", NULL, CustomWindowFlags_MenuBar);
+	ImGui::Begin("Inspector", NULL, CustomWindowFlags_Default);
 
 	// Game Object Details
 	bool validObjectFlag = false;
@@ -841,10 +959,10 @@ void Editor::GameEditor::DrawInspector()
 		}
 	}
 
-	ImGui::Separator();
-
 	if (validObjectFlag == true)
 	{
+		ImGui::Separator();
+
 		// Game Object Components
 		ImGui::Text("Components");
 
@@ -1091,9 +1209,9 @@ void Editor::GameEditor::DrawInspector()
 					}
 
 					// Layer
-					ImGui::Text("Render Layer:");
-					ImGui::Combo("##TextureRenderLayer", &texture.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
-						static_cast<int>(gameEngine_.GetGraphicsManager().renderOrderNames.size()));
+					//ImGui::Text("Render Layer:");
+					//ImGui::Combo("##TextureRenderLayer", &texture.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
+					//	static_cast<int>(gameEngine_.GetGraphicsManager().renderOrderNames.size()));
 
 					// Remove Component
 					if (ImGui::Button("Remove Texture"))
@@ -1173,9 +1291,9 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::InputFloat4("##Color", color.color_);
 
 					// Layer
-					ImGui::Text("Render Layer:");
-					ImGui::Combo("##ColorRenderLayer", &color.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
-						static_cast<int>(gameEngine_.GetGraphicsManager().renderOrderNames.size()));
+					//ImGui::Text("Render Layer:");
+					//ImGui::Combo("##ColorRenderLayer", &color.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
+					//	static_cast<int>(gameEngine_.GetGraphicsManager().renderOrderNames.size()));
 
 					// Remove Component
 					if (ImGui::Button("Remove Color"))
@@ -1284,7 +1402,7 @@ void Editor::GameEditor::DrawInspector()
 					Engine::CameraComponent& camera =
 						gameObjectManager.GetComponent<Engine::CameraComponent>(selectedIdentifier_);
 
-					ImGui::BeginDisabled(objectData.lockLogic);
+					ImGui::BeginDisabled(objectData.lockCamera);
 
 					// Camera
 					ImGui::Text("Camera:");
@@ -1300,7 +1418,7 @@ void Editor::GameEditor::DrawInspector()
 					// Set current camera
 					if (ImGui::Button("Set as Active Camera"))
 					{
-						gameEngine_.GetCameraManager().activeCamera = static_cast<int>(camera.cameraIndex);
+						gameEngine_.GetCameraManager().activeCamera = static_cast<int>(selectedIdentifier_);
 					}
 
 					// Use default camera

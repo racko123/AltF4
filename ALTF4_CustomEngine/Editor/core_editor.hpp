@@ -54,6 +54,7 @@ namespace Editor
 			// Functions to draw each element of the GUI
 			void DrawAssetView();
 			void DrawSceneHierachy();
+			void DrawLayerEditor();
 			void DrawPrefabList();
 			void DrawInspector();
 			void DrawSceneView();

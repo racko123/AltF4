@@ -29,13 +29,16 @@
     },
     "TextureComponent": {
         "ModelReference": "Player",
-        "ShaderReference": "texture",
-        "Layer": 2
+        "ShaderReference": "texture"
     },
     "CollisionComponent": {
         "CollisionType": 1
     },
     "LogicComponent": {
         "Behaviour": "PlayerScript"
+    },
+    "CameraComponent": {
+        "CameraHeight": 0,
+        "Rotation": 0.0
     }
 }

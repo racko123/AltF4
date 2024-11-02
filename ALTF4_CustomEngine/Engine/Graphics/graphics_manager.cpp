@@ -25,12 +25,12 @@ namespace Engine
 {
 	GraphicsManager::GraphicsManager()
 	{
-		renderOrderNames = { "[0] Background", "[1] Middleground", "[2] Foreground", "[3] UI" };
-		renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, UI };
-		for (RenderOrder order : renderOrder)
-		{
-			renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
-		}
+		//renderOrderNames = { "[0] Background", "[1] Middleground", "[2] Foreground", "[3] UI" };
+		//renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, UI };
+		//for (RenderOrder order : renderOrder)
+		//{
+		//	renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
+		//}
 	}
 
 
@@ -662,8 +662,8 @@ namespace Engine
 		models_.clear();
 		currentShader = std::numeric_limits<GLuint>::max();
 		renderLayer.clear();
-		renderOrder.clear();
+		//renderOrder.clear();
 		instanceTransformMatrix.clear();
-		renderOrderNames.clear();
+		//renderOrderNames.clear();
 	}
 }

@@ -1723,3 +1723,248 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\po
 Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
 Line: 207
 ====================================
+====================================
+Error Report: 2024-11-02 22:58:53
+
+[2024-11-02 22:58:10] Console Initialised
+[2024-11-02 22:58:10] Using window settings from Assets/config.json
+[2024-11-02 22:58:11] Loaded Lua Script: BGMScript
+[2024-11-02 22:58:11] Loaded Lua Script: EnemyScript
+[2024-11-02 22:58:11] Loaded Lua Script: LuaTest
+[2024-11-02 22:58:11] Loaded Lua Script: PlayerScript
+[2024-11-02 22:58:11] Loaded Texture File: Background
+[2024-11-02 22:58:11] Loaded Texture File: Player
+[2024-11-02 22:58:11] Loaded Texture File: Slime
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle1
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle2
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle3
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle4
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle5
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle6
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle7
+[2024-11-02 22:58:11] Loaded Texture File: slime_idle8
+[2024-11-02 22:58:11] Loaded Texture File: Wraith
+[2024-11-02 22:58:11] Loaded Music File: BGM1_WIP
+[2024-11-02 22:58:12] Loaded Music File: Megalovania
+[2024-11-02 22:58:12] Loaded Sound File: Footsteps
+[2024-11-02 22:58:12] Loaded Sound File: Roblox_Oof
+[2024-11-02 22:58:12] Loaded Sound File: Unlock
+[2024-11-02 22:58:12] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 22:58:12] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 22:58:12] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 22:58:12] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 22:58:12] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 22:58:12] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-02 22:58:12] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-02 22:58:12] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-02 22:58:12] Allocated Data for TextureComponent: 281.25 KB
+[2024-11-02 22:58:12] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-02 22:58:12] System: TransformSystem
+[2024-11-02 22:58:12] System: PhysicsSystem
+[2024-11-02 22:58:12] System: CollisionSystem
+[2024-11-02 22:58:12] System: LogicSystem
+[2024-11-02 22:58:12] System: TimerSystem
+[2024-11-02 22:58:12] System: AnimationSystem
+[2024-11-02 22:58:12] System: CameraSystem
+[2024-11-02 22:58:12] System: AudioSystem
+[2024-11-02 22:58:12] System: GraphicsSystem
+[2024-11-02 22:58:12] Load Prefab: Animated-Object-Test
+[2024-11-02 22:58:12] Load Prefab: AudioPlayer
+[2024-11-02 22:58:12] Load Prefab: Background
+[2024-11-02 22:58:12] Load Prefab: Collider
+[2024-11-02 22:58:12] Load Prefab: DefaultPrefab
+[2024-11-02 22:58:12] Load Prefab: Player
+[2024-11-02 22:58:12] Load Prefab: Slime
+[2024-11-02 22:58:12] Load Prefab: Wraith
+[2024-11-02 22:58:12] Loaded Level: SampleLevel
+[2024-11-02 22:58:12] Total Object Count: 6
+[2024-11-02 22:58:12] ------ Game has Stopped ------
+[2024-11-02 22:58:40] Current Level Saved: SampleLevel
+[2024-11-02 22:58:40] Total Object Count: 6
+[2024-11-02 22:58:53] Warning: Attempted to AddToLayer but layer does not exist, DefaultLayer
+[2024-11-02 22:58:53] Loaded Level: SampleLevel
+[2024-11-02 22:58:53] Total Object Count: 6
+
+Error Message: invalid unordered_map<K, T> key
+====================================
+====================================
+Error Report: 2024-11-02 23:01:25
+
+[2024-11-02 23:00:29] Console Initialised
+[2024-11-02 23:00:29] Using window settings from Assets/config.json
+[2024-11-02 23:00:30] Loaded Lua Script: BGMScript
+[2024-11-02 23:00:30] Loaded Lua Script: EnemyScript
+[2024-11-02 23:00:30] Loaded Lua Script: LuaTest
+[2024-11-02 23:00:30] Loaded Lua Script: PlayerScript
+[2024-11-02 23:00:30] Loaded Texture File: Background
+[2024-11-02 23:00:30] Loaded Texture File: Player
+[2024-11-02 23:00:30] Loaded Texture File: Slime
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle1
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle2
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle3
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle4
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle5
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle6
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle7
+[2024-11-02 23:00:30] Loaded Texture File: slime_idle8
+[2024-11-02 23:00:30] Loaded Texture File: Wraith
+[2024-11-02 23:00:30] Loaded Music File: BGM1_WIP
+[2024-11-02 23:00:31] Loaded Music File: Megalovania
+[2024-11-02 23:00:31] Loaded Sound File: Footsteps
+[2024-11-02 23:00:31] Loaded Sound File: Roblox_Oof
+[2024-11-02 23:00:31] Loaded Sound File: Unlock
+[2024-11-02 23:00:31] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 23:00:31] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 23:00:31] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 23:00:31] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 23:00:31] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 23:00:31] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-02 23:00:31] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-02 23:00:31] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-02 23:00:31] Allocated Data for TextureComponent: 281.25 KB
+[2024-11-02 23:00:31] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-02 23:00:31] System: TransformSystem
+[2024-11-02 23:00:31] System: PhysicsSystem
+[2024-11-02 23:00:31] System: CollisionSystem
+[2024-11-02 23:00:31] System: LogicSystem
+[2024-11-02 23:00:31] System: TimerSystem
+[2024-11-02 23:00:31] System: AnimationSystem
+[2024-11-02 23:00:31] System: CameraSystem
+[2024-11-02 23:00:31] System: AudioSystem
+[2024-11-02 23:00:31] System: GraphicsSystem
+[2024-11-02 23:00:31] Load Prefab: Animated-Object-Test
+[2024-11-02 23:00:31] Load Prefab: AudioPlayer
+[2024-11-02 23:00:31] Load Prefab: Background
+[2024-11-02 23:00:31] Load Prefab: Collider
+[2024-11-02 23:00:31] Load Prefab: DefaultPrefab
+[2024-11-02 23:00:31] Load Prefab: Player
+[2024-11-02 23:00:31] Load Prefab: Slime
+[2024-11-02 23:00:31] Load Prefab: Wraith
+[2024-11-02 23:00:31] Warning: Attempted to AddToLayer but layer does not exist, DefaultLayer
+[2024-11-02 23:00:31] Loaded Level: SampleLevel
+[2024-11-02 23:00:31] Total Object Count: 6
+[2024-11-02 23:00:31] ------ Game has Stopped ------
+[2024-11-02 23:00:39] Loaded Level: DefaultLevel
+[2024-11-02 23:00:39] Total Object Count: 3
+[2024-11-02 23:00:41] Warning: Attempted to AddToLayer but layer does not exist, DefaultLayer
+[2024-11-02 23:00:41] Loaded Level: SampleLevel
+[2024-11-02 23:00:41] Total Object Count: 6
+[2024-11-02 23:00:50] Current Level Saved: SampleLevel
+[2024-11-02 23:00:50] Total Object Count: 6
+[2024-11-02 23:00:54] Loaded Level: DefaultLevel
+[2024-11-02 23:00:54] Total Object Count: 3
+[2024-11-02 23:00:56] Loaded Level: SampleLevel
+[2024-11-02 23:00:56] Total Object Count: 6
+[2024-11-02 23:01:21] Current Level Saved: SampleLevel
+[2024-11-02 23:01:21] Total Object Count: 6
+[2024-11-02 23:01:25] Loaded Level: DefaultLevel
+[2024-11-02 23:01:25] Total Object Count: 3
+
+Error Message: invalid unordered_map<K, T> key
+====================================
+====================================
+Error Report: 2024-11-03 00:57:04
+
+[2024-11-03 00:55:27] Console Initialised
+[2024-11-03 00:55:27] Using window settings from Assets/config.json
+[2024-11-03 00:55:28] Loaded Lua Script: BGMScript
+[2024-11-03 00:55:28] Loaded Lua Script: EnemyScript
+[2024-11-03 00:55:28] Loaded Lua Script: LuaTest
+[2024-11-03 00:55:28] Loaded Lua Script: PlayerScript
+[2024-11-03 00:55:28] Loaded Texture File: Background
+[2024-11-03 00:55:28] Loaded Texture File: Player
+[2024-11-03 00:55:28] Loaded Texture File: Slime
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle1
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle2
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle3
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle4
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle5
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle6
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle7
+[2024-11-03 00:55:28] Loaded Texture File: slime_idle8
+[2024-11-03 00:55:28] Loaded Texture File: Wraith
+[2024-11-03 00:55:28] Loaded Music File: BGM1_WIP
+[2024-11-03 00:55:30] Loaded Music File: Megalovania
+[2024-11-03 00:55:30] Loaded Sound File: Footsteps
+[2024-11-03 00:55:30] Loaded Sound File: Roblox_Oof
+[2024-11-03 00:55:30] Loaded Sound File: Unlock
+[2024-11-03 00:55:30] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-03 00:55:30] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-03 00:55:30] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-03 00:55:30] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-03 00:55:30] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-03 00:55:30] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-03 00:55:30] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-03 00:55:30] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-03 00:55:30] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-03 00:55:30] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-03 00:55:30] System: TransformSystem
+[2024-11-03 00:55:30] System: PhysicsSystem
+[2024-11-03 00:55:30] System: CollisionSystem
+[2024-11-03 00:55:30] System: LogicSystem
+[2024-11-03 00:55:30] System: TimerSystem
+[2024-11-03 00:55:30] System: AnimationSystem
+[2024-11-03 00:55:30] System: CameraSystem
+[2024-11-03 00:55:30] System: AudioSystem
+[2024-11-03 00:55:30] System: GraphicsSystem
+[2024-11-03 00:55:30] Load Prefab: Animated-Object-Test
+[2024-11-03 00:55:30] Load Prefab: AudioPlayer
+[2024-11-03 00:55:30] Load Prefab: Background
+[2024-11-03 00:55:30] Load Prefab: Collider
+[2024-11-03 00:55:30] Load Prefab: DefaultPrefab
+[2024-11-03 00:55:30] Load Prefab: Player
+[2024-11-03 00:55:30] Load Prefab: Slime
+[2024-11-03 00:55:30] Load Prefab: Wraith
+[2024-11-03 00:55:30] Loaded Level: SampleLevel
+[2024-11-03 00:55:30] Total Object Count: 7
+[2024-11-03 00:55:30] ------ Game has Stopped ------
+[2024-11-03 00:56:14] Current Level Saved: SampleLevel
+[2024-11-03 00:56:14] Total Object Count: 7
+[2024-11-03 00:56:15] Loaded Level: SampleLevel
+[2024-11-03 00:56:15] Total Object Count: 7
+[2024-11-03 00:56:15] Loaded Lua Script: BGMScript
+[2024-11-03 00:56:15] Loaded Lua Script: EnemyScript
+[2024-11-03 00:56:15] Loaded Lua Script: LuaTest
+[2024-11-03 00:56:15] Loaded Lua Script: PlayerScript
+[2024-11-03 00:56:15] ------ Game is Initialising ------
+[2024-11-03 00:56:15] Lua Test Start: 14
+[2024-11-03 00:56:15] ------ Game is Playing ------
+[2024-11-03 00:56:18] Lua Test Exit: 14
+[2024-11-03 00:56:18] Loaded Level: SampleLevel
+[2024-11-03 00:56:18] Total Object Count: 7
+[2024-11-03 00:56:18] ------ Game has Stopped ------
+[2024-11-03 00:56:23] Loaded Level: SampleLevel
+[2024-11-03 00:56:23] Total Object Count: 7
+[2024-11-03 00:56:23] Loaded Lua Script: BGMScript
+[2024-11-03 00:56:23] Loaded Lua Script: EnemyScript
+[2024-11-03 00:56:23] Loaded Lua Script: LuaTest
+[2024-11-03 00:56:23] Loaded Lua Script: PlayerScript
+[2024-11-03 00:56:23] ------ Game is Initialising ------
+[2024-11-03 00:56:23] Lua Test Start: 14
+[2024-11-03 00:56:23] ------ Game is Playing ------
+[2024-11-03 00:56:27] Lua Test Exit: 14
+[2024-11-03 00:56:27] Loaded Level: SampleLevel
+[2024-11-03 00:56:27] Total Object Count: 7
+[2024-11-03 00:56:27] ------ Game has Stopped ------
+[2024-11-03 00:56:29] Current Level Saved: SampleLevel
+[2024-11-03 00:56:29] Total Object Count: 7
+[2024-11-03 00:56:30] Loaded Level: SampleLevel
+[2024-11-03 00:56:30] Total Object Count: 7
+[2024-11-03 00:56:30] Loaded Lua Script: BGMScript
+[2024-11-03 00:56:30] Loaded Lua Script: EnemyScript
+[2024-11-03 00:56:30] Loaded Lua Script: LuaTest
+[2024-11-03 00:56:30] Loaded Lua Script: PlayerScript
+[2024-11-03 00:56:30] ------ Game is Initialising ------
+[2024-11-03 00:56:30] Lua Test Start: 14
+[2024-11-03 00:56:30] ------ Game is Playing ------
+[2024-11-03 00:56:33] Lua Test Exit: 14
+[2024-11-03 00:56:33] Loaded Level: SampleLevel
+[2024-11-03 00:56:33] Total Object Count: 7
+[2024-11-03 00:56:33] ------ Game has Stopped ------
+[2024-11-03 00:57:04] Debug Mode: Collision
+
+Error Message: Index is out of bounds.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\pool.hpp
+Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
+Line: 207
+====================================

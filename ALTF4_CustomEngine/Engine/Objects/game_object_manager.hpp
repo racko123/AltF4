@@ -40,6 +40,7 @@ namespace Engine
 	{
 		bool active{ false };
 		std::string name{};
+		std::vector<std::string> layers;
 
 		// Prefab properties
 		bool isAPrefab{ false };
@@ -63,6 +64,7 @@ namespace Engine
 		{
 			active = false;
 			name = "";
+			layers.clear();
 
 			isAPrefab = false;
 			isPrefabRenamed = false;
@@ -74,6 +76,30 @@ namespace Engine
 				lockColor = lockCollision = lockLogic = 
 				lockCamera = lockAnimation = lockAudio = false;
 		}
+	};
+
+	// Layer class
+	class Layer
+	{
+		public:
+			// Add an game object to the layer
+			void Add(GameObject obj);
+
+			// Remove a game object from the layer
+			void Remove(GameObject obj);
+
+			// Get all game objects in the layer
+			std::vector<GameObject> const& GetAllGameObjects() const;
+
+			// Clears all game objects from layer
+			void Clear();
+
+			// Priority for the layer, higher value = higher priority
+			// int priority;
+
+		private:
+			// vector of objects for that layer
+			std::vector<GameObject> gameObjects_;
 	};
 
 	// This class manages the lifecycle and components of game objects.
@@ -184,6 +210,45 @@ namespace Engine
 			// Clears all game objects.
 			void Clear();
 
+			////////////
+			// LAYERS //
+			////////////
+			
+			// Add an game object to a specialised layer by name
+			void AddGameObjectToLayer(GameObject gameObject, std::string const& layerName);
+
+			// Remove game object from the specialised layer by name
+			void RemoveGameObjectFromLayer(GameObject gameObject, std::string const& layerName);
+
+			// Remove game object from all layers
+			void RemoveGameObjectFromAllLayers(GameObject gameObject);
+
+			// Checks if layer exist in the layer map
+			bool HasLayer(std::string const& layerName);
+
+			// Add a new layer, creates an empty vector
+			void AddLayer(std::string const& layerName);
+
+			// Remove the layer, include the vector stored
+			void RemoveLayer(std::string const& layerName);
+
+			// Remove all objects from layer
+			void RemoveLayerGameObjects(std::string const& layerName);
+
+			// Get all game objects from the specified layer
+			std::vector<GameObject> const& GetAllGameObjectsFromLayer(std::string layerName);
+
+			// Get a reference to game object layers
+			// Meant for serialisation or editor
+			std::unordered_map<std::string, Layer> const& GetLayers() const;
+
+			// Get priority from the layer
+			// int GetLayerPriority(std::string const& layerName) const;
+			// 
+			// // Set priority to the layer
+			// void SetLayerPriority(std::string const& layerName, int priority);
+
+
 		protected:
 			// Pool for storing game objects.
 			std::vector<GameObjectData> gameObjectPool_;
@@ -196,6 +261,10 @@ namespace Engine
 
 			// Stores the list of prefabs
 			std::vector<std::pair<std::string, GameObject>> prefabList_;
+
+			// Game Object Layering System
+			std::vector<GameObject> emptyVector{}; // empty reference placeholder
+			std::unordered_map<std::string, Layer> gameObjectLayers_;
 
 			// Reference to the component manager
 			ComponentManager& componentManager_;

@@ -1,6 +1,32 @@
 {
+    "Layers": {
+        "Background": {
+            "ID": [
+                8
+            ]
+        },
+        "Middleground": {
+            "ID": [
+                10,
+                12,
+                14
+            ]
+        },
+        "Foreground": {
+            "ID": [
+                11
+            ]
+        },
+        "MainCollision": {
+            "ID": [
+                14,
+                11
+            ]
+        }
+    },
     "GameObjects": [
         {
+            "ID": 8,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -22,11 +48,11 @@
             },
             "TextureComponent": {
                 "ModelReference": "Background",
-                "ShaderReference": "texture",
-                "Layer": 1
+                "ShaderReference": "texture"
             }
         },
         {
+            "ID": 9,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -49,6 +75,7 @@
             }
         },
         {
+            "ID": 10,
             "Name": "Animated-Object-Test",
             "TransformComponent": {
                 "FollowParent": false,
@@ -70,8 +97,7 @@
             },
             "TextureComponent": {
                 "ModelReference": "slime_idle1",
-                "ShaderReference": "texture",
-                "Layer": 2
+                "ShaderReference": "texture"
             },
             "AnimationComponent": {
                 "Animations": {
@@ -94,16 +120,52 @@
             }
         },
         {
+            "ID": 11,
             "Name": "Player",
-            "Prefab": "Player"
+            "Prefab": "Player",
+            "CameraComponent": {
+                "CameraHeight": 900,
+                "Rotation": 0.0
+            }
         },
         {
-            "Name": "Slime_Instance",
+            "ID": 12,
+            "Name": "Slime",
             "Prefab": "Slime"
         },
         {
+            "ID": 13,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer"
+            "Prefab": "AudioPlayer",
+            "AudioComponent": {
+                "AudioFile": "",
+                "Volume": 0.0,
+                "IsLooping": false,
+                "IsPlaying": false
+            }
+        },
+        {
+            "ID": 14,
+            "Name": "Wraith_Instance",
+            "Prefab": "Wraith",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    400.0,
+                    300.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    50.0,
+                    50.0
+                ],
+                "Tag": 0
+            }
         }
     ]
 }
