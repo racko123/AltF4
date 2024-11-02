@@ -134,7 +134,7 @@ namespace Engine
 
 
 		GRAPHICS_MANAGER.ClearInstanceTransform();
-		GRAPHICS_MANAGER.drawCallNumber = 0;
+		GRAPHICS_MANAGER.ResetDrawCallNumber();
 		// For each layer
 		for (const RenderOrder& layerName : GRAPHICS_MANAGER.renderOrder)
 		{

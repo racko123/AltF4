@@ -145,6 +145,10 @@ namespace Engine
 		// Clear the varius containers 
 		void Clear();
 
+		// Reset Draw Call Number
+		void ResetDrawCallNumber();
+
+
 		// Model or Mesh 
 		struct Model
 		{
@@ -167,7 +171,10 @@ namespace Engine
 		std::vector<RenderOrder> renderOrder;
 		std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
-		GLuint drawCallNumber;
+		GLuint drawVelocityNumber;
+		GLuint drawCollisionNumber;
+		GLuint drawTextureNumber;
+		GLuint drawNumber;
 
 		bool debugDrawVelocity;
 		bool debugDrawCollision;
