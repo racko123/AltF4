@@ -66,7 +66,6 @@ namespace Engine
 		}
 
 
-
 		// Recategorize objects for the current frame
 		for (size_t index : activeObjects)
 		{
