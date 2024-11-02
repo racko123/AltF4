@@ -41,13 +41,44 @@ namespace Engine
 		//===================//
 		CameraManager();
 
+		struct EditorCamera
+		{
+			int height;
+			Vector2D position;
+			Vector2D scale;
+			Matrix3x3 worldToNDCTransform;
+			Matrix3x3 viewTransform;
+			Matrix3x3 cameraToNDCTransform;
+			GLfloat aspectRatio;
+			int cameraMoveSpeed;
+		};
+
+		void CalculateEditorCameraWorldToNDCTransform();
+		void SetActiveCamera(int id, Matrix3x3 matrix);
+		void SetActiveCamera(int id);
+		void SetActiveCameraTransform(Matrix3x3 matrix);
+
+		// for -1 scenario if no camera is in the scene (not counting editor)
+		void SetDefaultCamera();
+
+		// helpers to ensure the matrix is valid
+		Matrix3x3 const& GetActiveCameraMatrix() const;
+		int GetActiveCamera() const;
+
+
+
+
 		//===================//
 		// Data Member
 		//===================//
 		// Player index, important as one camera will be attached to player
-		int activeCamera = -1;
+		
 		// List of index that are camera
 		std::vector<int> cameras;
+		EditorCamera editorCamera;
+	private:
+		Matrix3x3 activeCameraMatrix_;
+		int activeCamera = -1;
 	};
 }
 

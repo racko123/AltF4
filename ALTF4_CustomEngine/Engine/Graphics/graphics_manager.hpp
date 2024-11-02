@@ -131,6 +131,7 @@ namespace Engine
 			PresetColor presetcolor = PresetColor::COLOR_RED
 		);
 
+
 		// Calculate the transform for the model_to_display matrix for rendering
 		Matrix3x3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation, Matrix3x3 worldToNDCTransform);
 
@@ -143,6 +144,10 @@ namespace Engine
 
 		// Clear the varius containers 
 		void Clear();
+
+		// Reset Draw Call Number
+		void ResetDrawCallNumber();
+
 
 		// Model or Mesh 
 		struct Model
@@ -166,8 +171,13 @@ namespace Engine
 		std::vector<RenderOrder> renderOrder;
 		std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
-		GLuint drawCallNumber;
+		GLuint drawVelocityNumber;
+		GLuint drawCollisionNumber;
+		GLuint drawTextureNumber;
+		GLuint drawNumber;
 
+		bool debugDrawVelocity;
+		bool debugDrawCollision;
 	};
 }
 

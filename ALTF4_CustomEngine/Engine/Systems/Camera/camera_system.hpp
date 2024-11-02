@@ -58,6 +58,8 @@ namespace Engine
 		// Update the camera aspect ratio, height, viewTransform, cameraToNDCTransform, worldToNDCTransform
 		// using the position from the transform component
 		void UpdateCamera(CameraComponent& camera, TransformComponent& transform);
+
+		void ProcessEditorInput();
 	};
 
 }

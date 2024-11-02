@@ -58,27 +58,9 @@ namespace Engine
 
 	void PhysicsSystem::DrawDebug()
 	{
-		//retrieve object pool for transform
-		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-		//retrieve object pool for physics
-		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-
-		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
-
-		CameraComponent& activeCamera = cameraPool.GetObjectReference(services_.GetCameraManager().activeCamera);
-		Matrix3x3 cameraTransform = activeCamera.worldToNDCTransform;
-
-		//iterate through all active objects in the physics pool
-		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
+		if (services_.GetGraphicsManager().debugDrawVelocity == false)
 		{
-			if (transformPool.IsObjectActive(index))
-			{
-				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
-				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
-
-				GRAPHICS_MANAGER.DebugDrawLine(ASSET_MANAGER.GetShader("color"), transformComponent.position, 
-					transformComponent.position + physicsComponent.velocity, cameraTransform);
-			}
+			services_.GetGraphicsManager().debugDrawVelocity = true;
 		}
 	}
 
@@ -90,8 +72,8 @@ namespace Engine
 	{
 		ApplyFriction(physics); //apply friction to slow down the object over time
 		Vector2D distanceTravelled = physics.velocity * FIXED_DELTA_TIME;		//distance travelled = velocity * time
-		Vector2D newPosition = distanceTravelled + transform.position;	//new position = distrance travelled + old position
-		transform.position = newPosition;								//update the position
+		Vector2D newPosition = distanceTravelled + transform.position;			//new position = distrance travelled + old position
+		transform.position = newPosition;										//update the position
 	}
 
 	//calculate the force for a direction and amount

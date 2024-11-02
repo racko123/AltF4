@@ -128,6 +128,7 @@ namespace Window
 		// Title of the window
 		static inline std::string windowTitle;
 
+		static inline Window::LaunchMode mode;
 	};
 }
 #endif// __GLFW_APPLICATION__
