@@ -1868,8 +1868,6 @@ void Editor::GameEditor::DrawDiagonostic()
 	{
 		ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
 		ImGui::Spacing();
-		auto& opop = gameEngine_.GetComponentManager().GetComponentTypeNames();
-		auto test = gameEngine_.GetComponentManager().GetComponentPool<Engine::AnimationComponent>().GetPoolSize();
 		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation() / 1024;
 		ImGui::Text("Memory Allocated for Components: %zu KB", totalMemory);
 		ImGui::Spacing();
@@ -1939,8 +1937,18 @@ void Editor::GameEditor::DrawDiagonostic()
 
 	if (ImGui::BeginTabItem("Debug Calls"))
 	{
-		ImGui::Text("Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallNumber);
+		ImGui::Text("Total Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawNumber);
 		ImGui::Spacing();
+
+		ImGui::Text("Collision Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCollisionNumber);
+		ImGui::Spacing();
+
+		ImGui::Text("Physics Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawVelocityNumber);
+		ImGui::Spacing();
+
+		ImGui::Text("Texture Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawTextureNumber);
+		ImGui::Spacing();
+
 		ImGui::EndTabItem();
 	}
 
