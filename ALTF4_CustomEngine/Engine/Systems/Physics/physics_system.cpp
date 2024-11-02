@@ -43,7 +43,7 @@ namespace Engine
 		
 		//this loop specifies the number of fixed physics updates to perform in one call to Update()
 		//ensures that the physics calculations inside it are executed exactly fixedTimeSteps times
-		for (size_t loops = 0; loops < Window::GLFWApplication::fixedTimeSteps; loops++)
+		for (int step = 0; step < Window::GLFWApplication::fixedTimeSteps; ++step)
 		{
 			//iterate through all active objects in the physics pool
 			for (size_t index : physicsPool.GetAllActiveObjectIndexes())

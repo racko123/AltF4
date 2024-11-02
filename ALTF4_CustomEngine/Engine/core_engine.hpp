@@ -97,6 +97,9 @@
 // Provides the class to the animation system
 #include "Systems/Animation/animation_system.hpp"
 
+// Provides the class to the forces system
+#include "Systems/Physics/forces_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//
