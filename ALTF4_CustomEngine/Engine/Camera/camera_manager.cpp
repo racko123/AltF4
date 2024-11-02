@@ -29,6 +29,7 @@ namespace Engine
 		editorCamera.position = { Window::GLFWApplication::windowWidth / 2.0f, Window::GLFWApplication::windowHeight / 2.0f };
 		editorCamera.scale = {static_cast<float>(Window::GLFWApplication::windowWidth), static_cast<float>(Window::GLFWApplication::windowHeight)};
 		editorCamera.aspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
+		editorCamera.cameraMoveSpeed = 1;
 		CalculateEditorCameraWorldToNDCTransform();
 	}
 

@@ -25,16 +25,18 @@
 namespace Engine
 {
 
-	void Engine::CameraSystem::Initialise()
+	void CameraSystem::Initialise()
 	{
 		// Register the camera component
-		COMPONENT_MANAGER.RegisterComponent<Engine::CameraComponent>("CameraComponent");
+		COMPONENT_MANAGER.RegisterComponent<CameraComponent>("CameraComponent");
 	}
 
 
 
-	void Engine::CameraSystem::Update()
+	void CameraSystem::Update()
 	{
+		ProcessEditorInput();
+		Window::GLFWApplication::mode;
 		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 
@@ -82,12 +84,11 @@ namespace Engine
 	}
 
 
-	void Engine::CameraSystem::UpdateCamera(CameraComponent& camera, TransformComponent& transform)
+	void CameraSystem::UpdateCamera(CameraComponent& camera, TransformComponent& transform)
 	{
 		// Get the base height and base width when the application first started
 		static GLfloat baseHeight		= static_cast<GLfloat>(Window::GLFWApplication::windowHeight);
 		static GLfloat baseWidth		= static_cast<GLfloat>(Window::GLFWApplication::windowWidth);
-
 
 		// Change the height only if the screen is resized or the screen changed
 		static GLint lastCameraHeight = Window::GLFWApplication::windowHeight;
@@ -135,13 +136,58 @@ namespace Engine
 		camera.worldToNDCTransform = camera.cameraToNDCTransform * camera.viewTransform;
 	}
 
+	void CameraSystem::ProcessEditorInput()
+	{
+		// Return if the game is not in editor mode
+		if (Window::GLFWApplication::mode != Window::LaunchMode::Editor) return;
 
+		// Return if the game is playing
+		if (SCENE_MANAGER.GetCurrentGameState() == GameState::Playing) return;
+		
+		// Process Input: Needed as ProcessInput is not called in editor mode
+		INPUT_MANAGER.ProcessInput(Window::GLFWApplication::ptrWindow);
 
+		// Control camera movement speed with Right and Left Arrow Keys
+		if (INPUT_MANAGER.CheckKeyTriggered(GLFW_KEY_RIGHT))
+		{
+			// Increase move speed
+			CAMERA_MANAGER.editorCamera.cameraMoveSpeed *= 2;
+		}
 
+		if (INPUT_MANAGER.CheckKeyTriggered(GLFW_KEY_LEFT))
+		{
+			// // Decrease move speed
+			CAMERA_MANAGER.editorCamera.cameraMoveSpeed /= 2;
+
+			// Ensure minimum speed of 1
+			if (CAMERA_MANAGER.editorCamera.cameraMoveSpeed == 0)
+			{
+				CAMERA_MANAGER.editorCamera.cameraMoveSpeed = 1;
+			}
+		}
+
+		// Move right
+		if (INPUT_MANAGER.CheckKeyPressed('D'))
+		{
+			CAMERA_MANAGER.editorCamera.position.x += CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
+		}
+
+		// Move left
+		if (INPUT_MANAGER.CheckKeyPressed('A')) 
+		{
+			CAMERA_MANAGER.editorCamera.position.x -= CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
+		}
+
+		// Move up
+		if (INPUT_MANAGER.CheckKeyPressed('W')) 
+		{
+			CAMERA_MANAGER.editorCamera.position.y -= CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
+		}
+
+		// Move down
+		if (INPUT_MANAGER.CheckKeyPressed('S')) 
+		{
+			CAMERA_MANAGER.editorCamera.position.y += CAMERA_MANAGER.editorCamera.cameraMoveSpeed;
+		}
+	}
 }
-
-
-
-
-
-

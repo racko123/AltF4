@@ -50,6 +50,7 @@ namespace Engine
 			Matrix3x3 viewTransform;
 			Matrix3x3 cameraToNDCTransform;
 			GLfloat aspectRatio;
+			int cameraMoveSpeed;
 		};
 
 		void CalculateEditorCameraWorldToNDCTransform();
