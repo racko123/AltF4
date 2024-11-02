@@ -24,11 +24,15 @@ namespace Engine
 	PerformanceViewer::PerformanceViewer() :displayMethod_{ DisplayMethod::Value }, resetCalled{ false }
 	{
 		colorMap = {
-			{"GraphicsSystem", IM_COL32(255, 0, 0, 255)},      // Red
-			{"TransformSystem", IM_COL32(255, 255, 0, 255)},   // Yellow
-			{"PhysicsSystem", IM_COL32(255, 255, 255, 255)},   // White
-			{"CollisionSystem", IM_COL32(0, 255, 0, 255)},     // Green
-			{"LogicSystem", IM_COL32(0, 255, 255, 255)}        // Cyan
+			{"GraphicsSystem", IM_COL32(255, 0, 0, 255)},	// Red
+			{"TransformSystem", IM_COL32(0, 255, 0, 255)},	// Green
+			{"PhysicsSystem", IM_COL32(0, 0, 255, 255)},// Blue
+			{"CollisionSystem", IM_COL32(255, 255, 0, 255)},// Yellow
+			{"LogicSystem", IM_COL32(0, 255, 255, 255)},// Cyan
+			{"TimerSystem", IM_COL32(255, 0, 255, 255)},// Magenta
+			{"AudioSystem", IM_COL32(255, 165, 0, 255)},// Orange
+			{"AnimationSystem", IM_COL32(128, 0, 128, 255)},// Purple
+			{"CameraSystem", IM_COL32(105, 105, 105, 255)} //Dark Gray
 		};
 	}
 
@@ -59,37 +63,65 @@ namespace Engine
 				{
 					if (it.first == "GraphicsSystem")
 					{
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(1.f, .0f, .0f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(1.f, .0f, .0f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(1.f, .0f, .0f, 1.0f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(1.f, .0f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(1.f, .0f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(1.f, .0f, .0f, 1.f);
 					}
 
 					else if (it.first == "TransformSystem")
 					{
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(1.f, 1.f, .0f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(1.f, 1.f, .0f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(1.f, 1.f, .0f, 1.0f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(.0f, 1.f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(.0f, 1.f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(.0f, 1.f, .0f, 1.f);
 					}
 
 					else if (it.first == "PhysicsSystem")
 					{
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(1.f, 1.f, 1.f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(1.f, 1.f, 1.f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(1.f, 1.f, 1.f, 1.0f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(.0f, .0f, 1.f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(.0f, .0f, 1.f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(.0f, .0f, 1.f, 1.f);
 					}
 
 					else if (it.first == "CollisionSystem")
 					{
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(.0f, 1.f, .0f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(.0f, 1.f, .0f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(.0f, 1.f, .0f, 1.0f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(1.f, 1.f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(1.f, 1.f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(1.f, 1.f, .0f, 1.f);
 					}
 
 					else if (it.first == "LogicSystem")
 					{
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(.0f, 1.f, 1.f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(.0f, 1.f, 1.f, 1.0f);
-						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(.0f, 1.f, 1.f, 1.0f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(.0f, 1.f, 1.f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(.0f, 1.f, 1.f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(.0f, 1.f, 1.f, 1.f);
+					}
+
+					else if (it.first == "TimerSystem")
+					{
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(1.f, .0f, 1.f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(1.f, .0f, 1.f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(1.f, .0f, 1.f, 1.f);
+					}
+
+					else if (it.first == "AudioSystem")
+					{
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(1.f, .647f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(1.f, .647f, .0f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(1.f, .647f, .0f, 1.f);
+					}
+
+					else if (it.first == "AnimationSystem")
+					{
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(.5f, .0f, .5f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(.5f, .0f, .5f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(.5f, .0f, .5f, 1.f);
+					}
+
+					else if (it.first == "CameraSystem")
+					{
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBg] = ImVec4(.412f, .412f, .412f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgHovered] = ImVec4(.412f, .412f, .412f, 1.f);
+						ImGui::GetStyle().Colors[ImGuiCol_FrameBgActive] = ImVec4(.412f, .412f, .412f, 1.f);
 					}
 
 					ImGui::Checkbox(it.first.c_str(), &it.second);
@@ -132,7 +164,7 @@ namespace Engine
 	{
 		if (displayTotalTime_.empty())
 		{
-			ImGui::Text("%-20s: %.3f ms", "Total Time Taken", 0.0f);
+			ImGui::Text("%-20s: %.3f ms", "Total Time Taken", .0f);
 			ImGui::Spacing();
 		}
 		else
@@ -154,45 +186,10 @@ namespace Engine
 				std::snprintf(format, sizeof(format), "%.2f%%", CalculatePercent(displayTotalTime_, displayValue_[it.first]));
 				str += std::string(format);
 				ImGui::TextUnformatted(str.c_str());
-				ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_[it.first]) / 100.0f);
+				ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_[it.first]) / 100.f);
 				ImGui::Spacing();
 			}
 		}
-
-		/*if (displayValue_["GraphicsSystem"] != 0.0f && viewSystem_["GraphicsSystem"])
-		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Graphic System", displayValue_["GraphicsSystem"], CalculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]));
-			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["GraphicsSystem"]) / 100.0f);
-			ImGui::Spacing();
-		}
-
-		if (displayValue_["TransformSystem"] != 0.0f && viewSystem_["TransformSystem"])
-		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Transform System", displayValue_["TransformSystem"], CalculatePercent(displayTotalTime_, displayValue_["TransformSystem"]));
-			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["TransformSystem"]) / 100.0f);
-			ImGui::Spacing();
-		}
-
-		if (displayValue_["PhysicsSystem"] != 0.0f && viewSystem_["PhysicsSystem"])
-		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Physics System", displayValue_["PhysicsSystem"], CalculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]));
-			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["PhysicsSystem"]) / 100.0f);
-			ImGui::Spacing();
-		}
-
-		if (displayValue_["CollisionSystem"] != 0.0f && viewSystem_["CollisionSystem"])
-		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Collision System", displayValue_["CollisionSystem"], CalculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]));
-			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["CollisionSystem"]) / 100.0f);
-			ImGui::Spacing();
-		}
-
-		if (displayValue_["LogicSystem"] != 0.0f && viewSystem_["LogicSystem"])
-		{
-			ImGui::Text("%-20s: %.3f ms, %.2f%%", "Logic System", displayValue_["LogicSystem"], CalculatePercent(displayTotalTime_, displayValue_["LogicSystem"]));
-			ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_["LogicSystem"]) / 100.0f);
-			ImGui::Spacing();
-		}*/
 	}
 
 	void PerformanceViewer::DrawGraph()
@@ -221,43 +218,9 @@ namespace Engine
 				if (it.second) {
 					p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1][it.first]) * scaleY);
 					p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i][it.first]) * scaleY);
-					drawList->AddLine(p1, p2, colorMap[it.first], 2.0f);
+					drawList->AddLine(p1, p2, colorMap[it.first], 2.f);
 				}
 			}
-			/*if (viewSystem_["GraphicsSystem"])
-			{
-				p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["GraphicsSystem"]) * scaleY);
-				p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["GraphicsSystem"]) * scaleY);
-				drawList->AddLine(p1, p2, IM_COL32(255, 0, 0, 255), 2.0f);
-			}
-
-			if (viewSystem_["TransformSystem"])
-			{
-				p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["TransformSystem"]) * scaleY);
-				p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["TransformSystem"]) * scaleY);
-				drawList->AddLine(p1, p2, IM_COL32(255, 255, 0, 255), 2.0f);
-			}
-
-			if (viewSystem_["PhysicsSystem"])
-			{
-				p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["PhysicsSystem"]) * scaleY);
-				p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["PhysicsSystem"]) * scaleY);
-				drawList->AddLine(p1, p2, IM_COL32(255, 255, 255, 255), 2.0f);
-			}
-
-			if (viewSystem_["CollisionSystem"])
-			{
-				p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["CollisionSystem"]) * scaleY);
-				p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["CollisionSystem"]) * scaleY);
-				drawList->AddLine(p1, p2, IM_COL32(0, 255, 0, 255), 2.0f);
-			}
-
-			if (viewSystem_["LogicSystem"])
-			{
-				p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1]["LogicSystem"]) * scaleY);
-				p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i]["LogicSystem"]) * scaleY);
-				drawList->AddLine(p1, p2, IM_COL32(0, 255, 255, 255), 2.0f);
-			}*/
 		}
 	}
 
@@ -309,12 +272,12 @@ namespace Engine
 
 	void PerformanceViewer::StartTimer(std::string name)
 	{
-		systemPerf_[name] = static_cast<float>(glfwGetTime()) * 1000.0f;
+		systemPerf_[name] = static_cast<float>(glfwGetTime()) * 1000.f;
 	}
 
 	void PerformanceViewer::EndTimer(std::string name)
 	{
-		float time = static_cast<float>(glfwGetTime()) * 1000.0f;
+		float time = static_cast<float>(glfwGetTime()) * 1000.f;
 		systemPerf_[name] = time - systemPerf_[name];
 	}
 
@@ -332,7 +295,7 @@ namespace Engine
 	{
 		if (totaltime.empty())
 		{
-			return 0.0f;
+			return 0.f;
 		}
 		else
 		{
@@ -344,7 +307,7 @@ namespace Engine
 	{
 		// Check if the vector is empty to avoid invalid iterator dereferencing
 		if (data.empty()) {
-			return 0.0f;  // Return a default value (like 0.0f) if the vector is empty
+			return 0.f;  // Return a default value (like 0.0f) if the vector is empty
 		}
 
 		// Use std::max_element to find the maximum value
