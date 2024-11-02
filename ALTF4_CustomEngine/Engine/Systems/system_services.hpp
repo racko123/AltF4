@@ -49,6 +49,7 @@
 #include "Logic/logic_component.hpp"
 #include "Timer/timer_component.hpp"
 #include "Animation/animation_component.hpp"
+#include "Physics/forces_component.hpp"
 
 //===================//
 //  DEFINES

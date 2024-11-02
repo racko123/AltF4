@@ -58,6 +58,9 @@ namespace Engine
 			//this vector stores all the forces that will be acting on one game object.
 			std::vector<Force>forcesVector;
 
+			//the summed forces is stored here after the function CalculateSummedForces() gets called
+			Vector2D summedForces;
+
 	}; //end of class ForcesComponent
 
 } //end of namespace Engine

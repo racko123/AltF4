@@ -100,7 +100,7 @@ namespace Window
 		// Calculated FPS of the application
 		static inline GLdouble fixedDeltaTime;
 
-		// Calculated FPS of the application
+		// Calculated number of frames to process
 		static inline GLint fixedTimeSteps;
 
 		// Width of the window

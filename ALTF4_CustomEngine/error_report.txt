@@ -585,3 +585,299 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: ObjectPool<class Engine::TimerComponent>::DestroyObject
 Line: 242
 ====================================
+====================================
+Error Report: 2024-11-02 11:55:01
+
+[2024-11-02 11:54:55] Console Initialised
+[2024-11-02 11:54:55] Using window settings from Assets/config.json
+[2024-11-02 11:54:56] Loaded Lua Script: LuaTest
+[2024-11-02 11:54:56] Loaded Lua Script: MyBehaviour
+[2024-11-02 11:54:56] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 11:54:56] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 11:54:56] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 11:54:56] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 11:54:56] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 11:54:56] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 11:54:56] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 11:54:56] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 11:54:56] System: TransformSystem
+[2024-11-02 11:54:56] System: PhysicsSystem
+[2024-11-02 11:54:56] System: CollisionSystem
+[2024-11-02 11:54:56] System: LogicSystem
+[2024-11-02 11:54:56] System: TimerSystem
+[2024-11-02 11:54:56] System: AnimationSystem
+[2024-11-02 11:54:56] System: GraphicsSystem
+[2024-11-02 11:54:56] Loaded Level: SampleLevel
+[2024-11-02 11:54:56] ------ Game has Stopped ------
+[2024-11-02 11:55:01] Loaded Lua Script: LuaTest
+[2024-11-02 11:55:01] Loaded Lua Script: MyBehaviour
+[2024-11-02 11:55:01] ------ Game is Initialising ------
+[2024-11-02 11:55:01] Enemy Behaviour Start for ID 5
+[2024-11-02 11:55:01] Lua Test STARTO: 6
+[2024-11-02 11:55:01] Player Behaviour Start for ID 7
+[2024-11-02 11:55:01] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-02 12:42:30
+
+[2024-11-02 12:42:27] Console Initialised
+[2024-11-02 12:42:27] Using window settings from Assets/config.json
+[2024-11-02 12:42:28] Loaded Lua Script: LuaTest
+[2024-11-02 12:42:28] Loaded Lua Script: MyBehaviour
+[2024-11-02 12:42:28] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 12:42:28] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 12:42:28] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 12:42:28] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 12:42:28] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 12:42:28] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 12:42:28] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 12:42:28] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 12:42:28] System: TransformSystem
+[2024-11-02 12:42:28] System: PhysicsSystem
+[2024-11-02 12:42:28] System: CollisionSystem
+[2024-11-02 12:42:28] System: LogicSystem
+[2024-11-02 12:42:28] System: TimerSystem
+[2024-11-02 12:42:28] System: AnimationSystem
+[2024-11-02 12:42:28] System: GraphicsSystem
+[2024-11-02 12:42:28] Loaded Level: SampleLevel
+[2024-11-02 12:42:28] ------ Game has Stopped ------
+[2024-11-02 12:42:30] Loaded Lua Script: LuaTest
+[2024-11-02 12:42:30] Loaded Lua Script: MyBehaviour
+[2024-11-02 12:42:30] ------ Game is Initialising ------
+[2024-11-02 12:42:30] Enemy Behaviour Start for ID 5
+[2024-11-02 12:42:30] Lua Test STARTO: 6
+[2024-11-02 12:42:30] Player Behaviour Start for ID 7
+[2024-11-02 12:42:30] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-02 12:45:22
+
+[2024-11-02 12:45:15] Console Initialised
+[2024-11-02 12:45:15] Using window settings from Assets/config.json
+[2024-11-02 12:45:17] Loaded Lua Script: LuaTest
+[2024-11-02 12:45:17] Loaded Lua Script: MyBehaviour
+[2024-11-02 12:45:17] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 12:45:17] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 12:45:17] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 12:45:17] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 12:45:17] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 12:45:17] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 12:45:17] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 12:45:17] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 12:45:17] System: TransformSystem
+[2024-11-02 12:45:17] System: PhysicsSystem
+[2024-11-02 12:45:17] System: CollisionSystem
+[2024-11-02 12:45:17] System: LogicSystem
+[2024-11-02 12:45:17] System: TimerSystem
+[2024-11-02 12:45:17] System: AnimationSystem
+[2024-11-02 12:45:17] System: GraphicsSystem
+[2024-11-02 12:45:17] Loaded Level: SampleLevel
+[2024-11-02 12:45:17] ------ Game has Stopped ------
+[2024-11-02 12:45:22] Loaded Lua Script: LuaTest
+[2024-11-02 12:45:22] Loaded Lua Script: MyBehaviour
+[2024-11-02 12:45:22] ------ Game is Initialising ------
+[2024-11-02 12:45:22] Enemy Behaviour Start for ID 5
+[2024-11-02 12:45:22] Lua Test STARTO: 6
+[2024-11-02 12:45:22] Player Behaviour Start for ID 7
+[2024-11-02 12:45:22] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-02 13:01:34
+
+[2024-11-02 13:01:29] Console Initialised
+[2024-11-02 13:01:29] Using window settings from Assets/config.json
+[2024-11-02 13:01:30] Loaded Lua Script: LuaTest
+[2024-11-02 13:01:30] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:01:30] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 13:01:30] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 13:01:30] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 13:01:30] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 13:01:30] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 13:01:30] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 13:01:30] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 13:01:30] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 13:01:30] System: TransformSystem
+[2024-11-02 13:01:30] System: PhysicsSystem
+[2024-11-02 13:01:30] System: CollisionSystem
+[2024-11-02 13:01:30] System: LogicSystem
+[2024-11-02 13:01:30] System: TimerSystem
+[2024-11-02 13:01:30] System: AnimationSystem
+[2024-11-02 13:01:30] System: GraphicsSystem
+[2024-11-02 13:01:30] Loaded Level: SampleLevel
+[2024-11-02 13:01:30] ------ Game has Stopped ------
+[2024-11-02 13:01:34] Loaded Lua Script: LuaTest
+[2024-11-02 13:01:34] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:01:34] ------ Game is Initialising ------
+[2024-11-02 13:01:34] Enemy Behaviour Start for ID 5
+[2024-11-02 13:01:34] Lua Test STARTO: 6
+[2024-11-02 13:01:34] Player Behaviour Start for ID 7
+[2024-11-02 13:01:34] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-02 13:13:09
+
+[2024-11-02 13:13:06] Console Initialised
+[2024-11-02 13:13:06] Using window settings from Assets/config.json
+[2024-11-02 13:13:07] Loaded Lua Script: LuaTest
+[2024-11-02 13:13:07] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:13:07] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 13:13:07] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 13:13:07] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 13:13:07] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 13:13:07] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 13:13:07] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 13:13:07] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 13:13:07] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 13:13:07] System: TransformSystem
+[2024-11-02 13:13:07] System: PhysicsSystem
+[2024-11-02 13:13:07] System: CollisionSystem
+[2024-11-02 13:13:07] System: LogicSystem
+[2024-11-02 13:13:07] System: TimerSystem
+[2024-11-02 13:13:07] System: AnimationSystem
+[2024-11-02 13:13:07] System: GraphicsSystem
+[2024-11-02 13:13:07] Loaded Level: SampleLevel
+[2024-11-02 13:13:07] ------ Game has Stopped ------
+[2024-11-02 13:13:09] Loaded Lua Script: LuaTest
+[2024-11-02 13:13:09] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:13:09] ------ Game is Initialising ------
+[2024-11-02 13:13:09] Enemy Behaviour Start for ID 5
+[2024-11-02 13:13:09] Lua Test STARTO: 6
+[2024-11-02 13:13:09] Player Behaviour Start for ID 7
+[2024-11-02 13:13:09] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-02 13:14:02
+
+[2024-11-02 13:13:59] Console Initialised
+[2024-11-02 13:13:59] Using window settings from Assets/config.json
+[2024-11-02 13:14:00] Loaded Lua Script: LuaTest
+[2024-11-02 13:14:00] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:14:00] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 13:14:00] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 13:14:00] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 13:14:00] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 13:14:00] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 13:14:00] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 13:14:00] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 13:14:00] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 13:14:00] System: TransformSystem
+[2024-11-02 13:14:00] System: PhysicsSystem
+[2024-11-02 13:14:00] System: CollisionSystem
+[2024-11-02 13:14:00] System: LogicSystem
+[2024-11-02 13:14:00] System: TimerSystem
+[2024-11-02 13:14:00] System: AnimationSystem
+[2024-11-02 13:14:00] System: GraphicsSystem
+[2024-11-02 13:14:00] Loaded Level: SampleLevel
+[2024-11-02 13:14:00] ------ Game has Stopped ------
+[2024-11-02 13:14:02] Loaded Lua Script: LuaTest
+[2024-11-02 13:14:02] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:14:02] ------ Game is Initialising ------
+[2024-11-02 13:14:02] Enemy Behaviour Start for ID 5
+[2024-11-02 13:14:02] Lua Test STARTO: 6
+[2024-11-02 13:14:02] Player Behaviour Start for ID 7
+[2024-11-02 13:14:02] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-02 13:14:21
+
+[2024-11-02 13:14:18] Console Initialised
+[2024-11-02 13:14:18] Using window settings from Assets/config.json
+[2024-11-02 13:14:19] Loaded Lua Script: LuaTest
+[2024-11-02 13:14:19] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:14:19] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 13:14:19] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 13:14:19] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 13:14:19] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 13:14:19] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 13:14:19] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 13:14:19] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 13:14:19] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 13:14:19] System: TransformSystem
+[2024-11-02 13:14:19] System: PhysicsSystem
+[2024-11-02 13:14:19] System: CollisionSystem
+[2024-11-02 13:14:19] System: LogicSystem
+[2024-11-02 13:14:19] System: TimerSystem
+[2024-11-02 13:14:19] System: AnimationSystem
+[2024-11-02 13:14:19] System: GraphicsSystem
+[2024-11-02 13:14:19] Loaded Level: SampleLevel
+[2024-11-02 13:14:20] ------ Game has Stopped ------
+[2024-11-02 13:14:21] Loaded Lua Script: LuaTest
+[2024-11-02 13:14:21] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:14:21] ------ Game is Initialising ------
+[2024-11-02 13:14:21] Enemy Behaviour Start for ID 5
+[2024-11-02 13:14:21] Lua Test STARTO: 6
+[2024-11-02 13:14:21] Player Behaviour Start for ID 7
+[2024-11-02 13:14:21] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-02 13:14:31
+
+[2024-11-02 13:14:29] Console Initialised
+[2024-11-02 13:14:29] Using window settings from Assets/config.json
+[2024-11-02 13:14:30] Loaded Lua Script: LuaTest
+[2024-11-02 13:14:30] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:14:30] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-02 13:14:30] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-02 13:14:30] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-02 13:14:30] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-02 13:14:30] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-02 13:14:30] Allocated Data for AnimationComponent: 820.31 KB
+[2024-11-02 13:14:30] Allocated Data for TextureComponent: 375.00 KB
+[2024-11-02 13:14:30] Allocated Data for ColorComponent: 421.88 KB
+[2024-11-02 13:14:30] System: TransformSystem
+[2024-11-02 13:14:30] System: PhysicsSystem
+[2024-11-02 13:14:30] System: CollisionSystem
+[2024-11-02 13:14:30] System: LogicSystem
+[2024-11-02 13:14:30] System: TimerSystem
+[2024-11-02 13:14:30] System: AnimationSystem
+[2024-11-02 13:14:30] System: GraphicsSystem
+[2024-11-02 13:14:30] Loaded Level: SampleLevel
+[2024-11-02 13:14:30] ------ Game has Stopped ------
+[2024-11-02 13:14:31] Loaded Lua Script: LuaTest
+[2024-11-02 13:14:31] Loaded Lua Script: MyBehaviour
+[2024-11-02 13:14:31] ------ Game is Initialising ------
+[2024-11-02 13:14:31] Enemy Behaviour Start for ID 5
+[2024-11-02 13:14:31] Lua Test STARTO: 6
+[2024-11-02 13:14:31] Player Behaviour Start for ID 7
+[2024-11-02 13:14:31] ------ Game is Playing ------
+
+Error Message: Referenced component class Engine::ForcesComponent is not registered.
+Source File: C:\Users\April\OneDrive\Documents\SIT\Y2T1\GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
