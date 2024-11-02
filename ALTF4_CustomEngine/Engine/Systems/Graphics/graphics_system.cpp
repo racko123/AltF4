@@ -115,25 +115,22 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
-		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 		
 		Matrix3x3 cameraTransform;
 
 		// Get active camera index
-		int activeCameraIndex = services_.GetCameraManager().activeCamera;
-		if (activeCameraIndex >= 0 && cameraPool.IsObjectActive(activeCameraIndex))
+		int activeCameraIndex = CAMERA_MANAGER.GetActiveCamera();
+		if (activeCameraIndex >= 0)
 		{
-			CameraComponent& activeCamera = cameraPool.GetObjectReference(activeCameraIndex);
-			cameraTransform = activeCamera.worldToNDCTransform;
+			cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
 		}
 		// Use the default camera transform if there is no active camera: For Editor mode
 		else
 		{
-			CreateScalingMatrix(cameraTransform,
-				2.0f / Window::GLFWApplication::windowWidth,
-				2.0f / Window::GLFWApplication::windowHeight);
+			cameraTransform = CAMERA_MANAGER.editorCamera.worldToNDCTransform;
 		}
+
 
 
 		GRAPHICS_MANAGER.ClearInstanceTransform();
@@ -223,6 +220,125 @@ namespace Engine
 			}
 		}
 		GRAPHICS_MANAGER.ClearRender();
+
+		// Set debug draw to false every frame. 
+		// It will be set to active if needed by the other system DebugDraw()
+		// And will be called by graphics system Debug Draw
+		if (services_.GetGraphicsManager().debugDrawCollision == true)
+		{
+			services_.GetGraphicsManager().debugDrawCollision = false;
+		}
+
+		if (services_.GetGraphicsManager().debugDrawVelocity == true)
+		{
+			services_.GetGraphicsManager().debugDrawVelocity = false;
+		}
+	}
+
+	void GraphicsSystem::DrawDebug()
+	{
+		DebugDrawVelocity();
+		DebugDrawCollision();
+	}
+
+
+	void GraphicsSystem::DebugDrawVelocity()
+	{
+		// return if not debug drawing velocity lines
+		if (GRAPHICS_MANAGER.debugDrawVelocity == false) return;
+
+		//retrieve object pool for transform
+		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+		//retrieve object pool for physics
+		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+
+		Matrix3x3 cameraTransform;
+		int activeCameraIndex = CAMERA_MANAGER.GetActiveCamera();
+		if (activeCameraIndex >= 0)
+		{
+			cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+		}
+		// Use the default camera transform if there is no active camera: For Editor mode
+		else
+		{
+			cameraTransform = CAMERA_MANAGER.editorCamera.worldToNDCTransform;
+		}
+
+		//iterate through all active objects in the physics pool
+		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
+		{
+			if (transformPool.IsObjectActive(index))
+			{
+				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
+				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
+
+				GRAPHICS_MANAGER.DebugDrawLine(ASSET_MANAGER.GetShader("color"), transformComponent.position,
+					transformComponent.position + physicsComponent.velocity, cameraTransform);
+			}
+		}
+	}
+
+	void GraphicsSystem::DebugDrawCollision()
+	{
+		if (GRAPHICS_MANAGER.debugDrawCollision == false) return;
+
+		auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+
+		Matrix3x3 cameraTransform;
+		int activeCameraIndex = CAMERA_MANAGER.GetActiveCamera();
+		if (activeCameraIndex >= 0)
+		{
+			cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+		}
+		// Use the default camera transform if there is no active camera: For Editor mode
+		else
+		{
+			cameraTransform = CAMERA_MANAGER.editorCamera.worldToNDCTransform;
+		}
+
+
+		for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+		{
+			CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
+
+			// Draw green if colliding
+			if (collisionComponent.IsColliding())
+			{
+				GRAPHICS_MANAGER.DebugDrawSquare
+				(
+					ASSET_MANAGER.GetShader("color"),
+					collisionComponent.GetPosition(),
+					Vector2D
+					(
+						collisionComponent.GetSize().x * collisionComponent.GetScale().x,
+						collisionComponent.GetSize().y * collisionComponent.GetScale().y
+					),
+					cameraTransform,
+					0.0f,
+					PresetColor::COLOR_GREEN
+				);
+			}
+
+			// Draw red if not colliding
+			else
+			{
+				GRAPHICS_MANAGER.DebugDrawSquare
+				(
+					ASSET_MANAGER.GetShader("color"),
+					collisionComponent.GetPosition(),
+					Vector2D
+					(
+						collisionComponent.GetSize().x * collisionComponent.GetScale().x,
+						collisionComponent.GetSize().y * collisionComponent.GetScale().y
+					),
+					cameraTransform,
+					0.0f,
+					PresetColor::COLOR_RED
+				);
+			}
+		}
+
+
 	}
 
 

@@ -38,85 +38,98 @@ namespace Engine
 		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 
-		// If there is no active camera
-		//if (cameraManager.activeCamera < 0)
-		//{
-		//	// Get the active camera based on the player
-		//	cameraManager.activeCamera = static_cast<int>(GAME_OBJECT_MANAGER.FindGameObjectByName("Player"));
-		//
-		//	// Push the camera into the container
-		//	cameraManager.cameras.push_back(cameraManager.activeCamera);
-		//}
+		// Get current game state
 		GameState gameState = services_.GetSceneManager().GetCurrentGameState();
 
 		switch (gameState)
 		{
-		case GameState::Stopped:
-		{
-			if (CAMERA_MANAGER.activeCamera >= 0)
+			case GameState::Stopped:
 			{
-				CAMERA_MANAGER.activeCamera = -1;
-			}
-			break;
-		}
-		case GameState::Paused:
-		{
-
-		}
-		case GameState::Playing:
-		{
-			// Ensures the cameras in camera manager is always valid
-			// Polling method
-			CAMERA_MANAGER.cameras.clear();
-			CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
-
-			// For each camera attached to an object
-			for (size_t index : cameraPool.GetAllActiveObjectIndexes())
-			{
-				if (transformPool.IsObjectActive(index) == false) continue;
-				CameraComponent& camera = cameraPool.GetObjectReference(index);
-				TransformComponent& transform = transformPool.GetObjectReference(index);
-				CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
-				UpdateCamera(camera, transform);
-				if (camera.mainCamera)
+				if (CAMERA_MANAGER.GetActiveCamera() >= 0)
 				{
-					CAMERA_MANAGER.activeCamera = index;
+					CAMERA_MANAGER.SetDefaultCamera();
 				}
+				CAMERA_MANAGER.CalculateEditorCameraWorldToNDCTransform();
+				break;
 			}
-			break;
+			case GameState::Paused:
+			{
+				// Same as GameState::Playing
+			}
+			case GameState::Playing:
+			{
+				// Ensures the cameras in camera manager is always valid
+				// Polling method
+				CAMERA_MANAGER.cameras.clear();
+				CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
+
+				// For each camera attached to an object
+				for (size_t index : cameraPool.GetAllActiveObjectIndexes())
+				{
+					if (transformPool.IsObjectActive(index) == false) continue;
+					CameraComponent& camera = cameraPool.GetObjectReference(index);
+					TransformComponent& transform = transformPool.GetObjectReference(index);
+					CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
+					UpdateCamera(camera, transform);
+					if (camera.mainCamera)
+					{
+						CAMERA_MANAGER.SetActiveCamera(static_cast<int>(index), camera.worldToNDCTransform);
+					}
+				}
+				break;
+			}
 		}
-		}
-
-
-
 	}
 
 
 	void Engine::CameraSystem::UpdateCamera(CameraComponent& camera, TransformComponent& transform)
 	{
+		// Get the base height and base width when the application first started
+		static GLfloat baseHeight		= static_cast<GLfloat>(Window::GLFWApplication::windowHeight);
+		static GLfloat baseWidth		= static_cast<GLfloat>(Window::GLFWApplication::windowWidth);
+
+
+		// Change the height only if the screen is resized or the screen changed
+		static GLint lastCameraHeight = Window::GLFWApplication::windowHeight;
+		if (lastCameraHeight != Window::GLFWApplication::windowHeight)
+		{
+			lastCameraHeight = Window::GLFWApplication::windowHeight;
+			camera.cameraHeight = static_cast<int>(lastCameraHeight);
+		}
+		
 		// Change the aspect ratio only if the screen is resized or the screen changed
-		static GLfloat lastAspectRatio = 0.0f;
+		static GLfloat lastAspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
 		if (camera.aspectRatio != lastAspectRatio)
 		{
 			camera.aspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-			lastAspectRatio = camera.aspectRatio;
-			camera.cameraHeight = Window::GLFWApplication::windowHeight;
 		}
+
 
 		// Offset from left origin at (0, 0) 
 		GLfloat centerXOffset = Window::GLFWApplication::windowWidth / 2.0f;
 		GLfloat centerYOffset = Window::GLFWApplication::windowHeight / 2.0f;
 			
 		// Translate the camera 
-		CreateTranslationMatrix(camera.viewTransform, -transform.position.x + centerXOffset, transform.position.y - centerYOffset);
+		CreateTranslationMatrix
+		(
+			camera.viewTransform, -transform.position.x + centerXOffset, 
+			transform.position.y - centerYOffset
+		);
 		
 		// Calculate the width 
 		GLfloat width = camera.cameraHeight * camera.aspectRatio;
 
+		// Calculate the width scale multipler and height scale multipler when window size has changed
+		GLfloat widthMultipler = width / baseWidth;
+		GLfloat heightMultipler = camera.cameraHeight / baseHeight;
+
 		// Calculate the camera to NDC transform using the width and height 
-		CreateScalingMatrix(camera.cameraToNDCTransform,
-							2.0f / width,
-							2.0f / camera.cameraHeight);
+		CreateScalingMatrix
+		(
+			camera.cameraToNDCTransform,
+			widthMultipler * 2 / baseWidth,
+			heightMultipler * 2/ baseHeight
+		);
 
 		// Calculate the camera world to NDC transform
 		camera.worldToNDCTransform = camera.cameraToNDCTransform * camera.viewTransform;

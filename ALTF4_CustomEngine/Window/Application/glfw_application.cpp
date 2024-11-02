@@ -240,6 +240,7 @@ void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int wi
 	windowWidth = width;
 	windowHeight = height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
+	glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 }
 
 void Window::GLFWApplication::SetFpsLimit(double fpsLimit)

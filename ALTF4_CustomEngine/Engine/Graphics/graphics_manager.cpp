@@ -32,6 +32,8 @@ namespace Engine
 			renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
 		}
 		drawCallNumber = 0;
+		debugDrawVelocity = false;
+		debugDrawCollision = false;
 	}
 
 

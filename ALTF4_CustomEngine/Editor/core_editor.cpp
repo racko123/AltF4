@@ -1296,13 +1296,13 @@ void Editor::GameEditor::DrawInspector()
 					// Set current camera
 					if (ImGui::Button("Set as Active Camera"))
 					{
-						gameEngine_.GetCameraManager().activeCamera = static_cast<int>(camera.cameraIndex);
+						gameEngine_.GetCameraManager().SetActiveCamera(static_cast<int>(camera.cameraIndex));
 					}
 
 					// Use default camera
 					if (ImGui::Button("Use Default Camera"))
 					{
-						gameEngine_.GetCameraManager().activeCamera = -1;
+						gameEngine_.GetCameraManager().SetDefaultCamera();
 					}
 
 					// Remove Component
@@ -1483,7 +1483,7 @@ void Editor::GameEditor::DrawSceneView()
 	// Get camera offsets if any
 	ImVec2 cameraOffset{}; // 0, 0 by default
 	float cameraScale{1.0f}; // using float since scale is linear based on aspect ratio
-	int activeCamera = gameEngine_.GetCameraManager().activeCamera;
+	int activeCamera = gameEngine_.GetCameraManager().GetActiveCamera();
 	if (activeCamera >= 0 &&
 		gameEngine_.GetComponentManager().GetComponentPool<Engine::CameraComponent>().IsObjectActive(activeCamera) &&
 		gameEngine_.GetComponentManager().GetComponentPool<Engine::TransformComponent>().IsObjectActive(activeCamera))
