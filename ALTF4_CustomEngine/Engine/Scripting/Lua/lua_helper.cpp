@@ -125,7 +125,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		// PhysicsComponent is not allowed to be constructed
 		"PhysicsComponent", sol::no_constructor,
 		// Variables for PhysicsComponent
-		"frictionFactor", &PhysicsComponent::frictionFactor,
+		//"frictionFactor", &PhysicsComponent::frictionFactor,
 		"isUsingExternalForces", &PhysicsComponent::isUsingExternalForces,
 		"mass", &PhysicsComponent::mass,
 		"velocity", &PhysicsComponent::velocity

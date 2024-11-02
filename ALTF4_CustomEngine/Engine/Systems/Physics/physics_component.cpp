@@ -26,7 +26,8 @@ namespace Engine
 	PhysicsComponent::PhysicsComponent() :
 		isUsingExternalForces(false),	//by default, cannot move
 		velocity(0.0f, 0.0f),
-		mass(1.0f),
-		frictionFactor(0.99f) {}
+		mass(1.0f)
+		//frictionFactor(0.99f)
+		{}
 
 }//end of namespace Engine
