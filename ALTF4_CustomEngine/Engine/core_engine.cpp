@@ -20,13 +20,6 @@
 //	DEFINITIONS
 //===================//
 
-//FOR TESTING AUDIO ONLY
-namespace
-{
-	Engine::FMODChannelPtr channelPtr;
-}
-//FOR TESTING AUDIO ONLY
-
 Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	: 
 	// No dependencies
@@ -109,32 +102,17 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
-
-	//FOR TESTING AUDIO ONLY
-	channelPtr = audioManager_.CreateAudioChannel(assetManager_.GetMusic("Megalovania"));
-	channelPtr->setVolume(0.3f);
-	channelPtr->setPaused(true);
 }
 
 void Engine::GameEngine::Update()
 {
-	// Update Inputs
-	inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
-
-	// Update All Systems
-	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
-
-	//FOR TESTING AUDIO ONLY
-	if (inputManager_.CheckKeyTriggered(GLFW_KEY_Q))
+	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
-		audioManager_.PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
-	}
+		// Update Inputs
+		inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
-	if (inputManager_.CheckKeyTriggered(GLFW_KEY_P))
-	{
-		bool state;
-		channelPtr->getPaused(&state);
-		channelPtr->setPaused(!state);
+		// Update All Systems
+		systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 	}
 }
 

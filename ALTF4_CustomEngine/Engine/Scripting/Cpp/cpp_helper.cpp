@@ -28,7 +28,7 @@
 
 void Engine::CppScriptLoader::Load(SystemServices& services, ScriptingManager& manager)
 {
-	manager.RegisterCppBehaviour<PlayerBehaviour>("Player", services);
-	manager.RegisterCppBehaviour<EnemyBehaviour>("Enemy", services);
+	manager.RegisterCppBehaviour<PlayerBehaviour>("Player [C++]", services);
+	manager.RegisterCppBehaviour<EnemyBehaviour>("Enemy [C++]", services);
 	// -- add more if necessary
 }

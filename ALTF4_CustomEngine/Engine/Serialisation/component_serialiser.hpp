@@ -28,6 +28,7 @@
 #include "../Systems/Transform/transform_component.hpp"
 #include "../Systems/Camera/camera_component.hpp"
 #include "../Systems/Animation/animation_component.hpp"
+#include "../Systems/Audio/audio_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -79,6 +80,12 @@ namespace Engine
 
 		// Deserialiser for CameraComponent
 		static void Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index);
+
+		// Serialiser for AudioComponent
+		static void Serialise(AudioComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for AudioComponent
+		static void Deserialise(AudioComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Serialiser for AnimationComponent
 		static void Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile);

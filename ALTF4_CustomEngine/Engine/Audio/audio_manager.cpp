@@ -86,4 +86,20 @@ namespace Engine
         }
     }
 
+    void AudioManager::SetMasterVolume(float volume)
+    {
+        FMOD::ChannelGroup* masterGroup;
+        system_->getMasterChannelGroup(&masterGroup);
+        masterGroup->setVolume(volume);
+    }
+
+    float AudioManager::GetMasterVolume() const
+    {
+        float volume{};
+        FMOD::ChannelGroup* masterGroup;
+        system_->getMasterChannelGroup(&masterGroup);
+        masterGroup->getVolume(&volume);
+        return volume;
+    }
+
 } // end of namespace Engine

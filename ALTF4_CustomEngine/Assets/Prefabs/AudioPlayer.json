@@ -1,0 +1,7 @@
+{
+    "Name": "AudioPlayer",
+    "LogicComponent": {
+        "Behaviour": "BGMScript"
+    },
+    "AudioComponent": {}
+}

@@ -125,7 +125,8 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 			editorInstance->gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, 
 				editorInstance->gameEngine_.GetAssetManager().GetTexture(textureName));
 		}
-		else if (filePath.extension() == ".mp3")
+		else if (filePath.extension() == ".mp3" ||
+				 filePath.extension() == ".wav")
 		{
 			std::filesystem::path destinationPath =
 				editorInstance->gameEngine_.GetAssetManager().GetSoundFileDirectory() +
@@ -141,7 +142,7 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 		{
 			editorInstance->errorPopUp_.ShowErrorPopUp(ErrorType::InvalidFileFormat, 
 				filePath.string() + " does not have a supported file extension.");
-			Window::Console::Log("Invalid or unsupported file extension. Files supported are mp3, png, jpg.");
+			Window::Console::Log("Invalid or unsupported file extension. Files supported are mp3, wav, png, jpg.");
 		}
 	}
 }
@@ -228,7 +229,8 @@ void Editor::GameEditor::DrawAssetView()
 		{
 			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetMusicFileDirectory()))
 			{
-				if (entry.path().extension() == ".mp3")
+				if (entry.path().extension() == ".mp3" ||
+					entry.path().extension() == ".wav")
 				{
 					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
 					{
@@ -244,7 +246,8 @@ void Editor::GameEditor::DrawAssetView()
 		{
 			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetSoundFileDirectory()))
 			{
-				if (entry.path().extension() == ".mp3")
+				if (entry.path().extension() == ".mp3" ||
+					entry.path().extension() == ".wav")
 				{
 					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
 					{
@@ -413,7 +416,8 @@ void Editor::GameEditor::DrawAssetView()
 				ImGui::Text("Failed to load image. Try Options/Reload Textures.");
 			}
 		}
-		else if (selectedFilePath.extension() == ".mp3")
+		else if (selectedFilePath.extension() == ".mp3" ||
+				 selectedFilePath.extension() == ".wav")
 		{
 			ImGui::Text("Audio Preview:");
 
@@ -1446,14 +1450,14 @@ void Editor::GameEditor::DrawSceneView()
 				{
 					if (ImGui::MenuItem("Resume"))
 					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Playing, false);
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Resume);
 					}
 				}
 				else if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
 				{
 					if (ImGui::MenuItem("Pause"))
 					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused, false);
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused);
 					}
 				}
 

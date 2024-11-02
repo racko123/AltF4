@@ -117,6 +117,122 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	//===================//
+	//  INPUTS
+	//===================//
+	
+	luaInterpretor["Input"] = &services.GetInputManager();
+	luaInterpretor.new_usertype<InputManager>("InputManager",
+		"CheckKeyTriggered", &InputManager::CheckKeyTriggered,
+		"CheckKeyReleased", &InputManager::CheckKeyReleased,
+		"CheckKeyHeld", &InputManager::CheckKeyHeld
+	);
+
+	// numeric
+	luaInterpretor["KEY_0"] = GLFW_KEY_0;
+	luaInterpretor["KEY_1"] = GLFW_KEY_1;
+	luaInterpretor["KEY_2"] = GLFW_KEY_2;
+	luaInterpretor["KEY_3"] = GLFW_KEY_3;
+	luaInterpretor["KEY_4"] = GLFW_KEY_4;
+	luaInterpretor["KEY_5"] = GLFW_KEY_5;
+	luaInterpretor["KEY_6"] = GLFW_KEY_6;
+	luaInterpretor["KEY_7"] = GLFW_KEY_7;
+	luaInterpretor["KEY_8"] = GLFW_KEY_8;
+	luaInterpretor["KEY_9"] = GLFW_KEY_9;
+	// alpha
+	luaInterpretor["KEY_A"] = GLFW_KEY_A;
+	luaInterpretor["KEY_B"] = GLFW_KEY_B;
+	luaInterpretor["KEY_C"] = GLFW_KEY_C;
+	luaInterpretor["KEY_D"] = GLFW_KEY_D;
+	luaInterpretor["KEY_E"] = GLFW_KEY_E;
+	luaInterpretor["KEY_F"] = GLFW_KEY_F;
+	luaInterpretor["KEY_G"] = GLFW_KEY_G;
+	luaInterpretor["KEY_H"] = GLFW_KEY_H;
+	luaInterpretor["KEY_I"] = GLFW_KEY_I;
+	luaInterpretor["KEY_J"] = GLFW_KEY_J;
+	luaInterpretor["KEY_K"] = GLFW_KEY_K;
+	luaInterpretor["KEY_L"] = GLFW_KEY_L;
+	luaInterpretor["KEY_M"] = GLFW_KEY_M;
+	luaInterpretor["KEY_N"] = GLFW_KEY_N;
+	luaInterpretor["KEY_O"] = GLFW_KEY_O;
+	luaInterpretor["KEY_P"] = GLFW_KEY_P;
+	luaInterpretor["KEY_Q"] = GLFW_KEY_Q;
+	luaInterpretor["KEY_R"] = GLFW_KEY_R;
+	luaInterpretor["KEY_S"] = GLFW_KEY_S;
+	luaInterpretor["KEY_T"] = GLFW_KEY_T;
+	luaInterpretor["KEY_U"] = GLFW_KEY_U;
+	luaInterpretor["KEY_V"] = GLFW_KEY_V;
+	luaInterpretor["KEY_W"] = GLFW_KEY_W;
+	luaInterpretor["KEY_X"] = GLFW_KEY_X;
+	luaInterpretor["KEY_Y"] = GLFW_KEY_Y;
+	luaInterpretor["KEY_Z"] = GLFW_KEY_Z;
+	// up down left right
+	luaInterpretor["KEY_RIGHT"] = GLFW_KEY_RIGHT;
+	luaInterpretor["KEY_LEFT"] = GLFW_KEY_LEFT;
+	luaInterpretor["KEY_DOWN"] = GLFW_KEY_DOWN;
+	luaInterpretor["KEY_UP"] = GLFW_KEY_UP;
+	// main keys
+	luaInterpretor["KEY_ESCAPE"] = GLFW_KEY_ESCAPE;
+	luaInterpretor["KEY_ENTER"] = GLFW_KEY_ENTER;
+	luaInterpretor["KEY_TAB"] = GLFW_KEY_TAB;
+	luaInterpretor["KEY_SPACE"] = GLFW_KEY_SPACE;
+	luaInterpretor["KEY_PLUS"] = GLFW_KEY_EQUAL; // weird case
+	luaInterpretor["KEY_MINUS"] = GLFW_KEY_MINUS;
+	// function keys
+	luaInterpretor["KEY_F1"] = GLFW_KEY_F1;
+	luaInterpretor["KEY_F2"] = GLFW_KEY_F2;
+	luaInterpretor["KEY_F3"] = GLFW_KEY_F3;
+	luaInterpretor["KEY_F4"] = GLFW_KEY_F4;
+	luaInterpretor["KEY_F5"] = GLFW_KEY_F5;
+	luaInterpretor["KEY_F6"] = GLFW_KEY_F6;
+	luaInterpretor["KEY_F7"] = GLFW_KEY_F7;
+	luaInterpretor["KEY_F8"] = GLFW_KEY_F8;
+	luaInterpretor["KEY_F9"] = GLFW_KEY_F9;
+	luaInterpretor["KEY_F10"] = GLFW_KEY_F10;
+	luaInterpretor["KEY_F11"] = GLFW_KEY_F11;
+	luaInterpretor["KEY_F12"] = GLFW_KEY_F12;
+
+	//===================//
+	//  AUDIO CMP
+	//===================//
+	
+	luaInterpretor.new_usertype<AudioComponent>(
+		// AudioComponent is not allowed to be constructed
+		"AudioComponent", sol::no_constructor,
+		// AudioComponent Functions
+		"Play", &AudioComponent::SetPlay,
+		"Resume", &AudioComponent::SetResume,
+		"Pause", &AudioComponent::SetPause,
+		"Toggle", &AudioComponent::TogglePause,
+		"SetVolume", &AudioComponent::SetVolume,
+		"SetUp", &AudioComponent::SetUpAudio
+	);
+
+	// Set Master Volume
+	luaInterpretor.set_function("SetMasterVolume", [&services](float volume)
+		{
+			services.GetAudioManager().SetMasterVolume(volume);
+		});
+
+	// Get Audio function
+	luaInterpretor.set_function("GetAudio", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<AudioComponent>(identifier);
+		});
+
+	// Play Audio Direct
+	luaInterpretor.set_function("PlayAudioOneShot", [&services](std::string audioFile, float volume)
+		{
+			if (services.GetAssetManager().HasSound(audioFile))
+			{
+				services.GetAudioManager().PlayAudioOneShot(services.GetAssetManager().GetSound(audioFile), volume);
+			}
+			else
+			{
+				Window::Console::Log("Lua Code Error: PlayAudioOneShot with an invalid audioFile");
+			}
+		});
+
+	//===================//
 	//  OTHER
 	//===================//
 

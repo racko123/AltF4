@@ -137,6 +137,11 @@ int main()
 					Window::GLFWApplication::UpdateTime(1.0, true);
 					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Playing);
 				}
+				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Resume)
+				{
+					// set to play without triggering events
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Playing, false);
+				}
 				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
 				{
 					Window::GLFWApplication::fixedTimeSteps = 0;

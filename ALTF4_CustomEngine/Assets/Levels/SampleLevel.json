@@ -27,132 +27,6 @@
             }
         },
         {
-            "Name": "Player",
-            "PhysicsComponent": {
-                "FrictionFactor": 1.0,
-                "IsUsingExternalForces": false,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    300.0,
-                    300.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    90.0,
-                    90.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Player",
-                "ShaderReference": "texture",
-                "Layer": 1
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "Player"
-            },
-            "CameraComponent": {
-                "CameraHeight": 900
-            }
-        },
-        {
-            "Name": "Slime",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.75,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    300.0,
-                    200.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    75.0,
-                    75.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Slime",
-                "ShaderReference": "texture",
-                "Layer": 1
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "LuaTest"
-            }
-        },
-        {
-            "Name": "Slime",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.75,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    100.0,
-                    100.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    75.0,
-                    75.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Slime",
-                "ShaderReference": "texture",
-                "Layer": 1
-            },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "Enemy"
-            }
-        },
-        {
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -176,6 +50,29 @@
         },
         {
             "Name": "Animated-Object-Test",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1000.0,
+                    300.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    100.0,
+                    100.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "slime_idle1",
+                "ShaderReference": "texture",
+                "Layer": 2
+            },
             "AnimationComponent": {
                 "Animations": {
                     "idle": {
@@ -189,23 +86,24 @@
                             "slime_idle7",
                             "slime_idle8"
                         ],
-                        "frameDuration": 0.2,
+                        "frameDuration": 0.20000000298023224,
                         "isLooping": true
                     }
                 },
                 "defaultAnimation": "idle"
-            },
-            "TransformComponent": {
-                "Position": [1000.0, 300.0],
-                "Scale": [100.0, 100.0],
-                "Rotation": 0.0
-            },
-            "TextureComponent": {
-                "ModelReference": "slime_idle1",
-                "ShaderReference": "texture",
-                "Layer": 2
             }
+        },
+        {
+            "Name": "Player",
+            "Prefab": "Player"
+        },
+        {
+            "Name": "Slime_Instance",
+            "Prefab": "Slime"
+        },
+        {
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer"
         }
-
     ]
 }

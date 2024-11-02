@@ -41,6 +41,9 @@ namespace Engine
 	// alias for pair of strings, first = file path, second = file name
 	using FileDirectory = std::pair<std::string, std::string>;
 
+	// alias for file extensions
+	using FileExtensions = std::vector<std::string>;
+
 	class AssetManager
 	{
 		public:
@@ -90,21 +93,30 @@ namespace Engine
 			std::string const& GetTextureFileDirectory() const;
 
 			// Getter for shader file directory
-			 std::string const& GetShaderFileDirectory() const;
+			std::string const& GetShaderFileDirectory() const;
 
 			// Clear all assets
 			void Clear();
 
 		protected:
 			// Directories for all the assets
-			static inline std::string soundFileDirectory = "Assets/Audio/SFX/";
-			static inline std::string musicFileDirectory = "Assets/Audio/BGM/";
-			static inline std::string textureFileDirectory = "Assets/Textures/";
-			static inline std::string shaderFileDirectory = "Assets/Shaders/";
+			static inline std::string const soundFileDirectory = "Assets/Audio/SFX/";
+			static inline std::string const musicFileDirectory = "Assets/Audio/BGM/";
+			static inline std::string const textureFileDirectory = "Assets/Textures/";
+			static inline std::string const shaderFileDirectory = "Assets/Shaders/";
+
+			// File Extensions
+			static inline FileExtensions const audioFileExtension{ ".mp3", ".wav" };
+			static inline FileExtensions const textureFileExtension{ ".jpg", ".png" };
+			static inline FileExtensions const shaderFileExtension{ ".vert", ".frag" };
+
+			// Validate if file extension is within the list
+			bool IsValidFileExtension(std::string const& fileExtension, FileExtensions const& list);
 
 			// Helper functions to find files in directory
 			std::vector<FileDirectory> FindFiles(std::string const& directory);
-			std::vector<FileDirectory> FindFiles(std::string const& directory, std::string const& fileExtension);
+			std::vector<Engine::FileDirectory> FindFiles(std::string const& directory, std::string const& fileExtension);
+			std::vector<Engine::FileDirectory> FindFiles(std::string const& directory, FileExtensions const& fileExtension);
 
 		private:
 			// Storage for assets

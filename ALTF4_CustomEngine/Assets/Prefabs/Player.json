@@ -30,12 +30,12 @@
     "TextureComponent": {
         "ModelReference": "Player",
         "ShaderReference": "texture",
-        "Layer" : 2
+        "Layer": 2
     },
     "CollisionComponent": {
         "CollisionType": 1
     },
     "LogicComponent": {
-        "Behaviour": "Player"
+        "Behaviour": "PlayerScript"
     }
 }

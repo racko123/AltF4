@@ -53,12 +53,20 @@ namespace Engine
 			bool isPlaying;
 			bool isMuted;
 			bool isLooping;
+			bool isPaused;
 			std::string audioFile;
 
+			// set up the params for audio component
+			void SetUpAudio(std::string const& fileName, float startVolume, bool loopable, bool playImmediate = false);
+
+			// helper functions to control audio channel
+			void SetVolume(float newVolume);
+			void TogglePause();
 			void SetPause();
+			void SetPlay();
 			void SetResume();
 			void SetStop();
-
+		
 		private:
 			//this function assigns a specific audio channel to the audio component
 			void SetChannel(FMODChannelPtr channel);

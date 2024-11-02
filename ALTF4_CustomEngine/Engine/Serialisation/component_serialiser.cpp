@@ -150,11 +150,28 @@ namespace Engine
 
 	// Deserialises the data in CameraComponent
 	void ComponentSerialiser::Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index)
-	{
-		
+	{		
 		component.cameraIndex = index;
 		component.cameraHeight = GetData<int>(jsonFile, "CameraHeight", component.cameraHeight);
 		component.rotationInDegree = GetData<float>(jsonFile, "Rotation", 0);
+	}
+
+	// Serialises the data in AudioComponent
+	void ComponentSerialiser::Serialise(AudioComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["AudioFile"] = component.audioFile;
+		jsonFile["Volume"] = component.volume;
+		jsonFile["IsLooping"] = component.isLooping;
+		jsonFile["IsPlaying"] = component.isPlaying;
+	}
+
+	// Deserialises the data in AudioComponent
+	void ComponentSerialiser::Deserialise(AudioComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		component.audioFile = GetData<std::string>(jsonFile, "AudioFile", component.audioFile);
+		component.volume = GetData<float>(jsonFile, "Volume", component.volume);
+		component.isLooping = GetData<bool>(jsonFile, "IsLooping", component.isLooping);
+		component.isPlaying = GetData<bool>(jsonFile, "IsPlaying", component.isPlaying);
 	}
 
 	void ComponentSerialiser::Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile)

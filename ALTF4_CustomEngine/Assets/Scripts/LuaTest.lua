@@ -1,20 +1,14 @@
--- LuaTest class
 local LuaTest = {}
 
--- Start Function
 function LuaTest:Start(identifier)
-	Log("Lua Test STARTO: " .. identifier)
+	Log("Lua Test Start: " .. identifier)
 end
 
--- Update Function
 function LuaTest:Update(identifier)
-	-- I DONT WANT MY CONSOLE TO GET SPAMMED
 end
 
--- Exit Function
 function LuaTest:Exit(identifier)
-	Log("Lua Test ENDO: " .. identifier)
+	Log("Lua Test Exit: " .. identifier)
 end
 
--- End of LuaTest class
 return LuaTest

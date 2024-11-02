@@ -109,6 +109,15 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(prefab), jsonFile["LogicComponent"]);
 		}
 
+		if (jsonFile.contains("AudioComponent"))
+		{
+			if (manager.IsComponentActive<AudioComponent>(prefab) == false)
+			{
+				manager.AddComponent<AudioComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<AudioComponent>(prefab), jsonFile["AudioComponent"]);
+		}
+
 		if (jsonFile.contains("AnimationComponent"))
 		{
 			if (manager.IsComponentActive<AnimationComponent>(prefab) == false)
@@ -315,6 +324,17 @@ namespace Engine
 					if (isPrefab) manager.GetObjectData(gameObject).lockCamera = false;
 				}
 
+				if (jsonFile.contains("AudioComponent"))
+				{
+					if (manager.IsComponentActive<AudioComponent>(gameObject) == false)
+					{
+						manager.AddComponent<AudioComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<AudioComponent>(gameObject), jsonFile["AudioComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockAudio = false;
+				}
+
 				if (jsonFile.contains("AnimationComponent"))
 				{
 					if (manager.IsComponentActive<AnimationComponent>(gameObject) == false)
@@ -435,6 +455,12 @@ namespace Engine
 		{
 			if (data.isPrefabInstance == false || data.lockCamera == false)
 				ComponentSerialiser::Serialise(manager.GetComponent<CameraComponent>(obj), jsonFile["CameraComponent"]);
+		}
+
+		if (manager.IsComponentActive<AudioComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockAudio == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<AudioComponent>(obj), jsonFile["AudioComponent"]);
 		}
 
 		if (manager.IsComponentActive<AnimationComponent>(obj))

@@ -41,6 +41,7 @@ namespace Engine
 		Ready,
 		Playing,
 		Paused,
+		Resume,
 		Stopped
 	};
 

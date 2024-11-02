@@ -54,6 +54,24 @@ std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string c
     return directories;
 }
 
+std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory, FileExtensions const& fileExtension)
+{
+    if (std::filesystem::exists(directory) == false)
+    {
+        THROW_ERROR("Directory does not exist: " + directory);
+    }
+
+    std::vector<FileDirectory> directories;
+    for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(directory))
+    {
+        if (entry.is_regular_file() && IsValidFileExtension(entry.path().extension().string(), fileExtension))
+        {
+            directories.emplace_back(std::make_pair(entry.path().string(), entry.path().stem().string()));
+        }
+    }
+    return directories;
+}
+
 size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
 {
     if (std::filesystem::exists(filePath) == false)
@@ -62,6 +80,12 @@ size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
     }
 
     std::filesystem::path path(filePath);
+   
+    if (IsValidFileExtension(path.extension().string(), textureFileExtension) == false)
+    {
+        Window::Console::Log("Invalid Texture File Extension: " + path.extension().string());
+    }
+
     std::string fileName = path.stem().string();
 
     if (textures_.find(fileName) != textures_.end())
@@ -81,7 +105,7 @@ void Engine::AssetManager::LoadTextureFiles()
 {
     textures_.clear();
 
-    for (FileDirectory const& directory : FindFiles(textureFileDirectory))
+    for (FileDirectory const& directory : FindFiles(textureFileDirectory, textureFileExtension))
     {
         textures_.emplace(directory.second,
             std::move(TextureLoader::LoadTextureFile(directory.first)));
@@ -97,6 +121,12 @@ size_t Engine::AssetManager::LoadAudioFile(AudioManager& manager, std::string co
     }
 
     std::filesystem::path path(filePath);
+
+    if (IsValidFileExtension(path.extension().string(), audioFileExtension) == false)
+    {
+        Window::Console::Log("Invalid Audio File Extension: " + path.extension().string());
+    }
+
     std::string fileName = path.stem().string();
 
     if (audioType == AudioType::BGM)
@@ -132,14 +162,14 @@ void Engine::AssetManager::LoadAudioFiles(AudioManager& manager)
     music_.clear();
     sounds_.clear();  
 
-    for (FileDirectory const& directory : FindFiles(musicFileDirectory, ".mp3"))
+    for (FileDirectory const& directory : FindFiles(musicFileDirectory, audioFileExtension))
     {
         music_.emplace(directory.second,
             std::move(AudioLoader::LoadAudioFile(manager, directory.first, AudioType::BGM)));
         Window::Console::Log("Loaded Music File: " + directory.second);
     }
 
-    for (FileDirectory const& directory : FindFiles(soundFileDirectory, ".mp3"))
+    for (FileDirectory const& directory : FindFiles(soundFileDirectory, audioFileExtension))
     {
         sounds_.emplace(directory.second, 
             std::move(AudioLoader::LoadAudioFile(manager, directory.first, AudioType::SFX)));
@@ -152,12 +182,21 @@ void Engine::AssetManager::LoadShaderFiles()
 {
     shaders_.clear();
 
-    for (FileDirectory const& directory : FindFiles(shaderFileDirectory))
+    for (FileDirectory const& directory : FindFiles(shaderFileDirectory, ".vert"))
     {
         std::string const& fileName = directory.second;
-        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        std::string vertexSourceFile = directory.first;
+
         std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
-        shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+        if (std::filesystem::exists(fragmentSourceFile)) 
+        {
+            shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+        }
+
+        // std::string const& fileName = directory.second;
+        // std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        // std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        // shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
 
         //if (fileName.find("color") != std::string::npos)
         //{
@@ -287,6 +326,12 @@ std::string const& Engine::AssetManager::GetTextureFileDirectory() const
 std::string const& Engine::AssetManager::GetShaderFileDirectory() const
 {
     return Engine::AssetManager::shaderFileDirectory;
+}
+
+bool Engine::AssetManager::IsValidFileExtension(std::string const& fileExtension, FileExtensions const& list)
+{
+    for (std::string const& item : list) if (fileExtension == item) return true;
+    return false;
 }
 
 void Engine::AssetManager::Clear()
