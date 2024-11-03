@@ -37,31 +37,34 @@ namespace Engine
 	//updates the physics system for all active objects.
 	void PhysicsSystem::Update()
 	{
-		//retrieve object pool for transform
-		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-		//retrieve object pool for physics
-		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-
-		//iterate through all active objects in the physics pool
-		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
+		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();	//retrieve object pool for transform
+		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();			//retrieve object pool for physics
+		ObjectPool<ForcesComponent>& forcesPool = COMPONENT_MANAGER.GetComponentPool<ForcesComponent>();			//retrieve object pool for forces
+		
+		//this loop specifies the number of fixed physics updates to perform in one call to Update()
+		//ensures that the physics calculations inside it are executed exactly fixedTimeSteps times
+		for (int step = 0; step < Window::GLFWApplication::fixedTimeSteps; ++step)
 		{
-			if (transformPool.IsObjectActive(index))	//if the corresponding transform pool is also active,
-			{	
-				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
-				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
+			//iterate through all active objects in the physics pool
+			for (size_t index : physicsPool.GetAllActiveObjectIndexes())
+			{
+				if (transformPool.IsObjectActive(index))	//if the corresponding transform pool is also active,
+				{	
+					ForcesComponent& forcesComponent = forcesPool.GetObjectReference(index); 			//retrieve reference to forcesComponent
+					TransformComponent& transformComponent = transformPool.GetObjectReference(index); 	//retrieve reference to transformComponent
+					PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index); 		//retrieve reference to physicsComponent
 
-				//update physics based on the current state
-				UpdatePhysicsComponent(physicsComponent, transformComponent);
+					//update physics based on the current state
+					UpdatePhysicsComponent(forcesComponent, physicsComponent, transformComponent); 
+				}
 			}
 		}
 	}
 
 	void PhysicsSystem::DrawDebug()
 	{
-		//retrieve object pool for transform
-		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-		//retrieve object pool for physics
-		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();	//retrieve object pool for transform
+		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();			//retrieve object pool for physics
 
 		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
 
@@ -86,44 +89,45 @@ namespace Engine
 	void PhysicsSystem::Terminate() {}
 
 	//update the entity's position based on the velocity and time
-	void PhysicsSystem::UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform)
+	void PhysicsSystem::UpdatePhysicsComponent(ForcesComponent& forces, PhysicsComponent& physics, TransformComponent& transform)
 	{
-		ApplyFriction(physics); //apply friction to slow down the object over time
-		Vector2D distanceTravelled = physics.velocity * FIXED_DELTA_TIME;		//distance travelled = velocity * time
-		Vector2D newPosition = distanceTravelled + transform.position;	//new position = distrance travelled + old position
-		transform.position = newPosition;								//update the position
+		physics.velocity = forces.summedForces;	//updates the velocity according to the calculated summed forces
+		//ApplyFriction(physics);											//apply friction to slow down the object over time
+		Vector2D distanceTravelled = physics.velocity * FIXED_DELTA_TIME;	//distance travelled = velocity * time
+		Vector2D newPosition = distanceTravelled + transform.position;		//new position = distrance travelled + old position
+		transform.position = newPosition;									//update the position
 	}
 
 	//calculate the force for a direction and amount
-	Vector2D CalculateForce(Vector2D direction, float forceValue)
-	{
-		return direction * forceValue;
-	}
+	//Vector2D CalculateForce(Vector2D direction, float forceValue)
+	//{
+	//	return direction * forceValue;
+	//}
 
 	//applies an instaneous force to the object, resulting in an acceleration change
-	void ApplyForce(PhysicsComponent& physics, Vector2D force)
-	{
-		if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
-		{
-			//apply forces
-			physics.velocity += force / physics.mass;	//F=ma -> a=F/m, add the calculated accelerated to the velocity
-		}
-	}
+	//void ApplyForce(PhysicsComponent& physics, Vector2D force)
+	//{
+	//	if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
+	//	{
+	//		//apply forces
+	//		physics.velocity += force / physics.mass;	//F=ma -> a=F/m, add the calculated accelerated to the velocity
+	//	}
+	//}
 
 	//if the rigid body can be influenced by externel forces, apply friction to it
-	void ApplyFriction(PhysicsComponent& physics)
-	{
-		if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
-		{
-			if (physics.velocity.IsZero() == false)
-			{
-				//slow object based on friction and delta time
-				physics.velocity *= std::pow(physics.frictionFactor, FIXED_DELTA_TIME);
+	//void ApplyFriction(PhysicsComponent& physics)
+	//{
+	//	if (physics.isUsingExternalForces) //if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
+	//	{
+	//		if (physics.velocity.IsZero() == false)
+	//		{
+	//			//slow object based on friction and delta time
+	//			physics.velocity *= std::pow(physics.frictionFactor, FIXED_DELTA_TIME);
 
-				//stop the object if velocity is very small
-				if (ComputeLength(physics.velocity) < 10.0f) { physics.velocity = Vector2D{ 0, 0 }; }
-			}
-		}
-	}
+	//			//stop the object if velocity is very small
+	//			if (ComputeLength(physics.velocity) < 10.0f) { physics.velocity = Vector2D{ 0, 0 }; }
+	//		}
+	//	}
+	//}
 
 } //end of namespace Engine

@@ -25,6 +25,7 @@
 #include "../system.hpp"
 #include "../Transform/transform_component.hpp"
 #include "physics_component.hpp"
+#include "forces_component.hpp"
 
 //===================//
 //  DECLARATIONS
@@ -52,18 +53,18 @@ namespace Engine
 			void Terminate() override;
 
 			//update the entity's position every frame based on physics
-			void UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform);
+			void UpdatePhysicsComponent(ForcesComponent& forces, PhysicsComponent& physics, TransformComponent& transform);
 
 	}; //end of class PhysicsSystem
 
-	//calculate the force for a direction and amount
-	Vector2D CalculateForce(Vector2D direction, float forceValue);
+	////calculate the force for a direction and amount
+	//Vector2D CalculateForce(Vector2D direction, float forceValue);
 
-	//applies a force to the object, resulting in an acceleration change
-	void ApplyForce(PhysicsComponent& physics, Vector2D force);
+	////applies a force to the object, resulting in an acceleration change
+	//void ApplyForce(PhysicsComponent& physics, Vector2D force);
 
-	//applies a friction force to the object, slowing it down
-	void ApplyFriction(PhysicsComponent& physics);
+	////applies a friction force to the object, slowing it down
+	//void ApplyFriction(PhysicsComponent& physics);
 
 } //end of namespace Engine
 

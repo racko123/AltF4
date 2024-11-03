@@ -20,6 +20,8 @@
 
 // Apply Force
 #include "../../Systems/Physics/physics_system.hpp"
+#include "../../Systems/Physics/forces_system.hpp"
+#include "../../Systems/Physics/forces_component.hpp"
 
 //===================//
 //  DEFINTIIONS
@@ -94,6 +96,29 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	//===================//
+	//  FORCES CMP
+	//===================//
+	luaInterpretor.new_usertype<ForcesComponent>(
+		// ForcesComponent is not allowed to be constructed
+		"ForcesComponent", sol::no_constructor
+	);
+
+	// Get Forces function
+	luaInterpretor.set_function("GetForces", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<ForcesComponent>(identifier);
+		});
+
+	// Forces functions
+	luaInterpretor.set_function("ActivateForces", &ActivateForces);	//activate ALL forces
+	luaInterpretor.set_function("ClearForces", &ClearForces);		//clears ALL forces
+
+	luaInterpretor.set_function("AddForce", []						//adds a force
+	(ForcesComponent& forcesComponent, Vector2D& direction, float magnitude, float lifetime)
+	{ forcesComponent.AddForce(direction, magnitude, lifetime); });
+
+
+	//===================//
 	//  PHYSICS CMP
 	//===================//
 
@@ -101,14 +126,14 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		// PhysicsComponent is not allowed to be constructed
 		"PhysicsComponent", sol::no_constructor,
 		// Variables for PhysicsComponent
-		"frictionFactor", &PhysicsComponent::frictionFactor,
+		//"frictionFactor", &PhysicsComponent::frictionFactor,
 		"isUsingExternalForces", &PhysicsComponent::isUsingExternalForces,
 		"mass", &PhysicsComponent::mass,
 		"velocity", &PhysicsComponent::velocity
 	);
 
 	// Apply force function
-	luaInterpretor.set_function("ApplyForce", &ApplyForce);
+	//luaInterpretor.set_function("AddForce", &ApplyForces);
 
 	// Get Physics function
 	luaInterpretor.set_function("GetPhysics", [&services](size_t identifier)

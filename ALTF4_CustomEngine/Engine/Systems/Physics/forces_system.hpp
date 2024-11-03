@@ -50,8 +50,8 @@ namespace Engine
 
 	};	//end of class ForcesSystem
 
-	//this function returns the summed resultant force after adding all the forces together
-	Vector2D SummedForces(ForcesComponent& forcesComponent);
+	//this function calculates and stores the summed resultant force in summedForces
+	void CalculateSummedForces(ForcesComponent& forcesComponent);
 
 	//this function removes a specific force from the forcesVector.
 	//this also means that SummedForces() will no longer include this specific force

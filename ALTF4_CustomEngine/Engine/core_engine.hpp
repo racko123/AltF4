@@ -106,15 +106,12 @@
 // Provides the class to the audio system
 #include "Systems/Audio/audio_system.hpp"
 
+// Provides the class to the forces system
+#include "Systems/Physics/forces_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//
-
-// forward declaration to allow editor to access private members
-namespace Editor
-{
-	class GameEditor;
-}
 
 namespace Engine
 {

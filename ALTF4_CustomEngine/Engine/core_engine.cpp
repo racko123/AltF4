@@ -95,6 +95,7 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::AnimationSystem>("AnimationSystem");
 	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");
 	systemManager_.RegisterSystem<Engine::AudioSystem>("AudioSystem");
+	systemManager_.RegisterSystem<Engine::ForcesSystem>("ForcesSystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems

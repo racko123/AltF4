@@ -52,6 +52,7 @@
 #include "Animation/animation_component.hpp"
 #include "Camera/camera_component.hpp"
 #include "Audio/audio_component.hpp"
+#include "Physics/forces_component.hpp"
 
 //===================//
 //  DEFINES
@@ -77,12 +78,6 @@
 //===================//
 //  DECLARATIONS
 //===================//
-
-// forward declaration
-namespace Engine
-{
-    class GraphicsManager;
-}
 
 namespace Engine
 {
