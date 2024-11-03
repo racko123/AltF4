@@ -1927,7 +1927,7 @@ void Editor::GameEditor::DrawDiagonostic()
 			}
 
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory / 1024) + " KB";
+			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory) + " Bytes";
 			ImGui::TextUnformatted(displayName.c_str());
 			ImGui::Spacing();
 		}
