@@ -55,6 +55,10 @@ namespace Engine
 			//update the entity's position every frame based on physics
 			void UpdatePhysicsComponent(ForcesComponent& forces, PhysicsComponent& physics, TransformComponent& transform);
 
+			// old implementation
+			//update the entity's position every frame based on physics
+			void UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform);
+
 	}; //end of class PhysicsSystem
 
 	////calculate the force for a direction and amount
