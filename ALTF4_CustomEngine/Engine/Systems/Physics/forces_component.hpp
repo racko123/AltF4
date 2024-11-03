@@ -33,15 +33,18 @@ namespace Engine
 	//this struct represents one force
 	struct Force
 	{
+		// default constructor
+		Force() {};
+
 		//this is a parameterised constructor for struct force
 		Force(Vector2D inputDirection, float inputMagnitude, float inputLifetime);
 
 		//variables
-		Vector2D direction;	//unit direction. examples are: {0,1}, {1,0}, {0,-1}, {-1,0}
-		float magnitude;	//it's like the multiplier for the direction. multiplying them together will form the vector
-		float lifetime;		//the amount of time the force should be applied for
-		float age;			//used to track the amount of time the force has been applied for
-		bool isActive;		//whether the force is active or not
+		Vector2D direction{};		//unit direction. examples are: {0,1}, {1,0}, {0,-1}, {-1,0}
+		float magnitude = 0;		//it's like the multiplier for the direction. multiplying them together will form the vector
+		float lifetime = 0;			//the amount of time the force should be applied for (negative value = infinite)
+		float age = 0;				//used to track the amount of time the force has been applied for
+		bool isActive = false;		//whether the force is active or not
 	};
 
 	//this class handles forces applied to game objects

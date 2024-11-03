@@ -77,7 +77,25 @@ namespace Engine
 
 	void PhysicsSystem::DrawDebug()
 	{
+		//retrieve object pool for transform
+		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+		//retrieve object pool for physics
+		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
+		Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+
+		//iterate through all active objects in the physics pool
+		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
+		{
+			if (transformPool.IsObjectActive(index))
+			{
+				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
+				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
+
+				GRAPHICS_MANAGER.DebugDrawLine(ASSET_MANAGER.GetShader("color"), transformComponent.position,
+					transformComponent.position + physicsComponent.velocity, cameraTransform);
+			}
+		}
 	}
 
 	//cleans up or finalizes any resources when the physics system is no longer needed

@@ -146,7 +146,7 @@ namespace Engine
 		void Clear();
 
 		// Reset Draw Call Number
-		void ResetDrawCallNumber();
+		void ResetDrawCallCount();
 
 
 		// Model or Mesh 

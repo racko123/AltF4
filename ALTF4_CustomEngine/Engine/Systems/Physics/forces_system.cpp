@@ -54,27 +54,37 @@ namespace Engine
 			if (force.isActive)						//if the force is active,
 			{
 				force.age += FIXED_DELTA_TIME;		//increment the age (till it reaches the lifetime)
-				if (force.age >= force.lifetime)	//when the age of the force hits/exceeds its lifetime,
+				if (force.lifetime >= 0 && force.age >= force.lifetime)	//when the age of the force hits/exceeds its lifetime,
 				{
 					force.isActive = false;			//set the isActive boolean for that force to false
 				}
 			}
 		}
 
-		std::vector<Force> activeForces;			//initialise a new vector for active forces
+		forcesComponent.forcesVector.erase(
+			std::remove_if(
+				forcesComponent.forcesVector.begin(), 
+				forcesComponent.forcesVector.end(),
+				[](const Force& force) 
+				{ 
+					return (force.lifetime >= 0) && (force.age >= force.lifetime) && (force.isActive == false);
+				}),
+				forcesComponent.forcesVector.end());
 
-		//iterate through the forces in the vector
-		for (const Force& force : forcesComponent.forcesVector)
-		{
-			if (force.isActive)						//if the force is active,
-			{
-				activeForces.push_back(force);		//add the active force into the new vector
-			}
-		}
-
-		//transfer everything from the newly created activeForces vector to the original forcesVector
-		//this means that the forcesVector now only  containsforces that are currently active/still active after the age got updated
-		forcesComponent.forcesVector = std::move(activeForces);
+		//std::vector<Force> activeForces;			//initialise a new vector for active forces
+		//
+		////iterate through the forces in the vector
+		//for (const Force& force : forcesComponent.forcesVector)
+		//{
+		//	if (force.isActive)						//if the force is active,
+		//	{
+		//		activeForces.push_back(force);		//add the active force into the new vector
+		//	}
+		//}
+		//
+		////transfer everything from the newly created activeForces vector to the original forcesVector
+		////this means that the forcesVector now only  containsforces that are currently active/still active after the age got updated
+		//forcesComponent.forcesVector = std::move(activeForces);
 
 		//calculates the sum resultant force after taking all the forces into consideration, and stores it in summedForces
 		CalculateSummedForces(forcesComponent);

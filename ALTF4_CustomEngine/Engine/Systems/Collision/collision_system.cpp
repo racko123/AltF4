@@ -55,7 +55,51 @@ namespace Engine
             UpdateColliderPositions();
             DetectCollisions();
         }
- 
+
+        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+
+        Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+
+        for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+        {
+            CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
+
+            // Draw green if colliding
+            if (collisionComponent.IsColliding())
+            {
+                GRAPHICS_MANAGER.DebugDrawSquare
+                (
+                    ASSET_MANAGER.GetShader("color"),
+                    collisionComponent.GetPosition(),
+                    Vector2D
+                    (
+                        collisionComponent.GetSize().x * collisionComponent.GetScale().x,
+                        collisionComponent.GetSize().y * collisionComponent.GetScale().y
+                    ),
+                    cameraTransform,
+                    0.0f,
+                    PresetColor::COLOR_GREEN
+                );
+            }
+
+            // Draw red if not colliding
+            else
+            {
+                GRAPHICS_MANAGER.DebugDrawSquare
+                (
+                    ASSET_MANAGER.GetShader("color"),
+                    collisionComponent.GetPosition(),
+                    Vector2D
+                    (
+                        collisionComponent.GetSize().x * collisionComponent.GetScale().x,
+                        collisionComponent.GetSize().y * collisionComponent.GetScale().y
+                    ),
+                    cameraTransform,
+                    0.0f,
+                    PresetColor::COLOR_RED
+                );
+            }
+        }
     }
 
     void CollisionSystem::Terminate()

@@ -38,7 +38,8 @@
         "Behaviour": "PlayerScript"
     },
     "CameraComponent": {
-        "CameraHeight": 0,
+        "CameraHeight": 900,
         "Rotation": 0.0
-    }
+    },
+    "ForcesComponent": null
 }

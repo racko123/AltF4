@@ -29,6 +29,8 @@
 #include "../Systems/Camera/camera_component.hpp"
 #include "../Systems/Animation/animation_component.hpp"
 #include "../Systems/Audio/audio_component.hpp"
+#include "../Systems/Physics/forces_component.hpp"
+#include "../Systems/Timer/timer_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -92,6 +94,18 @@ namespace Engine
 
 		// Deserialiser for AnimationComponent
 		static void Deserialise(AnimationComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for TimerComponent
+		static void Serialise(TimerComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for TimerComponent
+		static void Deserialise(TimerComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for ForcesComponent
+		static void Serialise(ForcesComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for ForcesComponent
+		static void Deserialise(ForcesComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Get data from the json file by key. If key is missing, default value is used.
 		template<typename T>

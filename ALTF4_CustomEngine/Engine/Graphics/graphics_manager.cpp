@@ -680,7 +680,7 @@ namespace Engine
 	}
 
 
-	void GraphicsManager::ResetDrawCallNumber()
+	void GraphicsManager::ResetDrawCallCount()
 	{
 		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
 	}

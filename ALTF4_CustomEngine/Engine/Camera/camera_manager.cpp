@@ -91,12 +91,11 @@ namespace Engine
 		activeCameraMatrix_ = matrix;
 	}
 
-	void CameraManager::SetActiveCamera(int id)
-	{
-		activeCamera = id;
-	}
-
-
+	//void CameraManager::SetActiveCamera(int id)
+	//{
+	//	activeCamera = id;
+	//}
+	
 	void CameraManager::SetActiveCameraTransform(Matrix3x3 matrix)
 	{
 		activeCameraMatrix_ = matrix;
@@ -111,6 +110,11 @@ namespace Engine
 	// helpers to ensure the matrix is valid
 	Matrix3x3 const& CameraManager::GetActiveCameraMatrix() const
 	{
+		if (activeCamera < 0)
+		{
+			return editorCamera.worldToNDCTransform;
+		}
+
 		return activeCameraMatrix_;
 	}
 

@@ -54,7 +54,7 @@ std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string c
     return directories;
 }
 
-std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory, FileExtensions const& fileExtension)
+std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory, std::vector<std::string> const& fileExtension)
 {
     if (std::filesystem::exists(directory) == false)
     {
@@ -328,7 +328,7 @@ std::string const& Engine::AssetManager::GetShaderFileDirectory() const
     return Engine::AssetManager::shaderFileDirectory;
 }
 
-bool Engine::AssetManager::IsValidFileExtension(std::string const& fileExtension, FileExtensions const& list)
+bool Engine::AssetManager::IsValidFileExtension(std::string const& fileExtension, std::vector<std::string> const& list)
 {
     for (std::string const& item : list) if (fileExtension == item) return true;
     return false;

@@ -41,9 +41,6 @@ namespace Engine
 	// alias for pair of strings, first = file path, second = file name
 	using FileDirectory = std::pair<std::string, std::string>;
 
-	// alias for file extensions
-	using FileExtensions = std::vector<std::string>;
-
 	class AssetManager
 	{
 		public:
@@ -106,17 +103,17 @@ namespace Engine
 			static inline std::string const shaderFileDirectory = "Assets/Shaders/";
 
 			// File Extensions
-			static inline FileExtensions const audioFileExtension{ ".mp3", ".wav" };
-			static inline FileExtensions const textureFileExtension{ ".jpg", ".png" };
-			static inline FileExtensions const shaderFileExtension{ ".vert", ".frag" };
+			static inline std::vector<std::string> const audioFileExtension{ ".mp3", ".wav" };
+			static inline std::vector<std::string> const textureFileExtension{ ".jpg", ".png" };
+			static inline std::vector<std::string> const shaderFileExtension{ ".vert", ".frag" };
 
 			// Validate if file extension is within the list
-			bool IsValidFileExtension(std::string const& fileExtension, FileExtensions const& list);
+			bool IsValidFileExtension(std::string const& fileExtension, std::vector<std::string> const& list);
 
 			// Helper functions to find files in directory
 			std::vector<FileDirectory> FindFiles(std::string const& directory);
 			std::vector<Engine::FileDirectory> FindFiles(std::string const& directory, std::string const& fileExtension);
-			std::vector<Engine::FileDirectory> FindFiles(std::string const& directory, FileExtensions const& fileExtension);
+			std::vector<Engine::FileDirectory> FindFiles(std::string const& directory, std::vector<std::string> const& fileExtension);
 
 		private:
 			// Storage for assets

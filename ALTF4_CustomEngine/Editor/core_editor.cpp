@@ -906,6 +906,30 @@ void Editor::GameEditor::DrawInspector()
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CameraComponent>
 							(index, selectedIdentifier_);
 					}
+
+					if (data.lockForces && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ForcesComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ForcesComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockTimer && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TimerComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TimerComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockAudio && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::AudioComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::AudioComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockAnimation && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::AnimationComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::AnimationComponent>
+							(index, selectedIdentifier_);
+					}
 				}
 
 				prefabData.isPrefabRenamed = false;
@@ -971,8 +995,6 @@ void Editor::GameEditor::DrawInspector()
 		std::vector<std::string> const& components = gameEngine_.GetComponentManager().GetComponentTypeNames();
 		for (std::string const& component : components)
 		{
-			if (component == "DebugDrawComponent") continue;
-
 			if (component == "TransformComponent")
 			{
 				if (gameObjectManager.IsComponentActive<Engine::TransformComponent>(selectedIdentifier_) == false)
@@ -1060,6 +1082,7 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::BeginDisabled(objectData.lockPhysics);
 
 					// Friction Factor
+					ImGui::Text("Note: These parameters are unused if you are using ForcesComponent");
 					ImGui::Text("Friction Factor:");
 					ImGui::SliderFloat("##FrictionFactor", &physics.frictionFactor, 0.0f, 1.0f);
 
@@ -1416,13 +1439,13 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::DragFloat("##CameraRotation", &camera.rotationInDegree, 0.1f);
 
 					// Set current camera
-					if (ImGui::Button("Set as Active Camera"))
+					if (ImGui::Button("[TBD] Set as Active Camera"))
 					{
-						gameEngine_.GetCameraManager().SetActiveCamera(static_cast<int>(selectedIdentifier_));
+						// gameEngine_.GetCameraManager().SetActiveCamera(static_cast<int>(selectedIdentifier_));
 					}
 
 					// Use default camera
-					if (ImGui::Button("Use Default Camera"))
+					if (ImGui::Button("[TBD] Use Default Camera"))
 					{
 						gameEngine_.GetCameraManager().SetDefaultCamera();
 					}
@@ -1436,6 +1459,281 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::EndDisabled();
 				}
 			}
+			else if (component == "AudioComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::AudioComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+			
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockAudio ? "Unlock##Audio" : "Lock##Audio"))
+					{
+						objectData.lockAudio = !objectData.lockAudio;
+						if (objectData.lockAudio == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::AudioComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+			
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::AudioComponent& audio =
+						gameObjectManager.GetComponent<Engine::AudioComponent>(selectedIdentifier_);
+			
+					ImGui::BeginDisabled(objectData.lockAudio);
+			
+					// Audio
+					ImGui::Text("Audio:");
+					ImGui::Text("Audio File:");
+					ImGui::InputText("##AudioFile", &audio.audioFile, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+
+					ImGui::Text("Is Looping:");
+					ImGui::Checkbox("##IsLooping", &audio.isLooping);
+
+					ImGui::Text("Is Playing:");
+					ImGui::Checkbox("##IsPlaying", &audio.isPlaying);
+
+					ImGui::Text("Audio Volume:");
+					ImGui::SliderFloat("##AudioVolume", &audio.volume, 0.0f, 1.0f, "%.2f");
+
+					ImGui::Text("Master Volume (Affects All Audio Channels):");
+					float masterVolume = gameEngine_.GetAudioManager().GetMasterVolume();
+					if (ImGui::SliderFloat("##MasterVolume", &masterVolume, 0.0f, 1.0f, "%.2f"))
+					{
+						gameEngine_.GetAudioManager().SetMasterVolume(masterVolume);
+					}
+
+					// Remove Component
+					if (ImGui::Button("Remove Audio"))
+					{
+						gameObjectManager.RemoveComponent<Engine::AudioComponent>(selectedIdentifier_);
+					}
+			
+					ImGui::EndDisabled();
+				}
+			}
+			else if (component == "AnimationComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::AnimationComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockAnimation ? "Unlock##Animation" : "Lock##Animation"))
+					{
+						objectData.lockAnimation = !objectData.lockAnimation;
+						if (objectData.lockAnimation == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::AnimationComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::AnimationComponent& animation =
+						gameObjectManager.GetComponent<Engine::AnimationComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockAnimation);
+
+					// Animation
+					ImGui::Text("Animation:");
+					static std::string animationName;
+					ImGui::InputText("##AnimationName", &animationName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+					if (ImGui::Button("Set Animation"))
+					{
+						try
+						{
+							animation.PlayAnimation(animationName);
+						}
+						catch (ErrorInfo const& error)
+						{
+							Window::Console::Log(error.what());
+						}
+
+						animationName.clear();
+					}
+
+					// Remove Component
+					if (ImGui::Button("Remove Animation"))
+					{
+						gameObjectManager.RemoveComponent<Engine::AnimationComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
+			else if (component == "TimerComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::TimerComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockTimer ? "Unlock##Timer" : "Lock##Timer"))
+					{
+						objectData.lockTimer = !objectData.lockTimer;
+						if (objectData.lockTimer == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TimerComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					//Engine::TimerComponent& timer =
+					//	gameObjectManager.GetComponent<Engine::TimerComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockTimer);
+
+					// Timer
+					ImGui::Text("Timer:");
+					ImGui::Text("Timer has to be set through code due to callbacks.");
+
+					// Remove Component
+					if (ImGui::Button("Remove Timer"))
+					{
+						gameObjectManager.RemoveComponent<Engine::TimerComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
+			else if (component == "ForcesComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::ForcesComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockForces ? "Unlock##Forces" : "Lock##Forces"))
+					{
+						objectData.lockForces = !objectData.lockForces;
+						if (objectData.lockForces == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ForcesComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::ForcesComponent& forces =
+						gameObjectManager.GetComponent<Engine::ForcesComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockForces);
+
+					// Forces
+					ImGui::Text("Forces:");
+
+					for (size_t x = 0; x < forces.forcesVector.size(); ++x)
+					{
+						Engine::Force& force = forces.forcesVector[x];
+						ImGui::Text("- Direction: (%.2f, %.2f)", force.direction.x, force.direction.y);
+						ImGui::Text("- Magnitude: %.2f", force.magnitude);
+						ImGui::Text("- Lifetime: %.2f", force.lifetime);					
+						ImGui::Text("- Age: %.2f", force.age);
+						ImGui::Text("- Is Force Active");
+						ImGui::SameLine();
+						ImGui::Checkbox(("##ForceActive" + std::to_string(x)).c_str(), &force.isActive);
+
+						if (ImGui::Button(("Delete##" + std::to_string(x)).c_str())) 
+						{
+							forces.forcesVector.erase(forces.forcesVector.begin() + x);
+							break;
+						}
+
+						ImGui::Separator();
+					}
+
+					ImGui::Text("Add Force Settings:");
+					static float directionX = 0.0f;
+					ImGui::InputFloat("Direction X", &directionX);
+					static float directionY = 0.0f;
+					ImGui::InputFloat("Direction Y", &directionY);
+					static float magnitude = 0.0f;
+					ImGui::InputFloat("Magnitude", &magnitude);
+					static float lifetime = 0.0f;
+					ImGui::InputFloat("Lifetime", &lifetime);
+					if (ImGui::Button("Add Force")) 
+					{
+						Vector2D direction(directionX, directionY);
+						NormalizeVector(direction, direction);
+						forces.AddForce(direction, magnitude, lifetime);
+					}
+
+					// Remove Component
+					if (ImGui::Button("Remove Forces"))
+					{
+						gameObjectManager.RemoveComponent<Engine::ForcesComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
+			//else if (component == "CameraComponent")
+			//{
+			//	if (gameObjectManager.IsComponentActive<Engine::CameraComponent>(selectedIdentifier_) == false)
+			//	{
+			//		continue;
+			//	}
+			//
+			//	if (objectData.isPrefabInstance == true)
+			//	{
+			//		if (ImGui::Button(objectData.lockCamera ? "Unlock##Camera" : "Lock##Camera"))
+			//		{
+			//			objectData.lockCamera = !objectData.lockCamera;
+			//			if (objectData.lockCamera == true)
+			//			{
+			//				gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CameraComponent>(
+			//					selectedIdentifier_,
+			//					gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+			//			}
+			//		}
+			//		ImGui::SameLine();
+			//	}
+			//
+			//	if (ImGui::CollapsingHeader(component.c_str()))
+			//	{
+			//		Engine::CameraComponent& camera =
+			//			gameObjectManager.GetComponent<Engine::CameraComponent>(selectedIdentifier_);
+			//
+			//		ImGui::BeginDisabled(objectData.lockCamera);
+			//
+			//		// Camera
+			//		ImGui::Text("Camera:");
+			//
+			//		// Remove Component
+			//		if (ImGui::Button("Remove Camera"))
+			//		{
+			//			gameObjectManager.RemoveComponent<Engine::CameraComponent>(selectedIdentifier_);
+			//		}
+			//
+			//		ImGui::EndDisabled();
+			//	}
+			//}
 		}
 
 		if (ImGui::IsMouseClicked(ImGuiMouseButton_Right) &&
@@ -1519,6 +1817,46 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::MenuItem("Add Camera"))
 				{
 					gameObjectManager.AddComponent<Engine::CameraComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Animation Component
+			if (gameObjectManager.IsComponentActive<Engine::AnimationComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Animation"))
+				{
+					gameObjectManager.AddComponent<Engine::AnimationComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Audio Component
+			if (gameObjectManager.IsComponentActive<Engine::AudioComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Audio"))
+				{
+					gameObjectManager.AddComponent<Engine::AudioComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Timer Component
+			if (gameObjectManager.IsComponentActive<Engine::TimerComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Timer"))
+				{
+					gameObjectManager.AddComponent<Engine::TimerComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Forces Component
+			if (gameObjectManager.IsComponentActive<Engine::ForcesComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Forces"))
+				{
+					gameObjectManager.AddComponent<Engine::ForcesComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -1998,6 +2336,7 @@ void Editor::GameEditor::DrawDiagonostic()
 		{
 			size_t memory{};
 
+			;
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(identifier))
 			{
 				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
@@ -2048,6 +2387,11 @@ void Editor::GameEditor::DrawDiagonostic()
 				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
 			}
 
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ForcesComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
 			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory / 1024) + " KB";
 			ImGui::TextUnformatted(displayName.c_str());
@@ -2065,7 +2409,7 @@ void Editor::GameEditor::DrawDiagonostic()
 		ImGui::Text("Texture Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallTextureCount);
 		ImGui::Spacing();
 
-		ImGui::Text("Texture Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallColorCount);
+		ImGui::Text("Color Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallColorCount);
 		ImGui::Spacing();
 
 		ImGui::EndTabItem();

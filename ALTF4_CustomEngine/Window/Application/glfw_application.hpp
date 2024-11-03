@@ -128,6 +128,7 @@ namespace Window
 		// Title of the window
 		static inline std::string windowTitle;
 
+		// Launch mode
 		static inline Window::LaunchMode mode;
 	};
 }

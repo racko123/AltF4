@@ -128,13 +128,31 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<AudioComponent>(prefab), jsonFile["AudioComponent"]);
 		}
 
-		if (jsonFile.contains("AnimationComponent"))
+		if (jsonFile.contains("ForcesComponent"))
 		{
-			if (manager.IsComponentActive<AnimationComponent>(prefab) == false)
+			if (manager.IsComponentActive<ForcesComponent>(prefab) == false)
 			{
-				manager.AddComponent<AnimationComponent>(prefab);
+				manager.AddComponent<ForcesComponent>(prefab);
 			}
-			ComponentSerialiser::Deserialise(manager.GetComponent<AnimationComponent>(prefab), jsonFile["AnimationComponent"]);
+			ComponentSerialiser::Deserialise(manager.GetComponent<ForcesComponent>(prefab), jsonFile["ForcesComponent"]);
+		}
+
+		if (jsonFile.contains("ForcesComponent"))
+		{
+			if (manager.IsComponentActive<ForcesComponent>(prefab) == false)
+			{
+				manager.AddComponent<ForcesComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<ForcesComponent>(prefab), jsonFile["ForcesComponent"]);
+		}
+
+		if (jsonFile.contains("TimerComponent"))
+		{
+			if (manager.IsComponentActive<TimerComponent>(prefab) == false)
+			{
+				manager.AddComponent<TimerComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<TimerComponent>(prefab), jsonFile["TimerComponent"]);
 		}
 
 		if (manager.IsPrefabRegistered(prefabName) == false)
@@ -371,6 +389,28 @@ namespace Engine
 					if (isPrefab) manager.GetObjectData(gameObject).lockAudio = false;
 				}
 
+				if (jsonFile.contains("ForcesComponent"))
+				{
+					if (manager.IsComponentActive<ForcesComponent>(gameObject) == false)
+					{
+						manager.AddComponent<ForcesComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<ForcesComponent>(gameObject), jsonFile["ForcesComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockForces = false;
+				}
+
+				if (jsonFile.contains("TimerComponent"))
+				{
+					if (manager.IsComponentActive<TimerComponent>(gameObject) == false)
+					{
+						manager.AddComponent<TimerComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<TimerComponent>(gameObject), jsonFile["TimerComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockTimer = false;
+				}
+
 				if (jsonFile.contains("AnimationComponent"))
 				{
 					if (manager.IsComponentActive<AnimationComponent>(gameObject) == false)
@@ -517,6 +557,18 @@ namespace Engine
 		{
 			if (data.isPrefabInstance == false || data.lockAudio == false)
 				ComponentSerialiser::Serialise(manager.GetComponent<AudioComponent>(obj), jsonFile["AudioComponent"]);
+		}
+
+		if (manager.IsComponentActive<ForcesComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockForces == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<ForcesComponent>(obj), jsonFile["ForcesComponent"]);
+		}
+
+		if (manager.IsComponentActive<TimerComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockTimer == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<TimerComponent>(obj), jsonFile["TimerComponent"]);
 		}
 
 		if (manager.IsComponentActive<AnimationComponent>(obj))

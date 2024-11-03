@@ -124,22 +124,22 @@ void Engine::GameEngine::DebugDraw()
 	{
 		case DebugMode::Transform:
 			systemManager_.SendSystemMessage<Engine::TransformSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			//systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Collision:
 			systemManager_.SendSystemMessage<Engine::CollisionSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			//systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Physics:
 			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			//systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Logic:
 			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+			//systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Enabled:

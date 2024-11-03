@@ -36,7 +36,7 @@ namespace Engine
 	void CameraSystem::Update()
 	{
 		ProcessEditorInput();
-		Window::GLFWApplication::mode;
+
 		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 
@@ -73,10 +73,10 @@ namespace Engine
 					TransformComponent& transform = transformPool.GetObjectReference(index);
 					CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
 					UpdateCamera(camera, transform);
-					if (camera.mainCamera)
-					{
-						CAMERA_MANAGER.SetActiveCamera(static_cast<int>(index), camera.worldToNDCTransform);
-					}
+					//if (camera.mainCamera)
+					//{
+					//	CAMERA_MANAGER.SetActiveCamera(static_cast<int>(index), camera.worldToNDCTransform);
+					//}
 				}
 				break;
 			}

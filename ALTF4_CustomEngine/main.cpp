@@ -42,7 +42,6 @@ int main()
 		Window::Console::Log("Console Initialised");
 
 		Window::Config configFile = Window::LoadConfig("Assets/config.json");
-		Window::LaunchMode mode = configFile.mode;
 		Window::GLFWApplication::mode = configFile.mode;
 
 		if (configFile.success == true)
@@ -92,7 +91,8 @@ int main()
 		gameEngine.GetSceneManager().LoadScene();
 
 #if _DEBUG
-		gameEngine.GetSceneManager().SetGameState(mode == Window::LaunchMode::Standalone ? 
+		gameEngine.GetSceneManager().SetGameState(Window::GLFWApplication::mode == 
+			Window::LaunchMode::Standalone ?
 			Engine::GameState::Ready : Engine::GameState::Stopped, false);
 #else
 		gameEngine.GetSceneManager().SetGameState(Engine::GameState::Ready);
@@ -105,7 +105,7 @@ int main()
 
 #if _DEBUG
 			// Start of Editor GUI
-			if (mode == Window::LaunchMode::Editor)
+			if (Window::GLFWApplication::mode == Window::LaunchMode::Editor)
 			{
 				imguiHelper.UpdateStart();
 				gameEditor.DrawEditorGUI();
@@ -127,7 +127,7 @@ int main()
 #if _DEBUG
 				// Game View Buffer to store the frame buffer created by Graphics System when
 				// gameEngine.Update() is called
-				if (mode == Window::LaunchMode::Editor)
+				if (Window::GLFWApplication::mode == Window::LaunchMode::Editor)
 				{
 					gameViewBuffer.GameViewBufferStart();
 				}
@@ -169,7 +169,7 @@ int main()
 				// Game View Buffer will store the frame buffer instead
 				// For Standalone, since the frame buffer is not stored in gameViewBuffer,
 				// you can swap buffers immediately instead
-				if (mode == Window::LaunchMode::Editor)
+				if (Window::GLFWApplication::mode == Window::LaunchMode::Editor)
 				{
 					gameViewBuffer.GameViewBufferEnd();
 				}
@@ -183,7 +183,7 @@ int main()
 			}
 #if _DEBUG
 			// End of Editor GUI
-			if (mode == Window::LaunchMode::Editor)
+			if (Window::GLFWApplication::mode == Window::LaunchMode::Editor)
 			{
 				imguiHelper.UpdateEnd();
 				glfwSwapBuffers(Window::GLFWApplication::ptrWindow);

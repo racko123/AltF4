@@ -50,6 +50,7 @@ namespace Engine
 		// Instances properties
 		bool isPrefabInstance{ false };
 		std::string prefabName{};
+
 		bool lockTransform{ false };
 		bool lockPhysics{ false };
 		bool lockTexture{ false };
@@ -59,6 +60,8 @@ namespace Engine
 		bool lockCamera{ false };
 		bool lockAudio{ false };
 		bool lockAnimation{ false };
+		bool lockForces{ false };
+		bool lockTimer{ false };
 
 		void Reset()
 		{

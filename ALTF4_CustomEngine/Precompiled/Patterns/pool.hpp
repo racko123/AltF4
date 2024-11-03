@@ -207,6 +207,11 @@ T& ObjectPool<T>::GetObjectReference(size_t index)
         THROW_ERROR("Index is out of bounds.");
     }
 
+    if (poolObjectStatus_[index] == false)
+    {
+        Window::Console::Log("WARNING! Attempted to reference an inactive object!");
+    }
+
     return poolObjects_[index];
 }
 

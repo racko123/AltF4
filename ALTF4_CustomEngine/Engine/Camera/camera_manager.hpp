@@ -54,8 +54,13 @@ namespace Engine
 		};
 
 		void CalculateEditorCameraWorldToNDCTransform();
+
+		// SHOULD ONLY BE SET THROUGH THE EDITOR, AND NOT OVERRIDDEN
 		void SetActiveCamera(int id, Matrix3x3 matrix);
-		void SetActiveCamera(int id);
+
+		//void SetActiveCamera(int id);
+
+		// SHOULD BE UPDATED TO ENSURE THE MATRIX IS UP TO DATE BY THE SYSTEMS
 		void SetActiveCameraTransform(Matrix3x3 matrix);
 
 		// for -1 scenario if no camera is in the scene (not counting editor)
@@ -71,6 +76,7 @@ namespace Engine
 		// Player index, important as one camera will be attached to player
 		
 		// List of index that are camera
+		// USE CAMERA_SYSTEM GET O
 		std::vector<int> cameras;
 		EditorCamera editorCamera;
 

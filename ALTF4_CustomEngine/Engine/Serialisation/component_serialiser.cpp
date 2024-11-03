@@ -245,4 +245,54 @@ namespace Engine
 		}
 	}
 
+	void ComponentSerialiser::Serialise(TimerComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		// nothing to serialise
+		UNREFERENCED_PARAMETER(component);
+		UNREFERENCED_PARAMETER(jsonFile);
+	}
+
+	void ComponentSerialiser::Deserialise(TimerComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		// nothing to deserialise
+		UNREFERENCED_PARAMETER(component);
+		UNREFERENCED_PARAMETER(jsonFile);
+	}
+
+	void ComponentSerialiser::Serialise(ForcesComponent const& component, nlohmann::ordered_json& jsonFile)
+	{		
+		for (auto const& force : component.forcesVector)
+		{
+			nlohmann::json forceJson;
+			forceJson["Direction"] = { force.direction.x, force.direction.y };
+			forceJson["Magnitude"] = force.magnitude;
+			forceJson["Lifetime"] = force.lifetime;
+			jsonFile["ForcesVector"].push_back(forceJson);
+		}
+	}
+
+	void ComponentSerialiser::Deserialise(ForcesComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		component.forcesVector.clear();
+
+		if (jsonFile.contains("ForcesVector")) 
+		{
+			for (const auto& forceJson : jsonFile["ForcesVector"]) 
+			{
+				Engine::Force force;
+				if (forceJson.contains("Direction") && 
+					forceJson["Direction"].is_array() && 
+					forceJson["Direction"].size() == 2) 
+				{
+					force.direction.x = forceJson["Direction"][0];
+					force.direction.y = forceJson["Direction"][1];
+				}
+
+				force.magnitude = forceJson.value("Magnitude", 0.0f);
+				force.lifetime = forceJson.value("Lifetime", 0.0f);
+				component.forcesVector.push_back(force);
+			}
+		}
+	}
+
 }
