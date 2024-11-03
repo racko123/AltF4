@@ -24,6 +24,9 @@
 // Include math library
 #include <cmath>
 
+// Include string output library
+#include <iostream>
+
 #include <memory>           //for unique ptr
 #include <cstddef>          //for size_t
 #include <stdexcept>        //for exception
@@ -113,6 +116,12 @@ class Matrix3x3
     private:
         pointer data_;      //unique pointer to matrix data
 };
+
+/*This function prints the input matrix in the format shown
+[1, 2, 3]
+[4, 5, 6]
+[7, 8, 9] */
+std::ostream& operator<<(std::ostream& outputStream, const Matrix3x3& matrix);
 
 //addition operator
 Matrix3x3 operator+(const Matrix3x3& lhs, const Matrix3x3& rhs);

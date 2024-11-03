@@ -165,6 +165,25 @@ Matrix3x3::raw_pointer Matrix3x3::data() const
     return data_.get();
 }
 
+//This function prints the input matrix.
+std::ostream& operator<<(std::ostream& outputStream, const Matrix3x3& matrix) 
+{
+    //iterate through the rows of the matrix
+    for (Matrix3x3::size_type row = 0; row < 3; ++row)
+    {
+        outputStream << "[ ";
+
+        //iterate through each column of the current row of the matrix
+        for (Matrix3x3::size_type column = 0; column < 3; ++column)
+        {
+            outputStream << matrix[row][column];   //print the element
+            if (column < 2)             //if the current column number is less than 2, (this avoids printing after the last column)
+            { outputStream << ", "; }   //print a comma and a space
+        }
+        outputStream << " ]" << std::endl;
+    }
+    return outputStream;
+}
 
 //addition operator
 Matrix3x3 operator+(const Matrix3x3& lhs, const Matrix3x3& rhs)
