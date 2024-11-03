@@ -7,7 +7,7 @@ function EnemyScript:Update(identifier)
     local pursuitDistance = 50
     local transform = GetTransform(identifier)
     local target = FindObject("Player")
-    
+
     if transform and target then
         local targetTransform = GetTransform(target)
 
@@ -17,7 +17,7 @@ function EnemyScript:Update(identifier)
 
             if length > pursuitDistance then
                 local normalisedDirection = direction / length
-                transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
+                transform.position = transform.position + normalisedDirection * 100 * DeltaTime()		
             end
         end
     else

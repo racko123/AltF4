@@ -12,15 +12,16 @@
                 14
             ]
         },
-        "MainCollision": {
-            "ID": [
-                14,
-                11
-            ]
-        },
         "Foreground": {
             "ID": [
                 11
+            ]
+        },
+        "MainCollision": {
+            "ID": [
+                14,
+                11,
+                12
             ]
         }
     },
@@ -122,11 +123,7 @@
         {
             "ID": 11,
             "Name": "Player",
-            "Prefab": "Player",
-            "CameraComponent": {
-                "CameraHeight": 900,
-                "Rotation": 0.0
-            }
+            "Prefab": "Player"
         },
         {
             "ID": 12,
@@ -138,10 +135,10 @@
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer",
             "AudioComponent": {
-                "AudioFile": "",
-                "Volume": 0.0,
-                "IsLooping": false,
-                "IsPlaying": false
+                "AudioFile": "BGM1_WIP",
+                "Volume": 0.5,
+                "IsLooping": true,
+                "IsPlaying": true
             }
         },
         {

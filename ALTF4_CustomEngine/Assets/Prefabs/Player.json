@@ -41,5 +41,11 @@
         "CameraHeight": 900,
         "Rotation": 0.0
     },
+    "AudioComponent": {
+        "AudioFile": "Footsteps",
+        "Volume": 0.30000001192092896,
+        "IsLooping": true,
+        "IsPlaying": true
+    },
     "ForcesComponent": null
 }

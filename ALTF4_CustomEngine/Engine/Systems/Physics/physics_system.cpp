@@ -91,9 +91,14 @@ namespace Engine
 			{
 				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
 				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
+				
+				if (physicsComponent.velocity.IsZero()) continue;
 
 				GRAPHICS_MANAGER.DebugDrawLine(ASSET_MANAGER.GetShader("color"), transformComponent.position,
 					transformComponent.position + physicsComponent.velocity, cameraTransform);
+
+				GRAPHICS_MANAGER.DebugDrawCircle(ASSET_MANAGER.GetShader("color"), transformComponent.position + physicsComponent.velocity, 
+					15, cameraTransform);
 			}
 		}
 	}

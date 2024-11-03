@@ -27,16 +27,16 @@ namespace Engine
 	ForcesComponent::ForcesComponent() {}
 
 	//this function adds forces to the forceVector, which will then be added to the SummedForces
-	void ForcesComponent::AddForce(Vector2D& inputDirection, float inputMagnitude, float inputLifetime)
+	void ForcesComponent::AddForce(Vector2D inputDirection, float inputMagnitude, float inputLifetime, bool activeImmediate)
 	{
 		//emplace back is to append a new element to the end of the container
 		//so, since forcesVector is a struct, emplacing back these variables means that it just goes into the struct
 		//and that these are the characteristics for my force
-		forcesVector.emplace_back(inputDirection, inputMagnitude, inputLifetime);
+		forcesVector.emplace_back(inputDirection, inputMagnitude, inputLifetime, activeImmediate);
 	}
  
 	//constructor for force struct
-	Force::Force(Vector2D inputDirection, float inputMagnitude, float inputLifetime)
-		: direction(inputDirection), magnitude(inputMagnitude), lifetime(inputLifetime), age(0.f), isActive(false)
+	Force::Force(Vector2D inputDirection, float inputMagnitude, float inputLifetime, bool inputActive)
+		: direction(inputDirection), magnitude(inputMagnitude), lifetime(inputLifetime), age(0.f), isActive(inputActive)
 	{}
 }

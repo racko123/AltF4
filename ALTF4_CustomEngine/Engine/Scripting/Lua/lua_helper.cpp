@@ -100,7 +100,9 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//===================//
 	luaInterpretor.new_usertype<ForcesComponent>(
 		// ForcesComponent is not allowed to be constructed
-		"ForcesComponent", sol::no_constructor
+		"ForcesComponent", sol::no_constructor,
+		// Functions for ForcesComponent
+		"AddForce", &ForcesComponent::AddForce
 	);
 
 	// Get Forces function
@@ -110,12 +112,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	// Forces functions
-	luaInterpretor.set_function("ActivateForces", &ActivateForces);	//activate ALL forces
-	luaInterpretor.set_function("ClearForces", &ClearForces);		//clears ALL forces
-
-	luaInterpretor.set_function("AddForce", []						//adds a force
-	(ForcesComponent& forcesComponent, Vector2D& direction, float magnitude, float lifetime)
-	{ forcesComponent.AddForce(direction, magnitude, lifetime); });
+	//luaInterpretor.set_function("ActivateForces", &ActivateForces);	//activate ALL forces
+	//luaInterpretor.set_function("ClearForces", &ClearForces);		//clears ALL forces
+	//
+	//luaInterpretor.set_function("AddForce", []						//adds a force
+	//(ForcesComponent& forcesComponent, Vector2D& direction, float magnitude, float lifetime)
+	//{ forcesComponent.AddForce(direction, magnitude, lifetime); });
 
 
 	//===================//
@@ -139,6 +141,23 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("GetPhysics", [&services](size_t identifier)
 		{
 			return &services.GetGameObjectManager().GetComponent<PhysicsComponent>(identifier);
+		});
+
+	//===================//
+	//  COLLISION CMP
+	//===================//
+
+	luaInterpretor.new_usertype<CollisionComponent>(
+		// CollisionComponent is not allowed to be constructed
+		"CollisionComponent", sol::no_constructor,
+		// Functions for CollisionComponent
+		"IsColliding", &CollisionComponent::IsColliding
+	);
+
+	// Get Collision function
+	luaInterpretor.set_function("GetCollision", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<CollisionComponent>(identifier);
 		});
 
 	//===================//
@@ -271,5 +290,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return static_cast<float>(Window::GLFWApplication::deltaTime);
 		});
 
-	
+	luaInterpretor.set_function("FixedDeltaTime", []()
+		{
+			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
+		});
 }

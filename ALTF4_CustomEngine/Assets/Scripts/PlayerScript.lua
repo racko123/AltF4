@@ -5,28 +5,27 @@ end
 
 function PlayerScript :Update(identifier)
 	local transform = GetTransform(identifier)
-	local physics = GetPhysics(identifier)
     local moveSpeed = 100
     local scaleSpeed = 50 * DeltaTime()
     local rotationSpeed = 180 * DeltaTime()
-
-    -- reset velocity every frame
-    physics.velocity = Vector2D(0, 0)
+	local audio = GetAudio(identifier)
+	local physics = GetPhysics(identifier)
+	local force = GetForces(identifier)
 
 	if Input:CheckKeyHeld(KEY_W) then
-        physics.velocity.y = -moveSpeed
-    end
+		force:AddForce(Vector2D(0, -1), moveSpeed, 0, true)
+	end
 
     if Input:CheckKeyHeld(KEY_A) then
-		physics.velocity.x = -moveSpeed
+		force:AddForce(Vector2D(-1, 0), moveSpeed, 0, true)
     end
 
     if Input:CheckKeyHeld(KEY_S) then
-		physics.velocity.y = moveSpeed
+		force:AddForce(Vector2D(0, 1), moveSpeed, 0, true)
     end
 
     if Input:CheckKeyHeld(KEY_D) then
-		physics.velocity.x = moveSpeed
+		force:AddForce(Vector2D(1, 0), moveSpeed, 0, true)
     end
 
     if Input:CheckKeyHeld(KEY_UP) then
@@ -48,6 +47,12 @@ function PlayerScript :Update(identifier)
     if Input:CheckKeyHeld(KEY_R) then
         transform.rotation = transform.rotation + rotationSpeed
     end
+
+	if physics.velocity.x == 0 and physics.velocity.y == 0 then
+		audio:Pause()
+	else
+		audio:Resume()
+	end
 end
 
 function PlayerScript :Exit(identifier)

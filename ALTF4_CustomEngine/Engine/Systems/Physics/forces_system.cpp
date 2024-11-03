@@ -31,14 +31,17 @@ namespace Engine
 	//updates the forces system for all active objects
 	void ForcesSystem::Update()
 	{
-		//retrieve object pool for forces
-		ObjectPool<ForcesComponent>& forcesPool = COMPONENT_MANAGER.GetComponentPool<ForcesComponent>();
-
-		//iterate through all active objects in the forces pool
-		for (size_t index : forcesPool.GetAllActiveObjectIndexes())
+		for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
 		{
-			ForcesComponent& forcesComponent = forcesPool.GetObjectReference(index);	//retrieve reference to forcesComponent
-			UpdateForcesComponent(forcesComponent);										//then update the forces
+			//retrieve object pool for forces
+			ObjectPool<ForcesComponent>& forcesPool = COMPONENT_MANAGER.GetComponentPool<ForcesComponent>();
+
+			//iterate through all active objects in the forces pool
+			for (size_t index : forcesPool.GetAllActiveObjectIndexes())
+			{
+				ForcesComponent& forcesComponent = forcesPool.GetObjectReference(index);	//retrieve reference to forcesComponent
+				UpdateForcesComponent(forcesComponent);										//then update the forces
+			}
 		}
 	}
 
@@ -48,6 +51,9 @@ namespace Engine
 	//this function updates the forces. the age gets incremented here and inactive forces will get removed from the vector
 	void ForcesSystem::UpdateForcesComponent(ForcesComponent& forcesComponent)
 	{
+		//calculates the sum resultant force after taking all the forces into consideration, and stores it in summedForces
+		CalculateSummedForces(forcesComponent);
+
 		//iterate through the forces in the vector
 		for (Force& force : forcesComponent.forcesVector)
 		{
@@ -60,16 +66,6 @@ namespace Engine
 				}
 			}
 		}
-
-		forcesComponent.forcesVector.erase(
-			std::remove_if(
-				forcesComponent.forcesVector.begin(), 
-				forcesComponent.forcesVector.end(),
-				[](const Force& force) 
-				{ 
-					return (force.lifetime >= 0) && (force.age >= force.lifetime) && (force.isActive == false);
-				}),
-				forcesComponent.forcesVector.end());
 
 		//std::vector<Force> activeForces;			//initialise a new vector for active forces
 		//
@@ -86,8 +82,16 @@ namespace Engine
 		////this means that the forcesVector now only  containsforces that are currently active/still active after the age got updated
 		//forcesComponent.forcesVector = std::move(activeForces);
 
-		//calculates the sum resultant force after taking all the forces into consideration, and stores it in summedForces
-		CalculateSummedForces(forcesComponent);
+		// only erase after applying
+		forcesComponent.forcesVector.erase(
+			std::remove_if(
+				forcesComponent.forcesVector.begin(),
+				forcesComponent.forcesVector.end(),
+				[](const Force& force)
+				{
+					return (force.lifetime >= 0) && (force.age >= force.lifetime) && (force.isActive == false);
+				}),
+			forcesComponent.forcesVector.end());
 	}
 
 	//-------------------------------------------------------------------------------------------------------------------------------
