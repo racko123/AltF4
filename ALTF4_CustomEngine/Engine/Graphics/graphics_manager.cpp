@@ -32,7 +32,7 @@ namespace Engine
 		//	renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
 		//}
 
-		drawNumber = 0;
+		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
 	}
 
 
@@ -514,8 +514,8 @@ namespace Engine
 		);
 		glDeleteBuffers(1, &instanceVBO);
 
-		++drawNumber;
-		++drawTextureNumber;
+		++drawCallCount;
+		++drawCallTextureCount;
 	}
 
 
@@ -570,7 +570,9 @@ namespace Engine
 			glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 			break;
 		}
-		++drawNumber;
+
+		++drawCallColorCount;
+		++drawCallCount;
 	}
 
 
@@ -596,7 +598,6 @@ namespace Engine
 		DrawColor(transform, "line", color4d, componentShader);
 
 		glDisable(GL_BLEND);
-		++drawVelocityNumber;
 	}
 
 
@@ -653,7 +654,6 @@ namespace Engine
 		DrawColor(transform, "square", color4d, componentShader);
 
 		glDisable(GL_BLEND);
-		++drawCollisionNumber;
 	}
 
 
@@ -682,6 +682,6 @@ namespace Engine
 
 	void GraphicsManager::ResetDrawCallNumber()
 	{
-		drawNumber = drawCollisionNumber = drawVelocityNumber = drawTextureNumber = 0;
+		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
 	}
 }

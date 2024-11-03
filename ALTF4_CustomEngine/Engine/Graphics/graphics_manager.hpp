@@ -171,13 +171,10 @@ namespace Engine
 		std::vector<std::string> const renderOrder{ "Background", "Middleground", "Foreground", "UserInterface" };
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
-		GLuint drawVelocityNumber;
-		GLuint drawCollisionNumber;
-		GLuint drawTextureNumber;
-		GLuint drawNumber;
-
-		bool debugDrawVelocity;
-		bool debugDrawCollision;
+		// counts for draw calls
+		GLuint drawCallTextureCount;
+		GLuint drawCallColorCount;
+		GLuint drawCallCount;
 	};
 }
 

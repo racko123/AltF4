@@ -2057,18 +2057,15 @@ void Editor::GameEditor::DrawDiagonostic()
 		ImGui::EndTabItem();
 	}
 
-	if (ImGui::BeginTabItem("Debug Calls"))
+	if (ImGui::BeginTabItem("Draw Calls"))
 	{
-		ImGui::Text("Total Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawNumber);
+		ImGui::Text("Total Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallCount);
 		ImGui::Spacing();
 
-		ImGui::Text("Collision Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCollisionNumber);
+		ImGui::Text("Texture Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallTextureCount);
 		ImGui::Spacing();
 
-		ImGui::Text("Physics Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawVelocityNumber);
-		ImGui::Spacing();
-
-		ImGui::Text("Texture Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawTextureNumber);
+		ImGui::Text("Texture Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallColorCount);
 		ImGui::Spacing();
 
 		ImGui::EndTabItem();

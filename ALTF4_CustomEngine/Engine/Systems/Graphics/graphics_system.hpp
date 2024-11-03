@@ -57,26 +57,13 @@ namespace Engine
 		// System termination and clean up
 		void Terminate() override {};
 
-		void DrawDebug() override;
-
 		// Update the object index into the different layers for rendering
 		void UpdateRenderLayer();
 
 		// Render the active object based on the layers 
 		void RenderLayers();
-
-		void DebugDrawVelocity();
-
-		void DebugDrawCollision();
 	};
-
 }
-
-
-
-
-
-
 
 
 

@@ -49,10 +49,6 @@ namespace Engine
 
     void CollisionSystem::DrawDebug()
     {
-        if (services_.GetGraphicsManager().debugDrawCollision == false)
-        {
-            services_.GetGraphicsManager().debugDrawCollision = true;
-        }
         // update collider positions for debug even if the game is not playing
         if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing)
         {

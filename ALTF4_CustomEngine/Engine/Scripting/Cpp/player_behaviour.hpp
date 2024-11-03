@@ -20,10 +20,11 @@ class PlayerBehaviour : public CppBehaviour
 	void Update(size_t identifier) override
 	{
 		if (GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(identifier) == false ||
-			GAME_OBJECT_MANAGER.IsComponentActive<PhysicsComponent>(identifier) == false) return;
+			GAME_OBJECT_MANAGER.IsComponentActive<PhysicsComponent>(identifier) == false ||
+			GAME_OBJECT_MANAGER.IsComponentActive<ForcesComponent>(identifier) == false) return;
 
 		TransformComponent& playerTransform = GAME_OBJECT_MANAGER.GetComponent<TransformComponent>(identifier);
-		PhysicsComponent& playerPhysics = GAME_OBJECT_MANAGER.GetComponent<PhysicsComponent>(identifier);
+		//PhysicsComponent& playerPhysics = GAME_OBJECT_MANAGER.GetComponent<PhysicsComponent>(identifier);
 		ForcesComponent& playerForces = GAME_OBJECT_MANAGER.GetComponent<ForcesComponent>(identifier);
 
 		playerForces.summedForces = { 0,0 };

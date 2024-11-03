@@ -95,7 +95,19 @@ namespace Engine
 
 	void PhysicsSystem::UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform)
 	{
-		ApplyFriction(physics); //apply friction to slow down the object over time
+		//if the rigid body should be influenced by external forces (e.g friction/applied forces from other things)
+		if (physics.isUsingExternalForces) 
+		{
+			if (physics.velocity.IsZero() == false)
+			{
+				//slow object based on friction and delta time
+				physics.velocity *= std::pow(physics.frictionFactor, FIXED_DELTA_TIME);
+
+				//stop the object if velocity is very small
+				if (ComputeLength(physics.velocity) < 10.0f) { physics.velocity = Vector2D{ 0, 0 }; }
+			}
+		}
+
 		Vector2D distanceTravelled = physics.velocity * FIXED_DELTA_TIME;		//distance travelled = velocity * time
 		Vector2D newPosition = distanceTravelled + transform.position;			//new position = distrance travelled + old position
 		transform.position = newPosition;										//update the position
@@ -126,7 +138,7 @@ namespace Engine
 	//		{
 	//			//slow object based on friction and delta time
 	//			physics.velocity *= std::pow(physics.frictionFactor, FIXED_DELTA_TIME);
-
+	//
 	//			//stop the object if velocity is very small
 	//			if (ComputeLength(physics.velocity) < 10.0f) { physics.velocity = Vector2D{ 0, 0 }; }
 	//		}

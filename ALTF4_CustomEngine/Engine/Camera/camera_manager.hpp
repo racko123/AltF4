@@ -65,9 +65,6 @@ namespace Engine
 		Matrix3x3 const& GetActiveCameraMatrix() const;
 		int GetActiveCamera() const;
 
-
-
-
 		//===================//
 		// Data Member
 		//===================//
@@ -76,6 +73,7 @@ namespace Engine
 		// List of index that are camera
 		std::vector<int> cameras;
 		EditorCamera editorCamera;
+
 	private:
 		Matrix3x3 activeCameraMatrix_;
 		int activeCamera = -1;

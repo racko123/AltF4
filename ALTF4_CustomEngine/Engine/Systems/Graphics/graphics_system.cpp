@@ -104,27 +104,11 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
-		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
-		
-		Matrix3x3 cameraTransform;
 
-		// Get active camera index
-		int activeCameraIndex = services_.GetCameraManager().activeCamera;
-		if (activeCameraIndex >= 0 && cameraPool.IsObjectActive(activeCameraIndex))
-		{
-			CameraComponent& activeCamera = cameraPool.GetObjectReference(activeCameraIndex);
-			cameraTransform = activeCamera.worldToNDCTransform;
-		}
-		// Use the default camera transform if there is no active camera: For Editor mode
-		else
-		{
-			CreateScalingMatrix(cameraTransform,
-				2.0f / Window::GLFWApplication::windowWidth,
-				2.0f / Window::GLFWApplication::windowHeight);
-		}
-
+		Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
 
 		GRAPHICS_MANAGER.ClearInstanceTransform();
+
 		// For each layer
 		for (std::string const& layerName : GRAPHICS_MANAGER.renderOrder)
 		{
