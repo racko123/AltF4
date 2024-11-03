@@ -2339,52 +2339,52 @@ void Editor::GameEditor::DrawDiagonostic()
 			;
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::TransformComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::PhysicsComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::PhysicsComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CollisionComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::CollisionComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::LogicComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TimerComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::TimerComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::AnimationComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::AnimationComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CameraComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::CameraComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::AudioComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::AudioComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::TextureComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::ColorComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ForcesComponent>(identifier))
@@ -2393,7 +2393,7 @@ void Editor::GameEditor::DrawDiagonostic()
 			}
 
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory / 1024) + " KB";
+			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory) + " Bytes";
 			ImGui::TextUnformatted(displayName.c_str());
 			ImGui::Spacing();
 		}
