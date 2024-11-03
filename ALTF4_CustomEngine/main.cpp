@@ -43,6 +43,7 @@ int main()
 
 		Window::Config configFile = Window::LoadConfig("Assets/config.json");
 		Window::LaunchMode mode = configFile.mode;
+		Window::GLFWApplication::mode = configFile.mode;
 
 		if (configFile.success == true)
 		{

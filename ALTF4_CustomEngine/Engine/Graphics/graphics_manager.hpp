@@ -56,8 +56,14 @@ namespace Engine
 		// Initialise all texture and color model
 		// void InitialiseModel();
 
-		// Helper function to initialise texture model
-		void InitialiseTextureModel(std::string textureName, GLuint textureID);
+		// Helper function to initialise texture model. For UV coordinate, bottom left is {0, 0} while top right is {1, 1}
+		void InitialiseTextureModel
+		(
+			std::string textureName, 
+			GLuint textureID, 
+			Vector2D const& uvBottomLeft = Vector2D{0, 0}, 
+			Vector2D const& uvTopRight = Vector2D{1.0, 1.0}
+		);
 
 		// Helper function to initialise texture model
 		// void InitialiseTextureModel(std::string textureName, GLuint textureUnit, GLuint textureID);
@@ -125,6 +131,7 @@ namespace Engine
 			PresetColor presetcolor = PresetColor::COLOR_RED
 		);
 
+
 		// Calculate the transform for the model_to_display matrix for rendering
 		Matrix3x3 CalculateTransformationMatrix(Vector2D position, Vector2D scale, float rotation, Matrix3x3 worldToNDCTransform);
 
@@ -137,6 +144,10 @@ namespace Engine
 
 		// Clear the varius containers 
 		void Clear();
+
+		// Reset Draw Call Number
+		void ResetDrawCallNumber();
+
 
 		// Model or Mesh 
 		struct Model
@@ -160,6 +171,13 @@ namespace Engine
 		std::vector<std::string> const renderOrder{ "Background", "Middleground", "Foreground", "UserInterface" };
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
+		GLuint drawVelocityNumber;
+		GLuint drawCollisionNumber;
+		GLuint drawTextureNumber;
+		GLuint drawNumber;
+
+		bool debugDrawVelocity;
+		bool debugDrawCollision;
 	};
 }
 

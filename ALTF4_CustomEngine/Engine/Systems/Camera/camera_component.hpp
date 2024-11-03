@@ -72,6 +72,9 @@ namespace Engine
 		float aspectRatio = -1;
 
 		size_t cameraIndex;
+
+		// Bool to check if it is main camera
+		bool mainCamera;
 	};
 }
 

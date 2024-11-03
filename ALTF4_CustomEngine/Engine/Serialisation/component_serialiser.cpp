@@ -153,6 +153,7 @@ namespace Engine
 	{		
 		component.cameraHeight = GetData<int>(jsonFile, "CameraHeight", component.cameraHeight);
 		component.rotationInDegree = GetData<float>(jsonFile, "Rotation", 0);
+		component.mainCamera = GetData<bool>(jsonFile, "MainCamera", false);
 	}
 
 	// Serialises the data in AudioComponent

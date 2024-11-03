@@ -25,6 +25,7 @@ namespace Engine
 
 	InputManager::InputManager()
 	{
+		
 		for (int key = GLFW_KEY_SPACE; key <= GLFW_KEY_LAST; ++key) {
 			keyStateList_[key] = false;
 			prevKeyStateList_[key] = false;

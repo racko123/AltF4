@@ -48,14 +48,28 @@ namespace Engine
 			//iterate through all active objects in the physics pool
 			for (size_t index : physicsPool.GetAllActiveObjectIndexes())
 			{
-				if (transformPool.IsObjectActive(index))	//if the corresponding transform pool is also active,
+				if (transformPool.IsObjectActive(index) ||
+					physicsPool.IsObjectActive(index))	//if the corresponding transform pool is also active,
 				{	
-					ForcesComponent& forcesComponent = forcesPool.GetObjectReference(index); 			//retrieve reference to forcesComponent
-					TransformComponent& transformComponent = transformPool.GetObjectReference(index); 	//retrieve reference to transformComponent
-					PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index); 		//retrieve reference to physicsComponent
+					if (forcesPool.IsObjectActive(index))
+					{
+						ForcesComponent& forcesComponent = forcesPool.GetObjectReference(index); 			//retrieve reference to forcesComponent
+						TransformComponent& transformComponent = transformPool.GetObjectReference(index); 	//retrieve reference to transformComponent
+						PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index); 		//retrieve reference to physicsComponent
 
-					//update physics based on the current state
-					UpdatePhysicsComponent(forcesComponent, physicsComponent, transformComponent); 
+						// use forces
+						//update physics based on the current state
+						UpdatePhysicsComponent(forcesComponent, physicsComponent, transformComponent);
+					}
+					else
+					{
+						TransformComponent& transformComponent = transformPool.GetObjectReference(index); 	//retrieve reference to transformComponent
+						PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index); 		//retrieve reference to physicsComponent
+						
+						// old implementation
+						//update physics based on the current state
+						UpdatePhysicsComponent(physicsComponent, transformComponent);
+					}
 				}
 			}
 		}
@@ -63,26 +77,7 @@ namespace Engine
 
 	void PhysicsSystem::DrawDebug()
 	{
-		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();	//retrieve object pool for transform
-		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();			//retrieve object pool for physics
 
-		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
-
-		CameraComponent& activeCamera = cameraPool.GetObjectReference(services_.GetCameraManager().activeCamera);
-		Matrix3x3 cameraTransform = activeCamera.worldToNDCTransform;
-
-		//iterate through all active objects in the physics pool
-		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
-		{
-			if (transformPool.IsObjectActive(index))
-			{
-				TransformComponent& transformComponent = transformPool.GetObjectReference(index);	//retrieve reference to transformComponent
-				PhysicsComponent& physicsComponent = physicsPool.GetObjectReference(index);			//retrieve reference to physicsComponent
-
-				GRAPHICS_MANAGER.DebugDrawLine(ASSET_MANAGER.GetShader("color"), transformComponent.position, 
-					transformComponent.position + physicsComponent.velocity, cameraTransform);
-			}
-		}
 	}
 
 	//cleans up or finalizes any resources when the physics system is no longer needed
@@ -92,10 +87,18 @@ namespace Engine
 	void PhysicsSystem::UpdatePhysicsComponent(ForcesComponent& forces, PhysicsComponent& physics, TransformComponent& transform)
 	{
 		physics.velocity = forces.summedForces;	//updates the velocity according to the calculated summed forces
-		//ApplyFriction(physics);											//apply friction to slow down the object over time
-		Vector2D distanceTravelled = physics.velocity * FIXED_DELTA_TIME;	//distance travelled = velocity * time
-		Vector2D newPosition = distanceTravelled + transform.position;		//new position = distrance travelled + old position
-		transform.position = newPosition;									//update the position
+		//ApplyFriction(physics); //apply friction to slow down the object over time
+		Vector2D distanceTravelled = physics.velocity * FIXED_DELTA_TIME;		//distance travelled = velocity * time
+		Vector2D newPosition = distanceTravelled + transform.position;			//new position = distrance travelled + old position
+		transform.position = newPosition;										//update the position
+	}
+
+	void PhysicsSystem::UpdatePhysicsComponent(PhysicsComponent& physics, TransformComponent& transform)
+	{
+		ApplyFriction(physics); //apply friction to slow down the object over time
+		Vector2D distanceTravelled = physics.velocity * FIXED_DELTA_TIME;		//distance travelled = velocity * time
+		Vector2D newPosition = distanceTravelled + transform.position;			//new position = distrance travelled + old position
+		transform.position = newPosition;										//update the position
 	}
 
 	//calculate the force for a direction and amount

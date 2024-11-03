@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		core_editor.cpp
@@ -107,23 +107,23 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 	auto* editorInstance = static_cast<GameEditor*>(glfwGetWindowUserPointer(window));
 
 	for (int x = 0; x < count; ++x)
-	{	
+	{
 		std::filesystem::path filePath(paths[x]);
 		Window::Console::Log("Dropped file: " + filePath.string());
 
 		if (filePath.extension() == ".png" ||
 			filePath.extension() == ".jpg")
 		{
-			std::filesystem::path destinationPath = 
-				editorInstance->gameEngine_.GetAssetManager().GetTextureFileDirectory() + 
+			std::filesystem::path destinationPath =
+				editorInstance->gameEngine_.GetAssetManager().GetTextureFileDirectory() +
 				std::filesystem::path(filePath).filename().string();
 
 			std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
 
 			// ensure texture is loaded into graphics
 			std::string textureName{ filePath.stem().string() };
-			editorInstance->gameEngine_.GetAssetManager().LoadTextureFile(destinationPath.string());	
-			editorInstance->gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, 
+			editorInstance->gameEngine_.GetAssetManager().LoadTextureFile(destinationPath.string());
+			editorInstance->gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName,
 				editorInstance->gameEngine_.GetAssetManager().GetTexture(textureName));
 		}
 		else if (filePath.extension() == ".mp3" ||
@@ -137,11 +137,11 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 			// load audio into asset manager
 			editorInstance->gameEngine_.GetAssetManager().LoadAudioFile(editorInstance->gameEngine_.GetAudioManager(),
 				destinationPath.string());
-			
+
 		}
 		else
 		{
-			editorInstance->errorPopUp_.ShowErrorPopUp(ErrorType::InvalidFileFormat, 
+			editorInstance->errorPopUp_.ShowErrorPopUp(ErrorType::InvalidFileFormat,
 				filePath.string() + " does not have a supported file extension.");
 			Window::Console::Log("Invalid or unsupported file extension. Files supported are mp3, wav, png, jpg.");
 		}
@@ -199,7 +199,7 @@ void Editor::GameEditor::DrawAssetView()
 		}
 	}
 	ImGui::EndMenuBar();
-	
+
 	// Split the window into two columns
 	ImGui::Columns(2, nullptr, true);
 
@@ -393,7 +393,7 @@ void Editor::GameEditor::DrawAssetView()
 			}
 		}
 		else if (selectedFilePath.extension() == ".png" ||	// Handle PNG files
-				 selectedFilePath.extension() == ".jpg")	// Handle JPG files
+			selectedFilePath.extension() == ".jpg")	// Handle JPG files
 		{
 			ImGui::Text("Image Preview:");
 
@@ -434,7 +434,7 @@ void Editor::GameEditor::DrawAssetView()
 				static Engine::FMODChannelPtr channelPtr;
 				unsigned int duration = 0;
 				unsigned int currentTime = 0;
-			
+
 				if (ImGui::Button("Play"))
 				{
 					if (channelPtr != nullptr) channelPtr->stop();
@@ -454,7 +454,7 @@ void Editor::GameEditor::DrawAssetView()
 					{
 						channelPtr->setPaused(true);
 					}
-				}	
+				}
 
 				ImGui::SameLine();
 				if (ImGui::Button("Stop"))
@@ -485,7 +485,7 @@ void Editor::GameEditor::DrawAssetView()
 		{
 			ImGui::Text("No preview available for this file type.");
 		}
-		
+
 		if (ImGui::Button("Open File Location"))
 		{
 			std::filesystem::path absolutePath = std::filesystem::absolute(selectedFilePath);
@@ -756,7 +756,7 @@ void Editor::GameEditor::DrawPrefabList()
 				gameEngine_.GetGameObjectManager().RegisterPrefab(defaultName, id);
 				gameEngine_.GetSerialiseManager().SavePrefab(id);
 			}
-		
+
 			ImGui::EndMenu();
 		}
 	}
@@ -839,7 +839,7 @@ void Editor::GameEditor::DrawInspector()
 			}
 
 			if (ImGui::Button("Save Prefab"))
-			{								
+			{
 				// delete the old prefab file if the new name is saved
 				if (prefabData.isPrefabRenamed == true)
 				{
@@ -864,37 +864,37 @@ void Editor::GameEditor::DrawInspector()
 					{
 						if (data.prefabName != prefabData.name) continue;
 					}
-					
+
 					if (data.lockTransform && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TransformComponent>
 							(index, selectedIdentifier_);
 					}
-					
+
 					if (data.lockPhysics && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::PhysicsComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::PhysicsComponent>
 							(index, selectedIdentifier_);
 					}
-					
+
 					if (data.lockTexture && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TextureComponent>
 							(index, selectedIdentifier_);
 					}
-					
+
 					if (data.lockColor && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ColorComponent>
 							(index, selectedIdentifier_);
 					}
-					
+
 					if (data.lockCollision && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CollisionComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::CollisionComponent>
 							(index, selectedIdentifier_);
 					}
-					
+
 					if (data.lockLogic && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LogicComponent>
@@ -998,7 +998,7 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::CollapsingHeader(component.c_str()))
 				{
 					Engine::TransformComponent& transform =
-						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_);	
+						gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_);
 
 					ImGui::BeginDisabled(objectData.lockTransform);
 
@@ -1271,7 +1271,7 @@ void Editor::GameEditor::DrawInspector()
 					// }
 
 					static std::vector<char const*> modelList = { "line", "dot", "circle", "square" };
-				
+
 					for (int x = 0; x < modelList.size(); ++x)
 					{
 						if (modelList[x] == color.modelRef_)
@@ -1418,13 +1418,13 @@ void Editor::GameEditor::DrawInspector()
 					// Set current camera
 					if (ImGui::Button("Set as Active Camera"))
 					{
-						gameEngine_.GetCameraManager().activeCamera = static_cast<int>(selectedIdentifier_);
+						gameEngine_.GetCameraManager().SetActiveCamera(static_cast<int>(selectedIdentifier_));
 					}
 
 					// Use default camera
 					if (ImGui::Button("Use Default Camera"))
 					{
-						gameEngine_.GetCameraManager().activeCamera = -1;
+						gameEngine_.GetCameraManager().SetDefaultCamera();
 					}
 
 					// Remove Component
@@ -1534,7 +1534,7 @@ void Editor::GameEditor::DrawInspector()
 void Editor::GameEditor::DrawSceneView()
 {
 	// Start of GUI
-	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_MenuBar | 
+	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_MenuBar |
 		ImGuiWindowFlags_AlwaysHorizontalScrollbar |
 		ImGuiWindowFlags_AlwaysVerticalScrollbar);
 
@@ -1605,7 +1605,7 @@ void Editor::GameEditor::DrawSceneView()
 	// Get camera offsets if any
 	ImVec2 cameraOffset{}; // 0, 0 by default
 	float cameraScale{1.0f}; // using float since scale is linear based on aspect ratio
-	int activeCamera = gameEngine_.GetCameraManager().activeCamera;
+	int activeCamera = gameEngine_.GetCameraManager().GetActiveCamera();
 	if (activeCamera >= 0 &&
 		gameEngine_.GetComponentManager().GetComponentPool<Engine::CameraComponent>().IsObjectActive(activeCamera) &&
 		gameEngine_.GetComponentManager().GetComponentPool<Engine::TransformComponent>().IsObjectActive(activeCamera))
@@ -1646,10 +1646,10 @@ void Editor::GameEditor::DrawSceneView()
 	{
 		// Using draw list to draw gizmo
 		ImDrawList* drawList = ImGui::GetWindowDrawList();
-		
+
 		// Calculate position of object in the scene view
 		// Game Coords -> Normalised Coords -> Scene View Coords
-		Engine::TransformComponent& transformComponent = 
+		Engine::TransformComponent& transformComponent =
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(selectedIdentifier_);
 
 		ImVec2 normalisedPosition = ImVec2(
@@ -1817,11 +1817,11 @@ void Editor::GameEditor::DrawGameView()
 		// Debug Controls
 		if (ImGui::BeginMenu("Debug"))
 		{
-			if (ImGui::MenuItem("Draw Transform"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Transform);
-				Window::Console::Log("Debug Mode: Transform");
-			}
+			//if (ImGui::MenuItem("Draw Transform"))
+			//{
+			//	gameEngine_.SetDebugMode(Engine::DebugMode::Transform);
+			//	Window::Console::Log("Debug Mode: Transform");
+			//}
 
 			if (ImGui::MenuItem("Draw Collision"))
 			{
@@ -1835,11 +1835,11 @@ void Editor::GameEditor::DrawGameView()
 				Window::Console::Log("Debug Mode: Physics");
 			}
 
-			if (ImGui::MenuItem("Draw Logic"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Logic);
-				Window::Console::Log("Debug Mode: Logic");
-			}
+			//if (ImGui::MenuItem("Draw Logic"))
+			//{
+			//	gameEngine_.SetDebugMode(Engine::DebugMode::Logic);
+			//	Window::Console::Log("Debug Mode: Logic");
+			//}
 
 			if (ImGui::MenuItem("Enable All"))
 			{
@@ -1961,19 +1961,27 @@ void Editor::GameEditor::DrawDiagonostic()
 	{
 
 		ImGui::Text("Editor FPS: %.1f", framerate);
+		ImGui::Spacing();
+
 		ImGui::Text("Editor Frame Time: %.3f ms", frametime);
+		ImGui::Spacing();
 
 		if (Window::GLFWApplication::fps != .0f)
 		{
 			ImGui::Text("Simulation FPS: %.1f", Window::GLFWApplication::fps);
+			ImGui::Spacing();
+
 			ImGui::Text("Simulation Frame Time: %.3f ms", 1000.0f / Window::GLFWApplication::fps);
+			ImGui::Spacing();
 		}
 		else
 		{
 			ImGui::Text("Simulation FPS: Not Started");
-			ImGui::Text("Simulation Frame Time: Not Started");
-		}
+			ImGui::Spacing();
 
+			ImGui::Text("Simulation Frame Time: Not Started");
+			ImGui::Spacing();
+		}
 
 		ImGui::EndTabItem();
 	}
@@ -1982,19 +1990,86 @@ void Editor::GameEditor::DrawDiagonostic()
 	{
 		ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
 		ImGui::Spacing();
-
 		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation() / 1024;
-		ImGui::Text("Memory Usage for Components: %zu KB", totalMemory);
+		ImGui::Text("Memory Allocated for Components: %zu KB", totalMemory);
 		ImGui::Spacing();
 
 		for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 		{
+			size_t memory{};
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::PhysicsComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CollisionComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TimerComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::AnimationComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::CameraComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::AudioComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(identifier))
+			{
+				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+			}
+
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): 0KB";
+			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory / 1024) + " KB";
 			ImGui::TextUnformatted(displayName.c_str());
-			ImGui::ProgressBar(static_cast<float>(0 / totalMemory));
 			ImGui::Spacing();
 		}
+
+		ImGui::EndTabItem();
+	}
+
+	if (ImGui::BeginTabItem("Debug Calls"))
+	{
+		ImGui::Text("Total Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawNumber);
+		ImGui::Spacing();
+
+		ImGui::Text("Collision Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCollisionNumber);
+		ImGui::Spacing();
+
+		ImGui::Text("Physics Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawVelocityNumber);
+		ImGui::Spacing();
+
+		ImGui::Text("Texture Debug Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawTextureNumber);
+		ImGui::Spacing();
 
 		ImGui::EndTabItem();
 	}
