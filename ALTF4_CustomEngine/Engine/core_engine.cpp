@@ -33,6 +33,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	componentManager_(maxObjects),	
 	graphicsManager_(),
 	cameraManager_(),
+	animationManager_(),
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
@@ -53,7 +54,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		assetManager_,
 		graphicsManager_,
 		audioManager_,
-		cameraManager_
+		cameraManager_,
+		animationManager_
 	),
 	systemManager_(services_)
 {

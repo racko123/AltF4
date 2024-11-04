@@ -209,6 +209,7 @@ namespace Engine
 			ComponentManager componentManager_;
 			AudioManager audioManager_;
 			CameraManager cameraManager_;
+			AnimationManager animationManager_;
 			// Requires Depedencies
 			GameObjectManager gameObjectManager_;		
 			SerialiseManager serialiseManager_;
