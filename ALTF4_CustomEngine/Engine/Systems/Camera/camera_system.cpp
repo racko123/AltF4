@@ -73,10 +73,6 @@ namespace Engine
 					TransformComponent& transform = transformPool.GetObjectReference(index);
 					CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
 					UpdateCamera(camera, transform);
-					//if (camera.mainCamera)
-					//{
-					//	CAMERA_MANAGER.SetActiveCamera(static_cast<int>(index), camera.worldToNDCTransform);
-					//}
 				}
 				break;
 			}

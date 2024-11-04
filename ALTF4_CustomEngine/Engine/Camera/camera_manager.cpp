@@ -51,7 +51,9 @@ namespace Engine
 		static GLfloat lastAspectRatio = 0.0f;
 		if (editorCamera.aspectRatio != lastAspectRatio)
 		{
+			lastAspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
 			editorCamera.aspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
+			editorCamera.height = Window::GLFWApplication::windowHeight;
 		}
 
 		// Offset from left origin at (0, 0) 
@@ -91,10 +93,6 @@ namespace Engine
 		activeCameraMatrix_ = matrix;
 	}
 
-	//void CameraManager::SetActiveCamera(int id)
-	//{
-	//	activeCamera = id;
-	//}
 	
 	void CameraManager::SetActiveCameraTransform(Matrix3x3 matrix)
 	{
