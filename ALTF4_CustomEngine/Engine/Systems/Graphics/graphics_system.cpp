@@ -53,18 +53,16 @@ namespace Engine
 
 	void Engine::GraphicsSystem::UpdateRenderLayer()
 	{
-		//auto& activeObjects = GAME_OBJECT_MANAGER.GetAllActiveGameObjects();
+
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
 		// Clear the previous frame's layer data
-		// Reserve memory for each layer to avoid frequent reallocations
-		//size_t totalActiveObjects = activeObjects.size();
 		for (auto& layer : GRAPHICS_MANAGER.renderLayer)
 		{
 			layer.second.clear(); // Clear the vector for each layer
-			//layer.second.reserve(totalActiveObjects); // Reserve enough space based on estimated active objects
 		}
 
 		for (int x{}; x < GRAPHICS_MANAGER.renderOrder.size(); ++x)
@@ -81,6 +79,11 @@ namespace Engine
 				{
 					TextureComponent& textureComponent = texturePool.GetObjectReference(index);
 					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
+				}
+				else if (animationPool.IsObjectActive(index))
+				{
+					AnimationComponent& animationComponent = animationPool.GetObjectReference(index);
+					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(animationComponent.GetCurrentTextureName(), index));
 				}
 				else if (colorPool.IsObjectActive(index))
 				{
