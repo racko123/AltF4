@@ -7,6 +7,8 @@
 \brief      This file contains the declaration of the GameObjectManager class which manages
 			the lifecycle and components of game objects in the engine.
 \log        11/09/24 - Created file
+			26/10/24 - Extended support for prefab objects
+			02/11/24 - Added layering system
 */
 //========================================================================================//
 

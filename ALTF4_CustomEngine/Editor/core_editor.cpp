@@ -3,7 +3,8 @@
 //========================================================================================*/
 /*!
 \file		core_editor.cpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)
+\author		Kok Rui Huang (ruihuang.kok@digipen.edu)					|95%
+\co-author  Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)		|5%
 \brief		This file contains defintions of core editor for the custom engine.
 \log		11/10/24 - Create file
 */
