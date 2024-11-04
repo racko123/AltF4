@@ -96,10 +96,7 @@
                 ],
                 "Tag": 0
             },
-            "TextureComponent": {
-                "ModelReference": "slime_idle1",
-                "ShaderReference": "texture"
-            },
+
             "AnimationComponent": {
                 "Animations": {
                     "idle": {
