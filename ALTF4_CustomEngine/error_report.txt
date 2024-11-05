@@ -1968,3 +1968,36 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Precompiled\Patterns\po
 Function: ObjectPool<class Engine::CameraComponent>::GetObjectReference
 Line: 207
 ====================================
+====================================
+Error Report: 2024-11-05 00:06:08
+
+[2024-11-05 00:05:53] Console Initialised
+[2024-11-05 00:05:53] Using window settings from Assets/config.json
+[2024-11-05 00:05:53] Loaded Lua Script: BGMScript
+[2024-11-05 00:05:53] Loaded Lua Script: EnemyScript
+[2024-11-05 00:05:53] Loaded Lua Script: LuaTest
+[2024-11-05 00:05:53] Loaded Lua Script: PlayerScript
+[2024-11-05 00:05:53] Loaded Texture File: Background
+[2024-11-05 00:05:53] Loaded Texture File: Player
+[2024-11-05 00:05:53] Loaded Texture File: Slime
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle1
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle2
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle3
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle4
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle5
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle6
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle7
+[2024-11-05 00:05:53] Loaded Texture File: slime_idle8
+[2024-11-05 00:05:53] Loaded Texture File: slime_spritesheet
+[2024-11-05 00:05:53] Loaded Texture File: Wraith
+[2024-11-05 00:05:53] Loaded Music File: BGM1_WIP
+[2024-11-05 00:05:54] Loaded Music File: Megalovania
+[2024-11-05 00:05:54] Loaded Sound File: Footsteps
+[2024-11-05 00:05:54] Loaded Sound File: Roblox_Oof
+[2024-11-05 00:05:54] Loaded Sound File: Unlock
+
+Error Message: Texture not found: walk_1
+Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetTexture
+Line: 237
+====================================

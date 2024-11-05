@@ -18,6 +18,10 @@
 // Reference to GLFW Application
 #include "../../Window/Application/glfw_application.hpp"
 
+// Reference to Graphics Manager
+#include "../Graphics/graphics_manager.hpp"
+
+
 //===================//
 //  DECLARATION
 //===================//
@@ -26,7 +30,7 @@ namespace Engine
 	class AnimationManager
 	{
 	public:
-		AnimationManager() {}
+		AnimationManager(GraphicsManager& graphicsManager_) : graphicsManager(graphicsManager_) {}
 
 		void AddAnimationFromSprite
 		(
@@ -34,15 +38,12 @@ namespace Engine
 			GLuint textureID,
 			int row, 
 			int column, 
-			std::vector<int>& indices,
-			void (*initTextureModel)
-			(
-				std::string textureName,
-				GLuint textureID,
-				Vector2D const& uvBottomLeft,
-				Vector2D const& uvTopRight
-			)
+			std::vector<int>& indices
 		);
+
+
+		std::unordered_map<std::string, std::vector<std::string>> animations;
+		GraphicsManager& graphicsManager;
 	};
 
 }

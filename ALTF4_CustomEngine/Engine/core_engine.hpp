@@ -209,12 +209,14 @@ namespace Engine
 			ComponentManager componentManager_;
 			AudioManager audioManager_;
 			CameraManager cameraManager_;
-			AnimationManager animationManager_;
+			GraphicsManager graphicsManager_;
+			
 			// Requires Depedencies
 			GameObjectManager gameObjectManager_;		
 			SerialiseManager serialiseManager_;
 			SceneManager sceneManager_;			
-			GraphicsManager graphicsManager_;	
+			AnimationManager animationManager_;
+
 			// System Services consolidate ALL managers
 			// Dont define any managers after services
 			SystemServices services_;

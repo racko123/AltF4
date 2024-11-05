@@ -71,6 +71,7 @@
 #define GRAPHICS_MANAGER            services_.GetGraphicsManager()
 #define AUDIO_MANAGER               services_.GetAudioManager()
 #define CAMERA_MANAGER              services_.GetCameraManager()
+#define ANIMATION_MANAGER           services_.GetAnimationManager()
 
 #define DELTA_TIME                  services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)

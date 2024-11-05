@@ -27,16 +27,11 @@ namespace Engine
 		GLuint textureID,
 		int row,
 		int column,
-		std::vector<int>& indices,
-        void (*initTextureModel)
-            (
-                std::string textureName,
-                GLuint textureID,
-                Vector2D const& uvBottomLeft,
-                Vector2D const& uvTopRight
-            )
+		std::vector<int>& indices
 	)
 	{
+        std::vector<std::string> anims;
+        int count = 1;
         for (int index : indices) 
         {
             int x = index % row; // Determine x coordinate
@@ -48,15 +43,11 @@ namespace Engine
             // Calculate UV coordinates for the current frame
             Vector2D uvBottomLeft(x * frameWidth, y * frameHeight);
             Vector2D uvTopRight((x + 1) * frameWidth, (y + 1) * frameHeight);
-
-            initTextureModel
-            (
-                animationName + "_" + std::to_string(index), 
-                textureID, 
-                uvBottomLeft, 
-                uvTopRight
-            );
+            std::string animationFrameName = animationName + "_" + std::to_string(count++);
+            anims.push_back(animationFrameName);
+            graphicsManager.InitialiseTextureModel(animationFrameName, textureID, uvBottomLeft, uvTopRight);
         }
+        animations[animationName] = anims;
 
 	}
 }
