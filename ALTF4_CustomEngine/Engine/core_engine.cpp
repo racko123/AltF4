@@ -105,6 +105,7 @@ void Engine::GameEngine::Initialise()
 
 	// Register Systems
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
+	systemManager_.RegisterSystem<Engine::ForcesSystem>("ForcesSystem");
 	systemManager_.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
 	systemManager_.RegisterSystem<Engine::CollisionSystem>("CollisionSystem");
 	systemManager_.RegisterSystem<Engine::LogicSystem>("LogicSystem");
@@ -112,7 +113,6 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::AnimationSystem>("AnimationSystem");
 	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");
 	systemManager_.RegisterSystem<Engine::AudioSystem>("AudioSystem");
-	systemManager_.RegisterSystem<Engine::ForcesSystem>("ForcesSystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
