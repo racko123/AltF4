@@ -11,8 +11,8 @@
 //========================================================================================//
 
 // Header Guard
-#ifndef __AUDIO_MANAGER__
-#define __AUDIO_MANAGER__
+#ifndef __FONT_MANAGER__
+#define __FONT_MANAGER__
 
 //===================//
 //  HEADERS
@@ -33,14 +33,18 @@ namespace Engine
 	class FontManager
 	{
 	public:
-		void LoadFonts(const std::string& fontName, unsigned int fontSize);
+		FontManager();
 
-		FontLoader* getFont(const std::string& fontName) const;
+		void LoadFonts(const std::string& fontName, unsigned int fontSize = 48);
 
-		std::unordered_map<std::string, std::unique_ptr<FontLoader>> fonts;
+		static inline GLuint textVAO, textVBO;
 
+		static FontLoader* getFont(const std::string& fontName);
+	private:
+
+		static inline std::unordered_map<std::string, std::unique_ptr<FontLoader>> fonts;
 	};
 
 } //end of namespace Engine
 
-#endif	// __AUDIO_MANAGER__
+#endif	// __FONT_MANAGER__

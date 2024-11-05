@@ -32,7 +32,7 @@ namespace Engine
 		//	renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
 		//}
 
-		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
+		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
 	}
 
 
@@ -575,6 +575,92 @@ namespace Engine
 		++drawCallCount;
 	}
 
+	void Engine::GraphicsManager::DrawText(std::string fontName, std::string text, Vector2D position, float scale, Color4D const& color, Shader& componentShader)
+	{
+		if (currentShader != componentShader.GetProgramHandle())
+		{
+			componentShader.UseShaderProgram();
+			currentShader = componentShader.GetProgramHandle();
+		}
+
+		static GLint textUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "textColor");
+
+		if (textUniformLocation >= 0)
+		{
+			glUniform4fv
+			(
+				textUniformLocation,
+				1,
+				glm::value_ptr((glm::vec4)color)
+			);
+		}
+		else
+		{
+			Window::Console::Log("Uniform variable doesn't exist!!!");
+			std::exit(EXIT_FAILURE);
+		}
+
+		// if font doesnt exist
+		if (!FontManager::getFont(fontName))
+		{
+			return;
+		}
+
+		// to find center of text
+		float textWidth{0.f};
+		float textHeight{0.f};
+
+		for (char c : text)
+		{
+			Character ch = FontLoader::characters.at(c);
+			textWidth += (ch.advance >> 6) * scale;
+			textHeight = std::max(textHeight, static_cast<float>(ch.size.y) * scale);
+		}
+
+		float centerX = position.x + textWidth / 2.0f;
+		float centerY = Window::GLFWApplication::windowHeight - (position.y + textHeight / 2.0f);
+
+		glActiveTexture(GL_TEXTURE0);
+		glBindVertexArray(FontManager::textVAO);
+
+		for (char c : text) {
+			Character ch = FontLoader::characters.at(c);
+
+			// Calculate character positions
+			float xpos = (ch.bearing.x * scale) + centerX - (textWidth / 2.0f);
+			float ypos = (ch.bearing.y * scale) + centerY - (textHeight / 2.0f);
+
+			float w = ch.size.x * scale;
+			float h = ch.size.y * scale;
+
+			// Update VBO for each character
+			float vertices[6][4] = {
+				{ xpos,     ypos + h,   0.0f, 0.0f },
+				{ xpos,     ypos,       0.0f, 1.0f },
+				{ xpos + w, ypos,       1.0f, 1.0f },
+
+				{ xpos,     ypos + h,   0.0f, 0.0f },
+				{ xpos + w, ypos,       1.0f, 1.0f },
+				{ xpos + w, ypos + h,   1.0f, 0.0f }
+			};
+
+			// Render glyph texture over quad
+			glBindTexture(GL_TEXTURE_2D, ch.textureID);
+
+			// Update content of VBO memory
+			glBindBuffer(GL_ARRAY_BUFFER, FontManager::textVBO);
+			glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices); // Update VBO
+
+			// Render quad
+			glDrawArrays(GL_TRIANGLES, 0, 6);
+
+			// Advance cursor for the next glyph
+			position.x += (ch.advance >> 6) * scale; // Bitshift by 6 to convert from 1/64 pixels to pixels
+		}
+
+		++drawCallTextCount;
+		++drawCallCount;
+	}
 
 	void Engine::GraphicsManager::DebugDrawLine
 	(Shader& componentShader, Vector2D startPos, Vector2D endPos, Matrix3x3 worldToNDCTransform, float lineWidth, PresetColor presetcolor)

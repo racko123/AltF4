@@ -16,6 +16,9 @@
 
 #include "core_engine.hpp"
 
+// TESTING FONT LOADING
+#include "Font/font_manager.hpp"
+
 //===================//
 //	DEFINITIONS
 //===================//
@@ -33,6 +36,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	componentManager_(maxObjects),	
 	graphicsManager_(),
 	cameraManager_(),
+	fontManager_(),
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
@@ -53,7 +57,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		assetManager_,
 		graphicsManager_,
 		audioManager_,
-		cameraManager_
+		cameraManager_,
+		fontManager_
 	),
 	systemManager_(services_)
 {
@@ -103,6 +108,10 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
+
+	// temp
+	fontManager_.LoadFonts("Handwriting1");
+	fontManager_.LoadFonts("Handwriting2");
 }
 
 void Engine::GameEngine::Update()
