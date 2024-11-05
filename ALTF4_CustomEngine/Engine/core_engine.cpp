@@ -81,19 +81,19 @@ void Engine::GameEngine::Initialise()
 	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
 
-	// ANIMAATION LOAD DEBUG TEST CODE : TO BE DELETED 
-	GLuint id = assetManager_.GetTexture("slime_spritesheet");
-	std::vector<int> indice{ 0, 1 };
-	animationManager_.AddAnimationFromSprite("walk", id, 12, 2, indice);
-	auto it = graphicsManager_.models_.find("walk_1");
-	if (it == graphicsManager_.models_.end())
-	{
-		std::cout << "fail";
-	}
-	else
-	{
-		std::cout << "Yes" << std::endl;
-	}
+	//// ANIMAATION LOAD DEBUG TEST CODE : TO BE DELETED 
+	//GLuint id = assetManager_.GetTexture("slime_spritesheet");
+	//std::vector<int> indice{ 0, 1 };
+	//animationManager_.AddAnimationFromSprite("walk", id, 12, 2, indice);
+	//auto it = graphicsManager_.models_.find("walk_1");
+	//if (it == graphicsManager_.models_.end())
+	//{
+	//	std::cout << "fail";
+	//}
+	//else
+	//{
+	//	std::cout << "Yes" << std::endl;
+	//}
 
 
 	// Setup graphics
