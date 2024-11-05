@@ -29,6 +29,7 @@ namespace Engine
 	{
 		// Register the camera component
 		COMPONENT_MANAGER.RegisterComponent<CameraComponent>("CameraComponent");
+		CAMERA_MANAGER.isCameraSet = false;
 	}
 
 
@@ -36,9 +37,7 @@ namespace Engine
 	void CameraSystem::Update()
 	{
 		ProcessEditorInput();
-
-		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
-		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+		SetMainCamera();
 
 		// Get current game state
 		GameState gameState = services_.GetSceneManager().GetCurrentGameState();
@@ -60,12 +59,22 @@ namespace Engine
 			}
 			case GameState::Playing:
 			{
+				
+				auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+				auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 				// Ensures the cameras in camera manager is always valid
 				// Polling method
 				CAMERA_MANAGER.cameras.clear();
 				CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
 
+
+				if (cameraPool.GetAllActiveObjectIndexes().empty())
+				{
+					CAMERA_MANAGER.SetDefaultCameraTransform();
+					break;
+				}
 				// For each camera attached to an object
+				size_t mainCameraIndex = GAME_OBJECT_MANAGER.FindGameObjectByName(CAMERA_MANAGER.mainCameraObject);
 				for (size_t index : cameraPool.GetAllActiveObjectIndexes())
 				{
 					if (transformPool.IsObjectActive(index) == false) continue;
@@ -73,6 +82,11 @@ namespace Engine
 					TransformComponent& transform = transformPool.GetObjectReference(index);
 					CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
 					UpdateCamera(camera, transform);
+					if (index == mainCameraIndex)
+					{
+						CAMERA_MANAGER.SetActiveCamera(static_cast<int>(index), camera.worldToNDCTransform);
+					}
+
 				}
 				break;
 			}
@@ -139,7 +153,7 @@ namespace Engine
 
 		// Return if the game is playing
 		if (SCENE_MANAGER.GetCurrentGameState() == GameState::Playing) return;
-		
+
 		// Process Input: Needed as ProcessInput is not called in editor mode
 		INPUT_MANAGER.ProcessInput(Window::GLFWApplication::ptrWindow);
 
@@ -185,5 +199,26 @@ namespace Engine
 		{
 			CAMERA_MANAGER.editorCamera.position.y += CAMERA_MANAGER.editorCamera.cameraMoveSpeed;
 		}
+	}
+
+
+	void CameraSystem::SetMainCamera()
+	{
+		if (CAMERA_MANAGER.isCameraSet) return;
+
+		if (CAMERA_MANAGER.mainCameraObject.empty())
+		{
+			CAMERA_MANAGER.SetDefaultCamera();
+		}
+		else
+		{
+			size_t mainCameraIndex = GAME_OBJECT_MANAGER.FindGameObjectByName(CAMERA_MANAGER.mainCameraObject);
+			auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+			if (cameraPool.IsObjectActive(mainCameraIndex))
+			{
+				CAMERA_MANAGER.SetActiveCamera(static_cast<int>(mainCameraIndex));
+			}
+		}
+		CAMERA_MANAGER.isCameraSet = true;
 	}
 }

@@ -21,8 +21,8 @@
 //===================//
 namespace Engine
 {
-	SerialiseManager::SerialiseManager(GameObjectManager& gameObjectManager)
-		: manager(gameObjectManager)
+	SerialiseManager::SerialiseManager(GameObjectManager& gameObjectManager_, CameraManager& cameraManager_)
+		: manager(gameObjectManager_), cameraManager(cameraManager_)
 	{
 
 	}
@@ -442,6 +442,11 @@ namespace Engine
 					}
 				}
 			}
+		}
+
+		if (jsonArray.contains("MainCamera"))
+		{
+			cameraManager.mainCameraObject = jsonArray["MainCamera"];
 		}
 	}
 

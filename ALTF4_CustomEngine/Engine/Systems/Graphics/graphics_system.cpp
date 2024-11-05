@@ -112,7 +112,24 @@ namespace Engine
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
-		Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+		Matrix3x3 cameraTransform;
+		GameState gameState = services_.GetSceneManager().GetCurrentGameState();
+		switch (gameState)
+			{
+			case GameState::Stopped:
+			{
+				cameraTransform = CAMERA_MANAGER.editorCamera.worldToNDCTransform;
+				break;
+			}
+			case GameState::Paused:
+			{
+				// Same as GameState::Playing
+			}
+			case GameState::Playing:
+			{
+				cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+			}
+		}
 
 		GRAPHICS_MANAGER.ClearInstanceTransform();
 

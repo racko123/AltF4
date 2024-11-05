@@ -87,10 +87,58 @@ namespace Engine
 	}
 
 
+	void CameraManager::SetDefaultCameraTransform()
+	{
+		// Get the base height and base width when the application first started
+		static GLfloat baseHeight = static_cast<GLfloat>(Window::GLFWApplication::windowHeight);
+		static GLfloat baseWidth = static_cast<GLfloat>(Window::GLFWApplication::windowWidth);
+
+		// Offset from left origin at (0, 0) 
+		GLfloat centerXOffset = Window::GLFWApplication::windowWidth / 2.0f;
+		GLfloat centerYOffset = Window::GLFWApplication::windowHeight / 2.0f;
+
+		Matrix3x3 viewTransform;
+
+		// Translate the camera 
+		CreateTranslationMatrix
+		(
+			viewTransform, 
+			centerXOffset, 
+			centerYOffset
+		);
+
+		// Calculate the width  and height
+		GLfloat width = static_cast<GLfloat>(Window::GLFWApplication::windowWidth);
+		GLfloat height = static_cast<GLfloat>(Window::GLFWApplication::windowHeight);
+
+		// Calculate the width scale multipler and height scale multipler when window size has changed
+		GLfloat widthMultipler = width / baseWidth;
+		GLfloat heightMultipler = height / baseHeight;
+
+		// Calculate the camera to NDC transform using the width and height 
+		Matrix3x3 cameraToNDCTransform;
+		CreateScalingMatrix
+		(
+			cameraToNDCTransform,
+			widthMultipler * 2 / baseWidth,
+			heightMultipler * 2 / baseHeight
+		);
+
+		// Calculate the camera world to NDC transform
+		Matrix3x3 worldToNDCTransform = cameraToNDCTransform * viewTransform;
+		SetActiveCameraTransform(worldToNDCTransform);
+	}
+
+
 	void CameraManager::SetActiveCamera(int id, Matrix3x3 matrix)
 	{
 		activeCamera = id;
 		activeCameraMatrix_ = matrix;
+	}
+
+	void CameraManager::SetActiveCamera(int id)
+	{
+		activeCamera = id;
 	}
 
 	

@@ -55,10 +55,12 @@ namespace Engine
 
 		void CalculateEditorCameraWorldToNDCTransform();
 
+		void SetDefaultCameraTransform();
+
 		// SHOULD ONLY BE SET THROUGH THE EDITOR, AND NOT OVERRIDDEN
 		void SetActiveCamera(int id, Matrix3x3 matrix);
 
-		//void SetActiveCamera(int id);
+		void SetActiveCamera(int id);
 
 		// SHOULD BE UPDATED TO ENSURE THE MATRIX IS UP TO DATE BY THE SYSTEMS
 		void SetActiveCameraTransform(Matrix3x3 matrix);
@@ -79,6 +81,8 @@ namespace Engine
 		// USE CAMERA_SYSTEM GET O
 		std::vector<int> cameras;
 		EditorCamera editorCamera;
+		std::string mainCameraObject;
+		bool isCameraSet;
 
 	private:
 		Matrix3x3 activeCameraMatrix_;

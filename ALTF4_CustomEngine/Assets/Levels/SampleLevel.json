@@ -169,5 +169,6 @@
                 "Tag": 0
             }
         }
-    ]
+    ],
+    "MainCamera" : "Player"
 }
