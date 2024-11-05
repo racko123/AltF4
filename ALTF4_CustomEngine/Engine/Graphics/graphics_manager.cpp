@@ -575,7 +575,7 @@ namespace Engine
 		++drawCallCount;
 	}
 
-	void Engine::GraphicsManager::DrawText(std::string fontName, std::string text, Vector2D position, float scale, Color4D const& color, Shader& componentShader)
+	void Engine::GraphicsManager::DrawText(std::string fontName, std::string text, Vector2D position, Vector2D scale, Color4D const& color, Shader& componentShader)
 	{
 		if (currentShader != componentShader.GetProgramHandle())
 		{
@@ -613,8 +613,8 @@ namespace Engine
 		for (char c : text)
 		{
 			Character ch = FontLoader::characters.at(c);
-			textWidth += (ch.advance >> 6) * scale;
-			textHeight = std::max(textHeight, static_cast<float>(ch.size.y) * scale);
+			textWidth += (ch.advance >> 6) * scale.x;
+			textHeight = std::max(textHeight, static_cast<float>(ch.size.y) * scale.y);
 		}
 
 		float centerX = position.x + textWidth / 2.0f;
@@ -627,11 +627,11 @@ namespace Engine
 			Character ch = FontLoader::characters.at(c);
 
 			// Calculate character positions
-			float xpos = (ch.bearing.x * scale) + centerX - (textWidth / 2.0f);
-			float ypos = (ch.bearing.y * scale) + centerY - (textHeight / 2.0f);
+			float xpos = (ch.bearing.x * scale.x) + centerX - (textWidth / 2.0f);
+			float ypos = (ch.bearing.y * scale.y) + centerY - (textHeight / 2.0f);
 
-			float w = ch.size.x * scale;
-			float h = ch.size.y * scale;
+			float w = ch.size.x * scale.x;
+			float h = ch.size.y * scale.y;
 
 			// Update VBO for each character
 			float vertices[6][4] = {
@@ -655,7 +655,7 @@ namespace Engine
 			glDrawArrays(GL_TRIANGLES, 0, 6);
 
 			// Advance cursor for the next glyph
-			position.x += (ch.advance >> 6) * scale; // Bitshift by 6 to convert from 1/64 pixels to pixels
+			position.x += (ch.advance >> 6) * scale.x; // Bitshift by 6 to convert from 1/64 pixels to pixels
 		}
 
 		++drawCallTextCount;
