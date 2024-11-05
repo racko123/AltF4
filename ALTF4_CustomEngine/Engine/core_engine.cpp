@@ -16,9 +16,6 @@
 
 #include "core_engine.hpp"
 
-// TESTING FONT LOADING
-#include "Font/font_manager.hpp"
-
 //===================//
 //	DEFINITIONS
 //===================//
@@ -109,7 +106,7 @@ void Engine::GameEngine::Initialise()
 	// Print the Name for All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
 
-	// temp
+	// TEMPORARY, TESTING FONT LOADING
 	fontManager_.LoadFonts("Handwriting1");
 	fontManager_.LoadFonts("Handwriting2");
 }
