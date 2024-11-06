@@ -95,8 +95,8 @@ namespace Engine
 		static GLfloat baseWidth = static_cast<GLfloat>(Window::GLFWApplication::windowWidth);
 
 		// Offset from left origin at (0, 0) 
-		GLfloat centerXOffset = Window::GLFWApplication::windowWidth / 2.0f;
-		GLfloat centerYOffset = Window::GLFWApplication::windowHeight / 2.0f;
+		GLfloat centerXOffset = 0.0f;//Window::GLFWApplication::windowWidth / 2.0f;
+		GLfloat centerYOffset = 0.0f;//Window::GLFWApplication::windowHeight / 2.0f;
 
 		Matrix3x3 viewTransform;
 
@@ -127,6 +127,7 @@ namespace Engine
 
 		// Calculate the camera world to NDC transform
 		Matrix3x3 worldToNDCTransform = cameraToNDCTransform * viewTransform;
+		UpdateCameraTransform(worldToNDCTransform);
 	}
 
 
@@ -139,6 +140,7 @@ namespace Engine
 	void CameraManager::SetActiveCamera(size_t id)
 	{
 		mainCameraIndex = id;
+		Window::Console::Log("Using Active Camera: " + std::to_string(id));
 	}
 
 	
@@ -151,6 +153,7 @@ namespace Engine
 	void CameraManager::SetDefaultCamera()
 	{
 		mainCameraIndex = SIZE_MAX;
+		Window::Console::Log("Using Default Camera");
 	}
 
 	Matrix3x3 const& CameraManager::GetEditorCameraMatrix()
@@ -161,11 +164,6 @@ namespace Engine
 	// helpers to ensure the matrix is valid
 	Matrix3x3 const& CameraManager::GetActiveCameraMatrix() const
 	{
-		if (mainCameraIndex == SIZE_MAX)
-		{
-			return editorCamera.worldToNDCTransform;
-		}
-
 		return activeCameraMatrix_;
 	}
 

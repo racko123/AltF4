@@ -1538,13 +1538,20 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::DragFloat("##CameraRotation", &camera.rotationInDegree, 0.1f);
 
 					// Set current camera
-					if (ImGui::Button("[TBD] Set as Active Camera"))
+					if (gameEngine_.GetCameraManager().GetActiveCamera() == selectedIdentifier_)
 					{
-						// gameEngine_.GetCameraManager().SetActiveCamera(static_cast<int>(selectedIdentifier_));
+						ImGui::Text("Currently Set as Active Camera");
+					}
+					else
+					{
+						if (ImGui::Button("Set as Active Camera"))
+						{
+							gameEngine_.GetCameraManager().SetActiveCamera(selectedIdentifier_);
+						}
 					}
 
 					// Use default camera
-					if (ImGui::Button("[TBD] Use Default Camera"))
+					if (ImGui::Button("Use Default Camera"))
 					{
 						gameEngine_.GetCameraManager().SetDefaultCamera();
 					}

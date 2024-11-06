@@ -1,5 +1,5 @@
 {
-    "MainCamera": 18446744073709551615,
+    "MainCamera": -1,
     "Layers": {
         "Background": {
             "ID": [
@@ -51,6 +51,10 @@
             "TextureComponent": {
                 "ModelReference": "Background",
                 "ShaderReference": "texture"
+            },
+            "CameraComponent": {
+                "CameraHeight": 500,
+                "Rotation": 0.0
             }
         },
         {

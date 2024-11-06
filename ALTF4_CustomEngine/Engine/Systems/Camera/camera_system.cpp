@@ -29,69 +29,83 @@ namespace Engine
 	{
 		// Register the camera component
 		COMPONENT_MANAGER.RegisterComponent<CameraComponent>("CameraComponent");
-		CAMERA_MANAGER.isCameraSet = false;
+		//CAMERA_MANAGER.isCameraSet = false;
 	}
 
 
 
 	void CameraSystem::Update()
 	{
+		if (GAME_OBJECT_MANAGER.IsGameObjectActive(CAMERA_MANAGER.mainCameraIndex) == false ||
+			GAME_OBJECT_MANAGER.IsComponentActive<TransformComponent>(CAMERA_MANAGER.mainCameraIndex) == false ||
+			GAME_OBJECT_MANAGER.IsComponentActive<CameraComponent>(CAMERA_MANAGER.mainCameraIndex) == false)
+		{
+			CAMERA_MANAGER.SetDefaultCameraTransform();
+			//Window::Console::Log("This Scene has no Active Camera!");
+			return;
+		}
+
+		CameraComponent& camera = GAME_OBJECT_MANAGER.GetComponent<CameraComponent>(CAMERA_MANAGER.mainCameraIndex);
+		TransformComponent& transform = GAME_OBJECT_MANAGER.GetComponent<TransformComponent>(CAMERA_MANAGER.mainCameraIndex);
+		UpdateCamera(camera, transform);
+		CAMERA_MANAGER.UpdateCameraTransform(camera.worldToNDCTransform);
+
 		//ProcessEditorInput();
-		SetMainCamera();
+		//SetMainCamera();
 
 		// Get current game state
-		GameState gameState = services_.GetSceneManager().GetCurrentGameState();
-
-		switch (gameState)
-		{
-			case GameState::Stopped:
-			{
-				if (CAMERA_MANAGER.GetActiveCamera() >= 0)
-				{
-					CAMERA_MANAGER.SetDefaultCamera();
-				}
-				CAMERA_MANAGER.CalculateEditorCameraWorldToNDCTransform();
-				break;
-			}
-			case GameState::Paused:
-			{
-				// Same as GameState::Playing
-			}
-			case GameState::Playing:
-			{
-				
-				auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
-				auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-				// Ensures the cameras in camera manager is always valid
-				// Polling method
-				CAMERA_MANAGER.cameras.clear();
-				CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
-
-
-				if (cameraPool.GetAllActiveObjectIndexes().empty())
-				{
-					CAMERA_MANAGER.SetDefaultCameraTransform();
-					break;
-				}
-				// For each camera attached to an object
-				//size_t mainCameraIndex = GAME_OBJECT_MANAGER.FindGameObjectByName(CAMERA_MANAGER.mainCameraIndex);
-				for (size_t index : cameraPool.GetAllActiveObjectIndexes())
-				{
-					if (transformPool.IsObjectActive(index) == false) continue;
-					CameraComponent& camera = cameraPool.GetObjectReference(index);
-					TransformComponent& transform = transformPool.GetObjectReference(index);
-					CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
-					UpdateCamera(camera, transform);
-					if (index == CAMERA_MANAGER.mainCameraIndex)
-					{
-						//CAMERA_MANAGER.SetActiveCamera(index);
-						CAMERA_MANAGER.UpdateCameraTransform(camera.worldToNDCTransform);
-					}
-
-				}
-				break;
-			}
-		}
+		//GameState gameState = services_.GetSceneManager().GetCurrentGameState();
+		//
+		//switch (gameState)
+		//{
+		//	//case GameState::Stopped:
+		//	//{
+		//	//	if (CAMERA_MANAGER.GetActiveCamera() >= 0)
+		//	//	{
+		//	//		CAMERA_MANAGER.SetDefaultCamera();
+		//	//	}
+		//	//	CAMERA_MANAGER.CalculateEditorCameraWorldToNDCTransform();
+		//	//	break;
+		//	//}
+		//	//case GameState::Paused:
+		//	//{
+		//	//	// Same as GameState::Playing
+		//	//}
+		//	case GameState::Playing:
+		//	{
+		//		
+		//		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+		//		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+		//		// Ensures the cameras in camera manager is always valid
+		//		// Polling method
+		//		CAMERA_MANAGER.cameras.clear();
+		//		CAMERA_MANAGER.cameras.reserve(cameraPool.GetAllActiveObjectIndexes().size());
+		//
+		//
+		//		if (cameraPool.GetAllActiveObjectIndexes().empty())
+		//		{
+		//			CAMERA_MANAGER.SetDefaultCameraTransform();
+		//			break;
+		//		}
+		//		// For each camera attached to an object
+		//		//size_t mainCameraIndex = GAME_OBJECT_MANAGER.FindGameObjectByName(CAMERA_MANAGER.mainCameraIndex);
+		//		for (size_t index : cameraPool.GetAllActiveObjectIndexes())
+		//		{
+		//			if (transformPool.IsObjectActive(index) == false) continue;
+		//			CameraComponent& camera = cameraPool.GetObjectReference(index);
+		//			TransformComponent& transform = transformPool.GetObjectReference(index);
+		//			CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
+		//			UpdateCamera(camera, transform);
+		//			if (index == CAMERA_MANAGER.mainCameraIndex)
+		//			{
+		//				//CAMERA_MANAGER.SetActiveCamera(index);
+		//				CAMERA_MANAGER.UpdateCameraTransform(camera.worldToNDCTransform);
+		//			}
+		//
+		//		}
+		//		break;
+		//	}
+		//}
 	}
 
 
@@ -203,24 +217,24 @@ namespace Engine
 	//}
 
 
-	void CameraSystem::SetMainCamera()
-	{
-		if (CAMERA_MANAGER.isCameraSet) return;
-
-		if (GAME_OBJECT_MANAGER.IsGameObjectActive(CAMERA_MANAGER.mainCameraIndex) == false &&
-			GAME_OBJECT_MANAGER.IsComponentActive<CameraComponent>(CAMERA_MANAGER.mainCameraIndex) == false)
-		{
-			CAMERA_MANAGER.SetDefaultCamera();
-		}
-		else
-		{
-			size_t mainCameraIndex = CAMERA_MANAGER.mainCameraIndex;
-			auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
-			if (cameraPool.IsObjectActive(mainCameraIndex))
-			{
-				CAMERA_MANAGER.SetActiveCamera(mainCameraIndex);
-			}
-		}
-		CAMERA_MANAGER.isCameraSet = true;
-	}
+	//void CameraSystem::SetMainCamera()
+	//{
+	//	if (CAMERA_MANAGER.isCameraSet) return;
+	//
+	//	if (GAME_OBJECT_MANAGER.IsGameObjectActive(CAMERA_MANAGER.mainCameraIndex) == false &&
+	//		GAME_OBJECT_MANAGER.IsComponentActive<CameraComponent>(CAMERA_MANAGER.mainCameraIndex) == false)
+	//	{
+	//		CAMERA_MANAGER.SetDefaultCamera();
+	//	}
+	//	else
+	//	{
+	//		size_t mainCameraIndex = CAMERA_MANAGER.mainCameraIndex;
+	//		auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
+	//		if (cameraPool.IsObjectActive(mainCameraIndex))
+	//		{
+	//			CAMERA_MANAGER.SetActiveCamera(mainCameraIndex);
+	//		}
+	//	}
+	//	CAMERA_MANAGER.isCameraSet = true;
+	//}
 }

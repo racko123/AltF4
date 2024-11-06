@@ -208,7 +208,7 @@ namespace Engine
 
 		std::string fileName = levelFilePath + levelName + fileFormat;
 
-		jsonArray["MainCamera"] = cameraManager.mainCameraIndex;
+		jsonArray["MainCamera"] = static_cast<int>(cameraManager.mainCameraIndex);
 
 		for (auto const& [layerName, layer] : manager.GetLayers())
 		{	
