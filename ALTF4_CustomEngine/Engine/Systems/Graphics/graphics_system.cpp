@@ -29,6 +29,7 @@ namespace Engine
 	{
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::TextComponent>("TextComponent");
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 	}
@@ -37,6 +38,7 @@ namespace Engine
 
 	void Engine::GraphicsSystem::Update()
 	{
+		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		// reset draw call value
 		GRAPHICS_MANAGER.ResetDrawCallCount();
 
@@ -57,6 +59,7 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		//auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 
 		// Clear the previous frame's layer data
 		// Reserve memory for each layer to avoid frequent reallocations
@@ -87,6 +90,13 @@ namespace Engine
 					ColorComponent& colorComponent = colorPool.GetObjectReference(index);
 					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 				}
+
+				// uh, text rendering doesnt use models
+				//else if (textPool.IsObjectActive(index))
+				//{
+				//	TextComponent& textComponent = textPool.GetObjectReference(index);
+				//	GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(TextComponent.GetModelRef(), index));
+				//}
 			}
 		}
 
@@ -107,6 +117,7 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 
 		Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
 
@@ -179,6 +190,14 @@ namespace Engine
 					GRAPHICS_MANAGER.DrawColor(componentTransformMatrix, colorComponent.GetModelRef(), 
 						colorComponent.color_, ASSET_MANAGER.GetShader("color"));
 				}
+
+				//Draw the text for this object (not working/cant test)
+				//if (textPool.IsObjectActive(pair.second))
+				//{
+				//	TextComponent& textComponent = textPool.GetObjectReference(pair.second);
+				//	GRAPHICS_MANAGER.DrawText(ASSET_MANAGER.GetFont(textComponent.fontName), 
+				//		textComponent.textContent, transform.position, transform.scale, textComponent.textColor, ASSET_MANAGER.GetShader("text"));
+				//}
 			}
 		}
 		GRAPHICS_MANAGER.ClearRender();

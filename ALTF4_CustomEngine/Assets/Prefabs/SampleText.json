@@ -21,7 +21,7 @@
     "TextComponent": {
         "ShaderReference": "texture",
         "FontName": "Handwriting1",
-        "textContent": "Using Handwriting1 Font",
+        "TextContent": "Using Handwriting1 Font",
         "RGBAColor": [
             1.0,
             0.0,

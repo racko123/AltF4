@@ -80,6 +80,7 @@ void Engine::GameEngine::Initialise()
 	assetManager_.LoadTextureFiles();
 	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
+	assetManager_.LoadFontFiles();
 	
 	// Setup graphics
 	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
@@ -105,10 +106,6 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
-
-	// TEMPORARY, TESTING FONT LOADING
-	fontManager_.LoadFonts("Handwriting1");
-	fontManager_.LoadFonts("Handwriting2");
 }
 
 void Engine::GameEngine::Update()

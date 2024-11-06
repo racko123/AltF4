@@ -575,7 +575,7 @@ namespace Engine
 		++drawCallCount;
 	}
 
-	void Engine::GraphicsManager::DrawText(std::string fontName, std::string text, Vector2D position, Vector2D scale, Color4D const& color, Shader& componentShader)
+	void Engine::GraphicsManager::DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, const Vector2D& scale, Color4D const& color, Shader& componentShader)
 	{
 		if (currentShader != componentShader.GetProgramHandle())
 		{
@@ -600,63 +600,8 @@ namespace Engine
 			std::exit(EXIT_FAILURE);
 		}
 
-		// if font doesnt exist
-		if (!FontManager::getFont(fontName))
-		{
-			return;
-		}
-
-		// to find center of text
-		float textWidth{0.f};
-		float textHeight{0.f};
-
-		for (char c : text)
-		{
-			Character ch = FontLoader::characters.at(c);
-			textWidth += (ch.advance >> 6) * scale.x;
-			textHeight = std::max(textHeight, static_cast<float>(ch.size.y) * scale.y);
-		}
-
-		float centerX = position.x + textWidth / 2.0f;
-		float centerY = Window::GLFWApplication::windowHeight - (position.y + textHeight / 2.0f);
-
-		glActiveTexture(GL_TEXTURE0);
-		glBindVertexArray(FontManager::textVAO);
-
-		for (char c : text) {
-			Character ch = FontLoader::characters.at(c);
-
-			// Calculate character positions
-			float xpos = (ch.bearing.x * scale.x) + centerX - (textWidth / 2.0f);
-			float ypos = (ch.bearing.y * scale.y) + centerY - (textHeight / 2.0f);
-
-			float w = ch.size.x * scale.x;
-			float h = ch.size.y * scale.y;
-
-			// Update VBO for each character
-			float vertices[6][4] = {
-				{ xpos,     ypos + h,   0.0f, 0.0f },
-				{ xpos,     ypos,       0.0f, 1.0f },
-				{ xpos + w, ypos,       1.0f, 1.0f },
-
-				{ xpos,     ypos + h,   0.0f, 0.0f },
-				{ xpos + w, ypos,       1.0f, 1.0f },
-				{ xpos + w, ypos + h,   1.0f, 0.0f }
-			};
-
-			// Render glyph texture over quad
-			glBindTexture(GL_TEXTURE_2D, ch.textureID);
-
-			// Update content of VBO memory
-			glBindBuffer(GL_ARRAY_BUFFER, FontManager::textVBO);
-			glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices); // Update VBO
-
-			// Render quad
-			glDrawArrays(GL_TRIANGLES, 0, 6);
-
-			// Advance cursor for the next glyph
-			position.x += (ch.advance >> 6) * scale.x; // Bitshift by 6 to convert from 1/64 pixels to pixels
-		}
+		// needs to change
+		FontManager::RenderText(currentFont, text, position, scale);
 
 		++drawCallTextCount;
 		++drawCallCount;

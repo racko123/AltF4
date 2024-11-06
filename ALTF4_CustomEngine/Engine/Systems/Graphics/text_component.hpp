@@ -33,19 +33,18 @@ namespace Engine
 		// Interface
 		//===================//
 		// Default constructor thaat initialize the model and shader ref to color
-		TextComponent() : shaderRef_("text"), fontName_(), textContent_("Sample Text"), textColor_(PresetColor::COLOR_BLACK) {}
+		TextComponent() : shaderRef_("text"), fontName(), textContent("Sample Text"), textColor(PresetColor::COLOR_BLACK) {}
 
 		// Get the reference to the shader program
 		const std::string& GetShaderRef() const { return shaderRef_; };
 
-		std::string layer;
 		//===================//
 		// Data Member
 		//===================//
 		std::string shaderRef_;
-		std::string fontName_;
-		std::string textContent_;
-		Color4D textColor_;
+		std::string fontName;
+		std::string textContent;
+		Color4D textColor;
 	};
 }
 

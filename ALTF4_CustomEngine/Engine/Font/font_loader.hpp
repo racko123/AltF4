@@ -40,7 +40,7 @@ namespace Engine
             void LoadFont(const std::string& fontPath, unsigned int fontSize = 48);
 
             // Map container that holds all the characters
-            static inline std::map<char, Character> characters;
+            std::map<char, Character> characters;
 
         protected:
             // Function to load character glyphs into the map
