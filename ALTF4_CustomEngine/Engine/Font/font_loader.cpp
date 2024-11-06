@@ -38,8 +38,11 @@ namespace Engine
         // free FreeType resources
         FT_Done_Face(face_);
         FT_Done_FreeType(ft_);
+    }
 
-        Setup();
+    unsigned int FontLoader::GetDefaultFontSize() const
+    {
+        return fontSize_;
     }
 
     void FontLoader::LoadCharacters()

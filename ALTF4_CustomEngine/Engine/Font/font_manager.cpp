@@ -59,6 +59,11 @@ namespace Engine
 		for (char c : text) {
 			Character ch = currentFont->characters.at(c);
 
+			if (ch.textureID == 0) 
+			{
+				THROW_ERROR("Invalid texture ID for character: " + c);
+			}
+
 			// Calculate character positions
 			float xpos = (ch.bearing.x * scale.x) + centerX - (textWidth / 2.0f);
 			float ypos = (ch.bearing.y * scale.y) + centerY - (textHeight / 2.0f);
@@ -83,6 +88,7 @@ namespace Engine
 			// Update content of VBO memory
 			glBindBuffer(GL_ARRAY_BUFFER, FontManager::textVBO);
 			glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices); // Update VBO
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
 
 			// Render quad
 			glDrawArrays(GL_TRIANGLES, 0, 6);
@@ -90,6 +96,9 @@ namespace Engine
 			// Advance cursor for the next glyph
 			position.x += (ch.advance >> 6) * scale.x; // Bitshift by 6 to convert from 1/64 pixels to pixels
 		}
+
+		glBindVertexArray(0);
+		glBindTexture(GL_TEXTURE_2D, 0);
     }
 
     //void FontManager::LoadFonts(const std::string& fontName, unsigned int fontSize)

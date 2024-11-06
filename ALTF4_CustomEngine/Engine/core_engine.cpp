@@ -37,9 +37,10 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
-	serialiseManager_(gameObjectManager_),
+	serialiseManager_(gameObjectManager_, cameraManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
-	
+	animationManager_(graphicsManager_),
+
 	// System Services consolidate ALL managers
 	// Dont define any managers after services
 	services_
@@ -55,6 +56,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		graphicsManager_,
 		audioManager_,
 		cameraManager_,
+		animationManager_,
 		fontManager_
 	),
 	systemManager_(services_)

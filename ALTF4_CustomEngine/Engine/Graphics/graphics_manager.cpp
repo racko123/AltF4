@@ -583,13 +583,13 @@ namespace Engine
 			currentShader = componentShader.GetProgramHandle();
 		}
 
-		static GLint textUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "textColor");
+		static GLint textColorLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "textColor");
 
-		if (textUniformLocation >= 0)
+		if (textColorLocation >= 0)
 		{
 			glUniform4fv
 			(
-				textUniformLocation,
+				textColorLocation,
 				1,
 				glm::value_ptr((glm::vec4)color)
 			);
@@ -600,8 +600,20 @@ namespace Engine
 			std::exit(EXIT_FAILURE);
 		}
 
+		GLint textUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "text");
+		if (textUniformLocation >= 0)
+		{
+			glUniform1i(textUniformLocation, 0);  // Use texture unit 0
+		}
+		else
+		{
+			Window::Console::Log("Uniform variable doesn't exist!!!");
+			std::exit(EXIT_FAILURE);
+		}
+
 		// needs to change
-		FontManager::RenderText(currentFont, text, position, scale);
+		Vector2D newScale = scale / static_cast<float>(currentFont->GetDefaultFontSize());
+		FontManager::RenderText(currentFont, text, position, newScale);
 
 		++drawCallTextCount;
 		++drawCallCount;

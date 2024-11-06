@@ -2283,3 +2283,414 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: Engine::GameObjectManager::FindGameObjectByName
 Line: 216
 ====================================
+====================================
+Error Report: 2024-11-06 21:45:58
+
+[2024-11-06 21:45:57] Console Initialised
+[2024-11-06 21:45:57] Using window settings from Assets/config.json
+[2024-11-06 21:45:57] Loaded Lua Script: BGMScript
+[2024-11-06 21:45:57] Loaded Lua Script: EnemyScript
+[2024-11-06 21:45:57] Loaded Lua Script: LuaTest
+[2024-11-06 21:45:57] Loaded Lua Script: PlayerScript
+[2024-11-06 21:45:57] Loaded Texture File: Background
+[2024-11-06 21:45:57] Loaded Texture File: Player
+[2024-11-06 21:45:57] Loaded Texture File: Slime
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle1
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle2
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle3
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle4
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle5
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle6
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle7
+[2024-11-06 21:45:57] Loaded Texture File: slime_idle8
+[2024-11-06 21:45:57] Loaded Texture File: slime_spritesheet
+[2024-11-06 21:45:57] Loaded Texture File: Wraith
+[2024-11-06 21:45:57] Loaded Shader File: color
+[2024-11-06 21:45:57] Loaded Shader File: text
+[2024-11-06 21:45:57] Loaded Shader File: texture
+[2024-11-06 21:45:57] Loaded Music File: BGM1_WIP
+[2024-11-06 21:45:58] Loaded Music File: Megalovania
+[2024-11-06 21:45:58] Loaded Sound File: Footsteps
+[2024-11-06 21:45:58] Loaded Sound File: Roblox_Oof
+[2024-11-06 21:45:58] Loaded Sound File: Unlock
+[2024-11-06 21:45:58] Loaded Font File: Handwriting1
+[2024-11-06 21:45:58] Loaded Font File: Handwriting2
+[2024-11-06 21:45:58] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 21:45:58] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 21:45:58] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 21:45:58] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 21:45:58] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 21:45:58] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 21:45:58] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 21:45:58] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 21:45:58] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 21:45:58] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 21:45:58] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 21:45:58] System: TransformSystem
+[2024-11-06 21:45:58] System: PhysicsSystem
+[2024-11-06 21:45:58] System: CollisionSystem
+[2024-11-06 21:45:58] System: LogicSystem
+[2024-11-06 21:45:58] System: TimerSystem
+[2024-11-06 21:45:58] System: AnimationSystem
+[2024-11-06 21:45:58] System: CameraSystem
+[2024-11-06 21:45:58] System: AudioSystem
+[2024-11-06 21:45:58] System: ForcesSystem
+[2024-11-06 21:45:58] System: GraphicsSystem
+[2024-11-06 21:45:58] Load Prefab: Animated-Object-Test
+[2024-11-06 21:45:58] Load Prefab: AudioPlayer
+[2024-11-06 21:45:58] Load Prefab: Background
+[2024-11-06 21:45:58] Load Prefab: Collider
+[2024-11-06 21:45:58] Load Prefab: DefaultPrefab
+[2024-11-06 21:45:58] Load Prefab: Player
+[2024-11-06 21:45:58] Load Prefab: SampleText
+
+Error Message: Referenced component class Engine::TextComponent is not registered.
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Components\component_manager.hpp
+Function: Engine::ComponentManager::GetComponentPool
+Line: 155
+====================================
+====================================
+Error Report: 2024-11-06 22:40:37
+
+[2024-11-06 22:40:35] Console Initialised
+[2024-11-06 22:40:35] Using window settings from Assets/config.json
+[2024-11-06 22:40:36] Loaded Lua Script: BGMScript
+[2024-11-06 22:40:36] Loaded Lua Script: EnemyScript
+[2024-11-06 22:40:36] Loaded Lua Script: LuaTest
+[2024-11-06 22:40:36] Loaded Lua Script: PlayerScript
+[2024-11-06 22:40:36] Loaded Texture File: Background
+[2024-11-06 22:40:36] Loaded Texture File: Player
+[2024-11-06 22:40:36] Loaded Texture File: Slime
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle1
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle2
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle3
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle4
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle5
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle6
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle7
+[2024-11-06 22:40:36] Loaded Texture File: slime_idle8
+[2024-11-06 22:40:36] Loaded Texture File: slime_spritesheet
+[2024-11-06 22:40:36] Loaded Texture File: Wraith
+[2024-11-06 22:40:36] Loaded Shader File: color
+[2024-11-06 22:40:36] Loaded Shader File: text
+[2024-11-06 22:40:36] Loaded Shader File: texture
+[2024-11-06 22:40:36] Loaded Music File: BGM1_WIP
+[2024-11-06 22:40:37] Loaded Music File: Megalovania
+[2024-11-06 22:40:37] Loaded Sound File: Footsteps
+[2024-11-06 22:40:37] Loaded Sound File: Roblox_Oof
+[2024-11-06 22:40:37] Loaded Sound File: Unlock
+[2024-11-06 22:40:37] Loaded Font File: Handwriting1
+[2024-11-06 22:40:37] Loaded Font File: Handwriting2
+[2024-11-06 22:40:37] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 22:40:37] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 22:40:37] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 22:40:37] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 22:40:37] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 22:40:37] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 22:40:37] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 22:40:37] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 22:40:37] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 22:40:37] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 22:40:37] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 22:40:37] Allocated Data for TextComponent: 421.88 KB
+[2024-11-06 22:40:37] System: TransformSystem
+[2024-11-06 22:40:37] System: PhysicsSystem
+[2024-11-06 22:40:37] System: CollisionSystem
+[2024-11-06 22:40:37] System: LogicSystem
+[2024-11-06 22:40:37] System: TimerSystem
+[2024-11-06 22:40:37] System: AnimationSystem
+[2024-11-06 22:40:37] System: CameraSystem
+[2024-11-06 22:40:37] System: AudioSystem
+[2024-11-06 22:40:37] System: ForcesSystem
+[2024-11-06 22:40:37] System: GraphicsSystem
+[2024-11-06 22:40:37] Load Prefab: Animated-Object-Test
+[2024-11-06 22:40:37] Load Prefab: AudioPlayer
+[2024-11-06 22:40:37] Load Prefab: Background
+[2024-11-06 22:40:37] Load Prefab: Collider
+[2024-11-06 22:40:37] Load Prefab: DefaultPrefab
+[2024-11-06 22:40:37] Load Prefab: Player
+[2024-11-06 22:40:37] Load Prefab: SampleText
+[2024-11-06 22:40:37] Load Prefab: Slime
+[2024-11-06 22:40:37] Load Prefab: Wraith
+[2024-11-06 22:40:37] Loaded Level: SampleLevel
+[2024-11-06 22:40:37] Total Object Count: 8
+[2024-11-06 22:40:37] ------ Game has Stopped ------
+
+Error Message: invalid map<K, T> key
+====================================
+====================================
+Error Report: 2024-11-06 22:40:51
+
+[2024-11-06 22:40:50] Console Initialised
+[2024-11-06 22:40:50] Using window settings from Assets/config.json
+[2024-11-06 22:40:50] Loaded Lua Script: BGMScript
+[2024-11-06 22:40:50] Loaded Lua Script: EnemyScript
+[2024-11-06 22:40:50] Loaded Lua Script: LuaTest
+[2024-11-06 22:40:50] Loaded Lua Script: PlayerScript
+[2024-11-06 22:40:50] Loaded Texture File: Background
+[2024-11-06 22:40:50] Loaded Texture File: Player
+[2024-11-06 22:40:50] Loaded Texture File: Slime
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle1
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle2
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle3
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle4
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle5
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle6
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle7
+[2024-11-06 22:40:50] Loaded Texture File: slime_idle8
+[2024-11-06 22:40:50] Loaded Texture File: slime_spritesheet
+[2024-11-06 22:40:50] Loaded Texture File: Wraith
+[2024-11-06 22:40:50] Loaded Shader File: color
+[2024-11-06 22:40:50] Loaded Shader File: text
+[2024-11-06 22:40:50] Loaded Shader File: texture
+[2024-11-06 22:40:50] Loaded Music File: BGM1_WIP
+[2024-11-06 22:40:51] Loaded Music File: Megalovania
+[2024-11-06 22:40:51] Loaded Sound File: Footsteps
+[2024-11-06 22:40:51] Loaded Sound File: Roblox_Oof
+[2024-11-06 22:40:51] Loaded Sound File: Unlock
+[2024-11-06 22:40:51] Loaded Font File: Handwriting1
+[2024-11-06 22:40:51] Loaded Font File: Handwriting2
+[2024-11-06 22:40:51] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 22:40:51] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 22:40:51] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 22:40:51] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 22:40:51] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 22:40:51] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 22:40:51] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 22:40:51] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 22:40:51] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 22:40:51] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 22:40:51] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 22:40:51] Allocated Data for TextComponent: 421.88 KB
+[2024-11-06 22:40:51] System: TransformSystem
+[2024-11-06 22:40:51] System: PhysicsSystem
+[2024-11-06 22:40:51] System: CollisionSystem
+[2024-11-06 22:40:51] System: LogicSystem
+[2024-11-06 22:40:51] System: TimerSystem
+[2024-11-06 22:40:51] System: AnimationSystem
+[2024-11-06 22:40:51] System: CameraSystem
+[2024-11-06 22:40:51] System: AudioSystem
+[2024-11-06 22:40:51] System: ForcesSystem
+[2024-11-06 22:40:51] System: GraphicsSystem
+[2024-11-06 22:40:51] Load Prefab: Animated-Object-Test
+[2024-11-06 22:40:51] Load Prefab: AudioPlayer
+[2024-11-06 22:40:51] Load Prefab: Background
+[2024-11-06 22:40:51] Load Prefab: Collider
+[2024-11-06 22:40:51] Load Prefab: DefaultPrefab
+[2024-11-06 22:40:51] Load Prefab: Player
+[2024-11-06 22:40:51] Load Prefab: SampleText
+[2024-11-06 22:40:51] Load Prefab: Slime
+[2024-11-06 22:40:51] Load Prefab: Wraith
+[2024-11-06 22:40:51] Loaded Level: SampleLevel
+[2024-11-06 22:40:51] Total Object Count: 8
+[2024-11-06 22:40:51] ------ Game has Stopped ------
+
+Error Message: invalid map<K, T> key
+====================================
+====================================
+Error Report: 2024-11-06 22:41:18
+
+[2024-11-06 22:41:17] Console Initialised
+[2024-11-06 22:41:17] Using window settings from Assets/config.json
+[2024-11-06 22:41:17] Loaded Lua Script: BGMScript
+[2024-11-06 22:41:17] Loaded Lua Script: EnemyScript
+[2024-11-06 22:41:17] Loaded Lua Script: LuaTest
+[2024-11-06 22:41:17] Loaded Lua Script: PlayerScript
+[2024-11-06 22:41:17] Loaded Texture File: Background
+[2024-11-06 22:41:17] Loaded Texture File: Player
+[2024-11-06 22:41:17] Loaded Texture File: Slime
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle1
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle2
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle3
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle4
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle5
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle6
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle7
+[2024-11-06 22:41:17] Loaded Texture File: slime_idle8
+[2024-11-06 22:41:17] Loaded Texture File: slime_spritesheet
+[2024-11-06 22:41:17] Loaded Texture File: Wraith
+[2024-11-06 22:41:17] Loaded Shader File: color
+[2024-11-06 22:41:17] Loaded Shader File: text
+[2024-11-06 22:41:17] Loaded Shader File: texture
+[2024-11-06 22:41:17] Loaded Music File: BGM1_WIP
+[2024-11-06 22:41:18] Loaded Music File: Megalovania
+[2024-11-06 22:41:18] Loaded Sound File: Footsteps
+[2024-11-06 22:41:18] Loaded Sound File: Roblox_Oof
+[2024-11-06 22:41:18] Loaded Sound File: Unlock
+[2024-11-06 22:41:18] Loaded Font File: Handwriting1
+[2024-11-06 22:41:18] Loaded Font File: Handwriting2
+[2024-11-06 22:41:18] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 22:41:18] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 22:41:18] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 22:41:18] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 22:41:18] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 22:41:18] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 22:41:18] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 22:41:18] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 22:41:18] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 22:41:18] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 22:41:18] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 22:41:18] Allocated Data for TextComponent: 421.88 KB
+[2024-11-06 22:41:18] System: TransformSystem
+[2024-11-06 22:41:18] System: PhysicsSystem
+[2024-11-06 22:41:18] System: CollisionSystem
+[2024-11-06 22:41:18] System: LogicSystem
+[2024-11-06 22:41:18] System: TimerSystem
+[2024-11-06 22:41:18] System: AnimationSystem
+[2024-11-06 22:41:18] System: CameraSystem
+[2024-11-06 22:41:18] System: AudioSystem
+[2024-11-06 22:41:18] System: ForcesSystem
+[2024-11-06 22:41:18] System: GraphicsSystem
+[2024-11-06 22:41:18] Load Prefab: Animated-Object-Test
+[2024-11-06 22:41:18] Load Prefab: AudioPlayer
+[2024-11-06 22:41:18] Load Prefab: Background
+[2024-11-06 22:41:18] Load Prefab: Collider
+[2024-11-06 22:41:18] Load Prefab: DefaultPrefab
+[2024-11-06 22:41:18] Load Prefab: Player
+[2024-11-06 22:41:18] Load Prefab: SampleText
+[2024-11-06 22:41:18] Load Prefab: Slime
+[2024-11-06 22:41:18] Load Prefab: Wraith
+[2024-11-06 22:41:18] Loaded Level: SampleLevel
+[2024-11-06 22:41:18] Total Object Count: 8
+[2024-11-06 22:41:18] ------ Game has Stopped ------
+
+Error Message: invalid map<K, T> key
+====================================
+====================================
+Error Report: 2024-11-06 22:41:45
+
+[2024-11-06 22:41:44] Console Initialised
+[2024-11-06 22:41:44] Using window settings from Assets/config.json
+[2024-11-06 22:41:44] Loaded Lua Script: BGMScript
+[2024-11-06 22:41:44] Loaded Lua Script: EnemyScript
+[2024-11-06 22:41:44] Loaded Lua Script: LuaTest
+[2024-11-06 22:41:44] Loaded Lua Script: PlayerScript
+[2024-11-06 22:41:44] Loaded Texture File: Background
+[2024-11-06 22:41:44] Loaded Texture File: Player
+[2024-11-06 22:41:44] Loaded Texture File: Slime
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle1
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle2
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle3
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle4
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle5
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle6
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle7
+[2024-11-06 22:41:44] Loaded Texture File: slime_idle8
+[2024-11-06 22:41:44] Loaded Texture File: slime_spritesheet
+[2024-11-06 22:41:44] Loaded Texture File: Wraith
+[2024-11-06 22:41:44] Loaded Shader File: color
+[2024-11-06 22:41:44] Loaded Shader File: text
+[2024-11-06 22:41:44] Loaded Shader File: texture
+[2024-11-06 22:41:44] Loaded Music File: BGM1_WIP
+[2024-11-06 22:41:45] Loaded Music File: Megalovania
+[2024-11-06 22:41:45] Loaded Sound File: Footsteps
+[2024-11-06 22:41:45] Loaded Sound File: Roblox_Oof
+[2024-11-06 22:41:45] Loaded Sound File: Unlock
+[2024-11-06 22:41:45] Loaded Font File: Handwriting1
+[2024-11-06 22:41:45] Loaded Font File: Handwriting2
+[2024-11-06 22:41:45] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 22:41:45] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 22:41:45] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 22:41:45] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 22:41:45] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 22:41:45] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 22:41:45] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 22:41:45] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 22:41:45] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 22:41:45] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 22:41:45] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 22:41:45] Allocated Data for TextComponent: 421.88 KB
+[2024-11-06 22:41:45] System: TransformSystem
+[2024-11-06 22:41:45] System: PhysicsSystem
+[2024-11-06 22:41:45] System: CollisionSystem
+[2024-11-06 22:41:45] System: LogicSystem
+[2024-11-06 22:41:45] System: TimerSystem
+[2024-11-06 22:41:45] System: AnimationSystem
+[2024-11-06 22:41:45] System: CameraSystem
+[2024-11-06 22:41:45] System: AudioSystem
+[2024-11-06 22:41:45] System: ForcesSystem
+[2024-11-06 22:41:45] System: GraphicsSystem
+[2024-11-06 22:41:45] Load Prefab: Animated-Object-Test
+[2024-11-06 22:41:45] Load Prefab: AudioPlayer
+[2024-11-06 22:41:45] Load Prefab: Background
+[2024-11-06 22:41:45] Load Prefab: Collider
+[2024-11-06 22:41:45] Load Prefab: DefaultPrefab
+[2024-11-06 22:41:45] Load Prefab: Player
+[2024-11-06 22:41:45] Load Prefab: SampleText
+[2024-11-06 22:41:45] Load Prefab: Slime
+[2024-11-06 22:41:45] Load Prefab: Wraith
+[2024-11-06 22:41:45] Loaded Level: SampleLevel
+[2024-11-06 22:41:45] Total Object Count: 8
+[2024-11-06 22:41:45] ------ Game has Stopped ------
+
+Error Message: invalid map<K, T> key
+====================================
+====================================
+Error Report: 2024-11-06 22:42:14
+
+[2024-11-06 22:42:12] Console Initialised
+[2024-11-06 22:42:12] Using window settings from Assets/config.json
+[2024-11-06 22:42:13] Loaded Lua Script: BGMScript
+[2024-11-06 22:42:13] Loaded Lua Script: EnemyScript
+[2024-11-06 22:42:13] Loaded Lua Script: LuaTest
+[2024-11-06 22:42:13] Loaded Lua Script: PlayerScript
+[2024-11-06 22:42:13] Loaded Texture File: Background
+[2024-11-06 22:42:13] Loaded Texture File: Player
+[2024-11-06 22:42:13] Loaded Texture File: Slime
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle1
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle2
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle3
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle4
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle5
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle6
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle7
+[2024-11-06 22:42:13] Loaded Texture File: slime_idle8
+[2024-11-06 22:42:13] Loaded Texture File: slime_spritesheet
+[2024-11-06 22:42:13] Loaded Texture File: Wraith
+[2024-11-06 22:42:13] Loaded Shader File: color
+[2024-11-06 22:42:13] Loaded Shader File: text
+[2024-11-06 22:42:13] Loaded Shader File: texture
+[2024-11-06 22:42:13] Loaded Music File: BGM1_WIP
+[2024-11-06 22:42:14] Loaded Music File: Megalovania
+[2024-11-06 22:42:14] Loaded Sound File: Footsteps
+[2024-11-06 22:42:14] Loaded Sound File: Roblox_Oof
+[2024-11-06 22:42:14] Loaded Sound File: Unlock
+[2024-11-06 22:42:14] Loaded Font File: Handwriting1
+[2024-11-06 22:42:14] Loaded Font File: Handwriting2
+[2024-11-06 22:42:14] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 22:42:14] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 22:42:14] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 22:42:14] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 22:42:14] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 22:42:14] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 22:42:14] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 22:42:14] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 22:42:14] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 22:42:14] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 22:42:14] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 22:42:14] Allocated Data for TextComponent: 421.88 KB
+[2024-11-06 22:42:14] System: TransformSystem
+[2024-11-06 22:42:14] System: PhysicsSystem
+[2024-11-06 22:42:14] System: CollisionSystem
+[2024-11-06 22:42:14] System: LogicSystem
+[2024-11-06 22:42:14] System: TimerSystem
+[2024-11-06 22:42:14] System: AnimationSystem
+[2024-11-06 22:42:14] System: CameraSystem
+[2024-11-06 22:42:14] System: AudioSystem
+[2024-11-06 22:42:14] System: ForcesSystem
+[2024-11-06 22:42:14] System: GraphicsSystem
+[2024-11-06 22:42:14] Load Prefab: Animated-Object-Test
+[2024-11-06 22:42:14] Load Prefab: AudioPlayer
+[2024-11-06 22:42:14] Load Prefab: Background
+[2024-11-06 22:42:14] Load Prefab: Collider
+[2024-11-06 22:42:14] Load Prefab: DefaultPrefab
+[2024-11-06 22:42:14] Load Prefab: Player
+[2024-11-06 22:42:14] Load Prefab: SampleText
+[2024-11-06 22:42:14] Load Prefab: Slime
+[2024-11-06 22:42:14] Load Prefab: Wraith
+[2024-11-06 22:42:14] Loaded Level: SampleLevel
+[2024-11-06 22:42:14] Total Object Count: 8
+[2024-11-06 22:42:14] ------ Game has Stopped ------
+
+Error Message: invalid map<K, T> key
+====================================

@@ -1,34 +1,35 @@
 {
-    "MainCamera": -1,
+    "MainCamera": 0,
     "Layers": {
         "Background": {
             "ID": [
-                8
+                9
             ]
         },
         "Middleground": {
             "ID": [
-                10,
-                12,
-                14
+                11,
+                13,
+                15
             ]
         },
         "MainCollision": {
             "ID": [
-                14,
-                11,
-                12
+                15,
+                12,
+                13
             ]
         },
         "Foreground": {
             "ID": [
-                11
+                12,
+                16
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 8,
+            "ID": 9,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -58,7 +59,7 @@
             }
         },
         {
-            "ID": 9,
+            "ID": 10,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -81,7 +82,7 @@
             }
         },
         {
-            "ID": 10,
+            "ID": 11,
             "Name": "Animated-Object-Test",
             "TransformComponent": {
                 "FollowParent": false,
@@ -122,7 +123,7 @@
             }
         },
         {
-            "ID": 11,
+            "ID": 12,
             "Name": "Player",
             "Prefab": "Player",
             "CameraComponent": {
@@ -138,12 +139,12 @@
             "ForcesComponent": null
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "Slime",
             "Prefab": "Slime"
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer",
             "AudioComponent": {
@@ -154,7 +155,7 @@
             }
         },
         {
-            "ID": 14,
+            "ID": 15,
             "Name": "Wraith_Instance",
             "Prefab": "Wraith",
             "PhysicsComponent": {
@@ -183,6 +184,21 @@
                     50.0
                 ],
                 "Tag": 0
+            }
+        },
+        {
+            "ID": 16,
+            "Name": "SampleText_Instance",
+            "Prefab": "SampleText",
+            "TextComponent": {
+                "FontName": "Handwriting1",
+                "TextContent": "Sadge",
+                "RGBAColor": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ]
             }
         }
     ]

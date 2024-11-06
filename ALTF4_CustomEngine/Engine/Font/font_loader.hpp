@@ -42,6 +42,9 @@ namespace Engine
             // Map container that holds all the characters
             std::map<char, Character> characters;
 
+            // Get the default font size
+            unsigned int GetDefaultFontSize() const;
+
         protected:
             // Function to load character glyphs into the map
             void LoadCharacters();

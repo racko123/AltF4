@@ -102,7 +102,7 @@ namespace Engine
                 GraphicsManager& graphicsManager,
                 AudioManager& audioManager,
                 CameraManager& cameraManager,
-                AnimationManager& animationManager)
+                AnimationManager& animationManager,
                 FontManager& fontManager)
 
                 : gameObjectManager_(gameObjectManager),
@@ -116,7 +116,7 @@ namespace Engine
                 graphicsManager_(graphicsManager),
                 audioManager_(audioManager),
                 cameraManager_(cameraManager),
-                animationManager_(animationManager)
+                animationManager_(animationManager),
                 fontManager_(fontManager)
             {
             

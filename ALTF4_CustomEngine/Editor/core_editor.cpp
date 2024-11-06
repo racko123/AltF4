@@ -1029,6 +1029,12 @@ void Editor::GameEditor::DrawInspector()
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::AnimationComponent>
 							(index, selectedIdentifier_);
 					}
+
+					if (data.lockText && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TextComponent>
+							(index, selectedIdentifier_);
+					}
 				}
 
 				prefabData.isPrefabRenamed = false;
@@ -1799,6 +1805,85 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::EndDisabled();
 				}
 			}
+			else if (component == "TextComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::TextComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockText ? "Unlock##Text" : "Lock##Text"))
+					{
+						objectData.lockText = !objectData.lockText;
+						if (objectData.lockText == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TextComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::TextComponent& text =
+						gameObjectManager.GetComponent<Engine::TextComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockText);
+
+					// Text
+					ImGui::Text("Text:");
+					ImGui::Text("Current Font:");
+					// Current Font
+					int currentFontIndex = -1;
+					// Get font names from asset manager
+					static std::vector<char const*> fontNames;
+					static size_t fontNameCount = 0;
+					if (fontNameCount != gameEngine_.GetAssetManager().GetAllFonts().size())
+					{
+						fontNameCount = 0;
+						fontNames.clear();
+						for (auto& [name, loader] : gameEngine_.GetAssetManager().GetAllFonts())
+						{
+							fontNames.push_back(name.c_str());
+							++fontNameCount;
+						}
+					}
+
+					for (int x = 0; x < fontNames.size(); ++x)
+					{
+						if (fontNames[x] == text.fontName)
+						{
+							currentFontIndex = x;
+							break;
+						}
+					}
+					if (ImGui::Combo("##TextFont", &currentFontIndex,
+						fontNames.data(), static_cast<int>(fontNames.size())))
+					{
+						text.fontName = fontNames[currentFontIndex];
+					}
+
+					// Text Content
+					ImGui::Text("Text Content:");
+					ImGui::InputText("##TextContent", &text.textContent);
+
+					// Text Color
+					ImGui::Text("Text Color:");
+					ImGui::InputFloat4("##TextColor", text.textColor);
+
+					// Remove Component
+					if (ImGui::Button("Remove Text"))
+					{
+						gameObjectManager.RemoveComponent<Engine::TextComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
 			//else if (component == "CameraComponent")
 			//{
 			//	if (gameObjectManager.IsComponentActive<Engine::CameraComponent>(selectedIdentifier_) == false)
@@ -1963,6 +2048,16 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::MenuItem("Add Forces"))
 				{
 					gameObjectManager.AddComponent<Engine::ForcesComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Text Component
+			if (gameObjectManager.IsComponentActive<Engine::TextComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Text"))
+				{
+					gameObjectManager.AddComponent<Engine::TextComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -2454,7 +2549,12 @@ void Editor::GameEditor::DrawDiagonostic()
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ForcesComponent>(identifier))
 			{
-				memory += gameEngine_.GetComponentManager().GetComponentPoolSize();
+				memory += sizeof(Engine::ForcesComponent);
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextComponent>(identifier))
+			{
+				memory += sizeof(Engine::TextComponent);
 			}
 
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);

@@ -298,7 +298,7 @@ namespace Engine
 	void ComponentSerialiser::Serialise(TextComponent const& component, nlohmann::ordered_json& jsonFile)
 	{
 		// Places the data in the written container before writing data
-		jsonFile["ShaderReference"] = component.GetShaderRef();
+		//jsonFile["ShaderReference"] = component.GetShaderRef();
 		jsonFile["FontName"] = component.fontName;
 		jsonFile["TextContent"] = component.textContent;
 		jsonFile["RGBAColor"] = { component.textColor.red ,component.textColor.green,
@@ -309,7 +309,7 @@ namespace Engine
 	{
 		// Searches for the written container before extracting the data to the referenced component
 		// Uses GetData for safer derefencing, uses default values if key is missing
-		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
+		//component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
 		component.fontName = GetData<std::string>(jsonFile, "FontName", component.fontName);
 		component.textContent = GetData<std::string>(jsonFile, "ShaderReference", component.textContent);
 		component.textColor.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.textColor.red);
