@@ -1,4 +1,5 @@
 {
+    "MainCamera": 18446744073709551615,
     "Layers": {
         "Background": {
             "ID": [
@@ -12,16 +13,16 @@
                 14
             ]
         },
-        "Foreground": {
-            "ID": [
-                11
-            ]
-        },
         "MainCollision": {
             "ID": [
                 14,
                 11,
                 12
+            ]
+        },
+        "Foreground": {
+            "ID": [
+                11
             ]
         }
     },
@@ -119,7 +120,18 @@
         {
             "ID": 11,
             "Name": "Player",
-            "Prefab": "Player"
+            "Prefab": "Player",
+            "CameraComponent": {
+                "CameraHeight": 900,
+                "Rotation": 0.0
+            },
+            "AudioComponent": {
+                "AudioFile": "Footsteps",
+                "Volume": 0.30000001192092896,
+                "IsLooping": true,
+                "IsPlaying": true
+            },
+            "ForcesComponent": null
         },
         {
             "ID": 12,
@@ -169,6 +181,5 @@
                 "Tag": 0
             }
         }
-    ],
-    "MainCamera" : 11
+    ]
 }

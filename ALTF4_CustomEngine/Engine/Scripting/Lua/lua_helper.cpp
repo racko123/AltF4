@@ -169,8 +169,16 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.new_usertype<InputManager>("InputManager",
 		"CheckKeyTriggered", &InputManager::CheckKeyTriggered,
 		"CheckKeyReleased", &InputManager::CheckKeyReleased,
-		"CheckKeyHeld", &InputManager::CheckKeyHeld
+		"CheckKeyHeld", &InputManager::CheckKeyHeld,
+		"CheckMouseButtonTriggered", &InputManager::CheckMouseButtonTriggered,
+		"CheckMouseButtonReleased", &InputManager::CheckMouseButtonReleased,
+		"CheckMouseButtonHeld", &InputManager::CheckMouseButtonHeld
 	);
+
+	// mouse
+	luaInterpretor["LEFT_MOUSE"] = GLFW_MOUSE_BUTTON_1; // can use 0 too
+	luaInterpretor["RIGHT_MOUSE"] = GLFW_MOUSE_BUTTON_2; // can use 1 too
+	luaInterpretor["MIDDLE_MOUSE"] = GLFW_MOUSE_BUTTON_3; // can use 2 too
 
 	// numeric
 	luaInterpretor["KEY_0"] = GLFW_KEY_0;

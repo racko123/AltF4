@@ -98,6 +98,7 @@ namespace Engine
 
 		private:
 			FMODSystemPtr system_;
+			std::unordered_map<std::string, FMODChannelPtr> soundMap_;
 	};	//end of class AudioManager
 
 } //end of namespace Engine

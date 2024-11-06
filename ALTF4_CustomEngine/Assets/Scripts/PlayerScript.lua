@@ -66,6 +66,11 @@ function PlayerScript :Update(identifier)
 	else
 		audio:Resume()
 	end
+	
+	-- play sounds
+	if Input:CheckMouseButtonTriggered(0) then
+		PlayAudioOneShot("Unlock", 0.3)
+	end
 end
 
 function PlayerScript :Exit(identifier)

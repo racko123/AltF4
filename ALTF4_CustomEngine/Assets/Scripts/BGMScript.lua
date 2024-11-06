@@ -31,11 +31,6 @@ function BGMScript:Update(identifier)
 	if Input:CheckKeyTriggered(KEY_P) then
 		audio:Toggle()
 	end
-
-	-- play sounds
-	if Input:CheckKeyTriggered(KEY_1) then
-		PlayAudioOneShot("Unlock", sfxVolume)
-	end
 end
 
 function BGMScript:Exit(identifier)

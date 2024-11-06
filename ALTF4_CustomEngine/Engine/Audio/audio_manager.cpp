@@ -44,11 +44,24 @@ namespace Engine
 
     void AudioManager::PlayAudioOneShot(FMOD::Sound const& sound, float volume)
     {
+        char soundName[256]; // Buffer to hold the sound name
+        FMOD_RESULT result = const_cast<FMOD::Sound*>(&sound)->getName(soundName, sizeof(soundName));
+        CheckFMODResult(result);
+
         FMOD::Channel* channel = nullptr;
+
+        if (soundMap_.find(soundName) == soundMap_.end())
+        {
+            soundMap_[soundName] = channel;
+        }
+        else
+        {
+            channel = soundMap_[soundName];
+        }   
 
         //plays a sound
         //(Sound *sound, ChannelGroup *channelgroup, bool paused, Channel **channel);
-        FMOD_RESULT result = system_->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
+        result = system_->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
         CheckFMODResult(result);    //check if the audio was played successfully
 
         if (channel != nullptr)         //if something is playing,
@@ -58,9 +71,6 @@ namespace Engine
             else                                //otherwise,
             { channel->setVolume(1.f); }        //set volume to 1.f;  
         }
-
-        // channel is discarded
-        // the audio will be played until the end and cannot be modified
     }   
 
     //this function creates and plays a new audio channel
