@@ -42,78 +42,52 @@ namespace Engine {
 
     void AnimationSystem::Update()
     {
-
-        // time elapsed since last frame
         float deltaTime = DELTA_TIME_EXPLICIT;
-
-        // reference to all animation components in game
         auto& componentPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
-        auto& textures = services_.GetAssetManager().GetAllTextures();
 
-        // update each active animation component
         for (size_t index : componentPool.GetAllActiveObjectIndexes())
         {
             AnimationComponent& component = componentPool.GetObjectReference(index);
-            UpdateAnimation(component, deltaTime);
+
+            // skip if animation not active
+            if (!component.isActive || component.currentAnimation_.empty()) { continue; }
+
+            const auto& animation = component.animations_[component.currentAnimation_];
+            if (animation.frames.empty()) { continue; }
+
+            // update animation time
+            component.currentTimeFrame_ += deltaTime;
+
+            // check if need to advance to next frame
+            bool frameChanged = false;
+
+            while (component.currentTimeFrame_ >= animation.frames[component.currentFrameIndex_].duration)
+            {
+                component.currentTimeFrame_ -= animation.frames[component.currentFrameIndex_].duration;
+                component.currentFrameIndex_++;
+                frameChanged = true;
+
+                if (component.currentFrameIndex_ >= animation.frames.size())
+                {
+                    if (animation.isLooping)
+                    {
+                        component.currentFrameIndex_ = 0;
+                    }
+                    else
+                    {
+                        component.currentFrameIndex_ = animation.frames.size() - 1;
+                        component.isActive = false;
+
+                        if (component.endCallback_) {  component.endCallback_(); }
+
+                        break;
+                    }
+                }
+            }
         }
     }
 
     void AnimationSystem::Terminate() {}
-
-    void AnimationSystem::UpdateAnimation(AnimationComponent& component, float deltaTime)
-    {
-        //test
-        //std::cout << "testing animation file: " << component.GetCurrentAnimationName() << std::endl;
-
-        // skip if animation is NOT active
-        if (!component.isActive || component.currentAnimation_.empty()) { return; }
-
-        // get current animation data
-        const auto& animation = component.animations_.at(component.currentAnimation_);
-        if (animation.frames.empty()) { return; }
-
-        // update time based on playback speed
-        component.elapsedTime += deltaTime * component.playbackSpeed;
-
-        // calculate the current time position within the animation's cycle.
-        // 'fmod' used here to wrap elapsedTime within total duration
-        float timeInCycle = fmod(component.elapsedTime, animation.totalDuration);
-
-        // calculate current frame based on elapsed time
-        float timeAccumulator = 0.0f;
-        size_t newFrame = component.currentFrame_;
-
-        // check correct frame based on elapsed time
-        for (size_t i = 0; i < animation.frames.size(); ++i)
-        {
-            timeAccumulator += animation.frames[i].duration;
-
-            // check if current time within cycle <= accumulated time
-            if (timeInCycle <= timeAccumulator)
-            {
-                newFrame = i;
-                break;
-            }
-        }
-
-        // update frame and call update callback if frame changed
-        if (newFrame != component.currentFrame_)
-        {
-            component.currentFrame_ = newFrame;
-            if (component.updateCallback_) { component.updateCallback_(component.GetCurrentFrame()); }
-        }
-
-        // if the animation has reached the end (elapsed time >= total duration)
-        if (component.elapsedTime >= animation.totalDuration && !component.isLooping)
-        {
-            // stop the animation
-            component.isActive = false;
-
-            // call end callback to signal animation completion
-            if (component.endCallback_) { component.endCallback_(); }
-        }
-
-    }
 
 } // namespace Engine
 
