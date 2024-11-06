@@ -11,8 +11,8 @@
 //========================================================================================//
 
 // Header Guard
-#ifndef __AUDIO_MANAGER__
-#define __AUDIO_MANAGER__
+#ifndef __FONT_MANAGER__
+#define __FONT_MANAGER__
 
 //===================//
 //  HEADERS
@@ -23,6 +23,8 @@
 
 // Font loader reference
 #include "font_loader.hpp"
+
+#include "placeholder_font_rendering.hpp"
 
 //===================//
 //  DECLARATIONS
@@ -43,4 +45,4 @@ namespace Engine
 
 } //end of namespace Engine
 
-#endif	// __AUDIO_MANAGER__
+#endif	// __FONT_MANAGER__

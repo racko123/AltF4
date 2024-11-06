@@ -26,6 +26,7 @@ namespace Engine
         std::string fontPath = std::filesystem::current_path().string() + "/Assets/Fonts/" + fontName + ".ttf";
         auto newFont = std::make_unique<FontLoader>();
         newFont->LoadFont(fontPath, fontSize);
+        fonts[fontName] = std::move(newFont);
     }
 
     FontLoader* FontManager::getFont(const std::string& fontName) const {

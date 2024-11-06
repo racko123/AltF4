@@ -120,6 +120,8 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
+
+	fontManager_.LoadFonts("Handwriting1", 48);
 }
 
 void Engine::GameEngine::Update()
@@ -131,6 +133,8 @@ void Engine::GameEngine::Update()
 
 		// Update All Systems
 		systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
+
+		//PLACEHOLDER_TextRendering::DrawText(*fontManager_.getFont("Handwriting1"), "Testing", PresetColor::COLOR_WHITE, assetManager_.GetShader("text"), 300, Vector2D(300, 300));
 	}
 }
 

@@ -181,6 +181,7 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Camera\camera_manager.hpp" />
     <ClInclude Include="Engine\Font\font_loader.hpp" />
     <ClInclude Include="Engine\Font\font_manager.hpp" />
+    <ClInclude Include="Engine\Font\placeholder_font_rendering.hpp" />
     <ClInclude Include="Engine\Graphics\graphics_manager.hpp" />
     <ClInclude Include="Engine\Performance\performance_viewer_manager.hpp" />
     <ClInclude Include="Engine\Scenes\scene_manager.hpp" />

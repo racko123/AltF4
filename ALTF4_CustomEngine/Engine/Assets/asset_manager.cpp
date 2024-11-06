@@ -194,6 +194,7 @@ void Engine::AssetManager::LoadShaderFiles()
         if (std::filesystem::exists(fragmentSourceFile)) 
         {
             shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+            Window::Console::Log("Loaded Shader File: " + directory.second);
         }
 
         // std::string const& fileName = directory.second;

@@ -39,12 +39,35 @@ namespace Engine
             // Function to load font
             void LoadFont(const std::string& fontPath, unsigned int fontSize);
 
-        protected:
+        //protected:
             // Map container that holds all the characters
             std::unordered_map<char, Character> characters_;
 
             // Function to load character glyphs into the map
             void LoadCharacters();
+
+            void Setup()
+            {
+                glGenVertexArrays(1, &VAO);
+                glGenBuffers(1, &VBO);
+
+                // Bind the VAO and VBO
+                glBindVertexArray(VAO);
+                glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+                // Allocate memory for 6 vertices per character quad (two triangles), each with 4 values (x, y, tex_x, tex_y)
+                glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * 6 * 4, nullptr, GL_DYNAMIC_DRAW);
+
+                // Configure the vertex attribute pointers for position and texture coordinates
+                glEnableVertexAttribArray(0);
+                glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(GLfloat), 0);
+
+                glBindBuffer(GL_ARRAY_BUFFER, 0);
+                glBindVertexArray(0);
+            }
+
+            GLuint VAO;
+            GLuint VBO;
 
         private:
             FT_Library ft_;
