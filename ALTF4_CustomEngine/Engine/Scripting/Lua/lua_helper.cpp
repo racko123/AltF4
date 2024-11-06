@@ -102,7 +102,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		// ForcesComponent is not allowed to be constructed
 		"ForcesComponent", sol::no_constructor,
 		// Functions for ForcesComponent
-		"AddForce", &ForcesComponent::AddForce
+		"AddForce", &ForcesComponent::AddForce,
+		"SetForce", &ForcesComponent::SetForce
 	);
 
 	// Get Forces function

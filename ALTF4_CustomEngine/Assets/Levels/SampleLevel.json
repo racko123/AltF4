@@ -170,5 +170,5 @@
             }
         }
     ],
-    "MainCamera" : "Player"
+    "MainCamera" : 11
 }

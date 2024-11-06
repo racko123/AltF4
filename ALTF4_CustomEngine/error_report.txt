@@ -2001,3 +2001,285 @@ Source File: C:\Users\User\Documents\School\Year 2 Trimester 1\CSD2401 GAM200\te
 Function: Engine::AssetManager::GetTexture
 Line: 237
 ====================================
+====================================
+Error Report: 2024-11-06 14:55:58
+
+[2024-11-06 14:55:57] Console Initialised
+[2024-11-06 14:55:57] Using window settings from Assets/config.json
+[2024-11-06 14:55:57] Loaded Lua Script: BGMScript
+[2024-11-06 14:55:57] Loaded Lua Script: EnemyScript
+[2024-11-06 14:55:57] Loaded Lua Script: LuaTest
+[2024-11-06 14:55:57] Loaded Lua Script: PlayerScript
+[2024-11-06 14:55:57] Loaded Texture File: Background
+[2024-11-06 14:55:57] Loaded Texture File: Player
+[2024-11-06 14:55:57] Loaded Texture File: Slime
+[2024-11-06 14:55:57] Loaded Texture File: slime_idle1
+[2024-11-06 14:55:57] Loaded Texture File: slime_idle2
+[2024-11-06 14:55:57] Loaded Texture File: slime_idle3
+[2024-11-06 14:55:58] Loaded Texture File: slime_idle4
+[2024-11-06 14:55:58] Loaded Texture File: slime_idle5
+[2024-11-06 14:55:58] Loaded Texture File: slime_idle6
+[2024-11-06 14:55:58] Loaded Texture File: slime_idle7
+[2024-11-06 14:55:58] Loaded Texture File: slime_idle8
+[2024-11-06 14:55:58] Loaded Texture File: slime_spritesheet
+[2024-11-06 14:55:58] Loaded Texture File: Wraith
+[2024-11-06 14:55:58] Loaded Music File: BGM1_WIP
+[2024-11-06 14:55:58] Loaded Music File: Megalovania
+[2024-11-06 14:55:58] Loaded Sound File: Footsteps
+[2024-11-06 14:55:58] Loaded Sound File: Roblox_Oof
+[2024-11-06 14:55:58] Loaded Sound File: Unlock
+[2024-11-06 14:55:58] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 14:55:58] Allocated Data for ForcesComponent: 117.19 KB
+[2024-11-06 14:55:58] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 14:55:58] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 14:55:58] Allocated Data for LogicComponent: 234.38 KB
+[2024-11-06 14:55:58] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 14:55:58] Allocated Data for AnimationComponent: 562.50 KB
+[2024-11-06 14:55:58] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 14:55:58] Allocated Data for AudioComponent: 257.81 KB
+[2024-11-06 14:55:58] Allocated Data for TextureComponent: 210.94 KB
+[2024-11-06 14:55:58] Allocated Data for ColorComponent: 281.25 KB
+[2024-11-06 14:55:58] System: TransformSystem
+[2024-11-06 14:55:58] System: ForcesSystem
+[2024-11-06 14:55:58] System: PhysicsSystem
+[2024-11-06 14:55:58] System: CollisionSystem
+[2024-11-06 14:55:58] System: LogicSystem
+[2024-11-06 14:55:58] System: TimerSystem
+[2024-11-06 14:55:58] System: AnimationSystem
+[2024-11-06 14:55:58] System: CameraSystem
+[2024-11-06 14:55:58] System: AudioSystem
+[2024-11-06 14:55:58] System: GraphicsSystem
+[2024-11-06 14:55:58] Load Prefab: Animated-Object-Test
+[2024-11-06 14:55:58] Load Prefab: AudioPlayer
+[2024-11-06 14:55:58] Load Prefab: Background
+[2024-11-06 14:55:58] Load Prefab: Collider
+[2024-11-06 14:55:58] Load Prefab: DefaultPrefab
+[2024-11-06 14:55:58] Load Prefab: Player
+[2024-11-06 14:55:58] Load Prefab: Slime
+[2024-11-06 14:55:58] Load Prefab: Wraith
+[2024-11-06 14:55:58] Loaded Level: SampleLevel
+[2024-11-06 14:55:58] Total Object Count: 7
+[2024-11-06 14:55:58] ------ Game is Initialising ------
+[2024-11-06 14:55:58] Lua Test Start: 14
+[2024-11-06 14:55:58] ------ Game is Playing ------
+
+Error Message: Failed to find game object with the name: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 216
+====================================
+====================================
+Error Report: 2024-11-06 14:56:03
+
+[2024-11-06 14:56:02] Console Initialised
+[2024-11-06 14:56:02] Using window settings from Assets/config.json
+[2024-11-06 14:56:03] Loaded Lua Script: BGMScript
+[2024-11-06 14:56:03] Loaded Lua Script: EnemyScript
+[2024-11-06 14:56:03] Loaded Lua Script: LuaTest
+[2024-11-06 14:56:03] Loaded Lua Script: PlayerScript
+[2024-11-06 14:56:03] Loaded Texture File: Background
+[2024-11-06 14:56:03] Loaded Texture File: Player
+[2024-11-06 14:56:03] Loaded Texture File: Slime
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle1
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle2
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle3
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle4
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle5
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle6
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle7
+[2024-11-06 14:56:03] Loaded Texture File: slime_idle8
+[2024-11-06 14:56:03] Loaded Texture File: slime_spritesheet
+[2024-11-06 14:56:03] Loaded Texture File: Wraith
+[2024-11-06 14:56:03] Loaded Music File: BGM1_WIP
+[2024-11-06 14:56:03] Loaded Music File: Megalovania
+[2024-11-06 14:56:03] Loaded Sound File: Footsteps
+[2024-11-06 14:56:03] Loaded Sound File: Roblox_Oof
+[2024-11-06 14:56:03] Loaded Sound File: Unlock
+[2024-11-06 14:56:03] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 14:56:03] Allocated Data for ForcesComponent: 117.19 KB
+[2024-11-06 14:56:03] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 14:56:03] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 14:56:03] Allocated Data for LogicComponent: 234.38 KB
+[2024-11-06 14:56:03] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 14:56:03] Allocated Data for AnimationComponent: 562.50 KB
+[2024-11-06 14:56:03] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 14:56:03] Allocated Data for AudioComponent: 257.81 KB
+[2024-11-06 14:56:03] Allocated Data for TextureComponent: 210.94 KB
+[2024-11-06 14:56:03] Allocated Data for ColorComponent: 281.25 KB
+[2024-11-06 14:56:03] System: TransformSystem
+[2024-11-06 14:56:03] System: ForcesSystem
+[2024-11-06 14:56:03] System: PhysicsSystem
+[2024-11-06 14:56:03] System: CollisionSystem
+[2024-11-06 14:56:03] System: LogicSystem
+[2024-11-06 14:56:03] System: TimerSystem
+[2024-11-06 14:56:03] System: AnimationSystem
+[2024-11-06 14:56:03] System: CameraSystem
+[2024-11-06 14:56:03] System: AudioSystem
+[2024-11-06 14:56:03] System: GraphicsSystem
+[2024-11-06 14:56:03] Load Prefab: Animated-Object-Test
+[2024-11-06 14:56:03] Load Prefab: AudioPlayer
+[2024-11-06 14:56:03] Load Prefab: Background
+[2024-11-06 14:56:03] Load Prefab: Collider
+[2024-11-06 14:56:03] Load Prefab: DefaultPrefab
+[2024-11-06 14:56:03] Load Prefab: Player
+[2024-11-06 14:56:03] Load Prefab: Slime
+[2024-11-06 14:56:03] Load Prefab: Wraith
+[2024-11-06 14:56:03] Loaded Level: SampleLevel
+[2024-11-06 14:56:03] Total Object Count: 7
+[2024-11-06 14:56:03] ------ Game is Initialising ------
+[2024-11-06 14:56:03] Lua Test Start: 14
+[2024-11-06 14:56:03] ------ Game is Playing ------
+
+Error Message: Failed to find game object with the name: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 216
+====================================
+====================================
+Error Report: 2024-11-06 14:57:10
+
+[2024-11-06 14:57:01] Console Initialised
+[2024-11-06 14:57:01] Using window settings from Assets/config.json
+[2024-11-06 14:57:02] Loaded Lua Script: BGMScript
+[2024-11-06 14:57:02] Loaded Lua Script: EnemyScript
+[2024-11-06 14:57:02] Loaded Lua Script: LuaTest
+[2024-11-06 14:57:02] Loaded Lua Script: PlayerScript
+[2024-11-06 14:57:02] Loaded Texture File: Background
+[2024-11-06 14:57:02] Loaded Texture File: Player
+[2024-11-06 14:57:02] Loaded Texture File: Slime
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle1
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle2
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle3
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle4
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle5
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle6
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle7
+[2024-11-06 14:57:02] Loaded Texture File: slime_idle8
+[2024-11-06 14:57:02] Loaded Texture File: slime_spritesheet
+[2024-11-06 14:57:02] Loaded Texture File: Wraith
+[2024-11-06 14:57:02] Loaded Music File: BGM1_WIP
+[2024-11-06 14:57:02] Loaded Music File: Megalovania
+[2024-11-06 14:57:02] Loaded Sound File: Footsteps
+[2024-11-06 14:57:02] Loaded Sound File: Roblox_Oof
+[2024-11-06 14:57:02] Loaded Sound File: Unlock
+[2024-11-06 14:57:02] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 14:57:02] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 14:57:02] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 14:57:02] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 14:57:02] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 14:57:02] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 14:57:02] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 14:57:02] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 14:57:02] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 14:57:02] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 14:57:02] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 14:57:02] System: TransformSystem
+[2024-11-06 14:57:02] System: ForcesSystem
+[2024-11-06 14:57:02] System: PhysicsSystem
+[2024-11-06 14:57:02] System: CollisionSystem
+[2024-11-06 14:57:02] System: LogicSystem
+[2024-11-06 14:57:02] System: TimerSystem
+[2024-11-06 14:57:02] System: AnimationSystem
+[2024-11-06 14:57:02] System: CameraSystem
+[2024-11-06 14:57:02] System: AudioSystem
+[2024-11-06 14:57:02] System: GraphicsSystem
+[2024-11-06 14:57:02] Load Prefab: Animated-Object-Test
+[2024-11-06 14:57:02] Load Prefab: AudioPlayer
+[2024-11-06 14:57:02] Load Prefab: Background
+[2024-11-06 14:57:02] Load Prefab: Collider
+[2024-11-06 14:57:02] Load Prefab: DefaultPrefab
+[2024-11-06 14:57:02] Load Prefab: Player
+[2024-11-06 14:57:02] Load Prefab: Slime
+[2024-11-06 14:57:02] Load Prefab: Wraith
+[2024-11-06 14:57:02] Loaded Level: SampleLevel
+[2024-11-06 14:57:02] Total Object Count: 7
+[2024-11-06 14:57:02] ------ Game has Stopped ------
+[2024-11-06 14:57:10] Loaded Level: SampleLevel
+[2024-11-06 14:57:10] Total Object Count: 7
+[2024-11-06 14:57:10] Loaded Lua Script: BGMScript
+[2024-11-06 14:57:10] Loaded Lua Script: EnemyScript
+[2024-11-06 14:57:10] Loaded Lua Script: LuaTest
+[2024-11-06 14:57:10] Loaded Lua Script: PlayerScript
+[2024-11-06 14:57:10] ------ Game is Initialising ------
+[2024-11-06 14:57:10] Lua Test Start: 14
+[2024-11-06 14:57:10] ------ Game is Playing ------
+
+Error Message: Failed to find game object with the name: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 216
+====================================
+====================================
+Error Report: 2024-11-06 14:58:29
+
+[2024-11-06 14:58:26] Console Initialised
+[2024-11-06 14:58:26] Using window settings from Assets/config.json
+[2024-11-06 14:58:27] Loaded Lua Script: BGMScript
+[2024-11-06 14:58:27] Loaded Lua Script: EnemyScript
+[2024-11-06 14:58:27] Loaded Lua Script: LuaTest
+[2024-11-06 14:58:27] Loaded Lua Script: PlayerScript
+[2024-11-06 14:58:27] Loaded Texture File: Background
+[2024-11-06 14:58:27] Loaded Texture File: Player
+[2024-11-06 14:58:27] Loaded Texture File: Slime
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle1
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle2
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle3
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle4
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle5
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle6
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle7
+[2024-11-06 14:58:27] Loaded Texture File: slime_idle8
+[2024-11-06 14:58:27] Loaded Texture File: slime_spritesheet
+[2024-11-06 14:58:27] Loaded Texture File: Wraith
+[2024-11-06 14:58:27] Loaded Music File: BGM1_WIP
+[2024-11-06 14:58:27] Loaded Music File: Megalovania
+[2024-11-06 14:58:27] Loaded Sound File: Footsteps
+[2024-11-06 14:58:27] Loaded Sound File: Roblox_Oof
+[2024-11-06 14:58:27] Loaded Sound File: Unlock
+[2024-11-06 14:58:27] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-06 14:58:27] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-06 14:58:27] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-06 14:58:27] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-06 14:58:27] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-06 14:58:27] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-06 14:58:27] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-06 14:58:27] Allocated Data for CameraComponent: 375.00 KB
+[2024-11-06 14:58:27] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-06 14:58:27] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-06 14:58:27] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-06 14:58:27] System: TransformSystem
+[2024-11-06 14:58:27] System: ForcesSystem
+[2024-11-06 14:58:27] System: PhysicsSystem
+[2024-11-06 14:58:27] System: CollisionSystem
+[2024-11-06 14:58:27] System: LogicSystem
+[2024-11-06 14:58:27] System: TimerSystem
+[2024-11-06 14:58:27] System: AnimationSystem
+[2024-11-06 14:58:27] System: CameraSystem
+[2024-11-06 14:58:27] System: AudioSystem
+[2024-11-06 14:58:27] System: GraphicsSystem
+[2024-11-06 14:58:27] Load Prefab: Animated-Object-Test
+[2024-11-06 14:58:27] Load Prefab: AudioPlayer
+[2024-11-06 14:58:27] Load Prefab: Background
+[2024-11-06 14:58:27] Load Prefab: Collider
+[2024-11-06 14:58:27] Load Prefab: DefaultPrefab
+[2024-11-06 14:58:27] Load Prefab: Player
+[2024-11-06 14:58:27] Load Prefab: Slime
+[2024-11-06 14:58:27] Load Prefab: Wraith
+[2024-11-06 14:58:27] Loaded Level: SampleLevel
+[2024-11-06 14:58:27] Total Object Count: 7
+[2024-11-06 14:58:27] ------ Game has Stopped ------
+[2024-11-06 14:58:29] Loaded Level: SampleLevel
+[2024-11-06 14:58:29] Total Object Count: 7
+[2024-11-06 14:58:29] Loaded Lua Script: BGMScript
+[2024-11-06 14:58:29] Loaded Lua Script: EnemyScript
+[2024-11-06 14:58:29] Loaded Lua Script: LuaTest
+[2024-11-06 14:58:29] Loaded Lua Script: PlayerScript
+[2024-11-06 14:58:29] ------ Game is Initialising ------
+[2024-11-06 14:58:29] Lua Test Start: 14
+[2024-11-06 14:58:29] ------ Game is Playing ------
+
+Error Message: Failed to find game object with the name: 
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Objects\game_object_manager.cpp
+Function: Engine::GameObjectManager::FindGameObjectByName
+Line: 216
+====================================

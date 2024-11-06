@@ -36,7 +36,7 @@ namespace Engine
 
 	void CameraSystem::Update()
 	{
-		ProcessEditorInput();
+		//ProcessEditorInput();
 		SetMainCamera();
 
 		// Get current game state
@@ -74,7 +74,7 @@ namespace Engine
 					break;
 				}
 				// For each camera attached to an object
-				size_t mainCameraIndex = GAME_OBJECT_MANAGER.FindGameObjectByName(CAMERA_MANAGER.mainCameraObject);
+				//size_t mainCameraIndex = GAME_OBJECT_MANAGER.FindGameObjectByName(CAMERA_MANAGER.mainCameraIndex);
 				for (size_t index : cameraPool.GetAllActiveObjectIndexes())
 				{
 					if (transformPool.IsObjectActive(index) == false) continue;
@@ -82,9 +82,10 @@ namespace Engine
 					TransformComponent& transform = transformPool.GetObjectReference(index);
 					CAMERA_MANAGER.cameras.push_back(static_cast<int>(index));
 					UpdateCamera(camera, transform);
-					if (index == mainCameraIndex)
+					if (index == CAMERA_MANAGER.mainCameraIndex)
 					{
-						CAMERA_MANAGER.SetActiveCamera(static_cast<int>(index), camera.worldToNDCTransform);
+						//CAMERA_MANAGER.SetActiveCamera(index);
+						CAMERA_MANAGER.UpdateCameraTransform(camera.worldToNDCTransform);
 					}
 
 				}
@@ -146,77 +147,78 @@ namespace Engine
 		camera.worldToNDCTransform = camera.cameraToNDCTransform * camera.viewTransform;
 	}
 
-	void CameraSystem::ProcessEditorInput()
-	{
-		// Return if the game is not in editor mode
-		if (Window::GLFWApplication::mode != Window::LaunchMode::Editor) return;
-
-		// Return if the game is playing
-		if (SCENE_MANAGER.GetCurrentGameState() == GameState::Playing) return;
-
-		// Process Input: Needed as ProcessInput is not called in editor mode
-		INPUT_MANAGER.ProcessInput(Window::GLFWApplication::ptrWindow);
-
-		// Control camera movement speed with Right and Left Arrow Keys
-		if (INPUT_MANAGER.CheckKeyTriggered(GLFW_KEY_RIGHT))
-		{
-			// Increase move speed
-			CAMERA_MANAGER.editorCamera.cameraMoveSpeed *= 2;
-		}
-
-		if (INPUT_MANAGER.CheckKeyTriggered(GLFW_KEY_LEFT))
-		{
-			// // Decrease move speed
-			CAMERA_MANAGER.editorCamera.cameraMoveSpeed /= 2;
-
-			// Ensure minimum speed of 1
-			if (CAMERA_MANAGER.editorCamera.cameraMoveSpeed == 0)
-			{
-				CAMERA_MANAGER.editorCamera.cameraMoveSpeed = 1;
-			}
-		}
-
-		// Move right
-		if (INPUT_MANAGER.CheckKeyPressed('D'))
-		{
-			CAMERA_MANAGER.editorCamera.position.x += CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
-		}
-
-		// Move left
-		if (INPUT_MANAGER.CheckKeyPressed('A')) 
-		{
-			CAMERA_MANAGER.editorCamera.position.x -= CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
-		}
-
-		// Move up
-		if (INPUT_MANAGER.CheckKeyPressed('W')) 
-		{
-			CAMERA_MANAGER.editorCamera.position.y -= CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
-		}
-
-		// Move down
-		if (INPUT_MANAGER.CheckKeyPressed('S')) 
-		{
-			CAMERA_MANAGER.editorCamera.position.y += CAMERA_MANAGER.editorCamera.cameraMoveSpeed;
-		}
-	}
+	//void CameraSystem::ProcessEditorInput()
+	//{
+	//	// Return if the game is not in editor mode
+	//	if (Window::GLFWApplication::mode != Window::LaunchMode::Editor) return;
+	//
+	//	// Return if the game is playing
+	//	if (SCENE_MANAGER.GetCurrentGameState() == GameState::Playing) return;
+	//
+	//	// Process Input: Needed as ProcessInput is not called in editor mode
+	//	INPUT_MANAGER.ProcessInput(Window::GLFWApplication::ptrWindow);
+	//
+	//	// Control camera movement speed with Right and Left Arrow Keys
+	//	if (INPUT_MANAGER.CheckKeyTriggered(GLFW_KEY_RIGHT))
+	//	{
+	//		// Increase move speed
+	//		CAMERA_MANAGER.editorCamera.cameraMoveSpeed *= 2;
+	//	}
+	//
+	//	if (INPUT_MANAGER.CheckKeyTriggered(GLFW_KEY_LEFT))
+	//	{
+	//		// // Decrease move speed
+	//		CAMERA_MANAGER.editorCamera.cameraMoveSpeed /= 2;
+	//
+	//		// Ensure minimum speed of 1
+	//		if (CAMERA_MANAGER.editorCamera.cameraMoveSpeed == 0)
+	//		{
+	//			CAMERA_MANAGER.editorCamera.cameraMoveSpeed = 1;
+	//		}
+	//	}
+	//
+	//	// Move right
+	//	if (INPUT_MANAGER.CheckKeyPressed('D'))
+	//	{
+	//		CAMERA_MANAGER.editorCamera.position.x += CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
+	//	}
+	//
+	//	// Move left
+	//	if (INPUT_MANAGER.CheckKeyPressed('A')) 
+	//	{
+	//		CAMERA_MANAGER.editorCamera.position.x -= CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
+	//	}
+	//
+	//	// Move up
+	//	if (INPUT_MANAGER.CheckKeyPressed('W')) 
+	//	{
+	//		CAMERA_MANAGER.editorCamera.position.y -= CAMERA_MANAGER.editorCamera.cameraMoveSpeed; 
+	//	}
+	//
+	//	// Move down
+	//	if (INPUT_MANAGER.CheckKeyPressed('S')) 
+	//	{
+	//		CAMERA_MANAGER.editorCamera.position.y += CAMERA_MANAGER.editorCamera.cameraMoveSpeed;
+	//	}
+	//}
 
 
 	void CameraSystem::SetMainCamera()
 	{
 		if (CAMERA_MANAGER.isCameraSet) return;
 
-		if (CAMERA_MANAGER.mainCameraObject.empty())
+		if (GAME_OBJECT_MANAGER.IsGameObjectActive(CAMERA_MANAGER.mainCameraIndex) == false &&
+			GAME_OBJECT_MANAGER.IsComponentActive<CameraComponent>(CAMERA_MANAGER.mainCameraIndex) == false)
 		{
 			CAMERA_MANAGER.SetDefaultCamera();
 		}
 		else
 		{
-			size_t mainCameraIndex = GAME_OBJECT_MANAGER.FindGameObjectByName(CAMERA_MANAGER.mainCameraObject);
+			size_t mainCameraIndex = CAMERA_MANAGER.mainCameraIndex;
 			auto& cameraPool = COMPONENT_MANAGER.GetComponentPool<CameraComponent>();
 			if (cameraPool.IsObjectActive(mainCameraIndex))
 			{
-				CAMERA_MANAGER.SetActiveCamera(static_cast<int>(mainCameraIndex));
+				CAMERA_MANAGER.SetActiveCamera(mainCameraIndex);
 			}
 		}
 		CAMERA_MANAGER.isCameraSet = true;

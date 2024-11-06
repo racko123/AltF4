@@ -1,11 +1,16 @@
 local PlayerScript = {}
 
 function PlayerScript:Start(identifier)
+    local force = GetForces(identifier)
+    local moveSpeed = 100
+    force:AddForce(Vector2D(0, -1), moveSpeed, -1, false)
+    force:AddForce(Vector2D(-1, 0), moveSpeed, -1, false)
+    force:AddForce(Vector2D(0, 1), moveSpeed, -1, false)
+    force:AddForce(Vector2D(1, 0), moveSpeed, -1, false)
 end
 
 function PlayerScript :Update(identifier)
 	local transform = GetTransform(identifier)
-    local moveSpeed = 100
     local scaleSpeed = 50 * DeltaTime()
     local rotationSpeed = 180 * DeltaTime()
 	local audio = GetAudio(identifier)
@@ -13,20 +18,28 @@ function PlayerScript :Update(identifier)
 	local force = GetForces(identifier)
 
 	if Input:CheckKeyHeld(KEY_W) then
-		force:AddForce(Vector2D(0, -1), moveSpeed, 0, true)
+        force:SetForce(0, true)
+    else
+        force:SetForce(0, false)
 	end
 
     if Input:CheckKeyHeld(KEY_A) then
-		force:AddForce(Vector2D(-1, 0), moveSpeed, 0, true)
-    end
+        force:SetForce(1, true)
+    else
+        force:SetForce(1, false)
+	end
 
     if Input:CheckKeyHeld(KEY_S) then
-		force:AddForce(Vector2D(0, 1), moveSpeed, 0, true)
-    end
+        force:SetForce(2, true)
+    else
+        force:SetForce(2, false)
+	end
 
     if Input:CheckKeyHeld(KEY_D) then
-		force:AddForce(Vector2D(1, 0), moveSpeed, 0, true)
-    end
+        force:SetForce(3, true)
+    else
+        force:SetForce(3, false)
+	end
 
     if Input:CheckKeyHeld(KEY_UP) then
         transform.scale.y = transform.scale.y + scaleSpeed

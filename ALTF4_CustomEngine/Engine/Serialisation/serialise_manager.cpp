@@ -208,6 +208,8 @@ namespace Engine
 
 		std::string fileName = levelFilePath + levelName + fileFormat;
 
+		jsonArray["MainCamera"] = cameraManager.mainCameraIndex;
+
 		for (auto const& [layerName, layer] : manager.GetLayers())
 		{	
 			//jsonArray["Layers"][layerName]["Priority"] = layer.priority;
@@ -424,6 +426,12 @@ namespace Engine
 			}
 		}
 
+		if (jsonArray.contains("MainCamera"))
+		{
+			int oldCameraID = jsonArray["MainCamera"].get<int>();
+			cameraManager.mainCameraIndex = idPairs[oldCameraID];
+		}
+
 		if (jsonArray.contains("Layers"))
 		{
 			for (auto const& [layerName, layerData] : jsonArray["Layers"].items())
@@ -442,12 +450,7 @@ namespace Engine
 					}
 				}
 			}
-		}
-
-		if (jsonArray.contains("MainCamera"))
-		{
-			cameraManager.mainCameraObject = jsonArray["MainCamera"];
-		}
+		}	
 	}
 
 	void SerialiseManager::LoadAllPrefabs()

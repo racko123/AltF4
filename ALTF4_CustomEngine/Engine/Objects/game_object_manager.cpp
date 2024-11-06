@@ -103,6 +103,7 @@ void Engine::GameObjectManager::RegisterPrefab(std::string const& name, GameObje
 
 	activeGameObjects_.erase(it);	
 	componentManager_.MarkAllComponentsAtIndex(gameObject);
+	RemoveGameObjectFromAllLayers(gameObject);
 
 	// Discard the previous prefab if it already exist in the system
 	for (size_t x = 0; x < prefabList_.size(); ++x)
@@ -334,15 +335,15 @@ void Engine::GameObjectManager::Clear()
 
 void Engine::GameObjectManager::AddGameObjectToLayer(GameObject gameObject, std::string const& layerName)
 {
-	auto it = gameObjectLayers_.find(layerName);
-	if (it != gameObjectLayers_.end())
-	{
+	//auto it = gameObjectLayers_.find(layerName);
+	//if (it != gameObjectLayers_.end())
+	//{
 		gameObjectLayers_[layerName].Add(gameObject);
-	}
-	else
-	{
-		Window::Console::Log("Warning: Attempted to AddToLayer but layer does not exist, " + layerName);
-	}
+	//}
+	//else
+	//{
+	//	Window::Console::Log("Warning: Attempted to AddToLayer but layer does not exist, " + layerName);
+	//}
 }
 
 void Engine::GameObjectManager::RemoveGameObjectFromLayer(GameObject gameObject, std::string const& layerName)

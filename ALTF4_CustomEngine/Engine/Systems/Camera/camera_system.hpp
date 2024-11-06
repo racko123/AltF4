@@ -61,7 +61,7 @@ namespace Engine
 
 		void SetMainCamera();
 
-		void ProcessEditorInput();
+		//void ProcessEditorInput();
 	};
 
 }

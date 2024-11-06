@@ -25,6 +25,54 @@ void Editor::GameEditor::DrawEditorGUI()
 {
 	if (ImGui::BeginMainMenuBar())
 	{
+		// Game State Controls
+		if (ImGui::BeginMenu("Controls"))
+		{
+			// Depending on the current game state, Play, Resume, Pause and Stop options become available
+			if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopped)
+			{
+				if (ImGui::MenuItem("Play"))
+				{
+					gameEngine_.GetSceneManager().LoadScene();
+
+					if (gameEngine_.GetScriptingManager().LoadLuaScripts() == true)
+					{
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
+						ImGui::SetWindowFocus("Game View");
+					}
+					else
+					{
+						Window::Console::Log("Game will not execute if Lua scripts cannot be compiled.");
+					}
+				}
+			}
+			else
+			{
+				if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Paused)
+				{
+					if (ImGui::MenuItem("Resume"))
+					{
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Resume);
+					}
+				}
+				else if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
+				{
+					if (ImGui::MenuItem("Pause"))
+					{
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused);
+					}
+				}
+
+				if (ImGui::MenuItem("Stop"))
+				{
+					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+					ImGui::SetWindowFocus("Scene View");
+				}
+			}
+
+			ImGui::EndMenu();
+		}
+
 		if (ImGui::BeginMenu("Style"))
 		{
 			if (ImGui::MenuItem("Classic"))
@@ -79,6 +127,48 @@ void Editor::GameEditor::DrawEditorGUI()
 
 			ImGui::EndMenu();
 		}
+
+		// Debug Controls
+		if (ImGui::BeginMenu("Debug"))
+		{
+			//if (ImGui::MenuItem("Draw Transform"))
+			//{
+			//	gameEngine_.SetDebugMode(Engine::DebugMode::Transform);
+			//	Window::Console::Log("Debug Mode: Transform");
+			//}
+
+			if (ImGui::MenuItem("Draw Collision"))
+			{
+				gameEngine_.SetDebugMode(Engine::DebugMode::Collision);
+				Window::Console::Log("Debug Mode: Collision");
+			}
+
+			if (ImGui::MenuItem("Draw Physics"))
+			{
+				gameEngine_.SetDebugMode(Engine::DebugMode::Physics);
+				Window::Console::Log("Debug Mode: Physics");
+			}
+
+			//if (ImGui::MenuItem("Draw Logic"))
+			//{
+			//	gameEngine_.SetDebugMode(Engine::DebugMode::Logic);
+			//	Window::Console::Log("Debug Mode: Logic");
+			//}
+
+			if (ImGui::MenuItem("Enable All"))
+			{
+				gameEngine_.SetDebugMode(Engine::DebugMode::Enabled);
+				Window::Console::Log("Debug Mode: Enabled");
+			}
+
+			if (ImGui::MenuItem("Disable"))
+			{
+				gameEngine_.SetDebugMode(Engine::DebugMode::Disabled);
+				Window::Console::Log("Debug Mode: Disabled");
+			}
+
+			ImGui::EndMenu();
+		}
 	}
 	ImGui::EndMainMenuBar();
 
@@ -89,8 +179,14 @@ void Editor::GameEditor::DrawEditorGUI()
 	DrawPrefabList();
 	DrawConsole();
 	DrawDiagonostic();
-	DrawSceneView();
-	DrawGameView();
+	if ((gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopped))
+	{
+		DrawSceneView();
+	}
+	else
+	{
+		DrawGameView();
+	}
 	DrawInspector();
 
 	errorPopUp_.DrawErrorPopUp();
@@ -543,7 +639,8 @@ void Editor::GameEditor::DrawSceneHierachy()
 		{
 			if (ImGui::MenuItem("Create New Game Object"))
 			{
-				gameEngine_.GetGameObjectManager().CreateGameObject();
+				Engine::GameObject gameObject = gameEngine_.GetGameObjectManager().CreateGameObject();
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
 			}
 
 			if (ImGui::BeginMenu("Create Prefab Instance"))
@@ -552,7 +649,8 @@ void Editor::GameEditor::DrawSceneHierachy()
 				{
 					if (ImGui::MenuItem(prefab.first.c_str()))
 					{
-						gameEngine_.GetGameObjectManager().CreatePrefabInstance(prefab.first);
+						Engine::GameObject gameObject = gameEngine_.GetGameObjectManager().CreatePrefabInstance(prefab.first);
+						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
 					}
 				}
 				ImGui::EndMenu();
@@ -1873,92 +1971,99 @@ void Editor::GameEditor::DrawInspector()
 void Editor::GameEditor::DrawSceneView()
 {
 	// Start of GUI
-	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_MenuBar |
-		ImGuiWindowFlags_AlwaysHorizontalScrollbar |
-		ImGuiWindowFlags_AlwaysVerticalScrollbar);
-
-	// Menu Bar Controls for Game View
-	if (ImGui::BeginMenuBar())
+	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_Default |
+		ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+	
+	// Zoom in and out editor camera
+	if (ImGui::IsWindowFocused())
 	{
-		// Game State Controls
-		if (ImGui::BeginMenu("Controls"))
+		static float defaultScrollSpeed = 200.0f;
+		static float defaultMoveSpeed = 100.0f;
+		float scrollSpeed = defaultScrollSpeed * ImGui::GetIO().DeltaTime;
+		float moveSpeed = defaultMoveSpeed * ImGui::GetIO().DeltaTime;
+
+		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_W)) gameEngine_.GetCameraManager().editorCamera.position.y -= moveSpeed;
+		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_A)) gameEngine_.GetCameraManager().editorCamera.position.x -= moveSpeed;
+		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_S)) gameEngine_.GetCameraManager().editorCamera.position.y += moveSpeed;
+		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_D)) gameEngine_.GetCameraManager().editorCamera.position.x += moveSpeed;
+		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_Q)) gameEngine_.GetCameraManager().editorCamera.height -= scrollSpeed;
+		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_E)) gameEngine_.GetCameraManager().editorCamera.height += scrollSpeed;
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_UpArrow))
 		{
-			// Depending on the current game state, Play, Resume, Pause and Stop options become available
-			if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopped)
-			{
-				if (ImGui::MenuItem("Play"))
-				{
-					gameEngine_.GetSceneManager().LoadScene();
-
-					if (gameEngine_.GetScriptingManager().LoadLuaScripts() == true)
-					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
-						ImGui::SetWindowFocus("Game View");
-					}
-					else
-					{
-						Window::Console::Log("Game will not execute if Lua scripts cannot be compiled.");
-					}
-				}
-			}
-			else
-			{
-				if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Paused)
-				{
-					if (ImGui::MenuItem("Resume"))
-					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Resume);
-					}
-				}
-				else if (gameEngine_.GetSceneManager().GetCurrentGameState() == Engine::GameState::Playing)
-				{
-					if (ImGui::MenuItem("Pause"))
-					{
-						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused);
-					}
-				}
-
-				if (ImGui::MenuItem("Stop"))
-				{
-					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
-				}
-			}
-
-			ImGui::EndMenu();
+			defaultMoveSpeed += 50.0f;
+			defaultMoveSpeed = std::clamp(defaultMoveSpeed, 50.0f, 1000.0f);
+			Window::Console::Log("Camera Move Speed: " + std::to_string(defaultMoveSpeed));
 		}
 
-		ImGui::EndMenuBar();
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_DownArrow)) 
+		{
+			defaultMoveSpeed -= 50.0f;
+			defaultMoveSpeed = std::clamp(defaultMoveSpeed, 50.0f, 1000.0f);
+			Window::Console::Log("Camera Move Speed: " + std::to_string(defaultMoveSpeed));
+		}
+
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_LeftArrow)) 
+		{
+			defaultScrollSpeed -= 50.0f;
+			defaultScrollSpeed = std::clamp(defaultScrollSpeed, 50.0f, 1000.0f);
+			Window::Console::Log("Camera Scroll Speed: " + std::to_string(defaultScrollSpeed));
+		}
+
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_RightArrow)) 
+		{
+			defaultScrollSpeed += 50.0f;
+			defaultScrollSpeed = std::clamp(defaultScrollSpeed, 50.0f, 1000.0f);
+			Window::Console::Log("Camera Scroll Speed: " + std::to_string(defaultScrollSpeed));
+		}
 	}
 
 	// Window Size for Scene View Render
 	ImVec2 availableSize = ImGui::GetContentRegionAvail();
-	float newWidth = availableSize.x;
-	float newHeight = availableSize.x / static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-	if (newHeight > availableSize.y)
-	{
-		newHeight = availableSize.y;
-		newWidth = availableSize.y * static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-	}
-	ImVec2 windowSize(newWidth, newHeight);
+	ImVec2 windowSize = availableSize;
+
+	auto& editorCamera = gameEngine_.GetCameraManager().editorCamera;
+
+	//editorCamera.height = availableSize.y;//static_cast<float>(Window::GLFWApplication::windowHeight);
+	//editorCamera.position = { availableSize.x / 2.0f, availableSize.y / 2.0f };//{ Window::GLFWApplication::windowWidth / 2.0f, Window::GLFWApplication::windowHeight / 2.0f };
+	editorCamera.scale = { availableSize.x, availableSize.y };//{ static_cast<float>(Window::GLFWApplication::windowWidth), static_cast<float>(Window::GLFWApplication::windowHeight) };
+	editorCamera.aspectRatio = availableSize.x / availableSize.y; //static_cast<float>(Window::GLFWApplication::windowAspectRatio);
+	gameEngine_.GetCameraManager().CalculateEditorCameraWorldToNDCTransform();
+
+	//float newWidth = availableSize.x;
+	//float newHeight = availableSize.x / static_cast<float>(Window::GLFWApplication::windowAspectRatio);
+	//if (newHeight > availableSize.y)
+	//{
+	//	newHeight = availableSize.y;
+	//	newWidth = availableSize.y * static_cast<float>(Window::GLFWApplication::windowAspectRatio);
+	//}
+	//ImVec2 windowSize(newWidth, newHeight);
 
 	// Get camera offsets if any
 	ImVec2 cameraOffset{}; // 0, 0 by default
-	float cameraScale{1.0f}; // using float since scale is linear based on aspect ratio
-	int activeCamera = gameEngine_.GetCameraManager().GetActiveCamera();
-	if (activeCamera >= 0 &&
-		gameEngine_.GetComponentManager().GetComponentPool<Engine::CameraComponent>().IsObjectActive(activeCamera) &&
-		gameEngine_.GetComponentManager().GetComponentPool<Engine::TransformComponent>().IsObjectActive(activeCamera))
-	{
-		Engine::CameraComponent& camera = gameEngine_.GetComponentManager().
-			GetComponentPool<Engine::CameraComponent>().GetObjectReference(activeCamera);
-		Engine::TransformComponent& cameraTransform = gameEngine_.GetComponentManager().
-			GetComponentPool<Engine::TransformComponent>().GetObjectReference(activeCamera);
-		// calculates camera scale based on aspect ratio
-		cameraScale = Window::GLFWApplication::windowHeight / static_cast<float>(camera.cameraHeight);
-		// calculates camera offset to center
-		cameraOffset.x = cameraTransform.position.x - Window::GLFWApplication::windowWidth / 2.0f / cameraScale;
-		cameraOffset.y = cameraTransform.position.y - Window::GLFWApplication::windowHeight / 2.0f / cameraScale;
-	}
+	ImVec2 cameraScale{1.0f, 1.0f}; // using float since scale is linear based on aspect ratio
+	
+	//cameraScale.y = windowSize.y / static_cast<float>(editorCamera.height);
+	//cameraScale.x = 2.0f; // windowSize.x / (editorCamera.aspectRatio * cameraScale.y);
+
+	// calculates camera offset to center
+	cameraOffset.x = editorCamera.position.x - windowSize.x / 2.0f;
+	cameraOffset.y = editorCamera.position.y - windowSize.y / 2.0f;
+
+	//if (activeCamera >= 0 &&
+	//	gameEngine_.GetComponentManager().GetComponentPool<Engine::CameraComponent>().IsObjectActive(activeCamera) &&
+	//	gameEngine_.GetComponentManager().GetComponentPool<Engine::TransformComponent>().IsObjectActive(activeCamera))
+	//{
+	//	Engine::CameraComponent& camera = gameEngine_.GetComponentManager().
+	//		GetComponentPool<Engine::CameraComponent>().GetObjectReference(activeCamera);
+	//	Engine::TransformComponent& cameraTransform = gameEngine_.GetComponentManager().
+	//		GetComponentPool<Engine::TransformComponent>().GetObjectReference(activeCamera);
+	//
+	//	// calculates camera scale based on aspect ratio
+	//	cameraScale = Window::GLFWApplication::windowHeight / static_cast<float>(camera.cameraHeight);
+	//	// calculates camera offset to center
+	//	cameraOffset.x = cameraTransform.position.x - Window::GLFWApplication::windowWidth / 2.0f / cameraScale;
+	//	cameraOffset.y = cameraTransform.position.y - Window::GLFWApplication::windowHeight / 2.0f / cameraScale;
+	//}
 
 	// Position of image from the top left
 	ImVec2 imagePosition = ImGui::GetCursorScreenPos();
@@ -1992,14 +2097,14 @@ void Editor::GameEditor::DrawSceneView()
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(selectedIdentifier_);
 
 		ImVec2 normalisedPosition = ImVec2(
-			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale,
-			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale);
+			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale.x,
+			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale.y);
 		ImVec2 scenePosition = ImVec2(
 			normalisedPosition.x * windowSize.x + imagePosition.x,
 			normalisedPosition.y * windowSize.y + imagePosition.y);
 
-		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
-			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
+		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale.x / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y * cameraScale.y / Window::GLFWApplication::windowHeight);
 		ImVec2 sceneScale = ImVec2(
 			normalisedScale.x * windowSize.x,
 			normalisedScale.y * windowSize.y);
@@ -2084,13 +2189,13 @@ void Editor::GameEditor::DrawSceneView()
 				ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
 				if (isDraggingXAxis)
 				{
-					transformComponent.position.x += mouseDelta.x *
-						(Window::GLFWApplication::windowWidth / windowSize.x);
+					transformComponent.position.x += mouseDelta.x; //*
+						//(Window::GLFWApplication::windowWidth / windowSize.x);
 				}
 				if (isDraggingYAxis)
 				{
-					transformComponent.position.y += mouseDelta.y *
-						(Window::GLFWApplication::windowHeight / windowSize.y);
+					transformComponent.position.y += mouseDelta.y; //*
+						//(Window::GLFWApplication::windowHeight / windowSize.y);
 				}
 				ImGui::ResetMouseDragDelta(ImGuiMouseButton_Left);
 			}
@@ -2110,18 +2215,18 @@ void Editor::GameEditor::DrawSceneView()
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(gameObject);
 
 		// scale cannot be 0
-		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0 || cameraScale == 0) continue;
+		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0 || cameraScale.x == 0 || cameraScale.y == 0) continue;
 
 		ImVec2 normalisedScale = ImVec2(
-			transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
-			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
+			transformComponent.scale.x * cameraScale.x / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y * cameraScale.y / Window::GLFWApplication::windowHeight);
 		ImVec2 sceneScale = ImVec2(
 			normalisedScale.x * windowSize.x,
 			normalisedScale.y * windowSize.y);
 
 		ImVec2 normalisedPosition = ImVec2(
-			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale,
-			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale);
+			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale.x,
+			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale.y);
 		ImVec2 scenePosition = ImVec2(
 			normalisedPosition.x * windowSize.x + imagePosition.x - (sceneScale.x / 2.0f),
 			normalisedPosition.y * windowSize.y + imagePosition.y - (sceneScale.y / 2.0f));
@@ -2149,54 +2254,6 @@ void Editor::GameEditor::DrawGameView()
 {
 	// Start of GUI
 	ImGui::Begin("Game View", nullptr, CustomWindowFlags_MenuBar);
-
-	// Debug Draw
-	if (ImGui::BeginMenuBar())
-	{
-		// Debug Controls
-		if (ImGui::BeginMenu("Debug"))
-		{
-			//if (ImGui::MenuItem("Draw Transform"))
-			//{
-			//	gameEngine_.SetDebugMode(Engine::DebugMode::Transform);
-			//	Window::Console::Log("Debug Mode: Transform");
-			//}
-
-			if (ImGui::MenuItem("Draw Collision"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Collision);
-				Window::Console::Log("Debug Mode: Collision");
-			}
-
-			if (ImGui::MenuItem("Draw Physics"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Physics);
-				Window::Console::Log("Debug Mode: Physics");
-			}
-
-			//if (ImGui::MenuItem("Draw Logic"))
-			//{
-			//	gameEngine_.SetDebugMode(Engine::DebugMode::Logic);
-			//	Window::Console::Log("Debug Mode: Logic");
-			//}
-
-			if (ImGui::MenuItem("Enable All"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Enabled);
-				Window::Console::Log("Debug Mode: Enabled");
-			}
-
-			if (ImGui::MenuItem("Disable"))
-			{
-				gameEngine_.SetDebugMode(Engine::DebugMode::Disabled);
-				Window::Console::Log("Debug Mode: Disabled");
-			}
-
-			ImGui::EndMenu();
-		}
-
-		ImGui::EndMenuBar();
-	}
 
 	// Window Size for Game Render
 	ImVec2 availableSize = ImGui::GetContentRegionAvail();
