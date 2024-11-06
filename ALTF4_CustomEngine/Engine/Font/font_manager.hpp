@@ -24,7 +24,8 @@
 // Font loader reference
 #include "font_loader.hpp"
 
-#include "placeholder_font_rendering.hpp"
+// Reference to GLFW Application
+#include "../../Window/Application/glfw_application.hpp"
 
 //===================//
 //  DECLARATIONS
@@ -35,12 +36,11 @@ namespace Engine
 	class FontManager
 	{
 	public:
-		void LoadFonts(const std::string& fontName, unsigned int fontSize);
+		FontManager();
 
-		FontLoader* getFont(const std::string& fontName) const;
+		static void RenderText(FontLoader* currentFont, const std::string& text, Vector2D& position, const Vector2D& scale);
 
-		std::unordered_map<std::string, std::unique_ptr<FontLoader>> fonts;
-
+		static inline GLuint textVAO, textVBO;
 	};
 
 } //end of namespace Engine

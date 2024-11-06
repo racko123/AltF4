@@ -223,7 +223,22 @@ void Engine::AssetManager::LoadShaderFiles()
     }
 }
 
-
+void Engine::AssetManager::LoadFontFiles()
+{
+    fonts_.clear();
+    for (FileDirectory const& directory : FindFiles(fontFileDirectory, fontFileExtension))
+    {
+        if (fonts_.find(directory.second) != fonts_.end())
+        {
+            Window::Console::Log("Replacing Font File: " + directory.second);
+            fonts_.erase(directory.second);
+        }
+        auto newFont = std::make_unique<FontLoader>();
+        newFont->LoadFont(directory.first);
+        fonts_.emplace(directory.second, std::move(newFont));
+        Window::Console::Log("Loaded Font File: " + directory.second);
+    }
+}
 
 std::unordered_map<std::string, GLuint> const& Engine::AssetManager::GetAllTextures() const
 {
@@ -266,6 +281,28 @@ bool Engine::AssetManager::HasShader(std::string const& fileName) const
 {
     auto it = shaders_.find(fileName);
     return (it != shaders_.end());
+}
+
+std::unordered_map<std::string, std::unique_ptr<Engine::FontLoader>>& Engine::AssetManager::GetAllFonts()
+{
+    return fonts_;
+}
+
+Engine::FontLoader* Engine::AssetManager::GetFont(std::string const& fileName)
+{
+    auto it = fonts_.find(fileName);
+    if (it == fonts_.end())
+    {
+        THROW_ERROR("Font not found: " + fileName);
+    }
+
+    return it->second.get();
+}
+
+bool Engine::AssetManager::HasFont(std::string const& fileName) const
+{
+    auto it = fonts_.find(fileName);
+    return (it != fonts_.end());
 }
 
 std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllSounds() const
@@ -344,4 +381,5 @@ void Engine::AssetManager::Clear()
     music_.clear();
     sounds_.clear();
     shaders_.clear();
+    fonts_.clear();
 }

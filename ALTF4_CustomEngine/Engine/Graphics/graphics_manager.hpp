@@ -24,6 +24,9 @@
 // Helper class for asset manager for data
 #include "../Assets/asset_manager.hpp"
 
+// Helper class for font manager for font data
+#include "../Font/font_manager.hpp"
+
 // Reference to GLFW Application
 #include "../../Window/Application/glfw_application.hpp"
 
@@ -88,6 +91,10 @@ namespace Engine
 
 		// Render with color
 		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader);
+
+		// Render with Text
+		//DrawText(text, vec(postion), scale, rotation, color, shader)
+		void DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, const Vector2D& scale, Color4D const& color, Shader& componentShader);
 
 		// Draw a line with the specified start and end positions, color, and line width
 		void DebugDrawLine
@@ -172,6 +179,7 @@ namespace Engine
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
 		// counts for draw calls
+		GLuint drawCallTextCount;
 		GLuint drawCallTextureCount;
 		GLuint drawCallColorCount;
 		GLuint drawCallCount;

@@ -45,7 +45,7 @@ namespace Engine
     void FontLoader::LoadCharacters()
     {
         // clear the map (if any)
-        characters_.clear();
+        characters.clear();
 
         glPixelStorei(GL_UNPACK_ALIGNMENT, 1); // disable byte-alignment restriction
 
@@ -87,7 +87,7 @@ namespace Engine
                 glm::ivec2(face_->glyph->bitmap_left, face_->glyph->bitmap_top),
                 static_cast<unsigned int>(face_->glyph->advance.x)
             };
-            characters_.insert(std::pair<char, Character>(c, character));
+            characters.insert(std::pair<char, Character>(c, character));
         }
     }
 

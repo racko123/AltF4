@@ -195,7 +195,7 @@ namespace Engine
 			// Getter for CameraManager
 			CameraManager& GetCameraManager() { return cameraManager_; }
 
-			// Getter for FontManager
+			// Getter for CameraManager
 			FontManager& GetFontManager() { return fontManager_; }
 
 		private:
@@ -215,15 +215,12 @@ namespace Engine
 			ComponentManager componentManager_;
 			AudioManager audioManager_;
 			CameraManager cameraManager_;
-			GraphicsManager graphicsManager_;
 			FontManager fontManager_;
-
 			// Requires Depedencies
 			GameObjectManager gameObjectManager_;		
 			SerialiseManager serialiseManager_;
 			SceneManager sceneManager_;			
-			AnimationManager animationManager_;
-
+			GraphicsManager graphicsManager_;	
 			// System Services consolidate ALL managers
 			// Dont define any managers after services
 			SystemServices services_;

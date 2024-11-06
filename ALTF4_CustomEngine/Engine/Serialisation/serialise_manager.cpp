@@ -155,6 +155,15 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<TimerComponent>(prefab), jsonFile["TimerComponent"]);
 		}
 
+		if (jsonFile.contains("TextComponent"))
+		{
+			if (manager.IsComponentActive<TextComponent>(prefab) == false)
+			{
+				manager.AddComponent<TextComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(prefab), jsonFile["TextComponent"]);
+		}
+
 		if (manager.IsPrefabRegistered(prefabName) == false)
 		{
 			manager.RegisterPrefab(prefabName, prefab);
@@ -423,6 +432,17 @@ namespace Engine
 					ComponentSerialiser::Deserialise(manager.GetComponent<AnimationComponent>(gameObject), jsonFile["AnimationComponent"]);
 					if (isPrefab) manager.GetObjectData(gameObject).lockAnimation = false;
 				}
+
+				if (jsonFile.contains("TextComponent"))
+				{
+					if (manager.IsComponentActive<TextComponent>(gameObject) == false)
+					{
+						manager.AddComponent<TextComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(gameObject), jsonFile["TextComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockAnimation = false;
+				}
 			}
 		}
 
@@ -583,6 +603,12 @@ namespace Engine
 		{
 			if (data.isPrefabInstance == false || data.lockAnimation == false)
 				ComponentSerialiser::Serialise(manager.GetComponent<AnimationComponent>(obj), jsonFile["AnimationComponent"]);
+		}
+
+		if (manager.IsComponentActive<TextComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockAnimation == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<TextComponent>(obj), jsonFile["TextComponent"]);
 		}
 	}
 
