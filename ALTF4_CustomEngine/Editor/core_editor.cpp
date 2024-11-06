@@ -1482,7 +1482,7 @@ void Editor::GameEditor::DrawSceneView()
 
 	// Get camera offsets if any
 	ImVec2 cameraOffset{}; // 0, 0 by default
-	float cameraScale{1.0f}; // using float since scale is linear based on aspect ratio
+	float cameraScale{ 1.0f }; // using float since scale is linear based on aspect ratio
 	int activeCamera = gameEngine_.GetCameraManager().GetActiveCamera();
 	if (activeCamera >= 0 &&
 		gameEngine_.GetComponentManager().GetComponentPool<Engine::CameraComponent>().IsObjectActive(activeCamera) &&
@@ -1819,6 +1819,10 @@ void Editor::GameEditor::DrawConsole()
 
 void Editor::GameEditor::DrawDiagonostic()
 {
+	static bool kb{ false };
+	char format[50];
+	std::string str{};
+
 	ImGui::Begin("Diagnostics", NULL, CustomWindowFlags_Default);
 	ImGui::BeginTabBar("Diagnostics");
 
@@ -1866,11 +1870,33 @@ void Editor::GameEditor::DrawDiagonostic()
 
 	if (ImGui::BeginTabItem("Memory"))
 	{
+
+		if (ImGui::Button("Display In Bytes"))
+		{
+			kb = false;
+		}
+
+		ImGui::SameLine();
+
+		if (ImGui::Button("Display In KBytes"))
+		{
+			kb = true;
+		}
+
 		ImGui::Text("Object Count: %d", gameEngine_.GetGameObjectManager().GetAllActiveGameObjects().size());
 		ImGui::Spacing();
-		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation() / 1024;
-		ImGui::Text("Memory Allocated for Components: %zu KB", totalMemory);
-		ImGui::Spacing();
+		size_t totalMemory = gameEngine_.GetComponentManager().GetTotalAllocation();
+
+		if (kb)
+		{
+			ImGui::Text("Memory Allocated for Components: %zu KBytes", totalMemory / 1024);
+			ImGui::Spacing();
+		}
+		else
+		{
+			ImGui::Text("Memory Allocated for Components: %zu Bytes", totalMemory);
+			ImGui::Spacing();
+		}
 
 		for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 		{
@@ -1927,9 +1953,22 @@ void Editor::GameEditor::DrawDiagonostic()
 			}
 
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-			std::string displayName = objectName + " (ID: " + std::to_string(identifier) + "): " + std::to_string(memory) + " Bytes";
-			ImGui::TextUnformatted(displayName.c_str());
-			ImGui::Spacing();
+
+			if (kb)
+			{
+				std::snprintf(format, sizeof(format), "%s (ID: %zu): %.3f KBytes", objectName.c_str(), identifier, (memory / 1024.0));
+				str = std::string(format);
+				ImGui::TextUnformatted(str.c_str());
+				ImGui::Spacing();
+			}
+			else
+			{
+				std::snprintf(format, sizeof(format), "%s (ID: %zu): %zu Bytes", objectName.c_str(), identifier, memory);
+				str = std::string(format);
+				ImGui::TextUnformatted(str.c_str());
+				ImGui::Spacing();
+			}
+
 		}
 
 		ImGui::EndTabItem();

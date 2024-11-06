@@ -54,6 +54,8 @@ namespace Engine
 		// Draws the performance of each system in Graphical format
 		void DrawGraph();
 
+		void DrawLineNumber(float maxval, float scale, ImVec2 pos, ImVec2 size, ImDrawList* drawlist);
+
 		// Resets the recorded performance values (Based on GameState in core_editor)
 		void ResetContainers();
 
