@@ -32,10 +32,15 @@ function BGMScript:Update(identifier)
 		audio:Toggle()
 	end
 
-	-- play sounds
+	-- play sounds (2 sfx via key bind), +1 sfx when character walks
 	if Input:CheckKeyTriggered(KEY_1) then
+		PlayAudioOneShot("Electricity_Spark", sfxVolume)
+	end
+
+	if Input:CheckKeyTriggered(KEY_2) then
 		PlayAudioOneShot("Unlock", sfxVolume)
 	end
+
 end
 
 function BGMScript:Exit(identifier)
