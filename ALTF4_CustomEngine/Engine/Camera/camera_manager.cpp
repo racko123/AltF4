@@ -26,8 +26,8 @@ namespace Engine
 	CameraManager::CameraManager()
 	{
 		// starting offset (may not be accurate)
-		editorCamera.height = static_cast<float>(Window::GLFWApplication::windowHeight);
-		editorCamera.position = { Window::GLFWApplication::windowWidth / 2.0f, Window::GLFWApplication::windowHeight / 2.0f };
+		editorCamera.height = static_cast<float>(Window::GLFWApplication::windowDefaultHeight);
+		//editorCamera.position = { Window::GLFWApplication::windowWidth / 2.0f, Window::GLFWApplication::windowHeight / 2.0f };
 		//editorCamera.scale = {static_cast<float>(Window::GLFWApplication::windowWidth), static_cast<float>(Window::GLFWApplication::windowHeight)};
 		//editorCamera.aspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
 		//
@@ -58,14 +58,14 @@ namespace Engine
 		//}
 
 		// Offset from left origin at (0, 0) 
-		GLfloat centerXOffset = Window::GLFWApplication::windowWidth / 2.0f;
-		GLfloat centerYOffset = Window::GLFWApplication::windowHeight / 2.0f;
+		//GLfloat centerXOffset = Window::GLFWApplication::windowWidth / 2.0f;
+		//GLfloat centerYOffset = Window::GLFWApplication::windowHeight / 2.0f;
 
 		// Translate the camera 
 		CreateTranslationMatrix
 		(
-			editorCamera.viewTransform, -editorCamera.position.x + centerXOffset, 
-			editorCamera.position.y - centerYOffset
+			editorCamera.viewTransform, -editorCamera.position.x,// + centerXOffset, 
+			editorCamera.position.y// - centerYOffset
 		);
 
 		// Calculate the width 
