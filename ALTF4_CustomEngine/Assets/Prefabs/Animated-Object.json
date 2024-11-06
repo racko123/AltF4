@@ -1,5 +1,23 @@
 {
-    "Name": "Animated-Object-Test",
+    "Name": "Animated-Object",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            1000.0,
+            300.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            100.0,
+            100.0
+        ],
+        "Tag": 0
+    },
     "AnimationComponent": {
         "Animations": {
             "idle": {
@@ -13,20 +31,10 @@
                     "slime_idle7",
                     "slime_idle8"
                 ],
-                "frameDuration": 0.2,
+                "frameDuration": 0.20000000298023224,
                 "isLooping": true
             }
         },
         "defaultAnimation": "idle"
-    },
-    "TransformComponent": {
-        "Position": [1000.0, 300.0],
-        "Scale": [100.0, 100.0],
-        "Rotation": 0.0
-    },
-    "TextureComponent": {
-        "ModelReference": "slime_idle1",
-        "ShaderReference": "texture",
-        "Layer": 2
     }
 }

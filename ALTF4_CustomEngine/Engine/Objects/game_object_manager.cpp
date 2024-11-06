@@ -74,8 +74,7 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 			data.isAPrefab = false;
 			data.isPrefabInstance = true;
 			data.prefabName = name;
-			data.lockPhysics = data.lockTransform = data.lockTexture = 
-				data.lockColor = data.lockCollision = data.lockLogic = true;
+			data.LockAll();
 			componentManager_.CopyAllComponentsAtIndex(gameObject, prefabList_[x].second);
 			return gameObject;
 		}

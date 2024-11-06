@@ -29,6 +29,11 @@
 //  DECLARATIONS
 //===================//
 
+namespace Editor
+{
+    class GameEditor; // forward declaration
+}
+
 namespace Engine 
 {
 
@@ -101,6 +106,7 @@ namespace Engine
 
         friend class AnimationSystem;                                   // system access to private members
         friend class ComponentSerialiser;                               // serializer access to private members
+        friend class Editor::GameEditor;                                        // game editor to view and change values
 
     };
 

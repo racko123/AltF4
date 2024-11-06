@@ -65,6 +65,14 @@ namespace Engine
 		bool lockForces{ false };
 		bool lockTimer{ false };
 		bool lockText{ false };
+		
+		void LockAll()
+		{
+			lockPhysics = lockTransform = lockTexture =
+				lockColor = lockCollision = lockLogic =
+				lockCamera = lockAnimation = lockAudio =
+				lockText = true;
+		}
 
 		void Reset()
 		{

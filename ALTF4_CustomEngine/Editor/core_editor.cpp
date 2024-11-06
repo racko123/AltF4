@@ -1660,21 +1660,54 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::BeginDisabled(objectData.lockAnimation);
 
 					// Animation
-					ImGui::Text("Animation:");
-					static std::string animationName;
-					ImGui::InputText("##AnimationName", &animationName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
-					if (ImGui::Button("Set Animation"))
+					ImGui::Text("Current Animation:");
+					ImGui::InputText("##AnimationName", &animation.currentAnimation_, 
+						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+					
+					ImGui::Text("Animation Data:");
+					int x = 0;
+					for (auto& [name, data] : animation.animations_)
 					{
-						try
+						if (ImGui::CollapsingHeader(("Animation: " + name).c_str()))
 						{
-							animation.PlayAnimation(animationName);
-						}
-						catch (ErrorInfo const& error)
-						{
-							Window::Console::Log(error.what());
-						}
+							ImGui::Text("Name of Animation:");
+							ImGui::InputText(("##AnimationName" + std::to_string(x)).c_str(), &data.name,
+								ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+							ImGui::Separator();
+							for (int y{}; y < data.frames.size(); ++y)
+							{
+								ImGui::InputText(("##AnimationDataFrameName" + std::to_string(x) + std::to_string(y)).c_str(),
+									&data.frames[y].textureName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+								ImGui::SameLine();
+								if (ImGui::Button(("[TBD] Remove##AnimationDataFrame" + std::to_string(x) + std::to_string(y)).c_str()))
+								{
 
-						animationName.clear();
+								}
+							}
+
+							if (ImGui::Button(("Add Animation Frame##" + std::to_string(x)).c_str()))
+							{
+								data.frames.push_back(Engine::Frame());
+							}
+
+							ImGui::Text("Duration:");
+							ImGui::InputFloat(("##AnimationDuration" + std::to_string(x)).c_str(), &data.totalDuration);
+
+							ImGui::Text("Is Looping:");
+							ImGui::Checkbox(("##AnimationIsLooping" + std::to_string(x)).c_str(), &data.isLooping);
+
+							if (ImGui::Button("[TBD] Remove Animation Clip"))
+							{
+								animation.animations_.erase(data.name);
+							}
+						}
+						++x;
+
+					}
+
+					if (ImGui::Button("[TBD] Add Animation Clip"))
+					{
+						animation.AddAnimation("NewAnimation", { "Frame0" }, 0, true);
 					}
 
 					// Remove Component

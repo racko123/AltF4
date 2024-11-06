@@ -6,24 +6,28 @@
                 9
             ]
         },
+        "DefaultLayer": {
+            "ID": [
+                16
+            ]
+        },
         "Middleground": {
             "ID": [
+                12,
+                14
+            ]
+        },
+        "Foreground": {
+            "ID": [
                 11,
-                13,
                 15
             ]
         },
         "MainCollision": {
             "ID": [
-                15,
-                12,
-                13
-            ]
-        },
-        "Foreground": {
-            "ID": [
-                12,
-                16
+                14,
+                11,
+                12
             ]
         }
     },
@@ -83,90 +87,59 @@
         },
         {
             "ID": 11,
-            "Name": "Animated-Object-Test",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1000.0,
-                    300.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    100.0,
-                    100.0
-                ],
-                "Tag": 0
-            },
-            "AnimationComponent": {
-                "Animations": {
-                    "idle": {
-                        "frames": [
-                            "slime_idle1",
-                            "slime_idle2",
-                            "slime_idle3",
-                            "slime_idle4",
-                            "slime_idle5",
-                            "slime_idle6",
-                            "slime_idle7",
-                            "slime_idle8"
+            "Name": "Player",
+            "Prefab": "Player",
+            "ForcesComponent": {
+                "ForcesVector": [
+                    {
+                        "Direction": [
+                            0.0,
+                            -1.0
                         ],
-                        "frameDuration": 0.20000000298023224,
-                        "isLooping": true
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            -1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            0.0,
+                            1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
                     }
-                },
-                "defaultAnimation": "idle"
+                ]
             }
         },
         {
             "ID": 12,
-            "Name": "Player",
-            "Prefab": "Player",
-            "CameraComponent": {
-                "CameraHeight": 900,
-                "Rotation": 0.0
-            },
-            "AudioComponent": {
-                "AudioFile": "Footsteps",
-                "Volume": 0.30000001192092896,
-                "IsLooping": true,
-                "IsPlaying": true
-            },
-            "ForcesComponent": null
-        },
-        {
-            "ID": 13,
             "Name": "Slime",
             "Prefab": "Slime"
         },
         {
-            "ID": 14,
+            "ID": 13,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "AudioComponent": {
-                "AudioFile": "BGM1_WIP",
-                "Volume": 0.5,
-                "IsLooping": true,
-                "IsPlaying": true
-            }
+            "Prefab": "AudioPlayer"
         },
         {
-            "ID": 15,
+            "ID": 14,
             "Name": "Wraith_Instance",
             "Prefab": "Wraith",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.7820000052452087,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -187,18 +160,32 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 15,
             "Name": "SampleText_Instance",
-            "Prefab": "SampleText",
-            "TextComponent": {
-                "FontName": "Handwriting1",
-                "TextContent": "Sadge",
-                "RGBAColor": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ]
+            "Prefab": "SampleText"
+        },
+        {
+            "ID": 16,
+            "Name": "Animated-Object_Instance",
+            "Prefab": "Animated-Object",
+            "AnimationComponent": {
+                "Animations": {
+                    "idle": {
+                        "frames": [
+                            "slime_idle1",
+                            "slime_idle2",
+                            "slime_idle3",
+                            "slime_idle4",
+                            "slime_idle5",
+                            "slime_idle6",
+                            "slime_idle7",
+                            "slime_idle8"
+                        ],
+                        "frameDuration": 0.20000000298023224,
+                        "isLooping": true
+                    }
+                },
+                "defaultAnimation": "idle"
             }
         }
     ]
