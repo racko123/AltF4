@@ -174,6 +174,7 @@ namespace Engine
 		component.isPlaying = GetData<bool>(jsonFile, "IsPlaying", component.isPlaying);
 	}
 
+	// Serialises the data in AnimationComponent
 	void ComponentSerialiser::Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile)
 	{
 		// serialize all animations
@@ -181,67 +182,94 @@ namespace Engine
 		{
 			auto& animJson = jsonFile["Animations"][animName];
 
+			// animation metadata
+			animJson["TextureName"] = animData.textureName;
+			animJson["TextureFile"] = animData.textureFile;
+			animJson["TextureID"] = animData.textureID;
+			animJson["IsLooping"] = animData.isLooping;
+			animJson["TotalDuration"] = animData.totalDuration;
+
 			// frame data
-			std::vector<std::string> frames;
+			auto& framesJson = animJson["Frames"];
 			for (const auto& frame : animData.frames)
 			{
-				frames.push_back(frame.textureName);
+				nlohmann::json frameJson;
+				frameJson["x"] = frame.x;
+				frameJson["y"] = frame.y;
+				frameJson["width"] = frame.width;
+				frameJson["height"] = frame.height;
+				frameJson["duration"] = frame.duration;
+				framesJson.push_back(frameJson);
 			}
-			animJson["frames"] = frames;
-
-			// animation properties
-			animJson["frameDuration"] = animData.frames[0].duration;
-			animJson["isLooping"] = animData.isLooping;
 		}
 
 		// store current animation state
 		if (!component.currentAnimation_.empty())
 		{
-			jsonFile["defaultAnimation"] = component.currentAnimation_;
+			jsonFile["CurrentAnimation"] = component.currentAnimation_;
+			jsonFile["CurrentFrame"] = component.currentFrame_;
+			jsonFile["ElapsedTime"] = component.elapsedTime;
+			jsonFile["IsActive"] = component.isActive;
+			jsonFile["IsLooping"] = component.isLooping;
+			jsonFile["PlaybackSpeed"] = component.playbackSpeed;
+			jsonFile["Layer"] = component.layer;
 		}
 	}
 
+	// Deserialises the data in AnimationComponent
 	void ComponentSerialiser::Deserialise(AnimationComponent& component, nlohmann::ordered_json const& jsonFile)
 	{
 		// if no animations
-		if (!jsonFile.contains("Animations")) {	return; }
+		if (!jsonFile.contains("Animations")) { return; }
 
 		const auto& animations = jsonFile["Animations"];
-
 		for (const auto& [animName, animData] : animations.items())
 		{
-			// check for any wrong animation data
-			if (!animData.contains("frames") ||
-				!animData.contains("frameDuration") ||
-				!animData.contains("isLooping"))
+			// check for required animation data
+			if (!animData.contains("Frames") ||
+				!animData.contains("TextureName") ||
+				!animData.contains("TextureFile"))
 			{
 				continue;
 			}
 
-			std::vector<std::string> frames;
-
-			for (const auto& frame : animData["frames"])
+			// create frames vector
+			std::vector<SpriteSheet> frames;
+			for (const auto& frameJson : animData["Frames"])
 			{
-				if (frame.is_string())
-				{
-					frames.push_back(frame.get<std::string>());
-				}
+				SpriteSheet frame;
+				frame.x = GetData<int>(frameJson, "x", 0);
+				frame.y = GetData<int>(frameJson, "y", 0);
+				frame.width = GetData<int>(frameJson, "width", 0);
+				frame.height = GetData<int>(frameJson, "height", 0);
+				frame.duration = GetData<float>(frameJson, "duration", 0.1f);
+				frames.push_back(frame);
 			}
 
-			// GetData with default values
-			float frameDuration = GetData<float>(animData, "frameDuration", 0.1f);
-			bool isLooping = GetData<bool>(animData, "isLooping", false);
+			// Get animation metadata with default values
+			std::string textureName = GetData<std::string>(animData, "TextureName", "");
+			GLuint textureID = GetData<GLuint>(animData, "TextureID", 0);
+			bool isLooping = GetData<bool>(animData, "IsLooping", false);
 
+			// Add animation if we have valid frames
 			if (!frames.empty())
 			{
-				component.AddAnimation(animName, frames, frameDuration, isLooping);
+				component.AddAnimation(animName, textureID, textureName, frames, isLooping);
 			}
 		}
 
-		// play default animation if it exists
-		if (jsonFile.contains("defaultAnimation") && jsonFile["defaultAnimation"].is_string())
+		// restore animation state
+		if (jsonFile.contains("CurrentAnimation"))
 		{
-			component.PlayAnimation(jsonFile["defaultAnimation"].get<std::string>());
+			std::string currentAnim = jsonFile["CurrentAnimation"].get<std::string>();
+			component.PlayAnimation(currentAnim);
+
+			component.currentFrame_ = GetData<size_t>(jsonFile, "CurrentFrame", 0);
+			component.elapsedTime = GetData<float>(jsonFile, "ElapsedTime", 0.0f);
+			component.isActive = GetData<bool>(jsonFile, "IsActive", false);
+			component.isLooping = GetData<bool>(jsonFile, "IsLooping", false);
+			component.playbackSpeed = GetData<float>(jsonFile, "PlaybackSpeed", 1.0f);
+			component.layer = GetData<int>(jsonFile, "Layer", 0);
 		}
 	}
 
