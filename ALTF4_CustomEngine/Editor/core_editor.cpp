@@ -1900,6 +1900,9 @@ void Editor::GameEditor::DrawInspector()
 						text.fontName = fontNames[currentFontIndex];
 					}
 
+					ImGui::Text("Font Size:");
+					ImGui::InputFloat("##FontSize", &text.fontSize);
+
 					// Text Content
 					ImGui::Text("Text Content:");
 					ImGui::InputText("##TextContent", &text.textContent);
@@ -1907,6 +1910,24 @@ void Editor::GameEditor::DrawInspector()
 					// Text Color
 					ImGui::Text("Text Color:");
 					ImGui::InputFloat4("##TextColor", text.textColor);
+
+					// Text Alignment
+					ImGui::Text("Text Alignment:");
+					int currentTextAlignment = static_cast<int>(text.textAlignment);
+					static std::vector<char const*> textAlignmentList = {
+						"TopLeft",
+						"TopRight",
+						"Center",
+						"BottomLeft",
+						"BottomRight",
+						"MiddleLeft",
+						"MiddleRight"};
+
+					if (ImGui::Combo("##TextAlignment", &currentTextAlignment,
+						textAlignmentList.data(), static_cast<int>(textAlignmentList.size())))
+					{
+						text.textAlignment = static_cast<Engine::TextAlignment>(currentTextAlignment);
+					}
 
 					// Remove Component
 					if (ImGui::Button("Remove Text"))

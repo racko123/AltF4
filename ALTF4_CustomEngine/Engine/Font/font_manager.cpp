@@ -37,8 +37,10 @@ namespace Engine
         glBindVertexArray(0);
     }
 
-    void FontManager::RenderText(FontLoader* currentFont, const std::string& text, Vector2D& position, const Vector2D& scale)
+    void FontManager::RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment)
     {
+		Vector2D newPosition = position;
+
 		// to find center of text
 		float textWidth{ 0.f };
 		float textHeight{ 0.f };
@@ -46,17 +48,15 @@ namespace Engine
 		for (char c : text)
 		{
 			Character ch = currentFont->characters.at(c);
-			textWidth += (ch.advance >> 6) * scale.x;
-			textHeight = std::max(textHeight, static_cast<float>(ch.size.y) * scale.y);
+			textWidth += (ch.advance >> 6) * scale;
+            textHeight = std::max(textHeight, static_cast<float>(ch.size.y) * scale);
 		}
-
-		float centerX = position.x + textWidth / 2.0f;
-		float centerY = Window::GLFWApplication::windowHeight - (position.y + textHeight / 2.0f);
 
 		glActiveTexture(GL_TEXTURE0);
 		glBindVertexArray(FontManager::textVAO);
 
-		for (char c : text) {
+		for (char c : text) 
+		{
 			Character ch = currentFont->characters.at(c);
 
 			if (ch.textureID == 0) 
@@ -64,26 +64,88 @@ namespace Engine
 				THROW_ERROR("Invalid texture ID for character: " + c);
 			}
 
-			// Calculate character positions
-			float xpos = (ch.bearing.x * scale.x) + centerX - (textWidth / 2.0f);
-			float ypos = (ch.bearing.y * scale.y) + centerY - (textHeight / 2.0f);
+            float xpos{};
+            float ypos{};
+            switch (textAlignment)
+            {
+                case TextAlignment::TopLeft:
+                    // Top-left: Position text at the starting point
+                    xpos = newPosition.x;
+                    ypos = newPosition.y;
+                    break;
 
-			float w = ch.size.x * scale.x;
-			float h = ch.size.y * scale.y;
+                case TextAlignment::TopRight:
+                    // Top-right: Position text based on the width of the text
+                    xpos = newPosition.x - textWidth;
+                    ypos = newPosition.y;
+                    break;
 
-			// Update VBO for each character
-			float vertices[6][4] = {
-				{ xpos,     ypos + h,   0.0f, 0.0f },
-				{ xpos,     ypos,       0.0f, 1.0f },
-				{ xpos + w, ypos,       1.0f, 1.0f },
+                default:
+                case TextAlignment::Center:
+                    // Center: Position text so it's centered at newPosition
+                    xpos = newPosition.x - textWidth / 2.0f;
+                    ypos = newPosition.y + textHeight / 2.0f;
+                    break;
 
-				{ xpos,     ypos + h,   0.0f, 0.0f },
-				{ xpos + w, ypos,       1.0f, 1.0f },
-				{ xpos + w, ypos + h,   1.0f, 0.0f }
-			};
+                case TextAlignment::BottomLeft:
+                    // Bottom-left: Position text at the bottom-left corner
+                    xpos = newPosition.x;
+                    ypos = newPosition.y + textHeight;
+                    break;
+
+                case TextAlignment::BottomRight:
+                    // Bottom-right: Position text based on both the width and height
+                    xpos = newPosition.x - textWidth;
+                    ypos = newPosition.y + textHeight;
+                    break;
+
+                case TextAlignment::MiddleLeft:
+                    // Middle-left: Position text so it’s vertically centered but aligned to the left
+                    xpos = newPosition.x;
+                    ypos = newPosition.y + textHeight / 2.0f;
+                    break;
+
+                case TextAlignment::MiddleRight:
+                    // Middle-right: Position text so it’s vertically centered but aligned to the right
+                    xpos = newPosition.x - textWidth;
+                    ypos = newPosition.y + textHeight / 2.0f;
+                    break;
+            }
+
+            // Apply scale to the character's width and height
+            float w = ch.size.x * scale;
+            float h = ch.size.y * scale;
+           
+            // Calculate the normalized position (to OpenGL's [-1, 1] coordinate space)
+            float normalizedX = (xpos / Window::GLFWApplication::windowWidth) * 2.0f - 1.0f;
+            float normalizedY = 1.0f - (ypos / Window::GLFWApplication::windowHeight) * 2.0f;
+            float normalizedW = w / Window::GLFWApplication::windowWidth * 2.0f;
+            float normalizedH = h / Window::GLFWApplication::windowHeight * 2.0f;
+
+            // Update the vertices for this character
+            float vertices[6][4] =
+            {
+                { normalizedX, (normalizedY + normalizedH), 0.0f, 0.0f },  // top-left
+                { normalizedX, normalizedY, 0.0f, 1.0f },                  // bottom-left
+                { (normalizedX + normalizedW), normalizedY, 1.0f, 1.0f },  // bottom-right
+
+                { normalizedX, (normalizedY + normalizedH), 0.0f, 0.0f },  // top-left
+                { (normalizedX + normalizedW), normalizedY, 1.0f, 1.0f },  // bottom-right
+                { (normalizedX + normalizedW), (normalizedY + normalizedH), 1.0f, 0.0f }  // top-right
+            };
 
 			// Render glyph texture over quad
 			glBindTexture(GL_TEXTURE_2D, ch.textureID);
+
+			//float testVertices[6][4] = 
+			//{
+			//	{0.0f, 0.5f, 0.0f, 0.0f},
+			//	{0.0f, 0.0f, 0.0f, 1.0f},
+			//	{0.5f, 0.0f, 1.0f, 1.0f},
+			//	{0.0f, 0.5f, 0.0f, 0.0f},
+			//	{0.5f, 0.0f, 1.0f, 1.0f},
+			//	{0.5f, 0.5f, 1.0f, 0.0f}
+			//};
 
 			// Update content of VBO memory
 			glBindBuffer(GL_ARRAY_BUFFER, FontManager::textVBO);
@@ -94,7 +156,7 @@ namespace Engine
 			glDrawArrays(GL_TRIANGLES, 0, 6);
 
 			// Advance cursor for the next glyph
-			position.x += (ch.advance >> 6) * scale.x; // Bitshift by 6 to convert from 1/64 pixels to pixels
+			newPosition.x += (ch.advance >> 6) * scale; // Bitshift by 6 to convert from 1/64 pixels to pixels
 		}
 
 		glBindVertexArray(0);

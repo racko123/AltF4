@@ -575,7 +575,8 @@ namespace Engine
 		++drawCallCount;
 	}
 
-	void Engine::GraphicsManager::DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, const Vector2D& scale, Color4D const& color, Shader& componentShader)
+	void Engine::GraphicsManager::DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, float fontSize, 
+		Color4D const& color, TextAlignment textAlignment, Shader& componentShader)
 	{
 		if (currentShader != componentShader.GetProgramHandle())
 		{
@@ -612,8 +613,8 @@ namespace Engine
 		}
 
 		// needs to change
-		Vector2D newScale = scale / static_cast<float>(currentFont->GetDefaultFontSize());
-		FontManager::RenderText(currentFont, text, position, newScale);
+		float newScale = fontSize / static_cast<float>(currentFont->GetDefaultFontSize());
+		FontManager::RenderText(currentFont, text, position, newScale, textAlignment);
 
 		++drawCallTextCount;
 		++drawCallCount;

@@ -300,7 +300,9 @@ namespace Engine
 		// Places the data in the written container before writing data
 		//jsonFile["ShaderReference"] = component.GetShaderRef();
 		jsonFile["FontName"] = component.fontName;
+		jsonFile["FontSize"] = component.fontSize;
 		jsonFile["TextContent"] = component.textContent;
+		jsonFile["TextAlignment"] = static_cast<char>(component.textAlignment);
 		jsonFile["RGBAColor"] = { component.textColor.red ,component.textColor.green,
 								component.textColor.blue ,component.textColor.alpha };
 	}
@@ -311,7 +313,9 @@ namespace Engine
 		// Uses GetData for safer derefencing, uses default values if key is missing
 		//component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
 		component.fontName = GetData<std::string>(jsonFile, "FontName", component.fontName);
-		component.textContent = GetData<std::string>(jsonFile, "ShaderReference", component.textContent);
+		component.fontSize = GetData<float>(jsonFile, "FontSize", component.fontSize);
+		component.textAlignment = static_cast<TextAlignment>(GetData<char>(jsonFile, "TextAlignment", static_cast<char>(component.textAlignment)));
+		component.textContent = GetData<std::string>(jsonFile, "TextContent", component.textContent);
 		component.textColor.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.textColor.red);
 		component.textColor.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.textColor.green);
 		component.textColor.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.textColor.blue);

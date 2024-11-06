@@ -242,8 +242,9 @@ namespace Engine
 						ASSET_MANAGER.GetFont(textComponent.fontName),
 						textComponent.textContent,
 						transform.position,
-						transform.scale,
+						textComponent.fontSize,
 						textComponent.textColor,
+						textComponent.textAlignment,
 						ASSET_MANAGER.GetShader("text"));
 				}
 			}

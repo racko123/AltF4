@@ -94,7 +94,8 @@ namespace Engine
 
 		// Render with Text
 		//DrawText(text, vec(postion), scale, rotation, color, shader)
-		void DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, const Vector2D& scale, Color4D const& color, Shader& componentShader);
+		void DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, float fontSize, 
+			Color4D const& color, TextAlignment textAlignment, Shader& componentShader);
 
 		// Draw a line with the specified start and end positions, color, and line width
 		void DebugDrawLine

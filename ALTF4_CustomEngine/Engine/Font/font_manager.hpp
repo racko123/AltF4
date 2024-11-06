@@ -27,6 +27,9 @@
 // Reference to GLFW Application
 #include "../../Window/Application/glfw_application.hpp"
 
+// Reference to the Text Component
+#include "../Systems/Graphics/text_component.hpp"
+
 //===================//
 //  DECLARATIONS
 //===================//
@@ -38,7 +41,7 @@ namespace Engine
 	public:
 		FontManager();
 
-		static void RenderText(FontLoader* currentFont, const std::string& text, Vector2D& position, const Vector2D& scale);
+		static void RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment);
 
 		static inline GLuint textVAO, textVBO;
 	};
