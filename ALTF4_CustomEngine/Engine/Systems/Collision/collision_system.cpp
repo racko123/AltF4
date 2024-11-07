@@ -34,6 +34,8 @@ namespace Engine
 
     void CollisionSystem::Update()
     {
+        potentialPairs.clear();
+        reflectionPairs.clear();
         // list of all active collision components
         ObjectPool<CollisionComponent>& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
         ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
@@ -71,57 +73,6 @@ namespace Engine
 
     void CollisionSystem::DrawDebug()
     {
-        // update collider positions for debug even if the game is not playing
-        //if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing)
-        //{
-        //    UpdateColliderPositions();
-        //    DetectCollisions();
-        //}
-
-        //auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-
-        //Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
-
-        //for (size_t index : collisionPool.GetAllActiveObjectIndexes())
-        //{
-        //    CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
-
-        //    // Draw green if colliding
-        //    if (collisionComponent.IsColliding())
-        //    {
-        //        GRAPHICS_MANAGER.DebugDrawSquare
-        //        (
-        //            ASSET_MANAGER.GetShader("color"),
-        //            collisionComponent.position,
-        //            Vector2D
-        //            (
-        //                collisionComponent.size.x * collisionComponent.scale.x,
-        //                collisionComponent.size.y * collisionComponent.scale.y
-        //            ),
-        //            cameraTransform,
-        //            0.0f,
-        //            PresetColor::COLOR_GREEN
-        //        );
-        //    }
-
-        //    // Draw red if not colliding
-        //    else
-        //    {
-        //        GRAPHICS_MANAGER.DebugDrawSquare
-        //        (
-        //            ASSET_MANAGER.GetShader("color"),
-        //            collisionComponent.position,
-        //            Vector2D
-        //            (
-        //                collisionComponent.size.x * collisionComponent.scale.x,
-        //                collisionComponent.size.y * collisionComponent.scale.y
-        //            ),
-        //            cameraTransform,
-        //            0.0f,
-        //            PresetColor::COLOR_RED
-        //        );
-        //    }
-        //}
 
         // Get the component pools
         auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
@@ -271,8 +222,9 @@ namespace Engine
                 }
             }
         }
-
+        std::cout << "Pair: " << potentialPairs.size() << std::endl;
         return potentialPairs;
+        
     }
 
     std::vector<CollisionPair> CollisionSystem::ValidateCollisionPairs(
@@ -320,6 +272,7 @@ namespace Engine
             CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
             CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
 
+            // ID9 object does not have physics component 
             PhysicsComponent& physicsA    = physicsPool.GetObjectReference(pair.objectAIndex);
             PhysicsComponent& physicsB    = physicsPool.GetObjectReference(pair.objectBIndex);
 
