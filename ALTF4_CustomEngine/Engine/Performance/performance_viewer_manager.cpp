@@ -252,23 +252,18 @@ namespace Engine
 	void PerformanceViewer::DrawLineNumber(float maxval, float scale, ImVec2 pos, ImVec2 size, ImDrawList* drawlist)
 	{
 		float linenum{ .1f };
+
+		std::vector<float> test = GenerateDescendingPattern(.5f, 25.f);
+		std::vector<float> test2 = GenerateDescendingPattern(.2f, 10.f);
 		// Draw horizontal lines at every 0.1 increment of Y
 
-		if (maxval > 10.f) 
+		for (size_t i{}; i < test.size(); i++) 
 		{
-			linenum = 5.f;
-		}
-		else if (maxval > 5.f)
-		{
-			linenum = 1.f;
-		}
-		else if (maxval > 1.f)
-		{
-			linenum = .5f;
-		}
-		else if (maxval > .5f)
-		{
-			linenum = .2f;
+			if (maxval > test[i]) 
+			{
+				linenum = test2[i];
+				break;
+			}
 		}
 
 		for (float y = linenum; y <= maxval; y += linenum)
@@ -287,7 +282,7 @@ namespace Engine
 			// Draw the text to the right of the line
 			std::snprintf(format,
 				sizeof(format),
-				"%.0f ms",
+				"%.2f ms",
 				y);
 			str += std::string(format);
 			drawlist->AddText(ImVec2(pos.x + size.x + 5, yPos - 7), IM_COL32(255, 255, 255, 255), str.c_str());
@@ -377,11 +372,46 @@ namespace Engine
 	float PerformanceViewer::GetMaxValue(const std::vector<float>& data)
 	{
 		// Check if the vector is empty to avoid invalid iterator dereferencing
-		if (data.empty()) {
+		if (data.empty()) 
+		{
 			return 0.f;  // Return a default value (like 0.0f) if the vector is empty
 		}
 
 		// Use std::max_element to find the maximum value
 		return *std::max_element(data.begin(), data.end());
+	}
+
+	std::vector<float> PerformanceViewer::GenerateDescendingPattern(float end, float start)
+	{
+		std::vector<float> values;
+		float current = start;
+
+		while (current >= end) 
+		{
+			values.push_back(current);
+			current /= 2.0f;  // Divide by 2
+
+			if (current >= end) 
+			{  // Ensure we stay within the range
+				values.push_back(current);
+			}
+
+			if (current == 1.f) 
+			{
+				current /= 2.f;
+			}
+
+			else 
+			{
+				current /= 2.5f;  // Then divide by 2.5 to continue the pattern
+			}
+
+		}
+
+		// Ensure values are unique and in descending order
+		std::sort(values.begin(), values.end(), std::greater<float>());
+		values.erase(std::unique(values.begin(), values.end()), values.end());
+
+		return values;
 	}
 }

@@ -81,9 +81,12 @@ namespace Engine
 		// Use only if plotting overlayed graph
 		float GetMaxValue(const std::vector<float>& data);
 
+		std::vector<float> GenerateDescendingPattern(float end, float start);
+
 		// Variables
 		// Check to see if ResetContainers() has been called
 		bool resetCalled;
+
 	private:
 		// Stores all the systems performance time under their name
 		std::unordered_map<std::string, float> systemPerf_;
