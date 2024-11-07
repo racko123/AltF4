@@ -2255,13 +2255,7 @@ void Editor::GameEditor::DrawSceneView()
 		ImVec2 normalisedPosition = ImVec2(
 			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale.x,
 			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale.y);
-		//ImVec2 scenePosition = ImVec2(
-		//	normalisedPosition.x * windowSize.x + imagePosition.x,
-		//	normalisedPosition.y * windowSize.y + imagePosition.y);
-		//
 
-		//ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale.x / Window::GLFWApplication::windowWidth,
-		//	transformComponent.scale.y * cameraScale.y / Window::GLFWApplication::windowHeight);
 
 		ImVec2 objectWorldPosition(transformComponent.position.x, transformComponent.position.y);
 
@@ -2283,9 +2277,6 @@ void Editor::GameEditor::DrawSceneView()
 			( scaledPosition.y / 2.0f + imagePosition.y) // Flip Y for screen coordinates
 		);
 
-		//ImVec2 sceneScale = ImVec2(
-		//	normalisedScale.x * windowSize.x,
-		//	normalisedScale.y * windowSize.y);
 
 		ImVec2 sceneScale = ImVec2(
 			(transformComponent.scale.x / 2.0f) ,
@@ -2315,9 +2306,6 @@ void Editor::GameEditor::DrawSceneView()
 		drawList->AddLine(topRight, bottomRight, outlineColor, outlineThickness);
 		drawList->AddLine(bottomRight, bottomLeft, outlineColor, outlineThickness);
 		drawList->AddLine(bottomLeft, topLeft, outlineColor, outlineThickness);
-		std::cout << "scenePosition pos: " << scenePosition.x << " " << scenePosition.y << std::endl;
-		std::cout << "Top left pos: " << topLeft.x << " " << topLeft.y << std::endl;
-		std::cout << "sceneScale: " << sceneScale.x << " " << sceneScale.y << std::endl;
 
 		// check if position is modifable
 		if (gameEngine_.GetGameObjectManager().GetObjectData(selectedIdentifier_).lockTransform == false)
