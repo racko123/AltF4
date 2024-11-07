@@ -254,13 +254,21 @@ namespace Engine
 		float linenum{ .1f };
 		// Draw horizontal lines at every 0.1 increment of Y
 
-		if (maxval > .5f)
+		if (maxval > 10.f) 
 		{
-			linenum = .2f;
+			linenum = 5.f;
+		}
+		else if (maxval > 5.f)
+		{
+			linenum = 1.f;
 		}
 		else if (maxval > 1.f)
 		{
 			linenum = .5f;
+		}
+		else if (maxval > .5f)
+		{
+			linenum = .2f;
 		}
 
 		for (float y = linenum; y <= maxval; y += linenum)
@@ -279,7 +287,7 @@ namespace Engine
 			// Draw the text to the right of the line
 			std::snprintf(format,
 				sizeof(format),
-				"%.3f ms",
+				"%.0f ms",
 				y);
 			str += std::string(format);
 			drawlist->AddText(ImVec2(pos.x + size.x + 5, yPos - 7), IM_COL32(255, 255, 255, 255), str.c_str());
