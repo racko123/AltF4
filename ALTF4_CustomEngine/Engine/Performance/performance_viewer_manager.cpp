@@ -225,7 +225,7 @@ namespace Engine
 			IM_COL32(100, 100, 100, 255));			// White border
 
 		// Calculate scaling factors
-		maxVal = 5.f/*GetMaxValue(displayTotalTime_)*/;	// Maximum Y-axis value for scaling
+		maxVal = GetMaxValue(displayTotalTime_);	// Maximum Y-axis value for scaling
 		scaleX = graphSize.x / 100.f;				// X scaling
 		scaleY = graphSize.y / maxVal;				// Y scaling
 
@@ -249,35 +249,18 @@ namespace Engine
 		}
 	}
 
-	std::vector<float> generateDescendingPattern(float end, float start) {
-		std::vector<float> values;
-		float current = start;
-
-		while (current >= end) {
-			values.push_back(current);
-			current /= 2.0f;  // Divide by 2
-			values.push_back(current);
-			current /= 2.5f;  // Then divide by 2.5 to continue the pattern
-		}
-
-		// Ensure values are unique and in descending order
-		std::sort(values.begin(), values.end(), std::greater<float>());
-		values.erase(std::unique(values.begin(), values.end()), values.end());
-
-		return values;
-	}
-
 	void PerformanceViewer::DrawLineNumber(float maxval, float scale, ImVec2 pos, ImVec2 size, ImDrawList* drawlist)
 	{
 		float linenum{ .1f };
-		std::vector<float> test = generateDescendingPattern(.5f, 25.f);
-		std::vector<float> test2 = generateDescendingPattern(.1f, 10.f);
-		// Draw horizontal lines at every 0.1 increment of Y
-		std::vector<float>thresholds{ 25.f, 10.f, 5.f, 2.5f, 1.f, 0.5f };
-		std::vector<float>lineValues{ 10.f, 5.f, 2.f, 1.f, 0.5f, 0.2f };
 
-		for (size_t i{}; i < test.size(); i++) {
-			if (maxval > test[i]) {
+		std::vector<float> test = GenerateDescendingPattern(.5f, 25.f);
+		std::vector<float> test2 = GenerateDescendingPattern(.2f, 10.f);
+		// Draw horizontal lines at every 0.1 increment of Y
+
+		for (size_t i{}; i < test.size(); i++) 
+		{
+			if (maxval > test[i]) 
+			{
 				linenum = test2[i];
 				break;
 			}
@@ -389,11 +372,46 @@ namespace Engine
 	float PerformanceViewer::GetMaxValue(const std::vector<float>& data)
 	{
 		// Check if the vector is empty to avoid invalid iterator dereferencing
-		if (data.empty()) {
+		if (data.empty()) 
+		{
 			return 0.f;  // Return a default value (like 0.0f) if the vector is empty
 		}
 
 		// Use std::max_element to find the maximum value
 		return *std::max_element(data.begin(), data.end());
+	}
+
+	std::vector<float> PerformanceViewer::GenerateDescendingPattern(float end, float start)
+	{
+		std::vector<float> values;
+		float current = start;
+
+		while (current >= end) 
+		{
+			values.push_back(current);
+			current /= 2.0f;  // Divide by 2
+
+			if (current >= end) 
+			{  // Ensure we stay within the range
+				values.push_back(current);
+			}
+
+			if (current == 1.f) 
+			{
+				current /= 2.f;
+			}
+
+			else 
+			{
+				current /= 2.5f;  // Then divide by 2.5 to continue the pattern
+			}
+
+		}
+
+		// Ensure values are unique and in descending order
+		std::sort(values.begin(), values.end(), std::greater<float>());
+		values.erase(std::unique(values.begin(), values.end()), values.end());
+
+		return values;
 	}
 }
