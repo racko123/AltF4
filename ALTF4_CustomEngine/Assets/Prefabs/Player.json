@@ -29,13 +29,23 @@
     },
     "TextureComponent": {
         "ModelReference": "Player",
-        "ShaderReference": "texture",
-        "Layer" : 2
+        "ShaderReference": "texture"
     },
     "CollisionComponent": {
         "CollisionType": 1
     },
     "LogicComponent": {
-        "Behaviour": "Player"
-    }
+        "Behaviour": "PlayerScript"
+    },
+    "CameraComponent": {
+        "CameraHeight": 900,
+        "Rotation": 0.0
+    },
+    "AudioComponent": {
+        "AudioFile": "Footsteps",
+        "Volume": 0.30000001192092896,
+        "IsLooping": true,
+        "IsPlaying": true
+    },
+    "ForcesComponent": null
 }

@@ -39,6 +39,27 @@ namespace Engine
 		//when registering, a std::type_index for audiocomponent is created.
 		//it is a unique identifier for the component type
 		//the audio component is also added into a container
+
+		// Pause All Audio
+		EventCallbackIdentifier onGameStateChange = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)
+			{
+				auto& data = context.GetContext<EventType::OnGameStateChange>();
+				switch (static_cast<GameState>(data)) // char to GameState
+				{
+					case GameState::Paused:
+						PauseAllAudio();
+						break;
+
+					case GameState::Resume:
+						ResumeAllAudio();
+						break;
+
+					case GameState::Stopped:
+						ClearAllAudio();
+						break;
+				}
+			});
+		EVENT_MANAGER.Subscribe<EventType::OnGameStateChange>(onGameStateChange);
 	}
 
 	//updates the audio system
@@ -68,7 +89,9 @@ namespace Engine
 
 	void AudioSystem::UpdateAudioComponent(AudioComponent& component)
 	{
-		if (component.audioFile == component.audioFileCache) return;
+		if (component.isPlaying == false ||
+			(component.channel_ != nullptr && component.audioFile == component.audioFileCache)) return;
+
 		component.audioFileCache = component.audioFile;
 
 		AssetManager& assetManager = services_.GetAssetManager();
@@ -77,18 +100,72 @@ namespace Engine
 		if (assetManager.HasSound(component.audioFile))
 		{
 			component.SetChannel(audioManager.CreateAudioChannel(assetManager.GetSound(component.audioFile)));
-			component.isPlaying = true;
 			component.channel_->setMode(component.isLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF);
 			component.channel_->setVolume(component.volume);
+			//component.channel_->setPaused(true);
 		}
 		else if (assetManager.HasMusic(component.audioFile))
 		{
 			component.SetChannel(audioManager.CreateAudioChannel(assetManager.GetMusic(component.audioFile)));
-			component.isPlaying = true;
 			component.channel_->setMode(component.isLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF);
 			component.channel_->setVolume(component.volume);
+			//component.channel_->setPaused(true);
 		}
 	}
+	void AudioSystem::PauseAllAudio()
+	{
+		// clear cache
+		pausedAudioCache.clear();
+
+		//retrieve object pool for audio components
+		ObjectPool<AudioComponent>& audioPool = COMPONENT_MANAGER.GetComponentPool<AudioComponent>();
+
+		//iterate through all active objects in the audio pool
+		for (size_t index : audioPool.GetAllActiveObjectIndexes())
+		{
+			AudioComponent& audioComponent = audioPool.GetObjectReference(index);
+			if (audioComponent.isPlaying)
+			{
+				audioComponent.SetPause();
+				pausedAudioCache.push_back(index);
+			}
+		}
+
+		// set flag
+		pauseFlag = true;
+	}
+
+	void AudioSystem::ResumeAllAudio()
+	{
+		// resume should only be done if PauseAllAudio is first called
+		if (pauseFlag == false) THROW_ERROR("ResumeAllAudio was called unnecessarily. Nothing was paused beforehand");
+
+		//retrieve object pool for audio components
+		ObjectPool<AudioComponent>& audioPool = COMPONENT_MANAGER.GetComponentPool<AudioComponent>();
+
+		for (size_t index : pausedAudioCache)
+		{
+			AudioComponent& audioComponent = audioPool.GetObjectReference(index);
+			audioComponent.SetResume();
+		}
+
+		pausedAudioCache.clear();
+		pauseFlag = false;
+	}
+
+	void AudioSystem::ClearAllAudio()
+	{
+		//retrieve object pool for audio components
+		ObjectPool<AudioComponent>& audioPool = COMPONENT_MANAGER.GetComponentPool<AudioComponent>();
+
+		//iterate through all active objects in the audio pool
+		for (size_t index : audioPool.GetAllActiveObjectIndexes())
+		{
+			AudioComponent& audioComponent = audioPool.GetObjectReference(index);
+			audioComponent.SetStop();
+		}
+	}
+
 	//this function plays an audio
 	//void AudioSystem::PlayAudio(
 	//	std::string const& fileName,

@@ -1,0 +1,12 @@
+{
+    "Name": "AudioPlayer",
+    "LogicComponent": {
+        "Behaviour": "BGMScript"
+    },
+    "AudioComponent": {
+        "AudioFile": "",
+        "Volume": 0.0,
+        "IsLooping": false,
+        "IsPlaying": false
+    }
+}

@@ -27,6 +27,7 @@ namespace Engine
 		isUsingExternalForces(false),	//by default, cannot move
 		velocity(0.0f, 0.0f),
 		mass(1.0f),
-		frictionFactor(0.99f) {}
+		frictionFactor(0.95f)
+		{}
 
 }//end of namespace Engine

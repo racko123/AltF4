@@ -78,7 +78,7 @@ namespace Engine
 		// Places the data in the written container before writing data
 		jsonFile["ModelReference"] = component.GetModelRef();
 		jsonFile["ShaderReference"] = component.GetShaderRef();
-		jsonFile["Layer"] = component.layer;
+		//jsonFile["Layer"] = component.layer;
 	}
 
 	// Deserialises the data in TextureComponent
@@ -87,7 +87,7 @@ namespace Engine
 		// Uses GetData for safer derefencing, uses default values if key is missing
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
-		component.layer = GetData<int>(jsonFile, "Layer", component.layer);
+		//component.layer = GetData<int>(jsonFile, "Layer", component.layer);
 	}
 
 	// Serialises the data in CollisionComponent
@@ -149,12 +149,29 @@ namespace Engine
 	}
 
 	// Deserialises the data in CameraComponent
-	void ComponentSerialiser::Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index)
-	{	
-		component.cameraIndex = index;
+	void ComponentSerialiser::Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile)
+	{		
 		component.cameraHeight = GetData<int>(jsonFile, "CameraHeight", component.cameraHeight);
 		component.rotationInDegree = GetData<float>(jsonFile, "Rotation", 0);
 		component.mainCamera = GetData<bool>(jsonFile, "MainCamera", false);
+	}
+
+	// Serialises the data in AudioComponent
+	void ComponentSerialiser::Serialise(AudioComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["AudioFile"] = component.audioFile;
+		jsonFile["Volume"] = component.volume;
+		jsonFile["IsLooping"] = component.isLooping;
+		jsonFile["IsPlaying"] = component.isPlaying;
+	}
+
+	// Deserialises the data in AudioComponent
+	void ComponentSerialiser::Deserialise(AudioComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		component.audioFile = GetData<std::string>(jsonFile, "AudioFile", component.audioFile);
+		component.volume = GetData<float>(jsonFile, "Volume", component.volume);
+		component.isLooping = GetData<bool>(jsonFile, "IsLooping", component.isLooping);
+		component.isPlaying = GetData<bool>(jsonFile, "IsPlaying", component.isPlaying);
 	}
 
 	void ComponentSerialiser::Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile)
@@ -226,6 +243,83 @@ namespace Engine
 		{
 			component.PlayAnimation(jsonFile["defaultAnimation"].get<std::string>());
 		}
+	}
+
+	void ComponentSerialiser::Serialise(TimerComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		// nothing to serialise
+		UNREFERENCED_PARAMETER(component);
+		UNREFERENCED_PARAMETER(jsonFile);
+	}
+
+	void ComponentSerialiser::Deserialise(TimerComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		// nothing to deserialise
+		UNREFERENCED_PARAMETER(component);
+		UNREFERENCED_PARAMETER(jsonFile);
+	}
+
+	void ComponentSerialiser::Serialise(ForcesComponent const& component, nlohmann::ordered_json& jsonFile)
+	{		
+		for (auto const& force : component.forcesVector)
+		{
+			nlohmann::json forceJson;
+			forceJson["Direction"] = { force.direction.x, force.direction.y };
+			forceJson["Magnitude"] = force.magnitude;
+			forceJson["Lifetime"] = force.lifetime;
+			jsonFile["ForcesVector"].push_back(forceJson);
+		}
+	}
+
+	void ComponentSerialiser::Deserialise(ForcesComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		component.forcesVector.clear();
+
+		if (jsonFile.contains("ForcesVector")) 
+		{
+			for (const auto& forceJson : jsonFile["ForcesVector"]) 
+			{
+				Engine::Force force;
+				if (forceJson.contains("Direction") && 
+					forceJson["Direction"].is_array() && 
+					forceJson["Direction"].size() == 2) 
+				{
+					force.direction.x = forceJson["Direction"][0];
+					force.direction.y = forceJson["Direction"][1];
+				}
+
+				force.magnitude = forceJson.value("Magnitude", 0.0f);
+				force.lifetime = forceJson.value("Lifetime", 0.0f);
+				component.forcesVector.push_back(force);
+			}
+		}
+	}
+
+	void ComponentSerialiser::Serialise(TextComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		// Places the data in the written container before writing data
+		//jsonFile["ShaderReference"] = component.GetShaderRef();
+		jsonFile["FontName"] = component.fontName;
+		jsonFile["FontSize"] = component.fontSize;
+		jsonFile["TextContent"] = component.textContent;
+		jsonFile["TextAlignment"] = static_cast<char>(component.textAlignment);
+		jsonFile["RGBAColor"] = { component.textColor.red ,component.textColor.green,
+								component.textColor.blue ,component.textColor.alpha };
+	}
+
+	void ComponentSerialiser::Deserialise(TextComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		// Searches for the written container before extracting the data to the referenced component
+		// Uses GetData for safer derefencing, uses default values if key is missing
+		//component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
+		component.fontName = GetData<std::string>(jsonFile, "FontName", component.fontName);
+		component.fontSize = GetData<float>(jsonFile, "FontSize", component.fontSize);
+		component.textAlignment = static_cast<TextAlignment>(GetData<char>(jsonFile, "TextAlignment", static_cast<char>(component.textAlignment)));
+		component.textContent = GetData<std::string>(jsonFile, "TextContent", component.textContent);
+		component.textColor.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.textColor.red);
+		component.textColor.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.textColor.green);
+		component.textColor.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.textColor.blue);
+		component.textColor.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.textColor.alpha);
 	}
 
 }

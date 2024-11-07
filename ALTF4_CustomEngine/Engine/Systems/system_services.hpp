@@ -40,6 +40,8 @@
 #include "../Graphics/graphics_manager.hpp"
 #include "../Audio/audio_manager.hpp"
 #include "../Camera/camera_manager.hpp"
+#include "../Animation/animation_manager.hpp"
+#include "../Font/font_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -52,6 +54,8 @@
 #include "Animation/animation_component.hpp"
 #include "Camera/camera_component.hpp"
 #include "Audio/audio_component.hpp"
+#include "Physics/forces_component.hpp"
+#include "Graphics/text_component.hpp"
 
 //===================//
 //  DEFINES
@@ -69,6 +73,8 @@
 #define GRAPHICS_MANAGER            services_.GetGraphicsManager()
 #define AUDIO_MANAGER               services_.GetAudioManager()
 #define CAMERA_MANAGER              services_.GetCameraManager()
+#define ANIMATION_MANAGER           services_.GetAnimationManager()
+#define FONT_MANAGER                services_.GetFontManager()
 
 #define DELTA_TIME                  services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -77,12 +83,6 @@
 //===================//
 //  DECLARATIONS
 //===================//
-
-// forward declaration
-namespace Engine
-{
-    class GraphicsManager;
-}
 
 namespace Engine
 {
@@ -101,7 +101,10 @@ namespace Engine
                 AssetManager& assetManager,
                 GraphicsManager& graphicsManager,
                 AudioManager& audioManager,
-                CameraManager& cameraManager)
+                CameraManager& cameraManager,
+                AnimationManager& animationManager,
+                FontManager& fontManager)
+
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
@@ -112,7 +115,9 @@ namespace Engine
                 assetManager_(assetManager),
                 graphicsManager_(graphicsManager),
                 audioManager_(audioManager),
-                cameraManager_(cameraManager)
+                cameraManager_(cameraManager),
+                animationManager_(animationManager),
+                fontManager_(fontManager)
             {
             
             }
@@ -149,6 +154,12 @@ namespace Engine
 
             // Getter for CameraManager
             CameraManager& GetCameraManager() { return cameraManager_; }
+
+            // Getter for AnimationManager
+            AnimationManager& GetAnimationManager() { return animationManager_; }
+
+            // Getter for FontManager
+            FontManager& GetFontManager() { return fontManager_; }
             
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
@@ -166,6 +177,8 @@ namespace Engine
             GraphicsManager& graphicsManager_;
             AudioManager& audioManager_;
             CameraManager& cameraManager_;
+            AnimationManager& animationManager_;
+            FontManager& fontManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

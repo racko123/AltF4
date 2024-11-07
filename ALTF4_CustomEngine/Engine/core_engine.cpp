@@ -20,13 +20,6 @@
 //	DEFINITIONS
 //===================//
 
-//FOR TESTING AUDIO ONLY
-namespace
-{
-	Engine::FMODChannelPtr channelPtr;
-}
-//FOR TESTING AUDIO ONLY
-
 Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	: 
 	// No dependencies
@@ -40,12 +33,14 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	componentManager_(maxObjects),	
 	graphicsManager_(),
 	cameraManager_(),
+	fontManager_(),
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
-	serialiseManager_(gameObjectManager_),
+	serialiseManager_(gameObjectManager_, cameraManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
-	
+	animationManager_(graphicsManager_),
+
 	// System Services consolidate ALL managers
 	// Dont define any managers after services
 	services_
@@ -60,7 +55,9 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		assetManager_,
 		graphicsManager_,
 		audioManager_,
-		cameraManager_
+		cameraManager_,
+		animationManager_,
+		fontManager_
 	),
 	systemManager_(services_)
 {
@@ -85,6 +82,7 @@ void Engine::GameEngine::Initialise()
 	assetManager_.LoadTextureFiles();
 	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
+	assetManager_.LoadFontFiles();
 	
 	// Setup graphics
 	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
@@ -102,6 +100,7 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::AnimationSystem>("AnimationSystem");
 	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");
 	systemManager_.RegisterSystem<Engine::AudioSystem>("AudioSystem");
+	systemManager_.RegisterSystem<Engine::ForcesSystem>("ForcesSystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
@@ -109,32 +108,17 @@ void Engine::GameEngine::Initialise()
 
 	// Print the Name for All Systems
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::PrintName);
-
-	//FOR TESTING AUDIO ONLY
-	channelPtr = audioManager_.CreateAudioChannel(assetManager_.GetMusic("Megalovania"));
-	channelPtr->setVolume(0.3f);
-	channelPtr->setPaused(true);
 }
 
 void Engine::GameEngine::Update()
 {
-	// Update Inputs
-	inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
-
-	// Update All Systems
-	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
-
-	//FOR TESTING AUDIO ONLY
-	if (inputManager_.CheckKeyTriggered(GLFW_KEY_Q))
+	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
-		audioManager_.PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
-	}
+		// Update Inputs
+		inputManager_.ProcessInput(Window::GLFWApplication::ptrWindow); // must be first
 
-	if (inputManager_.CheckKeyTriggered(GLFW_KEY_P))
-	{
-		bool state;
-		channelPtr->getPaused(&state);
-		channelPtr->setPaused(!state);
+		// Update All Systems
+		systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Update);
 	}
 }
 
@@ -145,22 +129,18 @@ void Engine::GameEngine::DebugDraw()
 	{
 		case DebugMode::Transform:
 			systemManager_.SendSystemMessage<Engine::TransformSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Collision:
 			systemManager_.SendSystemMessage<Engine::CollisionSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Physics:
 			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Logic:
 			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			systemManager_.SendSystemMessage<Engine::GraphicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
 			break;
 
 		case DebugMode::Enabled:

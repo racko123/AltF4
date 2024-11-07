@@ -23,7 +23,7 @@
 
 Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager, 
 	EventManager& eventManager, size_t defaultSize)
-	: poolMarker_(0), componentManager_(componentManager), eventManager_(eventManager)
+	: poolMarker_(0), gameObjectLayers_(), componentManager_(componentManager), eventManager_(eventManager)
 {
 	gameObjectPool_.resize(defaultSize);
 	activeGameObjects_.reserve(defaultSize);
@@ -58,7 +58,8 @@ void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 	if (it != activeGameObjects_.end())
 	{
 		activeGameObjects_.erase(it);
-	}
+		RemoveGameObjectFromAllLayers(gameObject);
+	}	
 }
 
 Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string const& name)
@@ -73,8 +74,7 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 			data.isAPrefab = false;
 			data.isPrefabInstance = true;
 			data.prefabName = name;
-			data.lockPhysics = data.lockTransform = data.lockTexture = 
-				data.lockColor = data.lockCollision = data.lockLogic = true;
+			data.LockAll();
 			componentManager_.CopyAllComponentsAtIndex(gameObject, prefabList_[x].second);
 			return gameObject;
 		}
@@ -102,6 +102,7 @@ void Engine::GameObjectManager::RegisterPrefab(std::string const& name, GameObje
 
 	activeGameObjects_.erase(it);	
 	componentManager_.MarkAllComponentsAtIndex(gameObject);
+	RemoveGameObjectFromAllLayers(gameObject);
 
 	// Discard the previous prefab if it already exist in the system
 	for (size_t x = 0; x < prefabList_.size(); ++x)
@@ -290,6 +291,8 @@ void Engine::GameObjectManager::ResetActiveObjects()
 	}
 
 	activeGameObjects_.clear();
+	// Remove all layers
+	gameObjectLayers_.clear();
 }
 
 void Engine::GameObjectManager::ResetPrefabs()
@@ -317,11 +320,156 @@ void Engine::GameObjectManager::Reset()
 	
 	// Reset components
 	componentManager_.Reset();
+	// Remove all layers
+	gameObjectLayers_.clear();
 }
 
 void Engine::GameObjectManager::Clear()
 {
 	poolMarker_ = 0;
+	gameObjectLayers_.clear();
 	activeGameObjects_.clear();
 	gameObjectPool_.clear();
+}
+
+void Engine::GameObjectManager::AddGameObjectToLayer(GameObject gameObject, std::string const& layerName)
+{
+	//auto it = gameObjectLayers_.find(layerName);
+	//if (it != gameObjectLayers_.end())
+	//{
+		gameObjectLayers_[layerName].Add(gameObject);
+	//}
+	//else
+	//{
+	//	Window::Console::Log("Warning: Attempted to AddToLayer but layer does not exist, " + layerName);
+	//}
+}
+
+void Engine::GameObjectManager::RemoveGameObjectFromLayer(GameObject gameObject, std::string const& layerName)
+{
+	auto it = gameObjectLayers_.find(layerName);
+	if (it != gameObjectLayers_.end()) 
+	{
+		it->second.Remove(gameObject);
+	}
+	else
+	{
+		Window::Console::Log("Warning: Attempted to RemoveFromLayer but layer does not exist, " + layerName);
+	}
+}
+
+void Engine::GameObjectManager::RemoveGameObjectFromAllLayers(GameObject gameObject)
+{
+	for (auto& [layerName, layer] : gameObjectLayers_) 
+	{
+		layer.Remove(gameObject);
+	}
+}
+
+bool Engine::GameObjectManager::HasLayer(std::string const& layerName)
+{
+	auto it = gameObjectLayers_.find(layerName);
+	return it != gameObjectLayers_.end();
+}
+
+void Engine::GameObjectManager::AddLayer(std::string const& layerName)
+{
+	gameObjectLayers_[layerName] = Layer();
+}
+
+void Engine::GameObjectManager::RemoveLayer(std::string const& layerName)
+{
+	auto it = gameObjectLayers_.find(layerName);
+	if (it != gameObjectLayers_.end())
+	{
+		gameObjectLayers_.erase(it);
+	}
+	else
+	{
+		Window::Console::Log("Warning: Attempted to RemoveLayer but layer does not exist, " + layerName);
+	}
+}
+
+void Engine::GameObjectManager::RemoveLayerGameObjects(std::string const& layerName)
+{
+	auto it = gameObjectLayers_.find(layerName);
+	if (it != gameObjectLayers_.end())
+	{
+		gameObjectLayers_[layerName].Clear();
+	}
+	else
+	{
+		Window::Console::Log("Warning: Attempted to RemoveLayer but layer does not exist, " + layerName);
+	}
+}
+
+std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllGameObjectsFromLayer(std::string layerName)
+{
+	auto it = gameObjectLayers_.find(layerName);
+	if (it != gameObjectLayers_.end())
+	{
+		return it->second.GetAllGameObjects();
+	}
+	else
+	{
+		// Window::Console::Log("Attempted to GetAllGameObjectsFromLayer but layer does not exist, " + layerName);
+		return emptyVector;
+	}
+}
+
+std::unordered_map<std::string, Engine::Layer> const& Engine::GameObjectManager::GetLayers() const
+{
+	return gameObjectLayers_;
+}
+
+//int Engine::GameObjectManager::GetLayerPriority(std::string const& layerName) const
+//{
+//	auto it = gameObjectLayers_.find(layerName);
+//	if (it != gameObjectLayers_.end())
+//	{
+//		return it->second.priority;
+//	}
+//	
+//	Window::Console::Log("Warning: Attempted to GetLayerPriority but layer does not exist, " + layerName);
+//	return -1;
+//}
+//
+//void Engine::GameObjectManager::SetLayerPriority(std::string const& layerName, int priority)
+//{
+//	auto it = gameObjectLayers_.find(layerName);
+//	if (it != gameObjectLayers_.end())
+//	{
+//		gameObjectLayers_[layerName].priority = priority;
+//	}
+//	else
+//	{
+//		Window::Console::Log("Warning: Attempted to SetLayerPriority but layer does not exist, " + layerName);
+//	}
+//}
+
+// Add an game object to the layer
+void Engine::Layer::Add(GameObject obj)
+{
+	auto it = std::find(gameObjects_.begin(), gameObjects_.end(), obj);
+	// ensure no duplicates
+	if (it == gameObjects_.end()) gameObjects_.push_back(obj);
+}
+
+// Remove a game object from the layer
+void Engine::Layer::Remove(GameObject obj)
+{
+	auto it = std::find(gameObjects_.begin(), gameObjects_.end(), obj);
+	if (it == gameObjects_.end()) return;
+	gameObjects_.erase(it);
+}
+
+// Get all game objects in the layer
+std::vector<Engine::GameObject> const& Engine::Layer::GetAllGameObjects() const
+{
+	return gameObjects_;
+}
+
+void Engine::Layer::Clear()
+{
+	gameObjects_.clear();
 }

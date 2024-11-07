@@ -21,8 +21,8 @@
 //===================//
 namespace Engine
 {
-	SerialiseManager::SerialiseManager(GameObjectManager& gameObjectManager)
-		: manager(gameObjectManager)
+	SerialiseManager::SerialiseManager(GameObjectManager& gameObjectManager_, CameraManager& cameraManager_)
+		: manager(gameObjectManager_), cameraManager(cameraManager_)
 	{
 
 	}
@@ -109,6 +109,34 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(prefab), jsonFile["LogicComponent"]);
 		}
 
+		if (jsonFile.contains("CameraComponent"))
+		{
+			if (manager.IsComponentActive<CameraComponent>(prefab) == false)
+			{
+				manager.AddComponent<CameraComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<CameraComponent>(prefab), jsonFile["CameraComponent"]);
+			manager.GetComponent<CameraComponent>(prefab).cameraIndex = prefab;
+		}
+
+		if (jsonFile.contains("AudioComponent"))
+		{
+			if (manager.IsComponentActive<AudioComponent>(prefab) == false)
+			{
+				manager.AddComponent<AudioComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<AudioComponent>(prefab), jsonFile["AudioComponent"]);
+		}
+
+		if (jsonFile.contains("ForcesComponent"))
+		{
+			if (manager.IsComponentActive<ForcesComponent>(prefab) == false)
+			{
+				manager.AddComponent<ForcesComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<ForcesComponent>(prefab), jsonFile["ForcesComponent"]);
+		}
+
 		if (jsonFile.contains("AnimationComponent"))
 		{
 			if (manager.IsComponentActive<AnimationComponent>(prefab) == false)
@@ -116,6 +144,24 @@ namespace Engine
 				manager.AddComponent<AnimationComponent>(prefab);
 			}
 			ComponentSerialiser::Deserialise(manager.GetComponent<AnimationComponent>(prefab), jsonFile["AnimationComponent"]);
+		}
+
+		if (jsonFile.contains("TimerComponent"))
+		{
+			if (manager.IsComponentActive<TimerComponent>(prefab) == false)
+			{
+				manager.AddComponent<TimerComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<TimerComponent>(prefab), jsonFile["TimerComponent"]);
+		}
+
+		if (jsonFile.contains("TextComponent"))
+		{
+			if (manager.IsComponentActive<TextComponent>(prefab) == false)
+			{
+				manager.AddComponent<TextComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(prefab), jsonFile["TextComponent"]);
 		}
 
 		if (manager.IsPrefabRegistered(prefabName) == false)
@@ -171,6 +217,17 @@ namespace Engine
 
 		std::string fileName = levelFilePath + levelName + fileFormat;
 
+		jsonArray["MainCamera"] = static_cast<int>(cameraManager.mainCameraIndex);
+
+		for (auto const& [layerName, layer] : manager.GetLayers())
+		{	
+			//jsonArray["Layers"][layerName]["Priority"] = layer.priority;
+			for (size_t id : layer.GetAllGameObjects()) 
+			{
+				jsonArray["Layers"][layerName]["ID"].push_back(id);
+			}
+		}
+
 		std::ofstream file(fileName);
 
 		if (!file.is_open())
@@ -183,6 +240,7 @@ namespace Engine
 		for (size_t i{}; i < objects.size(); i++)
 		{
 			nlohmann::ordered_json jsonFile;
+			jsonFile["ID"] = objects[i];
 			GameObjectToJson(objects[i], jsonFile);
 			jsonArray["GameObjects"].push_back(jsonFile);
 		}
@@ -205,6 +263,7 @@ namespace Engine
 		file >> jsonArray;
 		file.close();
 
+		std::unordered_map<size_t, size_t> idPairs;
 		if (jsonArray.contains("GameObjects"))
 		{
 			for (nlohmann::ordered_json const& jsonFile : jsonArray["GameObjects"])
@@ -222,7 +281,7 @@ namespace Engine
 				if (isPrefab == true)
 				{
 					std::string prefabName = jsonFile["Prefab"];
-					
+
 					if (manager.IsPrefabRegistered(prefabName))
 					{
 						gameObject = manager.CreatePrefabInstance(prefabName);
@@ -238,6 +297,20 @@ namespace Engine
 				}
 
 				manager.RenameObject(gameObject, gameObjectName);
+
+				// Compare old ids with new ids to resolve id discrepency for layers
+				if (jsonFile.contains("ID") == false)
+				{
+					// default, new id is the same as old id since no id are set
+					idPairs[gameObject] = gameObject;
+				}
+				else
+				{
+					// new implementation, with layers, all objects should be serialised with 
+					// unique IDs so there shouldnt be conflicting oldID
+					int oldID = jsonFile["ID"].get<int>();
+					idPairs[oldID] = gameObject;
+				}
 
 				if (jsonFile.contains("PhysicsComponent"))
 				{
@@ -311,8 +384,42 @@ namespace Engine
 						manager.AddComponent<CameraComponent>(gameObject);
 					}
 
-					ComponentSerialiser::Deserialise(manager.GetComponent<CameraComponent>(gameObject), jsonFile["CameraComponent"], gameObject);
+					ComponentSerialiser::Deserialise(manager.GetComponent<CameraComponent>(gameObject), jsonFile["CameraComponent"]);
+					manager.GetComponent<CameraComponent>(gameObject).cameraIndex = gameObject;
 					if (isPrefab) manager.GetObjectData(gameObject).lockCamera = false;
+				}
+
+				if (jsonFile.contains("AudioComponent"))
+				{
+					if (manager.IsComponentActive<AudioComponent>(gameObject) == false)
+					{
+						manager.AddComponent<AudioComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<AudioComponent>(gameObject), jsonFile["AudioComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockAudio = false;
+				}
+
+				if (jsonFile.contains("ForcesComponent"))
+				{
+					if (manager.IsComponentActive<ForcesComponent>(gameObject) == false)
+					{
+						manager.AddComponent<ForcesComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<ForcesComponent>(gameObject), jsonFile["ForcesComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockForces = false;
+				}
+
+				if (jsonFile.contains("TimerComponent"))
+				{
+					if (manager.IsComponentActive<TimerComponent>(gameObject) == false)
+					{
+						manager.AddComponent<TimerComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<TimerComponent>(gameObject), jsonFile["TimerComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockTimer = false;
 				}
 
 				if (jsonFile.contains("AnimationComponent"))
@@ -325,8 +432,45 @@ namespace Engine
 					ComponentSerialiser::Deserialise(manager.GetComponent<AnimationComponent>(gameObject), jsonFile["AnimationComponent"]);
 					if (isPrefab) manager.GetObjectData(gameObject).lockAnimation = false;
 				}
+
+				if (jsonFile.contains("TextComponent"))
+				{
+					if (manager.IsComponentActive<TextComponent>(gameObject) == false)
+					{
+						manager.AddComponent<TextComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(gameObject), jsonFile["TextComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockText = false;
+				}
 			}
 		}
+
+		if (jsonArray.contains("MainCamera"))
+		{
+			int oldCameraID = jsonArray["MainCamera"].get<int>();
+			cameraManager.mainCameraIndex = idPairs[oldCameraID];
+		}
+
+		if (jsonArray.contains("Layers"))
+		{
+			for (auto const& [layerName, layerData] : jsonArray["Layers"].items())
+			{
+				manager.AddLayer(layerName);
+
+				//int priority = jsonArray["Layers"][layerName]["Priority"].get<int>();
+				//manager.SetLayerPriority(layerName, priority);
+
+				for (auto const& id : layerData["ID"])
+				{
+					if (id.is_number_integer())
+					{
+						int oldID = id.get<int>();
+						manager.AddGameObjectToLayer(idPairs[oldID], layerName);
+					}
+				}
+			}
+		}	
 	}
 
 	void SerialiseManager::LoadAllPrefabs()
@@ -437,10 +581,34 @@ namespace Engine
 				ComponentSerialiser::Serialise(manager.GetComponent<CameraComponent>(obj), jsonFile["CameraComponent"]);
 		}
 
+		if (manager.IsComponentActive<AudioComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockAudio == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<AudioComponent>(obj), jsonFile["AudioComponent"]);
+		}
+
+		if (manager.IsComponentActive<ForcesComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockForces == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<ForcesComponent>(obj), jsonFile["ForcesComponent"]);
+		}
+
+		if (manager.IsComponentActive<TimerComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockTimer == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<TimerComponent>(obj), jsonFile["TimerComponent"]);
+		}
+
 		if (manager.IsComponentActive<AnimationComponent>(obj))
 		{
 			if (data.isPrefabInstance == false || data.lockAnimation == false)
 				ComponentSerialiser::Serialise(manager.GetComponent<AnimationComponent>(obj), jsonFile["AnimationComponent"]);
+		}
+
+		if (manager.IsComponentActive<TextComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockText == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<TextComponent>(obj), jsonFile["TextComponent"]);
 		}
 	}
 

@@ -103,7 +103,7 @@ namespace Window
 		// Calculated FPS of the application
 		static inline GLdouble fixedDeltaTime;
 
-		// Calculated FPS of the application
+		// Calculated number of frames to process
 		static inline GLint fixedTimeSteps;
 
 		// Width of the window
@@ -128,6 +128,7 @@ namespace Window
 		// Title of the window
 		static inline std::string windowTitle;
 
+		// Launch mode
 		static inline Window::LaunchMode mode;
 	};
 }

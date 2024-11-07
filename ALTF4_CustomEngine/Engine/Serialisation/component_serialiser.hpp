@@ -23,11 +23,15 @@
 #include "../Systems/Collision/collision_component.hpp"
 #include "../Systems/Graphics/color_component.hpp"
 #include "../Systems/Graphics/texture_component.hpp"
+#include "../Systems/Graphics/text_component.hpp"
 #include "../Systems/Physics/physics_component.hpp"
 #include "../Systems/Logic/logic_component.hpp"
 #include "../Systems/Transform/transform_component.hpp"
 #include "../Systems/Camera/camera_component.hpp"
 #include "../Systems/Animation/animation_component.hpp"
+#include "../Systems/Audio/audio_component.hpp"
+#include "../Systems/Physics/forces_component.hpp"
+#include "../Systems/Timer/timer_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -78,13 +82,37 @@ namespace Engine
 		static void Serialise(CameraComponent const& component, nlohmann::ordered_json& jsonFile);
 
 		// Deserialiser for CameraComponent
-		static void Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile, size_t index);
+		static void Deserialise(CameraComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for AudioComponent
+		static void Serialise(AudioComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for AudioComponent
+		static void Deserialise(AudioComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Serialiser for AnimationComponent
 		static void Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile);
 
 		// Deserialiser for AnimationComponent
 		static void Deserialise(AnimationComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for TimerComponent
+		static void Serialise(TimerComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for TimerComponent
+		static void Deserialise(TimerComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for ForcesComponent
+		static void Serialise(ForcesComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for ForcesComponent
+		static void Deserialise(ForcesComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for ForcesComponent
+		static void Serialise(TextComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for ForcesComponent
+		static void Deserialise(TextComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Get data from the json file by key. If key is missing, default value is used.
 		template<typename T>

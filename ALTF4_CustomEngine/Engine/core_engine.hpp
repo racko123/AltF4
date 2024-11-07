@@ -75,6 +75,9 @@
 // Provides the class to the audio manager
 #include "Camera/camera_manager.hpp"
 
+// Provides the class to the font manager
+#include "Font/font_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -106,15 +109,12 @@
 // Provides the class to the audio system
 #include "Systems/Audio/audio_system.hpp"
 
+// Provides the class to the forces system
+#include "Systems/Physics/forces_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//
-
-// forward declaration to allow editor to access private members
-namespace Editor
-{
-	class GameEditor;
-}
 
 namespace Engine
 {
@@ -195,6 +195,9 @@ namespace Engine
 			// Getter for CameraManager
 			CameraManager& GetCameraManager() { return cameraManager_; }
 
+			// Getter for CameraManager
+			FontManager& GetFontManager() { return fontManager_; }
+
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;
@@ -211,12 +214,16 @@ namespace Engine
 			PerformanceViewer performanceManager_;
 			ComponentManager componentManager_;
 			AudioManager audioManager_;
-			CameraManager cameraManager_;
+			CameraManager cameraManager_;		
+			FontManager fontManager_;
+
 			// Requires Depedencies
 			GameObjectManager gameObjectManager_;		
 			SerialiseManager serialiseManager_;
 			SceneManager sceneManager_;			
-			GraphicsManager graphicsManager_;	
+			GraphicsManager graphicsManager_;
+			AnimationManager animationManager_;
+
 			// System Services consolidate ALL managers
 			// Dont define any managers after services
 			SystemServices services_;

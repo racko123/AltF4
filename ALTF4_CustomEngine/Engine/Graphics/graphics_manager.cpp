@@ -25,15 +25,14 @@ namespace Engine
 {
 	GraphicsManager::GraphicsManager()
 	{
-		renderOrderNames = { "[0] Background", "[1] Middleground", "[2] Foreground", "[3] UI" };
-		renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, UI };
-		for (RenderOrder order : renderOrder)
-		{
-			renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
-		}
-		drawNumber = drawCollisionNumber = drawVelocityNumber = drawTextureNumber = 0;
-		debugDrawVelocity = false;
-		debugDrawCollision = false;
+		//renderOrderNames = { "[0] Background", "[1] Middleground", "[2] Foreground", "[3] UI" };
+		//renderOrder = { BACKGROUND, MIDDLEGROUND, FOREGROUND, UI };
+		//for (RenderOrder order : renderOrder)
+		//{
+		//	renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
+		//}
+
+		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
 	}
 
 
@@ -439,7 +438,7 @@ namespace Engine
 		// Get the Shader and use the shader program if it is not the same
 		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
 		//Shader& componentShader = assetManager_.GetShader("texture");
-		if (currentShader != componentShader.GetProgramHandle())
+		//if (currentShader != componentShader.GetProgramHandle())
 		{
 			componentShader.UseShaderProgram();
 			currentShader = componentShader.GetProgramHandle();
@@ -515,8 +514,8 @@ namespace Engine
 		);
 		glDeleteBuffers(1, &instanceVBO);
 
-		++drawNumber;
-		++drawTextureNumber;
+		++drawCallCount;
+		++drawCallTextureCount;
 	}
 
 
@@ -524,7 +523,7 @@ namespace Engine
 	{
 		// std::unordered_map<std::string, Shader>& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
 		// Shader& componentShader = assetManager_.GetShader("color");
-		if (currentShader != componentShader.GetProgramHandle())
+		//if (currentShader != componentShader.GetProgramHandle())
 		{
 			componentShader.UseShaderProgram();
 			currentShader = componentShader.GetProgramHandle();
@@ -571,9 +570,55 @@ namespace Engine
 			glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 			break;
 		}
-		++drawNumber;
+
+		++drawCallColorCount;
+		++drawCallCount;
 	}
 
+	void Engine::GraphicsManager::DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, float fontSize, 
+		Color4D const& color, TextAlignment textAlignment, Shader& componentShader)
+	{
+		if (currentShader != componentShader.GetProgramHandle())
+		{
+			componentShader.UseShaderProgram();
+			currentShader = componentShader.GetProgramHandle();
+		}
+
+		static GLint textColorLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "textColor");
+
+		if (textColorLocation >= 0)
+		{
+			glUniform4fv
+			(
+				textColorLocation,
+				1,
+				glm::value_ptr((glm::vec4)color)
+			);
+		}
+		else
+		{
+			Window::Console::Log("Uniform variable doesn't exist!!!");
+			std::exit(EXIT_FAILURE);
+		}
+
+		GLint textUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "text");
+		if (textUniformLocation >= 0)
+		{
+			glUniform1i(textUniformLocation, 0);  // Use texture unit 0
+		}
+		else
+		{
+			Window::Console::Log("Uniform variable doesn't exist!!!");
+			std::exit(EXIT_FAILURE);
+		}
+
+		// needs to change
+		float newScale = fontSize / static_cast<float>(currentFont->GetDefaultFontSize());
+		FontManager::RenderText(currentFont, text, position, newScale, textAlignment);
+
+		++drawCallTextCount;
+		++drawCallCount;
+	}
 
 	void Engine::GraphicsManager::DebugDrawLine
 	(Shader& componentShader, Vector2D startPos, Vector2D endPos, Matrix3x3 worldToNDCTransform, float lineWidth, PresetColor presetcolor)
@@ -597,7 +642,6 @@ namespace Engine
 		DrawColor(transform, "line", color4d, componentShader);
 
 		glDisable(GL_BLEND);
-		++drawVelocityNumber;
 	}
 
 
@@ -654,7 +698,6 @@ namespace Engine
 		DrawColor(transform, "square", color4d, componentShader);
 
 		glDisable(GL_BLEND);
-		++drawCollisionNumber;
 	}
 
 
@@ -675,14 +718,14 @@ namespace Engine
 		models_.clear();
 		currentShader = std::numeric_limits<GLuint>::max();
 		renderLayer.clear();
-		renderOrder.clear();
+		//renderOrder.clear();
 		instanceTransformMatrix.clear();
-		renderOrderNames.clear();
+		//renderOrderNames.clear();
 	}
 
 
-	void GraphicsManager::ResetDrawCallNumber()
+	void GraphicsManager::ResetDrawCallCount()
 	{
-		drawNumber = drawCollisionNumber = drawVelocityNumber = drawTextureNumber = 0;
+		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
 	}
 }

@@ -78,6 +78,10 @@ namespace Engine
 			//returns the FMOD::System by reference
 			FMOD::System& GetSystem() { return *system_; };
 
+			// get and sets the volume of the system
+			void SetMasterVolume(float volume);
+			float GetMasterVolume() const;
+
 			//this function sets up the 3d audio listener attributes
 			//void Set3DListenerAndOrientation(const Vector3D& positionOfAudio = Vector3D{ 0, 0, 0 }, float volume = 0.0f);
 			//FMOD_VECTOR VectorToFMOD(const Vector3D& vPosition);
@@ -94,6 +98,7 @@ namespace Engine
 
 		private:
 			FMODSystemPtr system_;
+			std::unordered_map<std::string, FMODChannelPtr> soundMap_;
 	};	//end of class AudioManager
 
 } //end of namespace Engine

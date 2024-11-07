@@ -49,6 +49,10 @@ namespace Engine
 
 			void UpdateAudioComponent(AudioComponent& audioComponent);
 
+			void PauseAllAudio();
+			void ResumeAllAudio();
+			void ClearAllAudio();
+
 			//this function plays an audio
 			//void PlayAudio(
 			//	std::string const& fileName,
@@ -56,7 +60,8 @@ namespace Engine
 			//	float volumedB = 1.0f);
 
 		private:
-
+			bool pauseFlag = false;
+			std::vector<size_t> pausedAudioCache{};
 	}; //end of class AudioSystem
 
 } //end of namespace Engine

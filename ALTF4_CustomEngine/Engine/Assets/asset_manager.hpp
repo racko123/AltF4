@@ -2,10 +2,12 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		
-@author  	
-@brief    	
-@log		
+\file    	asset_manager.hpp
+\author  	Kok Rui Huang (ruihuang.kok@digipen.edu)	| 50%
+\co-author  Lim Jun Kiat (junkiat.lim@digipen.edu)      | 50%
+\brief    	The file contains declarations for the asset manager that find and loads assets
+			into a map which other systems can access.
+\log		18/09/2024 - Created file
 */
 //========================================================================================//
 
@@ -22,6 +24,9 @@
 
 // Helper class to load audio files
 #include "../Audio/audio_loader.hpp"
+
+// Helper class to load font files
+#include "../Font/font_loader.hpp"
 
 // Helper class to load texture files
 #include "texture_loader.hpp"
@@ -59,6 +64,9 @@ namespace Engine
 			// void LoadAnimationFiles();
 			// animations_.emplace(fileName, std::move(AnimationLoader::LoadAnimationFile(fileName)));
 
+			// Load font files
+			void LoadFontFiles();
+
 			// Get assets
 			std::unordered_map<std::string, GLuint> const& GetAllTextures() const;
 			GLuint GetTexture(std::string const& fileName) const;
@@ -80,6 +88,10 @@ namespace Engine
 			Shader& GetShader(std::string const& fileName);
 			bool HasShader(std::string const& fileName) const;
 
+			std::unordered_map<std::string, std::unique_ptr<FontLoader>>& GetAllFonts();
+			FontLoader* GetFont(std::string const& fileName);
+			bool HasFont(std::string const& fileName) const;
+
 			// Getter for sound file directory
 			std::string const& GetSoundFileDirectory() const;
 
@@ -90,21 +102,32 @@ namespace Engine
 			std::string const& GetTextureFileDirectory() const;
 
 			// Getter for shader file directory
-			 std::string const& GetShaderFileDirectory() const;
+			std::string const& GetShaderFileDirectory() const;
 
 			// Clear all assets
 			void Clear();
 
 		protected:
 			// Directories for all the assets
-			static inline std::string soundFileDirectory = "Assets/Audio/SFX/";
-			static inline std::string musicFileDirectory = "Assets/Audio/BGM/";
-			static inline std::string textureFileDirectory = "Assets/Textures/";
-			static inline std::string shaderFileDirectory = "Assets/Shaders/";
+			static inline std::string const soundFileDirectory = "Assets/Audio/SFX/";
+			static inline std::string const musicFileDirectory = "Assets/Audio/BGM/";
+			static inline std::string const textureFileDirectory = "Assets/Textures/";
+			static inline std::string const shaderFileDirectory = "Assets/Shaders/";
+			static inline std::string const fontFileDirectory = "Assets/Fonts/";
+
+			// File Extensions
+			static inline std::vector<std::string> const audioFileExtension{ ".mp3", ".wav" };
+			static inline std::vector<std::string> const textureFileExtension{ ".jpg", ".png" };
+			static inline std::vector<std::string> const shaderFileExtension{ ".vert", ".frag" };
+			static inline std::vector<std::string> const fontFileExtension{ ".ttf" };
+
+			// Validate if file extension is within the list
+			bool IsValidFileExtension(std::string const& fileExtension, std::vector<std::string> const& list);
 
 			// Helper functions to find files in directory
 			std::vector<FileDirectory> FindFiles(std::string const& directory);
-			std::vector<FileDirectory> FindFiles(std::string const& directory, std::string const& fileExtension);
+			std::vector<Engine::FileDirectory> FindFiles(std::string const& directory, std::string const& fileExtension);
+			std::vector<Engine::FileDirectory> FindFiles(std::string const& directory, std::vector<std::string> const& fileExtension);
 
 		private:
 			// Storage for assets
@@ -113,6 +136,7 @@ namespace Engine
 			std::unordered_map<std::string, FMODSoundPtr> sounds_;
 			std::unordered_map<std::string, Shader> shaders_;
 			//std::unordered_map<std::string, Animation> animations_;
+			std::unordered_map<std::string, std::unique_ptr<FontLoader>> fonts_;
 	};
 
 }

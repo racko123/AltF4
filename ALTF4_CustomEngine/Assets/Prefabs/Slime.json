@@ -36,6 +36,6 @@
         "CollisionType": 2
     },
     "LogicComponent": {
-        "Behaviour": "Enemy"
+        "Behaviour": "EnemyScript"
     }
 }

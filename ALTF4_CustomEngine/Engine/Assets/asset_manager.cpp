@@ -2,11 +2,14 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-@file    	
-@author  	
-@brief    	
-@log		
-*//*__________________________________________________________________________*/
+\file    	asset_manager.cpp
+\author  	Kok Rui Huang (ruihuang.kok@digipen.edu)    | 50%
+\co-author  Lim Jun Kiat (junkiat.lim@digipen.edu)      | 50%
+\brief    	The file contains definitions for the asset manager that find and loads assets
+            into a map which other systems can access.
+\log		18/09/2024 - Created file
+*/
+//========================================================================================//
 
 //===================//
 //  HEADERS
@@ -54,6 +57,24 @@ std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string c
     return directories;
 }
 
+std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string const& directory, std::vector<std::string> const& fileExtension)
+{
+    if (std::filesystem::exists(directory) == false)
+    {
+        THROW_ERROR("Directory does not exist: " + directory);
+    }
+
+    std::vector<FileDirectory> directories;
+    for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(directory))
+    {
+        if (entry.is_regular_file() && IsValidFileExtension(entry.path().extension().string(), fileExtension))
+        {
+            directories.emplace_back(std::make_pair(entry.path().string(), entry.path().stem().string()));
+        }
+    }
+    return directories;
+}
+
 size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
 {
     if (std::filesystem::exists(filePath) == false)
@@ -62,6 +83,12 @@ size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
     }
 
     std::filesystem::path path(filePath);
+   
+    if (IsValidFileExtension(path.extension().string(), textureFileExtension) == false)
+    {
+        Window::Console::Log("Invalid Texture File Extension: " + path.extension().string());
+    }
+
     std::string fileName = path.stem().string();
 
     if (textures_.find(fileName) != textures_.end())
@@ -81,7 +108,7 @@ void Engine::AssetManager::LoadTextureFiles()
 {
     textures_.clear();
 
-    for (FileDirectory const& directory : FindFiles(textureFileDirectory))
+    for (FileDirectory const& directory : FindFiles(textureFileDirectory, textureFileExtension))
     {
         textures_.emplace(directory.second,
             std::move(TextureLoader::LoadTextureFile(directory.first)));
@@ -97,6 +124,12 @@ size_t Engine::AssetManager::LoadAudioFile(AudioManager& manager, std::string co
     }
 
     std::filesystem::path path(filePath);
+
+    if (IsValidFileExtension(path.extension().string(), audioFileExtension) == false)
+    {
+        Window::Console::Log("Invalid Audio File Extension: " + path.extension().string());
+    }
+
     std::string fileName = path.stem().string();
 
     if (audioType == AudioType::BGM)
@@ -132,14 +165,14 @@ void Engine::AssetManager::LoadAudioFiles(AudioManager& manager)
     music_.clear();
     sounds_.clear();  
 
-    for (FileDirectory const& directory : FindFiles(musicFileDirectory, ".mp3"))
+    for (FileDirectory const& directory : FindFiles(musicFileDirectory, audioFileExtension))
     {
         music_.emplace(directory.second,
             std::move(AudioLoader::LoadAudioFile(manager, directory.first, AudioType::BGM)));
         Window::Console::Log("Loaded Music File: " + directory.second);
     }
 
-    for (FileDirectory const& directory : FindFiles(soundFileDirectory, ".mp3"))
+    for (FileDirectory const& directory : FindFiles(soundFileDirectory, audioFileExtension))
     {
         sounds_.emplace(directory.second, 
             std::move(AudioLoader::LoadAudioFile(manager, directory.first, AudioType::SFX)));
@@ -152,12 +185,22 @@ void Engine::AssetManager::LoadShaderFiles()
 {
     shaders_.clear();
 
-    for (FileDirectory const& directory : FindFiles(shaderFileDirectory))
+    for (FileDirectory const& directory : FindFiles(shaderFileDirectory, ".vert"))
     {
         std::string const& fileName = directory.second;
-        std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        std::string vertexSourceFile = directory.first;
+
         std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
-        shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+        if (std::filesystem::exists(fragmentSourceFile)) 
+        {
+            shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+            Window::Console::Log("Loaded Shader File: " + directory.second);
+        }
+
+        // std::string const& fileName = directory.second;
+        // std::string vertexSourceFile = shaderFileDirectory + fileName + ".vert";
+        // std::string fragmentSourceFile = shaderFileDirectory + fileName + ".frag";
+        // shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
 
         //if (fileName.find("color") != std::string::npos)
         //{
@@ -180,7 +223,22 @@ void Engine::AssetManager::LoadShaderFiles()
     }
 }
 
-
+void Engine::AssetManager::LoadFontFiles()
+{
+    fonts_.clear();
+    for (FileDirectory const& directory : FindFiles(fontFileDirectory, fontFileExtension))
+    {
+        if (fonts_.find(directory.second) != fonts_.end())
+        {
+            Window::Console::Log("Replacing Font File: " + directory.second);
+            fonts_.erase(directory.second);
+        }
+        auto newFont = std::make_unique<FontLoader>();
+        newFont->LoadFont(directory.first);
+        fonts_.emplace(directory.second, std::move(newFont));
+        Window::Console::Log("Loaded Font File: " + directory.second);
+    }
+}
 
 std::unordered_map<std::string, GLuint> const& Engine::AssetManager::GetAllTextures() const
 {
@@ -223,6 +281,28 @@ bool Engine::AssetManager::HasShader(std::string const& fileName) const
 {
     auto it = shaders_.find(fileName);
     return (it != shaders_.end());
+}
+
+std::unordered_map<std::string, std::unique_ptr<Engine::FontLoader>>& Engine::AssetManager::GetAllFonts()
+{
+    return fonts_;
+}
+
+Engine::FontLoader* Engine::AssetManager::GetFont(std::string const& fileName)
+{
+    auto it = fonts_.find(fileName);
+    if (it == fonts_.end())
+    {
+        THROW_ERROR("Font not found: " + fileName);
+    }
+
+    return it->second.get();
+}
+
+bool Engine::AssetManager::HasFont(std::string const& fileName) const
+{
+    auto it = fonts_.find(fileName);
+    return (it != fonts_.end());
 }
 
 std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllSounds() const
@@ -289,10 +369,17 @@ std::string const& Engine::AssetManager::GetShaderFileDirectory() const
     return Engine::AssetManager::shaderFileDirectory;
 }
 
+bool Engine::AssetManager::IsValidFileExtension(std::string const& fileExtension, std::vector<std::string> const& list)
+{
+    for (std::string const& item : list) if (fileExtension == item) return true;
+    return false;
+}
+
 void Engine::AssetManager::Clear()
 {
     textures_.clear();
     music_.clear();
     sounds_.clear();
     shaders_.clear();
+    fonts_.clear();
 }
