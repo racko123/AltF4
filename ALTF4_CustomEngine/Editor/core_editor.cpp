@@ -73,61 +73,6 @@ void Editor::GameEditor::DrawEditorGUI()
 			ImGui::EndMenu();
 		}
 
-		if (ImGui::BeginMenu("Style"))
-		{
-			if (ImGui::MenuItem("Classic"))
-			{
-				ImGui::StyleColorsClassic();
-			}
-
-			if (ImGui::MenuItem("Light"))
-			{
-				ImGui::StyleColorsLight();
-			}
-
-			if (ImGui::MenuItem("Dark"))
-			{
-				ImGui::StyleColorsDark();
-			}
-			ImGui::EndMenu();
-		}
-
-		if (ImGui::BeginMenu("Resolution"))
-		{
-			std::vector<std::pair<int, int>> const resolutionsValue =
-			{
-				{3840, 2160},
-				{3200, 1800},
-				{2560, 1440},
-				{1920, 1080},
-				{1600, 900},
-				{1280, 720},
-			};
-
-			const char* resolutionsText[] =
-			{
-				"3840x2160",
-				"3200x1800",
-				"2560x1440",
-				"1920x1080",
-				"1600x900",
-				"1280x720",
-			};
-
-			for (size_t x{}; x < resolutionsValue.size(); ++x)
-			{
-				if (ImGui::MenuItem(resolutionsText[x]))
-				{
-					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first,
-						resolutionsValue[x].second);
-					float scaleFactor = static_cast<float>(Window::GLFWApplication::windowScale);
-					ImGui::GetIO().FontGlobalScale = scaleFactor;
-				}
-			}
-
-			ImGui::EndMenu();
-		}
-
 		// Debug Controls
 		if (ImGui::BeginMenu("Debug"))
 		{
@@ -218,7 +163,7 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 			std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
 
 			// ensure texture is loaded into graphics
-			std::string textureName{ filePath.stem().string() };
+			std::string textureName{ filePath.stem().string() }; // TBD
 			editorInstance->gameEngine_.GetAssetManager().LoadTextureFile(destinationPath.string());
 			editorInstance->gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName,
 				editorInstance->gameEngine_.GetAssetManager().GetTexture(textureName));
@@ -234,7 +179,6 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 			// load audio into asset manager
 			editorInstance->gameEngine_.GetAssetManager().LoadAudioFile(editorInstance->gameEngine_.GetAudioManager(),
 				destinationPath.string());
-
 		}
 		else
 		{
@@ -244,8 +188,6 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 		}
 	}
 }
-
-
 
 void Editor::GameEditor::DrawAssetView()
 {
@@ -478,14 +420,6 @@ void Editor::GameEditor::DrawAssetView()
 			{
 				std::ostringstream oss;
 				oss << "code " << selectedFilePath.string();
-				std::system(oss.str().c_str());
-			}
-
-			ImGui::SameLine();
-			if (ImGui::Button("Open In Notepad"))
-			{
-				std::ostringstream oss;
-				oss << "notepad " << selectedFilePath.string();
 				std::system(oss.str().c_str());
 			}
 		}
@@ -2175,51 +2109,25 @@ void Editor::GameEditor::DrawSceneView()
 
 	// Window Size for Scene View Render
 	ImVec2 availableSize = ImGui::GetContentRegionAvail();
-	ImVec2 windowSize = availableSize;
 
 	auto& editorCamera = gameEngine_.GetCameraManager().editorCamera;
-
-	//editorCamera.height = availableSize.y;//static_cast<float>(Window::GLFWApplication::windowHeight);
-	//editorCamera.position = { availableSize.x / 2.0f, availableSize.y / 2.0f };//{ Window::GLFWApplication::windowWidth / 2.0f, Window::GLFWApplication::windowHeight / 2.0f };
-	editorCamera.scale = { availableSize.x, availableSize.y };//{ static_cast<float>(Window::GLFWApplication::windowWidth), static_cast<float>(Window::GLFWApplication::windowHeight) };
-	editorCamera.aspectRatio = availableSize.x / availableSize.y; //static_cast<float>(Window::GLFWApplication::windowAspectRatio);
 	gameEngine_.GetCameraManager().CalculateEditorCameraWorldToNDCTransform();
 
-	//float newWidth = availableSize.x;
-	//float newHeight = availableSize.x / static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-	//if (newHeight > availableSize.y)
-	//{
-	//	newHeight = availableSize.y;
-	//	newWidth = availableSize.y * static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-	//}
-	//ImVec2 windowSize(newWidth, newHeight);
+	float newWidth = availableSize.x;
+	float newHeight = availableSize.x / static_cast<float>(Window::GLFWApplication::windowAspectRatio);
+	if (newHeight > availableSize.y)
+	{
+		newHeight = availableSize.y;
+		newWidth = availableSize.y * static_cast<float>(Window::GLFWApplication::windowAspectRatio);
+	}
+	ImVec2 windowSize(newWidth, newHeight);
 
 	// Get camera offsets if any
-	ImVec2 cameraOffset{}; // 0, 0 by default
-	ImVec2 cameraScale{1.0f, 1.0f}; // using float since scale is linear based on aspect ratio
-	
-	//cameraScale.y = windowSize.y / static_cast<float>(editorCamera.height);
-	//cameraScale.x = 2.0f; // windowSize.x / (editorCamera.aspectRatio * cameraScale.y);
-
 	// calculates camera offset to center
-	cameraOffset.x = editorCamera.position.x - windowSize.x / 2.0f;
-	cameraOffset.y = editorCamera.position.y - windowSize.y / 2.0f;
-
-	//if (activeCamera >= 0 &&
-	//	gameEngine_.GetComponentManager().GetComponentPool<Engine::CameraComponent>().IsObjectActive(activeCamera) &&
-	//	gameEngine_.GetComponentManager().GetComponentPool<Engine::TransformComponent>().IsObjectActive(activeCamera))
-	//{
-	//	Engine::CameraComponent& camera = gameEngine_.GetComponentManager().
-	//		GetComponentPool<Engine::CameraComponent>().GetObjectReference(activeCamera);
-	//	Engine::TransformComponent& cameraTransform = gameEngine_.GetComponentManager().
-	//		GetComponentPool<Engine::TransformComponent>().GetObjectReference(activeCamera);
-	//
-	//	// calculates camera scale based on aspect ratio
-	//	cameraScale = Window::GLFWApplication::windowHeight / static_cast<float>(camera.cameraHeight);
-	//	// calculates camera offset to center
-	//	cameraOffset.x = cameraTransform.position.x - Window::GLFWApplication::windowWidth / 2.0f / cameraScale;
-	//	cameraOffset.y = cameraTransform.position.y - Window::GLFWApplication::windowHeight / 2.0f / cameraScale;
-	//}
+	float cameraScale = Window::GLFWApplication::windowHeight / static_cast<float>(editorCamera.height);
+	ImVec2 cameraOffset{};
+	cameraOffset.x = editorCamera.position.x - Window::GLFWApplication::windowWidth / 2.0f / cameraScale;
+	cameraOffset.y = editorCamera.position.y - Window::GLFWApplication::windowHeight / 2.0f / cameraScale;
 
 	// Position of image from the top left
 	ImVec2 imagePosition = ImGui::GetCursorScreenPos();
@@ -2243,7 +2151,7 @@ void Editor::GameEditor::DrawSceneView()
 	}
 
 	if (validObjectFlag == true)
-	{
+	{	
 		// Using draw list to draw gizmo
 		ImDrawList* drawList = ImGui::GetWindowDrawList();
 
@@ -2253,44 +2161,17 @@ void Editor::GameEditor::DrawSceneView()
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(selectedIdentifier_);
 
 		ImVec2 normalisedPosition = ImVec2(
-			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale.x,
-			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale.y);
-		//ImVec2 scenePosition = ImVec2(
-		//	normalisedPosition.x * windowSize.x + imagePosition.x,
-		//	normalisedPosition.y * windowSize.y + imagePosition.y);
-		//
-
-		//ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale.x / Window::GLFWApplication::windowWidth,
-		//	transformComponent.scale.y * cameraScale.y / Window::GLFWApplication::windowHeight);
-
-		ImVec2 objectWorldPosition(transformComponent.position.x, transformComponent.position.y);
-
-		// Step 1: Calculate the relative position of the object to the camera's position
-		ImVec2 relativePosition = ImVec2(
-			(objectWorldPosition.x - editorCamera.position.x),
-			(objectWorldPosition.y - editorCamera.position.y)
-		);
-
-		// Step 2: Apply camera scale to the relative position to account for zoom levels
-		ImVec2 scaledPosition = ImVec2(
-			relativePosition.x * cameraScale.x,
-			relativePosition.y * cameraScale.y
-		);
-
-		// Step 3: Convert to screen space by centering within the viewport
+			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale,
+			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale);
 		ImVec2 scenePosition = ImVec2(
-			(scaledPosition.x  / 2.0f + imagePosition.x / 2.0f),
-			( scaledPosition.y / 2.0f + imagePosition.y) // Flip Y for screen coordinates
-		);
+			normalisedPosition.x * windowSize.x + imagePosition.x,
+			normalisedPosition.y * windowSize.y + imagePosition.y);
 
-		//ImVec2 sceneScale = ImVec2(
-		//	normalisedScale.x * windowSize.x,
-		//	normalisedScale.y * windowSize.y);
-
+		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
 		ImVec2 sceneScale = ImVec2(
-			(transformComponent.scale.x / 2.0f) ,
-			(transformComponent.scale.y / 2.0f)
-		);
+			normalisedScale.x * windowSize.x,
+			normalisedScale.y * windowSize.y);
 
 		static bool isDraggingXAxis = false;
 		static bool isDraggingYAxis = false;
@@ -2315,13 +2196,24 @@ void Editor::GameEditor::DrawSceneView()
 		drawList->AddLine(topRight, bottomRight, outlineColor, outlineThickness);
 		drawList->AddLine(bottomRight, bottomLeft, outlineColor, outlineThickness);
 		drawList->AddLine(bottomLeft, topLeft, outlineColor, outlineThickness);
-		std::cout << "scenePosition pos: " << scenePosition.x << " " << scenePosition.y << std::endl;
-		std::cout << "Top left pos: " << topLeft.x << " " << topLeft.y << std::endl;
-		std::cout << "sceneScale: " << sceneScale.x << " " << sceneScale.y << std::endl;
 
 		// check if position is modifable
 		if (gameEngine_.GetGameObjectManager().GetObjectData(selectedIdentifier_).lockTransform == false)
 		{
+			// Middle
+			float circleRadius = 10.0f;
+			ImVec2 circleCenter = scenePosition;
+
+			drawList->AddCircleFilled(circleCenter, circleRadius, IM_COL32(200, 200, 200, 255));
+
+			ImGui::SetCursorScreenPos(ImVec2(circleCenter.x - circleRadius, circleCenter.y - circleRadius));
+			ImGui::InvisibleButton("CenterPosition", ImVec2(circleRadius * 2.0f, circleRadius * 2.0f));
+
+			if (ImGui::IsItemHovered() && ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+			{
+				isDraggingXAxis = isDraggingYAxis = true;
+			}
+
 			// X Axis		
 			ImVec2 arrowEndXAxis = ImVec2(scenePosition.x + arrowLength, scenePosition.y);
 
@@ -2375,14 +2267,16 @@ void Editor::GameEditor::DrawSceneView()
 				ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
 				if (isDraggingXAxis)
 				{
-					transformComponent.position.x += mouseDelta.x; //*
-						//(Window::GLFWApplication::windowWidth / windowSize.x);
+					transformComponent.position.x += mouseDelta.x *
+						(Window::GLFWApplication::windowWidth / windowSize.x / cameraScale);
 				}
+
 				if (isDraggingYAxis)
 				{
-					transformComponent.position.y += mouseDelta.y; //*
-						//(Window::GLFWApplication::windowHeight / windowSize.y);
+					transformComponent.position.y += mouseDelta.y *
+						(Window::GLFWApplication::windowHeight / windowSize.y / cameraScale);
 				}
+
 				ImGui::ResetMouseDragDelta(ImGuiMouseButton_Left);
 			}
 		}
@@ -2401,18 +2295,18 @@ void Editor::GameEditor::DrawSceneView()
 			gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(gameObject);
 
 		// scale cannot be 0
-		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0 || cameraScale.x == 0 || cameraScale.y == 0) continue;
+		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0 || cameraScale == 0) continue;
 
 		ImVec2 normalisedScale = ImVec2(
-			transformComponent.scale.x * cameraScale.x / Window::GLFWApplication::windowWidth,
-			transformComponent.scale.y * cameraScale.y / Window::GLFWApplication::windowHeight);
+			transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
+			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
 		ImVec2 sceneScale = ImVec2(
 			normalisedScale.x * windowSize.x,
 			normalisedScale.y * windowSize.y);
 
 		ImVec2 normalisedPosition = ImVec2(
-			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale.x,
-			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale.y);
+			(transformComponent.position.x - cameraOffset.x) / Window::GLFWApplication::windowWidth * cameraScale,
+			(transformComponent.position.y - cameraOffset.y) / Window::GLFWApplication::windowHeight * cameraScale);
 		ImVec2 scenePosition = ImVec2(
 			normalisedPosition.x * windowSize.x + imagePosition.x - (sceneScale.x / 2.0f),
 			normalisedPosition.y * windowSize.y + imagePosition.y - (sceneScale.y / 2.0f));
