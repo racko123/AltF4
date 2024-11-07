@@ -73,61 +73,6 @@ void Editor::GameEditor::DrawEditorGUI()
 			ImGui::EndMenu();
 		}
 
-		if (ImGui::BeginMenu("Style"))
-		{
-			if (ImGui::MenuItem("Classic"))
-			{
-				ImGui::StyleColorsClassic();
-			}
-
-			if (ImGui::MenuItem("Light"))
-			{
-				ImGui::StyleColorsLight();
-			}
-
-			if (ImGui::MenuItem("Dark"))
-			{
-				ImGui::StyleColorsDark();
-			}
-			ImGui::EndMenu();
-		}
-
-		if (ImGui::BeginMenu("Resolution"))
-		{
-			std::vector<std::pair<int, int>> const resolutionsValue =
-			{
-				{3840, 2160},
-				{3200, 1800},
-				{2560, 1440},
-				{1920, 1080},
-				{1600, 900},
-				{1280, 720},
-			};
-
-			const char* resolutionsText[] =
-			{
-				"3840x2160",
-				"3200x1800",
-				"2560x1440",
-				"1920x1080",
-				"1600x900",
-				"1280x720",
-			};
-
-			for (size_t x{}; x < resolutionsValue.size(); ++x)
-			{
-				if (ImGui::MenuItem(resolutionsText[x]))
-				{
-					Window::GLFWApplication::SetWindowSize(resolutionsValue[x].first,
-						resolutionsValue[x].second);
-					float scaleFactor = static_cast<float>(Window::GLFWApplication::windowScale);
-					ImGui::GetIO().FontGlobalScale = scaleFactor;
-				}
-			}
-
-			ImGui::EndMenu();
-		}
-
 		// Debug Controls
 		if (ImGui::BeginMenu("Debug"))
 		{
