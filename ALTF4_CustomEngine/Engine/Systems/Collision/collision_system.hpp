@@ -104,7 +104,7 @@ namespace Engine
 
         // checks collision between 2 collision components
         bool CheckCollision(const CollisionComponent& collider1, const CollisionComponent& collider2,
-                            const PhysicsComponent& physics1, const PhysicsComponent& physics2);
+            const PhysicsComponent& physics1, const PhysicsComponent& physics2);
 
         // resolve the reflection collision state between the two objects
         void ResolveReflection(CollisionComponent& collider1, CollisionComponent& collider2,

@@ -34,8 +34,10 @@ namespace Engine
 
     void CollisionSystem::Update()
     {
+        // clear vectors
         potentialPairs.clear();
         reflectionPairs.clear();
+
         // list of all active collision components
         ObjectPool<CollisionComponent>& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
         ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
@@ -242,15 +244,19 @@ namespace Engine
 
             // check if the pair already exists in processedPairs
             bool isDuplicate = false;
-            for (const auto& processedPair : processedPairs) {
-                if (processedPair.first == minIndex && processedPair.second == maxIndex) {
+
+            for (const auto& processedPair : processedPairs)
+            {
+                if (processedPair.first == minIndex && processedPair.second == maxIndex)
+                {
                     isDuplicate = true;
                     break;
                 }
             }
 
             // if the pair is not a duplicate, add to both processedPairs and validatedPairs
-            if (!isDuplicate) {
+            if (!isDuplicate)
+            {
                 processedPairs.emplace_back(minIndex, maxIndex);
                 validatedPairs.emplace_back(pair);
             }
@@ -264,7 +270,6 @@ namespace Engine
         ObjectPool<CollisionComponent>& collisionPool,
         ObjectPool<PhysicsComponent>& physicsPool)
     {
-
         std::vector<CollisionPair> collidingPairs;
 
         for (const auto& pair : validatedPairs)
@@ -272,14 +277,26 @@ namespace Engine
             CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
             CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
 
-            // ID9 object does not have physics component 
-            PhysicsComponent& physicsA    = physicsPool.GetObjectReference(pair.objectAIndex);
-            PhysicsComponent& physicsB    = physicsPool.GetObjectReference(pair.objectBIndex);
+            // check for physics component
+            if (physicsPool.IsObjectActive(pair.objectAIndex) && physicsPool.IsObjectActive(pair.objectBIndex))
+            {
+                PhysicsComponent& physicsA = physicsPool.GetObjectReference(pair.objectAIndex);
+                PhysicsComponent& physicsB = physicsPool.GetObjectReference(pair.objectBIndex);
 
-            if (CheckCollision(colliderA, colliderB, physicsA, physicsB))
+                if (CheckCollision(colliderA, colliderB, physicsA, physicsB))
+                {
+                    colliderA.SetColliding(true);
+                    colliderB.SetColliding(true);
+
+                    collidingPairs.push_back(pair);
+                }
+            }
+            // check for static collisions
+            else if (colliderA.isStatic || colliderB.isStatic)
             {
                 colliderA.SetColliding(true);
                 colliderB.SetColliding(true);
+
                 collidingPairs.push_back(pair);
             }
         }
@@ -292,14 +309,17 @@ namespace Engine
         ObjectPool<CollisionComponent>& collisionPool)
     {
 
-        for (const auto& pair : collisionPairs) {
+        for (const auto& pair : collisionPairs)
+        {
             CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
             CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
 
-            if (colliderA.enableReflection && colliderB.enableReflection) {
+            if (colliderA.enableReflection && colliderB.enableReflection)
+            {
                 reflectionPairs.push_back(pair);
             }
         }
+
         return reflectionPairs;
 
     }

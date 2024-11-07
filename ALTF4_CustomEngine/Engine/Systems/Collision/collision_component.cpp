@@ -62,7 +62,8 @@ namespace Engine
     }
 
     // Update the AABB based on current position, size, and scale
-    void CollisionComponent::UpdateAABB() {
+    void CollisionComponent::UpdateAABB()
+    {
         Vector2D halfX(size.x * scale.x * 0.5f, 0); // half width
         Vector2D halfY(0, size.y * scale.y * 0.5f); // half height
 
