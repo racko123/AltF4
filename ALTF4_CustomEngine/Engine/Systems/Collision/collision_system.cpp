@@ -34,98 +34,520 @@ namespace Engine
 
     void CollisionSystem::Update()
     {
+        // list of all active collision components
+        ObjectPool<CollisionComponent>& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+        ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+        ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+
         for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
         {
-            // update the positions of all colliders based on their transform components
-            UpdateColliderPositions();
+            // Get a list of collision components to process
+            std::vector<size_t> activeComponents = GetActiveCollisionComponents(collisionPool, transformPool);
 
-            // detect collisions between all active colliders
-            DetectCollisions();
+            // Update each collision components collider
+            UpdateColliderPositions(collisionPool, physicsPool, transformPool);
 
-            // process and resolve the detected collisions
-            ProcessCollisions();
+            // Set all the collision flags for each component to false (reset)
+            ResetCollisionFlags(collisionPool);
+
+            // Create a vector of "possible" collision pairs
+            potentialPairs = CreatePotentialPairs(collisionPool, transformPool);
+
+            // Validate each collision pair to ensure no duplicates
+            std::vector<CollisionPair> validatedPairs = ValidateCollisionPairs(potentialPairs);
+
+            // Process each collision pair
+            std::vector<CollisionPair> collidingPairs = ProcessCollisions(validatedPairs, collisionPool, physicsPool);
+
+            // Check if each collision pair need to be reflected
+            std::vector<CollisionPair> reflectionPairs = FilterReflectionPairs(
+                collidingPairs, collisionPool);
+
+            // Process the reflection vector for remaining vectors
+            ProcessReflectionPairs(collisionPool, physicsPool, reflectionPairs);
         }
+
     }
 
     void CollisionSystem::DrawDebug()
     {
         // update collider positions for debug even if the game is not playing
+        //if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing)
+        //{
+        //    UpdateColliderPositions();
+        //    DetectCollisions();
+        //}
+
+        //auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+
+        //Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+
+        //for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+        //{
+        //    CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
+
+        //    // Draw green if colliding
+        //    if (collisionComponent.IsColliding())
+        //    {
+        //        GRAPHICS_MANAGER.DebugDrawSquare
+        //        (
+        //            ASSET_MANAGER.GetShader("color"),
+        //            collisionComponent.position,
+        //            Vector2D
+        //            (
+        //                collisionComponent.size.x * collisionComponent.scale.x,
+        //                collisionComponent.size.y * collisionComponent.scale.y
+        //            ),
+        //            cameraTransform,
+        //            0.0f,
+        //            PresetColor::COLOR_GREEN
+        //        );
+        //    }
+
+        //    // Draw red if not colliding
+        //    else
+        //    {
+        //        GRAPHICS_MANAGER.DebugDrawSquare
+        //        (
+        //            ASSET_MANAGER.GetShader("color"),
+        //            collisionComponent.position,
+        //            Vector2D
+        //            (
+        //                collisionComponent.size.x * collisionComponent.scale.x,
+        //                collisionComponent.size.y * collisionComponent.scale.y
+        //            ),
+        //            cameraTransform,
+        //            0.0f,
+        //            PresetColor::COLOR_RED
+        //        );
+        //    }
+        //}
+
+        // Get the component pools
+        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+        auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+        auto& physicsPool   = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+
+        // Update collider positions for debug even if the game is not playing
         if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing)
         {
-            UpdateColliderPositions();
-            DetectCollisions();
+            UpdateColliderPositions(collisionPool, physicsPool, transformPool);
         }
 
-        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-
-        Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
-
+        // Iterate through all active collision components and draw their debug information
         for (size_t index : collisionPool.GetAllActiveObjectIndexes())
         {
-            CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
-
-            // Draw green if colliding
-            if (collisionComponent.IsColliding())
+            if (transformPool.IsObjectActive(index))
             {
-                GRAPHICS_MANAGER.DebugDrawSquare
-                (
-                    ASSET_MANAGER.GetShader("color"),
-                    collisionComponent.GetPosition(),
-                    Vector2D
-                    (
-                        collisionComponent.GetSize().x * collisionComponent.GetScale().x,
-                        collisionComponent.GetSize().y * collisionComponent.GetScale().y
-                    ),
-                    cameraTransform,
-                    0.0f,
-                    PresetColor::COLOR_GREEN
-                );
-            }
+                CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
+                TransformComponent& transformComponent = transformPool.GetObjectReference(index);
 
-            // Draw red if not colliding
-            else
-            {
-                GRAPHICS_MANAGER.DebugDrawSquare
-                (
-                    ASSET_MANAGER.GetShader("color"),
-                    collisionComponent.GetPosition(),
-                    Vector2D
-                    (
-                        collisionComponent.GetSize().x * collisionComponent.GetScale().x,
-                        collisionComponent.GetSize().y * collisionComponent.GetScale().y
-                    ),
-                    cameraTransform,
-                    0.0f,
-                    PresetColor::COLOR_RED
-                );
+                // Draw the collider based on its collision state
+                if (collisionComponent.IsColliding())
+                {
+                    GRAPHICS_MANAGER.DebugDrawSquare(
+                        ASSET_MANAGER.GetShader("color"),
+                        transformComponent.position,
+                        Vector2D(
+                            collisionComponent.size.x * collisionComponent.scale.x,
+                            collisionComponent.size.y * collisionComponent.scale.y
+                        ),
+                        CAMERA_MANAGER.GetActiveCameraMatrix(),
+                        0.0f,
+                        PresetColor::COLOR_GREEN
+                    );
+                }
+                else
+                {
+                    GRAPHICS_MANAGER.DebugDrawSquare(
+                        ASSET_MANAGER.GetShader("color"),
+                        transformComponent.position,
+                        Vector2D(
+                            collisionComponent.size.x * collisionComponent.scale.x,
+                            collisionComponent.size.y * collisionComponent.scale.y
+                        ),
+                        CAMERA_MANAGER.GetActiveCameraMatrix(),
+                        0.0f,
+                        PresetColor::COLOR_RED
+                    );
+                }
             }
         }
+
     }
 
     void CollisionSystem::Terminate()
     {
-        // clear previous frame collision pair
-        collisionPairs.clear();
+        // clear previous frame data
+        //collisionPairs.clear();
+        potentialPairs.clear();
+        reflectionPairs.clear();
     }
+
+    std::vector<size_t> CollisionSystem::GetActiveCollisionComponents(
+        ObjectPool<CollisionComponent>& collisionPool,
+        ObjectPool<TransformComponent>& transformPool)
+    {
+
+        std::vector<size_t> activeComponents;
+        for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+        {
+            if (transformPool.IsObjectActive(index))
+            {
+                activeComponents.push_back(index);
+            }
+        }
+
+        return activeComponents;
+    }
+
+    void CollisionSystem::UpdateColliderPositions(ObjectPool<CollisionComponent>& collisionPool,
+        ObjectPool<PhysicsComponent>& physicsPool, ObjectPool<TransformComponent>& transformPool)
+    {
+        // update positions of all ACTIVE collision components based on transform components
+        for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+        {
+            if (physicsPool.IsObjectActive(index) && transformPool.IsObjectActive(index))
+            {
+                CollisionComponent& collision = collisionPool.GetObjectReference(index);
+                TransformComponent& transform = transformPool.GetObjectReference(index);
+
+                collision.position = transform.position;
+                collision.size = transform.scale;
+
+                collision.UpdateAABB();
+            }
+        }
+    }
+
+    void CollisionSystem::ResetCollisionFlags(ObjectPool<CollisionComponent>& collisionPool)
+    {
+        // Reset the collision flags for all active collision components
+        for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+        {
+            CollisionComponent& collision = collisionPool.GetObjectReference(index);
+            collision.SetColliding(false);
+        }
+    }
+
+    std::vector<CollisionPair> CollisionSystem::CreatePotentialPairs(ObjectPool<CollisionComponent>& collisionPool,
+        ObjectPool<TransformComponent>& transformPool)
+    {
+
+        // iterating all ACTIVE collision components
+        for (size_t i = 0; i < collisionPool.GetAllActiveObjectIndexes().size(); ++i)
+        {
+            size_t objectA = collisionPool.GetAllActiveObjectIndexes()[i];
+
+            if (collisionPool.IsObjectActive(objectA) && transformPool.IsObjectActive(objectA))
+            {
+                auto& colliderA = collisionPool.GetObjectReference(objectA);
+                auto& transformA = transformPool.GetObjectReference(objectA);
+
+                // update position and size of AABB collider A
+                colliderA.position = transformA.position;
+                colliderA.size = transformA.scale;
+                colliderA.UpdateAABB();
+
+                for (size_t j = i + 1; j < collisionPool.GetAllActiveObjectIndexes().size(); ++j)
+                {
+                    size_t objectB = collisionPool.GetAllActiveObjectIndexes()[j];
+
+                    if (collisionPool.IsObjectActive(objectB) && transformPool.IsObjectActive(objectB))
+                    {
+                        auto& colliderB = collisionPool.GetObjectReference(objectB);
+                        auto& transformB = transformPool.GetObjectReference(objectB);
+
+                        // update position and size of AABB collider B
+                        colliderB.position = transformB.position;
+                        colliderB.size = transformB.scale;
+                        colliderB.UpdateAABB();
+
+                        if (IsInRange(colliderA, colliderB, colliderA.collisionBuffer))
+                        {
+                            potentialPairs.emplace_back(objectA, objectB);
+                        }
+                    }
+                }
+            }
+        }
+
+        return potentialPairs;
+    }
+
+    std::vector<CollisionPair> CollisionSystem::ValidateCollisionPairs(
+        const std::vector<CollisionPair>& potentialPairs)
+    {
+
+        std::vector<CollisionPair> validatedPairs;
+        std::vector<std::pair<size_t, size_t>> processedPairs;
+
+        for (const auto& pair : potentialPairs)
+        {
+            // maller index is always first to prevent duplicates
+            size_t minIndex = std::min(pair.objectAIndex, pair.objectBIndex);
+            size_t maxIndex = std::max(pair.objectAIndex, pair.objectBIndex);
+
+            // check if the pair already exists in processedPairs
+            bool isDuplicate = false;
+            for (const auto& processedPair : processedPairs) {
+                if (processedPair.first == minIndex && processedPair.second == maxIndex) {
+                    isDuplicate = true;
+                    break;
+                }
+            }
+
+            // if the pair is not a duplicate, add to both processedPairs and validatedPairs
+            if (!isDuplicate) {
+                processedPairs.emplace_back(minIndex, maxIndex);
+                validatedPairs.emplace_back(pair);
+            }
+        }
+
+        return validatedPairs;
+    }
+
+    std::vector<CollisionPair> CollisionSystem::ProcessCollisions(
+        const std::vector<CollisionPair>& validatedPairs,
+        ObjectPool<CollisionComponent>& collisionPool,
+        ObjectPool<PhysicsComponent>& physicsPool)
+    {
+
+        std::vector<CollisionPair> collidingPairs;
+
+        for (const auto& pair : validatedPairs)
+        {
+            CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
+            CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
+
+            PhysicsComponent& physicsA    = physicsPool.GetObjectReference(pair.objectAIndex);
+            PhysicsComponent& physicsB    = physicsPool.GetObjectReference(pair.objectBIndex);
+
+            if (CheckCollision(colliderA, colliderB, physicsA, physicsB))
+            {
+                colliderA.SetColliding(true);
+                colliderB.SetColliding(true);
+                collidingPairs.push_back(pair);
+            }
+        }
+
+        return collidingPairs;
+    }
+
+    std::vector<CollisionPair> CollisionSystem::FilterReflectionPairs(
+        const std::vector<CollisionPair>& collisionPairs,
+        ObjectPool<CollisionComponent>& collisionPool)
+    {
+
+        for (const auto& pair : collisionPairs) {
+            CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
+            CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
+
+            if (colliderA.enableReflection && colliderB.enableReflection) {
+                reflectionPairs.push_back(pair);
+            }
+        }
+        return reflectionPairs;
+
+    }
+
+    void CollisionSystem::ProcessReflectionPairs(ObjectPool<CollisionComponent>& collisionPool,
+        ObjectPool<PhysicsComponent>& physicsPool, const std::vector<CollisionPair>& reflectionVector)
+    {
+        // iterate through reflection collision pairs
+        for (const auto& pair : reflectionVector)
+        {
+            CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
+            CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
+
+            PhysicsComponent& physicsA = physicsPool.GetObjectReference(pair.objectAIndex);
+            PhysicsComponent& physicsB = physicsPool.GetObjectReference(pair.objectBIndex);
+
+            // processing reflection for respective collision pair
+            ResolveReflection(colliderA, colliderB, physicsA, physicsB);
+        }
+    }
+
+    // resolve collision between 2 specified objects
+    //void CollisionSystem::ResolveCollision(CollisionComponent& collider1, CollisionComponent& collider2,
+    //    PhysicsComponent& physics1, PhysicsComponent& physics2)
+    //{
+    //    // calculate the normal vector of the collision
+    //    Vector2D collisionNormal = collider2.position - collider1.position;
+
+    //    // check if the collision normal is a zero vector
+    //    if (collisionNormal.x == 0 && collisionNormal.y == 0)
+    //    {
+    //        collisionNormal = Vector2D(1, 0);
+    //    }
+    //    else
+    //    {
+    //        NormalizeVector(collisionNormal, collisionNormal);
+    //    }
+    //    // calculate the relative velocity of the colliding objects
+    //    Vector2D relativeVelocity = physics2.velocity - physics1.velocity;
+
+    //    // calculate the velocity along the normal direction
+    //    float velocityAlongNormal = ComputeDotProduct(relativeVelocity, collisionNormal);
+
+    //    // if velocities are separating, no resolution is needed
+    //    if (velocityAlongNormal > 0)
+    //        return;
+
+    //    // calculate the change in momentum (impulse) of an object
+    //    float restitution = 0.8f;
+    //    float impulseMagnitude = -(1 + restitution) * velocityAlongNormal;
+    //    impulseMagnitude /= 1 / physics1.mass + 1 / physics2.mass;
+
+    //    // apply the change in momentum (impulse) to change velocity
+    //    Vector2D impulse = collisionNormal * impulseMagnitude;
+    //    physics1.velocity -= impulse / physics1.mass;
+    //    physics2.velocity += impulse / physics2.mass;
+    //}
+
+    // update the positions of all colliders based on their transform components
+    //void CollisionSystem::UpdateColliderPositions()
+    //{
+    //    // references to the transform and collision component pools
+    //    auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
+    //    auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+
+    //    // iterating all ACTIVE collision components
+    //    for (size_t index : collisionPool.GetAllActiveObjectIndexes())
+    //    {
+    //        // check if got corresponding active transform component
+    //        if (transformPool.IsObjectActive(index))
+    //        {
+    //            // reference to the transform and collision components
+    //            TransformComponent& transform = transformPool.GetObjectReference(index);
+    //            CollisionComponent& collision = collisionPool.GetObjectReference(index);
+
+    //            // update collision component position to match in transfom
+    //            collision.position = transform.position;
+    //            collision.size = transform.scale;
+
+    //            // update current AABB
+    //            collision.UpdateAABB();
+    //        }
+    //    }
+    //}
+
+    // detect collisions between all active colliders
+    //void CollisionSystem::DetectCollisions()
+    //{
+    //    auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+    //    auto& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+
+    //    for (auto const& [layerName, layer] : GAME_OBJECT_MANAGER.GetLayers())
+    //    {
+    //        // layer name must have the "Collision" to be processed
+    //        if (layerName.find("Collision") == std::string::npos) continue;
+
+    //        std::vector<size_t> game_objects = layer.GetAllGameObjects();
+
+    //        // reset collision states
+    //        for (size_t index : game_objects)
+    //        {
+    //            if (collisionPool.IsObjectActive(index) == false) continue;
+    //            CollisionComponent& collision = collisionPool.GetObjectReference(index);
+    //z
+    //            collision.SetColliding(false);
+    //        }
+
+    //        // check collision detection
+    //        for (size_t i = 0; i < game_objects.size(); ++i)
+    //        {
+    //            size_t objectA = game_objects[i];
+    //            if (collisionPool.IsObjectActive(objectA) == false ||
+    //                physicsPool.IsObjectActive(objectA) == false) continue;
+
+    //            auto& colliderA = collisionPool.GetObjectReference(objectA);
+    //            auto& physicsA = physicsPool.GetObjectReference(objectA);
+
+    //            for (size_t j = i + 1; j < game_objects.size(); ++j)
+    //            {
+    //                size_t objectB = game_objects[j];
+    //                if (collisionPool.IsObjectActive(objectB) == false ||
+    //                    physicsPool.IsObjectActive(objectB) == false) continue;
+
+    //                auto& colliderB = collisionPool.GetObjectReference(objectB);
+    //                auto& physicsB = physicsPool.GetObjectReference(objectB);
+
+    //                // broad phase collision check
+    //                Vector2D pos_diff = colliderB.position - colliderA.position;
+
+    //                Vector2D a = Vector2D(colliderA.size.x * colliderA.scale.x, colliderA.size.y * colliderA.scale.y);
+    //                Vector2D b = Vector2D(colliderB.size.x * colliderB.scale.x, colliderB.size.y * colliderB.scale.y);
+
+    //                float maxDistance = colliderA.collisionBuffer + (ComputeLength(a) + ComputeLength(b)) * 0.5f;
+
+    //                if (ComputeLength(pos_diff) <= maxDistance)
+    //                {
+    //                    // narrow phase Collision check
+    //                    if (CheckCollision(colliderA, colliderB, physicsA, physicsB))
+    //                    {
+    //                        // Mark both objects as colliding
+    //                        colliderA.SetColliding(true);
+    //                        colliderB.SetColliding(true);
+
+    //                        // Store collision pair for processing
+    //                        collisionPairs.emplace_back(objectA, objectB);
+    //                    }
+    //                }
+    //            }
+    //        }
+    //    }
+
+    //}
+
+    // process and resolve the detected collisions
+    //void CollisionSystem::ProcessCollisions()
+    //{
+
+    //    // references to the collision and physics component pools
+    //    auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+    //    auto& physicsPool   = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+
+    //    // iterating all ACTIVE collision components
+    //    for (const auto& pair : collisionPairs)
+    //    {
+    //        // check if either object have an ACTIVE physics component
+    //        if (!physicsPool.IsObjectActive(pair.objectAIndex) ||
+    //            !physicsPool.IsObjectActive(pair.objectBIndex)) continue;
+
+    //        CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
+    //        CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
+    //        PhysicsComponent& physicsA    = physicsPool.GetObjectReference(pair.objectAIndex);
+    //        PhysicsComponent& physicsB    = physicsPool.GetObjectReference(pair.objectBIndex);
+
+    //        // check for static objects
+    //        if (colliderA.CheckStaticCollision(colliderB) || colliderB.CheckStaticCollision(colliderA)) { continue; }
+
+    //        // Resolve the dynamic collision
+    //        ResolveCollision(colliderA, colliderB, physicsA, physicsB);
+    //    }
+
+    //    // clear collision pairs
+    //    collisionPairs.clear();
+    //}
 
     // check for collision present
     bool CollisionSystem::CheckCollision(const CollisionComponent& collider1, const CollisionComponent& collider2,
-                        const PhysicsComponent& physics1, const PhysicsComponent& physics2)
+        const PhysicsComponent& physics1, const PhysicsComponent& physics2)
     {
         float firstTimeOfCollision = 0.f;
 
         // Use pre-calculated AABBs stored in collision components
         return CheckAABBCollision(collider1.GetAABB(), physics1.velocity * FIXED_DELTA_TIME,
-                                  collider2.GetAABB(), physics2.velocity * FIXED_DELTA_TIME,
-                                  firstTimeOfCollision);
+            collider2.GetAABB(), physics2.velocity * FIXED_DELTA_TIME,
+            firstTimeOfCollision);
     }
 
-    // resolve collision between 2 specified objects
-    void CollisionSystem::ResolveCollision(CollisionComponent& collider1, CollisionComponent& collider2,
+    void CollisionSystem::ResolveReflection(CollisionComponent& collider1, CollisionComponent& collider2,
         PhysicsComponent& physics1, PhysicsComponent& physics2)
     {
         // calculate the normal vector of the collision
-        Vector2D collisionNormal = collider2.GetPosition() - collider1.GetPosition();
+        Vector2D collisionNormal = collider2.position - collider1.position;
 
         // check if the collision normal is a zero vector
         if (collisionNormal.x == 0 && collisionNormal.y == 0)
@@ -136,6 +558,7 @@ namespace Engine
         {
             NormalizeVector(collisionNormal, collisionNormal);
         }
+
         // calculate the relative velocity of the colliding objects
         Vector2D relativeVelocity = physics2.velocity - physics1.velocity;
 
@@ -143,8 +566,7 @@ namespace Engine
         float velocityAlongNormal = ComputeDotProduct(relativeVelocity, collisionNormal);
 
         // if velocities are separating, no resolution is needed
-        if (velocityAlongNormal > 0)
-            return;
+        if (velocityAlongNormal > 0) return;
 
         // calculate the change in momentum (impulse) of an object
         float restitution = 0.8f;
@@ -155,116 +577,20 @@ namespace Engine
         Vector2D impulse = collisionNormal * impulseMagnitude;
         physics1.velocity -= impulse / physics1.mass;
         physics2.velocity += impulse / physics2.mass;
+
     }
 
-    // update the positions of all colliders based on their transform components
-    void CollisionSystem::UpdateColliderPositions()
+    bool CollisionSystem::IsInRange(const CollisionComponent& collider1,
+        const CollisionComponent& collider2, float bufferDistance)
     {
-        // references to the transform and collision component pools
-        auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
+        Vector2D posDiff = collider2.position - collider1.position;
 
-        // iterating all ACTIVE collision components
-        for (size_t index : collisionPool.GetAllActiveObjectIndexes())
-        {
-            // check if got corresponding active transform component
-            if (transformPool.IsObjectActive(index))
-            {
-                // reference to the transform and collision components
-                TransformComponent& transform = transformPool.GetObjectReference(index);
-                CollisionComponent& collision = collisionPool.GetObjectReference(index);
+        Vector2D size1 = Vector2D(collider1.size.x * collider1.scale.x, collider1.size.y * collider1.scale.y);
+        Vector2D size2 = Vector2D(collider2.size.x * collider2.scale.x, collider2.size.y * collider2.scale.y);
 
-                // update collision component position to match in transfom
-                collision.SetPosition(transform.position);
-                collision.SetSize(transform.scale);
-                collision.UpdateAABB();  // Recalculate AABB
-            }
-        }
-    }
+        float maxDistance = bufferDistance + (ComputeLength(size1) + ComputeLength(size2)) * 0.5f;
 
-    // detect collisions between all active colliders
-    void CollisionSystem::DetectCollisions()
-    {
-        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-        auto& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-
-        for (auto const& [layerName, layer] : GAME_OBJECT_MANAGER.GetLayers())
-        {
-            // layer name must have the "Collision" to be processed
-            if (layerName.find("Collision") == std::string::npos) continue;
-
-            std::vector<size_t> gameObjects = layer.GetAllGameObjects();
-
-            // Reset collision states and prepare for new detections
-            for (size_t index : gameObjects)
-            {
-                if (collisionPool.IsObjectActive(index) == false) continue;
-                CollisionComponent& collision = collisionPool.GetObjectReference(index);
-                collision.SetColliding(false);
-            }
-
-            // Detect collisions using pre-calculated AABBs
-            for (size_t i = 0; i < gameObjects.size(); ++i)
-            {
-                size_t objectA = gameObjects[i];
-                if (collisionPool.IsObjectActive(objectA) == false || 
-                    physicsPool.IsObjectActive(objectA) == false) continue;
-
-                auto& collisionA = collisionPool.GetObjectReference(objectA);
-                auto& physicsA = physicsPool.GetObjectReference(objectA);
-
-                for (size_t j = i + 1; j < gameObjects.size(); ++j)
-                {
-                    size_t objectB = gameObjects[j];
-
-                    if (collisionPool.IsObjectActive(objectB) == false ||
-                        physicsPool.IsObjectActive(objectB) == false) continue;
-
-                    auto& collisionB = collisionPool.GetObjectReference(objectB);
-                    auto& physicsB = physicsPool.GetObjectReference(objectB);
-
-                    if (CheckCollision(collisionA, collisionB, physicsA, physicsB))
-                    {
-                        // Mark both objects as colliding
-                        collisionA.SetColliding(true);
-                        collisionB.SetColliding(true);
-
-                        // Store collision pair for later processing
-                        collisionPairs.emplace_back(objectA, objectB);
-                    }
-                }
-            }
-        }
-    }
-
-    // process and resolve the detected collisions
-    void CollisionSystem::ProcessCollisions()
-    {
-        // references to the collision and physics component pools
-        auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-        auto& physicsPool   = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
-
-        // iterating all ACTIVE collision components
-        for (const auto& pair : collisionPairs)
-        {
-            // check if both objects in the pair have ACTIVE physics components
-            if (physicsPool.IsObjectActive(pair.objectAIndex) && physicsPool.IsObjectActive(pair.objectBIndex))
-            {
-                // get references to the collision and physics components for obj A
-                CollisionComponent& colliderA = collisionPool.GetObjectReference(pair.objectAIndex);
-                PhysicsComponent& physicsA = physicsPool.GetObjectReference(pair.objectAIndex);
-
-                // get references to the collision and physics components for obj B
-                CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
-                PhysicsComponent& physicsB = physicsPool.GetObjectReference(pair.objectBIndex);
-
-                // resolve the collision between the two objects
-                ResolveCollision(colliderA, colliderB, physicsA, physicsB);
-            }
-        }
-
-        // clear collision pairs
-        collisionPairs.clear();
+        return ComputeLength(posDiff) <= maxDistance;
     }
 
 } //end of namespace Engine

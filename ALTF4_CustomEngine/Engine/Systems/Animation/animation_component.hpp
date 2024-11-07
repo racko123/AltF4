@@ -52,7 +52,7 @@ namespace Engine
 
         // Default constructor
         AnimationComponent()
-            : currentFrameIndex_(0), currentTimeFrame_(0.0f), isActive(false), currentAnimation_("") {}
+            : currentFrameIndex_(0), currentTimeFrame_(0.0f), isActive(false), currentAnimation_(""), layer(0) {}
 
         // Add a new animation sequence
         void AddAnimation(const std::string& animName, const std::vector<std::string>& textureNames,

@@ -1245,16 +1245,16 @@ void Editor::GameEditor::DrawInspector()
 
 					// Collision Scale
 					ImGui::Text("Collision Scale:");
-					float scaleX = collision.GetScale().x;
-					float scaleY = collision.GetScale().y;
+					float scaleX = collision.scale.x;
+					float scaleY = collision.scale.y;
 					if (ImGui::DragFloat("##CollisionScaleX", &scaleX, 0.1f))
 					{
-						collision.SetScale(Vector2D(scaleX, scaleY));
+						collision.scale = (Vector2D(scaleX, scaleY));
 					}
 
 					if (ImGui::DragFloat("##CollisionScaleY", &scaleY, 0.1f))
 					{
-						collision.SetScale(Vector2D(scaleX, scaleY));
+						collision.scale = (Vector2D(scaleX, scaleY));
 					}
 
 					// Remove Component
