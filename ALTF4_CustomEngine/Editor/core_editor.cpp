@@ -2194,7 +2194,7 @@ void Editor::GameEditor::DrawSceneView()
 
 	// Position of image from the top left
 	ImVec2 imagePosition = ImGui::GetCursorScreenPos();
-	
+
 	// Render Scene View
 	ImGui::Image(reinterpret_cast<ImTextureID>(static_cast<uintptr_t>(gameViewBuffer_.GetTexture())),
 		ImVec2(windowSize.x, windowSize.y), ImVec2(0, 1), ImVec2(1, 0));
