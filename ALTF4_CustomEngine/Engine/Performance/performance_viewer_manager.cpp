@@ -225,7 +225,7 @@ namespace Engine
 			IM_COL32(100, 100, 100, 255));			// White border
 
 		// Calculate scaling factors
-		maxVal = GetMaxValue(displayTotalTime_);	// Maximum Y-axis value for scaling
+		maxVal = 5.f/*GetMaxValue(displayTotalTime_)*/;	// Maximum Y-axis value for scaling
 		scaleX = graphSize.x / 100.f;				// X scaling
 		scaleY = graphSize.y / maxVal;				// Y scaling
 
@@ -249,26 +249,38 @@ namespace Engine
 		}
 	}
 
+	std::vector<float> generateDescendingPattern(float end, float start) {
+		std::vector<float> values;
+		float current = start;
+
+		while (current >= end) {
+			values.push_back(current);
+			current /= 2.0f;  // Divide by 2
+			values.push_back(current);
+			current /= 2.5f;  // Then divide by 2.5 to continue the pattern
+		}
+
+		// Ensure values are unique and in descending order
+		std::sort(values.begin(), values.end(), std::greater<float>());
+		values.erase(std::unique(values.begin(), values.end()), values.end());
+
+		return values;
+	}
+
 	void PerformanceViewer::DrawLineNumber(float maxval, float scale, ImVec2 pos, ImVec2 size, ImDrawList* drawlist)
 	{
 		float linenum{ .1f };
+		std::vector<float> test = generateDescendingPattern(.5f, 25.f);
+		std::vector<float> test2 = generateDescendingPattern(.1f, 10.f);
 		// Draw horizontal lines at every 0.1 increment of Y
+		std::vector<float>thresholds{ 25.f, 10.f, 5.f, 2.5f, 1.f, 0.5f };
+		std::vector<float>lineValues{ 10.f, 5.f, 2.f, 1.f, 0.5f, 0.2f };
 
-		if (maxval > 10.f) 
-		{
-			linenum = 5.f;
-		}
-		else if (maxval > 5.f)
-		{
-			linenum = 1.f;
-		}
-		else if (maxval > 1.f)
-		{
-			linenum = .5f;
-		}
-		else if (maxval > .5f)
-		{
-			linenum = .2f;
+		for (size_t i{}; i < test.size(); i++) {
+			if (maxval > test[i]) {
+				linenum = test2[i];
+				break;
+			}
 		}
 
 		for (float y = linenum; y <= maxval; y += linenum)
@@ -287,7 +299,7 @@ namespace Engine
 			// Draw the text to the right of the line
 			std::snprintf(format,
 				sizeof(format),
-				"%.0f ms",
+				"%.2f ms",
 				y);
 			str += std::string(format);
 			drawlist->AddText(ImVec2(pos.x + size.x + 5, yPos - 7), IM_COL32(255, 255, 255, 255), str.c_str());
