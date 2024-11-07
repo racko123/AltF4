@@ -144,8 +144,9 @@ namespace Engine
 
 		model.textureID_ = textureID;
 		model.textureUnit_ = textureUnit;
-		glBindTextureUnit(textureUnit, textureID);
 
+		glBindTextureUnit(textureUnit, textureID);
+		
 		models_[textureName] = model;
 	}
 
@@ -438,7 +439,7 @@ namespace Engine
 		// Get the Shader and use the shader program if it is not the same
 		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
 		//Shader& componentShader = assetManager_.GetShader("texture");
-		//if (currentShader != componentShader.GetProgramHandle())
+		if (currentShader != componentShader.GetProgramHandle())
 		{
 			componentShader.UseShaderProgram();
 			currentShader = componentShader.GetProgramHandle();
@@ -523,7 +524,7 @@ namespace Engine
 	{
 		// std::unordered_map<std::string, Shader>& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
 		// Shader& componentShader = assetManager_.GetShader("color");
-		//if (currentShader != componentShader.GetProgramHandle())
+		if (currentShader != componentShader.GetProgramHandle())
 		{
 			componentShader.UseShaderProgram();
 			currentShader = componentShader.GetProgramHandle();

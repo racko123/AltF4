@@ -201,7 +201,6 @@ namespace Engine
 				// Push back the transform matrix for instance drawing
 				GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 	
-
 				// If it is the last object, draw the remaining object and clear the instance transform
 				if (i == objectIndices.size() - 1)
 				{

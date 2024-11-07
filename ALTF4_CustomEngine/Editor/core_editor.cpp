@@ -148,44 +148,51 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 {
 	auto* editorInstance = static_cast<GameEditor*>(glfwGetWindowUserPointer(window));
 
-	for (int x = 0; x < count; ++x)
+	try
 	{
-		std::filesystem::path filePath(paths[x]);
-		Window::Console::Log("Dropped file: " + filePath.string());
-
-		if (filePath.extension() == ".png" ||
-			filePath.extension() == ".jpg")
+		for (int x = 0; x < count; ++x)
 		{
-			std::filesystem::path destinationPath =
-				editorInstance->gameEngine_.GetAssetManager().GetTextureFileDirectory() +
-				std::filesystem::path(filePath).filename().string();
+			std::filesystem::path filePath(paths[x]);
+			Window::Console::Log("Dropped file: " + filePath.string());
 
-			std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
+			if (filePath.extension() == ".png" ||
+				filePath.extension() == ".jpg")
+			{
+				std::filesystem::path destinationPath =
+					editorInstance->gameEngine_.GetAssetManager().GetTextureFileDirectory() +
+					std::filesystem::path(filePath).filename().string();
 
-			// ensure texture is loaded into graphics
-			std::string textureName{ filePath.stem().string() }; // TBD
-			editorInstance->gameEngine_.GetAssetManager().LoadTextureFile(destinationPath.string());
-			editorInstance->gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName,
-				editorInstance->gameEngine_.GetAssetManager().GetTexture(textureName));
-		}
-		else if (filePath.extension() == ".mp3" ||
-				 filePath.extension() == ".wav")
-		{
-			std::filesystem::path destinationPath =
-				editorInstance->gameEngine_.GetAssetManager().GetSoundFileDirectory() +
-				std::filesystem::path(filePath).filename().string();
-			std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
+				std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
 
-			// load audio into asset manager
-			editorInstance->gameEngine_.GetAssetManager().LoadAudioFile(editorInstance->gameEngine_.GetAudioManager(),
-				destinationPath.string());
+				// ensure texture is loaded into graphics
+				std::string textureName{ filePath.stem().string() }; // TBD
+				editorInstance->gameEngine_.GetAssetManager().LoadTextureFile(destinationPath.string());
+				editorInstance->gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName,
+					editorInstance->gameEngine_.GetAssetManager().GetTexture(textureName));
+			}
+			else if (filePath.extension() == ".mp3" ||
+				filePath.extension() == ".wav")
+			{
+				std::filesystem::path destinationPath =
+					editorInstance->gameEngine_.GetAssetManager().GetSoundFileDirectory() +
+					std::filesystem::path(filePath).filename().string();
+				std::filesystem::copy(filePath, destinationPath, std::filesystem::copy_options::overwrite_existing);
+
+				// load audio into asset manager
+				editorInstance->gameEngine_.GetAssetManager().LoadAudioFile(editorInstance->gameEngine_.GetAudioManager(),
+					destinationPath.string());
+			}
+			else
+			{
+				editorInstance->errorPopUp_.ShowErrorPopUp(ErrorType::InvalidFileFormat,
+					filePath.string() + " does not have a supported file extension.");
+				Window::Console::Log("Invalid or unsupported file extension. Files supported are mp3, wav, png, jpg.");
+			}
 		}
-		else
-		{
-			editorInstance->errorPopUp_.ShowErrorPopUp(ErrorType::InvalidFileFormat,
-				filePath.string() + " does not have a supported file extension.");
-			Window::Console::Log("Invalid or unsupported file extension. Files supported are mp3, wav, png, jpg.");
-		}
+	}
+	catch (std::exception const& except)
+	{
+		Window::Console::Log(except.what());
 	}
 }
 
