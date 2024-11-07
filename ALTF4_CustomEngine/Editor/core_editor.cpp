@@ -477,14 +477,6 @@ void Editor::GameEditor::DrawAssetView()
 				oss << "code " << selectedFilePath.string();
 				std::system(oss.str().c_str());
 			}
-
-			ImGui::SameLine();
-			if (ImGui::Button("Open In Notepad"))
-			{
-				std::ostringstream oss;
-				oss << "notepad " << selectedFilePath.string();
-				std::system(oss.str().c_str());
-			}
 		}
 		else if (selectedFilePath.extension() == ".png" ||	// Handle PNG files
 			selectedFilePath.extension() == ".jpg")	// Handle JPG files
