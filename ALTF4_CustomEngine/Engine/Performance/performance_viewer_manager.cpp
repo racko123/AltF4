@@ -179,12 +179,25 @@ namespace Engine
 			{
 				char format[50];
 				std::string str{};
-				std::snprintf(format, sizeof(format), "%-20s: ", it.first.c_str());
+
+				std::snprintf(format,
+					sizeof(format),
+					"%-20s: ",
+					it.first.c_str());
 				str += std::string(format);
-				std::snprintf(format, sizeof(format), "%.3f ms, ", displayValue_[it.first]);
+
+				std::snprintf(format,
+					sizeof(format),
+					"%.3f ms, ",
+					displayValue_[it.first]);
 				str += std::string(format);
-				std::snprintf(format, sizeof(format), "%.2f%%", CalculatePercent(displayTotalTime_, displayValue_[it.first]));
+
+				std::snprintf(format,
+					sizeof(format),
+					"%.2f%%",
+					CalculatePercent(displayTotalTime_, displayValue_[it.first]));
 				str += std::string(format);
+
 				ImGui::TextUnformatted(str.c_str());
 				ImGui::ProgressBar(CalculatePercent(displayTotalTime_, displayValue_[it.first]) / 100.f);
 				ImGui::Spacing();
@@ -194,33 +207,86 @@ namespace Engine
 
 	void PerformanceViewer::DrawGraph()
 	{
+		float maxVal{}, scaleX{}, scaleY{};
 		ImVec2 p1{}, p2{};
 		ImDrawList* drawList = ImGui::GetWindowDrawList();
 		ImVec2 graphPos = ImGui::GetCursorScreenPos();  // Get starting position
-		ImVec2 graphSize = ImVec2(300, 100);  // Define graph size
+		ImVec2 graphSize = ImVec2(300, 100);		// Define graph size
 
 		// Draw the background frame
 		ImU32 bgColor = IM_COL32(50, 50, 50, 255);  // Dark gray background color
-		drawList->AddRectFilled(graphPos, ImVec2(graphPos.x + graphSize.x, graphPos.y + graphSize.y), bgColor);
+
+		drawList->AddRectFilled(graphPos,
+			ImVec2(graphPos.x + graphSize.x, graphPos.y + graphSize.y),
+			bgColor);
+
 		drawList->AddRect(graphPos,
 			ImVec2(graphPos.x + graphSize.x, graphPos.y + graphSize.y),
-			IM_COL32(100, 100, 100, 255));  // White border
+			IM_COL32(100, 100, 100, 255));			// White border
 
 		// Calculate scaling factors
-		float maxVal = GetMaxValue(displayTotalTime_);  // Maximum Y-axis value for scaling
-		float scaleX = graphSize.x / 100.f;  // X scaling
-		float scaleY = graphSize.y / maxVal;             // Y scaling
+		maxVal = GetMaxValue(displayTotalTime_);	// Maximum Y-axis value for scaling
+		scaleX = graphSize.x / 100.f;				// X scaling
+		scaleY = graphSize.y / maxVal;				// Y scaling
+
+		DrawLineNumber(maxVal, scaleY, graphPos, graphSize, drawList);
 
 		for (int i = 1; i < displayGraph_.size(); ++i)
 		{
 			for (const auto& it : viewSystem_)
 			{
-				if (it.second) {
-					p1 = ImVec2(graphPos.x + i * scaleX, graphPos.y + (maxVal - displayGraph_[i - 1][it.first]) * scaleY);
-					p2 = ImVec2(graphPos.x + (i + 1) * scaleX, graphPos.y + (maxVal - displayGraph_[i][it.first]) * scaleY);
+				if (it.second)
+				{
+					p1 = ImVec2(graphPos.x + i * scaleX,
+						graphPos.y + (maxVal - displayGraph_[i - 1][it.first]) * scaleY);
+
+					p2 = ImVec2(graphPos.x + (i + 1) * scaleX,
+						graphPos.y + (maxVal - displayGraph_[i][it.first]) * scaleY);
+
 					drawList->AddLine(p1, p2, colorMap[it.first], 2.f);
 				}
 			}
+		}
+	}
+
+	void PerformanceViewer::DrawLineNumber(float maxval, float scale, ImVec2 pos, ImVec2 size, ImDrawList* drawlist)
+	{
+		float linenum{ .1f };
+
+		std::vector<float> test = GenerateDescendingPattern(.5f, 25.f);
+		std::vector<float> test2 = GenerateDescendingPattern(.2f, 10.f);
+		// Draw horizontal lines at every 0.1 increment of Y
+
+		for (size_t i{}; i < test.size(); i++) 
+		{
+			if (maxval > test[i]) 
+			{
+				linenum = test2[i];
+				break;
+			}
+		}
+
+		for (float y = linenum; y <= maxval; y += linenum)
+		{
+			char format[50];
+			std::string str{};
+
+			// Calculate the Y position on the graph
+			float yPos = pos.y + (maxval - y) * scale; // Invert Y position since ImGui's origin is at the top-left
+
+			// Draw the horizontal line
+			ImVec2 p1 = ImVec2(pos.x, yPos);
+			ImVec2 p2 = ImVec2(pos.x + size.x, yPos);
+			drawlist->AddLine(p1, p2, IM_COL32(100, 100, 100, 255), 1.f); // Adjust color and thickness as needed
+
+			// Draw the text to the right of the line
+			std::snprintf(format,
+				sizeof(format),
+				"%.2f ms",
+				y);
+			str += std::string(format);
+			drawlist->AddText(ImVec2(pos.x + size.x + 5, yPos - 7), IM_COL32(255, 255, 255, 255), str.c_str());
+			// Adjust the Y position of the text to center it vertically relative to the line
 		}
 	}
 
@@ -306,11 +372,46 @@ namespace Engine
 	float PerformanceViewer::GetMaxValue(const std::vector<float>& data)
 	{
 		// Check if the vector is empty to avoid invalid iterator dereferencing
-		if (data.empty()) {
+		if (data.empty()) 
+		{
 			return 0.f;  // Return a default value (like 0.0f) if the vector is empty
 		}
 
 		// Use std::max_element to find the maximum value
 		return *std::max_element(data.begin(), data.end());
+	}
+
+	std::vector<float> PerformanceViewer::GenerateDescendingPattern(float end, float start)
+	{
+		std::vector<float> values;
+		float current = start;
+
+		while (current >= end) 
+		{
+			values.push_back(current);
+			current /= 2.0f;  // Divide by 2
+
+			if (current >= end) 
+			{  // Ensure we stay within the range
+				values.push_back(current);
+			}
+
+			if (current == 1.f) 
+			{
+				current /= 2.f;
+			}
+
+			else 
+			{
+				current /= 2.5f;  // Then divide by 2.5 to continue the pattern
+			}
+
+		}
+
+		// Ensure values are unique and in descending order
+		std::sort(values.begin(), values.end(), std::greater<float>());
+		values.erase(std::unique(values.begin(), values.end()), values.end());
+
+		return values;
 	}
 }

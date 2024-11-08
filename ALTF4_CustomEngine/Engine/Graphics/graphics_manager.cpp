@@ -32,7 +32,7 @@ namespace Engine
 		//	renderLayer.emplace(order, std::vector<std::pair<std::string, size_t>>());
 		//}
 
-		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
+		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
 	}
 
 
@@ -144,8 +144,9 @@ namespace Engine
 
 		model.textureID_ = textureID;
 		model.textureUnit_ = textureUnit;
-		glBindTextureUnit(textureUnit, textureID);
 
+		glBindTextureUnit(textureUnit, textureID);
+		
 		models_[textureName] = model;
 	}
 
@@ -575,6 +576,50 @@ namespace Engine
 		++drawCallCount;
 	}
 
+	void Engine::GraphicsManager::DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, float fontSize, 
+		Color4D const& color, TextAlignment textAlignment, Shader& componentShader)
+	{
+		if (currentShader != componentShader.GetProgramHandle())
+		{
+			componentShader.UseShaderProgram();
+			currentShader = componentShader.GetProgramHandle();
+		}
+
+		static GLint textColorLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "textColor");
+
+		if (textColorLocation >= 0)
+		{
+			glUniform4fv
+			(
+				textColorLocation,
+				1,
+				glm::value_ptr((glm::vec4)color)
+			);
+		}
+		else
+		{
+			Window::Console::Log("Uniform variable doesn't exist!!!");
+			std::exit(EXIT_FAILURE);
+		}
+
+		GLint textUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "text");
+		if (textUniformLocation >= 0)
+		{
+			glUniform1i(textUniformLocation, 0);  // Use texture unit 0
+		}
+		else
+		{
+			Window::Console::Log("Uniform variable doesn't exist!!!");
+			std::exit(EXIT_FAILURE);
+		}
+
+		// needs to change
+		float newScale = fontSize / static_cast<float>(currentFont->GetDefaultFontSize());
+		FontManager::RenderText(currentFont, text, position, newScale, textAlignment);
+
+		++drawCallTextCount;
+		++drawCallCount;
+	}
 
 	void Engine::GraphicsManager::DebugDrawLine
 	(Shader& componentShader, Vector2D startPos, Vector2D endPos, Matrix3x3 worldToNDCTransform, float lineWidth, PresetColor presetcolor)

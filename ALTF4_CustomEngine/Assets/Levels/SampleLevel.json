@@ -1,20 +1,21 @@
 {
+    "MainCamera": 11,
     "Layers": {
         "Background": {
             "ID": [
-                8
+                9
             ]
         },
         "Middleground": {
             "ID": [
-                10,
                 12,
                 14
             ]
         },
-        "Foreground": {
+        "DefaultLayer": {
             "ID": [
-                11
+                16,
+                17
             ]
         },
         "MainCollision": {
@@ -23,11 +24,17 @@
                 11,
                 12
             ]
+        },
+        "Foreground": {
+            "ID": [
+                11,
+                15
+            ]
         }
     },
     "GameObjects": [
         {
-            "ID": 8,
+            "ID": 9,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -50,10 +57,14 @@
             "TextureComponent": {
                 "ModelReference": "Background",
                 "ShaderReference": "texture"
+            },
+            "CameraComponent": {
+                "CameraHeight": 500,
+                "Rotation": 0.0
             }
         },
         {
-            "ID": 9,
+            "ID": 10,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -76,8 +87,64 @@
             }
         },
         {
-            "ID": 10,
-            "Name": "Animated-Object-Test",
+            "ID": 11,
+            "Name": "Player",
+            "Prefab": "Player",
+            "CameraComponent": {
+                "CameraHeight": 900,
+                "Rotation": 0.0
+            },
+            "ForcesComponent": {
+                "ForcesVector": [
+                    {
+                        "Direction": [
+                            0.0,
+                            -1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            -1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            0.0,
+                            1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    }
+                ]
+            }
+        },
+        {
+            "ID": 12,
+            "Name": "Slime",
+            "Prefab": "Slime"
+        },
+        {
+            "ID": 13,
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer"
+        },
+        {
+            "ID": 14,
+            "Name": "Wraith_Instance",
+            "Prefab": "Wraith",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -86,16 +153,56 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1000.0,
+                    400.0,
                     300.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    100.0,
-                    100.0
+                    50.0,
+                    50.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 15,
+            "Name": "SampleText_Instance",
+            "Prefab": "SampleText",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    102.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
                 ],
                 "Tag": 0
             },
+            "TextComponent": {
+                "FontName": "Handwriting1",
+                "FontSize": 120.0,
+                "TextContent": "Hello World!",
+                "TextAlignment": 2,
+                "RGBAColor": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "ID": 16,
+            "Name": "Animated-Object_Instance",
+            "Prefab": "Animated-Object",
             "AnimationComponent": {
                 "Animations": {
                     "idle": {
@@ -117,39 +224,9 @@
             }
         },
         {
-            "ID": 11,
-            "Name": "Player",
-            "Prefab": "Player"
-        },
-        {
-            "ID": 12,
-            "Name": "Slime",
-            "Prefab": "Slime"
-        },
-        {
-            "ID": 13,
-            "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "AudioComponent": {
-                "AudioFile": "BGM1_WIP",
-                "Volume": 0.5,
-                "IsLooping": true,
-                "IsPlaying": true
-            }
-        },
-        {
-            "ID": 14,
-            "Name": "Wraith_Instance",
-            "Prefab": "Wraith",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.7820000052452087,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
+            "ID": 17,
+            "Name": "SampleText_Instance",
+            "Prefab": "SampleText",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -158,17 +235,28 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    400.0,
-                    300.0
+                    800.0,
+                    770.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    50.0,
-                    50.0
+                    0.0,
+                    0.0
                 ],
                 "Tag": 0
+            },
+            "TextComponent": {
+                "FontName": "Handwriting2",
+                "FontSize": 120.0,
+                "TextContent": "abcdefghijklmnopqrstuvwxyz",
+                "TextAlignment": 2,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
             }
         }
-    ],
-    "MainCamera" : 11
+    ]
 }

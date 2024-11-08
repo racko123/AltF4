@@ -37,19 +37,22 @@ namespace Engine
     {
         public:
             // Function to load font
-            void LoadFont(const std::string& fontPath, unsigned int fontSize);
+            void LoadFont(const std::string& fontPath, unsigned int fontSize = 48);
+
+            // Map container that holds all the characters
+            std::map<char, Character> characters;
+
+            // Get the default font size
+            unsigned int GetDefaultFontSize() const;
 
         protected:
-            // Map container that holds all the characters
-            std::unordered_map<char, Character> characters_;
-
             // Function to load character glyphs into the map
             void LoadCharacters();
 
         private:
             FT_Library ft_;
             FT_Face face_;
-            unsigned int fontSize_{ 48 };
+            unsigned int fontSize_;
 
     };
 

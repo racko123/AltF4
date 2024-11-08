@@ -81,10 +81,10 @@ namespace Engine
 		
 		// List of index that are camera
 		// USE CAMERA_SYSTEM GET O
-		std::vector<int> cameras;
+		//std::vector<int> cameras;
 		EditorCamera editorCamera;
 		size_t mainCameraIndex;
-		bool isCameraSet;
+		//bool isCameraSet;
 
 	private:
 		Matrix3x3 activeCameraMatrix_;

@@ -27,6 +27,7 @@
 // Provides the component needed for graphics system
 #include "texture_component.hpp"
 #include "color_component.hpp"
+#include "text_component.hpp"
 #include "../Transform/transform_component.hpp"
 #include "../Animation/animation_component.hpp"
 

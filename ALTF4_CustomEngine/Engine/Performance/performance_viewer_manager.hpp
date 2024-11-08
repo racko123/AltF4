@@ -54,6 +54,9 @@ namespace Engine
 		// Draws the performance of each system in Graphical format
 		void DrawGraph();
 
+		// Draws the line numbers for the user to estimate the values of the system on the graph
+		void DrawLineNumber(float maxval, float scale, ImVec2 pos, ImVec2 size, ImDrawList* drawlist);
+
 		// Resets the recorded performance values (Based on GameState in core_editor)
 		void ResetContainers();
 
@@ -78,9 +81,12 @@ namespace Engine
 		// Use only if plotting overlayed graph
 		float GetMaxValue(const std::vector<float>& data);
 
+		std::vector<float> GenerateDescendingPattern(float end, float start);
+
 		// Variables
 		// Check to see if ResetContainers() has been called
 		bool resetCalled;
+
 	private:
 		// Stores all the systems performance time under their name
 		std::unordered_map<std::string, float> systemPerf_;

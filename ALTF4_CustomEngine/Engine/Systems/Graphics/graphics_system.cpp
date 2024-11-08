@@ -29,6 +29,7 @@ namespace Engine
 	{
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::TextComponent>("TextComponent");
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 	}
@@ -57,6 +58,7 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
 		// Clear the previous frame's layer data
@@ -90,6 +92,11 @@ namespace Engine
 					ColorComponent& colorComponent = colorPool.GetObjectReference(index);
 					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 				}
+				else if (textPool.IsObjectActive(index))
+				{
+					// TextComponent& textComponent = textPool.GetObjectReference(index);
+					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair("default", index));
+				}
 			}
 		}
 
@@ -110,6 +117,7 @@ namespace Engine
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
+		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
 		Matrix3x3 cameraTransform;
@@ -193,7 +201,6 @@ namespace Engine
 				// Push back the transform matrix for instance drawing
 				GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 	
-
 				// If it is the last object, draw the remaining object and clear the instance transform
 				if (i == objectIndices.size() - 1)
 				{
@@ -218,6 +225,26 @@ namespace Engine
 						colorComponent.color_,
 						ASSET_MANAGER.GetShader("color")
 					);
+				}
+				else if (textPool.IsObjectActive(pair.second))
+				{
+					TextComponent& textComponent = textPool.GetObjectReference(pair.second);
+
+					if (ASSET_MANAGER.HasFont(textComponent.fontName) == false)
+					{
+						// fail save, generally shouldnt reach this condition
+						Window::Console::Log("Unknown Font Name: " + textComponent.fontName);
+						continue;
+					}
+
+					GRAPHICS_MANAGER.DrawText(
+						ASSET_MANAGER.GetFont(textComponent.fontName),
+						textComponent.textContent,
+						transform.position,
+						textComponent.fontSize,
+						textComponent.textColor,
+						textComponent.textAlignment,
+						ASSET_MANAGER.GetShader("text"));
 				}
 			}
 		}

@@ -26,6 +26,17 @@
 
 namespace Engine
 {
+	enum class TextAlignment
+	{
+		TopLeft,		// Text is aligned to the top-left corner.
+		TopRight,		// Text is aligned to the top-right corner.
+		Center,			// Text is centered both horizontally and vertically.
+		BottomLeft,		// Text is aligned to the bottom-left corner.
+		BottomRight,	// Text is aligned to the bottom-right corner.
+		MiddleLeft,		// Text is aligned to the middle-left edge.
+		MiddleRight,	// Text is aligned to the middle-right edge.
+	};
+
 	class TextComponent : public Engine::Component
 	{
 	public:
@@ -33,22 +44,21 @@ namespace Engine
 		// Interface
 		//===================//
 		// Default constructor thaat initialize the model and shader ref to color
-		TextComponent() : modelRef_(), shaderRef_("text"), fontName_() {}
+		TextComponent() : shaderRef_("text"), fontName(), textContent("Sample Text"), fontSize(48.0f), 
+			textAlignment(TextAlignment::Center),textColor(PresetColor::COLOR_BLACK) {}
 
 		// Get the reference to the shader program
 		const std::string& GetShaderRef() const { return shaderRef_; };
 
-		// get the reference to the model or mesh
-		const std::string& GetModelRef() const { return modelRef_; };
-
-		std::string layer;
 		//===================//
 		// Data Member
 		//===================//
-		std::string modelRef_;
 		std::string shaderRef_;
-		std::string fontName_;
-		std::string textContent_;
+		std::string fontName;
+		std::string textContent;
+		TextAlignment textAlignment;
+		float fontSize;
+		Color4D textColor;
 	};
 }
 

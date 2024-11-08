@@ -3,5 +3,10 @@
     "LogicComponent": {
         "Behaviour": "BGMScript"
     },
-    "AudioComponent": {}
+    "AudioComponent": {
+        "AudioFile": "",
+        "Volume": 0.0,
+        "IsLooping": false,
+        "IsPlaying": false
+    }
 }

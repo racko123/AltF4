@@ -75,6 +75,9 @@
 // Provides the class to the audio manager
 #include "Camera/camera_manager.hpp"
 
+// Provides the class to the font manager
+#include "Font/font_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -192,6 +195,9 @@ namespace Engine
 			// Getter for CameraManager
 			CameraManager& GetCameraManager() { return cameraManager_; }
 
+			// Getter for CameraManager
+			FontManager& GetFontManager() { return fontManager_; }
+
 		private:
 			// Max objects that can be allocated
 			size_t maxObjects_;
@@ -208,13 +214,14 @@ namespace Engine
 			PerformanceViewer performanceManager_;
 			ComponentManager componentManager_;
 			AudioManager audioManager_;
-			CameraManager cameraManager_;
-			GraphicsManager graphicsManager_;
-			
+			CameraManager cameraManager_;		
+			FontManager fontManager_;
+
 			// Requires Depedencies
 			GameObjectManager gameObjectManager_;		
 			SerialiseManager serialiseManager_;
 			SceneManager sceneManager_;			
+			GraphicsManager graphicsManager_;
 			AnimationManager animationManager_;
 
 			// System Services consolidate ALL managers

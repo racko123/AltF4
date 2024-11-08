@@ -137,13 +137,13 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<ForcesComponent>(prefab), jsonFile["ForcesComponent"]);
 		}
 
-		if (jsonFile.contains("ForcesComponent"))
+		if (jsonFile.contains("AnimationComponent"))
 		{
-			if (manager.IsComponentActive<ForcesComponent>(prefab) == false)
+			if (manager.IsComponentActive<AnimationComponent>(prefab) == false)
 			{
-				manager.AddComponent<ForcesComponent>(prefab);
+				manager.AddComponent<AnimationComponent>(prefab);
 			}
-			ComponentSerialiser::Deserialise(manager.GetComponent<ForcesComponent>(prefab), jsonFile["ForcesComponent"]);
+			ComponentSerialiser::Deserialise(manager.GetComponent<AnimationComponent>(prefab), jsonFile["AnimationComponent"]);
 		}
 
 		if (jsonFile.contains("TimerComponent"))
@@ -153,6 +153,15 @@ namespace Engine
 				manager.AddComponent<TimerComponent>(prefab);
 			}
 			ComponentSerialiser::Deserialise(manager.GetComponent<TimerComponent>(prefab), jsonFile["TimerComponent"]);
+		}
+
+		if (jsonFile.contains("TextComponent"))
+		{
+			if (manager.IsComponentActive<TextComponent>(prefab) == false)
+			{
+				manager.AddComponent<TextComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(prefab), jsonFile["TextComponent"]);
 		}
 
 		if (manager.IsPrefabRegistered(prefabName) == false)
@@ -208,7 +217,7 @@ namespace Engine
 
 		std::string fileName = levelFilePath + levelName + fileFormat;
 
-		jsonArray["MainCamera"] = cameraManager.mainCameraIndex;
+		jsonArray["MainCamera"] = static_cast<int>(cameraManager.mainCameraIndex);
 
 		for (auto const& [layerName, layer] : manager.GetLayers())
 		{	
@@ -423,6 +432,17 @@ namespace Engine
 					ComponentSerialiser::Deserialise(manager.GetComponent<AnimationComponent>(gameObject), jsonFile["AnimationComponent"]);
 					if (isPrefab) manager.GetObjectData(gameObject).lockAnimation = false;
 				}
+
+				if (jsonFile.contains("TextComponent"))
+				{
+					if (manager.IsComponentActive<TextComponent>(gameObject) == false)
+					{
+						manager.AddComponent<TextComponent>(gameObject);
+					}
+
+					ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(gameObject), jsonFile["TextComponent"]);
+					if (isPrefab) manager.GetObjectData(gameObject).lockText = false;
+				}
 			}
 		}
 
@@ -583,6 +603,12 @@ namespace Engine
 		{
 			if (data.isPrefabInstance == false || data.lockAnimation == false)
 				ComponentSerialiser::Serialise(manager.GetComponent<AnimationComponent>(obj), jsonFile["AnimationComponent"]);
+		}
+
+		if (manager.IsComponentActive<TextComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockText == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<TextComponent>(obj), jsonFile["TextComponent"]);
 		}
 	}
 

@@ -83,6 +83,7 @@ namespace Engine
 			// reference to game object manager
 			GameObjectManager& manager;
 
+			// reference to the camera manager
 			CameraManager& cameraManager;
 	};
 }
