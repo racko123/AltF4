@@ -38,6 +38,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
 	serialiseManager_(gameObjectManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
+	animationManager_(graphicsManager_),
 	
 	// System Services consolidate ALL managers
 	// Dont define any managers after services
@@ -53,7 +54,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		assetManager_,
 		graphicsManager_,
 		audioManager_,
-		cameraManager_
+		cameraManager_,
+		animationManager_
 	),
 	systemManager_(services_)
 {
@@ -78,7 +80,22 @@ void Engine::GameEngine::Initialise()
 	assetManager_.LoadTextureFiles();
 	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
-	
+
+	// ANIMAATION LOAD DEBUG TEST CODE : TO BE DELETED 
+	GLuint id = assetManager_.GetTexture("slime_spritesheet");
+	std::vector<int> indice{ 0, 1 };
+	animationManager_.AddAnimationFromSprite("walk", id, 12, 2, indice);
+	auto it = graphicsManager_.models_.find("walk_1");
+	if (it == graphicsManager_.models_.end())
+	{
+		std::cout << "fail";
+	}
+	else
+	{
+		std::cout << "Yes" << std::endl;
+	}
+
+
 	// Setup graphics
 	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
 	{

@@ -2,10 +2,10 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file       
-\author     
-\brief      
-\log        
+\file		texture_loader.cpp
+@author  	junkiat.lim@digipen.edu
+@brief    	This file contains the definition for the loading of texture.
+@log		18/09/2024 - Created file
 */
 //========================================================================================//
 

@@ -4,7 +4,8 @@
 /*!
 \file       audio_loader.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      
+\brief      This file contains the declarations of the AudioLoader class.
+            It is responsible for loading audio files.
 \log        22/10/24 - Created file
 */
 //========================================================================================//

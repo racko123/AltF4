@@ -2,11 +2,14 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-@file    	
-@author  	
-@brief    	
-@log		
-*//*__________________________________________________________________________*/
+\file    	asset_manager.cpp
+\author  	Kok Rui Huang (ruihuang.kok@digipen.edu)    | 50%
+\co-author  Lim Jun Kiat (junkiat.lim@digipen.edu)      | 50%
+\brief    	The file contains definitions for the asset manager that find and loads assets
+            into a map which other systems can access.
+\log		18/09/2024 - Created file
+*/
+//========================================================================================//
 
 //===================//
 //  HEADERS

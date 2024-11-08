@@ -78,195 +78,43 @@
         {
             "ID": 10,
             "Name": "Animated-Object-Test",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.75,
-                "IsUsingExternalForces": true,
-                "Mass": 1.0,
-                "Velocity": [0.0, 0.0]
-            },
             "TransformComponent": {
                 "FollowParent": false,
-                "LocalPosition": [0.0, 0.0],
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
                 "Parent": 0,
-                "Position": [1000.0, 100.0],
+                "Position": [
+                    1000.0,
+                    300.0
+                ],
                 "Rotation": 0.0,
-                "Scale": [90.0, 90.0],
+                "Scale": [
+                    100.0,
+                    100.0
+                ],
                 "Tag": 0
             },
-            "CollisionComponent": {
-                "CollisionType": 2
-            },
-            "LogicComponent": {
-                "Behaviour": "EnemyScript"
-            },
+
             "AnimationComponent": {
                 "Animations": {
                     "idle": {
-                        "TextureName": "slime",
-                        "TextureFile": "slime_spritesheet",
-                        "TextureID": 1,
-                        "IsLooping": true,
-                        "TotalDuration": 0.8,
-                        "Frames": [
-                            {
-                                "x": 0,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 32,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 64,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 96,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 128,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 160,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 192,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 224,
-                                "y": 0,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            }
-                        ]
-                    },
-                    "movement": {
-                        "TextureName": "slime",
-                        "TextureFile": "slime_spritesheet",
-                        "TextureID": 1,
-                        "IsLooping": true,
-                        "TotalDuration": 1.2,
-                        "Frames": [
-                            {
-                                "x": 0,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 32,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 64,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 96,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 128,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 160,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 192,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 224,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 256,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 288,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 320,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            },
-                            {
-                                "x": 352,
-                                "y": 32,
-                                "width": 32,
-                                "height": 32,
-                                "duration": 0.1
-                            }
-                        ]
+                        "frames": [
+                            "slime_idle1",
+                            "slime_idle2",
+                            "slime_idle3",
+                            "slime_idle4",
+                            "slime_idle5",
+                            "slime_idle6",
+                            "slime_idle7",
+                            "slime_idle8"
+                        ],
+                        "frameDuration": 0.20000000298023224,
+                        "isLooping": true
                     }
                 },
-                "CurrentAnimation": "idle",
-                "CurrentFrame": 0,
-                "ElapsedTime": 0.0,
-                "IsActive": true,
-                "IsLooping": true,
-                "PlaybackSpeed": 1.0,
-                "Layer": 1
+                "defaultAnimation": "idle"
             }
         },
         {

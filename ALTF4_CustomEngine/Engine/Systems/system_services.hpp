@@ -40,6 +40,7 @@
 #include "../Graphics/graphics_manager.hpp"
 #include "../Audio/audio_manager.hpp"
 #include "../Camera/camera_manager.hpp"
+#include "../Animation/animation_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -70,6 +71,7 @@
 #define GRAPHICS_MANAGER            services_.GetGraphicsManager()
 #define AUDIO_MANAGER               services_.GetAudioManager()
 #define CAMERA_MANAGER              services_.GetCameraManager()
+#define ANIMATION_MANAGER           services_.GetAnimationManager()
 
 #define DELTA_TIME                  services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -96,7 +98,8 @@ namespace Engine
                 AssetManager& assetManager,
                 GraphicsManager& graphicsManager,
                 AudioManager& audioManager,
-                CameraManager& cameraManager)
+                CameraManager& cameraManager,
+                AnimationManager& animationManager)
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
                 eventManager_(eventManager),
@@ -107,7 +110,8 @@ namespace Engine
                 assetManager_(assetManager),
                 graphicsManager_(graphicsManager),
                 audioManager_(audioManager),
-                cameraManager_(cameraManager)
+                cameraManager_(cameraManager),
+                animationManager_(animationManager)
             {
             
             }
@@ -144,6 +148,9 @@ namespace Engine
 
             // Getter for CameraManager
             CameraManager& GetCameraManager() { return cameraManager_; }
+
+            // Getter for AnimationManager
+            AnimationManager& GetAnimationManager() { return animationManager_; }
             
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
@@ -161,6 +168,7 @@ namespace Engine
             GraphicsManager& graphicsManager_;
             AudioManager& audioManager_;
             CameraManager& cameraManager_;
+            AnimationManager& animationManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__
