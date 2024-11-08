@@ -39,10 +39,13 @@ namespace Engine
 	class FontManager
 	{
 	public:
+		// Default constructor for FontManager
 		FontManager();
 
+		// Function to render text strings
 		static void RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment);
 
+		// static variables for VAO and VBO specifically for text rendering
 		static inline GLuint textVAO, textVBO;
 	};
 
