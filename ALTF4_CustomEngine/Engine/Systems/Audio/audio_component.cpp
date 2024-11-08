@@ -4,7 +4,8 @@
 /*!
 \file       audio_component.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function definitions for the audio component class.
+\brief      This file contains the function definitions for the AudioComponent class,
+            which is responsible for managing audio playback in individual components.
 \log        16/10/24 - Created file
 */
 //========================================================================================//
@@ -34,9 +35,7 @@ namespace Engine
 		isLooping = loopable;
 		
 		if (playImmediate)
-		{
-			SetPlay();
-		}
+		{ SetPlay(); }
 	}
 
 	void AudioComponent::SetResume() 
@@ -52,9 +51,7 @@ namespace Engine
 	{
 		volume = newVolume;
 		if (isPlaying && channel_ != nullptr)
-		{
-			channel_->setVolume(newVolume);
-		}
+		{ channel_->setVolume(newVolume); }
 	}
 
 	void AudioComponent::TogglePause()

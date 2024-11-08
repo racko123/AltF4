@@ -4,7 +4,7 @@
 /*!
 \file       audio_loader.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file contains the declarations of the AudioLoader class.
+\brief      This file contains the declarations of the AudioLoader struct.
             It is responsible for loading audio files.
 \log        22/10/24 - Created file
 */

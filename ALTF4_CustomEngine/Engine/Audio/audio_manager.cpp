@@ -4,7 +4,8 @@
 /*!
 \file       audio_manager.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function definitions for the audio component class.
+\brief      This file implements the AudioManager class. It is responsible for
+            initializing and managing audio playback through FMOD.
 \log        16/10/24 - Created file
 */
 //========================================================================================//

@@ -4,8 +4,8 @@
 /*!
 \file       audio_manager.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function declarations for the audio manager.
-			It handles using the FMOD API.
+\brief      This file includes function declarations for the AudioManager class. It is
+			responsible for initializing and managing audio playback through FMOD.
 \log        16/10/24 - Created file
 */
 //========================================================================================//

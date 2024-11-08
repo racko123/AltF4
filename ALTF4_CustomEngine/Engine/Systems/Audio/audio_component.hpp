@@ -4,7 +4,8 @@
 /*!
 \file       audio_component.hpp
 \author     ang zi hui (a.zihui@digipen.edu)
-\brief      
+\brief      This file contains the declarations for the AudioComponent class, which is
+            responsible for managing audio playback in individual components.
 \log        16/10/24 - created file
 */
 //========================================================================================//
@@ -49,22 +50,34 @@ namespace Engine
 			friend class AudioSystem;
 
 			//variables
-			float volume;
-			bool isPlaying;
-			bool isMuted;
-			bool isLooping;
-			bool isPaused;
-			std::string audioFile;
+			float volume;			//volume of the audio
+			bool isPlaying;			//whether the audio is playing
+			bool isMuted;			//whether the audio is muted
+			bool isLooping;			//whether the audio is looping
+			bool isPaused;			//whether the audio is paused 
+			std::string audioFile;	//name of audio file
 
-			// set up the params for audio component
+			// this function sets up the params for audio component
 			void SetUpAudio(std::string const& fileName, float startVolume, bool loopable, bool playImmediate = false);
 
 			// helper functions to control audio channel
+
+			//this function sets the volume of the audio playback.
 			void SetVolume(float newVolume);
+
+			//this function toggles the pause state of the audio playback.
 			void TogglePause();
+
+			//this function pauses audio playback.
 			void SetPause();
+
+			//this function plays audio playback from the beginning.
 			void SetPlay();
+
+			//this function resumes audio playback.
 			void SetResume();
+
+			//this function stops audio playback and resets the channel.
 			void SetStop();
 		
 		private:
@@ -73,6 +86,7 @@ namespace Engine
 
 			std::string audioFileCache;
 			FMODChannelPtr channel_;
+
 	};	//end of class AudioComponent
 
 } //end of namespace Engine
