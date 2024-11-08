@@ -58,7 +58,15 @@ namespace Engine
 
         auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
 
-        Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+        Matrix3x3 cameraTransform;
+        if (SCENE_MANAGER.GetCurrentGameState() == GameState::Playing)
+        {
+            cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+        }
+        else
+        {
+            cameraTransform = CAMERA_MANAGER.GetEditorCameraMatrix();
+        }
 
         for (size_t index : collisionPool.GetAllActiveObjectIndexes())
         {
