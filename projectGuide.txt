@@ -11,6 +11,18 @@ fps = 60
 - Value for FPS can be changed in config.json
 - Only debug mode has console
 
+[Project Settings]
+Mode = Release
+- Application starts centered on player. 
+- Start in release mode if you do not want to have the game editor.
+
+Mode = Debug
+- Application starts with a game editor. Top left tab "Controls" is able to start the game 
+  upon clicking "Play" and the application will use the main camera. 
+  When game state is playing, the tab "Controls" will show "Pause" and "Stop"
+  and the application will use the editor camera.
+- Start in debug mode if you want to have the game editor.
+
 [Prefabs]
 Background.json
 Player.json
