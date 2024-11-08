@@ -9,24 +9,21 @@ The Binding of Isaac. The game features procedurally
 generated levels, fast-paced combat, and a wide array 
 of weapons and abilities for players.
 
-Milestone 1 Keyboard Controls / Demo Input:
+Demo Input:
+"Release Mode" - Opens Game Without Editor
+- Supports "WSAD" keys for player movements.
+- Q to pause and resume audio
+- Key 1 and 2 to play some sounds
+- Left Mouse Click to play sound
 
-Instructions can also be found on the default level 
-loaded in the game engine.
-
-1 Keys - Load Default Level
-2 Keys - Load 2500 Objects Level
-3 Keys - Save Current Level to a File
-4 Keys - Load a Saved Level From File
-
-WASD Keys - Move the Player
-Up/Down/Left/Right Arrow Keys - Scale the Player along the axis
-R Keys - Rotate the player clockwise
-
-P Keys - Crash the Program
-Q Keys - Toggle Debug Draw
-Escape Keys - Terminate the Program
-
+"Debug Mode" - Opens Game With Editor
+- Click on the Scene View to focus it. This will enable keyboard inputs for the camera.
+- Supports "WSAD" keys for editor camera movements when game is stopped. 
+- Supports "QE" keys for editor camera zoom in and out when game is stopped.
+- Supports Arrow keys for editor camera movement (Left and Right Arrow Key) 
+  and editor camera zoom in and out speed (Up and Down Arrow Key)
+- Supports Right and Left Mouse Click to click on the various components 
+  and tabs in the editor.
 
 Team Members:
 Jun Kiat (junkiat.lim@digipen.edu)
