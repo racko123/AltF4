@@ -36,30 +36,21 @@ namespace Engine
 
 	void CameraManager::CalculateEditorCameraWorldToNDCTransform()
 	{
-		// Get the base height and base width when the application first started
-		//static GLfloat baseHeight = static_cast<GLfloat>(Window::GLFWApplication::windowHeight);
-		//static GLfloat baseWidth = static_cast<GLfloat>(Window::GLFWApplication::windowWidth);
-		//
-		//// Change the height only if the screen is resized or the screen changed
-		//static GLint lastCameraHeight = Window::GLFWApplication::windowHeight;
-		//if (lastCameraHeight != Window::GLFWApplication::windowHeight)
-		//{
-		//	lastCameraHeight = Window::GLFWApplication::windowHeight;
-		//	editorCamera.height = static_cast<float>(lastCameraHeight);
-		//}
-		//
-		//// Change the aspect ratio only if the screen is resized or the screen changed
-		//static GLfloat lastAspectRatio = 0.0f;
-		//if (editorCamera.aspectRatio != lastAspectRatio)
-		//{
-		//	lastAspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-		//	editorCamera.aspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-		//	editorCamera.height = static_cast<float>(Window::GLFWApplication::windowHeight);
-		//}
+		// Get the base height
+		// static GLfloat baseHeight = static_cast<GLfloat>(Window::GLFWApplication::windowHeight);
+		// 
+		// // Change the height only if the screen is resized or the screen changed
+		// if (baseHeight != Window::GLFWApplication::windowHeight)
+		// {
+		// 	editorCamera.scale = { static_cast<float>(Window::GLFWApplication::windowWidth),
+		// 						   static_cast<float>(Window::GLFWApplication::windowHeight) };
+		// 	editorCamera.height *= static_cast<float>(Window::GLFWApplication::windowHeight) / baseHeight;
+		// 	baseHeight = Window::GLFWApplication::windowHeight;
+		// }
 
 		// Offset from left origin at (0, 0) 
-		GLfloat centerXOffset = Window::GLFWApplication::windowWidth / 2.0f;
-		GLfloat centerYOffset = Window::GLFWApplication::windowHeight / 2.0f;
+		GLfloat centerXOffset = Window::GLFWApplication::windowDefaultWidth / 2.0f;
+		GLfloat centerYOffset = Window::GLFWApplication::windowDefaultHeight / 2.0f;
 
 		// Translate the camera 
 		CreateTranslationMatrix
@@ -72,15 +63,15 @@ namespace Engine
 		GLfloat width = editorCamera.height * editorCamera.aspectRatio;
 
 		// Calculate the width scale multipler and height scale multipler when window size has changed
-		//GLfloat widthMultipler = width;// / baseWidth;
-		//GLfloat heightMultipler = editorCamera.height;// / baseHeight;
+		GLfloat widthMultipler = width / static_cast<GLfloat>(Window::GLFWApplication::windowDefaultWidth);
+		GLfloat heightMultipler = editorCamera.height / static_cast<GLfloat>(Window::GLFWApplication::windowDefaultHeight);
 
 		// Calculate the camera to NDC transform using the width and height 
 		CreateScalingMatrix
 		(
 			editorCamera.cameraToNDCTransform,
-			2.0f / width,//widthMultipler * 2,// / baseWidth,
-			2.0f / editorCamera.height//heightMultipler * 2// / baseHeight
+			widthMultipler * 2 / Window::GLFWApplication::windowWidth,
+			heightMultipler * 2 / Window::GLFWApplication::windowHeight
 		);
 
 		// Calculate the camera world to NDC transform

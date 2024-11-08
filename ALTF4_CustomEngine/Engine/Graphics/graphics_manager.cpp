@@ -408,8 +408,8 @@ namespace Engine
 		// Calculate World Position to account for origin at top left
 		Vector2D worldPosition = Vector2D
 		(
-			position.x - (Window::GLFWApplication::windowWidth / 2.0f),
-			(Window::GLFWApplication::windowHeight / 2.0f) - position.y
+			position.x - (Window::GLFWApplication::windowDefaultWidth / 2.0f),
+			(Window::GLFWApplication::windowDefaultHeight / 2.0f) - position.y
 		);
 
 		// Create translation matrix

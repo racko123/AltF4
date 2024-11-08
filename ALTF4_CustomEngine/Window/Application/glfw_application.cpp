@@ -119,8 +119,8 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
 	
-	// Set GLFW window as not resizeable for now
-	glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
+	// Set GLFW window as resizable
+	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
 	
 	// Getting a pointer to the window created
 	ptrWindow = glfwCreateWindow(windowWidth, windowHeight, windowTitle.c_str(), NULL, NULL);
@@ -130,6 +130,9 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 		return false;
 	}
 	
+	// Fixed aspect ratio
+	glfwSetWindowAspectRatio(ptrWindow, 16, 9);
+
 	// Sets window's aspect ratio (currently not in use)
 	//glfwSetWindowAspectRatio(ptrWindow, windowWidth, windowHeight);
 	
@@ -237,8 +240,8 @@ void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int wi
 	std::cerr << "Window Resized" << std::endl;
 #endif
 
-	windowWidth = width;
-	windowHeight = height;
+	Window::GLFWApplication::windowWidth = width;
+	Window::GLFWApplication::windowHeight = height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 }

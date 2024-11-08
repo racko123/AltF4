@@ -122,19 +122,11 @@ namespace Engine
 			lastCameraHeight = Window::GLFWApplication::windowHeight;
 			camera.cameraHeight = static_cast<int>(lastCameraHeight);
 		}
-		
-		// Change the aspect ratio only if the screen is resized or the screen changed
-		static GLfloat lastAspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-		if (camera.aspectRatio != lastAspectRatio)
-		{
-			camera.aspectRatio = static_cast<float>(Window::GLFWApplication::windowAspectRatio);
-		}
-
 
 		// Offset from left origin at (0, 0) 
-		GLfloat centerXOffset = Window::GLFWApplication::windowWidth / 2.0f;
-		GLfloat centerYOffset = Window::GLFWApplication::windowHeight / 2.0f;
-			
+		GLfloat centerXOffset = Window::GLFWApplication::windowDefaultWidth / 2.0f;
+		GLfloat centerYOffset = Window::GLFWApplication::windowDefaultHeight / 2.0f;
+		
 		// Translate the camera 
 		CreateTranslationMatrix
 		(
@@ -146,15 +138,15 @@ namespace Engine
 		GLfloat width = camera.cameraHeight * camera.aspectRatio;
 
 		// Calculate the width scale multipler and height scale multipler when window size has changed
-		GLfloat widthMultipler = width / baseWidth;
-		GLfloat heightMultipler = camera.cameraHeight / baseHeight;
+		GLfloat widthMultipler = width / static_cast<GLfloat>(Window::GLFWApplication::windowDefaultWidth);
+		GLfloat heightMultipler = camera.cameraHeight / static_cast<GLfloat>(Window::GLFWApplication::windowDefaultHeight);
 
 		// Calculate the camera to NDC transform using the width and height 
 		CreateScalingMatrix
 		(
 			camera.cameraToNDCTransform,
-			widthMultipler * 2 / baseWidth,
-			heightMultipler * 2/ baseHeight
+			widthMultipler * 2 / Window::GLFWApplication::windowWidth,
+			heightMultipler * 2 / Window::GLFWApplication::windowHeight
 		);
 
 		// Calculate the camera world to NDC transform
