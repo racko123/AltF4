@@ -198,7 +198,7 @@ int main()
 				gameEngine.GetSceneManager().SetGameState(focusedCache ? Engine::GameState::Paused :
 					Engine::GameState::Resume);
 				focusedCache = Window::GLFWApplication::windowFocused;
-	}
+			}
 #endif
 		}
 

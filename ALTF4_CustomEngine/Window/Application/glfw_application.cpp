@@ -119,9 +119,14 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
 	
+#if _DEBUG // editor is resizable for ease of use
 	// Set GLFW window as resizable
 	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
-	
+#else // game is not resizable and fixed based on config
+	// Set GLFW window as unresizable
+	glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
+#endif
+
 	// Getting a pointer to the window created
 	ptrWindow = glfwCreateWindow(windowWidth, windowHeight, windowTitle.c_str(), NULL, NULL);
 	if (!ptrWindow) {

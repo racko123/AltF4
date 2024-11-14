@@ -39,7 +39,11 @@ namespace Engine
 
     void FontManager::RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment)
     {
+        float heightMultiplier = static_cast<float>(Window::GLFWApplication::windowHeight) / Window::GLFWApplication::windowDefaultHeight;
+        scale *= heightMultiplier;
 		Vector2D newPosition = position;
+        newPosition.x += (Window::GLFWApplication::windowWidth - Window::GLFWApplication::windowDefaultWidth) / 2.0f;
+        newPosition.y += (Window::GLFWApplication::windowHeight - Window::GLFWApplication::windowDefaultHeight) / 2.0f;
 
 		// to find center of text
 		float textWidth{ 0.f };
@@ -51,6 +55,8 @@ namespace Engine
 			textWidth += (ch.advance >> 6) * scale;
             textHeight = std::max(textHeight, static_cast<float>(ch.size.y) * scale);
 		}
+
+        newPosition.y -= textHeight * (heightMultiplier - 1.0f);
 
 		glActiveTexture(GL_TEXTURE0);
 		glBindVertexArray(FontManager::textVAO);
