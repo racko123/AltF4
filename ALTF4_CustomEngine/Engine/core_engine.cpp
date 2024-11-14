@@ -112,6 +112,15 @@ void Engine::GameEngine::Initialise()
 
 void Engine::GameEngine::Update()
 {
+#if _DEBUG == false // for release mode only
+	// input full fullscreen
+	if (inputManager_.CheckKeyHeld(GLFW_KEY_LEFT_ALT) && inputManager_.CheckKeyTriggered(GLFW_KEY_ENTER))
+	{
+		if (Window::GLFWApplication::isFullscreen) Window::GLFWApplication::SetWindowed();
+		else Window::GLFWApplication::SetFullscreen();
+	}
+#endif
+
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
 		// Update Inputs

@@ -145,6 +145,13 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	// Drop callback for when a file is dragged into the window
 	// glfwSetDropCallback(ptrWindow, DropCallback);
 
+	// Set Callback for focused
+	glfwSetWindowFocusCallback(ptrWindow, FocusCallback);
+
+	// Default params
+	windowFocused = true;
+	isFullscreen = false;
+
 	// Updates width and height of window when resized
 	glfwSetFramebufferSizeCallback(ptrWindow, FrameBufferSizeCallback);
 	
@@ -234,6 +241,7 @@ void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)
 
 void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int width, int height)
 {
+	// Unreferenced Parameter
 	(void)(window);
 
 #ifdef _DEBUG
@@ -244,6 +252,27 @@ void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int wi
 	Window::GLFWApplication::windowHeight = height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
+}
+
+void Window::GLFWApplication::FocusCallback(GLFWwindow* window, int focused)
+{
+	// Unreferenced Parameter
+	(void)(window);
+
+	windowFocused = static_cast<bool>(focused);
+
+#ifdef _DEBUG
+	if (focused) 
+	{
+		// Window gained focus
+		std::cerr << "Window is Focused" << std::endl;
+	}
+	else 
+	{
+		// Window lost focus
+		std::cerr << "Window is Unfocused" << std::endl;
+	}
+#endif
 }
 
 void Window::GLFWApplication::SetFpsLimit(double fpsLimit)
@@ -265,4 +294,27 @@ void Window::GLFWApplication::SetWindowSize(int width, int height)
 	windowHeight = height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	windowScale = static_cast<GLdouble>(windowWidth) / windowDefaultWidth;
+}
+
+void Window::GLFWApplication::SetFullscreen()
+{
+	isFullscreen = true;
+	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
+	GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, primaryMonitor, 0, 0,
+		vidMode->width, vidMode->height, vidMode->refreshRate);
+}
+
+void Window::GLFWApplication::SetWindowed()
+{
+	isFullscreen = false;
+	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
+	GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+
+	// set window to the center of the monitor
+	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, nullptr, 
+		(vidMode->width - Window::GLFWApplication::windowDefaultWidth) / 2, 
+		(vidMode->height - Window::GLFWApplication::windowDefaultHeight) / 2,
+		Window::GLFWApplication::windowDefaultWidth, Window::GLFWApplication::windowDefaultHeight,
+		GLFW_DONT_CARE);
 }

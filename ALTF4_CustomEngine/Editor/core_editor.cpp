@@ -2088,6 +2088,7 @@ void Editor::GameEditor::DrawSceneView()
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_D)) gameEngine_.GetCameraManager().editorCamera.position.x += moveSpeed;
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_Q)) gameEngine_.GetCameraManager().editorCamera.height -= scrollSpeed;
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_E)) gameEngine_.GetCameraManager().editorCamera.height += scrollSpeed;
+
 		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_UpArrow))
 		{
 			defaultMoveSpeed += 50.0f;
@@ -2158,6 +2159,14 @@ void Editor::GameEditor::DrawSceneView()
 			validObjectFlag = true;
 			break;
 		}
+	}
+
+	if (validObjectFlag == true && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Delete))
+	{
+		// special key to delete the game object
+		gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);
+		selectedIdentifier_ = SIZE_MAX;
+		validObjectFlag = false;
 	}
 
 	if (validObjectFlag == true)
