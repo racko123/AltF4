@@ -35,6 +35,13 @@
 
 namespace Editor
 {
+	enum class GizmoType
+	{
+		Translation,
+		Scaling,
+		Rotation
+	};
+
 	class GameEditor
 	{
 		public:
@@ -94,6 +101,9 @@ namespace Editor
 
 			// Selected identifier
 			size_t selectedIdentifier_;
+
+			// Current Gizmo for Scene View
+			GizmoType currentGizmoSelected = GizmoType::Translation;
 
 			// Game View Buffer reference
 			GameViewBuffer& gameViewBuffer_;

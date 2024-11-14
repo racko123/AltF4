@@ -34,6 +34,9 @@ void Editor::GameViewBuffer::CreateGameViewBuffer()
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture_, 0);
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+	currentHeight_ = Window::GLFWApplication::windowHeight;
+	currentWidth_ = Window::GLFWApplication::windowWidth;
 }
 
 void Editor::GameViewBuffer::ResizeGameViewBuffer()
@@ -48,10 +51,12 @@ void Editor::GameViewBuffer::ResizeGameViewBuffer()
 
 void Editor::GameViewBuffer::GameViewBufferStart()
 {
-	if (currentHeight_ != Window::GLFWApplication::windowHeight)
+	if (currentHeight_ != Window::GLFWApplication::windowHeight ||
+		currentWidth_ != Window::GLFWApplication::windowWidth)
 	{
 		ResizeGameViewBuffer();
 		currentHeight_ = Window::GLFWApplication::windowHeight;
+		currentWidth_ = Window::GLFWApplication::windowWidth;
 	}
 
 	glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer_);

@@ -131,7 +131,7 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	}
 	
 	// Fixed aspect ratio
-	glfwSetWindowAspectRatio(ptrWindow, 16, 9);
+	//glfwSetWindowAspectRatio(ptrWindow, 16, 9);
 
 	// Sets window's aspect ratio (currently not in use)
 	//glfwSetWindowAspectRatio(ptrWindow, windowWidth, windowHeight);

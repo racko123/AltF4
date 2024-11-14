@@ -121,6 +121,7 @@ namespace Window
 
 		// Aspect Ratio of the window
 		static inline GLdouble windowAspectRatio;
+		static const inline GLdouble windowDefaultAspectRatio{ static_cast<GLdouble>(windowDefaultWidth) / windowDefaultHeight };
 
 		// Time between previous and current frames
 		static inline GLdouble deltaTime;

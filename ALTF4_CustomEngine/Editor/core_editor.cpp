@@ -2070,7 +2070,7 @@ void Editor::GameEditor::DrawSceneView()
 	// Start of GUI
 	ImGui::Begin("Scene View", nullptr, CustomWindowFlags_Default |
 		ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
-	
+
 	// Zoom in and out editor camera
 	if (ImGui::IsWindowFocused())
 	{
@@ -2079,6 +2079,9 @@ void Editor::GameEditor::DrawSceneView()
 		float scrollSpeed = defaultScrollSpeed * ImGui::GetIO().DeltaTime;
 		float moveSpeed = defaultMoveSpeed * ImGui::GetIO().DeltaTime;
 
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_1)) currentGizmoSelected = GizmoType::Translation;
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_2)) currentGizmoSelected = GizmoType::Rotation;
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_3)) currentGizmoSelected = GizmoType::Scaling;
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_W)) gameEngine_.GetCameraManager().editorCamera.position.y -= moveSpeed;
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_A)) gameEngine_.GetCameraManager().editorCamera.position.x -= moveSpeed;
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_S)) gameEngine_.GetCameraManager().editorCamera.position.y += moveSpeed;
@@ -2131,7 +2134,7 @@ void Editor::GameEditor::DrawSceneView()
 
 	// Get camera offsets if any
 	// calculates camera offset to center
-	float cameraScale = Window::GLFWApplication::windowHeight / static_cast<float>(editorCamera.height);
+	float cameraScale = static_cast<float>(editorCamera.height) / Window::GLFWApplication::windowHeight;
 	ImVec2 cameraOffset{};
 	cameraOffset.x = editorCamera.position.x - Window::GLFWApplication::windowWidth / 2.0f / cameraScale;
 	cameraOffset.y = editorCamera.position.y - Window::GLFWApplication::windowHeight / 2.0f / cameraScale;
@@ -2174,8 +2177,9 @@ void Editor::GameEditor::DrawSceneView()
 			normalisedPosition.x * windowSize.x + imagePosition.x,
 			normalisedPosition.y * windowSize.y + imagePosition.y);
 
-		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
-			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
+		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale / 
+			(Window::GLFWApplication::windowDefaultHeight * static_cast<float>(Window::GLFWApplication::windowAspectRatio)),
+			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowDefaultHeight);
 		ImVec2 sceneScale = ImVec2(
 			normalisedScale.x * windowSize.x,
 			normalisedScale.y * windowSize.y);
@@ -2198,6 +2202,25 @@ void Editor::GameEditor::DrawSceneView()
 		ImVec2 topRight(scenePosition.x + (sceneScale.x / 2), scenePosition.y - (sceneScale.y / 2));
 		ImVec2 bottomLeft(scenePosition.x - (sceneScale.x / 2), scenePosition.y + (sceneScale.y / 2));
 		ImVec2 bottomRight(scenePosition.x + (sceneScale.x / 2), scenePosition.y + (sceneScale.y / 2));
+		float rotationAngle = -transformComponent.rotation * (PI / 180.0f);
+
+		// lambda to apply rotation
+		// this will only affect the box drawn by the gui
+		// note that the invisible button cannot be rotated so hitbox may be weird at times
+		auto rotatePoint = [rotationAngle, scenePosition](ImVec2 point) -> ImVec2 
+		{
+			float dx = point.x - scenePosition.x;
+			float dy = point.y - scenePosition.y;
+			float newX = dx * cos(rotationAngle) - dy * sin(rotationAngle) + scenePosition.x;
+			float newY = dx * sin(rotationAngle) + dy * cos(rotationAngle) + scenePosition.y;
+			return ImVec2(newX, newY);
+		};
+
+		// apply rotation to points
+		topLeft = rotatePoint(topLeft);
+		topRight = rotatePoint(topRight);
+		bottomLeft = rotatePoint(bottomLeft);
+		bottomRight = rotatePoint(bottomRight);
 
 		drawList->AddLine(topLeft, topRight, outlineColor, outlineThickness);
 		drawList->AddLine(topRight, bottomRight, outlineColor, outlineThickness);
@@ -2207,84 +2230,226 @@ void Editor::GameEditor::DrawSceneView()
 		// check if position is modifable
 		if (gameEngine_.GetGameObjectManager().GetObjectData(selectedIdentifier_).lockTransform == false)
 		{
-			// Middle
-			float circleRadius = 10.0f;
-			ImVec2 circleCenter = scenePosition;
-
-			drawList->AddCircleFilled(circleCenter, circleRadius, IM_COL32(200, 200, 200, 255));
-
-			ImGui::SetCursorScreenPos(ImVec2(circleCenter.x - circleRadius, circleCenter.y - circleRadius));
-			ImGui::InvisibleButton("CenterPosition", ImVec2(circleRadius * 2.0f, circleRadius * 2.0f));
-
-			if (ImGui::IsItemHovered() && ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+			switch (currentGizmoSelected)
 			{
-				isDraggingXAxis = isDraggingYAxis = true;
-			}
-
-			// X Axis		
-			ImVec2 arrowEndXAxis = ImVec2(scenePosition.x + arrowLength, scenePosition.y);
-
-			ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f), scenePosition.y - (arrowDragBuffer / 2.0f)));
-			ImGui::InvisibleButton("XAxisPosition", ImVec2(arrowLength + arrowDragBuffer, arrowDragBuffer));
-			if (ImGui::IsItemHovered())
-			{
-				if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+				case GizmoType::Translation:
 				{
-					isDraggingXAxis = true;
+					// Middle
+					float circleRadius = 10.0f;
+					ImVec2 circleCenter = scenePosition;
+
+					drawList->AddCircleFilled(circleCenter, circleRadius, IM_COL32(200, 200, 200, 255));
+
+					ImGui::SetCursorScreenPos(ImVec2(circleCenter.x - circleRadius, circleCenter.y - circleRadius));
+					ImGui::InvisibleButton("CenterPosition", ImVec2(circleRadius * 2.0f, circleRadius * 2.0f));
+
+					if (ImGui::IsItemHovered() && ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+					{
+						isDraggingXAxis = isDraggingYAxis = true;
+					}
+
+					// X Axis		
+					ImVec2 arrowEndXAxis = ImVec2(scenePosition.x + arrowLength, scenePosition.y);
+
+					ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f),
+						scenePosition.y - (arrowDragBuffer / 2.0f)));
+					ImGui::InvisibleButton("XAxisPosition", ImVec2(arrowLength + arrowDragBuffer, arrowDragBuffer));
+					if (ImGui::IsItemHovered())
+					{
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+						{
+							isDraggingXAxis = true;
+						}
+					}
+
+					drawList->AddLine(scenePosition, arrowEndXAxis, colorXAxis, arrowThickness);
+					drawList->AddTriangleFilled(
+						ImVec2(arrowEndXAxis.x, arrowEndXAxis.y - 5),
+						ImVec2(arrowEndXAxis.x, arrowEndXAxis.y + 5),
+						ImVec2(arrowEndXAxis.x + 10, arrowEndXAxis.y),
+						colorXAxis
+					);
+
+					// Draw Y-axis arrow
+					ImVec2 arrowEndYAxis = ImVec2(scenePosition.x, scenePosition.y - arrowLength);
+
+					ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f),
+						scenePosition.y - arrowLength - (arrowDragBuffer / 2.0f)));
+					ImGui::InvisibleButton("YAxisPosition", ImVec2(arrowDragBuffer, arrowDragBuffer + arrowLength));
+					if (ImGui::IsItemHovered())
+					{
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+						{
+							isDraggingYAxis = true;
+						}
+					}
+
+					drawList->AddLine(scenePosition, arrowEndYAxis, colorYAxis, arrowThickness);
+					drawList->AddTriangleFilled(
+						ImVec2(arrowEndYAxis.x - 5, arrowEndYAxis.y),
+						ImVec2(arrowEndYAxis.x + 5, arrowEndYAxis.y),
+						ImVec2(arrowEndYAxis.x, arrowEndYAxis.y - 10),
+						colorYAxis
+					);
+
+					if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+					{
+						isDraggingXAxis = isDraggingYAxis = false;
+					}
+
+					if (isDraggingXAxis || isDraggingYAxis)
+					{
+						ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
+						if (isDraggingXAxis)
+						{
+							transformComponent.position.x += mouseDelta.x *
+								(Window::GLFWApplication::windowWidth / windowSize.x / cameraScale);
+						}
+
+						if (isDraggingYAxis)
+						{
+							transformComponent.position.y += mouseDelta.y *
+								(Window::GLFWApplication::windowHeight / windowSize.y / cameraScale);
+						}
+
+						ImGui::ResetMouseDragDelta(ImGuiMouseButton_Left);
+					}
+					break;
 				}
-			}
-
-			drawList->AddLine(scenePosition, arrowEndXAxis, colorXAxis, arrowThickness);
-			drawList->AddTriangleFilled(
-				ImVec2(arrowEndXAxis.x, arrowEndXAxis.y - 5),
-				ImVec2(arrowEndXAxis.x, arrowEndXAxis.y + 5),
-				ImVec2(arrowEndXAxis.x + 10, arrowEndXAxis.y),
-				colorXAxis
-			);
-
-			// Draw Y-axis arrow
-			ImVec2 arrowEndYAxis = ImVec2(scenePosition.x, scenePosition.y - arrowLength);
-
-			ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f),
-				scenePosition.y - arrowLength - (arrowDragBuffer / 2.0f)));
-			ImGui::InvisibleButton("YAxisPosition", ImVec2(arrowDragBuffer, arrowDragBuffer + arrowLength));
-			if (ImGui::IsItemHovered())
-			{
-				if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+				case GizmoType::Rotation:
 				{
-					isDraggingYAxis = true;
+					float innerCircleRadius = 10.0f;
+					ImVec2 circleCenter = scenePosition;
+
+					// circle to represent hitbox
+					drawList->AddCircleFilled(circleCenter, innerCircleRadius, IM_COL32(200, 200, 200, 255));
+					drawList->AddCircle(circleCenter, arrowLength, IM_COL32(200, 200, 200, 255));
+
+					ImGui::SetCursorScreenPos(ImVec2(circleCenter.x - arrowLength,
+						circleCenter.y - arrowLength));
+					ImGui::InvisibleButton("CenterPosition", ImVec2(arrowLength * 2.0f, arrowLength * 2.0f));
+
+					// indicator for the rotation
+					float angleRad = -transformComponent.rotation * (PI / 180.0f);
+					ImVec2 arrowEnd = ImVec2(
+						circleCenter.x + arrowLength * cos(angleRad),
+						circleCenter.y + arrowLength * sin(angleRad)
+					);
+					drawList->AddLine(circleCenter, arrowEnd, IM_COL32(255, 0, 0, 255), arrowThickness);
+
+					ImVec2 arrowLeft = ImVec2(
+						arrowEnd.x - 10 * cos(angleRad + PI / 6),
+						arrowEnd.y - 10 * sin(angleRad + PI / 6)
+					);
+					ImVec2 arrowRight = ImVec2(
+						arrowEnd.x - 10 * cos(angleRad - PI / 6),
+						arrowEnd.y - 10 * sin(angleRad - PI / 6)
+					);
+					drawList->AddTriangleFilled(arrowEnd, arrowLeft, arrowRight, IM_COL32(255, 0, 0, 255));
+
+
+					if (ImGui::IsItemHovered())
+					{
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+						{
+							ImVec2 mousePos = ImGui::GetMousePos();
+							ImVec2 delta = ImVec2(mousePos.x - circleCenter.x, 
+								mousePos.y - circleCenter.y);
+							float angle = atan2(delta.y, delta.x);
+							transformComponent.rotation = -angle * (180.0f / PI);
+						}
+					}
+					break;
 				}
-			}
-
-			drawList->AddLine(scenePosition, arrowEndYAxis, colorYAxis, arrowThickness);
-			drawList->AddTriangleFilled(
-				ImVec2(arrowEndYAxis.x - 5, arrowEndYAxis.y),
-				ImVec2(arrowEndYAxis.x + 5, arrowEndYAxis.y),
-				ImVec2(arrowEndYAxis.x, arrowEndYAxis.y - 10),
-				colorYAxis
-			);
-
-			if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
-			{
-				isDraggingXAxis = isDraggingYAxis = false;
-			}
-
-			if (isDraggingXAxis || isDraggingYAxis)
-			{
-				ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
-				if (isDraggingXAxis)
+				case GizmoType::Scaling:
 				{
-					transformComponent.position.x += mouseDelta.x *
-						(Window::GLFWApplication::windowWidth / windowSize.x / cameraScale);
-				}
+					// Middle
+					float circleRadius = 10.0f;
+					ImVec2 circleCenter = scenePosition;
 
-				if (isDraggingYAxis)
-				{
-					transformComponent.position.y += mouseDelta.y *
-						(Window::GLFWApplication::windowHeight / windowSize.y / cameraScale);
-				}
+					drawList->AddCircleFilled(circleCenter, circleRadius, IM_COL32(200, 200, 200, 255));
 
-				ImGui::ResetMouseDragDelta(ImGuiMouseButton_Left);
+					ImGui::SetCursorScreenPos(ImVec2(circleCenter.x - circleRadius, circleCenter.y - circleRadius));
+					ImGui::InvisibleButton("CenterPosition", ImVec2(circleRadius * 2.0f, circleRadius * 2.0f));
+
+					if (ImGui::IsItemHovered() && ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+					{
+						isDraggingXAxis = isDraggingYAxis = true;
+					}
+
+					// X Axis		
+					ImVec2 arrowEndXAxis = ImVec2(scenePosition.x + arrowLength, scenePosition.y);
+					float quadSize = 10.0f;
+
+					ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f),
+						scenePosition.y - (arrowDragBuffer / 2.0f)));
+					ImGui::InvisibleButton("XAxisScale", ImVec2(arrowLength + arrowDragBuffer, arrowDragBuffer));
+					if (ImGui::IsItemHovered())
+					{
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+						{
+							isDraggingXAxis = true;
+						}
+					}
+
+					drawList->AddLine(scenePosition, arrowEndXAxis, colorXAxis, arrowThickness);
+					drawList->AddQuadFilled(
+						ImVec2(arrowEndXAxis.x, arrowEndXAxis.y - (quadSize / 2)),
+						ImVec2(arrowEndXAxis.x + quadSize, arrowEndXAxis.y - (quadSize / 2)),
+						ImVec2(arrowEndXAxis.x + quadSize, arrowEndXAxis.y + (quadSize / 2)),
+						ImVec2(arrowEndXAxis.x, arrowEndXAxis.y + (quadSize / 2)),
+						colorXAxis);
+
+					// Draw Y-axis arrow
+					ImVec2 arrowEndYAxis = ImVec2(scenePosition.x, scenePosition.y - arrowLength);
+
+					ImGui::SetCursorScreenPos(ImVec2(scenePosition.x - (arrowDragBuffer / 2.0f),
+						scenePosition.y - arrowLength - (arrowDragBuffer / 2.0f)));
+					ImGui::InvisibleButton("YAxisScale", ImVec2(arrowDragBuffer, arrowDragBuffer + arrowLength));
+					if (ImGui::IsItemHovered())
+					{
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
+						{
+							isDraggingYAxis = true;
+						}
+					}
+
+					drawList->AddLine(scenePosition, arrowEndYAxis, colorYAxis, arrowThickness);
+					drawList->AddQuadFilled(
+						ImVec2(arrowEndYAxis.x - (quadSize / 2), arrowEndYAxis.y),
+						ImVec2(arrowEndYAxis.x + (quadSize / 2), arrowEndYAxis.y),
+						ImVec2(arrowEndYAxis.x + (quadSize / 2), arrowEndYAxis.y - quadSize),
+						ImVec2(arrowEndYAxis.x - (quadSize / 2), arrowEndYAxis.y - quadSize),
+						colorYAxis);
+
+					if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+					{
+						isDraggingXAxis = isDraggingYAxis = false;
+					}	
+
+					if (isDraggingXAxis || isDraggingYAxis)
+					{	
+						ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
+						if (isDraggingXAxis)
+						{
+							float initialAspectRatio = transformComponent.scale.x / transformComponent.scale.y;
+							transformComponent.scale.x += mouseDelta.x;
+							
+							if (isDraggingYAxis)
+							{
+								// follows aspect ratio for uniform scaling
+								transformComponent.scale.y = transformComponent.scale.x 
+									/ initialAspectRatio;
+							}
+						}
+						else if (isDraggingYAxis)
+						{
+							transformComponent.scale.y -= mouseDelta.y;
+						}
+						ImGui::ResetMouseDragDelta(ImGuiMouseButton_Left);
+					}
+					break;
+				}
 			}
 		}
 	}
@@ -2304,9 +2469,9 @@ void Editor::GameEditor::DrawSceneView()
 		// scale cannot be 0
 		if (transformComponent.scale.x == 0 || transformComponent.scale.y == 0 || cameraScale == 0) continue;
 
-		ImVec2 normalisedScale = ImVec2(
-			transformComponent.scale.x * cameraScale / Window::GLFWApplication::windowWidth,
-			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowHeight);
+		ImVec2 normalisedScale = ImVec2(transformComponent.scale.x * cameraScale /
+			(Window::GLFWApplication::windowDefaultHeight * static_cast<float>(Window::GLFWApplication::windowAspectRatio)),
+			transformComponent.scale.y * cameraScale / Window::GLFWApplication::windowDefaultHeight);
 		ImVec2 sceneScale = ImVec2(
 			normalisedScale.x * windowSize.x,
 			normalisedScale.y * windowSize.y);

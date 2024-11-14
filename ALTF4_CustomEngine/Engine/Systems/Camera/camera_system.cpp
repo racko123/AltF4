@@ -135,7 +135,7 @@ namespace Engine
 		);
 		
 		// Calculate the width 
-		GLfloat width = camera.cameraHeight * camera.aspectRatio;
+		GLfloat width = camera.cameraHeight * static_cast<GLfloat>(Window::GLFWApplication::windowDefaultAspectRatio);
 
 		// Calculate the width scale multipler and height scale multipler when window size has changed
 		GLfloat widthMultipler = width / static_cast<GLfloat>(Window::GLFWApplication::windowDefaultWidth);

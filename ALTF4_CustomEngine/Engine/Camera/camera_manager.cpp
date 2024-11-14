@@ -60,7 +60,7 @@ namespace Engine
 		);
 
 		// Calculate the width 
-		GLfloat width = editorCamera.height * editorCamera.aspectRatio;
+		GLfloat width = editorCamera.height * static_cast<GLfloat>(Window::GLFWApplication::windowDefaultAspectRatio);
 
 		// Calculate the width scale multipler and height scale multipler when window size has changed
 		GLfloat widthMultipler = width / static_cast<GLfloat>(Window::GLFWApplication::windowDefaultWidth);

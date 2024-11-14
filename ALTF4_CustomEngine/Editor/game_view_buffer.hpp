@@ -49,8 +49,9 @@ namespace Editor
 			void DeleteGameViewBuffer();
 
 		private:
-			// Cache the height of the frame buffer
+			// Cache the height and width of the frame buffer
 			GLint currentHeight_;
+			GLint currentWidth_;
 
 			// Handles to the frame buffer and texture
 			GLuint frameBuffer_;
