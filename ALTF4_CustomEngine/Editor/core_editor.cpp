@@ -470,8 +470,7 @@ void Editor::GameEditor::DrawAssetView()
 				std::system(oss.str().c_str());
 			}
 		}
-		else if (selectedFilePath.extension() == ".png" ||	// Handle PNG files
-			selectedFilePath.extension() == ".jpg")	// Handle JPG files
+		else if (selectedFilePath.extension() == ".png" || selectedFilePath.extension() == ".jpg")
 		{
 			ImGui::Text("Image Preview:");
 
@@ -480,10 +479,46 @@ void Editor::GameEditor::DrawAssetView()
 				GLuint textureHandle = gameEngine_.GetAssetManager().GetTexture(fileName);
 				if (textureHandle > 0)
 				{
-					ImVec2 imageSize = ImVec2(200, 200);
+					Vector2D imageSizeVec2 = gameEngine_.GetAssetManager().GetTextureSize(fileName);
+
+					ImVec2 availableSpace = ImGui::GetContentRegionAvail();
+					float maxWidth = availableSpace.x;
+					float maxHeight = availableSpace.y - 50; // buffer
+
+					ImVec2 imageSize = ImVec2(imageSizeVec2.x, imageSizeVec2.y);
+					float aspectRatio = imageSize.y / imageSize.x;
+
+					// Clamp the width and height based on available space
+					if (imageSize.x > maxWidth) 
+					{
+						imageSize.x = maxWidth;
+						imageSize.y = maxWidth * aspectRatio;
+					}
+
+					if (imageSize.y > maxHeight) 
+					{
+						imageSize.y = maxHeight;
+						imageSize.x = maxHeight / aspectRatio;
+					}
+
 					ImVec2 uv0 = ImVec2(0.0f, 1.0f);
 					ImVec2 uv1 = ImVec2(1.0f, 0.0f);
 					ImGui::Image((ImTextureID)(intptr_t)textureHandle, imageSize, uv0, uv1);
+
+					// Button to create a game object with the texture
+					if (ImGui::Button("Create GameObject with this Texture"))
+					{
+						size_t gameObject = gameEngine_.GetGameObjectManager().CreateGameObject();
+						Engine::TransformComponent& tfComp = gameEngine_.GetGameObjectManager().
+							AddComponent<Engine::TransformComponent>(gameObject);
+						Engine::TextureComponent& textComp = gameEngine_.GetGameObjectManager().
+							AddComponent<Engine::TextureComponent>(gameObject);
+						tfComp.position.Set(Window::GLFWApplication::windowDefaultWidth / 2.0f, 
+							Window::GLFWApplication::windowDefaultHeight / 2.0f);
+						tfComp.scale = gameEngine_.GetAssetManager().GetTextureSize(fileName);
+						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
+						textComp.modelRef_ = fileName;
+					}
 				}
 				else
 				{
@@ -495,8 +530,7 @@ void Editor::GameEditor::DrawAssetView()
 				ImGui::Text("Failed to load image. Try Options/Reload Textures.");
 			}
 		}
-		else if (selectedFilePath.extension() == ".mp3" ||
-				 selectedFilePath.extension() == ".wav")
+		else if (selectedFilePath.extension() == ".mp3" || selectedFilePath.extension() == ".wav")
 		{
 			ImGui::Text("Audio Preview:");
 
