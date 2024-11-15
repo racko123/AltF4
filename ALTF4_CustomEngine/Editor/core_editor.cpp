@@ -271,7 +271,7 @@ void Editor::GameEditor::DrawAssetView()
 					{
 						Window::Console::Log("Replaced Previous Texture: " + textureName);
 					}
-
+					
 					gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureId);
 				}
 			}
@@ -1428,7 +1428,11 @@ void Editor::GameEditor::DrawInspector()
 					// Get texture names from asset manager
 					static std::vector<char const*> textureList;
 					static size_t textureCount = 0;
-					if (textureCount != gameEngine_.GetAssetManager().GetAllTextures().size())
+					static char const* firstTexture{};
+
+					if (textureList.empty() ||
+						firstTexture != textureList[0] ||
+						textureCount != gameEngine_.GetAssetManager().GetAllTextures().size())
 					{
 						textureCount = 0;
 						textureList.clear();
@@ -1587,7 +1591,11 @@ void Editor::GameEditor::DrawInspector()
 					// Get script names from scripting manager
 					static std::vector<char const*> scriptNames;
 					static size_t scriptNameCount = 0;
-					if (scriptNameCount != gameEngine_.GetScriptingManager().GetScriptNames().size())
+					static char const* firstScript{};
+
+					if (scriptNames.empty() ||
+						firstScript != scriptNames[0] ||
+						scriptNameCount != gameEngine_.GetAssetManager().GetAllTextures().size())
 					{
 						scriptNameCount = 0;
 						scriptNames.clear();
@@ -1727,7 +1735,11 @@ void Editor::GameEditor::DrawInspector()
 					// Get script names from scripting manager
 					static std::vector<char const*> audioFileNames;
 					static size_t audioFileCount = 0;
-					if (audioFileCount != gameEngine_.GetAssetManager().GetAllMusic().size() + 
+					static char const* firstAudio{};
+
+					if (audioFileNames.empty() ||
+						firstAudio != audioFileNames[0] ||
+						audioFileCount != gameEngine_.GetAssetManager().GetAllMusic().size() + 
 						gameEngine_.GetAssetManager().GetAllSounds().size())
 					{
 						audioFileCount = 0;
@@ -2472,7 +2484,7 @@ void Editor::GameEditor::DrawSceneView()
 					ImGui::SetCursorScreenPos(ImVec2(circleCenter.x - circleRadius, circleCenter.y - circleRadius));
 					ImGui::InvisibleButton("CenterPosition", ImVec2(circleRadius * 2.0f, circleRadius * 2.0f));
 
-					if (ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
+					if (ImGui::IsItemHovered() && ImGui::IsMouseDragging(ImGuiMouseButton_Left))
 					{
 						isDraggingXAxis = isDraggingYAxis = true;
 					}
@@ -2485,7 +2497,7 @@ void Editor::GameEditor::DrawSceneView()
 					ImGui::InvisibleButton("XAxisPosition", ImVec2(arrowLength + arrowDragBuffer, arrowDragBuffer));
 					if (ImGui::IsItemHovered())
 					{
-						if (ImGui::IsMouseDown(ImGuiMouseButton_Left))
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
 						{
 							isDraggingXAxis = true;
 						}
@@ -2507,7 +2519,7 @@ void Editor::GameEditor::DrawSceneView()
 					ImGui::InvisibleButton("YAxisPosition", ImVec2(arrowDragBuffer, arrowDragBuffer + arrowLength));
 					if (ImGui::IsItemHovered())
 					{
-						if (ImGui::IsMouseDown(ImGuiMouseButton_Left))
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
 						{
 							isDraggingYAxis = true;
 						}
@@ -2546,7 +2558,7 @@ void Editor::GameEditor::DrawSceneView()
 								{
 									int snapStepsX = static_cast<int>(currentGridChange.x / currentGridSnapValue);
 									transformComponent.position.x += snapStepsX * currentGridSnapValue;
-									currentGridChange.x -= snapStepsX * currentGridSnapValue;  // Keep the remainder
+									currentGridChange.x -= snapStepsX * currentGridSnapValue;
 								}
 							}
 
@@ -2558,7 +2570,7 @@ void Editor::GameEditor::DrawSceneView()
 								{
 									int snapStepsY = static_cast<int>(currentGridChange.y / currentGridSnapValue);
 									transformComponent.position.y += snapStepsY * currentGridSnapValue;
-									currentGridChange.y -= snapStepsY * currentGridSnapValue;  // Keep the remainder
+									currentGridChange.y -= snapStepsY * currentGridSnapValue;
 								}
 							}
 						}
@@ -2613,7 +2625,7 @@ void Editor::GameEditor::DrawSceneView()
 
 					if (ImGui::IsItemHovered())
 					{
-						if (ImGui::IsMouseDown(ImGuiMouseButton_Left))
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
 						{
 							ImVec2 mousePos = ImGui::GetMousePos();
 							ImVec2 delta = ImVec2(mousePos.x - circleCenter.x, 
@@ -2635,7 +2647,7 @@ void Editor::GameEditor::DrawSceneView()
 					ImGui::SetCursorScreenPos(ImVec2(circleCenter.x - circleRadius, circleCenter.y - circleRadius));
 					ImGui::InvisibleButton("CenterPosition", ImVec2(circleRadius * 2.0f, circleRadius * 2.0f));
 
-					if (ImGui::IsItemHovered() && ImGui::IsMouseDown(ImGuiMouseButton_Left))
+					if (ImGui::IsItemHovered() && ImGui::IsMouseDragging(ImGuiMouseButton_Left))
 					{
 						isDraggingXAxis = isDraggingYAxis = true;
 					}
@@ -2649,7 +2661,7 @@ void Editor::GameEditor::DrawSceneView()
 					ImGui::InvisibleButton("XAxisScale", ImVec2(arrowLength + arrowDragBuffer, arrowDragBuffer));
 					if (ImGui::IsItemHovered())
 					{
-						if (ImGui::IsMouseDown(ImGuiMouseButton_Left))
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
 						{
 							isDraggingXAxis = true;
 						}
@@ -2671,7 +2683,7 @@ void Editor::GameEditor::DrawSceneView()
 					ImGui::InvisibleButton("YAxisScale", ImVec2(arrowDragBuffer, arrowDragBuffer + arrowLength));
 					if (ImGui::IsItemHovered())
 					{
-						if (ImGui::IsMouseDown(ImGuiMouseButton_Left))
+						if (ImGui::IsMouseDragging(ImGuiMouseButton_Left))
 						{
 							isDraggingYAxis = true;
 						}
@@ -2688,27 +2700,67 @@ void Editor::GameEditor::DrawSceneView()
 					if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
 					{
 						isDraggingXAxis = isDraggingYAxis = false;
-					}	
+						currentGridChange.SetZero();
+					}
 
 					if (isDraggingXAxis || isDraggingYAxis)
-					{	
+					{
 						ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
-						if (isDraggingXAxis)
+
+						// If snapping is enabled
+						if (currentGridSnapValue > 0)
 						{
-							float initialAspectRatio = transformComponent.scale.x / transformComponent.scale.y;
-							transformComponent.scale.x += mouseDelta.x;
-							
-							if (isDraggingYAxis)
+							// Snap for X-axis
+							if (isDraggingXAxis)
 							{
-								// follows aspect ratio for uniform scaling
-								transformComponent.scale.y = transformComponent.scale.x 
-									/ initialAspectRatio;
+								currentGridChange.x += mouseDelta.x;
+								if (fabs(currentGridChange.x) >= currentGridSnapValue)
+								{
+									float initialAspectRatio = transformComponent.scale.x / transformComponent.scale.y;
+									int snapStepsX = static_cast<int>(currentGridChange.x / currentGridSnapValue);
+									transformComponent.scale.x += snapStepsX * currentGridSnapValue;
+									currentGridChange.x -= snapStepsX * currentGridSnapValue;
+
+									if (isDraggingYAxis)
+									{
+										// follows aspect ratio for uniform scaling
+										transformComponent.scale.y = transformComponent.scale.x
+											/ initialAspectRatio;
+									}
+								}
+							}
+							// Snap for Y-axis
+							else if (isDraggingYAxis)
+							{
+								currentGridChange.y += mouseDelta.y;
+								if (fabs(currentGridChange.y) >= currentGridSnapValue)
+								{
+									int snapStepsY = static_cast<int>(currentGridChange.y / currentGridSnapValue);
+									transformComponent.scale.y += snapStepsY * currentGridSnapValue;
+									currentGridChange.y -= snapStepsY * currentGridSnapValue;
+								}
 							}
 						}
-						else if (isDraggingYAxis)
+						else
 						{
-							transformComponent.scale.y -= mouseDelta.y;
+							if (isDraggingXAxis)
+							{
+								float initialAspectRatio = transformComponent.scale.x / transformComponent.scale.y;
+								transformComponent.scale.x += mouseDelta.x;
+
+								if (isDraggingYAxis)
+								{
+									// follows aspect ratio for uniform scaling
+									transformComponent.scale.y = transformComponent.scale.x
+										/ initialAspectRatio;
+								}
+							}
+							else if (isDraggingYAxis)
+							{
+								transformComponent.scale.y -= mouseDelta.y;
+							}
 						}
+
 						ImGui::ResetMouseDragDelta(ImGuiMouseButton_Left);
 					}
 					break;

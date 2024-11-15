@@ -92,7 +92,7 @@ namespace Editor
 			// Use Case: ImGui::InputText("##", &string, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter));
 			static int FileNameFilter(ImGuiInputTextCallbackData* data);
 
-		private:			
+		private:
 			// Helper class to find files
 			EditorFileFinder fileFinder_;
 

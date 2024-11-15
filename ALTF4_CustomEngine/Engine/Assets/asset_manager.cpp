@@ -97,8 +97,8 @@ size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
         textures_.erase(fileName);
     }
 
-    textures_.emplace(fileName,
-        std::move(TextureLoader::LoadTextureFile(filePath)));
+    GLuint index = TextureLoader::LoadTextureFile(path.string());
+    textures_.emplace(fileName, index);
     Window::Console::Log("Loaded Texture File: " + fileName);
 
     return textures_.size() - 1;
@@ -110,8 +110,8 @@ void Engine::AssetManager::LoadTextureFiles()
 
     for (FileDirectory const& directory : FindFiles(textureFileDirectory, textureFileExtension))
     {
-        textures_.emplace(directory.second,
-            std::move(TextureLoader::LoadTextureFile(directory.first)));
+        GLuint index = TextureLoader::LoadTextureFile(directory.first);
+        textures_.emplace(directory.second, index);
         Window::Console::Log("Loaded Texture File: " + directory.second);
     }
 }
