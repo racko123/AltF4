@@ -634,7 +634,8 @@ void Editor::GameEditor::DrawSceneHierachy()
 	{
 		if (ImGui::MenuItem("Clone"))
 		{
-			gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
+			size_t gameObject = gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
+			gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
 			ImGui::CloseCurrentPopup();
 		}
 

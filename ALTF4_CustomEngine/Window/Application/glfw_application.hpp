@@ -119,6 +119,12 @@ namespace Window
 		// Is the window fullscreen
 		static inline bool isFullscreen;
 
+		// Width of the window in windowedMode (based on configs)
+		static inline GLint windowedModeWindowWidth;
+
+		// Height of the window in windowedMode (based on configs)
+		static inline GLint windowedModeWindowHeight;
+
 		// Width of the window
 		static inline GLint windowWidth;
 

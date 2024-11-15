@@ -89,6 +89,11 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 {
 	windowWidth = windowsConfig.width;
 	windowHeight = windowsConfig.height;
+
+	// for windowed mode resizing
+	windowedModeWindowWidth = windowsConfig.width;
+	windowedModeWindowHeight = windowsConfig.height;
+
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	windowScale = windowWidth / windowDefaultWidth;
 	windowTitle = windowsConfig.title;
@@ -318,8 +323,8 @@ void Window::GLFWApplication::SetWindowed()
 
 	// set window to the center of the monitor
 	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, nullptr, 
-		(vidMode->width - Window::GLFWApplication::windowDefaultWidth) / 2, 
-		(vidMode->height - Window::GLFWApplication::windowDefaultHeight) / 2,
-		Window::GLFWApplication::windowDefaultWidth, Window::GLFWApplication::windowDefaultHeight,
+		(vidMode->width - Window::GLFWApplication::windowedModeWindowWidth) / 2,
+		(vidMode->height - Window::GLFWApplication::windowedModeWindowHeight) / 2,
+		Window::GLFWApplication::windowedModeWindowWidth, Window::GLFWApplication::windowedModeWindowHeight,
 		GLFW_DONT_CARE);
 }

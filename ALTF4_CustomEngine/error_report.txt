@@ -2990,3 +2990,77 @@ Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Audio\au
 Function: Engine::AudioSystem::ResumeAllAudio
 Line: 134
 ====================================
+====================================
+Error Report: 2024-11-15 10:04:52
+
+[2024-11-15 10:04:46] Console Initialised
+[2024-11-15 10:04:46] Using window settings from Assets/config.json
+[2024-11-15 10:04:47] Loaded Lua Script: BGMScript
+[2024-11-15 10:04:47] Loaded Lua Script: EnemyScript
+[2024-11-15 10:04:47] Loaded Lua Script: LuaTest
+[2024-11-15 10:04:47] Loaded Lua Script: PlayerScript
+[2024-11-15 10:04:47] Loaded Texture File: Background
+[2024-11-15 10:04:47] Loaded Texture File: Player
+[2024-11-15 10:04:47] Loaded Texture File: Slime
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle1
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle2
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle3
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle4
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle5
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle6
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle7
+[2024-11-15 10:04:47] Loaded Texture File: slime_idle8
+[2024-11-15 10:04:47] Loaded Texture File: slime_spritesheet
+[2024-11-15 10:04:47] Loaded Texture File: Wraith
+[2024-11-15 10:04:47] Loaded Shader File: color
+[2024-11-15 10:04:47] Loaded Shader File: text
+[2024-11-15 10:04:47] Loaded Shader File: texture
+[2024-11-15 10:04:47] Loaded Music File: BGM1_WIP
+[2024-11-15 10:04:47] Loaded Sound File: Electricity_Spark
+[2024-11-15 10:04:47] Loaded Sound File: Footsteps
+[2024-11-15 10:04:47] Loaded Sound File: Unlock
+[2024-11-15 10:04:47] Loaded Sound File: Water_Splashes
+[2024-11-15 10:04:47] Loaded Font File: Handwriting1
+[2024-11-15 10:04:47] Loaded Font File: Handwriting2
+[2024-11-15 10:04:47] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-15 10:04:47] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-15 10:04:47] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-15 10:04:47] Allocated Data for LogicComponent: 234.38 KB
+[2024-11-15 10:04:47] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-15 10:04:47] Allocated Data for AnimationComponent: 562.50 KB
+[2024-11-15 10:04:47] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-15 10:04:47] Allocated Data for AudioComponent: 257.81 KB
+[2024-11-15 10:04:47] Allocated Data for ForcesComponent: 117.19 KB
+[2024-11-15 10:04:47] Allocated Data for TextureComponent: 210.94 KB
+[2024-11-15 10:04:47] Allocated Data for ColorComponent: 281.25 KB
+[2024-11-15 10:04:47] Allocated Data for TextComponent: 375.00 KB
+[2024-11-15 10:04:47] System: TransformSystem
+[2024-11-15 10:04:47] System: PhysicsSystem
+[2024-11-15 10:04:47] System: CollisionSystem
+[2024-11-15 10:04:47] System: LogicSystem
+[2024-11-15 10:04:47] System: TimerSystem
+[2024-11-15 10:04:47] System: AnimationSystem
+[2024-11-15 10:04:47] System: CameraSystem
+[2024-11-15 10:04:47] System: AudioSystem
+[2024-11-15 10:04:47] System: ForcesSystem
+[2024-11-15 10:04:47] System: GraphicsSystem
+[2024-11-15 10:04:47] Load Prefab: Animated-Object
+[2024-11-15 10:04:47] Load Prefab: AudioPlayer
+[2024-11-15 10:04:47] Load Prefab: Background
+[2024-11-15 10:04:47] Load Prefab: Collider
+[2024-11-15 10:04:47] Load Prefab: DefaultPrefab
+[2024-11-15 10:04:47] Load Prefab: Player
+[2024-11-15 10:04:47] Load Prefab: SampleText
+[2024-11-15 10:04:47] Load Prefab: Slime
+[2024-11-15 10:04:47] Load Prefab: Wraith
+[2024-11-15 10:04:47] Loaded Level: SampleLevel
+[2024-11-15 10:04:47] Total Object Count: 9
+[2024-11-15 10:04:47] ------ Game is Initialising ------
+[2024-11-15 10:04:47] Lua Test Start: 14
+[2024-11-15 10:04:47] ------ Game is Playing ------
+
+Error Message: ResumeAllAudio was called unnecessarily. Nothing was paused beforehand
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Audio\audio_system.cpp
+Function: Engine::AudioSystem::ResumeAllAudio
+Line: 134
+====================================
