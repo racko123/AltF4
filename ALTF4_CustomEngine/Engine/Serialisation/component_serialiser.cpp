@@ -94,7 +94,7 @@ namespace Engine
 	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) {
 
 		jsonFile["CollisionType"] = component.GetCollisionType();
-
+		jsonFile["Scale"] = { component.GetScale().x, component.GetScale().y};
 		// Still not sure what to put for collision if any
 	}
 
@@ -102,7 +102,10 @@ namespace Engine
 	void ComponentSerialiser::Deserialise(CollisionComponent& component, nlohmann::ordered_json const& jsonFile) {
 
 		component.SetCollisionType(GetData<CollisionType>(jsonFile, "CollisionType", component.GetCollisionType()));
-
+		Vector2D scale{};
+		scale.x = GetArrayData<float>(jsonFile, "Scale", 0, component.GetScale().x);
+		scale.y = GetArrayData<float>(jsonFile, "Scale", 1, component.GetScale().y);
+		component.SetScale(scale);
 		// Still not sure what to put for collision if any
 	}
 

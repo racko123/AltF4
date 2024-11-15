@@ -1,16 +1,17 @@
 {
+    "MainCamera": 12,
     "Layers": {
         "Background": {
             "ID": [
-                8,
-                9,
-                10
+                10,
+                11,
+                12
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 8,
+            "ID": 10,
             "Name": "DefaultPrefab_Instance",
             "Prefab": "DefaultPrefab",
             "TransformComponent": {
@@ -33,12 +34,12 @@
             }
         },
         {
-            "ID": 9,
+            "ID": 11,
             "Name": "DefaultPrefab_Instance",
             "Prefab": "DefaultPrefab"
         },
         {
-            "ID": 10,
+            "ID": 12,
             "Name": "DefaultPrefab_Instance",
             "Prefab": "DefaultPrefab",
             "TransformComponent": {
@@ -58,6 +59,12 @@
                     90.0
                 ],
                 "Tag": 0
+            },
+            "AudioComponent": {
+                "AudioFile": "BGM1_WIP",
+                "Volume": 0.4099999964237213,
+                "IsLooping": true,
+                "IsPlaying": true
             }
         }
     ]

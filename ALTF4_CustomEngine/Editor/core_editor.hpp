@@ -102,6 +102,13 @@ namespace Editor
 			// Selected identifier
 			size_t selectedIdentifier_;
 
+			// Current Grid Snap
+			// default should be zero
+			int currentGridSnapValue = 0;
+
+			// Accumulated change for snapping
+			Vector2D currentGridChange{};
+
 			// Current Gizmo for Scene View
 			GizmoType currentGizmoSelected = GizmoType::Translation;
 

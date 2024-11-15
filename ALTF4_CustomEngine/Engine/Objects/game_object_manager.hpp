@@ -53,6 +53,7 @@ namespace Engine
 		bool isPrefabInstance{ false };
 		std::string prefabName{};
 
+		// Locks (Can be converted to flag)
 		bool lockTransform{ false };
 		bool lockPhysics{ false };
 		bool lockTexture{ false };

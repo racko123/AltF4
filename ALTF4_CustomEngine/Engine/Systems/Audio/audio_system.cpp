@@ -85,7 +85,16 @@ namespace Engine
 		if (component.isPlaying == false ||
 			(component.channel_ != nullptr && component.audioFile == component.audioFileCache)) return;
 
-		component.audioFileCache = component.audioFile;
+		if (component.audioFile != component.audioFileCache)
+		{
+			// cache prev flag
+			bool isPrevPlaying = component.isPlaying;
+			// stop the current audio channel since we are loading a different one
+			component.SetStop();
+			// update cahces and set to prev flags
+			component.audioFileCache = component.audioFile;
+			component.isPlaying = isPrevPlaying;
+		}
 
 		AssetManager& assetManager = services_.GetAssetManager();
 		AudioManager& audioManager = services_.GetAudioManager();
