@@ -68,7 +68,8 @@ namespace Engine
 			void LoadFontFiles();
 
 			// Get assets
-			std::unordered_map<std::string, GLuint> const& GetAllTextures() const;
+			std::unordered_map<std::string, Texture2D> const& GetAllTextures() const;
+			Vector2D GetTextureSize(std::string const& fileName) const;
 			GLuint GetTexture(std::string const& fileName) const;
 			bool HasTexture(std::string const& fileName) const;
 	
@@ -131,7 +132,7 @@ namespace Engine
 
 		private:
 			// Storage for assets
-			std::unordered_map<std::string, GLuint> textures_;
+			std::unordered_map<std::string, Texture2D> textures_;
 			std::unordered_map<std::string, FMODSoundPtr> music_;
 			std::unordered_map<std::string, FMODSoundPtr> sounds_;
 			std::unordered_map<std::string, Shader> shaders_;

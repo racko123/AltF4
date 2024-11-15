@@ -97,8 +97,8 @@ size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
         textures_.erase(fileName);
     }
 
-    GLuint index = TextureLoader::LoadTextureFile(path.string());
-    textures_.emplace(fileName, index);
+    Texture2D texture = TextureLoader::LoadTextureFile(path.string());
+    textures_.emplace(fileName, texture);
     Window::Console::Log("Loaded Texture File: " + fileName);
 
     return textures_.size() - 1;
@@ -110,8 +110,8 @@ void Engine::AssetManager::LoadTextureFiles()
 
     for (FileDirectory const& directory : FindFiles(textureFileDirectory, textureFileExtension))
     {
-        GLuint index = TextureLoader::LoadTextureFile(directory.first);
-        textures_.emplace(directory.second, index);
+        Texture2D texture = TextureLoader::LoadTextureFile(directory.first);
+        textures_.emplace(directory.second, texture);
         Window::Console::Log("Loaded Texture File: " + directory.second);
     }
 }
@@ -240,9 +240,19 @@ void Engine::AssetManager::LoadFontFiles()
     }
 }
 
-std::unordered_map<std::string, GLuint> const& Engine::AssetManager::GetAllTextures() const
+std::unordered_map<std::string, Engine::Texture2D> const& Engine::AssetManager::GetAllTextures() const
 {
     return textures_;
+}
+
+Vector2D Engine::AssetManager::GetTextureSize(std::string const& fileName) const
+{
+    auto it = textures_.find(fileName);
+    if (it == textures_.end())
+    {
+        THROW_ERROR("Texture not found: " + fileName);
+    }
+    return it->second.size;
 }
 
 GLuint Engine::AssetManager::GetTexture(std::string const& fileName) const
@@ -252,7 +262,7 @@ GLuint Engine::AssetManager::GetTexture(std::string const& fileName) const
     {
         THROW_ERROR("Texture not found: " + fileName);
     }
-    return it->second;
+    return it->second.index;
 }
 
 bool Engine::AssetManager::HasTexture(std::string const& fileName) const

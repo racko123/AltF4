@@ -85,9 +85,9 @@ void Engine::GameEngine::Initialise()
 	assetManager_.LoadFontFiles();
 	
 	// Setup graphics
-	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
+	for (auto const& [textureName, textureData] : assetManager_.GetAllTextures())
 	{
-		graphicsManager_.InitialiseTextureModel(textureName, textureId);
+		graphicsManager_.InitialiseTextureModel(textureName, textureData.index);
 	}
 	graphicsManager_.InitialiseColorModel();
 
