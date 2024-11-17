@@ -56,8 +56,9 @@ Engine::Texture2D Engine::TextureLoader::LoadTextureFile(std::string const& file
     // Free the data 
     stbi_image_free(data);
 
+    // Store the data in a texture container
     Texture2D textureContainer;
-    textureContainer.size.Set(width, height);
+    textureContainer.size.Set(static_cast<float>(width), static_cast<float>(height));
     textureContainer.index = texture;
     return textureContainer;
 }
