@@ -67,6 +67,9 @@ namespace Engine
 			// Refresh all recorded Prefabs
 			void ReloadAllPrefabs();
 
+			// Deserialises the game object from json file
+			GameObject JsonToGameObject(nlohmann::ordered_json const& jsonFile);
+
 			// Serialises the game object given and its active components to json file format
 			void GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile);
 

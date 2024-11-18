@@ -380,7 +380,7 @@
     <ClInclude Include="Engine\Animation\animation_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Font\placeholder_font_rendering.hpp">
+    <ClInclude Include="Editor\change_history.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

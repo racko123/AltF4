@@ -176,6 +176,11 @@ void Editor::GameEditor::DrawEditorGUI()
 
 	errorPopUp_.DrawErrorPopUp();
 	fileFinder_.DrawFileFinder();
+
+	if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Z))
+	{
+		changeHistory_.UndoChange();
+	}
 }
 
 void Editor::GameEditor::InitialiseFileDropCallback()
@@ -518,6 +523,7 @@ void Editor::GameEditor::DrawAssetView()
 						tfComp.scale = gameEngine_.GetAssetManager().GetTextureSize(fileName);
 						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
 						textComp.modelRef_ = fileName;
+						changeHistory_.RecordState(gameObject, Editor::ChangeType::CreateGameObject);
 					}
 				}
 				else
@@ -656,6 +662,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 			{
 				Engine::GameObject gameObject = gameEngine_.GetGameObjectManager().CreateGameObject();
 				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
+				changeHistory_.RecordState(gameObject, Editor::ChangeType::CreateGameObject);
 			}
 
 			if (ImGui::BeginMenu("Create Prefab Instance"))
@@ -665,6 +672,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 					if (ImGui::MenuItem(prefab.first.c_str()))
 					{
 						Engine::GameObject gameObject = gameEngine_.GetGameObjectManager().CreatePrefabInstance(prefab.first);
+						changeHistory_.RecordState(gameObject, Editor::ChangeType::CreateGameObject);
 						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
 					}
 				}
@@ -727,12 +735,14 @@ void Editor::GameEditor::DrawSceneHierachy()
 		{
 			size_t gameObject = gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
 			gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
+			changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::CreateGameObject);
 			ImGui::CloseCurrentPopup();
 		}
 
 		if (ImGui::MenuItem("Delete"))
 		{
-			gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);
+			changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::DestroyGameObject);
+			gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);	
 			ImGui::CloseCurrentPopup();
 		}
 
@@ -1235,7 +1245,8 @@ void Editor::GameEditor::DrawInspector()
 
 			if (ImGui::Button("Delete"))
 			{
-				gameObjectManager.DestroyGameObject(selectedIdentifier_);
+				changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::DestroyGameObject);
+				gameObjectManager.DestroyGameObject(selectedIdentifier_);				
 			}
 		}
 	}
@@ -2322,6 +2333,13 @@ void Editor::GameEditor::DrawInspector()
 
 			ImGui::EndPopup();
 		}
+
+		if (ImGui::IsMouseClicked(ImGuiMouseButton_Left) ||
+			ImGui::IsMouseReleased(ImGuiMouseButton_Left) ||
+			ImGui::IsKeyPressed(ImGuiKey_Enter))
+		{
+			changeHistory_.RecordState(selectedIdentifier_);
+		}
 	}
 
 	// End of GUI
@@ -2417,20 +2435,24 @@ void Editor::GameEditor::DrawSceneView()
 	// Check if object selected is active and valid
 	for (size_t gameObject : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 	{
-		if (gameObject == selectedIdentifier_ &&
-			gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(gameObject))
+		if (gameObject == selectedIdentifier_)
 		{
-			validObjectFlag = true;
-			break;
-		}
-	}
+			if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Delete))
+			{
+				changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::DestroyGameObject);
 
-	if (validObjectFlag == true && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Delete))
-	{
-		// special key to delete the game object
-		gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);
-		selectedIdentifier_ = SIZE_MAX;
-		validObjectFlag = false;
+				// special key to delete the game object
+				gameEngine_.GetGameObjectManager().DestroyGameObject(selectedIdentifier_);		
+				selectedIdentifier_ = SIZE_MAX;
+				break;
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(gameObject))
+			{
+				validObjectFlag = true;
+				break;
+			}
+		}
 	}
 
 	if (validObjectFlag == true)

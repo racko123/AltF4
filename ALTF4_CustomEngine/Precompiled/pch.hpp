@@ -112,6 +112,9 @@
 // Provides map and multimap for look ups, insertions and deletions for key value pairs.
 #include <map>
 
+// Provides the stack class for last in first out container
+#include <stack>
+
 //===================//
 //	ALGORITHMS
 //===================//

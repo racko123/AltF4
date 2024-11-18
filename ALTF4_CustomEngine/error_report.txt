@@ -3137,3 +3137,143 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: Engine::AssetManager::GetTextureSize
 Line: 253
 ====================================
+====================================
+Error Report: 2024-11-18 23:05:00
+
+[2024-11-18 23:04:56] Console Initialised
+[2024-11-18 23:04:56] Using window settings from Assets/config.json
+[2024-11-18 23:04:57] Loaded Lua Script: BGMScript
+[2024-11-18 23:04:57] Loaded Lua Script: EnemyScript
+[2024-11-18 23:04:57] Loaded Lua Script: LuaTest
+[2024-11-18 23:04:57] Loaded Lua Script: PlayerScript
+[2024-11-18 23:04:57] Loaded Texture File: Background
+[2024-11-18 23:04:57] Loaded Texture File: Player
+[2024-11-18 23:04:57] Loaded Texture File: Slime
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle1
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle2
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle3
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle4
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle5
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle6
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle7
+[2024-11-18 23:04:57] Loaded Texture File: slime_idle8
+[2024-11-18 23:04:57] Loaded Texture File: slime_spritesheet
+[2024-11-18 23:04:57] Loaded Texture File: Wraith
+[2024-11-18 23:04:57] Loaded Shader File: color
+[2024-11-18 23:04:57] Loaded Shader File: text
+[2024-11-18 23:04:57] Loaded Shader File: texture
+[2024-11-18 23:04:57] Loaded Music File: BGM1_WIP
+[2024-11-18 23:04:57] Loaded Sound File: Electricity_Spark
+[2024-11-18 23:04:57] Loaded Sound File: Footsteps
+[2024-11-18 23:04:57] Loaded Sound File: Unlock
+[2024-11-18 23:04:57] Loaded Sound File: Water_Splashes
+[2024-11-18 23:04:57] Loaded Font File: Handwriting1
+[2024-11-18 23:04:57] Loaded Font File: Handwriting2
+[2024-11-18 23:04:57] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-18 23:04:57] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-18 23:04:57] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-18 23:04:57] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-18 23:04:57] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-18 23:04:57] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-18 23:04:57] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-18 23:04:57] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-18 23:04:57] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-18 23:04:57] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-18 23:04:57] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-18 23:04:57] Allocated Data for TextComponent: 445.31 KB
+[2024-11-18 23:04:57] System: TransformSystem
+[2024-11-18 23:04:57] System: PhysicsSystem
+[2024-11-18 23:04:57] System: CollisionSystem
+[2024-11-18 23:04:57] System: LogicSystem
+[2024-11-18 23:04:57] System: TimerSystem
+[2024-11-18 23:04:57] System: AnimationSystem
+[2024-11-18 23:04:57] System: CameraSystem
+[2024-11-18 23:04:57] System: AudioSystem
+[2024-11-18 23:04:57] System: ForcesSystem
+[2024-11-18 23:04:57] System: GraphicsSystem
+[2024-11-18 23:04:57] Load Prefab: Animated-Object
+[2024-11-18 23:04:57] Load Prefab: AudioPlayer
+[2024-11-18 23:04:57] Load Prefab: Background
+[2024-11-18 23:04:57] Load Prefab: Collider
+[2024-11-18 23:04:57] Load Prefab: DefaultPrefab
+[2024-11-18 23:04:57] Load Prefab: NewGameObject_18
+[2024-11-18 23:04:57] Load Prefab: Player
+[2024-11-18 23:04:57] Load Prefab: SampleText
+[2024-11-18 23:04:57] Load Prefab: Slime
+[2024-11-18 23:04:57] Load Prefab: Wraith
+[2024-11-18 23:04:57] Loaded Level: SampleLevel
+[2024-11-18 23:04:57] Total Object Count: 9
+[2024-11-18 23:04:57] ------ Game has Stopped ------
+
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with string
+====================================
+====================================
+Error Report: 2024-11-18 23:08:11
+
+[2024-11-18 23:08:07] Console Initialised
+[2024-11-18 23:08:08] Using window settings from Assets/config.json
+[2024-11-18 23:08:08] Loaded Lua Script: BGMScript
+[2024-11-18 23:08:08] Loaded Lua Script: EnemyScript
+[2024-11-18 23:08:08] Loaded Lua Script: LuaTest
+[2024-11-18 23:08:08] Loaded Lua Script: PlayerScript
+[2024-11-18 23:08:08] Loaded Texture File: Background
+[2024-11-18 23:08:08] Loaded Texture File: Player
+[2024-11-18 23:08:08] Loaded Texture File: Slime
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle1
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle2
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle3
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle4
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle5
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle6
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle7
+[2024-11-18 23:08:08] Loaded Texture File: slime_idle8
+[2024-11-18 23:08:08] Loaded Texture File: slime_spritesheet
+[2024-11-18 23:08:08] Loaded Texture File: Wraith
+[2024-11-18 23:08:08] Loaded Shader File: color
+[2024-11-18 23:08:08] Loaded Shader File: text
+[2024-11-18 23:08:08] Loaded Shader File: texture
+[2024-11-18 23:08:08] Loaded Music File: BGM1_WIP
+[2024-11-18 23:08:08] Loaded Sound File: Electricity_Spark
+[2024-11-18 23:08:08] Loaded Sound File: Footsteps
+[2024-11-18 23:08:08] Loaded Sound File: Unlock
+[2024-11-18 23:08:08] Loaded Sound File: Water_Splashes
+[2024-11-18 23:08:08] Loaded Font File: Handwriting1
+[2024-11-18 23:08:08] Loaded Font File: Handwriting2
+[2024-11-18 23:08:08] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-18 23:08:08] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-18 23:08:08] Allocated Data for CollisionComponent: 210.94 KB
+[2024-11-18 23:08:08] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-18 23:08:08] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-18 23:08:08] Allocated Data for AnimationComponent: 632.81 KB
+[2024-11-18 23:08:08] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-18 23:08:08] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-18 23:08:08] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-18 23:08:08] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-18 23:08:08] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-18 23:08:08] Allocated Data for TextComponent: 445.31 KB
+[2024-11-18 23:08:08] System: TransformSystem
+[2024-11-18 23:08:09] System: PhysicsSystem
+[2024-11-18 23:08:09] System: CollisionSystem
+[2024-11-18 23:08:09] System: LogicSystem
+[2024-11-18 23:08:09] System: TimerSystem
+[2024-11-18 23:08:09] System: AnimationSystem
+[2024-11-18 23:08:09] System: CameraSystem
+[2024-11-18 23:08:09] System: AudioSystem
+[2024-11-18 23:08:09] System: ForcesSystem
+[2024-11-18 23:08:09] System: GraphicsSystem
+[2024-11-18 23:08:09] Load Prefab: Animated-Object
+[2024-11-18 23:08:09] Load Prefab: AudioPlayer
+[2024-11-18 23:08:09] Load Prefab: Background
+[2024-11-18 23:08:09] Load Prefab: Collider
+[2024-11-18 23:08:09] Load Prefab: DefaultPrefab
+[2024-11-18 23:08:09] Load Prefab: NewGameObject_18
+[2024-11-18 23:08:09] Load Prefab: Player
+[2024-11-18 23:08:09] Load Prefab: SampleText
+[2024-11-18 23:08:09] Load Prefab: Slime
+[2024-11-18 23:08:09] Load Prefab: Wraith
+[2024-11-18 23:08:09] Loaded Level: SampleLevel
+[2024-11-18 23:08:09] Total Object Count: 9
+[2024-11-18 23:08:09] ------ Game has Stopped ------
+
+Error Message: [json.exception.type_error.305] cannot use operator[] with a string argument with string
+====================================

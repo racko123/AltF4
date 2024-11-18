@@ -174,6 +174,7 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Editor\editor_error_popup.hpp" />
     <ClInclude Include="Editor\editor_file_finder.hpp" />
     <ClInclude Include="Editor\game_view_buffer.hpp" />
+    <ClInclude Include="Editor\change_history.hpp" />
     <ClInclude Include="Engine\Animation\animation_manager.hpp" />
     <ClInclude Include="Engine\Assets\asset_manager.hpp" />
     <ClInclude Include="Engine\Assets\shader_loader.hpp" />

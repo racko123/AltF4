@@ -29,6 +29,9 @@
 // Provides the helper class to show errors
 #include "editor_error_popup.hpp"
 
+// Provides the helper class to accumulate changes
+#include "change_history.hpp"
+
 //===================//
 //	DECLARATIONS
 //===================//
@@ -48,7 +51,7 @@ namespace Editor
 			// Parameterised constructor to handle dependencies
 			GameEditor(GameViewBuffer& gameViewBuffer, Engine::GameEngine& gameEngine, Window::ImGuiHelper& imguiHelper)
 				: fileFinder_(), selectedIdentifier_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
-				gameEngine_(gameEngine), imguiHelper_(imguiHelper) {}
+				gameEngine_(gameEngine), imguiHelper_(imguiHelper), changeHistory_(gameEngine) {}
 
 			// Draw the GUI
 			void DrawEditorGUI();
@@ -93,6 +96,9 @@ namespace Editor
 			static int FileNameFilter(ImGuiInputTextCallbackData* data);
 
 		private:
+			// Helper class to store change history
+			ChangeHistory changeHistory_;
+
 			// Helper class to find files
 			EditorFileFinder fileFinder_;
 
