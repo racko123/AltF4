@@ -42,8 +42,9 @@ void Editor::ChangeHistory::RecordState(size_t index, ChangeType type)
 	if (type == ChangeType::CreateGameObject ||
 		type == ChangeType::DestroyGameObject)
 	{
+		std::cout << "current state updated" << std::endl;
 		backlog.push(newState);
-		// frontlog = std::stack<State>();
+		frontlog = std::stack<State>();
 		return;
 	}
 
@@ -66,8 +67,9 @@ void Editor::ChangeHistory::RecordState(size_t index, ChangeType type)
 	}
 
 	backlog.push(currentState);
-	// frontlog = std::stack<State>();
+	frontlog = std::stack<State>();
 	currentState = newState;
+	std::cout << "current state updated" << std::endl;
 }
 
 bool Editor::ChangeHistory::UndoChange()
@@ -78,59 +80,162 @@ bool Editor::ChangeHistory::UndoChange()
 		return false;
 	}
 
-	// frontlog.push(currentState);
-	currentState = backlog.top();
-	ApplyState(currentState);
-	backlog.pop();
-	return true;
-}
-
-//bool Editor::ChangeHistory::RedoChange()
-//{
-//	if (frontlog.empty() == true)
-//	{
-//		Window::Console::Log("Cannot redo anymore");
-//		return false;
-//	}
-//
-//	backlog.push(currentState);
-//	currentState = frontlog.top();
-//	ApplyState(currentState);
-//	frontlog.pop();
-//	return true;
-//}
-
-void Editor::ChangeHistory::ApplyState(State const& state)
-{
-	if (state.index == SIZE_MAX) return;
-
-	switch (state.type)
+	State nextState = backlog.top();
+	switch (nextState.type)
 	{
 		case ChangeType::UpdateComponent:
 		{
-			gameEngine_.GetGameObjectManager().DestroyGameObject(state.index);
-
-			if (state.jsonFile.empty() == true) break;
-
-			size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(state.jsonFile);
-			for (std::string const& layerName : state.layers)
+			if (nextState.index != SIZE_MAX)
 			{
-				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
 			}
+
+			if (nextState.jsonFile.empty() == false)
+			{
+				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
+				for (std::string const& layerName : nextState.layers)
+				{
+					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				}
+				nextState.index = gameObject;
+			}
+
+			frontlog.push(currentState);
 			break;
 		}
 		case ChangeType::CreateGameObject:
-			gameEngine_.GetGameObjectManager().DestroyGameObject(state.index);
+			if (nextState.index != SIZE_MAX)
+			{
+				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
+			}
+
+			frontlog.push(nextState);
 			break;
 
 		case ChangeType::DestroyGameObject:
 		{
-			if (state.jsonFile.empty() == true) break;
-
-			size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(state.jsonFile);
-			for (std::string const& layerName : state.layers)
+			if (nextState.jsonFile.empty() == false)
 			{
-				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
+				for (std::string const& layerName : nextState.layers)
+				{
+					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				}
+				nextState.index = gameObject;
+			}
+
+			frontlog.push(nextState);
+			break;
+		}
+	}
+
+	currentState = nextState;
+	backlog.pop();
+	return true;
+}
+
+bool Editor::ChangeHistory::RedoChange()
+{
+	if (frontlog.empty() == true)
+	{
+		Window::Console::Log("Cannot redo anymore");
+		return false;
+	}
+
+	State nextState = frontlog.top();
+	switch (nextState.type)
+	{
+		case ChangeType::UpdateComponent:
+		{
+			if (nextState.index != SIZE_MAX)
+			{
+				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
+			}
+
+			if (nextState.jsonFile.empty() == false)
+			{
+				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
+				for (std::string const& layerName : nextState.layers)
+				{
+					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				}
+				nextState.index = gameObject;
+			}
+
+			backlog.push(currentState);
+			break;
+		}
+
+		case ChangeType::CreateGameObject:
+			if (nextState.jsonFile.empty() == false)
+			{
+				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
+				for (std::string const& layerName : nextState.layers)
+				{
+					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				}
+				nextState.index = gameObject;
+			}
+
+			backlog.push(nextState);
+			break;
+
+		case ChangeType::DestroyGameObject:
+		{
+			if (nextState.index != SIZE_MAX)
+			{
+				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
+			}	
+
+			backlog.push(nextState);
+			break;
+		}
+	}
+
+	currentState = nextState;
+	frontlog.pop();
+	return true;
+}
+
+void Editor::ChangeHistory::ApplyState(State& state)
+{
+	switch (state.type)
+	{
+		case ChangeType::UpdateComponent:
+		{
+			if (state.index != SIZE_MAX)
+			{
+				gameEngine_.GetGameObjectManager().DestroyGameObject(state.index);
+			}
+
+			if (state.jsonFile.empty() == false)
+			{
+				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(state.jsonFile);
+				for (std::string const& layerName : state.layers)
+				{
+					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				}
+				state.index = gameObject;
+			}
+			break;
+		}
+		case ChangeType::CreateGameObject:
+			if (state.index != SIZE_MAX)
+			{
+				gameEngine_.GetGameObjectManager().DestroyGameObject(state.index);
+			}
+			break;
+
+		case ChangeType::DestroyGameObject:
+		{
+			if (state.jsonFile.empty() == false)
+			{
+				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(state.jsonFile);
+				for (std::string const& layerName : state.layers)
+				{
+					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+				}
+				state.index = gameObject;
 			}
 			break;
 		}

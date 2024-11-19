@@ -184,10 +184,10 @@ void Editor::GameEditor::DrawEditorGUI()
 	}
 
 	// Redo button
-	// if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Y))
-	// {
-	// 	changeHistory_.RedoChange();
-	// }
+	if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Y))
+	{
+		changeHistory_.RedoChange();
+	}
 }
 
 void Editor::GameEditor::InitialiseFileDropCallback()

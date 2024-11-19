@@ -58,10 +58,10 @@ namespace Editor
 			bool UndoChange();
 
 			// setting it back to the original state before undo for the game object
-			//bool RedoChange();
+			bool RedoChange();
 
 			// applies the state recorded directly to the game object
-			void ApplyState(State const& state);
+			void ApplyState(State& state);
 
 		private:
 			// Game Engine reference
@@ -77,7 +77,7 @@ namespace Editor
 			std::stack<State> backlog;
 
 			// the log of undos meant for reverting back to the original state before the undo
-			// std::stack<State> frontlog;
+			std::stack<State> frontlog;
 	};
 }
 
