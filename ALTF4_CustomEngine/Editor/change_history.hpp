@@ -28,141 +28,56 @@
 
 namespace Editor
 {
-	enum class ChangeType
+	// type of change
+	enum class ChangeType : char
 	{
-		Transformation,
 		CreateGameObject,
-		DestroyGameObject
+		DestroyGameObject,
+		UpdateComponent
 	};
 
+	// save and load states for each change
 	struct State
 	{
 		size_t index;
-		
 		ChangeType type;
-		Vector2D position;
-		float rotation;
-		Vector2D scale;
-
+		std::vector<std::string> layers;
 		nlohmann::ordered_json jsonFile;
-
-		bool operator==(State const& rhs)
-		{
-			return (position.x == rhs.position.x &&
-				position.y == rhs.position.y &&
-				rotation == rhs.rotation &&
-				scale.x == rhs.scale.x &&
-				scale.y == rhs.scale.y);
-		}
 	};
 
 	class ChangeHistory
 	{
 		public:
-			ChangeHistory(Engine::GameEngine& engine) : gameEngine_(engine) 
-			{
-				
-			}
+			// parameterised constructor to initialise references to the game engine for changes
+			ChangeHistory(Engine::GameEngine& engine);
 
-			void RecordState(size_t index, ChangeType type = ChangeType::Transformation)
-			{
-				if (type == ChangeType::CreateGameObject ||
-					type == ChangeType::DestroyGameObject)
-				{
-					State newState{ index, type, Vector2D(), 0, Vector2D(), nlohmann::ordered_json()};
-					gameEngine_.GetSerialiseManager().GameObjectToJson(index, newState.jsonFile);
-					backlog.push(newState);
-					isCurrentStateSet = false;
-					return;
-				}
+			// records the current state of the game object
+			void RecordState(size_t index, ChangeType type = ChangeType::UpdateComponent);
 
-				if (gameEngine_.GetGameObjectManager().IsGameObjectActive(index) == false ||
-					gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(index) == false)
-				{
-					return;
-				}
+			// undo a change, reverting to a previous state for the game object
+			bool UndoChange();
 
-				Engine::TransformComponent& tf = gameEngine_.GetGameObjectManager().GetComponent<Engine::TransformComponent>(index);
+			// setting it back to the original state before undo for the game object
+			//bool RedoChange();
 
-				State newState{ index, type, tf.position, tf.rotation, tf.scale, nlohmann::ordered_json() };
-
-				if (isCurrentStateSet == false)
-				{
-					currentState = newState;
-					isCurrentStateSet = true;
-					return;
-				}
-
-				if (newState == currentState)
-				{
-					return;
-				}
-
-				if (newState.index != currentState.index)
-				{
-					currentState = newState;
-					return;
-				}
-
-				backlog.push(currentState);
-				currentState = newState;
-			}
-
-			bool UndoChange()
-			{
-				if (backlog.empty() == true)
-				{
-					Window::Console::Log("Cannot undo anymore");
-					return false;
-				}
-
-				currentState = backlog.top();
-				ApplyState(currentState);
-				backlog.pop();
-				return true;
-			}
-
-			void ApplyState(State const& state)
-			{
-				switch (state.type)
-				{
-					case ChangeType::Transformation:
-					{
-						if (gameEngine_.GetGameObjectManager().IsGameObjectActive(state.index) == false ||
-							gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(state.index) == false)
-						{
-							Window::Console::Log("Failed to apply state");
-							return;
-						}
-
-						Engine::TransformComponent& tf = gameEngine_.GetGameObjectManager().
-							GetComponent<Engine::TransformComponent>(state.index);
-						tf.position = state.position;
-						tf.rotation = state.rotation;
-						tf.scale = state.scale;
-						break;
-					}
-
-					case ChangeType::CreateGameObject:
-						gameEngine_.GetGameObjectManager().DestroyGameObject(state.index);
-						break;
-
-					case ChangeType::DestroyGameObject:
-						size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(state.jsonFile);
-						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
-						break;
-				}
-				
-			}
+			// applies the state recorded directly to the game object
+			void ApplyState(State const& state);
 
 		private:
 			// Game Engine reference
 			Engine::GameEngine& gameEngine_;
 			
-			// Stack
+			// safety flag to ensure an empty state is not recorded on initialise
 			bool isCurrentStateSet = false;
+
+			// represents the current state / state that is being tracked
 			State currentState;
+
+			// the back log of state changes
 			std::stack<State> backlog;
+
+			// the log of undos meant for reverting back to the original state before the undo
+			// std::stack<State> frontlog;
 	};
 }
 

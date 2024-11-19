@@ -403,6 +403,21 @@ void Engine::GameObjectManager::RemoveLayerGameObjects(std::string const& layerN
 	}
 }
 
+std::vector<std::string> Engine::GameObjectManager::GetLayersFromGameObject(GameObject gameObject)
+{
+	std::vector<std::string> layers;
+
+	for (auto it = gameObjectLayers_.begin(); it != gameObjectLayers_.end(); ++it)
+	{
+		if (it->second.HasGameObject(gameObject))
+		{
+			layers.push_back(it->first);
+		}
+	}
+
+	return layers;
+}
+
 std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllGameObjectsFromLayer(std::string layerName)
 {
 	auto it = gameObjectLayers_.find(layerName);
@@ -472,4 +487,10 @@ std::vector<Engine::GameObject> const& Engine::Layer::GetAllGameObjects() const
 void Engine::Layer::Clear()
 {
 	gameObjects_.clear();
+}
+
+bool Engine::Layer::HasGameObject(GameObject obj) const
+{
+	auto it = std::find(gameObjects_.begin(), gameObjects_.end(), obj);
+	return (it != gameObjects_.end());
 }

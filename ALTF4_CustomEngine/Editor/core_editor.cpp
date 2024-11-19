@@ -177,10 +177,17 @@ void Editor::GameEditor::DrawEditorGUI()
 	errorPopUp_.DrawErrorPopUp();
 	fileFinder_.DrawFileFinder();
 
+	// Undo button
 	if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Z))
 	{
 		changeHistory_.UndoChange();
 	}
+
+	// Redo button
+	// if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Y))
+	// {
+	// 	changeHistory_.RedoChange();
+	// }
 }
 
 void Editor::GameEditor::InitialiseFileDropCallback()

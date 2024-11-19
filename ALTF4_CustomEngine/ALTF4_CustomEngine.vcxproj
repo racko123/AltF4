@@ -114,6 +114,7 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Editor\change_history.cpp" />
     <ClCompile Include="Editor\core_editor.cpp" />
     <ClCompile Include="Editor\editor_error_popup.cpp" />
     <ClCompile Include="Editor\editor_file_finder.cpp" />

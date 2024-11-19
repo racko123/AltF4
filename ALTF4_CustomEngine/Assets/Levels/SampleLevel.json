@@ -1,40 +1,39 @@
 {
-    "MainCamera": 11,
+    "MainCamera": 12,
     "Layers": {
         "Background": {
             "ID": [
-                9
-            ]
-        },
-        "DefaultLayer": {
-            "ID": [
-                16,
-                17
+                10
             ]
         },
         "Middleground": {
             "ID": [
-                12,
-                14
+                13
             ]
         },
-        "Foreground": {
+        "DefaultLayer": {
             "ID": [
-                11,
-                15
+                15,
+                17,
+                18
             ]
         },
         "MainCollision": {
             "ID": [
-                14,
-                11,
-                12
+                12,
+                13
+            ]
+        },
+        "Foreground": {
+            "ID": [
+                12,
+                16
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 9,
+            "ID": 10,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -64,7 +63,7 @@
             }
         },
         {
-            "ID": 10,
+            "ID": 11,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -87,7 +86,7 @@
             }
         },
         {
-            "ID": 11,
+            "ID": 12,
             "Name": "Player",
             "Prefab": "Player",
             "CollisionComponent": {
@@ -139,40 +138,17 @@
             }
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "Slime",
             "Prefab": "Slime"
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 14,
-            "Name": "Wraith_Instance",
-            "Prefab": "Wraith",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    400.0,
-                    300.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    50.0,
-                    50.0
-                ],
-                "Tag": 0
-            }
-        },
-        {
-            "ID": 15,
+            "ID": 16,
             "Name": "SampleText_Instance",
             "Prefab": "SampleText",
             "TransformComponent": {
@@ -207,7 +183,7 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 15,
             "Name": "Animated-Object_Instance",
             "Prefab": "Animated-Object",
             "AnimationComponent": {
@@ -263,6 +239,29 @@
                     1.0,
                     1.0
                 ]
+            }
+        },
+        {
+            "ID": 18,
+            "Name": "Wraith_Instance",
+            "Prefab": "Wraith",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    400.0,
+                    300.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    50.0,
+                    50.0
+                ],
+                "Tag": 0
             }
         }
     ]

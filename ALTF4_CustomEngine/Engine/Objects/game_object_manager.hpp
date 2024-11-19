@@ -110,6 +110,9 @@ namespace Engine
 			// Clears all game objects from layer
 			void Clear();
 
+			// Check if layer contains game object
+			bool HasGameObject(GameObject obj) const;
+
 			// Priority for the layer, higher value = higher priority
 			// int priority;
 
@@ -250,6 +253,9 @@ namespace Engine
 
 			// Remove all objects from layer
 			void RemoveLayerGameObjects(std::string const& layerName);
+
+			// Get the list of layers the game object reside in
+			std::vector<std::string> GetLayersFromGameObject(GameObject gameObject);
 
 			// Get all game objects from the specified layer
 			std::vector<GameObject> const& GetAllGameObjectsFromLayer(std::string layerName);
