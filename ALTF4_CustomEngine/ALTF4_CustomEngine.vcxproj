@@ -140,6 +140,8 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Serialisation\serialise_manager.cpp" />
     <ClCompile Include="Engine\Audio\audio_loader.cpp" />
     <ClCompile Include="Engine\Audio\audio_manager.cpp" />
+    <ClCompile Include="Engine\Systems\AI\ai_manager.cpp" />
+    <ClCompile Include="Engine\Systems\AI\ai_system.cpp" />
     <ClCompile Include="Engine\Systems\Animation\animation_component.cpp" />
     <ClCompile Include="Engine\Systems\Animation\animation_system.cpp" />
     <ClCompile Include="Engine\Systems\Audio\audio_component.cpp" />
@@ -200,6 +202,9 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Serialisation\serialise_manager.hpp" />
     <ClInclude Include="Engine\Audio\audio_loader.hpp" />
     <ClInclude Include="Engine\Audio\audio_manager.hpp" />
+    <ClInclude Include="Engine\Systems\AI\ai_component.hpp" />
+    <ClInclude Include="Engine\Systems\AI\ai_manager.hpp" />
+    <ClInclude Include="Engine\Systems\AI\ai_system.hpp" />
     <ClInclude Include="Engine\Systems\Animation\animation_component.hpp" />
     <ClInclude Include="Engine\Systems\Animation\animation_system.hpp" />
     <ClInclude Include="Engine\Systems\Audio\audio_component.hpp" />

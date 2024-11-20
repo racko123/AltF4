@@ -177,6 +177,12 @@
     <ClCompile Include="Engine\Animation\animation_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Engine\Systems\AI\ai_system.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engine\Systems\AI\ai_manager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Precompiled\Extensions\error_info.hpp">
@@ -380,7 +386,13 @@
     <ClInclude Include="Engine\Animation\animation_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Font\placeholder_font_rendering.hpp">
+    <ClInclude Include="Engine\Systems\AI\ai_component.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\AI\ai_system.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engine\Systems\AI\ai_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

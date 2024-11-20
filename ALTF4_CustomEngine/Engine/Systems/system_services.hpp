@@ -42,6 +42,7 @@
 #include "../Camera/camera_manager.hpp"
 #include "../Animation/animation_manager.hpp"
 #include "../Font/font_manager.hpp"
+#include "AI/ai_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"
@@ -56,6 +57,7 @@
 #include "Audio/audio_component.hpp"
 #include "Physics/forces_component.hpp"
 #include "Graphics/text_component.hpp"
+#include "AI/ai_component.hpp"
 
 //===================//
 //  DEFINES
@@ -75,6 +77,7 @@
 #define CAMERA_MANAGER              services_.GetCameraManager()
 #define ANIMATION_MANAGER           services_.GetAnimationManager()
 #define FONT_MANAGER                services_.GetFontManager()
+#define AI_MANAGER                  services_.GetAIManager()
 
 #define DELTA_TIME                  services_.GetDeltaTime()
 #define DELTA_TIME_EXPLICIT         static_cast<float>(Window::GLFWApplication::deltaTime)
@@ -103,7 +106,8 @@ namespace Engine
                 AudioManager& audioManager,
                 CameraManager& cameraManager,
                 AnimationManager& animationManager,
-                FontManager& fontManager)
+                FontManager& fontManager,
+                AIManager& aiManager)
 
                 : gameObjectManager_(gameObjectManager),
                 componentManager_(componentManager),
@@ -117,7 +121,8 @@ namespace Engine
                 audioManager_(audioManager),
                 cameraManager_(cameraManager),
                 animationManager_(animationManager),
-                fontManager_(fontManager)
+                fontManager_(fontManager),
+                aiManager_(aiManager)
             {
             
             }
@@ -160,6 +165,9 @@ namespace Engine
 
             // Getter for FontManager
             FontManager& GetFontManager() { return fontManager_; }
+
+            // Getter for AIManager
+            AIManager& GetAIManager() { return aiManager_; }
             
             // Get Delta Time
             float GetDeltaTime() { return static_cast<float>(Window::GLFWApplication::deltaTime); }
@@ -179,6 +187,7 @@ namespace Engine
             CameraManager& cameraManager_;
             AnimationManager& animationManager_;
             FontManager& fontManager_;
+            AIManager& aiManager_;
     };
 }
 #endif// __SYSTEM_SERVICES__

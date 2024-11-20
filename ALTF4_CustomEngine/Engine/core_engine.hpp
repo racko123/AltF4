@@ -6,8 +6,8 @@
 \author		Kok Rui Huang (ruihuang.kok@digipen.edu) %50
 \co-author	Ang Jing Ting (a.jingting@digipen.edu) %50
 
-\brief		This file serves as the precompiled header for the core systems in the game 
-			engine. It contains includes for project-specific headers, commonly used 
+\brief		This file serves as the precompiled header for the core systems in the game
+			engine. It contains includes for project-specific headers, commonly used
 			scoped enums and the Game Engine class that encapsulates the core systems.
 \log		11/09/24 - Created file
 			25/09/24 - Added GameEngine class
@@ -78,6 +78,9 @@
 // Provides the class to the font manager
 #include "Font/font_manager.hpp"
 
+// Provides the class to the AI manager
+#include "Systems/AI/ai_manager.hpp"
+
 //===================//
 //	SYSTEMS
 //===================//
@@ -112,6 +115,9 @@
 // Provides the class to the forces system
 #include "Systems/Physics/forces_system.hpp"
 
+// Provides the class to the AI system
+#include "Systems/AI/ai_system.hpp"
+
 //===================//
 //	ENGINE
 //===================//
@@ -130,104 +136,108 @@ namespace Engine
 
 	class GameEngine
 	{
-		public:
-			// Parameterised constructor for game engine
-			GameEngine(size_t maxObjects = 1024, DebugMode debugMode = DebugMode::Disabled);
+	public:
+		// Parameterised constructor for game engine
+		GameEngine(size_t maxObjects = 1024, DebugMode debugMode = DebugMode::Disabled);
 
-			// Destructor to automatically call Terminate() when Game Engine goes out of scope
-			~GameEngine();
+		// Destructor to automatically call Terminate() when Game Engine goes out of scope
+		~GameEngine();
 
-			// Initialise managers and systems
-			void Initialise();
-			
-			// Update managers and systems
-			void Update();
+		// Initialise managers and systems
+		void Initialise();
 
-			// Draw debug information for systems
-			void DebugDraw();
+		// Update managers and systems
+		void Update();
 
-			// Terminate managers and systems
-			// Handled by destructor and does not need to be manually called
-			void Terminate();
+		// Draw debug information for systems
+		void DebugDraw();
 
-			// Getter for EventManager
-			EventManager& GetEventManager() { return eventManager_; }
+		// Terminate managers and systems
+		// Handled by destructor and does not need to be manually called
+		void Terminate();
 
-			// Getter for ComponentManager
-			ComponentManager& GetComponentManager() { return componentManager_; }
+		// Getter for EventManager
+		EventManager& GetEventManager() { return eventManager_; }
 
-			// Getter for GameObjectManager
-			GameObjectManager& GetGameObjectManager() { return gameObjectManager_; }
+		// Getter for ComponentManager
+		ComponentManager& GetComponentManager() { return componentManager_; }
 
-			// Getter for InputManager
-			InputManager& GetInputManager() { return inputManager_; }
+		// Getter for GameObjectManager
+		GameObjectManager& GetGameObjectManager() { return gameObjectManager_; }
 
-			// Getter for SerialiseManager
-			SerialiseManager& GetSerialiseManager() { return serialiseManager_; }
+		// Getter for InputManager
+		InputManager& GetInputManager() { return inputManager_; }
 
-			// Getter for SceneManager
-			SceneManager& GetSceneManager() { return sceneManager_; }
+		// Getter for SerialiseManager
+		SerialiseManager& GetSerialiseManager() { return serialiseManager_; }
 
-			// Getter for SystemServices
-			SystemServices& GetServices() { return services_; }
+		// Getter for SceneManager
+		SceneManager& GetSceneManager() { return sceneManager_; }
 
-			// Getter for SystemManager
-			SystemManager& GetSystemManager() { return systemManager_; }
+		// Getter for SystemServices
+		SystemServices& GetServices() { return services_; }
 
-			// Getter for ScriptingManager
-			ScriptingManager& GetScriptingManager() { return scriptingManager_; }
+		// Getter for SystemManager
+		SystemManager& GetSystemManager() { return systemManager_; }
 
-			// Setter for Debug Mode to tell the engine to draw debug information if enabled.
-			void SetDebugMode(DebugMode debugMode) { debugMode_ = debugMode; }
+		// Getter for ScriptingManager
+		ScriptingManager& GetScriptingManager() { return scriptingManager_; }
 
-			// Getter for PerformanceManager
-			PerformanceViewer& GetPerformanceViewer() { return performanceManager_; }
+		// Setter for Debug Mode to tell the engine to draw debug information if enabled.
+		void SetDebugMode(DebugMode debugMode) { debugMode_ = debugMode; }
 
-			// Getter for AssetManager
-			AssetManager& GetAssetManager() { return assetManager_; }
+		// Getter for PerformanceManager
+		PerformanceViewer& GetPerformanceViewer() { return performanceManager_; }
 
-			// Getter for GraphicsManager
-			GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
-			
-			// Getter for AudioManager
-			AudioManager& GetAudioManager() { return audioManager_; }
+		// Getter for AssetManager
+		AssetManager& GetAssetManager() { return assetManager_; }
 
-			// Getter for CameraManager
-			CameraManager& GetCameraManager() { return cameraManager_; }
+		// Getter for GraphicsManager
+		GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
 
-			// Getter for CameraManager
-			FontManager& GetFontManager() { return fontManager_; }
+		// Getter for AudioManager
+		AudioManager& GetAudioManager() { return audioManager_; }
 
-		private:
-			// Max objects that can be allocated
-			size_t maxObjects_;
+		// Getter for CameraManager
+		CameraManager& GetCameraManager() { return cameraManager_; }
 
-			// Mode for debugging
-			DebugMode debugMode_;
+		// Getter for CameraManager
+		FontManager& GetFontManager() { return fontManager_; }
 
-			// Engine managers
-			// Requires no dependencies
-			EventManager eventManager_;
-			AssetManager assetManager_;
-			InputManager inputManager_;
-			ScriptingManager scriptingManager_;
-			PerformanceViewer performanceManager_;
-			ComponentManager componentManager_;
-			AudioManager audioManager_;
-			CameraManager cameraManager_;		
-			FontManager fontManager_;
+		// Getter for CameraManager
+		AIManager& GetAIManager() { return aiManager_; }
 
-			// Requires Depedencies
-			GameObjectManager gameObjectManager_;		
-			SerialiseManager serialiseManager_;
-			SceneManager sceneManager_;			
-			GraphicsManager graphicsManager_;
-			AnimationManager animationManager_;
+	private:
+		// Max objects that can be allocated
+		size_t maxObjects_;
 
-			// System Services consolidate ALL managers
-			// Dont define any managers after services
-			SystemServices services_;
-			SystemManager systemManager_;
+		// Mode for debugging
+		DebugMode debugMode_;
+
+		// Engine managers
+		// Requires no dependencies
+		EventManager eventManager_;
+		AssetManager assetManager_;
+		InputManager inputManager_;
+		ScriptingManager scriptingManager_;
+		PerformanceViewer performanceManager_;
+		ComponentManager componentManager_;
+		AudioManager audioManager_;
+		CameraManager cameraManager_;
+		FontManager fontManager_;
+
+		// Requires Depedencies
+		GameObjectManager gameObjectManager_;
+		SerialiseManager serialiseManager_;
+		SceneManager sceneManager_;
+		GraphicsManager graphicsManager_;
+		AnimationManager animationManager_;
+		AIManager aiManager_;
+
+		// System Services consolidate ALL managers
+		// Dont define any managers after services
+		SystemServices services_;
+		SystemManager systemManager_;
 	};
 }
 #endif// __CORE_ENGINE__
