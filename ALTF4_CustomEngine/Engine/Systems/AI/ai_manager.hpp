@@ -36,6 +36,7 @@ namespace Engine
 		float distance, absdistance;  // distance = cost to start, absdist = heuristic to goal
 		Node* parent;
 		Node(Vector2D p);
+		~Node();
 	};
 
 	class CompareF {
