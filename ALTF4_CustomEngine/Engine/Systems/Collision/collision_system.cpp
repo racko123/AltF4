@@ -46,7 +46,7 @@ namespace Engine
         for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
         {
             // Get a list of collision components to process
-            std::vector<size_t> activeComponents = GetActiveCollisionComponents(collisionPool, transformPool);
+            //std::vector<size_t> activeComponents = GetActiveCollisionComponents(collisionPool, transformPool);
 
             // Update each collision components collider
             UpdateColliderPositions(collisionPool, physicsPool, transformPool);
@@ -137,7 +137,7 @@ namespace Engine
         reflectionPairs.clear();
     }
 
-    std::vector<size_t> CollisionSystem::GetActiveCollisionComponents(
+    /*std::vector<size_t> CollisionSystem::GetActiveCollisionComponents(
         ObjectPool<CollisionComponent>& collisionPool,
         ObjectPool<TransformComponent>& transformPool)
     {
@@ -152,7 +152,7 @@ namespace Engine
         }
 
         return activeComponents;
-    }
+    }*/
 
     void CollisionSystem::UpdateColliderPositions(ObjectPool<CollisionComponent>& collisionPool,
         ObjectPool<PhysicsComponent>& physicsPool, ObjectPool<TransformComponent>& transformPool)
@@ -200,6 +200,7 @@ namespace Engine
                 // update position and size of AABB collider A
                 colliderA.position = transformA.position;
                 colliderA.size = transformA.scale;
+
                 colliderA.UpdateAABB();
 
                 for (size_t j = i + 1; j < collisionPool.GetAllActiveObjectIndexes().size(); ++j)
@@ -214,6 +215,7 @@ namespace Engine
                         // update position and size of AABB collider B
                         colliderB.position = transformB.position;
                         colliderB.size = transformB.scale;
+
                         colliderB.UpdateAABB();
 
                         if (IsInRange(colliderA, colliderB, colliderA.collisionBuffer))

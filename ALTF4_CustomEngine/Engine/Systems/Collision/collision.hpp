@@ -20,109 +20,71 @@
 
 // Pre-compiled header for standard libraries
 #include "../../../Precompiled/pch.hpp"
+#include "../../../Precompiled/Math/vector2d.hpp"
 
 //===================//
 //  DECLARATIONS
 //===================//
 
-class AABB {
+class AABB
+{
 
-public:
+	public:
 
-	// Default constructor
-	AABB() : min(0, 0), max(0, 0) {}
+		// Default constructor
+		AABB() : min(0, 0), max(0, 0) {}
 
-	// Constructor with min and max points
-	AABB(const Vector2D& minPoint, const Vector2D& maxPoint) : min(minPoint), max(maxPoint) {}
+		// Constructor with min and max points
+		AABB(const Vector2D& minPoint, const Vector2D& maxPoint) : min(minPoint), max(maxPoint) {}
 
-	// Copy constructor
-	AABB(const AABB& other) : min(other.min), max(other.max) {}
+		// Copy constructor
+		AABB(const AABB& other) : min(other.min), max(other.max) {}
 
-	// Destructor
-	~AABB() = default;
+		// Destructor
+		~AABB() = default;
 
-	// Method to calculate the width of the Axis Align Bounding Box
-	float GetWidth() const { return max.x - min.x; }
+		// Method to calculate the width of the Axis Align Bounding Box
+		float GetWidth() const { return max.x - min.x; }
 
-	// Method to calculate the height of the Axis Align Bounding Box
-	float GetHeight() const { return max.y - min.y; }
+		// Method to calculate the height of the Axis Align Bounding Box
+		float GetHeight() const { return max.y - min.y; }
 
-	Vector2D min;		// minimum point of Axis Align Bounding Box (bottom left)
-	Vector2D max;		// maximum point of Axis Align Bounding Box (top right)
+		Vector2D min;		// minimum point of Axis Align Bounding Box (bottom left)
+		Vector2D max;		// maximum point of Axis Align Bounding Box (top right)
 
 };
 
-/*class ConvexPolygon
+class Line
 {
-public:
 
-	// Get transformed vertices based on position, rotation, and scale
-	void UpdateWorldVertices(const Vector2D& position, float rotation, const Vector2D& scale) {
-		worldVertices.resize(vertices.size());
-		for (size_t i = 0; i < vertices.size(); ++i) {
-			// First scale
-			Vector2D scaled = vertices[i] * (scale.x, scale.y);
+	public:
 
-			// Then rotate - vertices are in local space relative to object center
-			float cos_r = std::cos(rotation);
-			float sin_r = std::sin(rotation);
+		// Default constructor
+		Line() : start(0, 0), end(0, 0) {}
 
-			Vector2D rotated
-			(
-				scaled.x * cos_r - scaled.y * sin_r,
-				scaled.x * sin_r + scaled.y * cos_r
-			);
+		// Constructor with start and end points
+		Line(const Vector2D& startPoint, const Vector2D& endPoint) : start(startPoint), end(endPoint) {}
 
-			// Finally translate to world position
-			worldVertices[i] = rotated + position;
-		}
-	}
+		// Copy constructor
+		Line(const Line& other) : start(other.start), end(other.end) {}
 
-	// Get all edges of polygon
-	std::vector<Vector2D> GetEdges() const
-	{
-		std::vector<Vector2D> edges;
+		// Destructor
+		~Line() = default;
 
-		for (size_t i = 0; i < worldVertices.size(); ++i)
+		// Calculate line length
+		float GetLength() const { return ComputeLength(end - start); }
+
+		// Calculate line direction vector
+		void GetDirection(Vector2D& direction) const
 		{
-			Vector2D edge = worldVertices[(i + 1) % worldVertices.size()] - worldVertices[i];
-			edges.push_back(edge);
+			Vector2D dirVector = end - start;
+			NormalizeVector(dirVector, direction);
 		}
-		return edges;
-	}
 
-	std::vector<Vector2D> vertices;				// Vertices in local space
-	std::vector<Vector2D> worldVertices;		// Vertices in world space
-};*/
-
-/*class Circle {
-
-public:
-
-	// default constructor
-	Circle() : center_(0, 0), radius_(0) {}
-
-	// constructor
-	Circle(const Vector2D& center, float radius) : center_(center), radius_(radius) {}
-
-	// get center position of circle collision
-	const Vector2D& GetCenter() const { return center_; }
-
-	// get radius of circle collision
-	float GetRadius() const { return radius_; }
-
-	// Set center position of circle collision
-	void SetCenter(const Vector2D& center) { center_ = center; }
-
-	// set radius of circle collision
-	void SetRadius(float radius) { radius_ = radius; }
-
-private:
-
-	Vector2D center_;			// position of circle collision
-	float radius_;				// radius of circle collision
-
-};*/
+		// Member variables
+		Vector2D start;             // Start point of the line
+		Vector2D end;               // End point of the line
+};
 
 // Check if there is a collision intersection between rectangle A and rectangle B
 bool CheckAABBCollision(const AABB& aabb1,							// Axis Align Bounding Box 1
@@ -134,21 +96,35 @@ bool CheckAABBCollision(const AABB& aabb1,							// Axis Align Bounding Box 1
 // Check if a point is within Axis Align Bounding Box
 bool IsPointWithinAABB(const Vector2D& point, const Vector2D& bottomLeft_, const Vector2D& topRight_);
 
-// Check if there is a collision intersection between circle A and circle B
-//bool CheckCircleCollision(const Circle& circle1,
-//						  const Vector2D& vel1,
-//						  const Circle& circle2,
-//						  const Vector2D& vel2,
-//						  float& firstTimeOfCollision);
-
-// Check if there is a collision intersection between reactangle and circle
-//bool CheckCircleAABBCollision(const Circle& circle,
-//	                          const Vector2D& circleVel,
-//	                          const AABB& aabb,
-//							  const Vector2D& aabbVel,
-//							  float& firstTimeOfCollision);
 
 // Get closest point on Axis Align Bounding Box
 Vector2D GetClosestPointOnAABB(const Vector2D& point, const AABB& aabb);
+
+// Building a Line segment
+void BuildLineSegment(Line& lineSegment,							//Line segment reference
+				      const Vector2D& start,						//Point P0 - input
+					  const Vector2D& end);							//Point P1 - input
+
+// Check if a line intersects with an AABB
+bool CheckCollisionAABBLine(const AABB& aabb,						// Axis Align Bounding Box
+						   const Vector2D& aabbVelocity,			// velocity of AABB
+						   const Line& line,						// Line segment
+						   Vector2D& intersectionPoint,				// Intersection point
+						   Vector2D& normalAtCollision,				// Normal vector at collision
+						   float& intersectionTime,					// Intersection time ti
+						   bool checkLineEdges = true);				// Check collision with line edges
+
+// Check collision between moving AABB and line edge
+bool CheckMovingAABBToLineEdge(bool withinBothLines,                // Flag for Axis Align Bounding Box between parallel offset lines
+							   const AABB& aabb,                    // Axis Align Bounding Box data
+							   const Vector2D& aabbEnd,             // End Axis Align Bounding Box position
+							   const Line& line,                    // Line segment
+							   Vector2D& intersectionPt,            // Intersection point
+						   	   Vector2D& normalAtCollision,         // Normal vector at collision
+							   float& intersectionTime);			// Intersection time ti
+
+// Check if a point lies on a line segment
+bool IsPointOnLine(const Vector2D& point, const Line& line);
+
 
 #endif// __COLLISION__

@@ -66,8 +66,8 @@ namespace Engine
         void Terminate() override;
 
         // get ACTIVE collision components to process
-        std::vector<size_t> GetActiveCollisionComponents(ObjectPool<CollisionComponent>& collisionPool,
-            ObjectPool<TransformComponent>& transformPool);
+        //std::vector<size_t> GetActiveCollisionComponents(ObjectPool<CollisionComponent>& collisionPool,
+        //    ObjectPool<TransformComponent>& transformPool);
 
         // update the current collider position
         //void UpdateColliderPositions();
