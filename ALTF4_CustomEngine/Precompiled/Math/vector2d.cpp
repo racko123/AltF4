@@ -15,7 +15,7 @@
 //  HEADERS
 //===================//
 
-// Main headerstd::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector)
+// Main header
 #include "vector2d.hpp"
 
 //===================//
@@ -35,14 +35,10 @@ std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector)
 }
 
 void Vector2D::SetZero()
-{
-	x = y = 0;
-}
+{ x = y = 0; }
 
 bool Vector2D::IsZero()
-{
-	return (x == 0) && (y == 0);
-}
+{ return (x == 0) && (y == 0); }
 
 void Vector2D::Set(float xVal, float yVal)
 {
@@ -86,9 +82,7 @@ Vector2D& Vector2D::operator/= (float scalar)
 
 //unary negation
 Vector2D Vector2D::operator-() const
-{
-	return Vector2D(-x, -y);
-}
+{ return Vector2D(-x, -y); }
 
 //non-member functions
 
@@ -140,21 +134,15 @@ Vector2D operator/ (const Vector2D& lhs, float rhs)
 
 //This function takes in the inputVector and normalizes it, returning the resultVector.
 void NormalizeVector(const Vector2D& inputVector, Vector2D& resultVector)
-{
-	resultVector = inputVector / ComputeLength(inputVector);
-}
+{ resultVector = inputVector / ComputeLength(inputVector); }
 
 //This function takes in the inputVector and returns its length.
 float ComputeLength(const Vector2D& inputVector)
-{
-	return sqrt(inputVector.x * inputVector.x + inputVector.y * inputVector.y);
-}
+{ return sqrt(inputVector.x * inputVector.x + inputVector.y * inputVector.y); }
 
 //This function takes in the inputVector and returns its squared length.
 float ComputeSquareLength(const Vector2D& inputVector)
-{
-	return inputVector.x * inputVector.x + inputVector.y * inputVector.y;
-}
+{ return inputVector.x * inputVector.x + inputVector.y * inputVector.y; }
 
 //This function takes in two 2D vectors and returns the distance between them.
 float ComputeDistance(const Vector2D& inputVector1, const Vector2D& inputVector2)
@@ -172,12 +160,8 @@ float ComputeSquareDistance(const Vector2D& inputVector1, const Vector2D& inputV
 
 //This function computes the dot product of two 2D vectors.
 float ComputeDotProduct(const Vector2D& inputVector1, const Vector2D& inputVector2)
-{
-	return inputVector1.x * inputVector2.x + inputVector1.y * inputVector2.y;
-}
+{ return inputVector1.x * inputVector2.x + inputVector1.y * inputVector2.y; }
 
 //This function computes the magnitude of the cross product of two 2D vectors.
 float ComputeCrossProductMagnitude(const Vector2D& inputVector1, const Vector2D& inputVector2)
-{
-	return inputVector1.x * inputVector2.y - inputVector2.x * inputVector1.y;
-}
+{ return inputVector1.x * inputVector2.y - inputVector2.x * inputVector1.y; }
