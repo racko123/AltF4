@@ -29,248 +29,182 @@ Editor::ChangeHistory::ChangeHistory(Engine::GameEngine& engine) : gameEngine_(e
 
 void Editor::ChangeHistory::RecordState(size_t index, ChangeType type)
 {
-	// Serialise the state that is recorded
+	// Encapsulate the current state
 	State newState
 	{
-		index,
 		type,
+		index,
+		index,	
 		gameEngine_.GetGameObjectManager().GetLayersFromGameObject(index),
 		nlohmann::ordered_json()
 	};
 	gameEngine_.GetSerialiseManager().GameObjectToJson(index, newState.jsonFile);
 
+	// set a point of comparison
+	if (isPreviousStateSet_ == false)
+	{
+		isPreviousStateSet_ = true;
+		prevState_ = newState;
+		return;
+	}
+
 	switch (type)
 	{
+		case ChangeType::UpdateGameObject:
+		{
+			// check if we are comparing the same file
+			if (prevState_.index != newState.index)
+			{
+				prevState_ = newState;
+				return;
+			}
+
+			// no changes are found
+			if (prevState_.jsonFile == newState.jsonFile)
+			{
+				return;
+			}
+
+			// push the previous state onto the stack
+			backLogs_.push_back(prevState_);
+			prevState_ = newState;
+			break;
+		}
+
 		case ChangeType::CreateGameObject:
-			// push the state that represents the game object before creation
-			backlog.push_back(newState);
-			break;
-
 		case ChangeType::DestroyGameObject:
-			// push the state that represents the game object before destruction
-			backlog.push_back(newState);
+		{
+			// if changes are found
+			if (prevState_.jsonFile != newState.jsonFile)
+			{
+				backLogs_.push_back(prevState_);;
+			}
+
+			// push the new state onto the stack
+			backLogs_.push_back(newState);
 			break;
-
-		case ChangeType::UpdateComponent:
-			// check if there is a state to make a comparison
-			if (isCurrentStateSet == false)
-			{
-				currentState = newState;
-				isCurrentStateSet = true;
-				return;
-			}
-			
-			// check if the comparison is made on the same object
-			if (newState.index != currentState.index)
-			{
-				currentState = newState;
-				return;
-			}
-
-			// check if there is a change
-			if (newState.jsonFile == currentState.jsonFile)
-			{
-				return;
-			}
-
-			// push the state before the change
-			backlog.push_back(currentState);
-			// set the current state to the new state
-			currentState = newState;
-			break;
-
+		}
 	}
-	
-	// since a change is made, all front logs are discarded
-	frontlog.clear();
 }
 
 bool Editor::ChangeHistory::UndoChange()
 {
-	if (backlog.empty() == true)
+	if (backLogs_.empty() == true)
 	{
 		Window::Console::Log("Cannot undo anymore");
 		return false;
 	}
 
-	State nextState = backlog.back();
-	switch (nextState.type)
+	State stateToApply = backLogs_.back();
+
+	switch (stateToApply.type)
 	{
-		case ChangeType::UpdateComponent:
+		case ChangeType::UpdateGameObject:
 		{
-			if (nextState.index != SIZE_MAX)
+			// create and replace
+			gameEngine_.GetGameObjectManager().DestroyGameObject(stateToApply.index);
+			size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(stateToApply.jsonFile);
+
+			for (std::string const& layerName : stateToApply.layers)
 			{
-				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
 			}
 
-			if (nextState.jsonFile.empty() == false)
+			// ensure the referenced index is to the new game object
+			for (State& state : backLogs_)
 			{
-				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
-				for (std::string const& layerName : nextState.layers)
-				{
-					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
-				}
-
-				for (State& state : frontlog)
-				{
-					if (state.index == nextState.index) state.index = gameObject;
-				}
-				nextState.index = gameObject;
+				if (state.recordedIndex == stateToApply.recordedIndex) state.index = gameObject;
 			}
 
-			frontlog.push_back(currentState);
+			stateToApply.index = gameObject;
 			break;
 		}
+
 		case ChangeType::CreateGameObject:
-			if (nextState.index != SIZE_MAX)
-			{
-				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
-			}
-			frontlog.push_back(nextState);
+		{
+			// destroy the game object to reverse the process
+			gameEngine_.GetGameObjectManager().DestroyGameObject(stateToApply.index);
 			break;
+		}
 
 		case ChangeType::DestroyGameObject:
 		{
-			if (nextState.jsonFile.empty() == false)
-			{
-				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
-				for (std::string const& layerName : nextState.layers)
-				{
-					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
-				}
+			// create the game object to reverse the process
+			size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(stateToApply.jsonFile);
 
-				for (State& state : frontlog)
-				{
-					if (state.index == nextState.index) state.index = gameObject;
-				}
-				nextState.index = gameObject;
+			for (std::string const& layerName : stateToApply.layers)
+			{
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
 			}
 
-			frontlog.push_back(nextState);
+			// ensure the referenced index is to the new game object
+			for (State& state : backLogs_)
+			{
+				if (state.recordedIndex == stateToApply.recordedIndex) state.index = gameObject;
+			}
+
+			stateToApply.index = gameObject;
 			break;
-		}
+		}		
 	}
 
-	currentState = nextState;
-	backlog.pop_back();
+	backLogs_.pop_back();
+	frontLogs_.push_back(stateToApply);
 	return true;
 }
 
 bool Editor::ChangeHistory::RedoChange()
 {
-	if (frontlog.empty() == true)
-	{
-		Window::Console::Log("Cannot redo anymore");
-		return false;
-	}
+	if (frontLogs_.empty())
+    {
+        Window::Console::Log("Cannot redo anymore");
+        return false;
+    }
 
-	State nextState = frontlog.back();
+    State stateToApply = frontLogs_.back();
 
-	switch (nextState.type)
-	{
-		case ChangeType::UpdateComponent:
-		{
-			if (nextState.index != SIZE_MAX)
-			{
-				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
-			}
+    switch (stateToApply.type)
+    {
+        case ChangeType::UpdateGameObject:
+        {
+            gameEngine_.GetGameObjectManager().DestroyGameObject(stateToApply.index);
+            size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(stateToApply.jsonFile);
 
-			if (nextState.jsonFile.empty() == false)
-			{
-				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
-				for (std::string const& layerName : nextState.layers)
-				{
-					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
-				}
+            for (std::string const& layerName : stateToApply.layers)
+            {
+                gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+            }
 
-				for (State& state : frontlog)
-				{
-					if (state.index == nextState.index) state.index = gameObject;
-				}
-				nextState.index = gameObject;
-			}
+            for (State& state : frontLogs_)
+            {
+                if (state.recordedIndex == stateToApply.recordedIndex) state.index = gameObject;
+            }
 
-			backlog.push_back(currentState);
-			break;
-		}
+			stateToApply.index = gameObject;
+            break;
+        }
 
-		case ChangeType::CreateGameObject:
-			if (nextState.jsonFile.empty() == false)
-			{
-				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(nextState.jsonFile);
-				for (std::string const& layerName : nextState.layers)
-				{
-					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
-				}
+        case ChangeType::CreateGameObject:
+        {
+            size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(stateToApply.jsonFile);
 
-				for (State& state : frontlog)
-				{
-					if (state.index == nextState.index) state.index = gameObject;
-				}
-				nextState.index = gameObject;
-			}
-			
-			backlog.push_back(nextState);
-			break;
+            for (std::string const& layerName : stateToApply.layers)
+            {
+                gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
+            }
 
-		case ChangeType::DestroyGameObject:
-		{
-			if (nextState.index != SIZE_MAX)
-			{
-				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
-			}	
+			stateToApply.index = gameObject;
+            break;
+        }
 
-			backlog.push_back(nextState);
-			break;
-		}
-	}
+        case ChangeType::DestroyGameObject:
+        {
+            gameEngine_.GetGameObjectManager().DestroyGameObject(stateToApply.index);
+            break;
+        }
+    }
 
-	currentState = nextState;
-	frontlog.pop_back();
-	return true;
-}
-
-void Editor::ChangeHistory::ApplyState(State& state)
-{
-	switch (state.type)
-	{
-		case ChangeType::UpdateComponent:
-		{
-			if (state.index != SIZE_MAX)
-			{
-				gameEngine_.GetGameObjectManager().DestroyGameObject(state.index);
-			}
-
-			if (state.jsonFile.empty() == false)
-			{
-				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(state.jsonFile);
-				for (std::string const& layerName : state.layers)
-				{
-					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
-				}
-				state.index = gameObject;
-			}
-			break;
-		}
-		case ChangeType::CreateGameObject:
-			if (state.index != SIZE_MAX)
-			{
-				gameEngine_.GetGameObjectManager().DestroyGameObject(state.index);
-			}
-			break;
-
-		case ChangeType::DestroyGameObject:
-		{
-			if (state.jsonFile.empty() == false)
-			{
-				size_t gameObject = gameEngine_.GetSerialiseManager().JsonToGameObject(state.jsonFile);
-				for (std::string const& layerName : state.layers)
-				{
-					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
-				}
-				state.index = gameObject;
-			}
-			break;
-		}
-	}
+    frontLogs_.pop_back();
+    backLogs_.push_back(stateToApply);
+    return true;
 }

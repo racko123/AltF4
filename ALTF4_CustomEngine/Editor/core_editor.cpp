@@ -120,17 +120,17 @@ void Editor::GameEditor::DrawEditorGUI()
 		{
 			if (ImGui::MenuItem("Translate"))
 			{
-				currentGizmoSelected = GizmoType::Translation;
+				currentGizmoSelected_ = GizmoType::Translation;
 			}
 
 			if (ImGui::MenuItem("Rotate"))
 			{
-				currentGizmoSelected = GizmoType::Rotation;
+				currentGizmoSelected_ = GizmoType::Rotation;
 			}
 
 			if (ImGui::MenuItem("Scale"))
 			{
-				currentGizmoSelected = GizmoType::Scaling;
+				currentGizmoSelected_ = GizmoType::Scaling;
 			}
 			ImGui::EndMenu();
 		}
@@ -140,7 +140,7 @@ void Editor::GameEditor::DrawEditorGUI()
 		{
 			if (ImGui::MenuItem("Freeform"))
 			{
-				currentGridSnapValue = 0;
+				currentGridSnapValue_ = 0;
 			}
 			
 			int gridSnapValue = 4;
@@ -149,7 +149,7 @@ void Editor::GameEditor::DrawEditorGUI()
 				gridSnapValue *= 2;
 				if (ImGui::MenuItem(("Pixel Size: " + std::to_string(gridSnapValue)).c_str()))
 				{
-					currentGridSnapValue = gridSnapValue;
+					currentGridSnapValue_ = gridSnapValue;
 				}
 			}
 			ImGui::EndMenu();
@@ -2369,9 +2369,9 @@ void Editor::GameEditor::DrawSceneView()
 		float scrollSpeed = defaultScrollSpeed * ImGui::GetIO().DeltaTime;
 		float moveSpeed = defaultMoveSpeed * ImGui::GetIO().DeltaTime;
 
-		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_1)) currentGizmoSelected = GizmoType::Translation;
-		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_2)) currentGizmoSelected = GizmoType::Rotation;
-		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_3)) currentGizmoSelected = GizmoType::Scaling;
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_1)) currentGizmoSelected_ = GizmoType::Translation;
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_2)) currentGizmoSelected_ = GizmoType::Rotation;
+		if (ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_3)) currentGizmoSelected_ = GizmoType::Scaling;
 		if (ImGui::GetIO().MouseWheel != 0.0f) gameEngine_.GetCameraManager().editorCamera.height += ImGui::GetIO().MouseWheel * scrollSpeed * 50.0f;
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_W)) gameEngine_.GetCameraManager().editorCamera.position.y -= moveSpeed;
 		if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_A)) gameEngine_.GetCameraManager().editorCamera.position.x -= moveSpeed;
@@ -2536,7 +2536,7 @@ void Editor::GameEditor::DrawSceneView()
 		// check if position is modifable
 		if (gameEngine_.GetGameObjectManager().GetObjectData(selectedIdentifier_).lockTransform == false)
 		{
-			switch (currentGizmoSelected)
+			switch (currentGizmoSelected_)
 			{
 				case GizmoType::Translation:
 				{
@@ -2601,7 +2601,7 @@ void Editor::GameEditor::DrawSceneView()
 					if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
 					{
 						isDraggingXAxis = isDraggingYAxis = false;
-						currentGridChange.SetZero();
+						currentGridChange_.SetZero();
 					}
 
 					if (isDraggingXAxis || isDraggingYAxis)
@@ -2613,29 +2613,29 @@ void Editor::GameEditor::DrawSceneView()
 						);
 
 						// If snapping is enabled
-						if (currentGridSnapValue > 0)
+						if (currentGridSnapValue_ > 0)
 						{
 							// Snap for X-axis
 							if (isDraggingXAxis)
 							{
-								currentGridChange.x += scaledDelta.x;
-								if (fabs(currentGridChange.x) >= currentGridSnapValue)
+								currentGridChange_.x += scaledDelta.x;
+								if (fabs(currentGridChange_.x) >= currentGridSnapValue_)
 								{
-									int snapStepsX = static_cast<int>(currentGridChange.x / currentGridSnapValue);
-									transformComponent.position.x += snapStepsX * currentGridSnapValue;
-									currentGridChange.x -= snapStepsX * currentGridSnapValue;
+									int snapStepsX = static_cast<int>(currentGridChange_.x / currentGridSnapValue_);
+									transformComponent.position.x += snapStepsX * currentGridSnapValue_;
+									currentGridChange_.x -= snapStepsX * currentGridSnapValue_;
 								}
 							}
 
 							// Snap for Y-axis
 							if (isDraggingYAxis)
 							{
-								currentGridChange.y += scaledDelta.y;
-								if (fabs(currentGridChange.y) >= currentGridSnapValue)
+								currentGridChange_.y += scaledDelta.y;
+								if (fabs(currentGridChange_.y) >= currentGridSnapValue_)
 								{
-									int snapStepsY = static_cast<int>(currentGridChange.y / currentGridSnapValue);
-									transformComponent.position.y += snapStepsY * currentGridSnapValue;
-									currentGridChange.y -= snapStepsY * currentGridSnapValue;
+									int snapStepsY = static_cast<int>(currentGridChange_.y / currentGridSnapValue_);
+									transformComponent.position.y += snapStepsY * currentGridSnapValue_;
+									currentGridChange_.y -= snapStepsY * currentGridSnapValue_;
 								}
 							}
 						}
@@ -2765,7 +2765,7 @@ void Editor::GameEditor::DrawSceneView()
 					if (ImGui::IsMouseReleased(ImGuiMouseButton_Left))
 					{
 						isDraggingXAxis = isDraggingYAxis = false;
-						currentGridChange.SetZero();
+						currentGridChange_.SetZero();
 					}
 
 					if (isDraggingXAxis || isDraggingYAxis)
@@ -2773,18 +2773,18 @@ void Editor::GameEditor::DrawSceneView()
 						ImVec2 mouseDelta = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
 
 						// If snapping is enabled
-						if (currentGridSnapValue > 0)
+						if (currentGridSnapValue_ > 0)
 						{
 							// Snap for X-axis
 							if (isDraggingXAxis)
 							{
-								currentGridChange.x += mouseDelta.x;
-								if (fabs(currentGridChange.x) >= currentGridSnapValue)
+								currentGridChange_.x += mouseDelta.x;
+								if (fabs(currentGridChange_.x) >= currentGridSnapValue_)
 								{
 									float initialAspectRatio = transformComponent.scale.x / transformComponent.scale.y;
-									int snapStepsX = static_cast<int>(currentGridChange.x / currentGridSnapValue);
-									transformComponent.scale.x += snapStepsX * currentGridSnapValue;
-									currentGridChange.x -= snapStepsX * currentGridSnapValue;
+									int snapStepsX = static_cast<int>(currentGridChange_.x / currentGridSnapValue_);
+									transformComponent.scale.x += snapStepsX * currentGridSnapValue_;
+									currentGridChange_.x -= snapStepsX * currentGridSnapValue_;
 
 									if (isDraggingYAxis)
 									{
@@ -2797,12 +2797,12 @@ void Editor::GameEditor::DrawSceneView()
 							// Snap for Y-axis
 							else if (isDraggingYAxis)
 							{
-								currentGridChange.y += mouseDelta.y;
-								if (fabs(currentGridChange.y) >= currentGridSnapValue)
+								currentGridChange_.y += mouseDelta.y;
+								if (fabs(currentGridChange_.y) >= currentGridSnapValue_)
 								{
-									int snapStepsY = static_cast<int>(currentGridChange.y / currentGridSnapValue);
-									transformComponent.scale.y += snapStepsY * currentGridSnapValue;
-									currentGridChange.y -= snapStepsY * currentGridSnapValue;
+									int snapStepsY = static_cast<int>(currentGridChange_.y / currentGridSnapValue_);
+									transformComponent.scale.y += snapStepsY * currentGridSnapValue_;
+									currentGridChange_.y -= snapStepsY * currentGridSnapValue_;
 								}
 							}
 						}

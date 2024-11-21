@@ -110,13 +110,13 @@ namespace Editor
 
 			// Current Grid Snap
 			// default should be zero
-			int currentGridSnapValue = 0;
+			int currentGridSnapValue_ = 0;
 
 			// Accumulated change for snapping
-			Vector2D currentGridChange{};
+			Vector2D currentGridChange_ = Vector2D(0, 0);
 
 			// Current Gizmo for Scene View
-			GizmoType currentGizmoSelected = GizmoType::Translation;
+			GizmoType currentGizmoSelected_ = GizmoType::Translation;
 
 			// Game View Buffer reference
 			GameViewBuffer& gameViewBuffer_;

@@ -33,16 +33,19 @@ namespace Editor
 	{
 		CreateGameObject,
 		DestroyGameObject,
-		UpdateComponent
+		UpdateGameObject
 	};
 
 	// save and load states for each change
 	struct State
-	{
-		size_t index;
-		ChangeType type;
-		std::vector<std::string> layers;
-		nlohmann::ordered_json jsonFile;
+	{	
+		ChangeType type;					// the type of change
+
+		// object data
+		size_t index;						// represents the true index
+		size_t recordedIndex;				// represents the index that is captured
+		std::vector<std::string> layers;	// the layers to assign for the game object
+		nlohmann::ordered_json jsonFile;	// the data of the game object
 	};
 
 	class ChangeHistory
@@ -52,32 +55,31 @@ namespace Editor
 			ChangeHistory(Engine::GameEngine& engine);
 
 			// records the current state of the game object
-			void RecordState(size_t index, ChangeType type = ChangeType::UpdateComponent);
+			void RecordState(size_t index, ChangeType type = ChangeType::UpdateGameObject);
 
 			// undo a change, reverting to a previous state for the game object
 			bool UndoChange();
 
-			// setting it back to the original state before undo for the game object
+			// NOTE: RedoChange is experimental and may cause unexpected results due
+			// to the nature of creating and destroying game objects
+			// redo a change, reverting to a state previously undo-ed for the game object
 			bool RedoChange();
-
-			// applies the state recorded directly to the game object
-			void ApplyState(State& state);
 
 		private:
 			// Game Engine reference
 			Engine::GameEngine& gameEngine_;
 			
 			// safety flag to ensure an empty state is not recorded on initialise
-			bool isCurrentStateSet = false;
+			bool isPreviousStateSet_ = false;
 
-			// represents the current state / state that is being tracked
-			State currentState;
+			// represents the prev state / state that is being tracked
+			State prevState_;
 
 			// the back log of state changes
-			std::vector<State> backlog;
+			std::vector<State> backLogs_;
 
-			// the log of undos meant for reverting back to the original state before the undo
-			std::vector<State> frontlog;
+			// the front log of state changes
+			std::vector<State> frontLogs_;
 	};
 }
 
