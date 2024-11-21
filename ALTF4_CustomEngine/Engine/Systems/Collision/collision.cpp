@@ -77,6 +77,7 @@ bool CheckLineIntersection(const Vector2D& start1,				// Start point of the firs
 		{
 			float orientationValue = (point2.y - point1.y) * (point3.x - point2.x) -
 										(point2.x - point1.x) * (point3.y - point2.y);
+
 			if (std::fabs(orientationValue) < EPSILON) { return 0; }	// Collinear
 			else if (orientationValue > 0) { return 1; }				// Clockwise
 			else { return 2; }											// Anti-clockwise
@@ -110,12 +111,14 @@ bool CheckLineIntersection(const Vector2D& start1,				// Start point of the firs
 	// Check if any of the points from line2 are on line1
 	if (orientation1 == 0 && IsPointOnLine(start2, line1))	{ return true; }	// point start2 is on line1
 	if (orientation2 == 0 && IsPointOnLine(end2, line1))	{ return true; }	// point end2	is on line1
+
 	// Check if any of the points from line1 are on line2
 	if (orientation3 == 0 && IsPointOnLine(start1, line2))	{ return true; }	// point start1 is on line2
 	if (orientation4 == 0 && IsPointOnLine(end1, line2))	{ return true; }	// point end1	is on line2
 
 	//if lines are collinear and overlapping
-	if (orientation1 == 0) {
+	if (orientation1 == 0)
+	{
 		if (std::max(start2.x, end2.x) >= std::min(line1.start.x, line1.end.x) &&
 			std::min(start2.x, end2.x) <= std::max(line1.start.x, line1.end.x) &&
 			std::max(start2.y, end2.y) >= std::min(line1.start.y, line1.end.y) &&
@@ -297,7 +300,116 @@ bool CheckCollisionAABBLine(const AABB& aabb,		// Axis Align Bounding Box
 	Vector2D& normalAtCollision,					// Normal vector at collision
 	float& intersectionTime,						// Intersection time ti
 	bool checkLineEdges = true)						// Check collision with line edges
-{}
+{
+	// Compute velocity vector (^V)
+	Vector2D V = aabbVelocity;
+	Vector2D Vn;
+	NormalizeVector(Vn, V);
+
+	// Compute perpendicular vector to velocity (^M)
+	Vector2D M{ V.y, -V.x };
+	Vector2D Mn;
+	NormalizeVector(Mn, M);
+
+	// Compute center of AABB
+	Vector2D aabbCenter = (aabb.max + aabb.min) / 2.0f;
+
+	// Compute half extents of AABB
+	Vector2D halfExtents = (aabb.max - aabb.min) / 2.0f;
+
+	// Compute AABB extents projections onto the axis
+	float extentProjection = abs(ComputeDotProduct(line.normal, Vector2D(halfExtents.x, 0))) +
+							 abs(ComputeDotProduct(line.normal, Vector2D(0, halfExtents.y)));
+
+	// Compute distance of AABB center from line
+	float Bs = ComputeDotProduct(line.normal, aabbCenter);
+	float P0 = ComputeDotProduct(line.normal, line.start);
+
+	float BsP0 = Bs - P0;
+	float P0Bs = P0 - Bs;
+
+	// Check if AABB is starting from inside the offset lines
+	if (BsP0 <= -extentProjection)
+	{
+		// Compute offset line points (simulating LNS1)
+		Vector2D startPrime = line.start - extentProjection * line.normal;
+		Vector2D endPrime   = line.end - extentProjection * line.normal;
+
+		// Check if the velocity vector ~V is within the end points of LNS1
+		if (ComputeDotProduct(M, startPrime - aabbCenter) *
+			ComputeDotProduct(M, endPrime - aabbCenter) < 0.f)
+		{
+
+			// Compute intersection time
+			intersectionTime = (P0 + extentProjection - Bs) / ComputeDotProduct(line.normal, V);
+
+			// Check if intersection time is within valid range
+			if (0.f <= intersectionTime && intersectionTime <= 1.f)
+			{
+				intersectionPoint = aabbCenter + V * intersectionTime;
+				normalAtCollision = -line.normal;
+
+				return true; // Intersection
+			}
+
+		}
+		else
+		{
+
+			return CheckMovingAABBToLineEdge(checkLineEdges = false, aabb,
+							aabbCenter + aabbVelocity, line,
+							intersectionPoint, normalAtCollision, intersectionTime);
+
+		}
+
+	}
+	// Check if AABB is starting from outside the offset lines
+	else if (BsP0 >= extentProjection)
+	{
+		// Compute offset line points (simulating LNS1)
+		Vector2D startPrime = line.start - extentProjection * line.normal;
+		Vector2D endPrime   = line.end - extentProjection * line.normal;
+
+		// Check if the velocity vector ~V is within the end points of LNS2
+		if (ComputeDotProduct(M, startPrime - aabbCenter) *
+			ComputeDotProduct(M, endPrime - aabbCenter) < 0.f)
+		{
+
+			// Compute intersection time
+			intersectionTime = (P0 - extentProjection - Bs) / ComputeDotProduct(line.normal, V);
+
+			// Check if intersection time is within valid range
+			if (0.f <= intersectionTime && intersectionTime <= 1.f)
+			{
+				intersectionPoint = aabbCenter + V * intersectionTime;
+				normalAtCollision = line.normal;
+
+				return true; // Intersection
+			}
+
+		}
+		else
+		{
+
+			return CheckMovingAABBToLineEdge(checkLineEdges = false, aabb,
+							aabbCenter + aabbVelocity, line,
+							intersectionPoint, normalAtCollision, intersectionTime);
+
+		}
+		
+	}
+	// AABB is between offset lines
+	else
+	{
+		return CheckMovingAABBToLineEdge(checkLineEdges = true, aabb,
+							aabbCenter + aabbVelocity, line,
+							intersectionPoint, normalAtCollision, intersectionTime);
+	
+	}
+
+	return false;	// No intersection
+
+}
 
 bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bounding Box between parallel offset lines
 	const AABB& aabb,								// Axis Align Bounding Box data
@@ -306,7 +418,43 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 	Vector2D& intersectionPt,            			// Intersection point
 	Vector2D& normalAtCollision,         			// Normal vector at collision
 	float& intersectionTime)
-{}
+{
+
+	// Compute center of AABB
+	Vector2D aabbCenter = (aabb.max + aabb.min) / 2.0f;
+
+	// Compute line segment vector
+	Vector2D lineVector = line.end - line.start;
+
+	// Compute velocity vector
+	Vector2D V = aabbEnd - aabbCenter;
+	Vector2D Vn;
+	NormalizeVector(Vn, V);
+
+	// Compute perpendicular vector for distance calculations
+	Vector2D M{ V.y, -V.x };
+	Vector2D Mn;
+	NormalizeVector(Mn, M);
+
+	// Compute vectors from AABB center to line endpoints
+	Vector2D BsP0 = line.start - aabbCenter;
+	Vector2D BsP1 = line.end - aabbCenter;
+
+	// Compute half extents of AABB
+	Vector2D halfExtents = (aabb.max - aabb.min) / 2.0f;
+
+	// Compute AABB extents projections onto the axis
+	float extentProjection = abs(ComputeDotProduct(line.normal, Vector2D(halfExtents.x, 0))) +
+							 abs(ComputeDotProduct(line.normal, Vector2D(0, halfExtents.y)));
+
+	if (withinBothLines)
+	{
+
+	}
+
+	return false;	// no collision
+
+}
 
 // ---------- Circle ----------
 
