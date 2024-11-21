@@ -29,6 +29,7 @@ Editor::ChangeHistory::ChangeHistory(Engine::GameEngine& engine) : gameEngine_(e
 
 void Editor::ChangeHistory::RecordState(size_t index, ChangeType type)
 {
+	// Serialise the state that is recorded
 	State newState
 	{
 		index,
@@ -36,40 +37,52 @@ void Editor::ChangeHistory::RecordState(size_t index, ChangeType type)
 		gameEngine_.GetGameObjectManager().GetLayersFromGameObject(index),
 		nlohmann::ordered_json()
 	};
-
 	gameEngine_.GetSerialiseManager().GameObjectToJson(index, newState.jsonFile);
 
-	if (type == ChangeType::CreateGameObject ||
-		type == ChangeType::DestroyGameObject)
+	switch (type)
 	{
-		std::cout << "current state updated" << std::endl;
-		backlog.push(newState);
-		frontlog = std::stack<State>();
-		return;
-	}
+		case ChangeType::CreateGameObject:
+			// push the state that represents the game object before creation
+			backlog.push_back(newState);
+			break;
 
-	if (isCurrentStateSet == false)
-	{
-		currentState = newState;
-		isCurrentStateSet = true;
-		return;
-	}
+		case ChangeType::DestroyGameObject:
+			// push the state that represents the game object before destruction
+			backlog.push_back(newState);
+			break;
 
-	if (newState.jsonFile == currentState.jsonFile)
-	{
-		return;
-	}
+		case ChangeType::UpdateComponent:
+			// check if there is a state to make a comparison
+			if (isCurrentStateSet == false)
+			{
+				currentState = newState;
+				isCurrentStateSet = true;
+				return;
+			}
+			
+			// check if the comparison is made on the same object
+			if (newState.index != currentState.index)
+			{
+				currentState = newState;
+				return;
+			}
 
-	if (newState.index != currentState.index)
-	{
-		currentState = newState;
-		return;
-	}
+			// check if there is a change
+			if (newState.jsonFile == currentState.jsonFile)
+			{
+				return;
+			}
 
-	backlog.push(currentState);
-	frontlog = std::stack<State>();
-	currentState = newState;
-	std::cout << "current state updated" << std::endl;
+			// push the state before the change
+			backlog.push_back(currentState);
+			// set the current state to the new state
+			currentState = newState;
+			break;
+
+	}
+	
+	// since a change is made, all front logs are discarded
+	frontlog.clear();
 }
 
 bool Editor::ChangeHistory::UndoChange()
@@ -80,7 +93,7 @@ bool Editor::ChangeHistory::UndoChange()
 		return false;
 	}
 
-	State nextState = backlog.top();
+	State nextState = backlog.back();
 	switch (nextState.type)
 	{
 		case ChangeType::UpdateComponent:
@@ -97,10 +110,15 @@ bool Editor::ChangeHistory::UndoChange()
 				{
 					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
 				}
+
+				for (State& state : frontlog)
+				{
+					if (state.index == nextState.index) state.index = gameObject;
+				}
 				nextState.index = gameObject;
 			}
 
-			frontlog.push(currentState);
+			frontlog.push_back(currentState);
 			break;
 		}
 		case ChangeType::CreateGameObject:
@@ -108,8 +126,7 @@ bool Editor::ChangeHistory::UndoChange()
 			{
 				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
 			}
-
-			frontlog.push(nextState);
+			frontlog.push_back(nextState);
 			break;
 
 		case ChangeType::DestroyGameObject:
@@ -121,16 +138,21 @@ bool Editor::ChangeHistory::UndoChange()
 				{
 					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
 				}
+
+				for (State& state : frontlog)
+				{
+					if (state.index == nextState.index) state.index = gameObject;
+				}
 				nextState.index = gameObject;
 			}
 
-			frontlog.push(nextState);
+			frontlog.push_back(nextState);
 			break;
 		}
 	}
 
 	currentState = nextState;
-	backlog.pop();
+	backlog.pop_back();
 	return true;
 }
 
@@ -142,7 +164,8 @@ bool Editor::ChangeHistory::RedoChange()
 		return false;
 	}
 
-	State nextState = frontlog.top();
+	State nextState = frontlog.back();
+
 	switch (nextState.type)
 	{
 		case ChangeType::UpdateComponent:
@@ -159,10 +182,15 @@ bool Editor::ChangeHistory::RedoChange()
 				{
 					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
 				}
+
+				for (State& state : frontlog)
+				{
+					if (state.index == nextState.index) state.index = gameObject;
+				}
 				nextState.index = gameObject;
 			}
 
-			backlog.push(currentState);
+			backlog.push_back(currentState);
 			break;
 		}
 
@@ -174,10 +202,15 @@ bool Editor::ChangeHistory::RedoChange()
 				{
 					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layerName);
 				}
+
+				for (State& state : frontlog)
+				{
+					if (state.index == nextState.index) state.index = gameObject;
+				}
 				nextState.index = gameObject;
 			}
-
-			backlog.push(nextState);
+			
+			backlog.push_back(nextState);
 			break;
 
 		case ChangeType::DestroyGameObject:
@@ -187,13 +220,13 @@ bool Editor::ChangeHistory::RedoChange()
 				gameEngine_.GetGameObjectManager().DestroyGameObject(nextState.index);
 			}	
 
-			backlog.push(nextState);
+			backlog.push_back(nextState);
 			break;
 		}
 	}
 
 	currentState = nextState;
-	frontlog.pop();
+	frontlog.pop_back();
 	return true;
 }
 

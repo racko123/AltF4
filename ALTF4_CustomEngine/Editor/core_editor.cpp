@@ -2341,6 +2341,8 @@ void Editor::GameEditor::DrawInspector()
 			ImGui::EndPopup();
 		}
 
+		// These inputs are required to make a change to any data
+		// Used to record any possible change if any
 		if (ImGui::IsMouseClicked(ImGuiMouseButton_Left) ||
 			ImGui::IsMouseReleased(ImGuiMouseButton_Left) ||
 			ImGui::IsKeyPressed(ImGuiKey_Enter))

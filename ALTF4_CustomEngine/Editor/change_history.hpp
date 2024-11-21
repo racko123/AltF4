@@ -74,10 +74,10 @@ namespace Editor
 			State currentState;
 
 			// the back log of state changes
-			std::stack<State> backlog;
+			std::vector<State> backlog;
 
 			// the log of undos meant for reverting back to the original state before the undo
-			std::stack<State> frontlog;
+			std::vector<State> frontlog;
 	};
 }
 
