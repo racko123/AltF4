@@ -33,6 +33,7 @@ namespace Engine
 		//}
 
 		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
+		objectChangedFlag = true;
 	}
 
 
@@ -728,5 +729,11 @@ namespace Engine
 	void GraphicsManager::ResetDrawCallCount()
 	{
 		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
+	}
+
+
+	void GraphicsManager::ObjectChanged()
+	{
+		objectChangedFlag = true;
 	}
 }

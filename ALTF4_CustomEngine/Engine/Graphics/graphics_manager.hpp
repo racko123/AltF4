@@ -156,6 +156,8 @@ namespace Engine
 		// Reset Draw Call Number
 		void ResetDrawCallCount();
 
+		void ObjectChanged();
+
 
 		// Model or Mesh 
 		struct Model
@@ -184,6 +186,7 @@ namespace Engine
 		GLuint drawCallTextureCount;
 		GLuint drawCallColorCount;
 		GLuint drawCallCount;
+		bool objectChangedFlag;
 	};
 }
 
