@@ -31,9 +31,8 @@ void SetLineSegment(LineSegment& line,					// Line segment reference
 					const Vector2D& startPoint,			// Start point of the line segment
 					const Vector2D& endPoint)			// End point of the line segment
 {
-	Vector2D startToEnd = endPoint - startPoint;		// Calculate the vector from start to end
-	Vector2D normal = { startToEnd.y, -startToEnd.x };	// Calculate normal (perpendicular to the line) y, -x
-	NormalizeVector(normal, line.normal);				// Normalise the normal and store in line.normal
+	ComputeNormal(startPoint, endPoint, line.normal);	// Calculate normal (perpendicular to the line) y, -x
+	NormalizeVector(line.normal, line.normal);				// Normalise the normal and store in line.normal
 
 	// Assign the start and end points to the line segment
 	line.start = startPoint;
@@ -457,5 +456,104 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 }
 
 // ---------- Circle ----------
+
+bool CheckCircleLineIntersection(const Circle& circle,			// Circle
+								const Vector2D& ptEnd,			// End position of the circle's center
+								const LineSegment& line,		// Line segment
+								Vector2D& intersectionPt,		// Intersection point
+								Vector2D& normalAtCollision,	// Normal vector at collision time
+								float& intersectionTime,		// Intersection time
+								bool checkLineEdges = true)		// Check collision with line edges
+{
+	Vector2D circleToEnd				 = ptEnd - circle.center;				// Calculate the velocity of the circle
+	Vector2D circleToEndNormal			 = ComputeNormal(circleToEnd);			// Calculate the normal of the circle's velocity
+	Vector2D circleToEndNormalisedNormal = NormalizeVector(circleToEndNormal);	// Normalize the normal of the circle's velocity
+
+	float circleProjOnNormal	= ComputeDotProduct(line.normal, circle.center);// Projection of the circle center onto the line's normal vector
+	float lineStartProjOnNormal = ComputeDotProduct(line.normal, line.start);	// Projection of the starting pt of the line onto the line's normal vector
+
+	float lineDotCircleToEnd	= ComputeDotProduct(line.normal, circleToEnd);
+
+	// Check if the circle is behind the line relative to its radius
+	if ((circleProjOnNormal - lineStartProjOnNormal) <= -(circle.radius))
+	{
+		// Adjust the line's start and end points based on the circle's radius
+		Vector2D lineStartAdjusted = line.start - circle.radius * line.normal;									
+		Vector2D lineEndAdjusted = line.end - circle.radius * line.normal;
+
+		// Calculate the vectors from the circle's center to the adjusted start and end points of the line
+		Vector2D circleToLineStartAdjusted = lineStartAdjusted - circle.center;
+		Vector2D circleLineEndAdjusted = lineEndAdjusted - circle.center;
+
+		// Calculate dot product to test if the vectors change signs (means have intersection)
+		float dotStartAdjusted = ComputeDotProduct(circleToEndNormalisedNormal, circleToLineStartAdjusted);
+		float dotEndAdjusted = ComputeDotProduct(circleToEndNormalisedNormal, circleLineEndAdjusted);
+
+		// Check if the circle intersects with the line segment
+		if ((dotStartAdjusted * dotEndAdjusted) < 0)
+		{
+			intersectionTime = (lineStartProjOnNormal - circleProjOnNormal - circle.radius) / lineDotCircleToEnd;
+
+			// Check if the intersection time is within 0 to 1, means that it's a valid time
+			if (0.f <= intersectionTime && intersectionTime <= 1.f)
+			{
+				intersectionPt = circle.center + circleToEnd * intersectionTime;
+				normalAtCollision = -(line.normal);
+				return true;	//have collision!
+			}
+		}
+		else// Otherwise,
+		{
+			// if no collision is detected, check whether the circle intersects with the edge of the line
+			return CheckMovingCircleToLineEdge(false, circle, ptEnd, line, intersectionPt, normalAtCollision, intersectionTime);
+		}
+	}
+	// Otherwise, check if the circle is in front of the line relative to its radius
+	else if ((circleProjOnNormal - lineStartProjOnNormal) >= circle.radius)
+	{
+		// Adjust the line's start and end points based on the circle's radius
+		Vector2D lineStartAdjusted = line.start + circle.radius * line.normal;
+		Vector2D lineEndAdjusted = line.end + circle.radius * line.normal;
+
+		// Calculate the vectors from the circle's center to the adjusted start and end points of the line
+		Vector2D circleToLineStartAdjusted = lineStartAdjusted - circle.center;
+		Vector2D circleLineEndAdjusted = lineEndAdjusted - circle.center;
+
+		// Calculate dot product to test if the vectors change signs (means have intersection)
+		float dotStartAdjusted = ComputeDotProduct(circleToEndNormalisedNormal, circleToLineStartAdjusted);
+		float dotEndAdjusted = ComputeDotProduct(circleToEndNormalisedNormal, circleLineEndAdjusted);
+
+		// Check if the circle intersects with the line segment
+		if ((dotStartAdjusted * dotEndAdjusted) < 0)
+		{
+			intersectionTime = (lineStartProjOnNormal - circleProjOnNormal + circle.radius) / lineDotCircleToEnd;
+
+			// Check if the intersection time is within 0 to 1, means that it's a valid time
+			if (0.f <= intersectionTime && intersectionTime <= 1.f)
+			{
+				intersectionPt = circle.center + circleToEnd * intersectionTime;
+				normalAtCollision = line.normal;
+				return true;	//have collision!
+			}
+		}
+		else// Otherwise,
+		{
+			// if no collision is detected, check whether the circle intersects with the edge of the line
+			return CheckMovingCircleToLineEdge(false, circle, ptEnd, line, intersectionPt, normalAtCollision, intersectionTime);
+		}
+	}
+	// If no collision is detected, check whether the circle intersects with the edge of the line
+	return CheckMovingCircleToLineEdge(true, circle, ptEnd, line, intersectionPt, normalAtCollision, intersectionTime);
+}
+
+// Check intersection between circle and line edge
+bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag 
+								const Circle& circle,			// Circle
+								const Vector2D& ptEnd,			// End circle position
+								const LineSegment& line,		// Line segment
+								Vector2D& intersectionPt,		// Intersection point
+								Vector2D& normalAtCollision,	// Normal vector at collision time
+								float& intersectionTime)		// Intersection time
+{}
 
 //enter tings here

@@ -132,9 +132,13 @@ Vector2D operator/ (const Vector2D& lhs, float rhs)
 	return resultVector;
 }
 
-//This function takes in the inputVector and normalizes it, returning the resultVector.
+//This function takes in the inputVector and normalizes it.
 void NormalizeVector(const Vector2D& inputVector, Vector2D& resultVector)
 { resultVector = inputVector / ComputeLength(inputVector); }
+
+//This function normalizes the given inputVector and returns the resulting vector.
+Vector2D NormalizeVector(const Vector2D& inputVector)
+{ return inputVector / ComputeLength(inputVector); }
 
 //This function takes in the inputVector and returns its length.
 float ComputeLength(const Vector2D& inputVector)

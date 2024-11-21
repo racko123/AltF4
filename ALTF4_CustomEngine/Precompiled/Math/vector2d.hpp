@@ -80,8 +80,11 @@ Vector2D operator/ (const Vector2D& lhs, float rhs);			//scalar division
 //This function prints the vector2D objects.
 std::ostream& operator<<(std::ostream& outputStream, const Vector2D& vector);
 
-//This function takes in the inputVector and normalizes it, returning the resultVector.
+//This function takes in the inputVector and normalizes it.
 void NormalizeVector(const Vector2D& inputVector, Vector2D& resultVector);
+
+//This function takes in the inputVector and normalizes it, returning the resulting vector.
+Vector2D NormalizeVector(const Vector2D& inputVector);
 
 //Takes in the inputVector and returns its length.
 float ComputeLength(const Vector2D& inputVector);
