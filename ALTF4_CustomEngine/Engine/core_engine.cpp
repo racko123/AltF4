@@ -125,11 +125,11 @@ void Engine::GameEngine::Update()
 #endif
 	// TESTING AI PATHFINDING
 	std::vector<std::vector<int>> grid = {
-	{0, 0, 0, 0, 0},
-	{0, 1, 1, 1, 0},
-	{0, 0, 0, 1, 0},
 	{0, 1, 0, 0, 0},
-	{0, 0, 0, 0, 0}
+	{0, 1, 0, 1, 0},
+	{0, 1, 0, 1, 0},
+	{0, 1, 0, 1, 0},
+	{0, 0, 0, 1, 0}
 	};
 	std::vector<Vector2D> tmp{};
 	Vector2D start{ 0,0 };

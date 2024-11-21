@@ -38,6 +38,13 @@ namespace Engine
 			switch (component.currentState)
 			{
 			case AIState::Roam:
+				if (false/*Place if line collision between player and game obj*/) {
+					component.currentState = AIState::Attack;
+				}
+				else {
+
+				}
+
 				break;
 			case AIState::Attack:
 				break;
