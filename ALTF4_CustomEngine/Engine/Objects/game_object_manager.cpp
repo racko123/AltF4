@@ -336,7 +336,6 @@ void Engine::GameObjectManager::Clear()
 	gameObjectLayers_.clear();
 	activeGameObjects_.clear();
 	gameObjectPool_.clear();
-	eventManager_.Trigger<EventType::ResetObject>("");
 }
 
 void Engine::GameObjectManager::AddGameObjectToLayer(GameObject gameObject, std::string const& layerName)
