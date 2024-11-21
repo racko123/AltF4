@@ -414,7 +414,7 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 	const AABB& aabb,								// Axis Align Bounding Box data
 	const Vector2D& aabbEnd,             			// End Axis Align Bounding Box position
 	const LineSegment& line,						// Line segment
-	Vector2D& intersectionPt,            			// Intersection point
+	Vector2D& intersectionPoint,            		// Intersection point
 	Vector2D& normalAtCollision,         			// Normal vector at collision
 	float& intersectionTime)
 {
@@ -422,8 +422,8 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 	// Compute center of AABB
 	Vector2D aabbCenter = (aabb.max + aabb.min) / 2.0f;
 
-	// Compute line segment vector
-	Vector2D lineVector = line.end - line.start;
+	// Compute line segment vector (P0P1)
+	Vector2D P0P1 = line.end - line.start;
 
 	// Compute velocity vector
 	Vector2D V = aabbEnd - aabbCenter;
@@ -443,12 +443,88 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 	Vector2D halfExtents = (aabb.max - aabb.min) / 2.0f;
 
 	// Compute AABB extents projections onto the axis
-	float extentProjection = abs(ComputeDotProduct(line.normal, Vector2D(halfExtents.x, 0))) +
-							 abs(ComputeDotProduct(line.normal, Vector2D(0, halfExtents.y)));
+	float extentProjection = abs(ComputeDotProduct(M, Vector2D(halfExtents.x, 0))) +
+							 abs(ComputeDotProduct(M, Vector2D(0, halfExtents.y)));
 
 	if (withinBothLines)
 	{
+		// P0 side
+		if (ComputeDotProduct(BsP0, P0P1) > 0)
+		{
+			// calculate m = BsP0.^V
+			float m = ComputeDotProduct(BsP0, Vn);
 
+			// If AABB movement is facing P0 side (start)
+			if (m > 0)
+			{
+				// Same as P0.^M - Bs.^M (Shortest distance from P0 (start) to ~V)
+				float distStart = ComputeDotProduct(BsP0, Mn);
+
+				// Check if AABB movement is going towards P0 (start)
+				if (abs(distStart) > extentProjection) return 0;	// no collision
+
+				// The next line assumes the circle at collision time with P0
+				// Compute s = sqrt(R*R - dist0*dist0)
+				float s = sqrtf(extentProjection * extentProjection - distStart * distStart);
+
+				// float ti = (m – s) / V.Length();
+				intersectionTime = (m - s) / ComputeLength(V);
+
+				// if (ti <= 1)
+				if (intersectionTime <= 1) {
+
+					// Bi = Bs + ~V * ti
+					intersectionPoint = aabbCenter + V * intersectionTime;
+
+					// Normal of reflection is P0Bi normalized
+					normalAtCollision = intersectionPoint - line.start;
+					NormalizeVector(normalAtCollision, normalAtCollision);
+
+					return true;
+
+				}
+
+			}
+
+		}
+		// (BsP1.P0P1 < 0), P1 side
+		else
+		{
+			// calculate m = BsP0.^V
+			float m = ComputeDotProduct(BsP1, Vn);
+
+			// If AABB movement is facing P0 side (start)
+			if (m > 0)
+			{
+				// Same as P0.^M - Bs.^M (Shortest distance from P0 (start) to ~V)
+				float distEnd = ComputeDotProduct(BsP1, Mn);
+
+				// Check if AABB movement is going towards P0 (start)
+				if (abs(distEnd) > extentProjection) return 0;	// no collision
+
+				// The next line assumes the circle at collision time with P0
+				// Compute s = sqrt(R*R - dist1*dist1)
+				float s = sqrtf(extentProjection * extentProjection - distEnd * distEnd);
+
+				// float ti = (m – s) / V.Length();
+				intersectionTime = (m - s) / ComputeLength(V);
+
+				// if (ti <= 1)
+				if (intersectionTime <= 1) {
+
+					// Bi = Bs + ~V * ti
+					intersectionPoint = aabbCenter + V * intersectionTime;
+
+					// Normal of reflection is P0Bi normalized
+					normalAtCollision = intersectionPoint - line.end;
+					NormalizeVector(normalAtCollision, normalAtCollision);
+
+					return true;
+
+				}
+
+			}
+		}
 	}
 
 	return false;	// no collision

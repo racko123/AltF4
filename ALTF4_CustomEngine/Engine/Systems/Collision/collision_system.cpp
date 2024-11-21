@@ -40,7 +40,7 @@ namespace Engine
 
         // list of all active collision components
         ObjectPool<CollisionComponent>& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-        ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+        ObjectPool<PhysicsComponent>& physicsPool     = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
         ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 
         for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
@@ -95,34 +95,92 @@ namespace Engine
                 CollisionComponent& collisionComponent = collisionPool.GetObjectReference(index);
                 TransformComponent& transformComponent = transformPool.GetObjectReference(index);
 
-                // Draw the collider based on its collision state
-                if (collisionComponent.IsColliding())
+                // AXIS ALIGN BOUNDING BOX
+                if (collisionComponent.GetCollisionType() == CollisionType::Rectangle)
                 {
-                    GRAPHICS_MANAGER.DebugDrawSquare(
-                        ASSET_MANAGER.GetShader("color"),
-                        transformComponent.position,
-                        Vector2D(
-                            collisionComponent.size.x * collisionComponent.scale.x,
-                            collisionComponent.size.y * collisionComponent.scale.y
-                        ),
-                        CAMERA_MANAGER.GetActiveCameraMatrix(),
-                        0.0f,
-                        PresetColor::COLOR_GREEN
-                    );
+                    // Draw the collider based on its collision state
+                    if (collisionComponent.IsColliding())
+                    {
+                        GRAPHICS_MANAGER.DebugDrawSquare(
+                            ASSET_MANAGER.GetShader("color"),
+                            transformComponent.position,
+                            Vector2D(
+                                collisionComponent.size.x * collisionComponent.scale.x,
+                                collisionComponent.size.y * collisionComponent.scale.y
+                            ),
+                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            0.0f,
+                            PresetColor::COLOR_GREEN
+                        );
+                    }
+                    else
+                    {
+                        GRAPHICS_MANAGER.DebugDrawSquare(
+                            ASSET_MANAGER.GetShader("color"),
+                            transformComponent.position,
+                            Vector2D(
+                                collisionComponent.size.x * collisionComponent.scale.x,
+                                collisionComponent.size.y * collisionComponent.scale.y
+                            ),
+                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            0.0f,
+                            PresetColor::COLOR_RED
+                        );
+                    }
                 }
-                else
+
+                // CIRCLE
+                else if (collisionComponent.GetCollisionType() == CollisionType::Circle)
                 {
-                    GRAPHICS_MANAGER.DebugDrawSquare(
-                        ASSET_MANAGER.GetShader("color"),
-                        transformComponent.position,
-                        Vector2D(
-                            collisionComponent.size.x * collisionComponent.scale.x,
-                            collisionComponent.size.y * collisionComponent.scale.y
-                        ),
-                        CAMERA_MANAGER.GetActiveCameraMatrix(),
-                        0.0f,
-                        PresetColor::COLOR_RED
-                    );
+                    // Draw the collider based on its collision state
+                    if (collisionComponent.IsColliding())
+                    {
+                        GRAPHICS_MANAGER.DebugDrawCircle(
+                            ASSET_MANAGER.GetShader("color"),
+                            transformComponent.position,
+                            collisionComponent.GetCircle().radius,
+                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            PresetColor::COLOR_GREEN
+                        );
+                    }
+                    else
+                    {
+                        GRAPHICS_MANAGER.DebugDrawCircle(
+                            ASSET_MANAGER.GetShader("color"),
+                            transformComponent.position,
+                            collisionComponent.GetCircle().radius,
+                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            PresetColor::COLOR_RED
+                        );
+                    }
+                }
+
+                // LINE
+                else if (collisionComponent.GetCollisionType() == CollisionType::Line)
+                {
+                    // Draw the collider based on its collision state
+                    if (collisionComponent.IsColliding())
+                    {
+                        GRAPHICS_MANAGER.DebugDrawLine(
+                            ASSET_MANAGER.GetShader("color"),
+                            collisionComponent.GetLine().start,
+                            collisionComponent.GetLine().end,
+                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            collisionComponent.GetLine().GetLength(),
+                            PresetColor::COLOR_GREEN
+                        );
+                    }
+                    else
+                    {
+                        GRAPHICS_MANAGER.DebugDrawLine(
+                            ASSET_MANAGER.GetShader("color"),
+                            collisionComponent.GetLine().start,
+                            collisionComponent.GetLine().end,
+                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            collisionComponent.GetLine().GetLength(),
+                            PresetColor::COLOR_RED
+                        );
+                    }
                 }
             }
         }

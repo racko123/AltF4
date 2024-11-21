@@ -34,8 +34,9 @@
 enum class CollisionType
 {
     None,
-    Rectangle
-    //Circle
+    Rectangle,
+    Line,
+    Circle
 };
 
 // Object Type class
@@ -95,16 +96,28 @@ namespace Engine
             void UpdateAABB();
 
             // Create Circle collision for the object
-            //Circle CreateCircle(const Vector2D& position) const;
+            Circle CreateCircle(const Vector2D& position) const;
 
             // get the circle collision for the object
-            //const Circle& GetCircle() const;
+            const Circle& GetCircle() const;
 
             // Set a new circle collision for the object
-            //void SetCircle(const Circle& circle);
+            void SetCircle(const Circle& circle);
 
             // Update Circle collision for the object
-            //void UpdateCircle();
+            void UpdateCircle();
+
+            // Create Line collision for the object
+            LineSegment CreateLine(const Vector2D& position) const;
+
+            // get the Line collision for the object
+            const LineSegment& GetLine() const;
+
+            // Set a new Line collision for the object
+            void SetLine(const LineSegment& line);
+
+            // Update Line collision for the object
+            void UpdateLine();
 
             // Store the specific object's type 
             //int collidedWithType;
@@ -126,7 +139,8 @@ namespace Engine
         CollisionType collisionType_;           // object collision type
 
         AABB            aabb_;                  // store AABB collision
-        //Circle        circle_;                // store Circle collision
+        Circle          circle_;                // store Circle collision
+        LineSegment     line_;                  // store Line collision
 
         bool        isColliding_;               // collision state
 

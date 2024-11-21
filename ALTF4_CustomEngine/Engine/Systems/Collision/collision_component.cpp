@@ -74,26 +74,60 @@ namespace Engine
     }
 
     // Create Circle collision for the object
-    /*Circle CollisionComponent::CreateCircle(const Vector2D& position) const
+    Circle CollisionComponent::CreateCircle(const Vector2D& position) const
     {
-        float radius = size_.x * 0.5f * scale_.x;
+        float radius = size.x * 0.5f * scale.x;
         return Circle(position, radius);
-    }*/
+    }
 
     // get the circle collision for the object
-    //const Circle& CollisionComponent::GetCircle() const { return circle_; }
+    const Circle& CollisionComponent::GetCircle() const { return circle_; }
 
     // Set a new circle collision for the object
-    /*void CollisionComponent::SetCircle(const Circle& circle)
+    void CollisionComponent::SetCircle(const Circle& circle)
     {
         circle_ = circle;
-        position_ = circle.GetCenter();
-        size_ = Vector2D(circle.GetRadius() * 2, circle.GetRadius() * 2);
-    }*/
+        position = circle.center;
+        size = Vector2D(circle.radius * 2, circle.radius * 2);
+    }
 
-    /*void CollisionComponent::UpdateCircle()
+    void CollisionComponent::UpdateCircle()
     {
-        circle_ = CreateCircle(position_);
-    }*/
+        circle_ = CreateCircle(position);
+    }
+
+    LineSegment CollisionComponent::CreateLine(const Vector2D& position) const
+    {
+        Vector2D startPt = { position.x - size.x * scale.x * 0.5f,
+                             position.y - size.y * scale.y * 0.5f };
+
+        Vector2D endPt   = { position.x + size.x * scale.x * 0.5f,
+                             position.y + size.y * scale.y * 0.5f };
+
+        return LineSegment(startPt, endPt);
+    }
+
+    // get the Line collision for the object
+    const LineSegment& CollisionComponent::GetLine() const { return line_; }
+
+    // Set a new Line collision for the object
+    void CollisionComponent::SetLine(const LineSegment& line)
+    {
+        line_ = line;
+        position = Vector2D((line.start.x + line.end.x) * 0.5f, (line.start.y + line.end.y) * 0.5f);
+
+        // Update size based on the length of the line (?)
+        float length = sqrtf((line.end.x - line.start.x) * (line.end.x - line.start.x) +
+                             (line.end.y - line.start.y) * (line.end.y - line.start.y));
+
+        size = Vector2D(length, 0.0f);
+
+    }
+
+    // Update Line collision for the object
+    void CollisionComponent::UpdateLine()
+    {
+        line_ = CreateLine(position);
+    }
 
 }

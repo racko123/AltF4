@@ -53,6 +53,7 @@ struct AABB
 		// Method to calculate the height of the Axis Align Bounding Box
 		float GetHeight() const { return max.y - min.y; }
 
+		// Member variables
 		Vector2D min;		// Minimum point of Axis Align Bounding Box (bottom left)
 		Vector2D max;		// Maximum point of Axis Align Bounding Box (top right)
 };
