@@ -31,6 +31,11 @@
 //  DECLARATION
 //===================//
 
+// Using the operator << and variadic templates to concat the arguments and return the
+// combined values as a string separated by a space
+template<typename ...Types>
+std::string ToString(Types ...args);
+
 namespace Window
 {
 	// A class for managing console input and output streams with exception handling
@@ -56,6 +61,10 @@ namespace Window
 			// Log message and print to std::cout
 			static void Log(std::string const& message);
 
+			// Log message and print to std::cout using variadic templates
+			template<typename ...Types>
+			static void LogV(Types&& ...args);
+
 			// Clear console logs
 			static void ClearLogs();
 
@@ -67,6 +76,24 @@ namespace Window
 			// FILE* consoleFile_;
 			static std::vector<std::string> consoleLogs_;
 	};
+}
+
+//===================//
+//  DEFINTION
+//===================//
+
+template<typename ...Types>
+std::string ToString(Types ...args)
+{
+	std::ostringstream oss;
+	((oss << args << ' '), ...);
+	return oss.str();
+}
+
+template<typename ...Types>
+void Window::Console::LogV(Types&& ...args)
+{
+	Log(ToString(args...));
 }
 
 #endif// __CONSOLE__
