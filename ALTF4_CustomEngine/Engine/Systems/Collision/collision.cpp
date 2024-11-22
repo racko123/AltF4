@@ -5,7 +5,8 @@
 \file       collision.cpp
 \author     Hermione See (h.see@digipen.edu)
 \co-author	Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function definitions for collision checks between objects.
+\brief      This file contains the implementation of collision detection between 2D objects
+			such as Axis-Aligned Bounding Boxes (AABBs), line segments, and circles.
 \log        13/09/24 - Created file
 */
 //========================================================================================//
@@ -34,7 +35,7 @@ void SetLineSegment(LineSegment& line,					// Line segment reference
 					const Vector2D& endPoint)			// End point of the line segment
 {
 	ComputeNormal(startPoint, endPoint, line.normal);	// Calculate normal (perpendicular to the line) y, -x
-	NormalizeVector(line.normal, line.normal);				// Normalise the normal and store in line.normal
+	NormalizeVector(line.normal, line.normal);			// Normalise the normal and store in line.normal
 
 	// Assign the start and end points to the line segment
 	line.start = startPoint;
@@ -61,12 +62,12 @@ bool IsPointOnLine(const Vector2D& point, const LineSegment& line)
 	return true;	//the point is on the line segment
 }
 
-bool CheckLineIntersection(const Vector2D& start1,				// Start point of the first line segment
-						   const Vector2D& end1,				// End point of the first line segment
-						   const Vector2D& start2,				// Start point of the second line segment
-						   const Vector2D& end2,				// End point of the second line segment
+bool CheckLineIntersection(const Vector2D& start1,				// Start point of the	first line segment
+						   const Vector2D& end1,				// End point of the		first line segment
+						   const Vector2D& start2,				// Start point of the	second line segment
+						   const Vector2D& end2,				// End point of the		second line segment
 						   Vector2D& intersectionPoint,			// Intersection point
-						   float& intersectionTime)				// Intersection time ti
+						   float& intersectionTime)				// Intersection time
 {
 
 	// Helper lambda. Calculates the orientation of three points in a 2D plane.
@@ -131,11 +132,12 @@ bool CheckLineIntersection(const Vector2D& start1,				// Start point of the firs
 
 // ---------- Axis Align Bounding Box (AABB) ----------
 
-bool CheckAABBCollision(const AABB& aabb1,
-						const Vector2D& vel1,
-						const AABB& aabb2,
-						const Vector2D& vel2,
-						float& firstTimeOfCollision) 
+// Check if there is a collision intersection between two Axis Align Bounding Box (AABB) objects
+bool CheckAABBCollision(const AABB& aabb1,				// Axis Align Bounding Box 1
+						const Vector2D& vel1,			// Velocity of AABB 1
+						const AABB& aabb2,				// Axis Aligh Bounding Box 2
+						const Vector2D& vel2,			// Velocity of AABB 2
+						float& firstTimeOfCollision)	// First time of collision
 {
 	// Initialize AABB corners
 	Vector2D bottomLeftA = aabb1.min;	// Bottom-left corner of the first AABB
@@ -278,12 +280,14 @@ bool CheckAABBCollision(const AABB& aabb1,
 	return true;
 }
 
+// Check if a point is within the Axis Align Bounding Box (AABB)
 bool IsPointWithinAABB(const Vector2D& point, const Vector2D& bottomLeft, const Vector2D& topRight)
 {
 	return point.x >= bottomLeft.x && point.x <= topRight.x &&
 		   point.y >= bottomLeft.y && point.y <= topRight.y;
 }
 
+// Get the closest point on Axis Align Bounding Box (AABB) to the given point.
 Vector2D GetClosestPointOnAABB(const Vector2D& point, const AABB& aabb)
 {
 	Vector2D closestPoint;
@@ -292,13 +296,14 @@ Vector2D GetClosestPointOnAABB(const Vector2D& point, const AABB& aabb)
 	return closestPoint;
 }
 
-bool CheckCollisionAABBLine(const AABB& aabb,		// Axis Align Bounding Box
-	const Vector2D& aabbVelocity,					// velocity of AABB
-	const LineSegment& line,						// Line segment
-	Vector2D& intersectionPoint,					// Intersection point
-	Vector2D& normalAtCollision,					// Normal vector at collision
-	float& intersectionTime,						// Intersection time ti
-	bool checkLineEdges)							// Check collision with line edges
+// Check if a line segment intersects with the Axis Align Bounding Box (AABB)
+bool CheckCollisionAABBLine(const AABB& aabb,				// Axis Align Bounding Box
+							const Vector2D& aabbVelocity,	// velocity of AABB
+							const LineSegment& line,		// Line segment
+							Vector2D& intersectionPoint,	// Intersection point
+							Vector2D& normalAtCollision,	// Normal vector at collision
+							float& intersectionTime,		// Intersection time
+							bool checkLineEdges)			// Check collision with line edges
 {
 	// Compute velocity vector (^V)
 	Vector2D V = aabbVelocity;
@@ -410,13 +415,14 @@ bool CheckCollisionAABBLine(const AABB& aabb,		// Axis Align Bounding Box
 
 }
 
-bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bounding Box between parallel offset lines
-	const AABB& aabb,								// Axis Align Bounding Box data
-	const Vector2D& aabbEnd,             			// End Axis Align Bounding Box position
-	const LineSegment& line,						// Line segment
-	Vector2D& intersectionPoint,            		// Intersection point
-	Vector2D& normalAtCollision,         			// Normal vector at collision
-	float& intersectionTime)
+// Check if there is collision between a moving Axis Align Bounding Box (AABB) and a line edge
+bool CheckMovingAABBToLineEdge(bool withinBothLines,		// Flag for Axis Align Bounding Box between parallel offset lines
+							   const AABB& aabb,			// Axis Align Bounding Box data
+							   const Vector2D& aabbEnd,		// End Axis Align Bounding Box position
+							   const LineSegment& line,		// Line segment
+							   Vector2D& intersectionPoint,	// Intersection point
+							   Vector2D& normalAtCollision,	// Normal vector at collision
+							   float& intersectionTime)
 {
 
 	// Compute center of AABB
@@ -533,13 +539,15 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 
 }
 
+
 // ---------- Circle ----------
 
+// Check if there is a collision intersection between two circles
 bool CheckCircleCollision(const Circle& circle1,				// Circle 1
-						 const Vector2D& velocity1,				// Velocity of Circle 1
-						 const Circle& circle2,					// Circle 2
-						 const Vector2D& velocity2,				// Velocity of Circle 2
-						 float& firstTimeOfCollision)			// First time of collision
+						  const Vector2D& velocity1,			// Velocity of Circle 1
+						  const Circle& circle2,				// Circle 2
+						  const Vector2D& velocity2,			// Velocity of Circle 2
+						  float& firstTimeOfCollision)			// First time of collision
 {
 	Vector2D relativeVelocity = velocity1 - velocity2;
 	Vector2D circleAToB = circle2.center - circle1.center;
@@ -583,23 +591,62 @@ bool IsPointWithinCircle(const Vector2D& point, const Circle& circle)
 	return true;	// the point is either inside the circle or on the edge of it
 }
 
-// Check if a circle collides with an AABB
-//bool CheckCollisionAABBCircle(const AABB& aabb,					// Axis Align Bounding Box
-//							const Vector2D& aabbVelocity,		// Velocity of AABB
-//							const Circle& circle,				// Circle
-//							Vector2D& intersectionPoint,		// Intersection point
-//							Vector2D& normalAtCollision,		// Normal vector at collision
-//							float& intersectionTime)			// Intersection time
-//{
-//}
+// Check if a circle collides with an Axis Align Bounding Box (AABB)
+bool CheckCollisionAABBCircle(const AABB& aabb,					// Axis Align Bounding Box
+							  const Vector2D& aabbVelocity,		// Velocity of AABB
+							  const Circle& circle,				// Circle
+							  const Vector2D& circleVelocity,	// Velocity of Circle
+							  Vector2D& intersectionPoint,		// Intersection point
+							  Vector2D& normalAtCollision,		// Normal vector at collision
+							  float& intersectionTime)			// Intersection time
+{
+	Vector2D relativeVelocity = aabbVelocity - circleVelocity;
 
+	// Check if the circle is already intersecting the AABB
+	Vector2D closestPoint = GetClosestPointOnAABB(circle.center, aabb);
+	Vector2D circleToClosestPoint = closestPoint - circle.center;
+	// Do the comparison using squared values so don't need to touch square root (and thus preserve accuracy)
+	float squaredDistance = ComputeSquareDistance(closestPoint);
+	float squaredRadius = circle.radius * circle.radius;
+	if (squaredDistance < squaredRadius)
+	{
+		intersectionPoint = closestPoint;
+		normalAtCollision = ComputeNormal(circleToClosestPoint);
+		intersectionTime = 0.f;	// collision happens immediately
+		return true;			// have collision!
+	}
+
+	// Check if the circle intersects the expanded AABB
+	// Expand the AABB by the radius of the circle
+	AABB expandedAABB =
+	{
+		{aabb.min.x - circle.radius, aabb.min.y - circle.radius},	// New min (bottom left corner)
+		{aabb.max.x + circle.radius, aabb.max.y + circle.radius}	// New max (top right corner)
+	};
+
+	Vector2D lineStart = circle.center;
+	Vector2D lineEnd = lineStart + relativeVelocity;
+
+	if (CheckCollisionAABBLine(expandedAABB, relativeVelocity,
+		LineSegment(lineStart, lineEnd),
+		intersectionPoint,
+		normalAtCollision,
+		intersectionTime,
+		true))
+	{ return true; }	// have collision!
+						// don't need to assign anything else because CheckCollisionAABBLine handles the rest
+	
+	return false;		// no collision
+}
+
+// Check if there is an intersection between a circle and a line segment
 bool CheckCircleLineIntersection(const Circle& circle,			// Circle
-								const Vector2D& ptEnd,			// End position of the circle's center
-								const LineSegment& line,		// Line segment
-								Vector2D& intersectionPoint,	// Intersection point
-								Vector2D& normalAtCollision,	// Normal vector at collision time
-								float& intersectionTime,		// Intersection time
-								bool checkLineEdges)			// Check collision with line edges
+								 const Vector2D& ptEnd,			// End position of the circle's center
+								 const LineSegment& line,		// Line segment
+								 Vector2D& intersectionPoint,	// Intersection point
+								 Vector2D& normalAtCollision,	// Normal vector at collision time
+								 float& intersectionTime,		// Intersection time
+								 bool checkLineEdges)			// Check collision with line edges
 {
 	Vector2D circleToEnd				 = ptEnd - circle.center;				// Calculate the velocity of the circle
 	Vector2D circleToEndNormal			 = ComputeNormal(circleToEnd);			// Calculate the normal of the circle's velocity
@@ -682,7 +729,7 @@ bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 	return CheckMovingCircleToLineEdge(true, circle, ptEnd, line, intersectionPoint, normalAtCollision, intersectionTime);
 }
 
-// Check intersection between circle and line edge
+// Check if there is an intersection between a circle and a line edge
 bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag 
 								const Circle& circle,			// Circle
 								const Vector2D& ptEnd,			// End circle position
@@ -706,7 +753,7 @@ bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag
 			float circleToLineStart_dot_V = ComputeDotProduct(circleToLineStart, normalisedCircleToEnd);
 			if (circleToLineStart_dot_V > 0)
 			{
-				//Reaching here means the circle movement is facing P0
+				// Reaching here means the circle movement is facing P0
 				Vector2D normalisedCircleNormal = ComputeNormal(normalisedCircleToEnd);
 				float distanceToStartPoint = ComputeDotProduct(circleToLineStart, normalisedCircleNormal);
 
@@ -805,14 +852,14 @@ bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag
 			}
 		}
 		else
-		{	//Else if circle is closer to P0,
+		{	// Else if circle is closer to P0,
 			float BsP1_dot_V = ComputeDotProduct(circleToLineEnd, normalisedCircleStartToEnd);
 			if (BsP1_dot_V < 0) { return false;	}	//return No Collision, moving away
 				
 			else
 			{
-				//Reaching here means the circle movement is going towards P1
-				//The next line assumes the circle at collision time with P1
+				// Reaching here means the circle movement is going towards P1
+				// The next line assumes the circle at collision time with P1
 				float collisionOffset = std::sqrt(circle.radius * circle.radius - distanceToEndPoint * distanceToEndPoint);
 				intersectionTime = (BsP1_dot_V - collisionOffset) / ComputeLength(circleToEnd);
 				if (intersectionTime <= 1)
@@ -827,8 +874,10 @@ bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag
 	return false;
 }
 
+
 // ---------- Helper Functions ----------
 
+// Calculate the normal based on the given start and end points and store it in the given normalResult vector.
 void ComputeNormal(const Vector2D& startInput, const Vector2D& endInput, Vector2D& normalResult)
 {
 	Vector2D startToEnd = endInput - startInput;				// Calculate the vector from start to end
@@ -836,17 +885,17 @@ void ComputeNormal(const Vector2D& startInput, const Vector2D& endInput, Vector2
 	NormalizeVector(normalResult, normalResult);				// Normalise the normal
 }
 
+// Calculate the normal based on the given vectorInput and store it in the given normalResult vector.
 void ComputeNormal(const Vector2D& vectorInput, Vector2D& normalResult)
 {
 	normalResult = { vectorInput.y, -vectorInput.x };			// Calculate normal (perpendicular to the line) y, -x
 	NormalizeVector(normalResult, normalResult);				// Normalise the normal and store it in the given normalResult vector
 }
 
+// Calculate the normal based on the given vector and return the result.
 Vector2D ComputeNormal(const Vector2D& vectorInput)
 {
 	Vector2D normalResult = { vectorInput.y, -vectorInput.x };	// Calculate normal (perpendicular to the line) y, -x
 	NormalizeVector(normalResult, normalResult);				// Normalise the normal
 	return normalResult;										// Return the normal vector
 }
-
-//enter tings here
