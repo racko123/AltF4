@@ -30,6 +30,17 @@
 //  DECLARATIONS
 //===================//
 
+// ---------- Helper Functions ----------
+
+// Calculate the normal based on the given start and end points and store it in the given normalResult vector.
+void ComputeNormal(const Vector2D& startInput, const Vector2D& endInput, Vector2D& normalResult);
+
+// Calculate the normal based on the given vectorInput and store it in the given normalResult vector.
+void ComputeNormal(const Vector2D& vectorInput, Vector2D& normalResult);
+
+// Calculate the normal based on the given vector.
+Vector2D ComputeNormal(const Vector2D& vectorInput);
+
 // Struct AABB (Axis-Aligned Bounding Box) represents a 2D Axis-Aligned Bounding Box
 struct AABB
 {
@@ -56,8 +67,8 @@ struct AABB
 		// Member variables
 		Vector2D min;		// Minimum point of Axis Align Bounding Box (bottom left)
 		Vector2D max;		// Maximum point of Axis Align Bounding Box (top right)
-		float height;
-		float width;
+		float height;		// height of the Axis Align Bounding Box
+		float width;		// weight of the Axis Align Bounding Box
 };
 
 // struct LineSegment represents a line segment.
@@ -78,6 +89,9 @@ struct LineSegment
 
 		// Destructor
 		~LineSegment() = default;
+
+		// Calculate line length
+		float GetLength() const { return ComputeLength(end - start); }
 
 		// Calculate line direction vector
 		void GetDirection(Vector2D& direction) const
@@ -185,31 +199,5 @@ bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag
 								Vector2D& intersectionPt,		// Intersection point
 								Vector2D& normalAtCollision,	// Normal vector at collision time
 								float& intersectionTime);		// Intersection time
-
-
-// ---------- Helper Functions ----------
-
-// Calculate the normal based on the given start and end points and store it in the given normalResult vector.
-void ComputeNormal(const Vector2D& startInput, const Vector2D& endInput, Vector2D& normalResult)
-{
-	Vector2D startToEnd = endInput - startInput;				// Calculate the vector from start to end
-	normalResult = { startToEnd.y, -startToEnd.x };				// Calculate normal (perpendicular to the line) y, -x
-	NormalizeVector(normalResult, normalResult);				// Normalise the normal
-}
-
-// Calculate the normal based on the given vectorInput and store it in the given normalResult vector.
-void ComputeNormal(const Vector2D& vectorInput, Vector2D& normalResult)
-{
-	normalResult = { vectorInput.y, -vectorInput.x };			// Calculate normal (perpendicular to the line) y, -x
-	NormalizeVector(normalResult, normalResult);				// Normalise the normal and store it in the given normalResult vector
-}
-
-// Calculate the normal based on the given vector.
-Vector2D ComputeNormal(const Vector2D& vectorInput)
-{
-	Vector2D normalResult = { vectorInput.y, -vectorInput.x };	// Calculate normal (perpendicular to the line) y, -x
-	NormalizeVector(normalResult, normalResult);				// Normalise the normal
-	return normalResult;										// Return the normal vector
-}
 
 #endif// __COLLISION__

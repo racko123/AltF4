@@ -298,7 +298,7 @@ bool CheckCollisionAABBLine(const AABB& aabb,		// Axis Align Bounding Box
 	Vector2D& intersectionPoint,					// Intersection point
 	Vector2D& normalAtCollision,					// Normal vector at collision
 	float& intersectionTime,						// Intersection time ti
-	bool checkLineEdges = true)						// Check collision with line edges
+	bool checkLineEdges)							// Check collision with line edges
 {
 	// Compute velocity vector (^V)
 	Vector2D V = aabbVelocity;
@@ -541,7 +541,7 @@ bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 								Vector2D& intersectionPoint,	// Intersection point
 								Vector2D& normalAtCollision,	// Normal vector at collision time
 								float& intersectionTime,		// Intersection time
-								bool checkLineEdges = true)		// Check collision with line edges
+								bool checkLineEdges)			// Check collision with line edges
 {
 	Vector2D circleToEnd				 = ptEnd - circle.center;				// Calculate the velocity of the circle
 	Vector2D circleToEndNormal			 = ComputeNormal(circleToEnd);			// Calculate the normal of the circle's velocity
@@ -767,6 +767,28 @@ bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag
 		}
 	}
 	return false;
+}
+
+// ---------- Helper Functions ----------
+
+void ComputeNormal(const Vector2D& startInput, const Vector2D& endInput, Vector2D& normalResult)
+{
+	Vector2D startToEnd = endInput - startInput;				// Calculate the vector from start to end
+	normalResult = { startToEnd.y, -startToEnd.x };				// Calculate normal (perpendicular to the line) y, -x
+	NormalizeVector(normalResult, normalResult);				// Normalise the normal
+}
+
+void ComputeNormal(const Vector2D& vectorInput, Vector2D& normalResult)
+{
+	normalResult = { vectorInput.y, -vectorInput.x };			// Calculate normal (perpendicular to the line) y, -x
+	NormalizeVector(normalResult, normalResult);				// Normalise the normal and store it in the given normalResult vector
+}
+
+Vector2D ComputeNormal(const Vector2D& vectorInput)
+{
+	Vector2D normalResult = { vectorInput.y, -vectorInput.x };	// Calculate normal (perpendicular to the line) y, -x
+	NormalizeVector(normalResult, normalResult);				// Normalise the normal
+	return normalResult;										// Return the normal vector
 }
 
 //enter tings here
