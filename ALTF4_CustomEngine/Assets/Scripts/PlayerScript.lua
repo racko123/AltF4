@@ -77,10 +77,6 @@ function PlayerScript:Update(identifier)
         data.transform.rotation = data.transform.rotation + data.rotationSpeed
     end
 
-    if Input:CheckKeyHeld(KEY_1) then
-        LoadScene("DefaultLevel")
-    end
-
 	if data.physics.velocity.x == 0 and data.physics.velocity.y == 0 then
 		data.audio:Pause()
 	else

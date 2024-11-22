@@ -77,6 +77,22 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("Vector2D", [](float x, float y) { return Vector2D(x, y); });
 
 	//===================//
+	//  COLOR 4D
+	//===================//
+
+	luaInterpretor.new_usertype<Color4D>(
+		// Color4D has a default constructor and a parameterised contructor
+		"Color4D", sol::no_constructor,
+		// Variables for Color4D
+		"red", &Color4D::red,
+		"green", &Color4D::green,
+		"blue", &Color4D::blue,
+		"alpha", &Color4D::alpha
+	);
+	luaInterpretor.set_function("Color4D", []() { return Color4D(PresetColor::COLOR_WHITE); });
+	luaInterpretor.set_function("Color4D", [](float r, float g, float b, float a) { return Color4D(r, g, b, a); });
+
+	//===================//
 	//  TRANSFORM CMP
 	//===================//
 
@@ -159,6 +175,23 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("GetCollision", [&services](size_t identifier)
 		{
 			return &services.GetGameObjectManager().GetComponent<CollisionComponent>(identifier);
+		});
+
+	//===================//
+	//  COLOR CMP
+	//===================//
+
+	luaInterpretor.new_usertype<ColorComponent>(
+		// ColorComponent is not allowed to be constructed
+		"ColorComponent", sol::no_constructor,
+		// Functions for ColorComponent
+		"color", &ColorComponent::color_
+	);
+
+	// Get Collision function
+	luaInterpretor.set_function("GetColor", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<ColorComponent>(identifier);
 		});
 
 	//===================//
@@ -288,6 +321,23 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//===================//
 	//  OTHER
 	//===================//
+
+	luaInterpretor.set_function("GetCameraPosition", [&services]()
+		{
+			size_t id = services.GetCameraManager().GetActiveCamera();
+			if (services.GetGameObjectManager().IsGameObjectActive(id) &&
+				services.GetGameObjectManager().IsComponentActive<TransformComponent>(id))
+			{
+				return services.GetGameObjectManager().GetComponent<TransformComponent>(id).position;
+			}
+
+			return Vector2D();
+		});
+
+	luaInterpretor.set_function("GetCurrentScene", [&services]()
+		{
+			return services.GetSceneManager().GetCurrentSceneName();
+		});
 
 	luaInterpretor.set_function("LoadScene", [&services](std::string const& name)
 		{
