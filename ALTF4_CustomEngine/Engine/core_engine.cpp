@@ -21,20 +21,21 @@
 //===================//
 
 Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
-	: 
+	:
 	// No dependencies
 	maxObjects_(maxObjects),
 	debugMode_(debugMode),
 	eventManager_(),
-	assetManager_(),	
-	inputManager_(),	
+	assetManager_(),
+	inputManager_(),
 	scriptingManager_(),
 	performanceManager_(),
-	componentManager_(maxObjects),	
+	componentManager_(maxObjects),
 	graphicsManager_(),
 	cameraManager_(),
 	fontManager_(),
 	audioManager_(),
+	aiManager_(),
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
@@ -46,11 +47,11 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	// Dont define any managers after services
 	services_
 	(
-		gameObjectManager_, 
-		componentManager_, 
-		eventManager_, 
-		inputManager_, 
-		sceneManager_, 
+		gameObjectManager_,
+		componentManager_,
+		eventManager_,
+		inputManager_,
+		sceneManager_,
 		scriptingManager_,
 		performanceManager_,
 		assetManager_,
@@ -58,7 +59,8 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 		audioManager_,
 		cameraManager_,
 		animationManager_,
-		fontManager_
+		fontManager_,
+		aiManager_
 	),
 	systemManager_(services_)
 {
@@ -84,7 +86,7 @@ void Engine::GameEngine::Initialise()
 	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
 	assetManager_.LoadFontFiles();
-	
+
 	// Setup graphics
 	for (auto const& [textureName, textureData] : assetManager_.GetAllTextures())
 	{
@@ -102,6 +104,7 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");
 	systemManager_.RegisterSystem<Engine::AudioSystem>("AudioSystem");
 	systemManager_.RegisterSystem<Engine::ForcesSystem>("ForcesSystem");
+	systemManager_.RegisterSystem<Engine::AISystem>("AISystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
@@ -121,6 +124,23 @@ void Engine::GameEngine::Update()
 		else Window::GLFWApplication::SetFullscreen();
 	}
 #endif
+	// TESTING AI PATHFINDING
+	std::vector<std::vector<int>> grid = {
+	{0, 1, 0, 0, 0},
+	{0, 1, 0, 1, 0},
+	{0, 1, 0, 1, 0},
+	{0, 1, 0, 1, 0},
+	{0, 0, 0, 1, 0}
+	};
+	std::vector<Vector2D> tmp{};
+	Vector2D start{ 0,0 };
+	Vector2D end{ 4,4 };
+	tmp = aiManager_.aStar(grid, start, end);
+	std::cout << "--START--" << std::endl;
+	for (auto& vec : tmp) {
+		std::cout << "(" << vec.x << "," << vec.y << ")" << std::endl;
+	}
+	std::cout << "--END--" << std::endl;
 
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
@@ -137,30 +157,30 @@ void Engine::GameEngine::DebugDraw()
 	// Debug Draw
 	switch (debugMode_)
 	{
-		case DebugMode::Transform:
-			systemManager_.SendSystemMessage<Engine::TransformSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Transform:
+		systemManager_.SendSystemMessage<Engine::TransformSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Collision:
-			systemManager_.SendSystemMessage<Engine::CollisionSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Collision:
+		systemManager_.SendSystemMessage<Engine::CollisionSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Physics:
-			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Physics:
+		systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Logic:
-			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Logic:
+		systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Enabled:
-			systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Enabled:
+		systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		default:
-		case DebugMode::Disabled:
-			/* No debug to draw */
-			break;
+	default:
+	case DebugMode::Disabled:
+		/* No debug to draw */
+		break;
 	}
 }
 
