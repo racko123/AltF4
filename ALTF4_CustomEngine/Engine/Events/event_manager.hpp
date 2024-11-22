@@ -45,6 +45,11 @@ namespace Engine
 		OnRemoveComponent,	// Event triggered when a component is removed 
 							// context = (name of component, object identifier) std::pair<std::string, size_t>
 
+		// Object Addition/Removal Events
+		AddObject,
+		RemoveObject,
+		ResetObject,
+
 		// Game State Events
 		OnGameStateChange,	// Event trigger when game state is changed, context = game state (char)
 
@@ -63,6 +68,11 @@ namespace Engine
 	// Component Event Type Traits
 	template<> struct EventTypeTraits<EventType::OnAddComponent> { using ContextType = std::pair<std::string, size_t>; };
 	template<> struct EventTypeTraits<EventType::OnRemoveComponent> { using ContextType = std::pair<std::string, size_t>; };
+
+	// Object Addition/Removal Event Type Traits
+	template<> struct EventTypeTraits<EventType::AddObject> { using ContextType = size_t; };
+	template<> struct EventTypeTraits<EventType::RemoveObject> { using ContextType = size_t;};
+	template<> struct EventTypeTraits<EventType::ResetObject> { using ContextType = std::string; };
 
 	// User Event Type Traits
 	template<> struct EventTypeTraits<EventType::UserDefined> { using ContextType = std::string; };

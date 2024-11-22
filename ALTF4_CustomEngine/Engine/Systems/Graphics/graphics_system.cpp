@@ -32,6 +32,15 @@ namespace Engine
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextComponent>("TextComponent");
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
+
+		EventCallbackIdentifier ObjectChange = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)
+			{
+				UNREFERENCED_PARAMETER(context);
+				GRAPHICS_MANAGER.ObjectChanged();
+			});
+		EVENT_MANAGER.Subscribe<EventType::AddObject>(ObjectChange);
+		EVENT_MANAGER.Subscribe<EventType::RemoveObject>(ObjectChange);
+		EVENT_MANAGER.Subscribe<EventType::ResetObject>(ObjectChange);
 	}
 
 
@@ -61,54 +70,60 @@ namespace Engine
 		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
-		// Clear the previous frame's layer data
-		for (auto& layer : GRAPHICS_MANAGER.renderLayer)
+		if (GRAPHICS_MANAGER.objectChangedFlag)
 		{
-			layer.second.clear(); // Clear the vector for each layer
-		}
-
-		for (int x{}; x < GRAPHICS_MANAGER.renderOrder.size(); ++x)
-		{
-			std::string layerName = GRAPHICS_MANAGER.renderOrder[x];
-			for (size_t index : GAME_OBJECT_MANAGER.GetAllGameObjectsFromLayer(layerName))
+			GRAPHICS_MANAGER.objectChangedFlag = false;
+			// Clear the previous frame's layer data
+			for (auto& layer : GRAPHICS_MANAGER.renderLayer)
 			{
-				if (transformPool.IsObjectActive(index) == false)
-				{
-					continue;
-				}
+				layer.second.clear(); // Clear the vector for each layer
+			}
 
-				if (texturePool.IsObjectActive(index))
+			for (auto& layer : GAME_OBJECT_MANAGER.GetLayers())
+			{
+				
+				std::string layerName = layer.first;
+				std::cout << layerName << std::endl;
+				for (size_t index : GAME_OBJECT_MANAGER.GetAllGameObjectsFromLayer(layerName))
 				{
-					TextureComponent& textureComponent = texturePool.GetObjectReference(index);
-					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
-				}
-				else if (animationPool.IsObjectActive(index))
-				{
-					AnimationComponent& animationComponent = animationPool.GetObjectReference(index);
-					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(animationComponent.GetCurrentTextureName(), index));
-				}
-				else if (colorPool.IsObjectActive(index))
-				{
-					ColorComponent& colorComponent = colorPool.GetObjectReference(index);
-					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
-				}
-				else if (textPool.IsObjectActive(index))
-				{
-					// TextComponent& textComponent = textPool.GetObjectReference(index);
-					GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair("default", index));
+					if (transformPool.IsObjectActive(index) == false)
+					{
+						continue;
+					}
+
+					if (texturePool.IsObjectActive(index))
+					{
+						TextureComponent& textureComponent = texturePool.GetObjectReference(index);
+						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(textureComponent.GetModelRef(), index));
+					}
+					else if (animationPool.IsObjectActive(index))
+					{
+						AnimationComponent& animationComponent = animationPool.GetObjectReference(index);
+						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(animationComponent.GetCurrentTextureName(), index));
+					}
+					else if (colorPool.IsObjectActive(index))
+					{
+						ColorComponent& colorComponent = colorPool.GetObjectReference(index);
+						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
+					}
+					else if (textPool.IsObjectActive(index))
+					{
+						// TextComponent& textComponent = textPool.GetObjectReference(index);
+						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair("default", index));
+					}
 				}
 			}
-		}
 
-		// Sort the object based on the object mesh name 
-		for (auto& layer : GRAPHICS_MANAGER.renderLayer)
-		{
-			std::sort(layer.second.begin(), layer.second.end(),
-				[](std::pair<std::string, size_t> const& a, std::pair<std::string, size_t> const& b)
-				{
-					return a.first < b.first;
-				});
-		}		
+			// Sort the object based on the object mesh name 
+			for (auto& layer : GRAPHICS_MANAGER.renderLayer)
+			{
+				std::sort(layer.second.begin(), layer.second.end(),
+					[](std::pair<std::string, size_t> const& a, std::pair<std::string, size_t> const& b)
+					{
+						return a.first < b.first;
+					});
+			}
+		}
 	}
 
 
@@ -142,9 +157,10 @@ namespace Engine
 		GRAPHICS_MANAGER.ClearInstanceTransform();
 
 		// For each layer
-		for (std::string const& layerName : GRAPHICS_MANAGER.renderOrder)
+		for (auto& layer : GAME_OBJECT_MANAGER.GetLayers())
 		{
 			// Get the objects in this layer
+			std::string const& layerName = layer.first;
 			std::vector<std::pair<std::string, size_t>>& objectIndices = GRAPHICS_MANAGER.renderLayer[layerName];
 			if (objectIndices.size() == 0)
 			{

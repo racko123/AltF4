@@ -41,6 +41,7 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 			gameObjectPool_[x].name = "NewGameObject_" + std::to_string(x);
 			poolMarker_ = x + 1;
 			activeGameObjects_.push_back(x);
+			eventManager_.Trigger<EventType::AddObject>(x);
 			return x;
 		}
 	}
@@ -59,6 +60,7 @@ void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
 	{
 		activeGameObjects_.erase(it);
 		RemoveGameObjectFromAllLayers(gameObject);
+		eventManager_.Trigger<EventType::RemoveObject>(gameObject);
 	}	
 }
 
@@ -76,6 +78,7 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 			data.prefabName = name;
 			data.LockAll();
 			componentManager_.CopyAllComponentsAtIndex(gameObject, prefabList_[x].second);
+			eventManager_.Trigger<EventType::AddObject>(x);
 			return gameObject;
 		}
 	}
@@ -89,6 +92,7 @@ Engine::GameObject Engine::GameObjectManager::CreateClone(GameObject source)
 	gameObjectPool_[gameObject] = gameObjectPool_[source];
 	gameObjectPool_[gameObject].name += "_Clone";
 	componentManager_.CopyAllComponentsAtIndex(gameObject, source);
+	eventManager_.Trigger<EventType::AddObject>(source);
 	return gameObject;
 }
 
@@ -293,6 +297,7 @@ void Engine::GameObjectManager::ResetActiveObjects()
 	activeGameObjects_.clear();
 	// Remove all layers
 	gameObjectLayers_.clear();
+	eventManager_.Trigger<EventType::ResetObject>("");
 }
 
 void Engine::GameObjectManager::ResetPrefabs()
@@ -322,6 +327,7 @@ void Engine::GameObjectManager::Reset()
 	componentManager_.Reset();
 	// Remove all layers
 	gameObjectLayers_.clear();
+	eventManager_.Trigger<EventType::ResetObject>("");
 }
 
 void Engine::GameObjectManager::Clear()
@@ -338,6 +344,8 @@ void Engine::GameObjectManager::AddGameObjectToLayer(GameObject gameObject, std:
 	//if (it != gameObjectLayers_.end())
 	//{
 		gameObjectLayers_[layerName].Add(gameObject);
+		eventManager_.Trigger<EventType::AddObject>(gameObject);
+
 	//}
 	//else
 	//{
@@ -351,6 +359,7 @@ void Engine::GameObjectManager::RemoveGameObjectFromLayer(GameObject gameObject,
 	if (it != gameObjectLayers_.end()) 
 	{
 		it->second.Remove(gameObject);
+		eventManager_.Trigger<EventType::RemoveObject>(gameObject);
 	}
 	else
 	{
@@ -364,6 +373,7 @@ void Engine::GameObjectManager::RemoveGameObjectFromAllLayers(GameObject gameObj
 	{
 		layer.Remove(gameObject);
 	}
+	eventManager_.Trigger<EventType::RemoveObject>(gameObject);
 }
 
 bool Engine::GameObjectManager::HasLayer(std::string const& layerName)
@@ -396,6 +406,7 @@ void Engine::GameObjectManager::RemoveLayerGameObjects(std::string const& layerN
 	if (it != gameObjectLayers_.end())
 	{
 		gameObjectLayers_[layerName].Clear();
+		eventManager_.Trigger<EventType::ResetObject>("");
 	}
 	else
 	{
@@ -467,7 +478,10 @@ void Engine::Layer::Add(GameObject obj)
 {
 	auto it = std::find(gameObjects_.begin(), gameObjects_.end(), obj);
 	// ensure no duplicates
-	if (it == gameObjects_.end()) gameObjects_.push_back(obj);
+	if (it == gameObjects_.end())
+	{
+		gameObjects_.push_back(obj);
+	}
 }
 
 // Remove a game object from the layer
