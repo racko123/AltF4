@@ -55,7 +55,7 @@ namespace Engine
 	class AudioManager
 	{
 		public:
-			AudioManager(int maxChannels = 512);
+			AudioManager(int maxChannels = 3);
 
 			//this function plays a sound directly without a channel
 			//example of use case: PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
@@ -71,6 +71,9 @@ namespace Engine
 				//channel->setPaused(true);
 				//channel->setPaused(false);
 			FMOD::Channel* CreateAudioChannel(FMOD::Sound const& sound);
+
+			//this function updates the fmod system
+			void UpdateFMODSystem();
 
 			//this function checks the result of FMOD functions
 			void CheckFMODResult(FMOD_RESULT result);

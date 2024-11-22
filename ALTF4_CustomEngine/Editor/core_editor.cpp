@@ -656,6 +656,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 			[this](std::string const& fileName)
 			{
 				gameEngine_.GetSceneManager().SetScene(fileName);
+				gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
 				gameEngine_.GetSceneManager().LoadScene();
 			});
 	}
@@ -1668,6 +1669,7 @@ void Editor::GameEditor::DrawInspector()
 							break;
 						}
 					}
+
 					if (ImGui::Combo("##Logic", &currentLogicIndex,
 						scriptNames.data(), static_cast<int>(scriptNames.size())))
 					{

@@ -289,6 +289,21 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  OTHER
 	//===================//
 
+	luaInterpretor.set_function("LoadScene", [&services](std::string const& name)
+		{
+			try
+			{
+				services.GetSceneManager().SetScene(name);
+				services.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+				services.GetSceneManager().LoadScene();
+				services.GetSceneManager().SetGameState(Engine::GameState::Playing);
+			}
+			catch (std::exception const& exception)
+			{
+				Window::Console::Log(exception.what());
+			}
+		});
+
 	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
 		{
 			return services.GetGameObjectManager().FindGameObjectByName(name);

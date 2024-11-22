@@ -87,6 +87,11 @@ namespace Engine
         return channel;
     }
 
+    void AudioManager::UpdateFMODSystem()
+    {
+        system_->update();
+    }
+
     void AudioManager::CheckFMODResult(FMOD_RESULT result)
     {
         if (result != FMOD_OK)  //FMOD_OK means no errors.      if there are errors,

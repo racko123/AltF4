@@ -75,6 +75,8 @@ namespace Engine
 			AudioComponent& audioComponent = audioPool.GetObjectReference(index);	//retrieve reference to audioComponent
 			UpdateAudioComponent(audioComponent);
 		}
+
+		AUDIO_MANAGER.UpdateFMODSystem();
 	}
 
 	//cleans up or finalizes any resources when the audio system is no longer needed

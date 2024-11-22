@@ -13,9 +13,10 @@
         },
         "DefaultLayer": {
             "ID": [
-                15,
+                16,
                 17,
-                18
+                18,
+                20
             ]
         },
         "MainCollision": {
@@ -27,7 +28,7 @@
         "Foreground": {
             "ID": [
                 12,
-                16
+                15
             ]
         }
     },
@@ -148,7 +149,7 @@
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 16,
+            "ID": 15,
             "Name": "SampleText_Instance",
             "Prefab": "SampleText",
             "TransformComponent": {
@@ -183,9 +184,12 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 16,
             "Name": "Animated-Object_Instance",
             "Prefab": "Animated-Object",
+            "LogicComponent": {
+                "Behaviour": "PlayerScript"
+            },
             "AnimationComponent": {
                 "Animations": {
                     "idle": {
@@ -263,6 +267,11 @@
                 ],
                 "Tag": 0
             }
+        },
+        {
+            "ID": 20,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
         }
     ]
 }

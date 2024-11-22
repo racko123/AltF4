@@ -1,0 +1,6 @@
+{
+    "Name": "LevelManager",
+    "LogicComponent": {
+        "Behaviour": "LevelLoader"
+    }
+}

@@ -1,79 +1,102 @@
 local PlayerScript = {}
 
-function PlayerScript:Start(identifier)
-    local force = GetForces(identifier)
-    local moveSpeed = 100
-    force:AddForce(Vector2D(0, -1), moveSpeed, -1, false)
-    force:AddForce(Vector2D(-1, 0), moveSpeed, -1, false)
-    force:AddForce(Vector2D(0, 1), moveSpeed, -1, false)
-    force:AddForce(Vector2D(1, 0), moveSpeed, -1, false)
+-- data map
+local DataMap = {}
+function GetData(identifier)
+    if not DataMap[identifier] then
+        DataMap[identifier] = {}
+    end
+    return DataMap[identifier]
 end
 
-function PlayerScript :Update(identifier)
-	local transform = GetTransform(identifier)
-    local scaleSpeed = 50 * DeltaTime()
-    local rotationSpeed = 180 * DeltaTime()
-	local audio = GetAudio(identifier)
-	local physics = GetPhysics(identifier)
-	local force = GetForces(identifier)
+function PlayerScript:Start(identifier)
+    -- retrieve data
+    local data = GetData(identifier)
+
+    -- set data and references
+    data.moveSpeed = 100
+    data.force = GetForces(identifier)
+    data.transform = GetTransform(identifier)
+    data.scaleSpeed = 50 * DeltaTime()
+    data.rotationSpeed = 180 * DeltaTime()
+    data.audio = GetAudio(identifier)
+    data.physics = GetPhysics(identifier)
+    
+    -- init
+    data.force:AddForce(Vector2D(0, -1), data.moveSpeed, -1, false)
+    data.force:AddForce(Vector2D(-1, 0), data.moveSpeed, -1, false)
+    data.force:AddForce(Vector2D(0, 1), data.moveSpeed, -1, false)
+    data.force:AddForce(Vector2D(1, 0), data.moveSpeed, -1, false)
+end
+
+function PlayerScript:Update(identifier)
+    -- retrieve data
+    local data = GetData(identifier)
 
 	if Input:CheckKeyHeld(KEY_W) then
-        force:SetForce(0, true)
+        data.force:SetForce(0, true)
     else
-        force:SetForce(0, false)
+        data.force:SetForce(0, false)
 	end
 
     if Input:CheckKeyHeld(KEY_A) then
-        force:SetForce(1, true)
+        data.force:SetForce(1, true)
     else
-        force:SetForce(1, false)
+        data.force:SetForce(1, false)
 	end
 
     if Input:CheckKeyHeld(KEY_S) then
-        force:SetForce(2, true)
+        data.force:SetForce(2, true)
     else
-        force:SetForce(2, false)
+        data.force:SetForce(2, false)
 	end
 
     if Input:CheckKeyHeld(KEY_D) then
-        force:SetForce(3, true)
+        data.force:SetForce(3, true)
     else
-        force:SetForce(3, false)
+        data.force:SetForce(3, false)
 	end
 
     if Input:CheckKeyHeld(KEY_UP) then
-        transform.scale.y = transform.scale.y + scaleSpeed
+        data.transform.scale.y = data.transform.scale.y + data.scaleSpeed
     end
 
     if Input:CheckKeyHeld(KEY_DOWN) then
-        transform.scale.y = transform.scale.y - scaleSpeed
+        data.transform.scale.y = data.transform.scale.y - data.scaleSpeed
     end
 
     if Input:CheckKeyHeld(KEY_LEFT) then
-        transform.scale.x = transform.scale.x - scaleSpeed
+        data.transform.scale.x = data.transform.scale.x - data.scaleSpeed
     end
 
     if Input:CheckKeyHeld(KEY_RIGHT) then
-        transform.scale.x = transform.scale.x + scaleSpeed
+        data.transform.scale.x = data.transform.scale.x + data.scaleSpeed
     end
 
     if Input:CheckKeyHeld(KEY_R) then
-        transform.rotation = transform.rotation + rotationSpeed
+        data.transform.rotation = data.transform.rotation + data.rotationSpeed
     end
 
-	if physics.velocity.x == 0 and physics.velocity.y == 0 then
-		audio:Pause()
+    if Input:CheckKeyHeld(KEY_1) then
+        LoadScene("DefaultLevel")
+    end
+
+	if data.physics.velocity.x == 0 and data.physics.velocity.y == 0 then
+		data.audio:Pause()
 	else
-		audio:Resume()
+		data.audio:Resume()
 	end
 	
 	-- play sounds
 	if Input:CheckMouseButtonTriggered(0) then
-		PlayAudioOneShot("Unlock", 0.3)
+        PlayAudioOneShot("Unlock", 0.3)
 	end
 end
 
-function PlayerScript :Exit(identifier)
+function PlayerScript:Exit(identifier)
+    -- clean up
+    local data = GetData(identifier)
+    data = nil
 end
 
 return PlayerScript

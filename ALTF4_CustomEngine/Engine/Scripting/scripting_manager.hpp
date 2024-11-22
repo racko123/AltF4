@@ -74,6 +74,9 @@ namespace Engine
 			// Return the vector of script names that can be assigned
 			std::vector<std::string> const& GetScriptNames() const;
 
+			// Returns a reference to the lua interpretor
+			sol::state& GetLuaInterpretor();
+
 			// Clear all behaviours
 			void Clear();
 

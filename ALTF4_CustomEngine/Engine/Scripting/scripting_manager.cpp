@@ -68,6 +68,7 @@ void Engine::ScriptingManager::RegisterLuaBehaviour(std::string const& behaviour
 	}
 
 	Window::Console::Log("Loaded Lua Script: " + behaviourName);
+	luaInterpretor_[behaviourName] = luaObject;
 
 	// return value optimisation
 	LuaBehaviour luaBehaviour;
@@ -142,6 +143,11 @@ void Engine::ScriptingManager::CallBehaviour(size_t identifier, std::string cons
 std::vector<std::string> const& Engine::ScriptingManager::GetScriptNames() const
 {
 	return scriptNames_;
+}
+
+sol::state& Engine::ScriptingManager::GetLuaInterpretor()
+{
+	return luaInterpretor_;
 }
 
 void Engine::ScriptingManager::Clear()
