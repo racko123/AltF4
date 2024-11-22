@@ -3,8 +3,8 @@
 //========================================================================================*/
 /*!
 \file       audio_component.hpp
-\author     ang zi hui (a.zihui@digipen.edu)
-\brief      
+\author     Ang Zi Hui (a.zihui@digipen.edu)
+\brief      This file includes function declarations for the audio component class.
 \log        16/10/24 - created file
 */
 //========================================================================================//

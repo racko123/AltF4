@@ -25,6 +25,8 @@
 //  DEFINITIONS
 //===================//
 
+#define EPSILON 1e-6
+
 // ---------- Line ----------
 
 void SetLineSegment(LineSegment& line,					// Line segment reference
@@ -66,13 +68,12 @@ bool CheckLineIntersection(const Vector2D& start1,				// Start point of the firs
 						   Vector2D& intersectionPoint,			// Intersection point
 						   float& intersectionTime)				// Intersection time ti
 {
-	const float EPSILON = 1e-6;	//need this to account for floating point precision errors
 
 	// Helper lambda. Calculates the orientation of three points in a 2D plane.
 	// if val == 0 (or more accurately, if fabs(val)<EPSILON), the points all lie on the same line. returns 0
 	// if val > 0, the orientation of the three points forms a clockwise turn					 returns 1
 	// if val < 0, the orientation of the three points forms a anti-clockwise turn.				 returns 2
-	auto ComputeOrientation = [EPSILON](Vector2D point1, Vector2D point2, Vector2D point3)
+	auto ComputeOrientation = [](Vector2D point1, Vector2D point2, Vector2D point3)
 		{
 			float orientationValue = (point2.y - point1.y) * (point3.x - point2.x) -
 										(point2.x - point1.x) * (point3.y - point2.y);
@@ -121,9 +122,8 @@ bool CheckLineIntersection(const Vector2D& start1,				// Start point of the firs
 		if (std::max(start2.x, end2.x) >= std::min(line1.start.x, line1.end.x) &&
 			std::min(start2.x, end2.x) <= std::max(line1.start.x, line1.end.x) &&
 			std::max(start2.y, end2.y) >= std::min(line1.start.y, line1.end.y) &&
-			std::min(start2.y, end2.y) <= std::max(line1.start.y, line1.end.y)) {
-			return true;
-		}
+			std::min(start2.y, end2.y) <= std::max(line1.start.y, line1.end.y))
+		{ return true; }
 	}
 
 	return false;
@@ -147,7 +147,7 @@ bool CheckAABBCollision(const AABB& aabb1,
 	if (((topRightA.x > bottomLeftB.x) && (bottomLeftA.x < topRightB.x)) &&
 		((topRightA.y > bottomLeftB.y) && (bottomLeftA.y < topRightB.y)))
 	{ 
-		firstTimeOfCollision = 0.0f;
+		firstTimeOfCollision = 0.f;
 		return true;
 	}
 
@@ -443,8 +443,8 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 	Vector2D halfExtents = (aabb.max - aabb.min) / 2.0f;
 
 	// Compute AABB extents projections onto the axis
-	float extentProjection = abs(ComputeDotProduct(M, Vector2D(halfExtents.x, 0))) +
-							 abs(ComputeDotProduct(M, Vector2D(0, halfExtents.y)));
+	float extentProjection = std::abs(ComputeDotProduct(M, Vector2D(halfExtents.x, 0))) +
+							std::abs(ComputeDotProduct(M, Vector2D(0, halfExtents.y)));
 
 	if (withinBothLines)
 	{
@@ -461,17 +461,18 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 				float distStart = ComputeDotProduct(BsP0, Mn);
 
 				// Check if AABB movement is going towards P0 (start)
-				if (abs(distStart) > extentProjection) return 0;	// no collision
+				if (std::abs(distStart) > extentProjection) return 0;	// no collision
 
 				// The next line assumes the circle at collision time with P0
 				// Compute s = sqrt(R*R - dist0*dist0)
-				float s = sqrtf(extentProjection * extentProjection - distStart * distStart);
+				float s = std::sqrtf(extentProjection * extentProjection - distStart * distStart);
 
 				// float ti = (m – s) / V.Length();
 				intersectionTime = (m - s) / ComputeLength(V);
 
 				// if (ti <= 1)
-				if (intersectionTime <= 1) {
+				if (intersectionTime <= 1)
+				{
 
 					// Bi = Bs + ~V * ti
 					intersectionPoint = aabbCenter + V * intersectionTime;
@@ -500,17 +501,18 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 				float distEnd = ComputeDotProduct(BsP1, Mn);
 
 				// Check if AABB movement is going towards P0 (start)
-				if (abs(distEnd) > extentProjection) return 0;	// no collision
+				if (std::abs(distEnd) > extentProjection) return 0;	// no collision
 
 				// The next line assumes the circle at collision time with P0
 				// Compute s = sqrt(R*R - dist1*dist1)
-				float s = sqrtf(extentProjection * extentProjection - distEnd * distEnd);
+				float s = std::sqrtf(extentProjection * extentProjection - distEnd * distEnd);
 
 				// float ti = (m – s) / V.Length();
 				intersectionTime = (m - s) / ComputeLength(V);
 
 				// if (ti <= 1)
-				if (intersectionTime <= 1) {
+				if (intersectionTime <= 1)
+				{
 
 					// Bi = Bs + ~V * ti
 					intersectionPoint = aabbCenter + V * intersectionTime;
@@ -536,7 +538,7 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 								const Vector2D& ptEnd,			// End position of the circle's center
 								const LineSegment& line,		// Line segment
-								Vector2D& intersectionPt,		// Intersection point
+								Vector2D& intersectionPoint,	// Intersection point
 								Vector2D& normalAtCollision,	// Normal vector at collision time
 								float& intersectionTime,		// Intersection time
 								bool checkLineEdges = true)		// Check collision with line edges
@@ -573,7 +575,7 @@ bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 			// Check if the intersection time is within 0 to 1, means that it's a valid time
 			if (0.f <= intersectionTime && intersectionTime <= 1.f)
 			{
-				intersectionPt = circle.center + circleToEnd * intersectionTime;
+				intersectionPoint = circle.center + circleToEnd * intersectionTime;
 				normalAtCollision = -(line.normal);
 				return true;	//have collision!
 			}
@@ -581,7 +583,7 @@ bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 		else// Otherwise,
 		{
 			// if no collision is detected, check whether the circle intersects with the edge of the line
-			return CheckMovingCircleToLineEdge(false, circle, ptEnd, line, intersectionPt, normalAtCollision, intersectionTime);
+			return CheckMovingCircleToLineEdge(false, circle, ptEnd, line, intersectionPoint, normalAtCollision, intersectionTime);
 		}
 	}
 	// Otherwise, check if the circle is in front of the line relative to its radius
@@ -607,7 +609,7 @@ bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 			// Check if the intersection time is within 0 to 1, means that it's a valid time
 			if (0.f <= intersectionTime && intersectionTime <= 1.f)
 			{
-				intersectionPt = circle.center + circleToEnd * intersectionTime;
+				intersectionPoint = circle.center + circleToEnd * intersectionTime;
 				normalAtCollision = line.normal;
 				return true;	//have collision!
 			}
@@ -615,11 +617,11 @@ bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 		else// Otherwise,
 		{
 			// if no collision is detected, check whether the circle intersects with the edge of the line
-			return CheckMovingCircleToLineEdge(false, circle, ptEnd, line, intersectionPt, normalAtCollision, intersectionTime);
+			return CheckMovingCircleToLineEdge(false, circle, ptEnd, line, intersectionPoint, normalAtCollision, intersectionTime);
 		}
 	}
 	// If no collision is detected, check whether the circle intersects with the edge of the line
-	return CheckMovingCircleToLineEdge(true, circle, ptEnd, line, intersectionPt, normalAtCollision, intersectionTime);
+	return CheckMovingCircleToLineEdge(true, circle, ptEnd, line, intersectionPoint, normalAtCollision, intersectionTime);
 }
 
 // Check intersection between circle and line edge
@@ -627,9 +629,144 @@ bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag
 								const Circle& circle,			// Circle
 								const Vector2D& ptEnd,			// End circle position
 								const LineSegment& line,		// Line segment
-								Vector2D& intersectionPt,		// Intersection point
+								Vector2D& intersectionPoint,	// Intersection point
 								Vector2D& normalAtCollision,	// Normal vector at collision time
 								float& intersectionTime)		// Intersection time
-{}
+{
+	// If the circle is starting from inbetween both imaginary lines,
+	if (withinBothLines)
+	{
+		Vector2D lineStartToEnd = line.end - line.start;
+		Vector2D circleToLineStart = line.start - circle.center;	
+		Vector2D circleToLineEnd = line.end - circle.center;
+		float circleToLineStartDotLineStartToEnd = ComputeDotProduct(circleToLineStart, lineStartToEnd);
+
+		if (circleToLineStartDotLineStartToEnd > 0)
+		{
+			Vector2D circleToEnd = ptEnd - circle.center;
+			Vector2D normalisedCircleToEnd = NormalizeVector(circleToEnd);
+			float circleToLineStart_dot_V = ComputeDotProduct(circleToLineStart, normalisedCircleToEnd);
+			if (circleToLineStart_dot_V > 0)
+			{
+				//Reaching here means the circle movement is facing P0
+				Vector2D normalisedCircleNormal = ComputeNormal(normalisedCircleToEnd);
+				float distanceToStartPoint = ComputeDotProduct(circleToLineStart, normalisedCircleNormal);
+
+				if (std::abs(distanceToStartPoint) > circle.radius) { return 0; }	//If dist0 is larger than radius of circle, return no collision
+				
+				//Reaching here means the circle movement is going towards P0
+
+				//The next line assumes the circle at collision time with P0
+				float collisionOffset = std::sqrt(circle.radius * circle.radius - distanceToStartPoint * distanceToStartPoint);
+				intersectionTime = (circleToLineStart_dot_V - collisionOffset) / ComputeLength(circleToEnd);
+				if (intersectionTime <= 1)
+				{
+					intersectionPoint = circle.center + (circleToEnd * intersectionTime);
+					NormalizeVector(intersectionPoint - line.start, normalAtCollision);
+					return true;
+				}
+			}
+		}
+		else
+		{
+			Vector2D circleToEnd = ptEnd - circle.center;
+			Vector2D normalisedCircleStartToEnd;
+			NormalizeVector(normalisedCircleStartToEnd, circleToEnd);
+			float BsP1_dot_V = ComputeDotProduct(circleToLineEnd, normalisedCircleStartToEnd);
+
+			if (BsP1_dot_V > 0)
+			{
+				// Reaching here means the circle movement is facing P1
+				Vector2D normalisedCircleNormal = NormalizeVector(normalisedCircleStartToEnd);
+				float distanceToEndPoint = ComputeDotProduct(circleToLineEnd, normalisedCircleNormal);
+				// If dist1 is larger than radius of circle, return no collision
+				if (std::abs(distanceToEndPoint) > circle.radius) { return false; }
+				
+				// Reaching here means the circle movement is going towards P1
+				// The next line assumes the circle at collision time with P1
+				float collisionOffset = std::sqrt(circle.radius * circle.radius - distanceToEndPoint * distanceToEndPoint);
+				intersectionTime = (BsP1_dot_V - collisionOffset) / ComputeLength(circleToEnd);
+				if (intersectionTime <= 1)
+				{
+					intersectionPoint = circle.center + circleToEnd * intersectionTime;
+					NormalizeVector(intersectionPoint - line.end, normalAtCollision);
+					return true;
+				}
+			}
+		}
+	}
+	// Otherwise, if the circle is not starting inbetween both imaginary lines,
+	else
+	{
+		//Check which line edge,P0 or P1, is closer to the velocity vector V
+		bool lineStartSide = false;
+
+		Vector2D circleCenterToLineStart = line.start - circle.center;	
+		Vector2D circleToLineEnd = line.end - circle.center;
+		Vector2D circleToEnd = ptEnd - circle.center;
+
+		Vector2D normalisedCircleStartToEnd = NormalizeVector(circleToEnd);
+		Vector2D normalisedCircleNormal = ComputeNormal(normalisedCircleStartToEnd);
+
+		float distanceToStartPoint = ComputeDotProduct(circleCenterToLineStart, normalisedCircleNormal);
+		float distanceToEndPoint = ComputeDotProduct(circleToLineEnd, normalisedCircleNormal);
+		float distanceToStartPointAbsolute = std::abs(distanceToStartPoint);
+		float distanceToEndPointAbsolute = std::abs(distanceToEndPoint);
+
+		if (distanceToStartPointAbsolute > circle.radius && distanceToEndPointAbsolute > circle.radius)
+		{ return false;	}	//return no collision
+		
+		else if (distanceToStartPointAbsolute <= circle.radius && distanceToEndPointAbsolute <= circle.radius)
+		{
+			float m0 = ComputeDotProduct(circleCenterToLineStart, normalisedCircleStartToEnd);
+			float m1 = ComputeDotProduct(circleToLineEnd, normalisedCircleStartToEnd);	
+			if (std::abs(m0) < std::abs(m1)) { lineStartSide = true; }
+			else { lineStartSide = false; }
+		}
+		else if (distanceToStartPointAbsolute <= circle.radius) { lineStartSide = true; }
+		else { lineStartSide = false; }
+
+		if (lineStartSide)
+		{
+			float circleCenterToLineStart_dot_V = ComputeDotProduct(circleCenterToLineStart, normalisedCircleStartToEnd);
+
+			if (circleCenterToLineStart_dot_V < 0) { return false; }						//return No Collision, moving away
+		
+			else
+			{																	
+				//Reaching here means the circle movement is going towards P0
+				//The next line assumes the circle at collision time with P0
+				float collisionOffset = std::sqrt(circle.radius * circle.radius - distanceToStartPoint * distanceToStartPoint);
+				intersectionTime = (circleCenterToLineStart_dot_V - collisionOffset) / ComputeLength(circleToEnd);
+				if (intersectionTime <= 1)
+				{
+					intersectionPoint = circle.center + circleToEnd * intersectionTime;
+					NormalizeVector(intersectionPoint - line.start, normalAtCollision);
+					return true;
+				}
+			}
+		}
+		else
+		{	//Else if circle is closer to P0,
+			float BsP1_dot_V = ComputeDotProduct(circleToLineEnd, normalisedCircleStartToEnd);
+			if (BsP1_dot_V < 0) { return false;	}	//return No Collision, moving away
+				
+			else
+			{
+				//Reaching here means the circle movement is going towards P1
+				//The next line assumes the circle at collision time with P1
+				float collisionOffset = std::sqrt(circle.radius * circle.radius - distanceToEndPoint * distanceToEndPoint);
+				intersectionTime = (BsP1_dot_V - collisionOffset) / ComputeLength(circleToEnd);
+				if (intersectionTime <= 1)
+				{
+					intersectionPoint = circle.center + circleToEnd * intersectionTime;
+					NormalizeVector(intersectionPoint - line.end, normalAtCollision);
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
 
 //enter tings here

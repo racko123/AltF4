@@ -23,9 +23,7 @@
 namespace Engine
 {
 	void AudioComponent::SetChannel(FMODChannelPtr channel) 
-	{ 
-		channel_ = channel; 
-	}
+	{ channel_ = channel; }
 
 	void AudioComponent::SetUpAudio(std::string const& fileName, float startVolume, bool loopable, bool playImmediate)
 	{
@@ -34,9 +32,7 @@ namespace Engine
 		isLooping = loopable;
 		
 		if (playImmediate)
-		{
-			SetPlay();
-		}
+		{ SetPlay(); }
 	}
 
 	void AudioComponent::SetResume() 
@@ -52,9 +48,7 @@ namespace Engine
 	{
 		volume = newVolume;
 		if (isPlaying && channel_ != nullptr)
-		{
-			channel_->setVolume(newVolume);
-		}
+		{ channel_->setVolume(newVolume); }
 	}
 
 	void AudioComponent::TogglePause()

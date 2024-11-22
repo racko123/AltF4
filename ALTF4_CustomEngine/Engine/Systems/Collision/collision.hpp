@@ -56,6 +56,8 @@ struct AABB
 		// Member variables
 		Vector2D min;		// Minimum point of Axis Align Bounding Box (bottom left)
 		Vector2D max;		// Maximum point of Axis Align Bounding Box (top right)
+		float height;
+		float width;
 };
 
 // struct LineSegment represents a line segment.
@@ -76,9 +78,6 @@ struct LineSegment
 
 		// Destructor
 		~LineSegment() = default;
-
-		// Calculate line length
-		float GetLength() const { return ComputeLength(end - start); }
 
 		// Calculate line direction vector
 		void GetDirection(Vector2D& direction) const
@@ -170,7 +169,7 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,            // Flag for Axis
 // ---------- Circle ----------
 
 // Check intersection between circle and line
-bool CheckCircleLineIntersection(const Circle& circle,			//Circle
+bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 								 const Vector2D& ptEnd,			// End circle position
 								 const LineSegment& line,		// Line segment
 								 Vector2D& intersectionPt,		// Intersection point
