@@ -535,6 +535,64 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,// Flag for Axis Align Bound
 
 // ---------- Circle ----------
 
+bool CheckCircleCollision(const Circle& circle1,				// Circle 1
+						 const Vector2D& velocity1,				// Velocity of Circle 1
+						 const Circle& circle2,					// Circle 2
+						 const Vector2D& velocity2,				// Velocity of Circle 2
+						 float& firstTimeOfCollision)			// First time of collision
+{
+	Vector2D relativeVelocity = velocity1 - velocity2;
+	Vector2D circleAToB = circle2.center - circle1.center;
+
+	// Check for immediate overlap
+	float combinedCircleRadius = circle1.radius + circle2.radius;
+	float distanceBetweenCircles = ComputeLength(circleAToB);
+	if (distanceBetweenCircles < combinedCircleRadius) { return true; }
+
+	// Check if circle1 is behind circle2 in the direction of their relative velocity
+	float relativeVelocityMagnitude = ComputeLength(relativeVelocity);
+
+	if (relativeVelocityMagnitude == 0.f) { return false; } // not moving toward each other, will not collide
+
+	Vector2D normalizedRelativeVelocity = NormalizeVector(relativeVelocity);
+
+	float m = ComputeDotProduct(circleAToB, normalizedRelativeVelocity);
+
+	// Check if the circles are too far apart or moving away from each other
+	float squaredDistance = ComputeSquareDistance(circleAToB);
+	float squaredCombinedRadius = combinedCircleRadius * combinedCircleRadius;
+
+	float dist0 = squaredDistance - m * m;
+
+	if (dist0 >= squaredCombinedRadius) { return false; } //reject
+
+	float squaredCollisionOffset = squaredCombinedRadius - dist0;
+	float adjustedDistance = std::sqrt(dist0);
+	float collisionOffset = std::sqrt(squaredCollisionOffset);
+	firstTimeOfCollision = (m - collisionOffset) / relativeVelocityMagnitude;
+
+	if (0.f < firstTimeOfCollision && firstTimeOfCollision < 1.f) { return true; }
+	else { return false; }
+}
+
+// Check if a point is within a circle
+bool IsPointWithinCircle(const Vector2D& point, const Circle& circle)
+{
+	float squaredDistance = ComputeSquareDistance(point, circle.center);
+	if (squaredDistance > circle.radius * circle.radius) { return false; }
+	return true;	// the point is either inside the circle or on the edge of it
+}
+
+// Check if a circle collides with an AABB
+//bool CheckCollisionAABBCircle(const AABB& aabb,					// Axis Align Bounding Box
+//							const Vector2D& aabbVelocity,		// Velocity of AABB
+//							const Circle& circle,				// Circle
+//							Vector2D& intersectionPoint,		// Intersection point
+//							Vector2D& normalAtCollision,		// Normal vector at collision
+//							float& intersectionTime)			// Intersection time
+//{
+//}
+
 bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 								const Vector2D& ptEnd,			// End position of the circle's center
 								const LineSegment& line,		// Line segment

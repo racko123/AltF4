@@ -98,6 +98,9 @@ float ComputeDistance(const Vector2D& inputVector1, const Vector2D& inputVector2
 //This function computes the square distance between two 2D vectors.
 float ComputeSquareDistance(const Vector2D& inputVector1, const Vector2D& inputVector2);
 
+//This function computes the square distance of a 2D vector.
+float ComputeSquareDistance(const Vector2D& inputVector);
+
 //This function computes the dot product of two 2D vectors.
 float ComputeDotProduct(const Vector2D& inputVector1, const Vector2D& inputVector2);
 

@@ -162,6 +162,10 @@ float ComputeSquareDistance(const Vector2D& inputVector1, const Vector2D& inputV
 	return ComputeSquareLength(resultVector);
 }
 
+//This function computes the square distance of a 2D vector.
+float ComputeSquareDistance(const Vector2D& inputVector)
+{ return ComputeSquareLength(inputVector); }
+
 //This function computes the dot product of two 2D vectors.
 float ComputeDotProduct(const Vector2D& inputVector1, const Vector2D& inputVector2)
 { return inputVector1.x * inputVector2.x + inputVector1.y * inputVector2.y; }

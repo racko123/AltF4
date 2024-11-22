@@ -175,18 +175,36 @@ bool CheckMovingAABBToLineEdge(bool withinBothLines,            // Flag for Axis
 							   const AABB& aabb,                // Axis Align Bounding Box data
 							   const Vector2D& aabbEnd,         // End Axis Align Bounding Box position
 							   const LineSegment& line,			// Line segment
-							   Vector2D& intersectionPt,        // Intersection point
+							   Vector2D& intersectionPoint,     // Intersection point
 						   	   Vector2D& normalAtCollision,     // Normal vector at collision
 							   float& intersectionTime);		// Intersection time ti
 
 
 // ---------- Circle ----------
 
+// Check if there is a collision intersection between two circles
+bool CheckCircleCollision(const Circle& circle1,				// Circle 1
+						 const Vector2D& velocity1,				// Velocity of Circle 1
+						 const Circle& circle2,					// Circle 2
+						 const Vector2D& velocity2,				// Velocity of Circle 2
+						 float& firstTimeOfCollision);			// First time of collision
+
+// Check if a point is within a circle
+bool IsPointWithinCircle(const Vector2D& point, const Circle& circle);
+
+// Check if a circle collides with an AABB
+//bool CheckCollisionAABBCircle(const AABB& aabb,					// Axis Align Bounding Box
+//							const Vector2D& aabbVelocity,		// Velocity of AABB
+//							const Circle& circle,				// Circle
+//							Vector2D& intersectionPoint,		// Intersection point
+//							Vector2D& normalAtCollision,		// Normal vector at collision
+//							float& intersectionTime);			// Intersection time
+
 // Check intersection between circle and line
 bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 								 const Vector2D& ptEnd,			// End circle position
 								 const LineSegment& line,		// Line segment
-								 Vector2D& intersectionPt,		// Intersection point
+								 Vector2D& intersectionPoint,	// Intersection point
 								 Vector2D& normalAtCollision,	// Normal vector at collision time
 								 float& intersectionTime,		// Intersection time
 								 bool checkLineEdges = true);	// Check collision with line edges
@@ -196,7 +214,7 @@ bool CheckMovingCircleToLineEdge(bool withinBothLines,			// Flag
 								const Circle& circle,			// Circle
 								const Vector2D& ptEnd,			// End circle position
 								const LineSegment& line,		// Line segment
-								Vector2D& intersectionPt,		// Intersection point
+								Vector2D& intersectionPoint,	// Intersection point
 								Vector2D& normalAtCollision,	// Normal vector at collision time
 								float& intersectionTime);		// Intersection time
 
