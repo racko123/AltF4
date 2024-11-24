@@ -9,6 +9,10 @@ function GetData(identifier)
     return DataMap[identifier]
 end
 
+function PlayerScript:Test(identifier)
+    Log("Called by an external source for ID" .. identifier)
+end
+
 function PlayerScript:Start(identifier)
     -- retrieve data
     local data = GetData(identifier)
@@ -33,7 +37,7 @@ function PlayerScript:Update(identifier)
     -- retrieve data
     local data = GetData(identifier)
 
-	if Input:CheckKeyHeld(KEY_W) then
+    if Input:CheckKeyHeld(KEY_W) then
         data.force:SetForce(0, true)
     else
         data.force:SetForce(0, false)

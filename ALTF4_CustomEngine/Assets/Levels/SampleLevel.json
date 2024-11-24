@@ -6,6 +6,11 @@
                 11
             ]
         },
+        "Middleground": {
+            "ID": [
+                14
+            ]
+        },
         "DefaultLayer": {
             "ID": [
                 17,
@@ -13,22 +18,17 @@
                 19
             ]
         },
-        "Middleground": {
+        "MainCollision": {
             "ID": [
-                14
+                13,
+                14,
+                12
             ]
         },
         "Foreground": {
             "ID": [
                 13,
                 16
-            ]
-        },
-        "MainCollision": {
-            "ID": [
-                13,
-                14,
-                12
             ]
         },
         "UserInterface": {
@@ -192,9 +192,6 @@
             "ID": 17,
             "Name": "Animated-Object_Instance",
             "Prefab": "Animated-Object",
-            "LogicComponent": {
-                "Behaviour": "PlayerScript"
-            },
             "AnimationComponent": {
                 "Animations": {
                     "idle": {

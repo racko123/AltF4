@@ -10,6 +10,7 @@ function BGMScript:Start(identifier)
 	SetMasterVolume(masterVolume)
 	local audio = GetAudio(identifier)
 	audio:SetUp(bgm, bgmVolume, true, true)
+	CallExtern("PlayerScript", "Test", 69)
 end
 
 function BGMScript:Update(identifier)

@@ -74,6 +74,9 @@ namespace Engine
 			// Return the vector of script names that can be assigned
 			std::vector<std::string> const& GetScriptNames() const;
 
+			// Calls a function from a behaviour in the global namespace stored in the lua state
+			void CallExtern(std::string const& behaviourName, std::string const& functionName, size_t identifier);
+
 			// Returns a reference to the lua interpretor
 			sol::state& GetLuaInterpretor();
 

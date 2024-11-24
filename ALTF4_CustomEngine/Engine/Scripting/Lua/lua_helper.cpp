@@ -334,6 +334,11 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return Vector2D();
 		});
 
+	luaInterpretor.set_function("CallExtern", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier)
+		{
+			services.GetScriptingManager().CallExtern(behaviourName, coroutineName, identifier);
+		});
+
 	luaInterpretor.set_function("GetCurrentScene", [&services]()
 		{
 			return services.GetSceneManager().GetCurrentSceneName();
