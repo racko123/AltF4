@@ -76,6 +76,9 @@ namespace Engine
 
 			// Calls a function from a behaviour in the global namespace stored in the lua state
 			void CallExtern(std::string const& behaviourName, std::string const& functionName, size_t identifier);
+			
+			// Calls a function with parameters from a behaviour in the global namespace stored in the lua state
+			void CallExternWithParams(std::string const& behaviourName, std::string const& functionName, size_t identifier, sol::table params);
 
 			// Returns a reference to the lua interpretor
 			sol::state& GetLuaInterpretor();

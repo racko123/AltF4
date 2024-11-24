@@ -406,6 +406,11 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			services.GetScriptingManager().CallExtern(behaviourName, coroutineName, identifier);
 		});
 
+	luaInterpretor.set_function("CallExternWithParams", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier, sol::table table)
+		{
+			services.GetScriptingManager().CallExternWithParams(behaviourName, coroutineName, identifier, table);
+		});
+
 	//===================//
 	//  SCENE MANAGEMENT
 	//===================//

@@ -9,10 +9,24 @@ function BulletScript:GetData(identifier)
     return DataMap[identifier]
 end
 
-function BulletScript:Start(identifier)
+function BulletScript:SetUp(identifier, params)
     local data = BulletScript:GetData(identifier)
-    data.duration = 3
+    data.duration = params.duration
     data.current = 0
+    
+    -- render object    
+    AddObjectToLayer(identifier, params.layer)
+
+    -- set position
+    local transform = GetTransform(identifier)
+    transform.position = params.position
+
+    -- set force  
+    local force = GetForces(identifier)
+    force:AddForce(params.direction, params.speed, params.duration, true)
+end
+
+function BulletScript:Start(identifier)
 end
 
 function BulletScript:Update(identifier)

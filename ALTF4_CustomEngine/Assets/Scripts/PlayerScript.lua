@@ -14,16 +14,19 @@ function PlayerScript:Shoot(identifier)
     
     -- create bullet
     local bulletInstance = CreateInstance("Bullet")
-    local bulletTransform = GetTransform(bulletInstance)
-    bulletTransform.position = transform.position
-    AddObjectToLayer(bulletInstance, "Foreground")
-
+    
     -- set trajectory
     local mousePos = Input:CheckMousePos()
-    local direction = mousePos - transform.position
-    local normaliseVector = NormaliseVector(direction)
-    local bulletForce = GetForces(bulletInstance)
-    bulletForce:AddForce(normaliseVector, 300, 3, true)
+    local trajectory = mousePos - GetCameraPosition() - transform.position
+
+    local params = {
+         duration = 3,
+         speed = 100,
+         direction = NormaliseVector(trajectory),
+         position = transform.position,
+         layer = "Foreground"
+    }
+    CallExternWithParams("BulletScript", "SetUp", bulletInstance, params)
 end
 
 function PlayerScript:Test(identifier)
