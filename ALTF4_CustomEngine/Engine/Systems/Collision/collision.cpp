@@ -591,6 +591,21 @@ bool IsPointWithinCircle(const Vector2D& point, const Circle& circle)
 	return true;	// the point is either inside the circle or on the edge of it
 }
 
+// Get the closest point on the circle to the given point.
+Vector2D GetClosestPointOnCircle(const Vector2D& point, const Circle& circle)
+{
+	// Compare distance between point and centre of circle vs radius of circle
+	Vector2D circleToPoint = point - circle.center;
+	float distance = ComputeLength(circleToPoint);
+	// If the point is inside or on the circle, return the point itself
+	if (distance <= circle.radius) { return point; }
+
+	// Otherwise, find the closest point by projecting the unit vector outward to the circle's perimeter
+	Vector2D normalisedDirection = NormalizeVector(circleToPoint);
+	Vector2D closestPoint = circle.center + normalisedDirection * circle.radius;
+	return closestPoint;
+}
+
 // Check if a circle collides with an Axis Align Bounding Box (AABB)
 bool CheckCollisionAABBCircle(const AABB& aabb,					// Axis Align Bounding Box
 							  const Vector2D& aabbVelocity,		// Velocity of AABB

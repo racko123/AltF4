@@ -196,6 +196,11 @@ bool CheckCircleCollision(const Circle& circle1,				// Circle 1
 // Check if a point is within a circle
 bool IsPointWithinCircle(const Vector2D& point, const Circle& circle);
 
+// Get the closest point on the circle to the given point.
+// If the point is inside the circle, the closest point is the point itself.
+// If the point is outside the circle, the closest point is the nearest boundary of the circle.
+Vector2D GetClosestPointOnCircle(const Vector2D& point, const Circle& circle);
+
 // Check if a circle collides with an Axis Align Bounding Box (AABB)
 bool CheckCollisionAABBCircle(const AABB& aabb,					// Axis Align Bounding Box
 							  const Vector2D& aabbVelocity,		// Velocity of AABB
