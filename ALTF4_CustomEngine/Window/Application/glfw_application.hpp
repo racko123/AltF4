@@ -87,9 +87,14 @@ namespace Window
 		// Sets the window size
 		static void SetWindowSize(int width, int height);
 
-		// Sets full screen / windowed
+		// Sets the window to full screen mode
 		static void SetFullscreen();
+
+		// Sets the window to windowed mode
 		static void SetWindowed();
+
+		// Terminates the glfw application
+		static void Quit();
 
 		//===================//
 		// Data Members
@@ -140,6 +145,8 @@ namespace Window
 
 		// Aspect Ratio of the window
 		static inline GLdouble windowAspectRatio;
+
+		// Default aspect ratio for the window calculated using the default width and height
 		static const inline GLdouble windowDefaultAspectRatio{ static_cast<GLdouble>(windowDefaultWidth) / windowDefaultHeight };
 
 		// Time between previous and current frames

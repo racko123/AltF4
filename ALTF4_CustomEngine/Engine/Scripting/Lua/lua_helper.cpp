@@ -8,6 +8,7 @@
 			registering them with the scripting manager. This file also handle bindings to
 			allow Lua to interface with C++ functions namely SystemServices.
 \log		14/09/24 - Created file
+			21/11/24 - Added new functions to lua to interface with C++ functions
 */
 //========================================================================================//
 
@@ -414,6 +415,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//===================//
 	//  SCENE MANAGEMENT
 	//===================//
+
+	luaInterpretor.set_function("QuitApplication", [&services]()
+		{
+			services.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+			Window::GLFWApplication::Quit();
+		});
 
 	luaInterpretor.set_function("GetCurrentScene", [&services]()
 		{
