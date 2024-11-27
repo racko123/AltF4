@@ -507,20 +507,6 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  GAME PLAY
 	//===================//
 
-	luaInterpretor.set_function("GetRandomInt", [](int maxNum) -> int {
-		if (maxNum < 0) {
-			throw std::invalid_argument("maxNum must be non-negative");
-		}
-
-		// Random number generator setup
-		std::random_device rd;  // Random device for seeding
-		std::mt19937 gen(rd()); // Mersenne Twister engine
-		std::uniform_int_distribution<int> dist(1, maxNum);
-
-		// Generate random integer
-		return dist(gen);
-		});
-
 	luaInterpretor.set_function("GetRandomPosition", [](Vector2D bottomLeft, Vector2D topRight)
 		{
 			// Ensure valid input (bottomLeft should be less than topRight)
@@ -530,14 +516,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			}
 
 			// Random number generator setup
-			std::random_device rd;  // Random device for seeding
-			std::mt19937 gen(rd()); // Mersenne Twister engine
 			std::uniform_real_distribution<float> xDist(bottomLeft.x, topRight.x);
 			std::uniform_real_distribution<float> yDist(bottomLeft.y, topRight.y);
 
 			// Generate random position
-			float randomX = xDist(gen);
-			float randomY = yDist(gen);
+			float randomX = xDist(dre);
+			float randomY = yDist(dre);
 
 			return Vector2D(randomX, randomY);
 		});
@@ -547,8 +531,10 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			auto& transformPool = services.GetComponentManager().GetComponentPool<TransformComponent>();
 			GameObject newEnemy = services.GetGameObjectManager().CreatePrefabInstance(enemyName);
 			TransformComponent& transformComponent = transformPool.GetObjectReference(newEnemy);
-			transformComponent.position = pos;		
+			transformComponent.position = pos;
 			services.GetGameObjectManager().AddGameObjectToLayer(newEnemy, layer);
+		});
+
 	//===================//
 	//  COLLISIONS
 	//===================//

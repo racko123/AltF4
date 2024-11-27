@@ -9,11 +9,11 @@ local reset = true
 local clear = false
 local minRoomSize = {x = 0, y = 0}
 local maxRoomSize = {x = 0, y = 0}
-local enemies = {"Slime", "Wraith"}
+local enemies = {"Slime"}
 local roomOffset = {x = 50, y = 50}
 
 function RoomScript:Start(identifier)
-    playerIdentifier = FindObject("Player");
+    playerIdentifier = FindObject("Player_Instance");
 
     -- Get room's position and room size
     local transform = GetTransform(identifier)
@@ -39,9 +39,9 @@ function RoomScript:Update(identifier)
         local minRoomSizeVec = Vector2D(minRoomSize.x + roomOffset.x, minRoomSize.y + roomOffset.y)
         local maxRoomSizeVec = Vector2D(maxRoomSize.x - roomOffset.x, maxRoomSize.y - roomOffset.y)
         -- Generate enemy count and spawn enemies
-        enemyCount = GetRandomInt(maxEnemyCount)
+        enemyCount = RandomInt(1, maxEnemyCount)
         for i = 1, enemyCount do
-            local randomEnemyIndex = GetRandomInt(#enemies)
+            local randomEnemyIndex = RandomInt(1, #enemies)
             local enemy = enemies[randomEnemyIndex]
             local randPos = GetRandomPosition(minRoomSizeVec, maxRoomSizeVec)
             SpawnEnemy(enemy, randPos, "Middleground")

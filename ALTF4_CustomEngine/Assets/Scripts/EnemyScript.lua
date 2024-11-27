@@ -6,7 +6,7 @@ end
 function EnemyScript:Update(identifier)
     local pursuitDistance = 50
     local transform = GetTransform(identifier)
-    local target = FindObject("Player")
+    local target = FindObject("Player_Instance")
 
     if transform and target then
         local targetTransform = GetTransform(target)
