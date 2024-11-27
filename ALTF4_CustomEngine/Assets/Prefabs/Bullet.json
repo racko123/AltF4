@@ -27,6 +27,15 @@
         ],
         "Tag": 0
     },
+    "CollisionComponent": {
+        "CollisionType": 2,
+        "Scale": [
+            1.0,
+            1.0
+        ],
+        "IsStatic": false,
+        "EnableReflection": true
+    },
     "ColorComponent": {
         "ModelReference": "circle",
         "ShaderReference": "color",

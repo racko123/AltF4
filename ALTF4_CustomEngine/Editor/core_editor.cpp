@@ -1436,6 +1436,14 @@ void Editor::GameEditor::DrawInspector()
 						collision.scale = (Vector2D(scaleX, scaleY));
 					}
 
+					// Collision Is Static
+					ImGui::Text("Is Static:");
+					ImGui::Checkbox("##IsStatic", &collision.isStatic);
+
+					// Collision Enable Reflection
+					ImGui::Text("Enable Reflection:");
+					ImGui::Checkbox("##EnableReflection", &collision.enableReflection);
+
 					// Remove Component
 					if (ImGui::Button("Remove Collision"))
 					{

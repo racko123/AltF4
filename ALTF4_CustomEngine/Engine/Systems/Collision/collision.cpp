@@ -330,7 +330,7 @@ bool CheckCollisionAABBLine(const AABB& aabb,				// Axis Align Bounding Box
 	float P0 = ComputeDotProduct(line.normal, line.start);
 
 	float BsP0 = Bs - P0;
-	float P0Bs = P0 - Bs;
+	//float P0Bs = P0 - Bs;
 
 	// Check if AABB is starting from inside the offset lines
 	if (BsP0 <= -extentProjection)
@@ -575,7 +575,7 @@ bool CheckCircleCollision(const Circle& circle1,				// Circle 1
 	if (dist0 >= squaredCombinedRadius) { return false; } //reject
 
 	float squaredCollisionOffset = squaredCombinedRadius - dist0;
-	float adjustedDistance = std::sqrt(dist0);
+	//float adjustedDistance = std::sqrt(dist0);
 	float collisionOffset = std::sqrt(squaredCollisionOffset);
 	firstTimeOfCollision = (m - collisionOffset) / relativeVelocityMagnitude;
 
@@ -663,6 +663,7 @@ bool CheckCircleLineIntersection(const Circle& circle,			// Circle
 								 float& intersectionTime,		// Intersection time
 								 bool checkLineEdges)			// Check collision with line edges
 {
+	UNREFERENCED_PARAMETER(checkLineEdges);
 	Vector2D circleToEnd				 = ptEnd - circle.center;				// Calculate the velocity of the circle
 	Vector2D circleToEndNormal			 = ComputeNormal(circleToEnd);			// Calculate the normal of the circle's velocity
 	Vector2D circleToEndNormalisedNormal = NormalizeVector(circleToEndNormal);	// Normalize the normal of the circle's velocity

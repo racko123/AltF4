@@ -54,7 +54,7 @@ namespace Engine
 	}
 
 	std::vector<Vector2D> AIManager::aStar(std::vector<std::vector<int>>& grid, Vector2D start, Vector2D goal) {
-		int rows = grid.size(), cols = grid[0].size();
+		int rows = static_cast<int>(grid.size()), cols = static_cast<int>(grid[0].size());
 
 		// Priority queue for open set
 		std::priority_queue<Node*, std::vector<Node*>, CompareF> openSet;
@@ -78,14 +78,18 @@ namespace Engine
 				return reconstructPath(current);
 			}
 
-			int id = current->pos.y * cols + current->pos.x; // Unique ID for the node (column-major representation)
+			int id = static_cast<int>(current->pos.y * cols + current->pos.x); // Unique ID for the node (column-major representation)
 			closedSet[id] = current;
 
 			// Explore neighbors
 			std::vector<Vector2D> directions = { {0, 1}, {1, 0}, {0, -1}, {-1, 0} }; // Right, Down, Left, Up
 			for (auto& dir : directions) {
 				Vector2D neighborPos = current->pos + dir;
-				if (neighborPos.x < 0 || neighborPos.x >= cols || neighborPos.y < 0 || neighborPos.y >= rows || grid[neighborPos.y][neighborPos.x] == 1) {
+				if (neighborPos.x < 0 || 
+					neighborPos.x >= cols || 
+					neighborPos.y < 0 || 
+					neighborPos.y >= rows || 
+					grid[static_cast<size_t>(neighborPos.y)][static_cast<size_t>(neighborPos.x)] == 1) {
 					continue; // Skip out-of-bounds or blocked cells
 				}
 

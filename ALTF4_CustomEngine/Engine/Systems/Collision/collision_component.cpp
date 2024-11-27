@@ -74,10 +74,10 @@ namespace Engine
     }
 
     // Create Circle collision for the object
-    Circle CollisionComponent::CreateCircle(const Vector2D& position) const
+    Circle CollisionComponent::CreateCircle(const Vector2D& newPosition) const
     {
         float radius = size.x * 0.5f * scale.x;
-        return Circle(position, radius);
+        return Circle(newPosition, radius);
     }
 
     // get the circle collision for the object
@@ -96,13 +96,13 @@ namespace Engine
         circle_ = CreateCircle(position);
     }
 
-    LineSegment CollisionComponent::CreateLine(const Vector2D& position) const
+    LineSegment CollisionComponent::CreateLine(const Vector2D& newPosition) const
     {
-        Vector2D startPt = { position.x - size.x * scale.x * 0.5f,
-                             position.y - size.y * scale.y * 0.5f };
+        Vector2D startPt = { newPosition.x - size.x * scale.x * 0.5f,
+                             newPosition.y - size.y * scale.y * 0.5f };
 
-        Vector2D endPt   = { position.x + size.x * scale.x * 0.5f,
-                             position.y + size.y * scale.y * 0.5f };
+        Vector2D endPt   = { newPosition.x + size.x * scale.x * 0.5f,
+                             newPosition.y + size.y * scale.y * 0.5f };
 
         return LineSegment(startPt, endPt);
     }

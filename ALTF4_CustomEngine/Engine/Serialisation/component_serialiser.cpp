@@ -94,8 +94,9 @@ namespace Engine
 	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) {
 
 		jsonFile["CollisionType"] = component.GetCollisionType();
-		jsonFile["Scale"] = { component.GetScale().x, component.GetScale().y};
-		// Still not sure what to put for collision if any
+		jsonFile["Scale"] = { component.scale.x, component.scale.y};
+		jsonFile["IsStatic"] = component.isStatic;
+		jsonFile["EnableReflection"] = component.enableReflection;
 	}
 
 	// Deserialises the data in CollisionComponent
@@ -103,10 +104,11 @@ namespace Engine
 
 		component.SetCollisionType(GetData<CollisionType>(jsonFile, "CollisionType", component.GetCollisionType()));
 		Vector2D scale{};
-		scale.x = GetArrayData<float>(jsonFile, "Scale", 0, component.GetScale().x);
-		scale.y = GetArrayData<float>(jsonFile, "Scale", 1, component.GetScale().y);
-		component.SetScale(scale);
-		// Still not sure what to put for collision if any
+		scale.x = GetArrayData<float>(jsonFile, "Scale", 0, component.scale.x);
+		scale.y = GetArrayData<float>(jsonFile, "Scale", 1, component.scale.y);
+		component.scale = scale;
+		component.isStatic = GetData<bool>(jsonFile, "IsStatic", false);
+		component.enableReflection = GetData<bool>(jsonFile, "EnableReflection", false);
 	}
 
 	// Serialises the data in ColorComponent

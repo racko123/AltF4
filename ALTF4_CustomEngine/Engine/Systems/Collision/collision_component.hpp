@@ -96,7 +96,7 @@ namespace Engine
             void UpdateAABB();
 
             // Create Circle collision for the object
-            Circle CreateCircle(const Vector2D& position) const;
+            Circle CreateCircle(const Vector2D& newPosition) const;
 
             // get the circle collision for the object
             const Circle& GetCircle() const;
@@ -108,7 +108,7 @@ namespace Engine
             void UpdateCircle();
 
             // Create Line collision for the object
-            LineSegment CreateLine(const Vector2D& position) const;
+            LineSegment CreateLine(const Vector2D& newPosition) const;
 
             // get the Line collision for the object
             const LineSegment& GetLine() const;

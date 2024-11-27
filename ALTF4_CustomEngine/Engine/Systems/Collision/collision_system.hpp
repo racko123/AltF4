@@ -84,7 +84,7 @@ namespace Engine
             ObjectPool<TransformComponent>& transformPool);
 
         // validate and remove duplicate collision pairs
-        std::vector<CollisionPair> ValidateCollisionPairs(const std::vector<CollisionPair>& potentialPairs);
+        std::vector<CollisionPair> ValidateCollisionPairs(const std::vector<CollisionPair>& collisionPairs);
 
         // processing of collision status
         std::vector<CollisionPair> ProcessCollisions(const std::vector<CollisionPair>& validatedPairs,

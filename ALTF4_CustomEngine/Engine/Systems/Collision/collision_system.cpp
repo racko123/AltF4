@@ -64,11 +64,11 @@ namespace Engine
             std::vector<CollisionPair> collidingPairs = ProcessCollisions(validatedPairs, collisionPool, physicsPool);
 
             // Check if each collision pair need to be reflected
-            std::vector<CollisionPair> reflectionPairs = FilterReflectionPairs(
+            std::vector<CollisionPair> filteredPairs = FilterReflectionPairs(
                 collidingPairs, collisionPool);
 
             // Process the reflection vector for remaining vectors
-            ProcessReflectionPairs(collisionPool, physicsPool, reflectionPairs);
+            ProcessReflectionPairs(collisionPool, physicsPool, filteredPairs);
         }
 
     }
@@ -290,13 +290,13 @@ namespace Engine
     }
 
     std::vector<CollisionPair> CollisionSystem::ValidateCollisionPairs(
-        const std::vector<CollisionPair>& potentialPairs)
+        const std::vector<CollisionPair>& collisionPairs)
     {
 
         std::vector<CollisionPair> validatedPairs;
         std::vector<std::pair<size_t, size_t>> processedPairs;
 
-        for (const auto& pair : potentialPairs)
+        for (const auto& pair : collisionPairs)
         {
             // maller index is always first to prevent duplicates
             size_t minIndex = std::min(pair.objectAIndex, pair.objectBIndex);
