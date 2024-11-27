@@ -24,12 +24,12 @@
 //  DEFINITION
 //===================//
 
+//This function loads an audio file and prepares it for playback using the FMOD sound system
 Engine::FMODSoundPtr Engine::AudioLoader::LoadAudioFile(
-    AudioManager& manager, 
-    std::string const& filePath,
-    AudioType type)
+    AudioManager& manager,      // reference to audio manager which facilitates interactions with FMOD
+    std::string const& filePath,// path to the audio file
+    AudioType type)             // audio type (BGM/SFX)
 {
-    // Load sound
     FMOD::Sound* audioFile;
 
     //determine the mode of the audio to be played based on the audio type

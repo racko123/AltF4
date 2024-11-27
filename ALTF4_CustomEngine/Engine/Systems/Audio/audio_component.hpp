@@ -3,19 +3,19 @@
 //========================================================================================*/
 /*!
 \file       audio_component.hpp
-\author     ang zi hui (a.zihui@digipen.edu)
+\author     Ang Zi Hui (a.zihui@digipen.edu)
 \brief      This file contains the declarations for the AudioComponent class, which is
             responsible for managing audio playback in individual components.
 \log        16/10/24 - created file
 */
 //========================================================================================//
 
-// header guard
+// Header Guard
 #ifndef __AUDIO_COMPONENT__
 #define __AUDIO_COMPONENT__
 
 //===================//
-//  headers
+//  HEADERS
 //===================//
 
 // Pre-compiled header for standard libraries
@@ -31,17 +31,8 @@
 
 namespace Engine
 {
-	// unique ptr wrapper for channels
-	//struct FMODChannelDeleter
-	//{
-	//	inline void operator()(FMOD::Channel*) const
-	//	{
-	//		// do not delete directly
-	//		// handled by fmod
-	//	}
-	//};
-	using FMODChannelPtr = FMOD::Channel*;// , FMODChannelDeleter > ;
-	// std::unique_ptr<Channel> 
+	// Type alias
+	using FMODChannelPtr = FMOD::Channel*;
 
 	class AudioComponent : public Component
 	{
@@ -49,43 +40,46 @@ namespace Engine
 			// private variables exposed to system
 			friend class AudioSystem;
 
-			//variables
-			float volume;			//volume of the audio
-			bool isPlaying;			//whether the audio is playing
-			bool isMuted;			//whether the audio is muted
-			bool isLooping;			//whether the audio is looping
-			bool isPaused;			//whether the audio is paused 
-			std::string audioFile;	//name of audio file
+			// Variables
+			float volume;			// Volume of the audio
+			bool isPlaying;			// Boolean for whether the audio is playing
+			bool isMuted;			// Boolean for whether the audio is muted
+			bool isLooping;			// Boolean for whether the audio is looping
+			bool isPaused;			// Boolean for whether the audio is paused 
+			std::string audioFile;	// Name of audio file
 
-			// this function sets up the params for audio component
-			void SetUpAudio(std::string const& fileName, float startVolume, bool loopable, bool playImmediate = false);
+			// This function sets up the audio parameters
+			void SetUpAudio(std::string const& fileName,		// The path to the audio file to be used
+										float startVolume,		// The starting volume level of the audio
+										bool loopable,			// Whether the audio should loop when finished
+										bool playImmediate);	// Whether to start playing the audio immediately after setup
 
 			// helper functions to control audio channel
 
-			//this function sets the volume of the audio playback.
+			// This function sets the volume of the audio playback.
 			void SetVolume(float newVolume);
 
-			//this function toggles the pause state of the audio playback.
+			// This function toggles the pause state of the audio playback.
 			void TogglePause();
 
-			//this function pauses audio playback.
+			// This function pauses audio playback.
 			void SetPause();
 
-			//this function plays audio playback from the beginning.
+			// This function plays audio playback from the beginning.
 			void SetPlay();
 
-			//this function resumes audio playback.
+			// This function resumes audio playback.
 			void SetResume();
 
-			//this function stops audio playback and resets the channel.
+			// This function stops audio playback and resets the channel.
 			void SetStop();
 		
 		private:
-			//this function assigns a specific audio channel to the audio component
+			// This function assigns a specific audio channel to the audio component
 			void SetChannel(FMODChannelPtr channel);
 
-			std::string audioFileCache;
-			FMODChannelPtr channel_;
+			std::string audioFileCache;	//audio file
+			FMODChannelPtr channel_;	//smart ptr managing the FMOD channel
 
 	};	//end of class AudioComponent
 

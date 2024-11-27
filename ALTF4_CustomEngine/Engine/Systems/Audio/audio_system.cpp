@@ -26,7 +26,10 @@ namespace Engine
 	// anonymous namespace // helper functions
 	namespace
 	{
+		// This function converts a decibel (dB) value to its corresponding linear volume scale
 		float dBToVolume(float dB)		{ return powf(10.f, 0.05f * dB); }
+
+		// This function converts a linear volume value to its corresponding decibel (dB) scale.
 		float VolumeTodB(float volume)	{ return 20.0f * log10f(volume); }
 	}
 
@@ -47,23 +50,23 @@ namespace Engine
 				auto& data = context.GetContext<EventType::OnGameStateChange>();
 				switch (static_cast<GameState>(data)) // char to GameState
 				{
-				case GameState::Paused:
-					PauseAllAudio();
-					break;
+					case GameState::Paused:
+						PauseAllAudio();
+						break;
 
-				case GameState::Resume:
-					ResumeAllAudio();
-					break;
+					case GameState::Resume:
+						ResumeAllAudio();
+						break;
 
-				case GameState::Stopped:
-					ClearAllAudio();
-					break;
+					case GameState::Stopped:
+						ClearAllAudio();
+						break;
 				}
 			});
 		EVENT_MANAGER.Subscribe<EventType::OnGameStateChange>(onGameStateChange);
 	}
 
-	//updates the audio system
+	// This function updates the audio system
 	void AudioSystem::Update()
 	{
 		//retrieve object pool for audio components
@@ -79,14 +82,18 @@ namespace Engine
 		AUDIO_MANAGER.UpdateFMODSystem();
 	}
 
-	//cleans up or finalizes any resources when the audio system is no longer needed
+	// This function cleans up or finalizes any resources when the audio system is no longer needed
 	void AudioSystem::Terminate() {}
 
+	// This function updates the audio component
 	void AudioSystem::UpdateAudioComponent(AudioComponent& component)
 	{
-		if (component.isPlaying == false ||
-			(component.channel_ != nullptr && component.audioFile == component.audioFileCache)) return;
+		if (component.isPlaying == false ||	//not playing audio
+			(component.channel_ != nullptr &&	//channel is still valid
+				component.audioFile == component.audioFileCache)) // audio file hasn't changed
+			return;
 
+		// Handle audio file change by stopping the current channel and updating the cache
 		if (component.audioFile != component.audioFileCache)
 		{
 			// cache prev flag
@@ -101,6 +108,7 @@ namespace Engine
 		AssetManager& assetManager = services_.GetAssetManager();
 		AudioManager& audioManager = services_.GetAudioManager();
 
+		// Check if the audio file exists and create the corresponding channel
 		if (assetManager.HasSound(component.audioFile))
 		{
 			component.SetChannel(audioManager.CreateAudioChannel(assetManager.GetSound(component.audioFile)));
@@ -116,6 +124,8 @@ namespace Engine
 			//component.channel_->setPaused(true);
 		}
 	}
+
+	// This function pauses all audio currently playing
 	void AudioSystem::PauseAllAudio()
 	{
 		// clear cache
@@ -139,6 +149,7 @@ namespace Engine
 		pauseFlag = true;
 	}
 
+	// This function pauses all audio previously paused
 	void AudioSystem::ResumeAllAudio()
 	{
 		// resume should only be done if PauseAllAudio is first called
@@ -157,6 +168,7 @@ namespace Engine
 		pauseFlag = false;
 	}
 
+	// This function clears all currently active audio
 	void AudioSystem::ClearAllAudio()
 	{
 		//retrieve object pool for audio components
@@ -169,4 +181,5 @@ namespace Engine
 			audioComponent.SetStop();
 		}
 	}
+
 }	//end of namespace Engine

@@ -38,25 +38,37 @@ namespace Engine
 
 			//pure virtual functions must be overidden in derived classes
 
-			//initialises the audio system by registering the AudioComponent
-			//this allows the system to interact with audio components
+			// This function initialises the audio system by registering the AudioComponent,
+			// this allows the system to interact with audio components
 			void Initialise() override;
 
-			//updates the audio system
+			// This function updates the audio system
 			void Update() override;
 
-			//cleans up or finalizes any resources when the audio system is no longer needed
+			// This function cleans up or finalizes any resources when the audio system is no longer needed
 			void Terminate() override;
 
+			// This function updates the audio component
 			void UpdateAudioComponent(AudioComponent& audioComponent);
 
+			// This function pauses all audio currently playing
 			void PauseAllAudio();
+
+			// This function pauses all audio previously paused
 			void ResumeAllAudio();
+
+			// This function clears all currently active audio
 			void ClearAllAudio();
 
 		private:
+
+			// flag to track whether audio was previously paused
 			bool pauseFlag = false;
+
+			// a cache to store the indices of audio components that are currently paused
+			// so can easily keep track and resume previously paused audio
 			std::vector<size_t> pausedAudioCache{};
+
 	}; //end of class AudioSystem
 
 } //end of namespace Engine
