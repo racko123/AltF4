@@ -327,4 +327,13 @@ namespace Engine
 		component.textColor.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.textColor.alpha);
 	}
 
+	void ComponentSerialiser::Serialise(DataComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["Data"] = component.value;
+	}
+
+	void ComponentSerialiser::Deserialise(DataComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		component.value = GetData<std::string>(jsonFile, "Data", component.value);
+	}
 }

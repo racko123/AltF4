@@ -1,6 +1,5 @@
 local LevelLoader = {}
 
-
 local isLoading = false
 local elapsedTime = 0
 local duration = 1.5
@@ -31,17 +30,15 @@ function LevelLoader:Update(identifier)
             return
         end
         fader.color.alpha = 1
-        LoadScene(sceneName)
+
+        if sceneName == "Quit" then
+            QuitApplication()
+        else
+            LoadScene(sceneName)
+        end
+
         isLoading = false
         elapsedTime = 0
-    else
-        if Input:CheckKeyTriggered(KEY_1) then
-            isLoading = true
-            sceneName = "DefaultLevel"
-        elseif Input:CheckKeyTriggered(KEY_2) then
-            isLoading = true
-            sceneName = "SampleLevel"
-        end
     end
 end
 

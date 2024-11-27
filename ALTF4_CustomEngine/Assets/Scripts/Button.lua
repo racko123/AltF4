@@ -23,8 +23,14 @@ function Button:Update(identifier)
 	local mousePos = Input:CheckMousePos()
 	local transform = GetTransform(identifier)
 
-	-- logic
 	if IsPointInBox(mousePos, transform.position, transform.scale) then
+		if Input:CheckMouseButtonTriggered(0) then
+			local params = { 
+				sceneName = GetData(identifier).value
+			}
+			CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+		end
+
 		transform.position = data.hoverPosition
 		transform.scale = data.hoverScale
 	else

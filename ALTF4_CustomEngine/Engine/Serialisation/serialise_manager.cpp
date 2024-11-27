@@ -109,6 +109,16 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(prefab), jsonFile["LogicComponent"]);
 		}
 
+		if (jsonFile.contains("DataComponent"))
+		{
+			if (manager.IsComponentActive<DataComponent>(prefab) == false)
+			{
+				manager.AddComponent<DataComponent>(prefab);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<DataComponent>(prefab), jsonFile["DataComponent"]);
+		}
+
 		if (jsonFile.contains("CameraComponent"))
 		{
 			if (manager.IsComponentActive<CameraComponent>(prefab) == false)
@@ -470,6 +480,17 @@ namespace Engine
 			if (isPrefab) manager.GetObjectData(gameObject).lockLogic = false;
 		}
 
+		if (jsonFile.contains("DataComponent"))
+		{
+			if (manager.IsComponentActive<DataComponent>(gameObject) == false)
+			{
+				manager.AddComponent<DataComponent>(gameObject);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<DataComponent>(gameObject), jsonFile["DataComponent"]);
+			if (isPrefab) manager.GetObjectData(gameObject).lockData = false;
+		}
+
 		if (jsonFile.contains("CameraComponent"))
 		{
 			if (manager.IsComponentActive<CameraComponent>(gameObject) == false)
@@ -584,6 +605,12 @@ namespace Engine
 		{
 			if (data.isPrefabInstance == false || data.lockLogic == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<LogicComponent>(obj), jsonFile["LogicComponent"]);
+		}
+
+		if (manager.IsComponentActive<DataComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockData == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<DataComponent>(obj), jsonFile["DataComponent"]);
 		}
 
 		if (manager.IsComponentActive<CameraComponent>(obj))

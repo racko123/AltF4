@@ -71,6 +71,9 @@
             },
             "LogicComponent": {
                 "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "SampleLevel"
             }
         },
         {
@@ -149,6 +152,12 @@
             "TextureComponent": {
                 "ModelReference": "UI_Menu_Quit_Button",
                 "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "Quit"
             }
         },
         {

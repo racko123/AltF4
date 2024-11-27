@@ -50,6 +50,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 {
 	// Initialise Lua
 	luaInterpretor.open_libraries(sol::lib::base, sol::lib::math);
+	luaInterpretor.open_libraries(sol::lib::base, sol::lib::table);
 
 	luaInterpretor.set_function("Log", &Window::Console::Log);
 
@@ -189,7 +190,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.new_usertype<ColorComponent>(
 		// ColorComponent is not allowed to be constructed
 		"ColorComponent", sol::no_constructor,
-		// Functions for ColorComponent
+		// Variables for ColorComponent
 		"color", &ColorComponent::color_
 	);
 
@@ -323,6 +324,23 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				Window::Console::Log("Lua Code Error: PlayAudioOneShot with an invalid audioFile");
 			}
 		});
+	
+	//===================//
+	//  DATA CMP
+	//===================//
+
+	luaInterpretor.new_usertype<DataComponent>(
+		// DataComponent is not allowed to be constructed
+		"DataComponent", sol::no_constructor,
+		// Variables for DataComponent
+		"value", &DataComponent::value
+	);
+
+	// Get Data function
+	luaInterpretor.set_function("GetData", [&services](size_t identifier)
+		{
+			return services.GetGameObjectManager().GetComponent<DataComponent>(identifier);
+		});
 
 	//===================//
 	//  OBJECT MANAGEMENT
@@ -390,7 +408,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				return services.GetGameObjectManager().GetComponent<TransformComponent>(id).position;
 			}
 
-			return Vector2D();
+			return Vector2D(Window::GLFWApplication::windowDefaultWidth / 2.0f, Window::GLFWApplication::windowDefaultHeight / 2.0f);
 		});
 
 	//===================//
@@ -462,14 +480,5 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			Vector2D bottomLeft = boxPosition - halfSize;
 			Vector2D topRight = boxPosition + halfSize;
 			return IsPointWithinAABB(point, bottomLeft, topRight);
-		});
-	
-	//===================//
-	//  DATA MANAGEMENT
-	//===================//
-
-	luaInterpretor.set_function("GetData", [&services](size_t identifier)
-		{
-			services.GetGameObjectManager().GetComponent<LogicComponent>(identifier);
 		});
 }

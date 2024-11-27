@@ -1017,6 +1017,15 @@ void Editor::GameEditor::DrawInspector()
 					}
 				}
 
+				// Add Data Component
+				if (gameObjectManager.IsComponentActive<Engine::DataComponent>(selectedIdentifier_) == false)
+				{
+					if (ImGui::MenuItem("Add Data"))
+					{
+						gameObjectManager.AddComponent<Engine::DataComponent>(selectedIdentifier_);
+					}
+				}
+
 				// Add Camera Component
 				if (gameObjectManager.IsComponentActive<Engine::CameraComponent>(selectedIdentifier_) == false)
 				{
@@ -1169,6 +1178,12 @@ void Editor::GameEditor::DrawInspector()
 					if (data.lockLogic && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LogicComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockData && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::DataComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::DataComponent>
 							(index, selectedIdentifier_);
 					}
 
@@ -1644,7 +1659,7 @@ void Editor::GameEditor::DrawInspector()
 					Engine::LogicComponent& logic =
 						gameObjectManager.GetComponent<Engine::LogicComponent>(selectedIdentifier_);
 
-					ImGui::BeginDisabled(objectData.lockLogic);
+					ImGui::BeginDisabled(objectData.lockData);
 
 					// Logic
 					ImGui::Text("Logic:");
@@ -1688,6 +1703,48 @@ void Editor::GameEditor::DrawInspector()
 					if (ImGui::Button("Remove Logic"))
 					{
 						gameObjectManager.RemoveComponent<Engine::LogicComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
+			else if (component == "DataComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::DataComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockData ? "Locked##Data" : "Unlocked##Data"))
+					{
+						objectData.lockData = !objectData.lockData;
+						if (objectData.lockData == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::DataComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::DataComponent& data =
+						gameObjectManager.GetComponent<Engine::DataComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockData);
+
+					// Data
+					ImGui::Text("Data:");
+					ImGui::InputText("##Data", &data.value);
+
+					// Remove Component
+					if (ImGui::Button("Remove Data"))
+					{
+						gameObjectManager.RemoveComponent<Engine::DataComponent>(selectedIdentifier_);
 					}
 
 					ImGui::EndDisabled();
@@ -2286,6 +2343,16 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::MenuItem("Add Logic"))
 				{
 					gameObjectManager.AddComponent<Engine::LogicComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Data Component
+			if (gameObjectManager.IsComponentActive<Engine::DataComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Data"))
+				{
+					gameObjectManager.AddComponent<Engine::DataComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -3083,6 +3150,11 @@ void Editor::GameEditor::DrawDiagonostic()
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LogicComponent>(identifier))
 			{
 				memory += sizeof(Engine::LogicComponent);
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::DataComponent>(identifier))
+			{
+				memory += sizeof(Engine::DataComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TimerComponent>(identifier))

@@ -140,6 +140,32 @@ void Engine::ScriptingManager::CallBehaviour(size_t identifier, std::string cons
 	}
 }
 
+sol::table Engine::ScriptingManager::ParseDataToMap(std::string const& data)
+{
+	try
+	{
+		std::string lua_code = "return " + data;
+		sol::object result_obj = luaInterpretor_.script(lua_code);
+
+		if (result_obj.is<sol::table>())
+		{
+			// return object as table
+			return result_obj.as<sol::table>();
+		}
+		else
+		{
+			Window::Console::Log("Result is not a Lua table.");
+		}
+	}
+	catch (std::exception const& exception)
+	{
+		Window::Console::LogV("Error parsing Lua code:", exception.what());
+	}
+
+	// return empty table
+	return luaInterpretor_.create_table();
+}
+
 std::vector<std::string> const& Engine::ScriptingManager::GetScriptNames() const
 {
 	return scriptNames_;

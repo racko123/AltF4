@@ -331,11 +331,5 @@ void Window::GLFWApplication::SetWindowed()
 
 void Window::GLFWApplication::Quit()
 {
-	if (ptrWindow) 
-	{
-		glfwDestroyWindow(ptrWindow);
-		ptrWindow = nullptr;
-	}
-
-	glfwTerminate();
+	glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, true);
 }

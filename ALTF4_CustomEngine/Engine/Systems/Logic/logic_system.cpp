@@ -24,6 +24,7 @@
 void Engine::LogicSystem::Initialise()
 {
 	COMPONENT_MANAGER.RegisterComponent<LogicComponent>("LogicComponent");
+	COMPONENT_MANAGER.RegisterComponent<DataComponent>("DataComponent");
 
 	// Trigger Start() for all logic components when game starts
 	EventCallbackIdentifier onGameStateChange = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)

@@ -71,6 +71,9 @@ namespace Engine
 			// Search for the behaviour and call the function of the given type for the identifier
 			void CallBehaviour(size_t identifier, std::string const& behaviourName, BehaviourFunctionType type);
 
+			// Parse the data in the form of a string to lua map
+			sol::table ParseDataToMap(std::string const& data);
+
 			// Return the vector of script names that can be assigned
 			std::vector<std::string> const& GetScriptNames() const;
 
