@@ -124,23 +124,6 @@ void Engine::GameEngine::Update()
 		else Window::GLFWApplication::SetFullscreen();
 	}
 #endif
-	// TESTING AI PATHFINDING
-	std::vector<std::vector<int>> grid = {
-	{0, 1, 0, 0, 0},
-	{0, 1, 0, 1, 0},
-	{0, 1, 0, 1, 0},
-	{0, 1, 0, 1, 0},
-	{0, 0, 0, 1, 0}
-	};
-	std::vector<Vector2D> tmp{};
-	Vector2D start{ 0,0 };
-	Vector2D end{ 4,4 };
-	tmp = aiManager_.aStar(grid, start, end);
-	std::cout << "--START--" << std::endl;
-	for (auto& vec : tmp) {
-		std::cout << "(" << vec.x << "," << vec.y << ")" << std::endl;
-	}
-	std::cout << "--END--" << std::endl;
 
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
