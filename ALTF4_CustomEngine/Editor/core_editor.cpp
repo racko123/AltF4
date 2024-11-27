@@ -1739,7 +1739,7 @@ void Editor::GameEditor::DrawInspector()
 
 					// Data
 					ImGui::Text("Data:");
-					ImGui::InputText("##Data", &data.value);
+					ImGui::InputTextMultiline("##Data", &data.value, ImVec2(-FLT_MIN, 100), ImGuiInputTextFlags_AllowTabInput);
 
 					// Remove Component
 					if (ImGui::Button("Remove Data"))

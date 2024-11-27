@@ -330,17 +330,50 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  DATA CMP
 	//===================//
 
-	luaInterpretor.new_usertype<DataComponent>(
-		// DataComponent is not allowed to be constructed
-		"DataComponent", sol::no_constructor,
-		// Variables for DataComponent
-		"value", &DataComponent::value
-	);
+	//luaInterpretor.new_usertype<DataComponent>(
+	//	// DataComponent is not allowed to be constructed
+	//	"DataComponent", sol::no_constructor,
+	//	// Variables for DataComponent
+	//	"value", &DataComponent::value
+	//);
+	//
+	//// Get Data function
+	//luaInterpretor.set_function("GetData", [&services](size_t identifier)
+	//	{
+	//		return services.GetGameObjectManager().GetComponent<DataComponent>(identifier);
+	//	});
 
-	// Get Data function
-	luaInterpretor.set_function("GetData", [&services](size_t identifier)
+	// Get the data from data component using \n and = as seperators
+	luaInterpretor.set_function("GetData", [&services, &luaInterpretor](size_t identifier)
 		{
-			return services.GetGameObjectManager().GetComponent<DataComponent>(identifier);
+			sol::table paramTable = luaInterpretor.create_table();
+
+			std::istringstream iss(services.GetGameObjectManager().GetComponent<DataComponent>(identifier).value);
+			std::string line;
+			while (std::getline(iss, line))
+			{
+				size_t equalPos = line.find('=');
+				if (equalPos == std::string::npos) continue; 
+
+				std::string key = line.substr(0, equalPos);
+				std::string value = line.substr(equalPos + 1);
+				key.erase(0, key.find_first_not_of(" \t"));
+				key.erase(key.find_last_not_of(" \t") + 1);
+				value.erase(0, value.find_first_not_of(" \t"));
+				value.erase(value.find_last_not_of(" \t") + 1);
+
+				try 
+				{
+					float numericValue = std::stof(value);
+					paramTable[key] = numericValue;
+				}
+				catch (...) // ignore all errors
+				{
+					paramTable[key] = value;
+				}
+			}
+
+			return paramTable;
 		});
 
 	//===================//

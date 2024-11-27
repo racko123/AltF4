@@ -12,8 +12,8 @@
                 10,
                 13,
                 12,
-                9,
-                15
+                15,
+                9
             ]
         }
     },
@@ -73,7 +73,7 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "LevelLoader,LoadLevel,sceneName,SampleLevel"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel"
             }
         },
         {
@@ -103,6 +103,9 @@
             },
             "LogicComponent": {
                 "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = PlayerScript\nfunctionName = Test"
             }
         },
         {
@@ -132,6 +135,9 @@
             },
             "LogicComponent": {
                 "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = PlayerScript\nfunctionName = Test"
             }
         },
         {
@@ -163,7 +169,7 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "LevelLoader,LoadLevel,sceneName,Quit"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Quit"
             }
         },
         {

@@ -25,18 +25,11 @@ function Button:Update(identifier)
 
 	if IsPointInBox(mousePos, transform.position, transform.scale) then
 		if Input:CheckMouseButtonTriggered(0) then
-			local params = GetData(identifier).value
+			-- Get Data from DataComponent
+			local paramTable = GetData(identifier)
 
-			local paramTable = {}
-
-			for part in string.gmatch(params, "[^,]+") do
-				table.insert(paramTable, part:match("^%s*(.-)%s*$"))
-			end
-
-			if #paramTable == 4 then
-				local otherParams = {}
-				otherParams[paramTable[3]] = paramTable[4]
-				CallExternWithParams(paramTable[1], paramTable[2], identifier, otherParams)
+			if paramTable["scriptName"] and paramTable["functionName"] then
+				CallExternWithParams(paramTable["scriptName"], paramTable["functionName"], identifier, paramTable)
 			end
 		end
 
