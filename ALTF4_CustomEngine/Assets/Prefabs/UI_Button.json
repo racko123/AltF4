@@ -1,0 +1,44 @@
+{
+    "Name": "UI_Button",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            300.0,
+            300.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            300.0,
+            100.0
+        ],
+        "Tag": 0
+    },
+    "ColorComponent": {
+        "ModelReference": "square",
+        "ShaderReference": "color",
+        "RGBAColor": [
+            1.0,
+            1.0,
+            1.0,
+            0.20000000298023224
+        ],
+        "Layer": 0
+    },
+    "TextComponent": {
+        "FontName": "Handwriting1",
+        "FontSize": 48.0,
+        "TextContent": "WhereIsTheText?",
+        "TextAlignment": 0,
+        "RGBAColor": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+        ]
+    }
+}
