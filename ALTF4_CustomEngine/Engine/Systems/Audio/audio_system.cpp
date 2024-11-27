@@ -47,17 +47,17 @@ namespace Engine
 				auto& data = context.GetContext<EventType::OnGameStateChange>();
 				switch (static_cast<GameState>(data)) // char to GameState
 				{
-					case GameState::Paused:
-						PauseAllAudio();
-						break;
+				case GameState::Paused:
+					PauseAllAudio();
+					break;
 
-					case GameState::Resume:
-						ResumeAllAudio();
-						break;
+				case GameState::Resume:
+					ResumeAllAudio();
+					break;
 
-					case GameState::Stopped:
-						ClearAllAudio();
-						break;
+				case GameState::Stopped:
+					ClearAllAudio();
+					break;
 				}
 			});
 		EVENT_MANAGER.Subscribe<EventType::OnGameStateChange>(onGameStateChange);
@@ -169,5 +169,4 @@ namespace Engine
 			audioComponent.SetStop();
 		}
 	}
-
-} //end of namespace Engine
+}	//end of namespace Engine

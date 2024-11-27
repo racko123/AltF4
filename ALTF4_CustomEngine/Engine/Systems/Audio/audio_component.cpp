@@ -24,9 +24,7 @@
 namespace Engine
 {
 	void AudioComponent::SetChannel(FMODChannelPtr channel) 
-	{ 
-		channel_ = channel; 
-	}
+	{ channel_ = channel; }
 
 	void AudioComponent::SetUpAudio(std::string const& fileName, float startVolume, bool loopable, bool playImmediate)
 	{
