@@ -417,10 +417,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("SpawnEnemy", [&services](std::string enemyName, Vector2D const& pos, std::string layer)
 		{
 			auto& transformPool = services.GetComponentManager().GetComponentPool<TransformComponent>();
-			auto& texturePool = services.GetComponentManager().GetComponentPool<TextureComponent>();
 			GameObject newEnemy = services.GetGameObjectManager().CreatePrefabInstance(enemyName);
 			TransformComponent& transformComponent = transformPool.GetObjectReference(newEnemy);
-			TextureComponent& textureComponent = texturePool.GetObjectReference(newEnemy);
 			transformComponent.position = pos;		
 			services.GetGameObjectManager().AddGameObjectToLayer(newEnemy, layer);
 		});

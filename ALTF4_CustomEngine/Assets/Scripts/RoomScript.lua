@@ -5,11 +5,12 @@ local playerIdentifier = 0
 local enemyCount = 0
 local enemySpawn = false
 local maxEnemyCount = 3
-local reset = false
+local reset = true
 local clear = false
 local minRoomSize = {x = 0, y = 0}
 local maxRoomSize = {x = 0, y = 0}
 local enemies = {"Slime", "Wraith"}
+local roomOffset = {x = 50, y = 50}
 
 function RoomScript:Start(identifier)
     playerIdentifier = FindObject("Player");
@@ -23,18 +24,6 @@ function RoomScript:Start(identifier)
     minRoomSize = {x = position.x - roomSize.x / 2, y = position.y - roomSize.y / 2}
     maxRoomSize = {x = position.x + roomSize.x / 2, y = position.y + roomSize.y / 2}
 
-    local minRoomSizeVec = Vector2D(minRoomSize.x, minRoomSize.y)
-    local maxRoomSizeVec = Vector2D(maxRoomSize.x, maxRoomSize.y)
-
-    
-    -- Generate enemy count and spawn enemies
-    enemyCount = GetRandomInt(maxEnemyCount)
-    for i = 1, enemyCount do
-        local randomEnemyIndex = GetRandomInt(#enemies)
-        local enemy = enemies[randomEnemyIndex]
-        local randPos = GetRandomPosition(minRoomSizeVec, maxRoomSizeVec)
-        SpawnEnemy(enemy, randPos, "Middleground")
-    end
 end
 
 function RoomScript:Update(identifier)
@@ -47,8 +36,9 @@ function RoomScript:Update(identifier)
     and playerPos.x > minRoomSize.x and playerPos.y > minRoomSize.y
     and playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
         reset = false
-        local minRoomSizeVec = Vector2D(minRoomSize.x, minRoomSize.y)
-        local maxRoomSizeVec = Vector2D(maxRoomSize.x, maxRoomSize.y)
+        local minRoomSizeVec = Vector2D(minRoomSize.x + roomOffset.x, minRoomSize.y + roomOffset.y)
+        local maxRoomSizeVec = Vector2D(maxRoomSize.x - roomOffset.x, maxRoomSize.y - roomOffset.y)
+        -- Generate enemy count and spawn enemies
         enemyCount = GetRandomInt(maxEnemyCount)
         for i = 1, enemyCount do
             local randomEnemyIndex = GetRandomInt(#enemies)
@@ -56,10 +46,6 @@ function RoomScript:Update(identifier)
             local randPos = GetRandomPosition(minRoomSizeVec, maxRoomSizeVec)
             SpawnEnemy(enemy, randPos, "Middleground")
         end
-    end
-
-    if Input:CheckKeyTriggered(KEY_G) then
-        reset = true
     end
     
     -- Check if player is outside room bounds and set reset to true

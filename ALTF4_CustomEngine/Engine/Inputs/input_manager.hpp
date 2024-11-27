@@ -23,6 +23,9 @@
 // For GLFW window
 #include "../../Window/Application/glfw_application.hpp"
 
+// For Camera Manager for camera transform
+#include "../Camera/camera_manager.hpp"
+
 //===================//
 //  DECLARATIONS
 //===================//
@@ -35,7 +38,7 @@ namespace Engine
 	public:
 
 		// Initialises the private variables with default values and GLFW Keys/Buttons for the list
-		InputManager();
+		InputManager(CameraManager& cameraManager_);
 
 		// Function that records and compiles all inputs taken into the statelists
 		void ProcessInput(GLFWwindow* window);
@@ -73,6 +76,8 @@ namespace Engine
 		// Returns the current mouse position in screen coordinates
 		Vector2D CheckMousePos() const { return mousePos_; };
 
+		Vector2D GetMouseWorldPos(); 
+
 		void Clear();
 
 	protected:
@@ -96,6 +101,7 @@ namespace Engine
 		// Vector2D containing the mouse Xpos and Ypos values
 		Vector2D mousePos_;
 
+		CameraManager& cameraManager;
 	};//end of class InputSystem
 
 }//end of namespace Engine
