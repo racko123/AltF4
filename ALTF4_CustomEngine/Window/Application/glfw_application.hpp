@@ -93,6 +93,9 @@ namespace Window
 		// Sets the window to windowed mode
 		static void SetWindowed();
 
+		// Set the cursor visibility
+		static void SetCursorVisible(bool active);
+
 		// Terminates the glfw application
 		static void Quit();
 

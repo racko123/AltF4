@@ -46,6 +46,7 @@ void Engine::LogicSystem::Initialise()
 				if (data == static_cast<char>(GameState::Playing))
 				{
 					SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Start);
+					component.SetNewStartFlag(false);
 				}
 				else if (data == static_cast<char>(GameState::Stopped))
 				{
@@ -71,6 +72,7 @@ void Engine::LogicSystem::Initialise()
 				}
 
 				SCRIPT_MANAGER.CallBehaviour(data.second, component.behaviour, BehaviourFunctionType::Start);
+				component.SetNewStartFlag(false);
 			}
 		});
 	EVENT_MANAGER.Subscribe<EventType::OnAddComponent>(onAddComponentID);

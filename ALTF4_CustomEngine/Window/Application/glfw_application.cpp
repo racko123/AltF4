@@ -329,6 +329,18 @@ void Window::GLFWApplication::SetWindowed()
 		GLFW_DONT_CARE);
 }
 
+void Window::GLFWApplication::SetCursorVisible(bool active)
+{
+	if (active == true)
+	{ 
+		glfwSetInputMode(Window::GLFWApplication::ptrWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+	}
+	else
+	{
+		glfwSetInputMode(Window::GLFWApplication::ptrWindow, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
+	}
+}
+
 void Window::GLFWApplication::Quit()
 {
 	glfwSetWindowShouldClose(Window::GLFWApplication::ptrWindow, true);

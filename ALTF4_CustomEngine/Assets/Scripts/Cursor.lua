@@ -4,7 +4,7 @@ function Cursor:Start(identifier)
 end
 
 function Cursor:Update(identifier)
-	local mousePos = Input:CheckMousePos()
+	local mousePos = Input:CheckMouseWorldPosition()
 	local transform = GetTransform(identifier)
 	transform.position = mousePos
 end

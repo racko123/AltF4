@@ -76,7 +76,8 @@ namespace Engine
 		// Returns the current mouse position in screen coordinates
 		Vector2D CheckMousePos() const { return mousePos_; };
 
-		Vector2D GetMouseWorldPos(); 
+		// Returns the current mouse position in world coordinates
+		// Vector2D GetMouseWorldPos(); 
 
 		void Clear();
 

@@ -146,20 +146,18 @@ namespace Engine
 		mouseButtonStateList_.clear();
 	}
 
-	Vector2D InputManager::GetMouseWorldPos()
-	{
-		// Map X from [0, screenWidth] to [-worldWidth / 2, worldWidth / 2]
-		float worldX = 
-			(mousePos_.x / Window::GLFWApplication::windowDefaultWidth) * 
-			Window::GLFWApplication::windowWidth - (Window::GLFWApplication::windowWidth / 2);
-
-		// Map Y from [0, screenHeight] to [worldHeight / 2, -worldHeight / 2] (flip Y-axis for screen coordinates)
-		float worldY = 
-			(1.0f - mousePos_.y / Window::GLFWApplication::windowDefaultHeight) * 
-			Window::GLFWApplication::windowHeight - (Window::GLFWApplication::windowHeight / 2);
-
-		return Vector2D(worldX, worldY);
-	}
-
-
+	// Vector2D InputManager::GetMouseWorldPos()
+	// {
+	// 	// Map X from [0, screenWidth] to [-worldWidth / 2, worldWidth / 2]
+	// 	float worldX = 
+	// 		(mousePos_.x / Window::GLFWApplication::windowDefaultWidth) * 
+	// 		Window::GLFWApplication::windowWidth - (Window::GLFWApplication::windowWidth / 2);
+	// 
+	// 	// Map Y from [0, screenHeight] to [worldHeight / 2, -worldHeight / 2] (flip Y-axis for screen coordinates)
+	// 	float worldY = 
+	// 		(1.0f - mousePos_.y / Window::GLFWApplication::windowDefaultHeight) * 
+	// 		Window::GLFWApplication::windowHeight - (Window::GLFWApplication::windowHeight / 2);
+	// 
+	// 	return Vector2D(worldX, worldY);
+	// }
 }

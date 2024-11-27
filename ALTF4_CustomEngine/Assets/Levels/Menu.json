@@ -3,49 +3,31 @@
     "Layers": {
         "Background": {
             "ID": [
-                8
+                17
             ]
         },
-        "DefaultLayer": {
+        "UserInterface": {
             "ID": [
-                11,
                 10,
-                13,
+                11,
                 12,
-                15,
-                9
+                13
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                15
+            ]
+        },
+        "Cursor": {
+            "ID": [
+                16
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 8,
-            "Name": "Background",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    800.0,
-                    450.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    1600.0,
-                    900.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "menu_backdrop",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 9,
+            "ID": 10,
             "Name": "ButtonStart",
             "TransformComponent": {
                 "FollowParent": false,
@@ -77,7 +59,7 @@
             }
         },
         {
-            "ID": 10,
+            "ID": 11,
             "Name": "ButtonOptions",
             "TransformComponent": {
                 "FollowParent": false,
@@ -105,11 +87,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = PlayerScript\nfunctionName = Test"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Options"
             }
         },
         {
-            "ID": 11,
+            "ID": 12,
             "Name": "ButtonCredits",
             "TransformComponent": {
                 "FollowParent": false,
@@ -137,11 +119,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = PlayerScript\nfunctionName = Test"
+                "Data": ""
             }
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "ButtonQuit",
             "TransformComponent": {
                 "FollowParent": false,
@@ -173,43 +155,35 @@
             }
         },
         {
-            "ID": 13,
-            "Name": "Cursor",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    800.0,
-                    450.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    48.0,
-                    48.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "UI_Cursor",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "Cursor"
-            }
-        },
-        {
             "ID": 14,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer"
+            "Prefab": "AudioPlayer",
+            "DataComponent": {
+                "Data": "bgm = BGM1_WIP"
+            }
         },
         {
             "ID": 15,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
+        },
+        {
+            "ID": 16,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor",
+            "TextureComponent": {
+                "ModelReference": "Menu_UI_Cursor",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 17,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "menu_backdrop",
+                "ShaderReference": "texture"
+            }
         }
     ]
 }

@@ -43,7 +43,8 @@ namespace Engine
 		Paused,
 		Resume,
 		Stopping,
-		Stopped
+		Stopped,
+		Loading
 	};
 
 	class SceneManager

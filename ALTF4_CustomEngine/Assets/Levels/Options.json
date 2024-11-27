@@ -1,0 +1,366 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "Background": {
+            "ID": [
+                13
+            ]
+        },
+        "UserInterface": {
+            "ID": [
+                21,
+                22,
+                24,
+                23
+            ]
+        },
+        "BackInterface": {
+            "ID": [
+                20,
+                19,
+                18,
+                17,
+                15,
+                16
+            ]
+        },
+        "Cursor": {
+            "ID": [
+                12
+            ]
+        },
+        "Middleground": {
+            "ID": [
+                14
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                11
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 10,
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer",
+            "DataComponent": {
+                "Data": "bgm = BGM1_WIP\nhasSlider = 1"
+            }
+        },
+        {
+            "ID": 11,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
+        },
+        {
+            "ID": 12,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor",
+            "TextureComponent": {
+                "ModelReference": "Menu_UI_Cursor",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 13,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "menu_backdrop",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 14,
+            "Name": "Options_Screen",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "Options_Menu_Background",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 15,
+            "Name": "FullScreen_Text",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    746.89306640625,
+                    567.822998046875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    477.0,
+                    79.5
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Fullscreen_Button",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 16,
+            "Name": "FullScreen_CheckBox",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    989.7139892578125,
+                    565.3787841796875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    46.0,
+                    46.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Fullscreen_Checkmark1",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "FullscreenButton"
+            }
+        },
+        {
+            "ID": 17,
+            "Name": "MusicText",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    874.7073974609375,
+                    219.08804321289063
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    495.0,
+                    82.5
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Music_Button",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 18,
+            "Name": "MusicSliderBackground",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    300.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    745.0,
+                    50.33784866333008
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Menu_SliderFrame",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 19,
+            "Name": "SFXText",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    910.9285888671875,
+                    384.34844970703125
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    484.0,
+                    80.66666412353516
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Sound_Button",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 20,
+            "Name": "SFXSliderBackground",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    456.79150390625
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    742.0,
+                    50.13515090942383
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Menu_SliderFrame",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 21,
+            "Name": "MusicSlider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    802.45166015625,
+                    295.54522705078125
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    63.0,
+                    84.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Menu_Slider",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "SliderScript"
+            },
+            "DataComponent": {
+                "Data": "type = bgm\nminX = 500\nmaxX = 1100"
+            }
+        },
+        {
+            "ID": 22,
+            "Name": "SFXSlider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    801.025146484375,
+                    457.35504150390625
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    63.0,
+                    84.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Menu_Slider",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "SliderScript"
+            },
+            "DataComponent": {
+                "Data": "type = sfx\nminX = 500\nmaxX = 1100"
+            }
+        },
+        {
+            "ID": 23,
+            "Name": "Button_Back",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    895.61474609375,
+                    682.9085693359375
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    498.0,
+                    83.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Back_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu"
+            }
+        },
+        {
+            "ID": 24,
+            "Name": "FullscreenTick",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    990.0,
+                    564.137939453125
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    49.0,
+                    40.83333206176758
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Fullscreen_Checkmark2",
+                "ShaderReference": "texture"
+            }
+        }
+    ]
+}

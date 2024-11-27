@@ -126,7 +126,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"ForcesComponent", sol::no_constructor,
 		// Functions for ForcesComponent
 		"AddForce", &ForcesComponent::AddForce,
-		"SetForce", &ForcesComponent::SetForce
+		"SetForce", &ForcesComponent::SetForce,
+		"SetAllForces", &ForcesComponent::SetAllForces
 	);
 
 	// Get Forces function
@@ -195,10 +196,27 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"color", &ColorComponent::color_
 	);
 
-	// Get Collision function
+	// Get Color function
 	luaInterpretor.set_function("GetColor", [&services](size_t identifier)
 		{
 			return &services.GetGameObjectManager().GetComponent<ColorComponent>(identifier);
+		});
+
+	//===================//
+	//  TEXTURE CMP
+	//===================//
+
+	luaInterpretor.new_usertype<TextureComponent>(
+		// TextureComponent is not allowed to be constructed
+		"TextureComponent", sol::no_constructor,
+		// Variables for TextureComponent
+		"texture", &TextureComponent::modelRef_
+	);
+
+	// Get Texture function
+	luaInterpretor.set_function("GetTexture", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<TextureComponent>(identifier);
 		});
 
 	//===================//
@@ -213,7 +231,19 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"CheckMouseButtonTriggered", &InputManager::CheckMouseButtonTriggered,
 		"CheckMouseButtonReleased", &InputManager::CheckMouseButtonReleased,
 		"CheckMouseButtonHeld", &InputManager::CheckMouseButtonHeld,
-		"CheckMousePos", &InputManager::CheckMousePos
+		"CheckMouseScreenPosition", &InputManager::CheckMousePos,
+		"CheckMouseWorldPosition", [&services]() {
+			size_t id = services.GetCameraManager().GetActiveCamera();
+			if (services.GetGameObjectManager().IsGameObjectActive(id) &&
+				services.GetGameObjectManager().IsComponentActive<TransformComponent>(id))
+			{
+				return services.GetGameObjectManager().GetComponent<TransformComponent>(id).position + 
+					services.GetInputManager().CheckMousePos() - Vector2D(Window::GLFWApplication::windowDefaultWidth / 2.0f,
+						Window::GLFWApplication::windowDefaultHeight / 2.0f);
+			}
+
+			return services.GetInputManager().CheckMousePos();
+		}
 	);
 
 	// mouse
@@ -349,7 +379,6 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			sol::table paramTable = luaInterpretor.create_table();
 
 			std::istringstream iss(services.GetGameObjectManager().GetComponent<DataComponent>(identifier).value);
-			std::cout << iss.str() << std::endl;
 			std::string line;
 			while (std::getline(iss, line))
 			{
@@ -362,7 +391,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				key.erase(key.find_last_not_of(" \t") + 1);
 				value.erase(0, value.find_first_not_of(" \t"));
 				value.erase(value.find_last_not_of(" \t") + 1);
-				std::cout << key << std::endl;
+
 				try 
 				{
 					float numericValue = std::stof(value);
@@ -450,14 +479,14 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  EXTERN CALLS
 	//===================//
 
-	luaInterpretor.set_function("CallExtern", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier)
+	luaInterpretor.set_function("CallExtern", [&services](std::string const& behaviourName, std::string const& functionName, size_t identifier)
 		{
-			services.GetScriptingManager().CallExtern(behaviourName, coroutineName, identifier);
+			services.GetScriptingManager().CallExtern(behaviourName, functionName, identifier);
 		});
 
-	luaInterpretor.set_function("CallExternWithParams", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier, sol::table table)
+	luaInterpretor.set_function("CallExternWithParams", [&services](std::string const& behaviourName, std::string const& functionName, size_t identifier, sol::table table)
 		{
-			services.GetScriptingManager().CallExternWithParams(behaviourName, coroutineName, identifier, table);
+			services.GetScriptingManager().CallExternWithParams(behaviourName, functionName, identifier, table);
 		});
 
 	//===================//
@@ -479,9 +508,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			try
 			{
 				services.GetSceneManager().SetScene(name);
-				services.GetSceneManager().SetGameState(Engine::GameState::Stopped);
-				services.GetSceneManager().LoadScene();
-				services.GetSceneManager().SetGameState(Engine::GameState::Playing);
+				services.GetSceneManager().SetGameState(Engine::GameState::Loading);
 			}
 			catch (std::exception const& exception)
 			{
@@ -503,6 +530,24 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
 		});
 
+	//===================//
+	//  GLFW SETTINGS
+	//===================//
+
+	luaInterpretor.set_function("SetCursorVisible", [](bool active)
+		{
+			Window::GLFWApplication::SetCursorVisible(active);
+		});
+
+	luaInterpretor.set_function("SetFullscreen", []()
+		{
+			Window::GLFWApplication::SetFullscreen();
+		});
+
+	luaInterpretor.set_function("SetWindowed", []()
+		{
+			Window::GLFWApplication::SetWindowed();
+		});
 
 	//===================//
 	//  GAME PLAY

@@ -143,6 +143,12 @@ int main()
 					continue;
 #endif
 				}
+				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Loading)
+				{
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+					gameEngine.GetSceneManager().LoadScene();
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Playing);
+				}
 
 				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Ready)
 				{

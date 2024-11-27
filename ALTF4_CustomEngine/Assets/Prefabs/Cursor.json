@@ -1,0 +1,28 @@
+{
+    "Name": "Cursor",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            800.0,
+            450.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            48.0,
+            48.0
+        ],
+        "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "Game_UI_Cursor",
+        "ShaderReference": "texture"
+    },
+    "LogicComponent": {
+        "Behaviour": "Cursor"
+    }
+}

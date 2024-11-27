@@ -6,7 +6,7 @@ local elapsedTime = 0
 local duration = 1
 
 local sceneName = ""
-
+_G.fullscreen = 1
 
 function LevelLoader:Start(identifier)
     fadeIn = false
@@ -14,6 +14,17 @@ function LevelLoader:Start(identifier)
     local fader = GetColor(identifier)
     fader.color.alpha = 1
     elapsedTime = 0
+    SetCursorVisible(false)
+end
+
+function LevelLoader:SetFullscreen()
+	if fullscreen == 1 then
+		SetWindowed()
+		fullscreen = 0
+	else
+		SetFullscreen()
+		fullscreen = 1
+	end
 end
 
 function LevelLoader:LoadLevel(identifier, table)
@@ -57,6 +68,7 @@ function LevelLoader:Update(identifier)
 end
 
 function LevelLoader:Exit(identifier)
+    SetCursorVisible(true)
 end
 
 return LevelLoader

@@ -1,6 +1,6 @@
 local BulletScript = {}
 
--- data map
+-- data map (unique for each instance)
 local DataMap = {}
 function BulletScript:GetData(identifier)
     if not DataMap[identifier] then
@@ -9,7 +9,8 @@ function BulletScript:GetData(identifier)
     return DataMap[identifier]
 end
 
-function BulletScript:SetUp(identifier, params)
+function BulletScript:Initialise(identifier, params)
+    -- store unique instance data
     local data = BulletScript:GetData(identifier)
     data.duration = params.duration
     data.current = 0
@@ -30,8 +31,11 @@ function BulletScript:Start(identifier)
 end
 
 function BulletScript:Update(identifier)
+    -- update based on instanced data
     local data = BulletScript:GetData(identifier)
     data.current = data.current + DeltaTime()
+
+    -- bullet expires
     if data.current >= data.duration then
         DestroyObject(identifier)
     end
