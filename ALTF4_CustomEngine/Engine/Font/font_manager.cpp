@@ -37,7 +37,7 @@ namespace Engine
         glBindVertexArray(0);
     }
 
-    void FontManager::RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment)
+    void FontManager::RenderText(FontLoader* currentFont, TextComponent& textComponent, Vector2D position, float scale)
     {
         float heightMultiplier = static_cast<float>(Window::GLFWApplication::windowHeight) / Window::GLFWApplication::windowDefaultHeight;
         scale *= heightMultiplier;
@@ -49,7 +49,7 @@ namespace Engine
 		float textWidth{ 0.f };
 		float textHeight{ 0.f };
 
-		for (char c : text)
+		for (char c : textComponent.textContent)
 		{
 			Character ch = currentFont->characters.at(c);
 			textWidth += (ch.advance >> 6) * scale;
@@ -61,7 +61,7 @@ namespace Engine
 		glActiveTexture(GL_TEXTURE0);
 		glBindVertexArray(FontManager::textVAO);
 
-		for (char c : text) 
+		for (char c : textComponent.textContent)
 		{
 			Character ch = currentFont->characters.at(c);
 
@@ -72,7 +72,7 @@ namespace Engine
 
             float xpos{};
             float ypos{};
-            switch (textAlignment)
+            switch (textComponent.textAlignment)
             {
                 case TextAlignment::TopLeft:
                     // Top-left: Position text at the starting point
@@ -117,6 +117,8 @@ namespace Engine
                     ypos = newPosition.y + textHeight / 2.0f;
                     break;
             }
+
+
 
             // Apply scale to the character's width and height
             float w = ch.size.x * scale;
