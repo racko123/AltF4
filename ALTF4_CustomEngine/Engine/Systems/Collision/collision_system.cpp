@@ -293,7 +293,7 @@ namespace Engine
                 }
             }
         }
-        std::cout << "Pair: " << potentialPairs.size() << std::endl;
+        //std::cout << "Pair: " << potentialPairs.size() << std::endl;
         return potentialPairs;
         
     }
