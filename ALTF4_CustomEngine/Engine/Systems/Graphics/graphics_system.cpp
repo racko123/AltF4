@@ -164,6 +164,7 @@ namespace Engine
 				continue;
 			}
 
+
 			// Texture of the current batch / instance drawing
 			std::string currentTexture = objectIndices[0].first;
 			
@@ -174,7 +175,6 @@ namespace Engine
 
 				// Texture of the current object
 				std::string objectTexture;
-
 
 				// If it is using texture component
 				if (texturePool.IsObjectActive(pair.second))
@@ -192,12 +192,13 @@ namespace Engine
 				{
 					GRAPHICS_MANAGER.DrawTexture
 					(
-						GRAPHICS_MANAGER.instanceTransformMatrix, 
+						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
 						ASSET_MANAGER.GetShader("texture")
 					);
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
+
 				}
 			
 				// Reference to the components needed for rendering

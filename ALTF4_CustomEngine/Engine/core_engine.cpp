@@ -41,7 +41,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
 	serialiseManager_(gameObjectManager_, cameraManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
-	animationManager_(graphicsManager_),
+	animationManager_(graphicsManager_, assetManager_),
 
 	// System Services consolidate ALL managers
 	// Dont define any managers after services
@@ -94,6 +94,9 @@ void Engine::GameEngine::Initialise()
 	}
 	graphicsManager_.InitialiseColorModel();
 
+	// Load Sprite Sheets
+	animationManager_.LoadAnimation();
+
 	// Register Systems
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager_.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
@@ -136,11 +139,6 @@ void Engine::GameEngine::Update()
 	Vector2D start{ 0,0 };
 	Vector2D end{ 4,4 };
 	tmp = aiManager_.aStar(grid, start, end);
-	std::cout << "--START--" << std::endl;
-	for (auto& vec : tmp) {
-		std::cout << "(" << vec.x << "," << vec.y << ")" << std::endl;
-	}
-	std::cout << "--END--" << std::endl;
 
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
