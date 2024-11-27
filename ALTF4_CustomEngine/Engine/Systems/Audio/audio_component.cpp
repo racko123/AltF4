@@ -23,19 +23,26 @@
 
 namespace Engine
 {
+	// This function sets the audio channel
 	void AudioComponent::SetChannel(FMODChannelPtr channel) 
 	{ channel_ = channel; }
 
-	void AudioComponent::SetUpAudio(std::string const& fileName, float startVolume, bool loopable, bool playImmediate)
+	// This function sets up the audio parameters
+	void AudioComponent::SetUpAudio(std::string const& fileName,// The path to the audio file to be used
+										float startVolume,		// The starting volume level of the audio
+										bool loopable,			// Whether the audio should loop when finished
+										bool playImmediate)		// Whether to start playing the audio immediately after setup
 	{
+		// Set up audio parameters
 		audioFile = fileName;
 		volume = startVolume;
 		isLooping = loopable;
 		
-		if (playImmediate)
-		{ SetPlay(); }
+		if (playImmediate)	// if playImmediate,
+		{ SetPlay(); }		// play the audio immediately after setup
 	}
 
+	// This function resumes audio playback
 	void AudioComponent::SetResume() 
 	{ 
 		if (isPlaying && channel_ != nullptr) 
@@ -45,6 +52,7 @@ namespace Engine
 		}; 
 	}
 
+	// This function sets the volume of the audio playback.
 	void AudioComponent::SetVolume(float newVolume)
 	{
 		volume = newVolume;
@@ -52,40 +60,45 @@ namespace Engine
 		{ channel_->setVolume(newVolume); }
 	}
 
+	// This function toggles the pause state of the audio playback.
 	void AudioComponent::TogglePause()
 	{
-		if (isPaused) SetResume();
-		else SetPause();
+		if (isPaused) SetResume();	//if it is paused, resume it
+		else SetPause();			//otherwise, pause it
 	}
 
+	// This function pauses audio playback.
 	void AudioComponent::SetPause()
 	{ 
-		if (isPlaying && channel_ != nullptr) 
+		// Check if the audio is playing and the channel is still valid
+		if (isPlaying && channel_ != nullptr)
 		{ 
-			channel_->setPaused(true); 
-			isPaused = true;
+			channel_->setPaused(true);	//pause channel
+			isPaused = true;			//mark channel as paused
 		}
 	}
 
+	// This function plays audio playback from the beginning.
 	void AudioComponent::SetPlay()
 	{
 		isPlaying = true;
 		if (channel_ != nullptr)
 		{
-			// if channel is alr configured, set to start point and resume
+			// Resets the position to the beginning and resumes playback
 			channel_->setPosition(0, FMOD_TIMEUNIT_MS);
 			channel_->setPaused(false);
 		}
 		// else it is assumed channel is not set up properly, audio system will set up channel
 	}
 
+	// This function stops audio playback and resets the channel.
 	void AudioComponent::SetStop() 
 	{
 		if (isPlaying && channel_ != nullptr)
 		{
-			channel_->stop();
-			channel_ = nullptr;
-			isPlaying = false;
+			channel_->stop();	//stops the audio channel
+			channel_ = nullptr;	//reset audio channel to nullptr
+			isPlaying = false;	//mark as no longer playing
 		}
 	}
 }

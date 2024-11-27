@@ -27,24 +27,26 @@
 
 namespace Engine
 {
-	// unique ptr wrapper for system
+	// This is a custom deleter for FMOD::System objects
 	struct FMODSystemDeleter 
 	{
 		inline void operator()(FMOD::System* system) const 
 		{
 			if (system != nullptr)
 			{
-				system->close();
-				system->release();
-				system = nullptr;
+				system->close();	// close the FMOD system
+				system->release();	// release resources held by FMOD
+				system = nullptr;	// set the system to nullptr
 			}
 		}
 	};
-	using FMODSystemPtr = std::unique_ptr<FMOD::System, FMODSystemDeleter>;
 
+	// Type alias for std::unique_ptr<FMOD::System, FMODSystemDeleter>
+	using FMODSystemPtr = std::unique_ptr<FMOD::System, FMODSystemDeleter>;
+	// Type alias for FMOD::Channel*
 	using FMODChannelPtr = FMOD::Channel*;
 
-	//struct to place sound in 3D space
+	// This is a struct to place sound in 3D space
 	struct Vector3D
 	{
 		float x;
@@ -52,17 +54,20 @@ namespace Engine
 		float z;
 	};
 
+	// This class is responsible for managing audio playback within the game,
+	// utilizing the FMOD sound system.
 	class AudioManager
 	{
 		public:
+			// This is the constructor
 			AudioManager(int maxChannels = 1024);
 
-			//this function plays a sound directly without a channel
-			//example of use case: PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
+			// This function a sound immediately without creating an audio channel
+			// Example of use case: PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
 			void PlayAudioOneShot(FMOD::Sound const& sound, float volume = 1.0f);
 				
-			//this function creates and plays a new audio channel
-			//also allows the audio system to directly change the properties
+			// This function creates and plays a new audio channel
+			// It allows the audio system to directly change the properties.
 				//store channel in each audio component
 				//channel->setVolume(1.0f);
 				//channel->setPitch(1.0f);
@@ -72,39 +77,33 @@ namespace Engine
 				//channel->setPaused(false);
 			FMOD::Channel* CreateAudioChannel(FMOD::Sound const& sound);
 
-			//this function updates the fmod system
+			// This function updates the FMOD system.
 			void UpdateFMODSystem();
 
-			//this function checks the result of FMOD functions
+			// This function checks the result of FMOD operations
 			void CheckFMODResult(FMOD_RESULT result);
 
-			//returns the FMOD::System by reference
+			// This function returns the FMOD::System by reference
 			FMOD::System& GetSystem() { return *system_; };
 
-			// get and sets the volume of the system
+			// This function sets the master volume for the audio system,
+			// controlling the overall audio level across all sounds
 			void SetMasterVolume(float volume);
+
+			// This function returns the current master volume of the audio system
 			float GetMasterVolume() const;
 
-			//this function sets up the 3d audio listener attributes
-			//void Set3DListenerAndOrientation(const Vector3D& positionOfAudio = Vector3D{ 0, 0, 0 }, float volume = 0.0f);
-			//FMOD_VECTOR VectorToFMOD(const Vector3D& vPosition);
-
-			//type aliases
-			//typedef std::map<std::string, FMODSoundPtr> SoundMap;	//
-			//typedef std::map<int, FMODChannelPtr> ChannelMap;		//key int
-
-			//maps
-			//SoundMap mSounds;
-			//ChannelMap mChannels;//each FMODChannelPtr represents an audio instance currently being played
-			//FMOD_VECTOR vector;	//struct with x, y, and z. meant for 3d space
-			//int TotalChannelIDs = 0;
-
-			// clear audio manager
+			// This function clears all the sound channels and sound mappings
 			void Clear();
 
 		private:
+
+			//smart ptr managing the FMOD system object
 			FMODSystemPtr system_;
+
+			//A map that stores sound channels by their associated string identifiers
 			std::unordered_map<std::string, FMODChannelPtr> soundMap_;
+
 	};	//end of class AudioManager
 
 } //end of namespace Engine
