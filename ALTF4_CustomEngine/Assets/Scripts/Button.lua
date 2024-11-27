@@ -26,8 +26,7 @@ function Button:Update(identifier)
 	if IsPointInBox(mousePos, transform.position, transform.scale) then
 		if Input:CheckMouseButtonTriggered(0) then
 			-- Get Data from DataComponent
-			local paramTable = GetData(identifier)
-
+			local paramTable = GetObjectData(identifier)
 			if paramTable["scriptName"] and paramTable["functionName"] then
 				CallExternWithParams(paramTable["scriptName"], paramTable["functionName"], identifier, paramTable)
 			end

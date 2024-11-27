@@ -344,11 +344,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//	});
 
 	// Get the data from data component using \n and = as seperators
-	luaInterpretor.set_function("GetData", [&services, &luaInterpretor](size_t identifier)
+	luaInterpretor.set_function("GetObjectData", [&services, &luaInterpretor](size_t identifier)
 		{
 			sol::table paramTable = luaInterpretor.create_table();
 
 			std::istringstream iss(services.GetGameObjectManager().GetComponent<DataComponent>(identifier).value);
+			std::cout << iss.str() << std::endl;
 			std::string line;
 			while (std::getline(iss, line))
 			{
@@ -361,7 +362,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				key.erase(key.find_last_not_of(" \t") + 1);
 				value.erase(0, value.find_first_not_of(" \t"));
 				value.erase(value.find_last_not_of(" \t") + 1);
-
+				std::cout << key << std::endl;
 				try 
 				{
 					float numericValue = std::stof(value);
