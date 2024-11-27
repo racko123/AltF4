@@ -6,6 +6,7 @@ local elapsedTime = 0
 local duration = 1.5
 local sceneName = ""
 
+
 function LevelLoader:Start(identifier)
     isLoading = false
     local fader = GetColor(identifier)

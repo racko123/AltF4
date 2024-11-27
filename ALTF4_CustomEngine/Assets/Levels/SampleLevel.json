@@ -3,43 +3,37 @@
     "Layers": {
         "Background": {
             "ID": [
-                11
-            ]
-        },
-        "Middleground": {
-            "ID": [
-                14
+                8
             ]
         },
         "DefaultLayer": {
             "ID": [
+                16,
                 17,
-                18,
-                19
+                18
             ]
         },
         "MainCollision": {
             "ID": [
                 13,
-                14,
                 12
             ]
         },
         "Foreground": {
             "ID": [
                 13,
-                16
+                15
             ]
         },
         "UserInterface": {
             "ID": [
-                20
+                19
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 11,
+            "ID": 8,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -62,6 +56,9 @@
             "TextureComponent": {
                 "ModelReference": "Background",
                 "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "RoomScript"
             },
             "CameraComponent": {
                 "CameraHeight": 500,
@@ -145,16 +142,11 @@
         },
         {
             "ID": 14,
-            "Name": "Slime",
-            "Prefab": "Slime"
-        },
-        {
-            "ID": 15,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 16,
+            "ID": 15,
             "Name": "SampleText_Instance",
             "Prefab": "SampleText",
             "TransformComponent": {
@@ -189,7 +181,7 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 16,
             "Name": "Animated-Object_Instance",
             "Prefab": "Animated-Object",
             "AnimationComponent": {
@@ -213,7 +205,7 @@
             }
         },
         {
-            "ID": 18,
+            "ID": 17,
             "Name": "SampleText_Instance",
             "Prefab": "SampleText",
             "TransformComponent": {
@@ -248,7 +240,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 18,
             "Name": "Wraith_Instance",
             "Prefab": "Wraith",
             "TransformComponent": {
@@ -271,7 +263,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 19,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         }

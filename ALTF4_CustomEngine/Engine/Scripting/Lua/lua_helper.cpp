@@ -373,4 +373,55 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		{
 			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
 		});
+
+
+	//===================//
+	//  GAME PLAY
+	//===================//
+
+	luaInterpretor.set_function("GetRandomInt", [](int maxNum) -> int {
+		if (maxNum < 0) {
+			throw std::invalid_argument("maxNum must be non-negative");
+		}
+
+		// Random number generator setup
+		std::random_device rd;  // Random device for seeding
+		std::mt19937 gen(rd()); // Mersenne Twister engine
+		std::uniform_int_distribution<int> dist(1, maxNum);
+
+		// Generate random integer
+		return dist(gen);
+		});
+
+	luaInterpretor.set_function("GetRandomPosition", [](Vector2D bottomLeft, Vector2D topRight)
+		{
+			// Ensure valid input (bottomLeft should be less than topRight)
+			if (bottomLeft.x > topRight.x || bottomLeft.y > topRight.y) 
+			{
+				throw std::invalid_argument("Invalid rectangle bounds for random position generation");
+			}
+
+			// Random number generator setup
+			std::random_device rd;  // Random device for seeding
+			std::mt19937 gen(rd()); // Mersenne Twister engine
+			std::uniform_real_distribution<float> xDist(bottomLeft.x, topRight.x);
+			std::uniform_real_distribution<float> yDist(bottomLeft.y, topRight.y);
+
+			// Generate random position
+			float randomX = xDist(gen);
+			float randomY = yDist(gen);
+
+			return Vector2D(randomX, randomY);
+		});
+
+	luaInterpretor.set_function("SpawnEnemy", [&services](std::string enemyName, Vector2D const& pos, std::string layer)
+		{
+			auto& transformPool = services.GetComponentManager().GetComponentPool<TransformComponent>();
+			auto& texturePool = services.GetComponentManager().GetComponentPool<TextureComponent>();
+			GameObject newEnemy = services.GetGameObjectManager().CreatePrefabInstance(enemyName);
+			TransformComponent& transformComponent = transformPool.GetObjectReference(newEnemy);
+			TextureComponent& textureComponent = texturePool.GetObjectReference(newEnemy);
+			transformComponent.position = pos;		
+			services.GetGameObjectManager().AddGameObjectToLayer(newEnemy, layer);
+		});
 }
