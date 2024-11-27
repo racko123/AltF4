@@ -104,7 +104,8 @@ namespace Engine
 						ColorComponent& colorComponent = colorPool.GetObjectReference(index);
 						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 					}
-					else if (textPool.IsObjectActive(index))
+					
+					if (textPool.IsObjectActive(index))
 					{
 						// TextComponent& textComponent = textPool.GetObjectReference(index);
 						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair("default", index));
