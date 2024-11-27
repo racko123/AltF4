@@ -6,6 +6,11 @@
                 12
             ]
         },
+        "Middleground": {
+            "ID": [
+                15
+            ]
+        },
         "DefaultLayer": {
             "ID": [
                 18,
@@ -13,22 +18,17 @@
                 20
             ]
         },
-        "Middleground": {
+        "MainCollision": {
             "ID": [
-                15
+                14,
+                15,
+                13
             ]
         },
         "Foreground": {
             "ID": [
                 14,
                 17
-            ]
-        },
-        "MainCollision": {
-            "ID": [
-                14,
-                15,
-                13
             ]
         },
         "UserInterface": {
@@ -89,6 +89,15 @@
                     50.0
                 ],
                 "Tag": 0
+            },
+            "CollisionComponent": {
+                "CollisionType": 1,
+                "Scale": [
+                    1.0,
+                    1.0
+                ],
+                "IsStatic": false,
+                "EnableReflection": false
             }
         },
         {
@@ -100,7 +109,9 @@
                 "Scale": [
                     0.5,
                     0.699999988079071
-                ]
+                ],
+                "IsStatic": false,
+                "EnableReflection": false
             },
             "CameraComponent": {
                 "CameraHeight": 900,

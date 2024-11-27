@@ -87,6 +87,16 @@ namespace Engine
             UpdateColliderPositions(collisionPool, physicsPool, transformPool);
         }
 
+        Matrix3x3 cameraTransform;
+        if (SCENE_MANAGER.GetCurrentGameState() == GameState::Playing)
+        {
+            cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+        }
+        else
+        {
+            cameraTransform = CAMERA_MANAGER.GetEditorCameraMatrix();
+        }
+
         // Iterate through all active collision components and draw their debug information
         for (size_t index : collisionPool.GetAllActiveObjectIndexes())
         {
@@ -108,7 +118,7 @@ namespace Engine
                                 collisionComponent.size.x * collisionComponent.scale.x,
                                 collisionComponent.size.y * collisionComponent.scale.y
                             ),
-                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            cameraTransform,
                             0.0f,
                             PresetColor::COLOR_GREEN
                         );
@@ -122,7 +132,7 @@ namespace Engine
                                 collisionComponent.size.x * collisionComponent.scale.x,
                                 collisionComponent.size.y * collisionComponent.scale.y
                             ),
-                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            cameraTransform,
                             0.0f,
                             PresetColor::COLOR_RED
                         );
@@ -139,7 +149,7 @@ namespace Engine
                             ASSET_MANAGER.GetShader("color"),
                             transformComponent.position,
                             collisionComponent.GetCircle().radius,
-                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            cameraTransform,
                             PresetColor::COLOR_GREEN
                         );
                     }
@@ -149,7 +159,7 @@ namespace Engine
                             ASSET_MANAGER.GetShader("color"),
                             transformComponent.position,
                             collisionComponent.GetCircle().radius,
-                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            cameraTransform,
                             PresetColor::COLOR_RED
                         );
                     }
@@ -165,7 +175,7 @@ namespace Engine
                             ASSET_MANAGER.GetShader("color"),
                             collisionComponent.GetLine().start,
                             collisionComponent.GetLine().end,
-                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            cameraTransform,
                             collisionComponent.GetLine().GetLength(),
                             PresetColor::COLOR_GREEN
                         );
@@ -176,7 +186,7 @@ namespace Engine
                             ASSET_MANAGER.GetShader("color"),
                             collisionComponent.GetLine().start,
                             collisionComponent.GetLine().end,
-                            CAMERA_MANAGER.GetActiveCameraMatrix(),
+                            cameraTransform,
                             collisionComponent.GetLine().GetLength(),
                             PresetColor::COLOR_RED
                         );
@@ -184,7 +194,6 @@ namespace Engine
                 }
             }
         }
-
     }
 
     void CollisionSystem::Terminate()
