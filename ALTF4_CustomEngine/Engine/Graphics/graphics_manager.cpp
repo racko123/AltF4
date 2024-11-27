@@ -440,11 +440,16 @@ namespace Engine
 		// Get the Shader and use the shader program if it is not the same
 		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
 		//Shader& componentShader = assetManager_.GetShader("texture");
+		if (model.empty())
+		{
+			return;
+		}
 		if (currentShader != componentShader.GetProgramHandle())
 		{
 			componentShader.UseShaderProgram();
 			currentShader = componentShader.GetProgramHandle();
 		}
+
 		// Get the model and bind the VAO
 		Model& componentModel = models_[model];
 		glBindVertexArray(componentModel.vaoID_);

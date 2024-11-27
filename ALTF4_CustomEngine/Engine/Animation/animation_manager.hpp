@@ -30,7 +30,9 @@ namespace Engine
 	class AnimationManager
 	{
 	public:
-		AnimationManager(GraphicsManager& graphicsManager_) : graphicsManager(graphicsManager_) {}
+		using AnimationName = std::string;
+
+		AnimationManager(GraphicsManager& graphicsManager_, AssetManager& assetManager_); 
 
 		void AddAnimationFromSprite
 		(
@@ -41,9 +43,24 @@ namespace Engine
 			std::vector<int>& indices
 		);
 
+		struct Animation
+		{
+			Animation() {};
+			Animation(int row_, int column_)
+				: row(row_), column(column_), currentIndex(0) {}
+			std::vector<AnimationName> animationName;
+			size_t currentIndex;
+			int row;
+			int column;
+			size_t totalFrame;
+		};
 
-		std::unordered_map<std::string, std::vector<std::string>> animations;
+		void LoadAnimation();
+
+		static inline std::string const animationFileDirectory = "Assets/Animation/";
+		std::unordered_map<AnimationName, Animation> animationMap;
 		GraphicsManager& graphicsManager;
+		AssetManager& assetManager;
 	};
 
 }
