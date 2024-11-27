@@ -3158,6 +3158,9 @@ void Editor::GameEditor::DrawDiagonostic()
 		ImGui::Text("Color Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallColorCount);
 		ImGui::Spacing();
 
+		ImGui::Text("Text Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallTextCount);
+		ImGui::Spacing();
+
 		ImGui::EndTabItem();
 	}
 
