@@ -164,6 +164,25 @@ void Engine::ScriptingManager::CallExtern(std::string const& behaviourName, std:
 	}
 }
 
+void Engine::ScriptingManager::CallExternWithParams(std::string const& behaviourName, std::string const& functionName, size_t identifier, sol::table params)
+{
+	sol::function function = luaInterpretor_[behaviourName][functionName];
+
+	if (luaInterpretor_[behaviourName][functionName].valid() == false)
+	{
+		Window::Console::LogV("Lua function not found:", behaviourName, functionName);
+		return;
+	}
+
+	sol::protected_function_result result = function(luaInterpretor_, identifier, params);
+
+	if (result.valid() == false)
+	{
+		sol::error error = result;
+		Window::Console::LogV("Error calling", behaviourName, functionName, error.what());
+	}
+}
+
 sol::state& Engine::ScriptingManager::GetLuaInterpretor()
 {
 	return luaInterpretor_;

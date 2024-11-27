@@ -328,3 +328,14 @@ void Window::GLFWApplication::SetWindowed()
 		Window::GLFWApplication::windowedModeWindowWidth, Window::GLFWApplication::windowedModeWindowHeight,
 		GLFW_DONT_CARE);
 }
+
+void Window::GLFWApplication::Quit()
+{
+	if (ptrWindow) 
+	{
+		glfwDestroyWindow(ptrWindow);
+		ptrWindow = nullptr;
+	}
+
+	glfwTerminate();
+}

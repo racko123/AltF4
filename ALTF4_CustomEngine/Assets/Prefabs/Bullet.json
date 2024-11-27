@@ -1,0 +1,45 @@
+{
+    "Name": "Bullet",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            30.0,
+            30.0
+        ],
+        "Tag": 0
+    },
+    "ColorComponent": {
+        "ModelReference": "circle",
+        "ShaderReference": "color",
+        "RGBAColor": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+        ],
+        "Layer": 0
+    },
+    "LogicComponent": {
+        "Behaviour": "BulletScript"
+    },
+    "ForcesComponent": null
+}

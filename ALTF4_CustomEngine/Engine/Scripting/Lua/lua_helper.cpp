@@ -8,6 +8,7 @@
 			registering them with the scripting manager. This file also handle bindings to
 			allow Lua to interface with C++ functions namely SystemServices.
 \log		14/09/24 - Created file
+			21/11/24 - Added new functions to lua to interface with C++ functions
 */
 //========================================================================================//
 
@@ -73,6 +74,14 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		sol::meta_function::multiplication, static_cast<Vector2D(*)(Vector2D const&, float)>(operator*),
 		sol::meta_function::division, static_cast<Vector2D(*)(Vector2D const&, float)>(operator/)
 	);
+
+	luaInterpretor.set_function("NormaliseVector", [](Vector2D const& v) 
+		{ 
+			Vector2D nv;
+			NormalizeVector(v, nv);
+			return nv;
+		});
+
 	luaInterpretor.set_function("Vector2D", [](){ return Vector2D(); });
 	luaInterpretor.set_function("Vector2D", [](float x, float y) { return Vector2D(x, y); });
 
@@ -114,6 +123,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//===================//
 	//  FORCES CMP
 	//===================//
+
 	luaInterpretor.new_usertype<ForcesComponent>(
 		// ForcesComponent is not allowed to be constructed
 		"ForcesComponent", sol::no_constructor,
@@ -205,7 +215,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"CheckKeyHeld", &InputManager::CheckKeyHeld,
 		"CheckMouseButtonTriggered", &InputManager::CheckMouseButtonTriggered,
 		"CheckMouseButtonReleased", &InputManager::CheckMouseButtonReleased,
-		"CheckMouseButtonHeld", &InputManager::CheckMouseButtonHeld
+		"CheckMouseButtonHeld", &InputManager::CheckMouseButtonHeld,
+		"CheckMousePos", &InputManager::CheckMousePos
 	);
 
 	// mouse
@@ -319,7 +330,60 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	//===================//
-	//  OTHER
+	//  OBJECT MANAGEMENT
+	//===================//
+
+	luaInterpretor.set_function("CreateInstance", [&services](std::string const& instanceName)
+		{
+			return services.GetGameObjectManager().CreatePrefabInstance(instanceName);
+		});
+
+	luaInterpretor.set_function("CreateClone", [&services](size_t identifier)
+		{
+			return services.GetGameObjectManager().CreateClone(identifier);
+		});
+
+	luaInterpretor.set_function("DestroyObject", [&services](size_t identifier)
+		{
+			services.GetGameObjectManager().DestroyGameObject(identifier);
+		});
+
+	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
+		{
+			return services.GetGameObjectManager().FindGameObjectByName(name);
+		});
+
+	luaInterpretor.set_function("AddObjectToLayer", [&services](size_t identifier, std::string const& name)
+		{
+			return services.GetGameObjectManager().AddGameObjectToLayer(identifier, name);
+		});
+
+	luaInterpretor.set_function("RemoveObjectToLayer", [&services](size_t identifier, std::string const& name)
+		{
+			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
+		});
+
+	//===================//
+	//  RANDOMISER
+	//===================//
+
+	static std::random_device rd;
+	static std::default_random_engine dre(rd());
+
+	luaInterpretor.set_function("RandomInt", [](int min, int max)
+		{		
+			std::uniform_int_distribution<int> dist(min, max);
+			return dist(dre);
+		});
+
+	luaInterpretor.set_function("Random", [](float min, float max)
+		{
+			std::uniform_real_distribution<float> dist(min, max);
+			return dist(dre);
+		});
+
+	//===================//
+	//  CAMERA
 	//===================//
 
 	luaInterpretor.set_function("GetCameraPosition", [&services]()
@@ -334,9 +398,28 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return Vector2D();
 		});
 
+	//===================//
+	//  EXTERN CALLS
+	//===================//
+
 	luaInterpretor.set_function("CallExtern", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier)
 		{
 			services.GetScriptingManager().CallExtern(behaviourName, coroutineName, identifier);
+		});
+
+	luaInterpretor.set_function("CallExternWithParams", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier, sol::table table)
+		{
+			services.GetScriptingManager().CallExternWithParams(behaviourName, coroutineName, identifier, table);
+		});
+
+	//===================//
+	//  SCENE MANAGEMENT
+	//===================//
+
+	luaInterpretor.set_function("QuitApplication", [&services]()
+		{
+			services.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+			Window::GLFWApplication::Quit();
 		});
 
 	luaInterpretor.set_function("GetCurrentScene", [&services]()
@@ -359,10 +442,9 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			}
 		});
 
-	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
-		{
-			return services.GetGameObjectManager().FindGameObjectByName(name);
-		});
+	//===================//
+	//  SYSTEM TIME
+	//===================//
 
 	luaInterpretor.set_function("DeltaTime", []()
 		{

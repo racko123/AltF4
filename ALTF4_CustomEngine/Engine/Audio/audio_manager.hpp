@@ -55,7 +55,7 @@ namespace Engine
 	class AudioManager
 	{
 		public:
-			AudioManager(int maxChannels = 3);
+			AudioManager(int maxChannels = 1024);
 
 			//this function plays a sound directly without a channel
 			//example of use case: PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
