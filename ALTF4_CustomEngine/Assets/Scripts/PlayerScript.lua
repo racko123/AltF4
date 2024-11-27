@@ -2,11 +2,31 @@ local PlayerScript = {}
 
 -- data map
 local DataMap = {}
-function GetData(identifier)
+function PlayerScript:GetData(identifier)
     if not DataMap[identifier] then
         DataMap[identifier] = {}
     end
     return DataMap[identifier]
+end
+
+function PlayerScript:Shoot(identifier)
+    local transform = GetTransform(identifier)
+    
+    -- create bullet
+    local bulletInstance = CreateInstance("Bullet")
+    
+    -- set trajectory
+    local mousePos = Input:CheckMousePos()
+    local trajectory = mousePos - GetCameraPosition() - transform.position
+
+    local params = {
+         duration = 3,
+         speed = 100,
+         direction = NormaliseVector(trajectory),
+         position = transform.position,
+         layer = "Foreground"
+    }
+    CallExternWithParams("BulletScript", "SetUp", bulletInstance, params)
 end
 
 function PlayerScript:Test(identifier)
@@ -15,7 +35,7 @@ end
 
 function PlayerScript:Start(identifier)
     -- retrieve data
-    local data = GetData(identifier)
+    local data = PlayerScript:GetData(identifier)
 
     -- set data and references
     data.moveSpeed = 100
@@ -35,7 +55,7 @@ end
 
 function PlayerScript:Update(identifier)
     -- retrieve data
-    local data = GetData(identifier)
+    local data = PlayerScript:GetData(identifier)
 
     if Input:CheckKeyHeld(KEY_W) then
         data.force:SetForce(0, true)
@@ -90,6 +110,7 @@ function PlayerScript:Update(identifier)
 	-- play sounds
 	if Input:CheckMouseButtonTriggered(0) then
         PlayAudioOneShot("Unlock", 0.3)
+	PlayerScript:Shoot(identifier)
 	end
 end
 

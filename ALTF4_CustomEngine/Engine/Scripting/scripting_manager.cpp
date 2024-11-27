@@ -140,6 +140,32 @@ void Engine::ScriptingManager::CallBehaviour(size_t identifier, std::string cons
 	}
 }
 
+sol::table Engine::ScriptingManager::ParseDataToMap(std::string const& data)
+{
+	try
+	{
+		std::string lua_code = "return " + data;
+		sol::object result_obj = luaInterpretor_.script(lua_code);
+
+		if (result_obj.is<sol::table>())
+		{
+			// return object as table
+			return result_obj.as<sol::table>();
+		}
+		else
+		{
+			Window::Console::Log("Result is not a Lua table.");
+		}
+	}
+	catch (std::exception const& exception)
+	{
+		Window::Console::LogV("Error parsing Lua code:", exception.what());
+	}
+
+	// return empty table
+	return luaInterpretor_.create_table();
+}
+
 std::vector<std::string> const& Engine::ScriptingManager::GetScriptNames() const
 {
 	return scriptNames_;
@@ -156,6 +182,25 @@ void Engine::ScriptingManager::CallExtern(std::string const& behaviourName, std:
 	}
 
 	sol::protected_function_result result = function(luaInterpretor_, identifier);
+
+	if (result.valid() == false)
+	{
+		sol::error error = result;
+		Window::Console::LogV("Error calling", behaviourName, functionName, error.what());
+	}
+}
+
+void Engine::ScriptingManager::CallExternWithParams(std::string const& behaviourName, std::string const& functionName, size_t identifier, sol::table params)
+{
+	sol::function function = luaInterpretor_[behaviourName][functionName];
+
+	if (luaInterpretor_[behaviourName][functionName].valid() == false)
+	{
+		Window::Console::LogV("Lua function not found:", behaviourName, functionName);
+		return;
+	}
+
+	sol::protected_function_result result = function(luaInterpretor_, identifier, params);
 
 	if (result.valid() == false)
 	{

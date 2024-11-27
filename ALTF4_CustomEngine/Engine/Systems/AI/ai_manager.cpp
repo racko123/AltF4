@@ -85,9 +85,11 @@ namespace Engine
 			std::vector<Vector2D> directions = { {0, 1}, {1, 0}, {0, -1}, {-1, 0} }; // Right, Down, Left, Up
 			for (auto& dir : directions) {
 				Vector2D neighborPos = current->pos + dir;
-				int x = static_cast<int>(neighborPos.x);
-				int y = static_cast<int>(neighborPos.y);
-				if (neighborPos.x < 0 || neighborPos.x >= cols || neighborPos.y < 0 || neighborPos.y >= rows || grid[y][x] == 1) {
+				if (neighborPos.x < 0 || 
+					neighborPos.x >= cols || 
+					neighborPos.y < 0 || 
+					neighborPos.y >= rows || 
+					grid[static_cast<size_t>(neighborPos.y)][static_cast<size_t>(neighborPos.x)] == 1) {
 					continue; // Skip out-of-bounds or blocked cells
 				}
 

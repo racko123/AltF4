@@ -70,7 +70,7 @@ Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
 
 Engine::GameEngine::~GameEngine()
 {
-	Terminate();
+	//Terminate();
 }
 
 void Engine::GameEngine::Initialise()
@@ -128,18 +128,18 @@ void Engine::GameEngine::Update()
 		else Window::GLFWApplication::SetFullscreen();
 	}
 #endif
-	// TESTING AI PATHFINDING
-	std::vector<std::vector<int>> grid = {
-	{0, 1, 0, 0, 0},
-	{0, 1, 0, 1, 0},
-	{0, 1, 0, 1, 0},
-	{0, 1, 0, 1, 0},
-	{0, 0, 0, 1, 0}
-	};
-	std::vector<Vector2D> tmp{};
-	Vector2D start{ 0,0 };
-	Vector2D end{ 4,4 };
-	tmp = aiManager_.aStar(grid, start, end);
+	//// TESTING AI PATHFINDING
+	//std::vector<std::vector<int>> grid = {
+	//{0, 1, 0, 0, 0},
+	//{0, 1, 0, 1, 0},
+	//{0, 1, 0, 1, 0},
+	//{0, 1, 0, 1, 0},
+	//{0, 0, 0, 1, 0}
+	//};
+	//std::vector<Vector2D> tmp{};
+	//Vector2D start{ 0,0 };
+	//Vector2D end{ 4,4 };
+	//tmp = aiManager_.aStar(grid, start, end);
 
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
@@ -189,6 +189,15 @@ void Engine::GameEngine::Terminate()
 	systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::Terminate);
 
 	// Clean Up
+	// fontManager_.Clear();
+	// performanceManager_.Clear();
+	// cameraManager_.Clear();
+	// sceneManager_.Clear();
+	animationManager_.Clear();
+	// serialiseManager_.Clear();
+	// aiManager_.Clear();
+	scriptingManager_.Clear();
+	audioManager_.Clear();
 	systemManager_.Clear();
 	componentManager_.Clear();
 	gameObjectManager_.Clear();

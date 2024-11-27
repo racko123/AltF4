@@ -60,6 +60,7 @@ namespace Engine
 		bool lockColor{ false };
 		bool lockCollision{ false };
 		bool lockLogic{ false };
+		bool lockData{ false };
 		bool lockCamera{ false };
 		bool lockAudio{ false };
 		bool lockAnimation{ false };
@@ -72,7 +73,7 @@ namespace Engine
 			lockPhysics = lockTransform = lockTexture =
 				lockColor = lockCollision = lockLogic =
 				lockCamera = lockAnimation = lockAudio =
-				lockText = true;
+				lockText = lockData = true;
 		}
 
 		void Reset()
@@ -90,7 +91,7 @@ namespace Engine
 			lockPhysics = lockTransform = lockTexture =
 				lockColor = lockCollision = lockLogic = 
 				lockCamera = lockAnimation = lockAudio =
-				lockText = false;
+				lockText = lockData = false;
 		}
 	};
 

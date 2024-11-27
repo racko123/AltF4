@@ -1,0 +1,215 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "Background": {
+            "ID": [
+                8
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                11,
+                10,
+                13,
+                12,
+                15,
+                9
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 8,
+            "Name": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    450.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    900.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "menu_backdrop",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 9,
+            "Name": "ButtonStart",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    640.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Start_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel"
+            }
+        },
+        {
+            "ID": 10,
+            "Name": "ButtonOptions",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    710.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Options_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = PlayerScript\nfunctionName = Test"
+            }
+        },
+        {
+            "ID": 11,
+            "Name": "ButtonCredits",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    780.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Credits_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = PlayerScript\nfunctionName = Test"
+            }
+        },
+        {
+            "ID": 12,
+            "Name": "ButtonQuit",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    850.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Quit_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Quit"
+            }
+        },
+        {
+            "ID": 13,
+            "Name": "Cursor",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    450.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    48.0,
+                    48.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Cursor",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Cursor"
+            }
+        },
+        {
+            "ID": 14,
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer"
+        },
+        {
+            "ID": 15,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
+        }
+    ]
+}

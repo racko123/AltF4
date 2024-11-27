@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		lua_helper.cpp
@@ -8,6 +8,7 @@
 			registering them with the scripting manager. This file also handle bindings to
 			allow Lua to interface with C++ functions namely SystemServices.
 \log		14/09/24 - Created file
+			21/11/24 - Added new functions to lua to interface with C++ functions
 */
 //========================================================================================//
 
@@ -17,11 +18,6 @@
 
 // Main header
 #include "lua_helper.hpp"
-
-// Apply Force
-#include "../../Systems/Physics/physics_system.hpp"
-#include "../../Systems/Physics/forces_system.hpp"
-#include "../../Systems/Physics/forces_component.hpp"
 
 //===================//
 //  DEFINTIIONS
@@ -54,6 +50,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 {
 	// Initialise Lua
 	luaInterpretor.open_libraries(sol::lib::base, sol::lib::math);
+	luaInterpretor.open_libraries(sol::lib::base, sol::lib::table);
+	luaInterpretor.open_libraries(sol::lib::base, sol::lib::string);
 
 	luaInterpretor.set_function("Log", &Window::Console::Log);
 
@@ -73,6 +71,14 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		sol::meta_function::multiplication, static_cast<Vector2D(*)(Vector2D const&, float)>(operator*),
 		sol::meta_function::division, static_cast<Vector2D(*)(Vector2D const&, float)>(operator/)
 	);
+
+	luaInterpretor.set_function("NormaliseVector", [](Vector2D const& v) 
+		{ 
+			Vector2D nv;
+			NormalizeVector(v, nv);
+			return nv;
+		});
+
 	luaInterpretor.set_function("Vector2D", [](){ return Vector2D(); });
 	luaInterpretor.set_function("Vector2D", [](float x, float y) { return Vector2D(x, y); });
 
@@ -114,6 +120,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//===================//
 	//  FORCES CMP
 	//===================//
+
 	luaInterpretor.new_usertype<ForcesComponent>(
 		// ForcesComponent is not allowed to be constructed
 		"ForcesComponent", sol::no_constructor,
@@ -184,7 +191,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.new_usertype<ColorComponent>(
 		// ColorComponent is not allowed to be constructed
 		"ColorComponent", sol::no_constructor,
-		// Functions for ColorComponent
+		// Variables for ColorComponent
 		"color", &ColorComponent::color_
 	);
 
@@ -205,7 +212,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"CheckKeyHeld", &InputManager::CheckKeyHeld,
 		"CheckMouseButtonTriggered", &InputManager::CheckMouseButtonTriggered,
 		"CheckMouseButtonReleased", &InputManager::CheckMouseButtonReleased,
-		"CheckMouseButtonHeld", &InputManager::CheckMouseButtonHeld
+		"CheckMouseButtonHeld", &InputManager::CheckMouseButtonHeld,
+		"CheckMousePos", &InputManager::CheckMousePos
 	);
 
 	// mouse
@@ -317,9 +325,112 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				Window::Console::Log("Lua Code Error: PlayAudioOneShot with an invalid audioFile");
 			}
 		});
+	
+	//===================//
+	//  DATA CMP
+	//===================//
+
+	//luaInterpretor.new_usertype<DataComponent>(
+	//	// DataComponent is not allowed to be constructed
+	//	"DataComponent", sol::no_constructor,
+	//	// Variables for DataComponent
+	//	"value", &DataComponent::value
+	//);
+	//
+	//// Get Data function
+	//luaInterpretor.set_function("GetData", [&services](size_t identifier)
+	//	{
+	//		return services.GetGameObjectManager().GetComponent<DataComponent>(identifier);
+	//	});
+
+	// Get the data from data component using \n and = as seperators
+	luaInterpretor.set_function("GetData", [&services, &luaInterpretor](size_t identifier)
+		{
+			sol::table paramTable = luaInterpretor.create_table();
+
+			std::istringstream iss(services.GetGameObjectManager().GetComponent<DataComponent>(identifier).value);
+			std::string line;
+			while (std::getline(iss, line))
+			{
+				size_t equalPos = line.find('=');
+				if (equalPos == std::string::npos) continue; 
+
+				std::string key = line.substr(0, equalPos);
+				std::string value = line.substr(equalPos + 1);
+				key.erase(0, key.find_first_not_of(" \t"));
+				key.erase(key.find_last_not_of(" \t") + 1);
+				value.erase(0, value.find_first_not_of(" \t"));
+				value.erase(value.find_last_not_of(" \t") + 1);
+
+				try 
+				{
+					float numericValue = std::stof(value);
+					paramTable[key] = numericValue;
+				}
+				catch (...) // ignore all errors
+				{
+					paramTable[key] = value;
+				}
+			}
+
+			return paramTable;
+		});
 
 	//===================//
-	//  OTHER
+	//  OBJECT MANAGEMENT
+	//===================//
+
+	luaInterpretor.set_function("CreateInstance", [&services](std::string const& instanceName)
+		{
+			return services.GetGameObjectManager().CreatePrefabInstance(instanceName);
+		});
+
+	luaInterpretor.set_function("CreateClone", [&services](size_t identifier)
+		{
+			return services.GetGameObjectManager().CreateClone(identifier);
+		});
+
+	luaInterpretor.set_function("DestroyObject", [&services](size_t identifier)
+		{
+			services.GetGameObjectManager().DestroyGameObject(identifier);
+		});
+
+	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
+		{
+			return services.GetGameObjectManager().FindGameObjectByName(name);
+		});
+
+	luaInterpretor.set_function("AddObjectToLayer", [&services](size_t identifier, std::string const& name)
+		{
+			return services.GetGameObjectManager().AddGameObjectToLayer(identifier, name);
+		});
+
+	luaInterpretor.set_function("RemoveObjectToLayer", [&services](size_t identifier, std::string const& name)
+		{
+			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
+		});
+
+	//===================//
+	//  RANDOMISER
+	//===================//
+
+	static std::random_device rd;
+	static std::default_random_engine dre(rd());
+
+	luaInterpretor.set_function("RandomInt", [](int min, int max)
+		{		
+			std::uniform_int_distribution<int> dist(min, max);
+			return dist(dre);
+		});
+
+	luaInterpretor.set_function("Random", [](float min, float max)
+		{
+			std::uniform_real_distribution<float> dist(min, max);
+			return dist(dre);
+		});
+
+	//===================//
+	//  CAMERA
 	//===================//
 
 	luaInterpretor.set_function("GetCameraPosition", [&services]()
@@ -331,12 +442,30 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				return services.GetGameObjectManager().GetComponent<TransformComponent>(id).position;
 			}
 
-			return Vector2D();
+			return Vector2D(Window::GLFWApplication::windowDefaultWidth / 2.0f, Window::GLFWApplication::windowDefaultHeight / 2.0f);
 		});
+
+	//===================//
+	//  EXTERN CALLS
+	//===================//
 
 	luaInterpretor.set_function("CallExtern", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier)
 		{
 			services.GetScriptingManager().CallExtern(behaviourName, coroutineName, identifier);
+		});
+
+	luaInterpretor.set_function("CallExternWithParams", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier, sol::table table)
+		{
+			services.GetScriptingManager().CallExternWithParams(behaviourName, coroutineName, identifier, table);
+		});
+
+	//===================//
+	//  SCENE MANAGEMENT
+	//===================//
+
+	luaInterpretor.set_function("QuitApplication", [&services]()
+		{
+			services.GetSceneManager().SetGameState(Engine::GameState::Stopping);
 		});
 
 	luaInterpretor.set_function("GetCurrentScene", [&services]()
@@ -359,10 +488,9 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			}
 		});
 
-	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
-		{
-			return services.GetGameObjectManager().FindGameObjectByName(name);
-		});
+	//===================//
+	//  SYSTEM TIME
+	//===================//
 
 	luaInterpretor.set_function("DeltaTime", []()
 		{
@@ -421,5 +549,16 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			TransformComponent& transformComponent = transformPool.GetObjectReference(newEnemy);
 			transformComponent.position = pos;		
 			services.GetGameObjectManager().AddGameObjectToLayer(newEnemy, layer);
+	//===================//
+	//  COLLISIONS
+	//===================//
+
+	// returns true if the point is in the box, false otherwise
+	luaInterpretor.set_function("IsPointInBox", [](Vector2D const& point, Vector2D const& boxPosition, Vector2D const& boxSize)
+		{
+			Vector2D halfSize = boxSize * 0.5f;
+			Vector2D bottomLeft = boxPosition - halfSize;
+			Vector2D topRight = boxPosition + halfSize;
+			return IsPointWithinAABB(point, bottomLeft, topRight);
 		});
 }
