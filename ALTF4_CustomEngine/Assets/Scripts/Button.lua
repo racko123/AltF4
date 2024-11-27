@@ -25,10 +25,19 @@ function Button:Update(identifier)
 
 	if IsPointInBox(mousePos, transform.position, transform.scale) then
 		if Input:CheckMouseButtonTriggered(0) then
-			local params = { 
-				sceneName = GetData(identifier).value
-			}
-			CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+			local params = GetData(identifier).value
+
+			local paramTable = {}
+
+			for part in string.gmatch(params, "[^,]+") do
+				table.insert(paramTable, part:match("^%s*(.-)%s*$"))
+			end
+
+			if #paramTable == 4 then
+				local otherParams = {}
+				otherParams[paramTable[3]] = paramTable[4]
+				CallExternWithParams(paramTable[1], paramTable[2], identifier, otherParams)
+			end
 		end
 
 		transform.position = data.hoverPosition

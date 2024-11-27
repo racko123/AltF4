@@ -1,19 +1,25 @@
 local LevelLoader = {}
 
+local fadeIn = false
 local isLoading = false
 local elapsedTime = 0
-local duration = 1.5
+local duration = 1
+
 local sceneName = ""
 
 function LevelLoader:Start(identifier)
+    fadeIn = false
     isLoading = false
     local fader = GetColor(identifier)
-    fader.color.alpha = 0
+    fader.color.alpha = 1
+    elapsedTime = 0
 end
 
 function LevelLoader:LoadLevel(identifier, table)
 	if not isLoading then
+        fadeIn = true
 		isLoading = true
+        elapsedTime = 0
     	sceneName = table.sceneName
 	end
 end
@@ -22,23 +28,30 @@ function LevelLoader:Update(identifier)
     local transform = GetTransform(identifier)
     transform.position = GetCameraPosition()
 
-    if isLoading then
-        local fader = GetColor(identifier) 
+    local fader = GetColor(identifier) 
+    if fadeIn then
         if elapsedTime < duration then
             elapsedTime = elapsedTime + DeltaTime()
             fader.color.alpha = math.min(fader.color.alpha + DeltaTime() / duration, 1)
             return
         end
-        fader.color.alpha = 1
 
-        if sceneName == "Quit" then
-            QuitApplication()
-        else
-            LoadScene(sceneName)
+        fader.color.alpha = 1
+        if isLoading then     
+            if sceneName == "Quit" then
+                QuitApplication()
+            else
+                LoadScene(sceneName)
+            end
+        end
+    else
+        if elapsedTime < duration then
+            elapsedTime = elapsedTime + DeltaTime()
+            fader.color.alpha = math.max(fader.color.alpha - DeltaTime() / duration, 0)
+            return
         end
 
-        isLoading = false
-        elapsedTime = 0
+        fader.color.alpha = 0
     end
 end
 

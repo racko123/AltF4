@@ -10,10 +10,10 @@
             "ID": [
                 11,
                 10,
+                13,
                 12,
                 9,
-                13,
-                14
+                15
             ]
         }
     },
@@ -73,7 +73,7 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "SampleLevel"
+                "Data": "LevelLoader,LoadLevel,sceneName,SampleLevel"
             }
         },
         {
@@ -100,6 +100,9 @@
             "TextureComponent": {
                 "ModelReference": "UI_Menu_Options_Button",
                 "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
             }
         },
         {
@@ -126,6 +129,9 @@
             "TextureComponent": {
                 "ModelReference": "UI_Menu_Credits_Button",
                 "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
             }
         },
         {
@@ -157,18 +163,47 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "Quit"
+                "Data": "LevelLoader,LoadLevel,sceneName,Quit"
             }
         },
         {
             "ID": 13,
-            "Name": "LevelManager_Instance",
-            "Prefab": "LevelManager"
+            "Name": "Cursor",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    450.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    48.0,
+                    48.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Cursor",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Cursor"
+            }
         },
         {
             "ID": 14,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
+        },
+        {
+            "ID": 15,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
         }
     ]
 }

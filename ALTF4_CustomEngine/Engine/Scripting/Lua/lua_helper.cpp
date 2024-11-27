@@ -51,6 +51,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	// Initialise Lua
 	luaInterpretor.open_libraries(sol::lib::base, sol::lib::math);
 	luaInterpretor.open_libraries(sol::lib::base, sol::lib::table);
+	luaInterpretor.open_libraries(sol::lib::base, sol::lib::string);
 
 	luaInterpretor.set_function("Log", &Window::Console::Log);
 
@@ -431,8 +432,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 	luaInterpretor.set_function("QuitApplication", [&services]()
 		{
-			services.GetSceneManager().SetGameState(Engine::GameState::Stopped);
-			Window::GLFWApplication::Quit();
+			services.GetSceneManager().SetGameState(Engine::GameState::Stopping);
 		});
 
 	luaInterpretor.set_function("GetCurrentScene", [&services]()

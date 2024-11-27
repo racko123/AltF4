@@ -133,6 +133,17 @@ int main()
 					gameViewBuffer.GameViewBufferStart();
 				}
 #endif
+				// Check if there is game state is transitioning to a stop due to QuitApplication called in game
+				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopping)
+				{
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+
+#if _DEBUG == false
+					Window::GLFWApplication::Quit();
+					continue;
+#endif
+				}
+
 				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Ready)
 				{
 					// reset glfw time
