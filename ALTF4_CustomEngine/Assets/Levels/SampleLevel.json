@@ -1,45 +1,31 @@
 {
-    "MainCamera": 14,
+    "MainCamera": 12,
     "Layers": {
         "Background": {
             "ID": [
-                12
-            ]
-        },
-        "Middleground": {
-            "ID": [
-                15
-            ]
-        },
-        "DefaultLayer": {
-            "ID": [
-                18,
-                19,
-                20
-            ]
-        },
-        "MainCollision": {
-            "ID": [
-                14,
-                15,
-                13
+                8
             ]
         },
         "Foreground": {
             "ID": [
-                14,
-                17
+                12
+            ]
+        },
+        "MainCollision": {
+            "ID": [
+                12,
+                11
             ]
         },
         "UserInterface": {
             "ID": [
-                21
+                19
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 12,
+            "ID": 8,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -69,9 +55,17 @@
             }
         },
         {
-            "ID": 13,
-            "Name": "Collider_Instance",
-            "Prefab": "Collider",
+            "ID": 11,
+            "Name": "Collider",
+            "PhysicsComponent": {
+                "FrictionFactor": 0.949999988079071,
+                "IsUsingExternalForces": false,
+                "Mass": 1.0,
+                "Velocity": [
+                    0.0,
+                    0.0
+                ]
+            },
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -101,8 +95,8 @@
             }
         },
         {
-            "ID": 14,
-            "Name": "Player",
+            "ID": 12,
+            "Name": "Player_Instance",
             "Prefab": "Player",
             "CollisionComponent": {
                 "CollisionType": 1,
@@ -155,134 +149,12 @@
             }
         },
         {
-            "ID": 15,
-            "Name": "Slime",
-            "Prefab": "Slime"
-        },
-        {
-            "ID": 16,
+            "ID": 14,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 17,
-            "Name": "SampleText_Instance",
-            "Prefab": "SampleText",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    800.0,
-                    102.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    0.0,
-                    0.0
-                ],
-                "Tag": 0
-            },
-            "TextComponent": {
-                "FontName": "Handwriting1",
-                "FontSize": 120.0,
-                "TextContent": "Hello World!",
-                "TextAlignment": 2,
-                "RGBAColor": [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "ID": 18,
-            "Name": "Animated-Object_Instance",
-            "Prefab": "Animated-Object",
-            "AnimationComponent": {
-                "Animations": {
-                    "idle": {
-                        "frames": [
-                            "slime_idle1",
-                            "slime_idle2",
-                            "slime_idle3",
-                            "slime_idle4",
-                            "slime_idle5",
-                            "slime_idle6",
-                            "slime_idle7",
-                            "slime_idle8"
-                        ],
-                        "frameDuration": 0.20000000298023224,
-                        "isLooping": true
-                    }
-                },
-                "defaultAnimation": "idle"
-            }
-        },
-        {
             "ID": 19,
-            "Name": "SampleText_Instance",
-            "Prefab": "SampleText",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    800.0,
-                    770.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    0.0,
-                    0.0
-                ],
-                "Tag": 0
-            },
-            "TextComponent": {
-                "FontName": "Handwriting2",
-                "FontSize": 120.0,
-                "TextContent": "abcdefghijklmnopqrstuvwxyz",
-                "TextAlignment": 2,
-                "RGBAColor": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "ID": 20,
-            "Name": "Wraith_Instance",
-            "Prefab": "Wraith",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    400.0,
-                    300.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    50.0,
-                    50.0
-                ],
-                "Tag": 0
-            }
-        },
-        {
-            "ID": 21,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         }

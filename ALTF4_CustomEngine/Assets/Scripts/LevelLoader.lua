@@ -12,6 +12,13 @@ function LevelLoader:Start(identifier)
     fader.color.alpha = 0
 end
 
+function LevelLoader:LoadLevel(identifier, table)
+	if not isLoading then
+		isLoading = true
+    	sceneName = table.sceneName
+	end
+end
+
 function LevelLoader:Update(identifier)
     local transform = GetTransform(identifier)
     transform.position = GetCameraPosition()

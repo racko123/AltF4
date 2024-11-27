@@ -1,34 +1,165 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "UserInterface": {
+        "Background": {
             "ID": [
-                13
+                8
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                11,
+                10,
+                12,
+                9,
+                13,
+                14
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 7,
-            "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer"
+            "ID": 8,
+            "Name": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    450.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    900.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "menu_backdrop",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 9,
+            "Name": "ButtonStart",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    640.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Start_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            }
+        },
+        {
+            "ID": 10,
+            "Name": "ButtonOptions",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    710.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Options_Button",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 11,
+            "Name": "ButtonCredits",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    780.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Credits_Button",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 12,
+            "Name": "ButtonQuit",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    175.0,
+                    850.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    300.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "UI_Menu_Quit_Button",
+                "ShaderReference": "texture"
+            }
         },
         {
             "ID": 13,
-            "Name": "UI_Button_Instance",
-            "Prefab": "UI_Button",
-            "TextComponent": {
-                "FontName": "Handwriting2",
-                "FontSize": 48.0,
-                "TextContent": "WhereIsTh32",
-                "TextAlignment": 0,
-                "RGBAColor": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
+        },
+        {
+            "ID": 14,
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer"
         }
     ]
 }

@@ -19,11 +19,6 @@
 // Main header
 #include "lua_helper.hpp"
 
-// Apply Force
-#include "../../Systems/Physics/physics_system.hpp"
-#include "../../Systems/Physics/forces_system.hpp"
-#include "../../Systems/Physics/forces_component.hpp"
-
 //===================//
 //  DEFINTIIONS
 //===================//
@@ -454,5 +449,27 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("FixedDeltaTime", []()
 		{
 			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
+		});
+
+	//===================//
+	//  COLLISIONS
+	//===================//
+
+	// returns true if the point is in the box, false otherwise
+	luaInterpretor.set_function("IsPointInBox", [](Vector2D const& point, Vector2D const& boxPosition, Vector2D const& boxSize)
+		{
+			Vector2D halfSize = boxSize * 0.5f;
+			Vector2D bottomLeft = boxPosition - halfSize;
+			Vector2D topRight = boxPosition + halfSize;
+			return IsPointWithinAABB(point, bottomLeft, topRight);
+		});
+	
+	//===================//
+	//  DATA MANAGEMENT
+	//===================//
+
+	luaInterpretor.set_function("GetData", [&services](size_t identifier)
+		{
+			services.GetGameObjectManager().GetComponent<LogicComponent>(identifier);
 		});
 }
