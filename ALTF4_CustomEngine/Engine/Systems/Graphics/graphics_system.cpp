@@ -79,11 +79,9 @@ namespace Engine
 				layer.second.clear(); // Clear the vector for each layer
 			}
 
-			for (auto& layer : GAME_OBJECT_MANAGER.GetLayers())
+			for (int x{}; x < GRAPHICS_MANAGER.renderOrder.size(); ++x)
 			{
-				
-				std::string layerName = layer.first;
-				std::cout << layerName << std::endl;
+				std::string layerName = GRAPHICS_MANAGER.renderOrder[x];
 				for (size_t index : GAME_OBJECT_MANAGER.GetAllGameObjectsFromLayer(layerName))
 				{
 					if (transformPool.IsObjectActive(index) == false)
@@ -157,10 +155,9 @@ namespace Engine
 		GRAPHICS_MANAGER.ClearInstanceTransform();
 
 		// For each layer
-		for (auto& layer : GAME_OBJECT_MANAGER.GetLayers())
+		for (std::string const& layerName : GRAPHICS_MANAGER.renderOrder)
 		{
 			// Get the objects in this layer
-			std::string const& layerName = layer.first;
 			std::vector<std::pair<std::string, size_t>>& objectIndices = GRAPHICS_MANAGER.renderLayer[layerName];
 			if (objectIndices.size() == 0)
 			{
