@@ -97,6 +97,11 @@ namespace Engine
 		}
     }
 
+	void AnimationManager::Clear()
+	{
+		animationMap.clear();
+	}
+
 	void AnimationManager::AddAnimationFromSprite
 	(
 		const std::string& animationName,

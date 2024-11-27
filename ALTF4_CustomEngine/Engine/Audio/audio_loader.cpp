@@ -47,5 +47,5 @@ Engine::FMODSoundPtr Engine::AudioLoader::LoadAudioFile(
     FMOD_RESULT result = manager.GetSystem().createSound(filePath.c_str(), mode, nullptr, &audioFile);
     manager.CheckFMODResult(result);
 
-    return FMODSoundPtr(audioFile, FMODSoundDeleter());
+    return audioFile; // FMODSoundPtr(audioFile, FMODSoundDeleter());
 }

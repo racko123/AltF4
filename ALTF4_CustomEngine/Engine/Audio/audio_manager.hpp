@@ -99,6 +99,9 @@ namespace Engine
 			//FMOD_VECTOR vector;	//struct with x, y, and z. meant for 3d space
 			//int TotalChannelIDs = 0;
 
+			// clear audio manager
+			void Clear();
+
 		private:
 			FMODSystemPtr system_;
 			std::unordered_map<std::string, FMODChannelPtr> soundMap_;

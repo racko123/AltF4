@@ -208,12 +208,12 @@ int main()
 		gameViewBuffer.DeleteGameViewBuffer();
 #endif
 		// Terminate game engine
-		// Handled by destructor for proper cleanup after an exception
-		// gameEngine.Terminate();
+		gameEngine.Terminate();
 
 		// Clean resources
 		Window::Console::Log("Clearing resources...");
 		glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
+		Window::GLFWApplication::ptrWindow = nullptr;
 		glfwTerminate();
 		Window::Console::Log("Windows application terminated");
 

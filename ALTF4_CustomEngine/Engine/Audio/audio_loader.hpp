@@ -28,18 +28,18 @@
 namespace Engine
 {
 	// unique ptr wrapper for sounds
-	struct FMODSoundDeleter
-	{
-		inline void operator()(FMOD::Sound* sound) const
-		{
-			if (sound != nullptr)
-			{
-				sound->release();
-				sound = nullptr;
-			}
-		}
-	};
-	using FMODSoundPtr = std::unique_ptr<FMOD::Sound, FMODSoundDeleter>;
+	//struct FMODSoundDeleter
+	//{
+	//	inline void operator()(FMOD::Sound* sound) const
+	//	{
+	//		if (sound != nullptr)
+	//		{
+	//			sound->release();
+	//			sound = nullptr;
+	//		}
+	//	}
+	//};
+	using FMODSoundPtr = FMOD::Sound*; // std::unique_ptr<FMOD::Sound, FMODSoundDeleter>;
 
 	// Forward declaration
 	class AudioManager;

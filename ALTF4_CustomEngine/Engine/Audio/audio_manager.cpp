@@ -118,4 +118,9 @@ namespace Engine
         return volume;
     }
 
+    void AudioManager::Clear()
+    {
+        soundMap_.clear();
+    }
+
 } // end of namespace Engine
