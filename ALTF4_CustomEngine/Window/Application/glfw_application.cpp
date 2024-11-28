@@ -159,6 +159,11 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	glfwSetWindowFocusCallback(ptrWindow, FocusCallback);
 
 	// Default params
+	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
+	GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+	monitorWidth = vidMode->width;
+	monitorHeight = vidMode->height;
+
 	windowFocused = true;
 	isFullscreen = false;
 
@@ -311,21 +316,31 @@ void Window::GLFWApplication::SetFullscreen()
 	isFullscreen = true;
 	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
 	GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+	
+	//glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, primaryMonitor, 0, 0,
+	//	vidMode->width, vidMode->width / static_cast<float>(windowDefaultAspectRatio), vidMode->refreshRate);
+
 	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, primaryMonitor, 0, 0,
-		vidMode->width, vidMode->height, vidMode->refreshRate);
+		windowDefaultWidth, windowDefaultHeight, vidMode->refreshRate);
 }
 
 void Window::GLFWApplication::SetWindowed()
 {
 	isFullscreen = false;
-	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
-	GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+	//GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
+	//GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+
+	int left, top, right, bottom;
+	glfwGetWindowFrameSize(Window::GLFWApplication::ptrWindow, &left, &top, &right, &bottom);
+
+	int centeredX = (monitorWidth - Window::GLFWApplication::windowedModeWindowWidth) / 2 - left;
+	int centeredY = (monitorHeight - Window::GLFWApplication::windowedModeWindowHeight) / 2 - top;
 
 	// set window to the center of the monitor
-	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, nullptr, 
-		(vidMode->width - Window::GLFWApplication::windowedModeWindowWidth) / 2,
-		(vidMode->height - Window::GLFWApplication::windowedModeWindowHeight) / 2,
-		Window::GLFWApplication::windowedModeWindowWidth, Window::GLFWApplication::windowedModeWindowHeight,
+	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, nullptr,
+		centeredX, centeredY,
+		Window::GLFWApplication::windowedModeWindowWidth,
+		Window::GLFWApplication::windowedModeWindowHeight,
 		GLFW_DONT_CARE);
 }
 
