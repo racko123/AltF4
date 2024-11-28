@@ -415,6 +415,16 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return services.GetGameObjectManager().CreatePrefabInstance(instanceName);
 		});
 
+	luaInterpretor.set_function("CreateInstanceWithParams", [&services](std::string const& instanceName, 
+		Vector2D const& position, std::string const& layer)
+		{
+			GameObject newInstance = services.GetGameObjectManager().CreatePrefabInstance(instanceName);
+			TransformComponent& transformComponent = services.GetGameObjectManager().GetComponent<TransformComponent>(newInstance);
+			transformComponent.position = position;
+			services.GetGameObjectManager().AddGameObjectToLayer(newInstance, layer);
+			return newInstance;
+		});
+
 	luaInterpretor.set_function("CreateClone", [&services](size_t identifier)
 		{
 			return services.GetGameObjectManager().CreateClone(identifier);
@@ -440,6 +450,11 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
 		});
 
+	luaInterpretor.set_function("GetObjectsFromLayer", [&services](std::string const& name)
+		{
+			return services.GetGameObjectManager().GetAllGameObjectsFromLayer(name);
+		});
+
 	//===================//
 	//  RANDOMISER
 	//===================//
@@ -457,6 +472,23 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		{
 			std::uniform_real_distribution<float> dist(min, max);
 			return dist(dre);
+		});
+
+	luaInterpretor.set_function("RandomVector2D", [](Vector2D min, Vector2D max)
+		{
+			// Ensure valid input (min should be less than max)
+			if (min.x > max.x || min.y > max.y)
+			{
+				Window::Console::Log("Invalid rectangle bounds for random position generation");
+				return Vector2D(0, 0);
+			}
+
+			// Random number generator setup
+			std::uniform_real_distribution<float> xDist(min.x, max.x);
+			std::uniform_real_distribution<float> yDist(min.y, max.y);
+
+			// Generate and return value
+			return Vector2D(xDist(dre), yDist(dre));
 		});
 
 	//===================//
@@ -547,38 +579,6 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("SetWindowed", []()
 		{
 			Window::GLFWApplication::SetWindowed();
-		});
-
-	//===================//
-	//  GAME PLAY
-	//===================//
-
-	luaInterpretor.set_function("GetRandomPosition", [](Vector2D bottomLeft, Vector2D topRight)
-		{
-			// Ensure valid input (bottomLeft should be less than topRight)
-			if (bottomLeft.x > topRight.x || bottomLeft.y > topRight.y) 
-			{
-				throw std::invalid_argument("Invalid rectangle bounds for random position generation");
-			}
-
-			// Random number generator setup
-			std::uniform_real_distribution<float> xDist(bottomLeft.x, topRight.x);
-			std::uniform_real_distribution<float> yDist(bottomLeft.y, topRight.y);
-
-			// Generate random position
-			float randomX = xDist(dre);
-			float randomY = yDist(dre);
-
-			return Vector2D(randomX, randomY);
-		});
-
-	luaInterpretor.set_function("SpawnEnemy", [&services](std::string enemyName, Vector2D const& pos, std::string layer)
-		{
-			auto& transformPool = services.GetComponentManager().GetComponentPool<TransformComponent>();
-			GameObject newEnemy = services.GetGameObjectManager().CreatePrefabInstance(enemyName);
-			TransformComponent& transformComponent = transformPool.GetObjectReference(newEnemy);
-			transformComponent.position = pos;
-			services.GetGameObjectManager().AddGameObjectToLayer(newEnemy, layer);
 		});
 
 	//===================//
