@@ -77,5 +77,9 @@ void Engine::SceneManager::SetGameState(GameState newGameState, bool triggerEven
 		case GameState::Stopped:
 			Window::Console::Log("------ Game has Stopped ------");
 			break;
+
+		case GameState::Loading:
+			Window::Console::Log("------ Game is Loading ------");
+			break;
 	}
 }

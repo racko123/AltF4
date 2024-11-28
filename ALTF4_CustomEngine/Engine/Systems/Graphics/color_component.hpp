@@ -44,6 +44,9 @@ namespace Engine
 
 		// Get the color of the component
 		const Color4D GetColor() const { return color_; };
+
+		// Set the color of the component
+		void SetColor(float r, float g, float b, float a) { color_ = Color4D(r, g, b, a); };
 	
 		//===================//
 		// Data Member

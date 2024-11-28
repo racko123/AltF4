@@ -1,0 +1,176 @@
+{
+    "MainCamera": 13,
+    "Layers": {
+        "Background": {
+            "ID": [
+                11
+            ]
+        },
+        "Foreground": {
+            "ID": [
+                13,
+                15
+            ]
+        },
+        "MainCollision": {
+            "ID": [
+                13,
+                12
+            ]
+        },
+        "UserInterface": {
+            "ID": [
+                15
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                16
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 11,
+            "Name": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    450.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    900.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Background",
+                "ShaderReference": "texture"
+            },
+            "CameraComponent": {
+                "CameraHeight": 500,
+                "Rotation": 0.0
+            }
+        },
+        {
+            "ID": 12,
+            "Name": "Collider",
+            "PhysicsComponent": {
+                "FrictionFactor": 0.949999988079071,
+                "IsUsingExternalForces": false,
+                "Mass": 1.0,
+                "Velocity": [
+                    0.0,
+                    0.0
+                ]
+            },
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    791.4893798828125,
+                    -72.34040069580078
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    50.0
+                ],
+                "Tag": 0
+            },
+            "CollisionComponent": {
+                "CollisionType": 1,
+                "Scale": [
+                    1.0,
+                    1.0
+                ],
+                "IsStatic": false,
+                "EnableReflection": false
+            }
+        },
+        {
+            "ID": 13,
+            "Name": "Player_Instance",
+            "Prefab": "Player",
+            "CollisionComponent": {
+                "CollisionType": 1,
+                "Scale": [
+                    0.5,
+                    0.699999988079071
+                ],
+                "IsStatic": false,
+                "EnableReflection": false
+            },
+            "CameraComponent": {
+                "CameraHeight": 900,
+                "Rotation": 0.0
+            },
+            "ForcesComponent": {
+                "ForcesVector": [
+                    {
+                        "Direction": [
+                            0.0,
+                            -1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            -1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            0.0,
+                            1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    }
+                ]
+            }
+        },
+        {
+            "ID": 14,
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer"
+        },
+        {
+            "ID": 15,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
+        },
+        {
+            "ID": 16,
+            "Name": "GameManager_Instance",
+            "Prefab": "GameManager",
+            "DataComponent": {
+                "Data": "playerID = 13\nroomID = 11\nportalPosX = 800\nportalPosY = 80\nmaxEnemy = 3\nportalPrefab = Portal"
+            }
+        }
+    ]
+}

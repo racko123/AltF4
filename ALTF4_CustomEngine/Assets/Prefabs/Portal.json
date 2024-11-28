@@ -1,5 +1,5 @@
 {
-    "Name": "Collider",
+    "Name": "Portal",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -14,11 +14,31 @@
         "Rotation": 0.0,
         "Scale": [
             100.0,
-            100.0
+            150.0
         ],
         "Tag": 0
     },
     "CollisionComponent": {
-        "CollisionType": 1
+        "CollisionType": 1,
+        "Scale": [
+            1.0,
+            1.0
+        ],
+        "IsStatic": true,
+        "EnableReflection": false
+    },
+    "ColorComponent": {
+        "ModelReference": "square",
+        "ShaderReference": "color",
+        "RGBAColor": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+        ],
+        "Layer": 0
+    },
+    "LogicComponent": {
+        "Behaviour": "RoomScript"
     }
 }
