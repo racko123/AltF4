@@ -37,7 +37,10 @@
         },
         "DefaultLayer": {
             "ID": [
-                24
+                24,
+                25,
+                26,
+                27
             ]
         },
         "Overlay": {
@@ -341,13 +344,82 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    800.0,
-                    25.0
+                    2377.470947265625,
+                    594.1902465820313
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     1600.0,
-                    50.0
+                    1600.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 25,
+            "Name": "Collider_Instance_Clone",
+            "Prefab": "Collider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    789.1583251953125,
+                    -815.233154296875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    1600.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 26,
+            "Name": "Collider_Instance_Clone",
+            "Prefab": "Collider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    794.5791625976563,
+                    1694.625
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    1600.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 27,
+            "Name": "Collider_Instance_Clone",
+            "Prefab": "Collider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -793.732666015625,
+                    556.2442626953125
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    1600.0
                 ],
                 "Tag": 0
             }
