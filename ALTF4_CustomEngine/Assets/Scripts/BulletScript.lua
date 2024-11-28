@@ -25,9 +25,10 @@ function BulletScript:Initialise(identifier, params)
     -- set force  
     --local force = GetForces(identifier)
     --force:AddForce(params.direction, params.speed, params.duration, true)
+
+    -- set physics instead
     local physics = GetPhysics(identifier)
     physics.velocity = params.direction * params.speed
-    Log("Speed: " .. physics.velocity.x .. ", " .. physics.velocity.y)
 end
 
 function BulletScript:Start(identifier)
@@ -39,7 +40,6 @@ function BulletScript:Update(identifier)
     data.current = data.current + DeltaTime()
 
     local physics = GetPhysics(identifier)
-    Log("Speed: " .. physics.velocity.x .. ", " .. physics.velocity.y)
     -- bullet expires
     if data.current >= data.duration then
         DestroyObject(identifier)

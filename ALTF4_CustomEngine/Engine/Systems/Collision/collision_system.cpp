@@ -624,12 +624,12 @@ namespace Engine
         // Apply impulse to the objects (only if they are not static)
         if (!collider1.isStatic) 
         {
-            physics1.velocity += impulse / physics1.mass;
+            physics1.velocity -= impulse / physics1.mass;
         }
 
         if (!collider2.isStatic) 
         {
-            physics2.velocity -= impulse / physics2.mass;
+            physics2.velocity += impulse / physics2.mass;
         }
     }
 

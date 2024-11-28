@@ -49,6 +49,5 @@
     },
     "LogicComponent": {
         "Behaviour": "BulletScript"
-    },
-    "ForcesComponent": null
+    }
 }

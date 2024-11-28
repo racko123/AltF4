@@ -3,12 +3,7 @@
     "Layers": {
         "Background": {
             "ID": [
-                10
-            ]
-        },
-        "MainCollision": {
-            "ID": [
-                12
+                8
             ]
         },
         "Foreground": {
@@ -16,9 +11,9 @@
                 12
             ]
         },
-        "BackInterface": {
+        "MainCollision": {
             "ID": [
-                17
+                12
             ]
         },
         "UserInterface": {
@@ -30,9 +25,19 @@
                 22
             ]
         },
+        "BackInterface": {
+            "ID": [
+                17
+            ]
+        },
         "Cursor": {
             "ID": [
                 23
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                24
             ]
         },
         "Overlay": {
@@ -45,7 +50,7 @@
     },
     "GameObjects": [
         {
-            "ID": 10,
+            "ID": 8,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -322,6 +327,29 @@
             "TextureComponent": {
                 "ModelReference": "Game_UI_Cursor",
                 "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 24,
+            "Name": "Collider_Instance",
+            "Prefab": "Collider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    25.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1600.0,
+                    50.0
+                ],
+                "Tag": 0
             }
         }
     ]
