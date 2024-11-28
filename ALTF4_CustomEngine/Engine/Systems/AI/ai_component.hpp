@@ -25,21 +25,20 @@
 //  DECLARATIONS
 //===================//
 
-enum class AIState : char
-{
-	Roam,
-	Attack
-};
-
 namespace Engine
 {
+	enum class AIState : char
+	{
+		Roam,
+		Attack
+	};
 	class AIComponent : public Engine::Component
 	{
 	public:
 		AIComponent() : currentState(AIState::Roam) {}
 
-		std::vector<Vector2D> waypoints;
-		Vector2D destination;
+		//std::vector<Vector2D> waypoints;
+		//Vector2D destination;
 		AIState currentState;
 	};
 }
