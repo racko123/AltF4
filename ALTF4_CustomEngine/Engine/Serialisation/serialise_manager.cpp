@@ -174,6 +174,15 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(prefab), jsonFile["TextComponent"]);
 		}
 
+		if (jsonFile.contains("AIComponent"))
+		{
+			if (manager.IsComponentActive<AIComponent>(prefab) == false)
+			{
+				manager.AddComponent<AIComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<AIComponent>(prefab), jsonFile["AIComponent"]);
+		}
+
 		if (manager.IsPrefabRegistered(prefabName) == false)
 		{
 			manager.RegisterPrefab(prefabName, prefab);
@@ -558,6 +567,17 @@ namespace Engine
 			if (isPrefab) manager.GetObjectData(gameObject).lockText = false;
 		}
 
+		if (jsonFile.contains("AIComponent"))
+		{
+			if (manager.IsComponentActive<AIComponent>(gameObject) == false)
+			{
+				manager.AddComponent<AIComponent>(gameObject);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<AIComponent>(gameObject), jsonFile["AIComponent"]);
+			if (isPrefab) manager.GetObjectData(gameObject).lockAI = false;
+		}
+
 		return gameObject;
 	}
 
@@ -648,6 +668,11 @@ namespace Engine
 			if (data.isPrefabInstance == false || data.lockText == false)
 				ComponentSerialiser::Serialise(manager.GetComponent<TextComponent>(obj), jsonFile["TextComponent"]);
 		}
-	}
 
+		if (manager.IsComponentActive<AIComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockAI == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<AIComponent>(obj), jsonFile["AIComponent"]);
+		}
+	}
 }

@@ -336,4 +336,18 @@ namespace Engine
 	{
 		component.value = GetData<std::string>(jsonFile, "Data", component.value);
 	}
+
+	void ComponentSerialiser::Serialise(AIComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		// nothing to serialise
+		UNREFERENCED_PARAMETER(component);
+		UNREFERENCED_PARAMETER(jsonFile);
+	}
+
+	void ComponentSerialiser::Deserialise(AIComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		// nothing to deserialise
+		UNREFERENCED_PARAMETER(component);
+		UNREFERENCED_PARAMETER(jsonFile);
+	}
 }

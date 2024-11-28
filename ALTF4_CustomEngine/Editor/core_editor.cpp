@@ -2275,31 +2275,12 @@ void Editor::GameEditor::DrawInspector()
 
 					// AI
 					ImGui::Text("AI:");
-
-					static int currentAIIndex = 0;
-
-					if (ai.currentState == Engine::AIState::Roam) {
-						currentAIIndex = 0;
-					}
-					else if (ai.currentState == Engine::AIState::Attack) {
-						currentAIIndex = 1;
-					}
-
-					// Get AI state names from scripting manager
-					static std::vector<char const*> statename{"Roam","Attack"};
-					static size_t AIStateCount = 2;
-
-					if (ImGui::Combo("##AI", &currentAIIndex,
-						statename.data(), static_cast<int>(statename.size())))
+					int currentStateIndex = static_cast<int>(ai.currentState);
+					static std::vector<char const*> stateList = { "Roam", "Attack" };
+					if (ImGui::Combo("##State", &currentStateIndex,
+						stateList.data(), static_cast<int>(stateList.size())))
 					{
-						if (statename[currentAIIndex] == "Roam") {
-							ai.currentState = Engine::AIState::Roam;
-							currentAIIndex = 0;
-						}
-						else if (statename[currentAIIndex] == "Attack") {
-							ai.currentState = Engine::AIState::Attack;
-							currentAIIndex = 1;
-						}
+						ai.currentState = static_cast<Engine::AIState>(currentStateIndex);
 					}
 
 					// Remove Component
@@ -3288,6 +3269,11 @@ void Editor::GameEditor::DrawDiagonostic()
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextComponent>(identifier))
 			{
 				memory += sizeof(Engine::TextComponent);
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::AIComponent>(identifier))
+			{
+				memory += sizeof(Engine::AIComponent);
 			}
 
 			std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);

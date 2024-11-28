@@ -33,6 +33,7 @@
 #include "../Systems/Audio/audio_component.hpp"
 #include "../Systems/Physics/forces_component.hpp"
 #include "../Systems/Timer/timer_component.hpp"
+#include "../Systems/AI/ai_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -120,6 +121,12 @@ namespace Engine
 
 		// Serialiser for DataComponent
 		static void Deserialise(DataComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for AIComponent
+		static void Serialise(AIComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Serialiser for AIComponent
+		static void Deserialise(AIComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Get data from the json file by key. If key is missing, default value is used.
 		template<typename T>
