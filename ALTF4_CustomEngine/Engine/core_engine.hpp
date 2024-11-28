@@ -79,7 +79,7 @@
 #include "Font/font_manager.hpp"
 
 // Provides the class to the AI manager
-#include "Systems/AI/ai_manager.hpp"
+#include "AI/ai_manager.hpp"
 
 //===================//
 //	SYSTEMS

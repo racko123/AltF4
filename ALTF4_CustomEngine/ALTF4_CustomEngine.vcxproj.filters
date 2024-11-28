@@ -180,7 +180,7 @@
     <ClCompile Include="Editor\change_history.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Engine\Systems\AI\ai_manager.cpp">
+    <ClCompile Include="Engine\AI\ai_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engine\Systems\AI\ai_system.cpp">
@@ -395,7 +395,7 @@
     <ClInclude Include="Engine\Systems\AI\ai_component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Systems\AI\ai_manager.hpp">
+    <ClInclude Include="Engine\AI\ai_manager.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engine\Systems\AI\ai_system.hpp">

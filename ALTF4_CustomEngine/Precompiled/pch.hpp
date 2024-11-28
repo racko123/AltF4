@@ -115,6 +115,9 @@
 // Provides the stack class for last in first out container
 #include <stack>
 
+// Provides the queue class for first in first out container
+#include <queue>
+
 //===================//
 //	ALGORITHMS
 //===================//
