@@ -43,8 +43,8 @@ function RoomScript:Update(identifier)
         for i = 1, enemyCount do
             local randomEnemyIndex = RandomInt(1, #enemies)
             local enemy = enemies[randomEnemyIndex]
-            local randPos = GetRandomPosition(minRoomSizeVec, maxRoomSizeVec)
-            SpawnEnemy(enemy, randPos, "Middleground")
+            local randPos = RandomVector2D(minRoomSizeVec, maxRoomSizeVec)
+            CreateInstanceWithParams(enemy, randPos, "Middleground")
         end
     end
     

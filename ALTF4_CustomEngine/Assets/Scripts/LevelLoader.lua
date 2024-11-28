@@ -53,6 +53,11 @@ function LevelLoader:Update(identifier)
             if sceneName == "Quit" then
                 QuitApplication()
             else
+            print(sceneName)
+                if sceneName == "SampleLevel" then
+                playerHealth = 3
+                end
+
                 LoadScene(sceneName)
             end
         end

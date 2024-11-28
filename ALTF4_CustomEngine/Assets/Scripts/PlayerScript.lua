@@ -1,8 +1,11 @@
 local PlayerScript = {}
 
+-- global parameters
+_G.playerHealth = 3
+
 -- shared data
 local playerData = {}
-
+local timer = 0
 -- map for the 8 directions
 local directionMap = {
     Vector2D(0, -1),  -- 1: Up
@@ -46,6 +49,21 @@ function PlayerScript:Start(identifier)
     for i = 1, #directionMap do
         local direction = directionMap[i]
         playerData.force:AddForce(direction, playerData.moveSpeed, -1, false)
+    end
+end
+
+function PlayerScript:Takedamage(identifier)
+    local collision = GetCollision(identifier)
+    timer = timer + DeltaTime()
+
+    if collision:IsColliding() and playerHealth > 0 and timer > 1 then
+    print("hit")
+        playerHealth = playerHealth - 1
+        timer = 0
+    end
+
+    if playerHealth <= 0 then
+        LoadScene("Menu")
     end
 end
 
@@ -117,6 +135,8 @@ function PlayerScript:Update(identifier)
 		PlayAudioOneShot(playerData.shootSound, _G.sfxVolume)
 		PlayerScript:Shoot(identifier)
 	end
+
+    PlayerScript:Takedamage(identifier)
 end
 
 function PlayerScript:Exit(identifier)
