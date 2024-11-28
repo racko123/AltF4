@@ -39,6 +39,6 @@
         "Layer": 0
     },
     "LogicComponent": {
-        "Behaviour": "RoomScript"
+        "Behaviour": "PortalScript"
     }
 }

@@ -1,5 +1,9 @@
 local PortalScript = {}
 
+local portalTransform
+local playerTransform
+local minRoomSize
+local maxRoomSize
 
 function PortalScript:Initialise(identifier, params)
 
@@ -8,8 +12,17 @@ function PortalScript:Initialise(identifier, params)
     AddObjectToLayer(identifier, params.layer)
 
     -- set position
-    local transform = GetTransform(identifier)
-    transform.position = params.position
+    local portalTransform = GetTransform(identifier)
+    portalTransform.position = params.position
+    playerTransform = GetTransform(params.playerIdentifier)
+    local portalScale = portalTransform.scale
+    local portalPos = portalTransform.position
+    minRoomSize = {
+        x = portalPos.x - portalScale.x / 2, 
+        y = portalPos.y - portalScale.y / 2}
+        maxRoomSize = {
+        x = portalPos.x + portalScale.x / 2, 
+        y = portalPos.y + portalScale.y / 2}
 end
 
 
@@ -17,10 +30,12 @@ function PortalScript:Start(identifier)
 end
 
 function PortalScript:Update(identifier)
-    local collision = GetCollision(identifier)
-    if collision:IsColliding() then
-        LoadScene("SampleLevel2")
-    end
+    local playerPos = playerTransform.position
+
+    if playerPos.x > minRoomSize.x and playerPos.y > minRoomSize.y and
+    playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
+     LoadScene("SampleLevel2")
+ end
 end
 
 function PortalScript:Exit(identifier)

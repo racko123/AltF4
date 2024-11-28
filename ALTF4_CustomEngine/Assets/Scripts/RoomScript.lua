@@ -9,7 +9,7 @@ function RoomScript:Start(identifier)
     -- Reset Data
     RoomData = {}
     data = {}
-    Log("Room starting")
+    
     -- Get data from data component
     data = GetObjectData(identifier)
 
@@ -43,6 +43,31 @@ function RoomScript:Start(identifier)
          y = position.y + roomSize.y / 2}
     RoomData.roomOffset = {x = 50, y = 50}
 
+end
+function LogRoomData()
+    for key, value in pairs(RoomData) do
+        if type(value) == "table" then
+            -- If the value is a table, print its contents recursively
+            Log(key .. ": " .. tostring(value))
+            for subkey, subvalue in pairs(value) do
+                Log("  " .. subkey .. ": " .. tostring(subvalue))
+            end
+        else
+            -- Log simple fields
+            Log(key .. ": " .. tostring(value))
+        end
+    end
+end
+function LogRoomDataFields()
+    Log("playerIdentifier: " .. tostring(RoomData.playerIdentifier))
+    Log("roomIdentifier: " .. tostring(RoomData.roomIdentifier))
+    Log("portalPrefab: " .. tostring(RoomData.portalPrefab))
+    Log("portalPosX: " .. tostring(RoomData.portalPos.x))
+    Log("portalPosY: " .. tostring(RoomData.portalPos.y))
+    Log("maxEnemyCount: " .. tostring(RoomData.maxEnemyCount))
+    Log("enemyCount: " .. tostring(RoomData.enemyCount))
+    Log("reset: " .. tostring(RoomData.reset))
+    Log("clear: " .. tostring(RoomData.clear))
 end
 
 function RoomScript:Update(identifier)
@@ -89,14 +114,16 @@ function RoomScript:Update(identifier)
             reset = true
         end
 
-        if Input:CheckKeyTriggered(KEY_T) and RoomData.portalPrefab then
+        if Input:CheckKeyTriggered(KEY_T) then
             -- create Portal
+            LogRoomDataFields()
             local portalInstance = CreateInstance(RoomData.portalPrefab)
-            -- local params = {
-            --     position = Vector2D(RoomData.portalPos.x, RoomData.portalPos.y),
-            --     layer = "Background"
-            -- }
-            --CallExternWithParams("PortalScript", "Initialise", portalInstance, params)
+            local params = {
+                playerIdentifier = RoomData.playerIdentifier,
+                position = Vector2D(RoomData.portalPos.x, RoomData.portalPos.y),
+                layer = "Background"
+            }
+            CallExternWithParams("PortalScript", "Initialise", portalInstance, params)
         end
     
         -- Check if all enemies are cleared
