@@ -1,16 +1,22 @@
 {
+    "MainCamera": 13,
     "Layers": {
         "Background": {
             "ID": [
-                8,
-                9,
-                10
+                11,
+                12,
+                13
+            ]
+        },
+        "UserInterface": {
+            "ID": [
+                14
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 8,
+            "ID": 11,
             "Name": "DefaultPrefab_Instance",
             "Prefab": "DefaultPrefab",
             "TransformComponent": {
@@ -33,12 +39,12 @@
             }
         },
         {
-            "ID": 9,
+            "ID": 12,
             "Name": "DefaultPrefab_Instance",
             "Prefab": "DefaultPrefab"
         },
         {
-            "ID": 10,
+            "ID": 13,
             "Name": "DefaultPrefab_Instance",
             "Prefab": "DefaultPrefab",
             "TransformComponent": {
@@ -59,6 +65,11 @@
                 ],
                 "Tag": 0
             }
+        },
+        {
+            "ID": 14,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
         }
     ]
 }

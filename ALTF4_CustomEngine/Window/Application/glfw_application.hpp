@@ -72,6 +72,9 @@ namespace Window
 		// GLFW Callback function for when a GLFW function fails
 		static void ErrorCallback(int error, char const* desctiption);
 
+		// GLFW Callback function for when the application is not focussed or focussed
+		static void FocusCallback(GLFWwindow* window, int focused);
+
 		// GLFW Callback function when the window gets resized
 		static void FrameBufferSizeCallback(GLFWwindow* window, int width, int height);
 
@@ -83,6 +86,10 @@ namespace Window
 
 		// Sets the window size
 		static void SetWindowSize(int width, int height);
+
+		// Sets full screen / windowed
+		static void SetFullscreen();
+		static void SetWindowed();
 
 		//===================//
 		// Data Members
@@ -106,6 +113,18 @@ namespace Window
 		// Calculated number of frames to process
 		static inline GLint fixedTimeSteps;
 
+		// Is the window focused
+		static inline bool windowFocused;
+
+		// Is the window fullscreen
+		static inline bool isFullscreen;
+
+		// Width of the window in windowedMode (based on configs)
+		static inline GLint windowedModeWindowWidth;
+
+		// Height of the window in windowedMode (based on configs)
+		static inline GLint windowedModeWindowHeight;
+
 		// Width of the window
 		static inline GLint windowWidth;
 
@@ -121,6 +140,7 @@ namespace Window
 
 		// Aspect Ratio of the window
 		static inline GLdouble windowAspectRatio;
+		static const inline GLdouble windowDefaultAspectRatio{ static_cast<GLdouble>(windowDefaultWidth) / windowDefaultHeight };
 
 		// Time between previous and current frames
 		static inline GLdouble deltaTime;

@@ -53,6 +53,7 @@ namespace Engine
 		bool isPrefabInstance{ false };
 		std::string prefabName{};
 
+		// Locks (Can be converted to flag)
 		bool lockTransform{ false };
 		bool lockPhysics{ false };
 		bool lockTexture{ false };
@@ -64,6 +65,15 @@ namespace Engine
 		bool lockAnimation{ false };
 		bool lockForces{ false };
 		bool lockTimer{ false };
+		bool lockText{ false };
+		
+		void LockAll()
+		{
+			lockPhysics = lockTransform = lockTexture =
+				lockColor = lockCollision = lockLogic =
+				lockCamera = lockAnimation = lockAudio =
+				lockText = true;
+		}
 
 		void Reset()
 		{
@@ -79,7 +89,8 @@ namespace Engine
 			prefabName = "";
 			lockPhysics = lockTransform = lockTexture =
 				lockColor = lockCollision = lockLogic = 
-				lockCamera = lockAnimation = lockAudio = false;
+				lockCamera = lockAnimation = lockAudio =
+				lockText = false;
 		}
 	};
 
@@ -98,6 +109,9 @@ namespace Engine
 
 			// Clears all game objects from layer
 			void Clear();
+
+			// Check if layer contains game object
+			bool HasGameObject(GameObject obj) const;
 
 			// Priority for the layer, higher value = higher priority
 			// int priority;
@@ -239,6 +253,9 @@ namespace Engine
 
 			// Remove all objects from layer
 			void RemoveLayerGameObjects(std::string const& layerName);
+
+			// Get the list of layers the game object reside in
+			std::vector<std::string> GetLayersFromGameObject(GameObject gameObject);
 
 			// Get all game objects from the specified layer
 			std::vector<GameObject> const& GetAllGameObjectsFromLayer(std::string layerName);

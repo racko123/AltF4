@@ -29,24 +29,24 @@
 //  DECLARATIONS
 //===================//
 
-namespace Engine
+namespace Editor
+{
+    class GameEditor; // forward declaration
+}
+
+namespace Engine 
 {
 
-    struct SpriteSheet
+    struct Frame
     {
-        int x;                                  // x position in sprite sheet
-        int y;                                  // y position in sprite sheet
-        int width;                              // width of frame
-        int height;                             // height of frame
-        float duration;                         // duration of frame
+        std::string textureName;                // texture name for current frame
+        float duration;                         // duration for current frame
     };
 
     struct AnimationData
     {
-        std::string textureName;                // name of texture
-        std::string textureFile;                // texture file path
-        GLuint textureID;                       // OpenGL texture ID
-        std::vector<SpriteSheet> frames;        // frames in animation
+        std::string name;                       // name of animation sequence
+        std::vector<Frame> frames;              // frames in animation
         bool isLooping;                         // if animation should loop
         float totalDuration;                    // total duration of all frames
     };
@@ -57,15 +57,17 @@ namespace Engine
 
         // Default constructor
         AnimationComponent()
-            : currentFrame_(0), elapsedTime(0.0f), isActive(false), isLooping(false)
-            , layer(0), playbackSpeed(1.0f) {}
+            : currentFrameIndex_(0), currentTimeFrame_(0.0f), isActive(false), currentAnimation_("") {}
 
-        // Add a new animation sequence (spritesheet)
-        void AddAnimation(const std::string& animationName, GLuint textureID, const std::string& textureName,
-            const std::vector<SpriteSheet>& frames, bool looping);
+        // Add a new animation sequence
+        void AddAnimation(const std::string& animName, const std::vector<std::string>& textureNames,
+            float frameDuration, bool isLooping = true);
 
-        // play the specified animation
-        void PlayAnimation(const std::string& animName, bool restart = false);
+        // Play named animation
+        void PlayAnimation(const std::string& animName, bool restart = true);
+
+        // play animation from first frame
+        void Play();
 
         // pause animation at current time frame
         void Pause();
@@ -79,53 +81,35 @@ namespace Engine
         // get current frame texture name
         std::string GetCurrentTextureName() const;
 
-        // get current frame of spritesheet
-        const SpriteSheet& GetCurrentFrame() const;
-
-        // get current textureID
-        GLuint GetCurrentTextureID() const;
-
         // get current animation name
         std::string GetCurrentAnimationName() const;
 
-        // set playback speed of animation
-        void SetPlaybackSpeed(float speed);
-
-        const AnimationData& GetAnimation(const std::string& fileName) const;
-
-        bool HasAnimation(const std::string& fileName) const;
-
         // ------- Callbacks -------
-
-        // set callback for during animation updates
-        void SetUpdateCallback(const std::function<void(const SpriteSheet&)>& callback);
 
         // set callback for when animation ends
         void SetEndCallback(const std::function<void()>& callback);
 
         // ------- public variables -------
-        float elapsedTime;                                          // elapsed time since animation started
-        bool isActive;                                              // whether animation is playing
-        bool isLooping;                                             // whether animation loops
-        float playbackSpeed;                                        // speed multiplier for animation
-        int layer;                                                  // Layer
+        //float elapsedTime;                                              // elapsed time since animation started
+        bool isActive;                                                  // whether animation is playing
+        //bool isLooping;                                                 // whether animation loops
+        // Layer
+        int layer;
 
     private:
 
-        std::unordered_map<std::string, AnimationData> animations_; // storage for all available animations
-        std::string currentAnimation_;                              // current animation name
-        size_t currentFrame_;                                       // current frame indexthe
+        std::unordered_map<std::string, AnimationData> animations_;    // storage for all available animations
+        std::string currentAnimation_;                                  // Current playing animation
+        size_t currentFrameIndex_;                                      // Current frame index
+        float currentTimeFrame_;                                        // Time spent in current frame
+        std::function<void()> endCallback_;                             // Callback when animation ends
 
-        // ------- Callbacks -------
-        std::function<void(const SpriteSheet&)> updateCallback_;    // callback during updates
-        std::function<void()> endCallback_;                         // callback when animation ends
-
-        friend class AnimationSystem;                               // system access to private members
-        friend class ComponentSerialiser;                           // serializer access to private members
+        friend class AnimationSystem;                                   // system access to private members
+        friend class ComponentSerialiser;                               // serializer access to private members
+        friend class Editor::GameEditor;                                        // game editor to view and change values
 
     };
 
 }   // namespace Engine
 
 #endif  // __ANIMATION_COMPONENT__
-

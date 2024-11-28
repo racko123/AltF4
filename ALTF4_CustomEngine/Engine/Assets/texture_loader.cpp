@@ -20,7 +20,7 @@
 //  DEFINITION
 //===================//
 
-GLuint Engine::TextureLoader::LoadTextureFile(std::string const& filePath)
+Engine::Texture2D Engine::TextureLoader::LoadTextureFile(std::string const& filePath)
 {
     // tell stb_image.h to flip loaded texture's on the y-axis.
     stbi_set_flip_vertically_on_load(true);
@@ -56,5 +56,9 @@ GLuint Engine::TextureLoader::LoadTextureFile(std::string const& filePath)
     // Free the data 
     stbi_image_free(data);
 
-    return texture;
+    // Store the data in a texture container
+    Texture2D textureContainer;
+    textureContainer.size.Set(static_cast<float>(width), static_cast<float>(height));
+    textureContainer.index = texture;
+    return textureContainer;
 }

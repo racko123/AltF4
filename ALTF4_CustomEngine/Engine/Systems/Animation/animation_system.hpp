@@ -49,9 +49,6 @@ namespace Engine
         // cleans up or finalizes any resources when the animation system is no longer needed
         void Terminate() override;
 
-        // update current animation component
-        void UpdateAnimation(AnimationComponent& component, float deltaTime);
-
     };
 }
 

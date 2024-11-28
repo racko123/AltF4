@@ -28,26 +28,27 @@
 namespace Engine
 {
 
-    /*void AnimationComponent::AddAnimation(const std::string& animName, const std::vector<std::string>& textureNames,
-        float frameDuration, bool isLooping = true)
+    void AnimationComponent::AddAnimation(const std::string& animName, const std::vector<std::string>& textureNames, float frameDuration, bool isLooping)
     {
-        AnimationData animData;
-        animData.name = animName;
-        animData.isLooping = isLooping;
-        animData.totalDuration = 0.0f;
+        AnimationData animation;
+        animation.name = animName;
+        animation.isLooping = isLooping;
+        animation.totalDuration = 0.0f;
 
-        for (const auto& textureName : textureNames) {
+        // create frames based on texture names
+        for (const auto& textureName : textureNames)
+        {
             Frame frame;
             frame.textureName = textureName;
             frame.duration = frameDuration;
-            animData.frames.push_back(frame);
-            animData.totalDuration += frameDuration;
+            animation.frames.push_back(frame);
+            animation.totalDuration += frameDuration;
         }
 
-        animations_[animName] = animData;
-    }*/
+        animations_[animName] = std::move(animation);
+    }
 
-    /*void AnimationComponent::PlayAnimation(const std::string& name, bool restart)
+    void AnimationComponent::PlayAnimation(const std::string& name, bool restart)
     {
         auto it = animations_.find(name);
         if (it == animations_.end())
@@ -63,95 +64,50 @@ namespace Engine
         }
 
         isActive = true;
-    }*/
-
-    void AnimationComponent::AddAnimation(const std::string& animationName, GLuint textureID, const std::string& textureName,
-        const std::vector<SpriteSheet>& frames, bool looping)
-    {
-        AnimationData newAnim;
-        newAnim.textureID = textureID;
-        newAnim.frames = frames;
-        newAnim.isLooping = looping;
-        newAnim.textureName = textureName;
-
-        // calculate total duration
-        float total = 0.0f;
-
-        for (const auto& frame : frames) {
-            total += frame.duration;
-        }
-
-        newAnim.totalDuration = total;
-
-        animations_[animationName] = newAnim;
     }
 
-    void AnimationComponent::PlayAnimation(const std::string& animName, bool restart)
+    void AnimationComponent::Play()
     {
-        if (animations_.count(animName) == 0)
-        {
-            THROW_ERROR("Animation not found: " + animName);
-        }
-
-        if (restart || currentAnimation_ != animName)
-        {
-            currentAnimation_ = animName;
-            currentFrame_ = 0;
-            elapsedTime = 0.0f;
-            isActive = true;
-        }
-
-        isLooping = animations_.at(animName).isLooping;
+        isActive = true;
     }
 
-    void AnimationComponent::Pause() { isActive = false; }
+    void AnimationComponent::Pause()
+    {
+        isActive = false;
+    }
 
-    void AnimationComponent::Resume() { isActive = true; }
+    void AnimationComponent::Resume()
+    {
+        isActive = true;
+    }
 
     void AnimationComponent::Reset()
     {
-        elapsedTime = 0.0f;
-        currentFrame_ = 0;
+        currentFrameIndex_ = 0;
+        //elapsedTime = 0.0f;
+        isActive = false;
     }
 
     std::string AnimationComponent::GetCurrentTextureName() const
     {
-        // check if there's a current animation
-        if (currentAnimation_.empty() || animations_.empty()) { return ""; }
+        if (currentAnimation_.empty()) { return ""; }
 
-        return animations_.at(currentAnimation_).textureName;
+        const auto& animation = animations_.at(currentAnimation_);
+
+        if (animation.frames.empty()) { return ""; }
+
+        return animation.frames[currentFrameIndex_].textureName;
     }
 
-    const SpriteSheet& AnimationComponent::GetCurrentFrame() const
+    std::string AnimationComponent::GetCurrentAnimationName() const
     {
-        return animations_.at(currentAnimation_).frames[currentFrame_];
+        return currentAnimation_;
     }
 
-    GLuint AnimationComponent::GetCurrentTextureID() const
+    void AnimationComponent::SetEndCallback(const std::function<void()>& callback)
     {
-        return animations_.at(currentAnimation_).textureID;
+        endCallback_ = callback;
     }
-
-    std::string AnimationComponent::GetCurrentAnimationName() const { return currentAnimation_; }
-
-    void AnimationComponent::SetPlaybackSpeed(float speed) { playbackSpeed = speed; }
-
-    const AnimationData& AnimationComponent::GetAnimation(const std::string& fileName) const
-    {
-        auto it = animations_.find(fileName);
-
-        if (it != animations_.end()) { return it->second; }
-
-        else { throw std::runtime_error("Animation not found: " + fileName); }
-    }
-
-    bool AnimationComponent::HasAnimation(const std::string& fileName) const
-    {
-        return animations_.find(fileName) != animations_.end();
-    }
-
-    void AnimationComponent::SetUpdateCallback(const std::function<void(const SpriteSheet&)>& callback) { updateCallback_ = callback; }
-
-    void AnimationComponent::SetEndCallback(const std::function<void()>& callback) { endCallback_ = callback; }
 
 }
+

@@ -4,7 +4,7 @@
 /*!
 \file       audio_loader.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file contains the implementation of the AudioLoader class.
+\brief      This file contains the implementation of the AudioLoader struct.
             It is responsible for loading audio files.
 \log        22/10/24 - Created file
 */
@@ -35,13 +35,9 @@ Engine::FMODSoundPtr Engine::AudioLoader::LoadAudioFile(
     //determine the mode of the audio to be played based on the audio type
     FMOD_MODE mode;
     if (type == AudioType::BGM)     //if the audio type is a BGM,
-    {
-        mode = FMOD_LOOP_NORMAL;    //set the mode to loop
-    }
-    else                            //otherwise,
-    {
-        mode = FMOD_DEFAULT;        //set the mode to default, which is FMOD_LOOP_OFF
-    }
+    { mode = FMOD_LOOP_NORMAL; }    //set the mode to loop
+    else                            //otherwise, 
+    { mode = FMOD_DEFAULT; }        //set the mode to default, which is FMOD_LOOP_OFF
 
     //loads a sound from a file and prepares it for playback
         //first param contains a path to the audio file

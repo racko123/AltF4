@@ -10,6 +10,7 @@ function BGMScript:Start(identifier)
 	SetMasterVolume(masterVolume)
 	local audio = GetAudio(identifier)
 	audio:SetUp(bgm, bgmVolume, true, true)
+	CallExtern("PlayerScript", "Test", 69)
 end
 
 function BGMScript:Update(identifier)
@@ -32,8 +33,10 @@ function BGMScript:Update(identifier)
 		audio:Toggle()
 	end
 
-	-- play sounds
+	-- play sounds (2 sfx via key bind), +1 sfx when character walks
 	if Input:CheckKeyTriggered(KEY_1) then
+		PlayAudioOneShot("Electricity_Spark", sfxVolume)
+	elseif Input:CheckKeyTriggered(KEY_2) then
 		PlayAudioOneShot("Unlock", sfxVolume)
 	end
 end

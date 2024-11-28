@@ -82,8 +82,16 @@ namespace Engine
 		//retrieve object pool for physics
 		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
-		Matrix3x3 cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
-
+		Matrix3x3 cameraTransform;
+		if (SCENE_MANAGER.GetCurrentGameState() == GameState::Playing)
+		{
+			cameraTransform = CAMERA_MANAGER.GetActiveCameraMatrix();
+		}
+		else
+		{
+			cameraTransform = CAMERA_MANAGER.GetEditorCameraMatrix();
+		}
+		
 		//iterate through all active objects in the physics pool
 		for (size_t index : physicsPool.GetAllActiveObjectIndexes())
 		{

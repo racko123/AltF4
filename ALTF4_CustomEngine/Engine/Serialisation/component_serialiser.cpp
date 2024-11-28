@@ -94,7 +94,7 @@ namespace Engine
 	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) {
 
 		jsonFile["CollisionType"] = component.GetCollisionType();
-
+		jsonFile["Scale"] = { component.GetScale().x, component.GetScale().y};
 		// Still not sure what to put for collision if any
 	}
 
@@ -102,7 +102,10 @@ namespace Engine
 	void ComponentSerialiser::Deserialise(CollisionComponent& component, nlohmann::ordered_json const& jsonFile) {
 
 		component.SetCollisionType(GetData<CollisionType>(jsonFile, "CollisionType", component.GetCollisionType()));
-
+		Vector2D scale{};
+		scale.x = GetArrayData<float>(jsonFile, "Scale", 0, component.GetScale().x);
+		scale.y = GetArrayData<float>(jsonFile, "Scale", 1, component.GetScale().y);
+		component.SetScale(scale);
 		// Still not sure what to put for collision if any
 	}
 
@@ -174,7 +177,6 @@ namespace Engine
 		component.isPlaying = GetData<bool>(jsonFile, "IsPlaying", component.isPlaying);
 	}
 
-	// Serialises the data in AnimationComponent
 	void ComponentSerialiser::Serialise(AnimationComponent const& component, nlohmann::ordered_json& jsonFile)
 	{
 		// serialize all animations
@@ -182,94 +184,67 @@ namespace Engine
 		{
 			auto& animJson = jsonFile["Animations"][animName];
 
-			// animation metadata
-			animJson["TextureName"] = animData.textureName;
-			animJson["TextureFile"] = animData.textureFile;
-			animJson["TextureID"] = animData.textureID;
-			animJson["IsLooping"] = animData.isLooping;
-			animJson["TotalDuration"] = animData.totalDuration;
-
 			// frame data
-			auto& framesJson = animJson["Frames"];
+			std::vector<std::string> frames;
 			for (const auto& frame : animData.frames)
 			{
-				nlohmann::json frameJson;
-				frameJson["x"] = frame.x;
-				frameJson["y"] = frame.y;
-				frameJson["width"] = frame.width;
-				frameJson["height"] = frame.height;
-				frameJson["duration"] = frame.duration;
-				framesJson.push_back(frameJson);
+				frames.push_back(frame.textureName);
 			}
+			animJson["frames"] = frames;
+
+			// animation properties
+			animJson["frameDuration"] = animData.frames[0].duration;
+			animJson["isLooping"] = animData.isLooping;
 		}
 
 		// store current animation state
 		if (!component.currentAnimation_.empty())
 		{
-			jsonFile["CurrentAnimation"] = component.currentAnimation_;
-			jsonFile["CurrentFrame"] = component.currentFrame_;
-			jsonFile["ElapsedTime"] = component.elapsedTime;
-			jsonFile["IsActive"] = component.isActive;
-			jsonFile["IsLooping"] = component.isLooping;
-			jsonFile["PlaybackSpeed"] = component.playbackSpeed;
-			jsonFile["Layer"] = component.layer;
+			jsonFile["defaultAnimation"] = component.currentAnimation_;
 		}
 	}
 
-	// Deserialises the data in AnimationComponent
 	void ComponentSerialiser::Deserialise(AnimationComponent& component, nlohmann::ordered_json const& jsonFile)
 	{
 		// if no animations
-		if (!jsonFile.contains("Animations")) { return; }
+		if (!jsonFile.contains("Animations")) {	return; }
 
 		const auto& animations = jsonFile["Animations"];
+
 		for (const auto& [animName, animData] : animations.items())
 		{
-			// check for required animation data
-			if (!animData.contains("Frames") ||
-				!animData.contains("TextureName") ||
-				!animData.contains("TextureFile"))
+			// check for any wrong animation data
+			if (!animData.contains("frames") ||
+				!animData.contains("frameDuration") ||
+				!animData.contains("isLooping"))
 			{
 				continue;
 			}
 
-			// create frames vector
-			std::vector<SpriteSheet> frames;
-			for (const auto& frameJson : animData["Frames"])
+			std::vector<std::string> frames;
+
+			for (const auto& frame : animData["frames"])
 			{
-				SpriteSheet frame;
-				frame.x = GetData<int>(frameJson, "x", 0);
-				frame.y = GetData<int>(frameJson, "y", 0);
-				frame.width = GetData<int>(frameJson, "width", 0);
-				frame.height = GetData<int>(frameJson, "height", 0);
-				frame.duration = GetData<float>(frameJson, "duration", 0.1f);
-				frames.push_back(frame);
+				if (frame.is_string())
+				{
+					frames.push_back(frame.get<std::string>());
+				}
 			}
 
-			// Get animation metadata with default values
-			std::string textureName = GetData<std::string>(animData, "TextureName", "");
-			GLuint textureID = GetData<GLuint>(animData, "TextureID", 0);
-			bool isLooping = GetData<bool>(animData, "IsLooping", false);
+			// GetData with default values
+			float frameDuration = GetData<float>(animData, "frameDuration", 0.1f);
+			bool isLooping = GetData<bool>(animData, "isLooping", false);
 
-			// Add animation if we have valid frames
 			if (!frames.empty())
 			{
-				component.AddAnimation(animName, textureID, textureName, frames, isLooping);
+				component.AddAnimation(animName, frames, frameDuration, isLooping);
 			}
 		}
 
-		// restore animation state
-		if (jsonFile.contains("CurrentAnimation"))
+		// play default animation if it exists
+		if (jsonFile.contains("defaultAnimation") && jsonFile["defaultAnimation"].is_string())
 		{
-			std::string currentAnim = jsonFile["CurrentAnimation"].get<std::string>();
-			component.PlayAnimation(currentAnim);
-
-			component.currentFrame_ = GetData<size_t>(jsonFile, "CurrentFrame", 0);
-			component.elapsedTime = GetData<float>(jsonFile, "ElapsedTime", 0.0f);
-			component.isActive = GetData<bool>(jsonFile, "IsActive", false);
-			component.isLooping = GetData<bool>(jsonFile, "IsLooping", false);
-			component.playbackSpeed = GetData<float>(jsonFile, "PlaybackSpeed", 1.0f);
-			component.layer = GetData<int>(jsonFile, "Layer", 0);
+			component.PlayAnimation(jsonFile["defaultAnimation"].get<std::string>());
 		}
 	}
 
@@ -321,6 +296,33 @@ namespace Engine
 				component.forcesVector.push_back(force);
 			}
 		}
+	}
+
+	void ComponentSerialiser::Serialise(TextComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		// Places the data in the written container before writing data
+		//jsonFile["ShaderReference"] = component.GetShaderRef();
+		jsonFile["FontName"] = component.fontName;
+		jsonFile["FontSize"] = component.fontSize;
+		jsonFile["TextContent"] = component.textContent;
+		jsonFile["TextAlignment"] = static_cast<char>(component.textAlignment);
+		jsonFile["RGBAColor"] = { component.textColor.red ,component.textColor.green,
+								component.textColor.blue ,component.textColor.alpha };
+	}
+
+	void ComponentSerialiser::Deserialise(TextComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		// Searches for the written container before extracting the data to the referenced component
+		// Uses GetData for safer derefencing, uses default values if key is missing
+		//component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
+		component.fontName = GetData<std::string>(jsonFile, "FontName", component.fontName);
+		component.fontSize = GetData<float>(jsonFile, "FontSize", component.fontSize);
+		component.textAlignment = static_cast<TextAlignment>(GetData<char>(jsonFile, "TextAlignment", static_cast<char>(component.textAlignment)));
+		component.textContent = GetData<std::string>(jsonFile, "TextContent", component.textContent);
+		component.textColor.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.textColor.red);
+		component.textColor.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.textColor.green);
+		component.textColor.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.textColor.blue);
+		component.textColor.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.textColor.alpha);
 	}
 
 }

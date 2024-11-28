@@ -25,6 +25,9 @@
 // Helper class to load audio files
 #include "../Audio/audio_loader.hpp"
 
+// Helper class to load font files
+#include "../Font/font_loader.hpp"
+
 // Helper class to load texture files
 #include "texture_loader.hpp"
 
@@ -61,8 +64,12 @@ namespace Engine
 			// void LoadAnimationFiles();
 			// animations_.emplace(fileName, std::move(AnimationLoader::LoadAnimationFile(fileName)));
 
+			// Load font files
+			void LoadFontFiles();
+
 			// Get assets
-			std::unordered_map<std::string, GLuint> const& GetAllTextures() const;
+			std::unordered_map<std::string, Texture2D> const& GetAllTextures() const;
+			Vector2D GetTextureSize(std::string const& fileName) const;
 			GLuint GetTexture(std::string const& fileName) const;
 			bool HasTexture(std::string const& fileName) const;
 	
@@ -81,6 +88,10 @@ namespace Engine
 			std::unordered_map<std::string, Shader>& GetAllShaders();
 			Shader& GetShader(std::string const& fileName);
 			bool HasShader(std::string const& fileName) const;
+
+			std::unordered_map<std::string, std::unique_ptr<FontLoader>>& GetAllFonts();
+			FontLoader* GetFont(std::string const& fileName);
+			bool HasFont(std::string const& fileName) const;
 
 			// Getter for sound file directory
 			std::string const& GetSoundFileDirectory() const;
@@ -103,11 +114,13 @@ namespace Engine
 			static inline std::string const musicFileDirectory = "Assets/Audio/BGM/";
 			static inline std::string const textureFileDirectory = "Assets/Textures/";
 			static inline std::string const shaderFileDirectory = "Assets/Shaders/";
+			static inline std::string const fontFileDirectory = "Assets/Fonts/";
 
 			// File Extensions
 			static inline std::vector<std::string> const audioFileExtension{ ".mp3", ".wav" };
 			static inline std::vector<std::string> const textureFileExtension{ ".jpg", ".png" };
 			static inline std::vector<std::string> const shaderFileExtension{ ".vert", ".frag" };
+			static inline std::vector<std::string> const fontFileExtension{ ".ttf" };
 
 			// Validate if file extension is within the list
 			bool IsValidFileExtension(std::string const& fileExtension, std::vector<std::string> const& list);
@@ -119,11 +132,12 @@ namespace Engine
 
 		private:
 			// Storage for assets
-			std::unordered_map<std::string, GLuint> textures_;
+			std::unordered_map<std::string, Texture2D> textures_;
 			std::unordered_map<std::string, FMODSoundPtr> music_;
 			std::unordered_map<std::string, FMODSoundPtr> sounds_;
 			std::unordered_map<std::string, Shader> shaders_;
 			//std::unordered_map<std::string, Animation> animations_;
+			std::unordered_map<std::string, std::unique_ptr<FontLoader>> fonts_;
 	};
 
 }

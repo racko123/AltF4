@@ -56,7 +56,11 @@ namespace Engine
 			ForcesComponent();
 
 			//this function adds a force to the forceVector, which will then be added to the SummedForces
-			void AddForce(Vector2D inputDirection, float inputMagnitude, float inputLifetime, bool activeImmediate = false);
+			int AddForce(Vector2D inputDirection, float inputMagnitude, float inputLifetime, bool activeImmediate = false);
+
+			// functions to enable and disable forces by index
+			// Note that these forces must be initialised in Start() NOT Update()
+			void SetForce(int index, bool active = true);
 
 			//this vector stores all the forces that will be acting on one game object.
 			std::vector<Force>forcesVector;

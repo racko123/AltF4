@@ -29,19 +29,29 @@
 // Provides the helper class to show errors
 #include "editor_error_popup.hpp"
 
+// Provides the helper class to accumulate changes
+#include "change_history.hpp"
+
 //===================//
 //	DECLARATIONS
 //===================//
 
 namespace Editor
 {
+	enum class GizmoType
+	{
+		Translation,
+		Scaling,
+		Rotation
+	};
+
 	class GameEditor
 	{
 		public:
 			// Parameterised constructor to handle dependencies
 			GameEditor(GameViewBuffer& gameViewBuffer, Engine::GameEngine& gameEngine, Window::ImGuiHelper& imguiHelper)
 				: fileFinder_(), selectedIdentifier_(SIZE_MAX), gameViewBuffer_(gameViewBuffer),
-				gameEngine_(gameEngine), imguiHelper_(imguiHelper) {}
+				gameEngine_(gameEngine), imguiHelper_(imguiHelper), changeHistory_(gameEngine) {}
 
 			// Draw the GUI
 			void DrawEditorGUI();
@@ -85,7 +95,10 @@ namespace Editor
 			// Use Case: ImGui::InputText("##", &string, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter));
 			static int FileNameFilter(ImGuiInputTextCallbackData* data);
 
-		private:			
+		private:
+			// Helper class to store change history
+			ChangeHistory changeHistory_;
+
 			// Helper class to find files
 			EditorFileFinder fileFinder_;
 
@@ -94,6 +107,16 @@ namespace Editor
 
 			// Selected identifier
 			size_t selectedIdentifier_;
+
+			// Current Grid Snap
+			// default should be zero
+			int currentGridSnapValue_ = 0;
+
+			// Accumulated change for snapping
+			Vector2D currentGridChange_ = Vector2D(0, 0);
+
+			// Current Gizmo for Scene View
+			GizmoType currentGizmoSelected_ = GizmoType::Translation;
 
 			// Game View Buffer reference
 			GameViewBuffer& gameViewBuffer_;

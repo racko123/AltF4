@@ -1,0 +1,94 @@
+Game Editor Windows
+
+[Menu Bar]
+Controls
+- Play / Pause / Stop
+	: This controls the game state of the application
+Debug
+- Draw Collision / Draw Physics / Enable All / Disable
+	: Debug draw the collision shapes, or velocity lines, 
+	  or debug draw both, or disable debug draw
+
+[Scene View / Game View] under [Controls]
+- "Scene View" when game state is stopped. Uses the editor camera
+Editor Camera:
+	: Click on the Scene View to focus it. This will enable keyboard inputs for the camera.
+	  WASD can move the editor camera. 
+	  QE to zoom in or out the camera
+	  Use Arrow Keys to increase or decrease the speed of moving or zooming.
+	  The console will display the speed changes.
+
+- "Game View" when game state is paused or playing. Uses the main camera.
+
+[Scene Hierachy]
+Options:
+- Create New Game Objects / Create Prefab Instances
+	: Create a new game object, or create a new game object instance using the prefab.
+	  After creating the object, it will appear in the object list below.
+
+Current Level:
+- Rename / Save / Load levels (Running the simulation will discard unsaved changes)
+	: Able to rename the level, save the changes made, and load a new level from another file.
+          When loading a different scene, a pop up will appear to show a list of valid scenes that can be loaded.
+
+Prefab List:
+	: Show the various instance. Clicking on a instance will show the instance name and attached component 
+	  in the inspector.
+	  Changing data such as the texture in the texture component for a prefab will change the 
+	  instance object if the "Save Prefab" has been pressed. It will save the data to the JSON file too.
+
+Objects:
+- Active game objects are listed, an identifier represents its position in the list
+
+[Inspector]
+Name:
+- Change the name of the game object
+Prefab: (This is shown only if the game object is an instance)
+- The name of the prefab it is referencing
+- Options to convert it to an independent object or revert to prefab default values
+Delete:
+- Delete the game object
+Components:
+- Right click to add a specific component
+- To remove a component, you have to click on the dropdown for that respective component and click on delete
+- Edit component properties by clicking on the dropdown and changing the values. For transform component, you 
+  can click on the game object and move it around on the scene view too. 
+  Clicking on Lock will use the information for the prefab. Unlock will use the individual object data.
+
+[Layer Manager]
+Selected Layer:
+- Change the layer it is currently referencing
+Layer Properties
+- Attach / remove a game object to the layer by clicking on the game object in the scene hierachy
+- Add all scene objects directly to the layer or remove all
+- Remove the entire layer to delete it from the Layer Manager
+New Layer Name:
+- Create a new name for the layer and click on "Add Layer" to add it to the Layer Manager
+- Background / Midground / Foreground / UI are specified for Graphics Manager
+- Any layer with "Collision" in its name are specified for Collision Manager
+
+[Diagnostics]
+FPS:
+- Displays the Editor and Simulation FPS, note that Simulation FPS is only accurate while the game is running
+Memory:
+- Displays the object count and object details in bytes or kilobytes
+Draw Calls:
+- Displays the number of draw calls
+Performance Viewer:
+- Displays the performance for each system, either via value or graph
+
+[Asset View]
+Options
+- Reload a specific type of asset
+For each category of asset, the asset view displays the list of loaded assets in the game engine.
+The user can drag and drop texture or audio files and it will be automatically loaded into the game engine.
+User can preview each asset by clicking on the name of the asset.
+User can play and listen to the various sound files in music and sound.
+For text-editable assets, a textbox will be shown and can be edited and saved. 
+The user should always reload lua scripts via options if there are any changes to the text file.
+
+[Console]
+The console displays all logs and the time stamp. This includes any compile or logic errors from Lua scripts.
+
+All content © 2024/2025 DigiPen Institute of Technology Singapore. 
+All rights reserved.

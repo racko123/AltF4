@@ -97,8 +97,8 @@ size_t Engine::AssetManager::LoadTextureFile(std::string const& filePath)
         textures_.erase(fileName);
     }
 
-    textures_.emplace(fileName,
-        std::move(TextureLoader::LoadTextureFile(filePath)));
+    Texture2D texture = TextureLoader::LoadTextureFile(path.string());
+    textures_.emplace(fileName, texture);
     Window::Console::Log("Loaded Texture File: " + fileName);
 
     return textures_.size() - 1;
@@ -110,8 +110,8 @@ void Engine::AssetManager::LoadTextureFiles()
 
     for (FileDirectory const& directory : FindFiles(textureFileDirectory, textureFileExtension))
     {
-        textures_.emplace(directory.second,
-            std::move(TextureLoader::LoadTextureFile(directory.first)));
+        Texture2D texture = TextureLoader::LoadTextureFile(directory.first);
+        textures_.emplace(directory.second, texture);
         Window::Console::Log("Loaded Texture File: " + directory.second);
     }
 }
@@ -194,6 +194,7 @@ void Engine::AssetManager::LoadShaderFiles()
         if (std::filesystem::exists(fragmentSourceFile)) 
         {
             shaders_[directory.second] = CreateShaderProgram(std::make_pair(vertexSourceFile, fragmentSourceFile));
+            Window::Console::Log("Loaded Shader File: " + directory.second);
         }
 
         // std::string const& fileName = directory.second;
@@ -222,11 +223,36 @@ void Engine::AssetManager::LoadShaderFiles()
     }
 }
 
+void Engine::AssetManager::LoadFontFiles()
+{
+    fonts_.clear();
+    for (FileDirectory const& directory : FindFiles(fontFileDirectory, fontFileExtension))
+    {
+        if (fonts_.find(directory.second) != fonts_.end())
+        {
+            Window::Console::Log("Replacing Font File: " + directory.second);
+            fonts_.erase(directory.second);
+        }
+        auto newFont = std::make_unique<FontLoader>();
+        newFont->LoadFont(directory.first);
+        fonts_.emplace(directory.second, std::move(newFont));
+        Window::Console::Log("Loaded Font File: " + directory.second);
+    }
+}
 
-
-std::unordered_map<std::string, GLuint> const& Engine::AssetManager::GetAllTextures() const
+std::unordered_map<std::string, Engine::Texture2D> const& Engine::AssetManager::GetAllTextures() const
 {
     return textures_;
+}
+
+Vector2D Engine::AssetManager::GetTextureSize(std::string const& fileName) const
+{
+    auto it = textures_.find(fileName);
+    if (it == textures_.end())
+    {
+        THROW_ERROR("Texture not found: " + fileName);
+    }
+    return it->second.size;
 }
 
 GLuint Engine::AssetManager::GetTexture(std::string const& fileName) const
@@ -236,7 +262,7 @@ GLuint Engine::AssetManager::GetTexture(std::string const& fileName) const
     {
         THROW_ERROR("Texture not found: " + fileName);
     }
-    return it->second;
+    return it->second.index;
 }
 
 bool Engine::AssetManager::HasTexture(std::string const& fileName) const
@@ -265,6 +291,28 @@ bool Engine::AssetManager::HasShader(std::string const& fileName) const
 {
     auto it = shaders_.find(fileName);
     return (it != shaders_.end());
+}
+
+std::unordered_map<std::string, std::unique_ptr<Engine::FontLoader>>& Engine::AssetManager::GetAllFonts()
+{
+    return fonts_;
+}
+
+Engine::FontLoader* Engine::AssetManager::GetFont(std::string const& fileName)
+{
+    auto it = fonts_.find(fileName);
+    if (it == fonts_.end())
+    {
+        THROW_ERROR("Font not found: " + fileName);
+    }
+
+    return it->second.get();
+}
+
+bool Engine::AssetManager::HasFont(std::string const& fileName) const
+{
+    auto it = fonts_.find(fileName);
+    return (it != fonts_.end());
 }
 
 std::unordered_map<std::string, Engine::FMODSoundPtr> const& Engine::AssetManager::GetAllSounds() const
@@ -343,4 +391,5 @@ void Engine::AssetManager::Clear()
     music_.clear();
     sounds_.clear();
     shaders_.clear();
+    fonts_.clear();
 }

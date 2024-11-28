@@ -26,10 +26,16 @@
 
 namespace Engine
 {
+	struct Texture2D
+	{
+		Vector2D size;
+		GLuint index;
+	};
+
 	struct TextureLoader
 	{
 		//loads the texture file and returns a unique pointer by rvo
-		static GLuint LoadTextureFile(std::string const& filePath);
+		static Texture2D LoadTextureFile(std::string const& filePath);
 	};
 }
 

@@ -69,7 +69,7 @@ namespace Engine
 		
 		// aspect ratio is important when resizing windows. Width is calculated using aspectRatio and height
 		// width = aspectRatio * height
-		float aspectRatio = -1;
+		//float aspectRatio = 1;
 
 		size_t cameraIndex;
 

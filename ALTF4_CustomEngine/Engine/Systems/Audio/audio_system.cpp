@@ -4,7 +4,8 @@
 /*!
 \file       audio_system.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function definitions for the audio component class.
+\brief      This file contains the function definitions for the AudioSystem class, which 
+            is responsible for managing audio playback across the engine.
 \log        16/10/24 - Created file
 */
 //========================================================================================//
@@ -25,8 +26,8 @@ namespace Engine
 	// anonymous namespace // helper functions
 	namespace
 	{
-		float dBToVolume(float dB) { return powf(10.f, 0.05f * dB); }
-		float VolumeTodB(float volume) { return 20.0f * log10f(volume); }
+		float dBToVolume(float dB)		{ return powf(10.f, 0.05f * dB); }
+		float VolumeTodB(float volume)	{ return 20.0f * log10f(volume); }
 	}
 
 	//initializes the audio system by registering the AudioComponent,
@@ -74,25 +75,28 @@ namespace Engine
 			AudioComponent& audioComponent = audioPool.GetObjectReference(index);	//retrieve reference to audioComponent
 			UpdateAudioComponent(audioComponent);
 		}
+
+		AUDIO_MANAGER.UpdateFMODSystem();
 	}
 
 	//cleans up or finalizes any resources when the audio system is no longer needed
 	void AudioSystem::Terminate() {}
-
-	//void AudioSystem::UpdateAudioComponent(AudioComponent& audioComponent)
-	//{
-	//	if (!(audioComponent.isPlaying))	//if shit's not playin
-	//	{
-	//			erase
-	//	}
-	//}
 
 	void AudioSystem::UpdateAudioComponent(AudioComponent& component)
 	{
 		if (component.isPlaying == false ||
 			(component.channel_ != nullptr && component.audioFile == component.audioFileCache)) return;
 
-		component.audioFileCache = component.audioFile;
+		if (component.audioFile != component.audioFileCache)
+		{
+			// cache prev flag
+			bool isPrevPlaying = component.isPlaying;
+			// stop the current audio channel since we are loading a different one
+			component.SetStop();
+			// update cahces and set to prev flags
+			component.audioFileCache = component.audioFile;
+			component.isPlaying = isPrevPlaying;
+		}
 
 		AssetManager& assetManager = services_.GetAssetManager();
 		AudioManager& audioManager = services_.GetAudioManager();
@@ -166,75 +170,4 @@ namespace Engine
 		}
 	}
 
-	//this function plays an audio
-	//void AudioSystem::PlayAudio(
-	//	std::string const& fileName,
-	//	bool loop,
-	//	float volumedB)
-	//{
-	//	//reference the assetManager and audioManager from services
-	//	AssetManager& assetManager = services_.GetAssetManager();
-	//	AudioManager& audioManager = services_.GetAudioManager();
-	//	
-	//	AudioComponent audioComponent;			//create an audio component
-	//	if (assetManager.HasSound(fileName))	//check whether the assetmanager has this sound file. if have,
-	//	{
-	//		audioManager.CreateAudioChannel(assetManager.GetMusic(fileName));	//create the audio channel
-	//		audioComponent.volume = volumedB;	//set volume according to provided input
-	//		audioComponent.isLooping = loop;	//set loop according to provided input
-	//		audioComponent.isPlaying = true;	//set isPlaying to true
-	//		
-	//		//if (loop == true)
-	//		//{ audioComponent.channel_->setMode(FMOD_LOOP_NORMAL); }
-	//		//else
-	//		//{ audioComponent.channel_->setMode(FMOD_LOOP_OFF); }
-	//		//audioComponent.channel_->setVolume(dBToVolume(volumedB));
-	//	}
-	//	else	//if cannot find sound
-	//	{ throw(fileName + " not found."); }
-	//}
-
 } //end of namespace Engine
-
-	//void AudioSystem::PlayAudio(AudioComponent& audioComponent);
-
-	//void AudioSystem::PlaySound(
-	//	AudioComponent& audioComponent, 
-	//	AudioManager& audioManager,
-	//	FMOD::Sound const& sound, 
-	//	float volume)
-	//{
-	//	FMODChannelPtr newChannel = audioManager.CreateAudioChannel(sound);
-	//	if (audioComponent.GetChannel() != nullptr)
-	//	{
-	//		audioComponent.GetChannel()->setVolume(volume);
-	//	}
-	//	audioComponentsVector.push_back(std::move(newChannel));
-	//}
-
-	//void AudioSystem::PlaySound(
-	//	AudioComponent& audioComponent,
-	//	AudioManager& audioManager,
-	//	FMOD::Sound soundName)
-	//{
-	//	FMODChannelPtr channel = audioManager.CreateAudioChannel(soundName);
-	//	audioComponent.GetChannel
-	//}
-
-	//void AudioSystem::PlaySound(
-	//	AudioComponent& audioComponent,
-	//	AudioManager& audioManager,
-	//	const std::string& filePath,
-	//	AudioType type,
-	//	float volume,
-	//	std::optional<bool> isLooping)
-	//{
-	//	FMODSoundPtr audioFile = AudioLoader::LoadAudioFile(audioManager, filePath, type);
-	//	audioManager.CreateAudioChannel(*audioFile);
-	//	audioComponent.GetChannel()->setVolume = volume;
-	//	//audioComponent.GetChannel()->setMode = FMOD_LOOP_
-
-	//	audioComponent.
-	//}
-
-	

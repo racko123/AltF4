@@ -59,7 +59,9 @@ namespace Engine
 		// using the position from the transform component
 		void UpdateCamera(CameraComponent& camera, TransformComponent& transform);
 
-		void ProcessEditorInput();
+		//void SetMainCamera();
+
+		//void ProcessEditorInput();
 	};
 
 }

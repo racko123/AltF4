@@ -4,8 +4,8 @@
 /*!
 \file       audio_manager.hpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function declarations for the audio manager.
-			It handles using the FMOD API.
+\brief      This file includes function declarations for the AudioManager class. It is
+			responsible for initializing and managing audio playback through FMOD.
 \log        16/10/24 - Created file
 */
 //========================================================================================//
@@ -55,7 +55,7 @@ namespace Engine
 	class AudioManager
 	{
 		public:
-			AudioManager(int maxChannels = 512);
+			AudioManager(int maxChannels = 3);
 
 			//this function plays a sound directly without a channel
 			//example of use case: PlayAudioOneShot(assetManager_.GetSound("Roblox_Oof"), 0.5f);
@@ -71,6 +71,9 @@ namespace Engine
 				//channel->setPaused(true);
 				//channel->setPaused(false);
 			FMOD::Channel* CreateAudioChannel(FMOD::Sound const& sound);
+
+			//this function updates the fmod system
+			void UpdateFMODSystem();
 
 			//this function checks the result of FMOD functions
 			void CheckFMODResult(FMOD_RESULT result);
@@ -98,6 +101,7 @@ namespace Engine
 
 		private:
 			FMODSystemPtr system_;
+			std::unordered_map<std::string, FMODChannelPtr> soundMap_;
 	};	//end of class AudioManager
 
 } //end of namespace Engine

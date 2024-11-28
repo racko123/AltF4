@@ -77,6 +77,22 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("Vector2D", [](float x, float y) { return Vector2D(x, y); });
 
 	//===================//
+	//  COLOR 4D
+	//===================//
+
+	luaInterpretor.new_usertype<Color4D>(
+		// Color4D has a default constructor and a parameterised contructor
+		"Color4D", sol::no_constructor,
+		// Variables for Color4D
+		"red", &Color4D::red,
+		"green", &Color4D::green,
+		"blue", &Color4D::blue,
+		"alpha", &Color4D::alpha
+	);
+	luaInterpretor.set_function("Color4D", []() { return Color4D(PresetColor::COLOR_WHITE); });
+	luaInterpretor.set_function("Color4D", [](float r, float g, float b, float a) { return Color4D(r, g, b, a); });
+
+	//===================//
 	//  TRANSFORM CMP
 	//===================//
 
@@ -102,7 +118,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		// ForcesComponent is not allowed to be constructed
 		"ForcesComponent", sol::no_constructor,
 		// Functions for ForcesComponent
-		"AddForce", &ForcesComponent::AddForce
+		"AddForce", &ForcesComponent::AddForce,
+		"SetForce", &ForcesComponent::SetForce
 	);
 
 	// Get Forces function
@@ -161,6 +178,23 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	//===================//
+	//  COLOR CMP
+	//===================//
+
+	luaInterpretor.new_usertype<ColorComponent>(
+		// ColorComponent is not allowed to be constructed
+		"ColorComponent", sol::no_constructor,
+		// Functions for ColorComponent
+		"color", &ColorComponent::color_
+	);
+
+	// Get Collision function
+	luaInterpretor.set_function("GetColor", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<ColorComponent>(identifier);
+		});
+
+	//===================//
 	//  INPUTS
 	//===================//
 	
@@ -168,8 +202,16 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.new_usertype<InputManager>("InputManager",
 		"CheckKeyTriggered", &InputManager::CheckKeyTriggered,
 		"CheckKeyReleased", &InputManager::CheckKeyReleased,
-		"CheckKeyHeld", &InputManager::CheckKeyHeld
+		"CheckKeyHeld", &InputManager::CheckKeyHeld,
+		"CheckMouseButtonTriggered", &InputManager::CheckMouseButtonTriggered,
+		"CheckMouseButtonReleased", &InputManager::CheckMouseButtonReleased,
+		"CheckMouseButtonHeld", &InputManager::CheckMouseButtonHeld
 	);
+
+	// mouse
+	luaInterpretor["LEFT_MOUSE"] = GLFW_MOUSE_BUTTON_1; // can use 0 too
+	luaInterpretor["RIGHT_MOUSE"] = GLFW_MOUSE_BUTTON_2; // can use 1 too
+	luaInterpretor["MIDDLE_MOUSE"] = GLFW_MOUSE_BUTTON_3; // can use 2 too
 
 	// numeric
 	luaInterpretor["KEY_0"] = GLFW_KEY_0;
@@ -279,6 +321,43 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//===================//
 	//  OTHER
 	//===================//
+
+	luaInterpretor.set_function("GetCameraPosition", [&services]()
+		{
+			size_t id = services.GetCameraManager().GetActiveCamera();
+			if (services.GetGameObjectManager().IsGameObjectActive(id) &&
+				services.GetGameObjectManager().IsComponentActive<TransformComponent>(id))
+			{
+				return services.GetGameObjectManager().GetComponent<TransformComponent>(id).position;
+			}
+
+			return Vector2D();
+		});
+
+	luaInterpretor.set_function("CallExtern", [&services](std::string const& behaviourName, std::string const& coroutineName, size_t identifier)
+		{
+			services.GetScriptingManager().CallExtern(behaviourName, coroutineName, identifier);
+		});
+
+	luaInterpretor.set_function("GetCurrentScene", [&services]()
+		{
+			return services.GetSceneManager().GetCurrentSceneName();
+		});
+
+	luaInterpretor.set_function("LoadScene", [&services](std::string const& name)
+		{
+			try
+			{
+				services.GetSceneManager().SetScene(name);
+				services.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+				services.GetSceneManager().LoadScene();
+				services.GetSceneManager().SetGameState(Engine::GameState::Playing);
+			}
+			catch (std::exception const& exception)
+			{
+				Window::Console::Log(exception.what());
+			}
+		});
 
 	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
 		{

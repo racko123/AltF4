@@ -43,32 +43,36 @@ namespace Engine
 
 		struct EditorCamera
 		{
-			int height;
+			float height;
 			Vector2D position;
 			Vector2D scale;
 			Matrix3x3 worldToNDCTransform;
 			Matrix3x3 viewTransform;
 			Matrix3x3 cameraToNDCTransform;
 			GLfloat aspectRatio;
-			int cameraMoveSpeed;
+			float cameraMoveSpeed;
 		};
 
 		void CalculateEditorCameraWorldToNDCTransform();
 
-		// SHOULD ONLY BE SET THROUGH THE EDITOR, AND NOT OVERRIDDEN
-		void SetActiveCamera(int id, Matrix3x3 matrix);
+		void SetDefaultCameraTransform();
 
-		//void SetActiveCamera(int id);
+		// SHOULD ONLY BE SET THROUGH THE EDITOR, AND NOT OVERRIDDEN
+		//void SetActiveCamera(size_t id, Matrix3x3 matrix);
+
+		void SetActiveCamera(size_t id);
 
 		// SHOULD BE UPDATED TO ENSURE THE MATRIX IS UP TO DATE BY THE SYSTEMS
-		void SetActiveCameraTransform(Matrix3x3 matrix);
+		void UpdateCameraTransform(Matrix3x3 matrix);
 
 		// for -1 scenario if no camera is in the scene (not counting editor)
 		void SetDefaultCamera();
 
+		Matrix3x3 const& GetEditorCameraMatrix();
+
 		// helpers to ensure the matrix is valid
 		Matrix3x3 const& GetActiveCameraMatrix() const;
-		int GetActiveCamera() const;
+		size_t GetActiveCamera() const;
 
 		//===================//
 		// Data Member
@@ -77,12 +81,14 @@ namespace Engine
 		
 		// List of index that are camera
 		// USE CAMERA_SYSTEM GET O
-		std::vector<int> cameras;
+		//std::vector<int> cameras;
 		EditorCamera editorCamera;
+		size_t mainCameraIndex;
+		//bool isCameraSet;
 
 	private:
 		Matrix3x3 activeCameraMatrix_;
-		int activeCamera = -1;
+		//int activeCamera = -1;
 	};
 }
 

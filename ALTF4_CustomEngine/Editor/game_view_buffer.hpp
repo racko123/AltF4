@@ -33,6 +33,9 @@ namespace Editor
 			// Create Frame Buffer using opengl
 			void CreateGameViewBuffer();
 
+			// Resize View Buffer if needed
+			void ResizeGameViewBuffer();
+
 			// Bind the Frame Buffer to record changes
 			void GameViewBufferStart();
 
@@ -46,6 +49,10 @@ namespace Editor
 			void DeleteGameViewBuffer();
 
 		private:
+			// Cache the height and width of the frame buffer
+			GLint currentHeight_;
+			GLint currentWidth_;
+
 			// Handles to the frame buffer and texture
 			GLuint frameBuffer_;
 			GLuint texture_;

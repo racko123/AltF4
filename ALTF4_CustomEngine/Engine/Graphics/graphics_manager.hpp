@@ -24,6 +24,9 @@
 // Helper class for asset manager for data
 #include "../Assets/asset_manager.hpp"
 
+// Helper class for font manager for font data
+#include "../Font/font_manager.hpp"
+
 // Reference to GLFW Application
 #include "../../Window/Application/glfw_application.hpp"
 
@@ -89,6 +92,11 @@ namespace Engine
 		// Render with color
 		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader);
 
+		// Render with Text
+		//DrawText(text, vec(postion), scale, rotation, color, shader)
+		void DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, float fontSize, 
+			Color4D const& color, TextAlignment textAlignment, Shader& componentShader);
+
 		// Draw a line with the specified start and end positions, color, and line width
 		void DebugDrawLine
 		(
@@ -148,6 +156,8 @@ namespace Engine
 		// Reset Draw Call Number
 		void ResetDrawCallCount();
 
+		void ObjectChanged();
+
 
 		// Model or Mesh 
 		struct Model
@@ -168,13 +178,15 @@ namespace Engine
 		std::unordered_map<std::string, Model> models_;
 		GLuint currentShader = std::numeric_limits<GLuint>().max();
 		std::unordered_map<std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
-		std::vector<std::string> const renderOrder{ "Background", "Middleground", "Foreground", "UserInterface" };
+		std::vector<std::string> const renderOrder{ "Background", "Middleground", "Foreground", "DefaultLayer", "UserInterface" };
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
 		// counts for draw calls
+		GLuint drawCallTextCount;
 		GLuint drawCallTextureCount;
 		GLuint drawCallColorCount;
 		GLuint drawCallCount;
+		bool objectChangedFlag;
 	};
 }
 

@@ -23,6 +23,7 @@
 // Headers for both lists of game objects and components
 #include "../Objects/game_object_manager.hpp"
 #include "../Components/component_manager.hpp"
+#include "../Camera/camera_manager.hpp"
 
 // Header for helper classes and functions
 #include "../Serialisation/component_serialiser.hpp"
@@ -37,7 +38,7 @@ namespace Engine
 		public:
 
 			// Initialises the reference to game object manager
-			SerialiseManager(GameObjectManager& gameObjectManager);
+			SerialiseManager(GameObjectManager& gameObjectManager_, CameraManager& cameraManager_);
 
 			// Save prefab
 			void SavePrefab(size_t prefab);
@@ -66,6 +67,9 @@ namespace Engine
 			// Refresh all recorded Prefabs
 			void ReloadAllPrefabs();
 
+			// Deserialises the game object from json file
+			GameObject JsonToGameObject(nlohmann::ordered_json const& jsonFile);
+
 			// Serialises the game object given and its active components to json file format
 			void GameObjectToJson(GameObject obj, nlohmann::ordered_json& jsonFile);
 
@@ -81,6 +85,9 @@ namespace Engine
 
 			// reference to game object manager
 			GameObjectManager& manager;
+
+			// reference to the camera manager
+			CameraManager& cameraManager;
 	};
 }
 

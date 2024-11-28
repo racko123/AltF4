@@ -29,7 +29,7 @@ Window::Config Window::LoadConfig(std::string const& configFilePath)
 
 	if (!file.is_open())
 	{
-		THROW_ERROR("Unable to open Intput File");
+		THROW_ERROR("Unable to open Input File");
 	}
 
 	nlohmann::ordered_json jsonArray;
@@ -89,6 +89,11 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 {
 	windowWidth = windowsConfig.width;
 	windowHeight = windowsConfig.height;
+
+	// for windowed mode resizing
+	windowedModeWindowWidth = windowsConfig.width;
+	windowedModeWindowHeight = windowsConfig.height;
+
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	windowScale = windowWidth / windowDefaultWidth;
 	windowTitle = windowsConfig.title;
@@ -119,9 +124,14 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	glfwWindowHint(GLFW_RED_BITS, 8); glfwWindowHint(GLFW_GREEN_BITS, 8);
 	glfwWindowHint(GLFW_BLUE_BITS, 8); glfwWindowHint(GLFW_ALPHA_BITS, 8);
 	
-	// Set GLFW window as not resizeable for now
+#if _DEBUG // editor is resizable for ease of use
+	// Set GLFW window as resizable
+	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
+#else // game is not resizable and fixed based on config
+	// Set GLFW window as unresizable
 	glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
-	
+#endif
+
 	// Getting a pointer to the window created
 	ptrWindow = glfwCreateWindow(windowWidth, windowHeight, windowTitle.c_str(), NULL, NULL);
 	if (!ptrWindow) {
@@ -130,6 +140,9 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 		return false;
 	}
 	
+	// Fixed aspect ratio
+	//glfwSetWindowAspectRatio(ptrWindow, 16, 9);
+
 	// Sets window's aspect ratio (currently not in use)
 	//glfwSetWindowAspectRatio(ptrWindow, windowWidth, windowHeight);
 	
@@ -141,6 +154,13 @@ bool Window::GLFWApplication::Initialise(Config windowsConfig)
 	// Move to GameEditor
 	// Drop callback for when a file is dragged into the window
 	// glfwSetDropCallback(ptrWindow, DropCallback);
+
+	// Set Callback for focused
+	glfwSetWindowFocusCallback(ptrWindow, FocusCallback);
+
+	// Default params
+	windowFocused = true;
+	isFullscreen = false;
 
 	// Updates width and height of window when resized
 	glfwSetFramebufferSizeCallback(ptrWindow, FrameBufferSizeCallback);
@@ -231,16 +251,38 @@ void Window::GLFWApplication::ErrorCallback(int error, char const* desctiption)
 
 void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int width, int height)
 {
+	// Unreferenced Parameter
 	(void)(window);
 
 #ifdef _DEBUG
 	std::cerr << "Window Resized" << std::endl;
 #endif
 
-	windowWidth = width;
-	windowHeight = height;
+	Window::GLFWApplication::windowWidth = width;
+	Window::GLFWApplication::windowHeight = height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
+}
+
+void Window::GLFWApplication::FocusCallback(GLFWwindow* window, int focused)
+{
+	// Unreferenced Parameter
+	(void)(window);
+
+	windowFocused = static_cast<bool>(focused);
+
+#ifdef _DEBUG
+	if (focused) 
+	{
+		// Window gained focus
+		std::cerr << "Window is Focused" << std::endl;
+	}
+	else 
+	{
+		// Window lost focus
+		std::cerr << "Window is Unfocused" << std::endl;
+	}
+#endif
 }
 
 void Window::GLFWApplication::SetFpsLimit(double fpsLimit)
@@ -262,4 +304,27 @@ void Window::GLFWApplication::SetWindowSize(int width, int height)
 	windowHeight = height;
 	windowAspectRatio = static_cast<GLdouble>(windowWidth) / windowHeight;
 	windowScale = static_cast<GLdouble>(windowWidth) / windowDefaultWidth;
+}
+
+void Window::GLFWApplication::SetFullscreen()
+{
+	isFullscreen = true;
+	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
+	GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, primaryMonitor, 0, 0,
+		vidMode->width, vidMode->height, vidMode->refreshRate);
+}
+
+void Window::GLFWApplication::SetWindowed()
+{
+	isFullscreen = false;
+	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
+	GLFWvidmode const* vidMode = glfwGetVideoMode(primaryMonitor);
+
+	// set window to the center of the monitor
+	glfwSetWindowMonitor(Window::GLFWApplication::ptrWindow, nullptr, 
+		(vidMode->width - Window::GLFWApplication::windowedModeWindowWidth) / 2,
+		(vidMode->height - Window::GLFWApplication::windowedModeWindowHeight) / 2,
+		Window::GLFWApplication::windowedModeWindowWidth, Window::GLFWApplication::windowedModeWindowHeight,
+		GLFW_DONT_CARE);
 }

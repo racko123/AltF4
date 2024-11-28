@@ -4,7 +4,8 @@
 /*!
 \file       audio_manager.cpp
 \author     Ang Zi Hui (a.zihui@digipen.edu)
-\brief      This file includes function definitions for the audio component class.
+\brief      This file implements the AudioManager class. It is responsible for
+            initializing and managing audio playback through FMOD.
 \log        16/10/24 - Created file
 */
 //========================================================================================//
@@ -44,11 +45,24 @@ namespace Engine
 
     void AudioManager::PlayAudioOneShot(FMOD::Sound const& sound, float volume)
     {
+        char soundName[256]; // Buffer to hold the sound name
+        FMOD_RESULT result = const_cast<FMOD::Sound*>(&sound)->getName(soundName, sizeof(soundName));
+        CheckFMODResult(result);
+
         FMOD::Channel* channel = nullptr;
+
+        if (soundMap_.find(soundName) == soundMap_.end())
+        {
+            soundMap_[soundName] = channel;
+        }
+        else
+        {
+            channel = soundMap_[soundName];
+        }   
 
         //plays a sound
         //(Sound *sound, ChannelGroup *channelgroup, bool paused, Channel **channel);
-        FMOD_RESULT result = system_->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
+        result = system_->playSound(const_cast<FMOD::Sound*>(&sound), nullptr, false, &channel);
         CheckFMODResult(result);    //check if the audio was played successfully
 
         if (channel != nullptr)         //if something is playing,
@@ -58,9 +72,6 @@ namespace Engine
             else                                //otherwise,
             { channel->setVolume(1.f); }        //set volume to 1.f;  
         }
-
-        // channel is discarded
-        // the audio will be played until the end and cannot be modified
     }   
 
     //this function creates and plays a new audio channel
@@ -74,6 +85,11 @@ namespace Engine
 
         //return the channel for this audio channel, can be used to modify
         return channel;
+    }
+
+    void AudioManager::UpdateFMODSystem()
+    {
+        system_->update();
     }
 
     void AudioManager::CheckFMODResult(FMOD_RESULT result)

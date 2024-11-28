@@ -96,6 +96,7 @@ int main()
 			Engine::GameState::Ready : Engine::GameState::Stopped, false);
 #else
 		gameEngine.GetSceneManager().SetGameState(Engine::GameState::Ready);
+		Window::GLFWApplication::SetFullscreen();
 #endif
 
 		// Game loop
@@ -188,6 +189,15 @@ int main()
 				imguiHelper.UpdateEnd();
 				glfwSwapBuffers(Window::GLFWApplication::ptrWindow);
 				glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+			}
+#else
+			// polling to recognise if window is focused or not
+			static bool focusedCache = Window::GLFWApplication::windowFocused;
+			if (focusedCache != Window::GLFWApplication::windowFocused)
+			{
+				gameEngine.GetSceneManager().SetGameState(focusedCache ? Engine::GameState::Paused :
+					Engine::GameState::Resume);
+				focusedCache = Window::GLFWApplication::windowFocused;
 			}
 #endif
 		}

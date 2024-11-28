@@ -21,41 +21,46 @@
 //===================//
 
 Engine::GameEngine::GameEngine(size_t maxObjects, DebugMode debugMode)
-	: 
+	:
 	// No dependencies
 	maxObjects_(maxObjects),
 	debugMode_(debugMode),
 	eventManager_(),
-	assetManager_(),	
-	inputManager_(),	
+	assetManager_(),
+	inputManager_(),
 	scriptingManager_(),
 	performanceManager_(),
-	componentManager_(maxObjects),	
+	componentManager_(maxObjects),
 	graphicsManager_(),
 	cameraManager_(),
+	fontManager_(),
+	audioManager_(),
+	aiManager_(),
 
 	// Require dependencies
 	gameObjectManager_(componentManager_, eventManager_, maxObjects),
-	serialiseManager_(gameObjectManager_),
+	serialiseManager_(gameObjectManager_, cameraManager_),
 	sceneManager_(gameObjectManager_, serialiseManager_, eventManager_),
-	animationManager_(graphicsManager_),
-	
+	animationManager_(graphicsManager_, assetManager_),
+
 	// System Services consolidate ALL managers
 	// Dont define any managers after services
 	services_
 	(
-		gameObjectManager_, 
-		componentManager_, 
-		eventManager_, 
-		inputManager_, 
-		sceneManager_, 
+		gameObjectManager_,
+		componentManager_,
+		eventManager_,
+		inputManager_,
+		sceneManager_,
 		scriptingManager_,
 		performanceManager_,
 		assetManager_,
 		graphicsManager_,
 		audioManager_,
 		cameraManager_,
-		animationManager_
+		animationManager_,
+		fontManager_,
+		aiManager_
 	),
 	systemManager_(services_)
 {
@@ -80,28 +85,17 @@ void Engine::GameEngine::Initialise()
 	assetManager_.LoadTextureFiles();
 	assetManager_.LoadShaderFiles();
 	assetManager_.LoadAudioFiles(audioManager_);
-
-	// ANIMAATION LOAD DEBUG TEST CODE : TO BE DELETED 
-	GLuint id = assetManager_.GetTexture("slime_spritesheet");
-	std::vector<int> indice{ 0, 1 };
-	animationManager_.AddAnimationFromSprite("walk", id, 12, 2, indice);
-	auto it = graphicsManager_.models_.find("walk_1");
-	if (it == graphicsManager_.models_.end())
-	{
-		std::cout << "fail";
-	}
-	else
-	{
-		std::cout << "Yes" << std::endl;
-	}
-
+	assetManager_.LoadFontFiles();
 
 	// Setup graphics
-	for (auto const& [textureName, textureId] : assetManager_.GetAllTextures())
+	for (auto const& [textureName, textureData] : assetManager_.GetAllTextures())
 	{
-		graphicsManager_.InitialiseTextureModel(textureName, textureId);
+		graphicsManager_.InitialiseTextureModel(textureName, textureData.index);
 	}
 	graphicsManager_.InitialiseColorModel();
+
+	// Load Sprite Sheets
+	animationManager_.LoadAnimation();
 
 	// Register Systems
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
@@ -113,6 +107,7 @@ void Engine::GameEngine::Initialise()
 	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");
 	systemManager_.RegisterSystem<Engine::AudioSystem>("AudioSystem");
 	systemManager_.RegisterSystem<Engine::ForcesSystem>("ForcesSystem");
+	systemManager_.RegisterSystem<Engine::AISystem>("AISystem");
 	systemManager_.RegisterSystem<Engine::GraphicsSystem>("GraphicsSystem"); // must be last
 
 	// Initialise All Systems
@@ -124,6 +119,27 @@ void Engine::GameEngine::Initialise()
 
 void Engine::GameEngine::Update()
 {
+#if _DEBUG == false // for release mode only
+	// input full fullscreen
+	if (inputManager_.CheckKeyHeld(GLFW_KEY_LEFT_ALT) && inputManager_.CheckKeyTriggered(GLFW_KEY_ENTER))
+	{
+		if (Window::GLFWApplication::isFullscreen) Window::GLFWApplication::SetWindowed();
+		else Window::GLFWApplication::SetFullscreen();
+	}
+#endif
+	// TESTING AI PATHFINDING
+	std::vector<std::vector<int>> grid = {
+	{0, 1, 0, 0, 0},
+	{0, 1, 0, 1, 0},
+	{0, 1, 0, 1, 0},
+	{0, 1, 0, 1, 0},
+	{0, 0, 0, 1, 0}
+	};
+	std::vector<Vector2D> tmp{};
+	Vector2D start{ 0,0 };
+	Vector2D end{ 4,4 };
+	tmp = aiManager_.aStar(grid, start, end);
+
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
 	{
 		// Update Inputs
@@ -139,30 +155,30 @@ void Engine::GameEngine::DebugDraw()
 	// Debug Draw
 	switch (debugMode_)
 	{
-		case DebugMode::Transform:
-			systemManager_.SendSystemMessage<Engine::TransformSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Transform:
+		systemManager_.SendSystemMessage<Engine::TransformSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Collision:
-			systemManager_.SendSystemMessage<Engine::CollisionSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Collision:
+		systemManager_.SendSystemMessage<Engine::CollisionSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Physics:
-			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Physics:
+		systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Logic:
-			systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Logic:
+		systemManager_.SendSystemMessage<Engine::PhysicsSystem>(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		case DebugMode::Enabled:
-			systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::DrawDebug);
-			break;
+	case DebugMode::Enabled:
+		systemManager_.SendSystemMessageToAll(Engine::SystemMessageIdentifier::DrawDebug);
+		break;
 
-		default:
-		case DebugMode::Disabled:
-			/* No debug to draw */
-			break;
+	default:
+	case DebugMode::Disabled:
+		/* No debug to draw */
+		break;
 	}
 }
 

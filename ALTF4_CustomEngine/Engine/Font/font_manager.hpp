@@ -11,8 +11,8 @@
 //========================================================================================//
 
 // Header Guard
-#ifndef __AUDIO_MANAGER__
-#define __AUDIO_MANAGER__
+#ifndef __FONT_MANAGER__
+#define __FONT_MANAGER__
 
 //===================//
 //  HEADERS
@@ -24,6 +24,12 @@
 // Font loader reference
 #include "font_loader.hpp"
 
+// Reference to GLFW Application
+#include "../../Window/Application/glfw_application.hpp"
+
+// Reference to the Text Component
+#include "../Systems/Graphics/text_component.hpp"
+
 //===================//
 //  DECLARATIONS
 //===================//
@@ -33,14 +39,16 @@ namespace Engine
 	class FontManager
 	{
 	public:
-		void LoadFonts(const std::string& fontName, unsigned int fontSize);
+		// Default constructor for FontManager
+		FontManager();
 
-		FontLoader* getFont(const std::string& fontName) const;
+		// Function to render text strings
+		static void RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment);
 
-		std::unordered_map<std::string, std::unique_ptr<FontLoader>> fonts;
-
+		// static variables for VAO and VBO specifically for text rendering
+		static inline GLuint textVAO, textVBO;
 	};
 
 } //end of namespace Engine
 
-#endif	// __AUDIO_MANAGER__
+#endif	// __FONT_MANAGER__
