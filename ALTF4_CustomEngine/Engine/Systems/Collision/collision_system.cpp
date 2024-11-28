@@ -601,25 +601,36 @@ namespace Engine
             NormalizeVector(collisionNormal, collisionNormal);
         }
 
-        // calculate the relative velocity of the colliding objects
+        // Calculate relative velocity
         Vector2D relativeVelocity = physics2.velocity - physics1.velocity;
 
-        // calculate the velocity along the normal direction
+        // Calculate velocity along the normal direction
         float velocityAlongNormal = ComputeDotProduct(relativeVelocity, collisionNormal);
 
-        // if velocities are separating, no resolution is needed
+        // If objects are separating, no collision response is needed
         if (velocityAlongNormal > 0) return;
 
-        // calculate the change in momentum (impulse) of an object
-        float restitution = 0.8f;
+        // Define the coefficient of restitution (elasticity of collision)
+        float restitution = 0.8f; // Adjust this based on your simulation
+
+        // Calculate impulse scalar
         float impulseMagnitude = -(1 + restitution) * velocityAlongNormal;
-        impulseMagnitude /= 1 / physics1.mass + 1 / physics2.mass;
+        impulseMagnitude /= (collider1.isStatic ? 0 : 1 / physics1.mass) +
+            (collider2.isStatic ? 0 : 1 / physics2.mass);
 
-        // apply the change in momentum (impulse) to change velocity
+        // Calculate impulse vector
         Vector2D impulse = collisionNormal * impulseMagnitude;
-        physics1.velocity -= impulse / physics1.mass;
-        physics2.velocity += impulse / physics2.mass;
 
+        // Apply impulse to the objects (only if they are not static)
+        if (!collider1.isStatic) 
+        {
+            physics1.velocity += impulse / physics1.mass;
+        }
+
+        if (!collider2.isStatic) 
+        {
+            physics2.velocity -= impulse / physics2.mass;
+        }
     }
 
     bool CollisionSystem::IsInRange(const CollisionComponent& collider1,
