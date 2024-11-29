@@ -5,7 +5,6 @@
 \file       font_manager.hpp
 \author     Ang Jing Ting (a.jingting@digipen.edu)
 \brief      This file includes function declarations for the font manager.
-			
 \log        31/10/2024 - Created file
 */
 //========================================================================================//

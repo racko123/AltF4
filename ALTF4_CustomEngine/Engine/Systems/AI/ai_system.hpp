@@ -10,7 +10,6 @@
 */
 //========================================================================================//
 
-
 // Header Guard
 #ifndef __AI_SYSTEM__ 
 #define __AI_SYSTEM__
@@ -22,6 +21,7 @@
 // Pre-compiled header for standard libraries
 #include "../../../Precompiled/pch.hpp"
 
+// Other headers
 #include "../system.hpp"
 #include "../Transform/transform_component.hpp"
 #include "ai_component.hpp"
@@ -32,22 +32,20 @@
 
 namespace Engine
 {
+    // Represents an AI system derived from the base System class
+    class AISystem : public System {
+    public:
+        using System::System; // Inherit constructors from the base System class
 
-	class AISystem : public System
-	{
-	public:
+        // Initializes the AI system, setting up necessary components
+        void Initialise() override;
 
-		using System::System;
+        // Updates the AI system each frame or cycle
+        void Update() override;
 
-		// pure virtual functions must be overidden in derived classes
-
-		void Initialise() override;
-
-		void Update() override;
-
-		void Terminate() override;
-
-	};
+        // Cleans up resources and shuts down the AI system
+        void Terminate() override;
+    };
 }
 
 #endif // __AI_SYSTEM__ 

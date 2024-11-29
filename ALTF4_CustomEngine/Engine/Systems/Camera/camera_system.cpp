@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		camera_system.cpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the declaration for the Camera System. This system will
 			handle the camera. One camera will be on the player and more can be added.
 @log		29/09/2024 - Created file

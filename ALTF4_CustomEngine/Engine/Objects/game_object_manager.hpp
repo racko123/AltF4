@@ -38,6 +38,7 @@ namespace Engine
 	// Handle to represent an identifier to an element in the game object pool
 	using GameObject = size_t;
 
+	// Represents the data for the game object that includes prefab information
 	struct GameObjectData
 	{
 		bool active{ false };
@@ -69,31 +70,11 @@ namespace Engine
 		bool lockText{ false };
 		bool lockAI{ false };
 
-		void LockAll()
-		{
-			lockPhysics = lockTransform = lockTexture =
-				lockColor = lockCollision = lockLogic =
-				lockCamera = lockAnimation = lockAudio =
-				lockText = lockData = lockAI = true;
-		}
+		// set all the lock flags to true
+		void LockAll();
 
-		void Reset()
-		{
-			active = false;
-			name = "";
-			layers.clear();
-
-			isAPrefab = false;
-			isPrefabRenamed = false;
-			oldName = "";
-
-			isPrefabInstance = false;
-			prefabName = "";
-			lockPhysics = lockTransform = lockTexture =
-				lockColor = lockCollision = lockLogic =
-				lockCamera = lockAnimation = lockAudio =
-			    lockText = lockData = lockAI = false;
-		}
+		// resets the game object data
+		void Reset();
 	};
 
 	// Layer class
@@ -271,7 +252,6 @@ namespace Engine
 		// 
 		// // Set priority to the layer
 		// void SetLayerPriority(std::string const& layerName, int priority);
-
 
 	protected:
 		// Pool for storing game objects.

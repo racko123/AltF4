@@ -18,8 +18,6 @@
 #include "cpp_helper.hpp"
 
 // List of Native C++ Scripts
-#include "player_behaviour.hpp"
-#include "enemy_behaviour.hpp"
 // -- add more if necessary
 
 //===================//
@@ -28,7 +26,5 @@
 
 void Engine::CppScriptLoader::Load(SystemServices& services, ScriptingManager& manager)
 {
-	manager.RegisterCppBehaviour<PlayerBehaviour>("Player [C++]", services);
-	manager.RegisterCppBehaviour<EnemyBehaviour>("Enemy [C++]", services);
 	// -- add more if necessary
 }

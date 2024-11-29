@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       camera_component.hpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the definition for the camera component. It will contain
 			the various information for the camera component to use.
 @log		29/10/24 - Created file
@@ -71,12 +71,12 @@ namespace Engine
 		// width = aspectRatio * height
 		//float aspectRatio = 1;
 
+		// current game object index that contains the camera
 		size_t cameraIndex;
 
 		// Bool to check if it is main camera
 		bool mainCamera;
 	};
 }
-
 
 #endif// __CAMERA_COMPONENT__

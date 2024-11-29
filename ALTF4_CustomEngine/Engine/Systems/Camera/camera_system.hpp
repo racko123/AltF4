@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		camera_system.hpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the declaration for the Camera System. This system will
 			handle the camera. One camera will be on the player and more can be added.
 @log		29/09/2024 - Created file
@@ -27,7 +27,6 @@
 // Provides the component needed for the component system
 #include "camera_component.hpp"
 #include "../Transform/transform_component.hpp"
-
 
 //===================//
 //  DECLARATION
@@ -63,15 +62,6 @@ namespace Engine
 
 		//void ProcessEditorInput();
 	};
-
 }
-
-
-
-
-
-
-
-
 
 #endif// __CAMERA_SYSTEM__  

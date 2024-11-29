@@ -10,7 +10,6 @@
 */
 //========================================================================================//
 
-
 // Header Guard
 #ifndef __ANIMATION_SYSTEM__ 
 #define __ANIMATION_SYSTEM__
@@ -22,6 +21,7 @@
 // Pre-compiled header for standard libraries
 #include "../../../Precompiled/pch.hpp"
 
+// Main header
 #include "../system.hpp"
 #include "animation_component.hpp"
 
@@ -31,15 +31,13 @@
 
 namespace Engine
 {
-
+    // Represents an animation system derived from the base System class
     class AnimationSystem : public System
     {
     public:
-
-        using System::System;
-
         // pure virtual functions must be overidden in derived classes
-
+        using System::System;
+        
         // initialises the animation system by registering the AnimationComponent, allows the system to interact with animation components
         void Initialise() override;
 
@@ -48,7 +46,6 @@ namespace Engine
 
         // cleans up or finalizes any resources when the animation system is no longer needed
         void Terminate() override;
-
     };
 }
 

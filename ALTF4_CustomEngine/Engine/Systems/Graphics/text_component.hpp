@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       color_component.hpp
-@author  	a.jingting@digipen.edu
+@author  	Ang Jing Ting (a.jingting@digipen.edu)
 @brief    	This file contains the definition for the text component.
 @log		31/10/24 - Created file
 */

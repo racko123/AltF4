@@ -10,7 +10,6 @@
 */
 //========================================================================================//
 
-
 // Header Guard
 #ifndef __ANIMATION_COMPONENT__ 
 #define __ANIMATION_COMPONENT__
@@ -22,6 +21,7 @@
 // Pre-compiled header for standard libraries
 #include "../../../Precompiled/pch.hpp"
 
+// Other headers
 #include "../../Components/component.hpp"
 #include "../Timer/timer_component.hpp"
 
@@ -90,15 +90,15 @@ namespace Engine
         void SetEndCallback(const std::function<void()>& callback);
 
         // ------- public variables -------
-        //float elapsedTime;                                              // elapsed time since animation started
+        //float elapsedTime;                                            // elapsed time since animation started
         bool isActive;                                                  // whether animation is playing
-        //bool isLooping;                                                 // whether animation loops
+        //bool isLooping;                                               // whether animation loops
         // Layer
         int layer;
 
     private:
 
-        std::unordered_map<std::string, AnimationData> animations_;    // storage for all available animations
+        std::unordered_map<std::string, AnimationData> animations_;     // storage for all available animations
         std::string currentAnimation_;                                  // Current playing animation
         size_t currentFrameIndex_;                                      // Current frame index
         float currentTimeFrame_;                                        // Time spent in current frame
@@ -106,7 +106,7 @@ namespace Engine
 
         friend class AnimationSystem;                                   // system access to private members
         friend class ComponentSerialiser;                               // serializer access to private members
-        friend class Editor::GameEditor;                                        // game editor to view and change values
+        friend class Editor::GameEditor;                                // game editor to view and change values
 
     };
 
