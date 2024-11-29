@@ -777,7 +777,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 void Editor::GameEditor::DrawLayerEditor()
 {
 	// Start of GUI
-	ImGui::Begin("Layer Manager", NULL);
+	ImGui::Begin("Layer Manager", NULL, CustomWindowFlags_Default);
 
 	// UI to select a layer
 	ImGui::Text("Selected Layer:");
@@ -894,7 +894,7 @@ void Editor::GameEditor::DrawLayerEditor()
 void Editor::GameEditor::DrawPrefabList()
 {
 	// Start of GUI
-	ImGui::Begin("Prefab List", NULL, ImGuiWindowFlags_MenuBar);
+	ImGui::Begin("Prefab List", NULL, CustomWindowFlags_MenuBar);
 
 	// Menu Bar
 	if (ImGui::BeginMenuBar())

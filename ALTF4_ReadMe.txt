@@ -11,10 +11,10 @@ of weapons and abilities for players.
 
 Demo Input:
 "Release Mode" - Opens Game Without Editor
-- Supports "WSAD" keys for player movements.
-- Q to pause and resume audio
-- Key 1 and 2 to play some sounds
-- Left Mouse Click to play sound
+- Left Mouse Click to navigate UI
+- Gameplay uses WASD to move the player and mouse to aim and shoot at enemies
+- When all the enemies in the room is cleared, a portal will appear, teleporting you to the next room
+- Upon completing 3 rooms, you win the game. Upon losing all 3 health, you lose the game.
 
 "Debug Mode" - Opens Game With Editor
 - Click on the Scene View to focus it. This will enable keyboard inputs for the camera.

@@ -195,9 +195,7 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Engine\Inputs\input_manager.hpp" />
     <ClInclude Include="Engine\Objects\game_object_manager.hpp" />
     <ClInclude Include="Engine\Scripting\Cpp\cpp_behaviour.hpp" />
-    <ClInclude Include="Engine\Scripting\Cpp\enemy_behaviour.hpp" />
     <ClInclude Include="Engine\Scripting\Cpp\cpp_helper.hpp" />
-    <ClInclude Include="Engine\Scripting\Cpp\player_behaviour.hpp" />
     <ClInclude Include="Engine\Scripting\Lua\lua_helper.hpp" />
     <ClInclude Include="Engine\Scripting\scripting_manager.hpp" />
     <ClInclude Include="Engine\Serialisation\component_serialiser.hpp" />

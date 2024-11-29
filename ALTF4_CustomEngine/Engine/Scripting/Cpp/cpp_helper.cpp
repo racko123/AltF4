@@ -26,5 +26,7 @@
 
 void Engine::CppScriptLoader::Load(SystemServices& services, ScriptingManager& manager)
 {
+	UNREFERENCED_PARAMETER(services);
+	UNREFERENCED_PARAMETER(manager);
 	// -- add more if necessary
 }

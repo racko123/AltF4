@@ -23,20 +23,31 @@ Mode = Debug
   and the application will use the editor camera.
 - Start in debug mode if you want to have the game editor.
 
-[Prefabs]
-Background.json
-Player.json
-Slime.json
-StressTest-Object.json
+[Assets/Animation]
+- Animation data for handling spritesheets
 
+[Assets/Audio]
+- Audio files including both BGM (Music) and SFX (Sounds)
+
+[Assets/Fonts]
+- Font assets
+
+[Assets/Levels]
+- Contains the scenes where you can load different 
+  objects as you like, and set the transform as desired.
+
+[Assets/Prefabs]
 - Different texture, position, scale, rotation can be set in the JSON
   file for each different prefabs
 
-[Levels]
-SampleLevel.json
+[Assets/Scripts]
+- Contains the lua scripts for gameplay and object behaviours
 
-- Contains the scenes where you can load different 
-  objects as you like, and set the transform as desired.
+[Assets/Shaders]
+- Contains the shader files for graphics rendering
+
+[Assets/Textures]
+- Contains the textures and spritesheets
 
 All content © 2024/2025 DigiPen Institute of Technology Singapore. 
 All rights reserved.
