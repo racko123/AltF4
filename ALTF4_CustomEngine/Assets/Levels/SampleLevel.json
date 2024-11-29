@@ -6,19 +6,14 @@
                 11
             ]
         },
-        "MainCollision": {
-            "ID": [
-                13
-            ]
-        },
         "Foreground": {
             "ID": [
                 13
             ]
         },
-        "BackInterface": {
+        "MainCollision": {
             "ID": [
-                20
+                13
             ]
         },
         "UserInterface": {
@@ -28,6 +23,11 @@
                 23,
                 24,
                 25
+            ]
+        },
+        "BackInterface": {
+            "ID": [
+                20
             ]
         },
         "Cursor": {
@@ -58,7 +58,10 @@
         {
             "ID": 12,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer"
+            "Prefab": "AudioPlayer",
+            "DataComponent": {
+                "Data": "bgm = InGameBGM"
+            }
         },
         {
             "ID": 13,
