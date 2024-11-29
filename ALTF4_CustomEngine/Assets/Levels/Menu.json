@@ -16,7 +16,8 @@
         },
         "Overlay": {
             "ID": [
-                16
+                16,
+                19
             ]
         },
         "Cursor": {
@@ -180,6 +181,40 @@
             "TextureComponent": {
                 "ModelReference": "menu_backdrop",
                 "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 19,
+            "Name": "BuildNumberText",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1580.0,
+                    870.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            },
+            "TextComponent": {
+                "FontName": "Handwriting1",
+                "FontSize": 32.0,
+                "TextContent": "ALTF4 M3 Build",
+                "TextAlignment": 6,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
             }
         }
     ]
