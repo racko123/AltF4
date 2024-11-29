@@ -4,8 +4,10 @@ local PlayerScript = {}
 _G.playerHealth = 3
 
 -- shared data
+local playerHealthUI = {}
 local playerData = {}
 local timer = 0
+
 -- map for the 8 directions
 local directionMap = {
     Vector2D(0, -1),  -- 1: Up
@@ -28,10 +30,10 @@ function GetDirectionIndex(direction)
     return nil
 end
 
-function PlayerScript:Start(identifier)
+function PlayerScript:Start(identifier)  
     -- load data from data component
     local data = GetObjectData(identifier)
-
+    
     -- set data
     playerData.moveSpeed = data.moveSpeed
     playerData.shootSound = data.shootSound
@@ -45,6 +47,17 @@ function PlayerScript:Start(identifier)
     playerData.audio = GetAudio(identifier)
     playerData.physics = GetPhysics(identifier)
     
+    -- find images
+    local h1 = FindObject("HUD_Heart_1")
+    local h2 = FindObject("HUD_Heart_2")
+    local h3 = FindObject("HUD_Heart_3")
+
+    playerHealthUI.health1 = GetTexture(h1)
+    playerHealthUI.health2 = GetTexture(h2)
+    playerHealthUI.health3 = GetTexture(h3)
+    playerHealthUI.fullHeartImage = "HUD_HeartFull"
+    playerHealthUI.damagedHeartImage = "HUD_HeartDamaged"
+    
     -- init forces
     for i = 1, #directionMap do
         local direction = directionMap[i]
@@ -55,18 +68,34 @@ end
 function PlayerScript:Takedamage(identifier)
     local collision = GetCollision(identifier)
     timer = timer + DeltaTime()
+    
+    if collision:IsColliding() then
+        local collisionTargets = collision:GetTargets()
+        for i = 1, #collisionTargets do
+            local targetTransform = GetTransform(collisionTargets[i])
+            --Log("Target: " .. collisionTargets[i])
+            --Log("Target Tag: " .. targetTransform.tag)
+            if targetTransform.tag == 1 or targetTransform.tag == 2 then
+                if playerHealth > 0 and timer > 1 then
+                    --print("hit")
+                    playerHealth = playerHealth - 1
+                    timer = 0
+                end
+            end
+        end      
+    end
 
-    if collision:IsColliding() and playerHealth > 0 and timer > 1 then
-        print("hit")
-        playerHealth = playerHealth - 1
-        timer = 0
+    -- cheat code
+    if Input:CheckKeyTriggered(KEY_F2) then
+        playerHealth = 69420
     end
 
     if playerHealth <= 0 then
         local params = {
-            sceneName = "Menu"
+            sceneName = "GameOver"
         }
         CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+        _G.currentGameState = 3
     end
 end
 
@@ -81,7 +110,7 @@ function PlayerScript:Shoot(identifier)
     local mousePos = Input:CheckMouseWorldPosition()
     local trajectory = mousePos - transform.position
     local direction = NormaliseVector(trajectory)
-    local offset = direction * transform.scale.x
+    local offset = direction * 40
     -- initialise bullet
     local params = {
          duration = playerData.bulletDuration,
@@ -123,6 +152,11 @@ function PlayerScript:MovePlayer()
 end
 
 function PlayerScript:Update(identifier)
+    if not (_G.currentGameState == 1) then
+        playerData.force:SetAllForces(false)
+        return
+    end
+
     -- player movement
     PlayerScript:MovePlayer()
 
@@ -139,6 +173,25 @@ function PlayerScript:Update(identifier)
 		PlayAudioOneShot(playerData.shootSound, _G.sfxVolume)
 		PlayerScript:Shoot(identifier)
 	end
+
+    -- player health UI
+    if playerHealth == 3 then
+        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.fullHeartImage
+    elseif playerHealth == 2 then
+        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
+    elseif playerHealth == 1 then
+        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.damagedHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
+    else
+        playerHealthUI.health1.texture = playerHealthUI.damagedHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.damagedHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
+    end
 
     PlayerScript:Takedamage(identifier)
 end

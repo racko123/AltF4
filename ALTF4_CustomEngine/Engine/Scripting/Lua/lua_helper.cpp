@@ -108,7 +108,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		// Variables for TransformComponent
 		"position", &TransformComponent::position,
 		"rotation", &TransformComponent::rotation,
-		"scale", &TransformComponent::scale
+		"scale", &TransformComponent::scale,
+		"tag", &TransformComponent::tag
 	);
 
 	// Get Transform function
@@ -176,7 +177,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		// CollisionComponent is not allowed to be constructed
 		"CollisionComponent", sol::no_constructor,
 		// Functions for CollisionComponent
-		"IsColliding", &CollisionComponent::IsColliding
+		"IsColliding", &CollisionComponent::IsColliding,
+		"GetTargets", &CollisionComponent::GetTargets
 	);
 
 	// Get Collision function

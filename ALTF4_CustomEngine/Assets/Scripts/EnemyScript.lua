@@ -12,18 +12,32 @@ function EnemyScript:TakeDamage(identifier)
 
     timer = timer + DeltaTime()
 
-    if collision:IsColliding() and datamap[identifier]["health"] > 0 and timer >= 1 then
-        datamap[identifier]["health"] = datamap[identifier]["health"] - 1
-        timer = 0
+    if collision:IsColliding() then 
+        local collisionTargets = collision:GetTargets()
+        for i = 1, #collisionTargets do
+            local targetTransform = GetTransform(collisionTargets[i])
+            --Log("Target: " .. collisionTargets[i])
+            --Log("Target Tag: " .. targetTransform.tag)
+            if targetTransform.tag == 2 then
+                if datamap[identifier]["health"] > 0 and timer >= 0.5 then
+                    datamap[identifier]["health"] = datamap[identifier]["health"] - 1
+                    timer = 0
+                end
+            end
+        end
     end
 
     if datamap[identifier]["health"] <= 0 then
         local data = DestroyObject(identifier)
+        _G.currentEnemyCount = _G.currentEnemyCount - 1
     end
 
 end
 
 function EnemyScript:Update(identifier)
+    if not (_G.currentGameState == 1) then
+        return
+    end
 
     local pursuitDistance = 50
     local transform = GetTransform(identifier)

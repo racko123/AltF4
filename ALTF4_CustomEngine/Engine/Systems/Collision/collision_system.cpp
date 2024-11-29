@@ -246,6 +246,7 @@ namespace Engine
         for (size_t index : collisionPool.GetAllActiveObjectIndexes())
         {
             CollisionComponent& collision = collisionPool.GetObjectReference(index);
+            collision.collisionTargets.clear();
             collision.SetColliding(false);
         }
     }
@@ -357,7 +358,8 @@ namespace Engine
                 {
                     colliderA.SetColliding(true);
                     colliderB.SetColliding(true);
-
+                    colliderA.collisionTargets.push_back(pair.objectBIndex);
+                    colliderB.collisionTargets.push_back(pair.objectAIndex);
                     collidingPairs.push_back(pair);
                 }
             }
@@ -366,7 +368,8 @@ namespace Engine
             {
                 colliderA.SetColliding(true);
                 colliderB.SetColliding(true);
-
+                colliderA.collisionTargets.push_back(pair.objectBIndex);
+                colliderB.collisionTargets.push_back(pair.objectAIndex);
                 collidingPairs.push_back(pair);
             }
         }

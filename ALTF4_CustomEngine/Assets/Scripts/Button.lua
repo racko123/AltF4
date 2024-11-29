@@ -12,6 +12,11 @@ function Button:Update(identifier)
 			PlayAudioOneShot("Unlock", _G.sfxVolume)
 			-- Get Data from DataComponent
 			local paramTable = GetObjectData(identifier)
+            
+            if paramTable["setGameState"] then
+                currentGameState = paramTable["setGameState"]
+            end
+
 			if paramTable["scriptName"] and paramTable["functionName"] then
 				CallExternWithParams(paramTable["scriptName"], paramTable["functionName"], identifier, paramTable)
 			end

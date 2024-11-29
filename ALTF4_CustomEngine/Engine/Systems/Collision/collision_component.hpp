@@ -119,31 +119,34 @@ namespace Engine
             // Update Line collision for the object
             void UpdateLine();
 
+            // Get collision targets if any
+            std::vector<size_t> const& GetTargets() const;
+
             // Store the specific object's type 
             //int collidedWithType;
 
             // Store the specific object's ID
             //int collidedWithID;
 
-            Vector2D    position;               // position of collision
-            Vector2D    size;                   // size of collision
-            Vector2D    scale;                  // scale of collision
+            Vector2D    position;                   // position of collision
+            Vector2D    size;                       // size of collision
+            Vector2D    scale;                      // scale of collision
+                                                    
+            bool isStatic;				            // static modifier
+            bool enableReflection;                  // check for reflection behavior
+            float collisionBuffer = 100.0f;         // buffer for collision
+            float rotation = 0.0f;                  // rotation (radians)
+            std::vector<size_t> collisionTargets;   // target for collision
 
-            bool isStatic;				        // static modifier
-            bool enableReflection;              // check for reflection behavior
-            float collisionBuffer = 100.0f;     // buffer for collision
-            float rotation = 0.0f;              // rotation (radians)
+        private:
 
-    private:
+            CollisionType       collisionType_;           // object collision type
 
-        CollisionType collisionType_;           // object collision type
+            AABB                aabb_;              // store AABB collision
+            Circle              circle_;            // store Circle collision
+            LineSegment         line_;              // store Line collision
 
-        AABB            aabb_;                  // store AABB collision
-        Circle          circle_;                // store Circle collision
-        LineSegment     line_;                  // store Line collision
-
-        bool        isColliding_;               // collision state
-
+            bool                isColliding_;       // collision state
     };
 }
 

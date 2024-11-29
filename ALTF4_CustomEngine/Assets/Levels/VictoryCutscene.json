@@ -1,0 +1,54 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "Background": {
+            "ID": [
+                11
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                12
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                15
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 14,
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer",
+            "DataComponent": {
+                "Data": "bgm = BGM1_WIP"
+            }
+        },
+        {
+            "ID": 15,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
+        },
+        {
+            "ID": 11,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "WinCutscene",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 12,
+            "Name": "CutsceneManager",
+            "LogicComponent": {
+                "Behaviour": "CutsceneScript"
+            },
+            "DataComponent": {
+                "Data": "duration = 3\nsceneName = Menu"
+            }
+        }
+    ]
+}
