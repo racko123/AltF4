@@ -440,7 +440,7 @@ namespace Engine
 		// Get the Shader and use the shader program if it is not the same
 		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
 		//Shader& componentShader = assetManager_.GetShader("texture");
-		if (model.empty())
+		if (model.empty() || transformMatrix.size() == 0)
 		{
 			return;
 		}
