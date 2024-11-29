@@ -4,6 +4,7 @@ local fadeIn = false
 local isLoading = false
 local elapsedTime = 0
 local duration = 1
+local defaultDuration = 1
 
 local sceneName = ""
 _G.fullscreen = 1
@@ -32,6 +33,11 @@ function LevelLoader:LoadLevel(identifier, table)
         fadeIn = true
 		isLoading = true
         elapsedTime = 0
+        if table.duration then
+            duration = table.duration
+        else
+            duration = defaultDuration
+        end
     	sceneName = table.sceneName
 	end
 end

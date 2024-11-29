@@ -33,9 +33,13 @@ function PortalScript:Update(identifier)
     local playerPos = playerTransform.position
 
     if playerPos.x > minRoomSize.x and playerPos.y > minRoomSize.y and
-    playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
-     LoadScene("SampleLevel2")
- end
+       playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
+        local params = {
+            sceneName = "SampleLevel",
+            duration = 0.2
+        }
+        CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+    end
 end
 
 function PortalScript:Exit(identifier)

@@ -25,7 +25,7 @@
             75.0,
             75.0
         ],
-        "Tag": 0
+        "Tag": 1
     },
     "TextureComponent": {
         "ModelReference": "Slime",
