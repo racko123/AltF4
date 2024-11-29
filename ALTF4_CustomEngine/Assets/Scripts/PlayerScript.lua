@@ -57,13 +57,16 @@ function PlayerScript:Takedamage(identifier)
     timer = timer + DeltaTime()
 
     if collision:IsColliding() and playerHealth > 0 and timer > 1 then
-    print("hit")
+        print("hit")
         playerHealth = playerHealth - 1
         timer = 0
     end
 
     if playerHealth <= 0 then
-        LoadScene("Menu")
+        local params = {
+            sceneName = "Menu"
+        }
+        CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
     end
 end
 
@@ -77,13 +80,14 @@ function PlayerScript:Shoot(identifier)
     -- set trajectory
     local mousePos = Input:CheckMouseWorldPosition()
     local trajectory = mousePos - transform.position
-
+    local direction = NormaliseVector(trajectory)
+    local offset = direction * transform.scale.x
     -- initialise bullet
     local params = {
          duration = playerData.bulletDuration,
          speed = playerData.bulletSpeed,
-         direction = NormaliseVector(trajectory),
-         position = transform.position,
+         direction = direction,
+         position = transform.position + offset,
          layer = "Foreground"
     }
     CallExternWithParams("BulletScript", "Initialise", bulletInstance, params)

@@ -25,14 +25,20 @@
             50.0,
             50.0
         ],
-        "Tag": 0
+        "Tag": 1
     },
     "TextureComponent": {
         "ModelReference": "Wraith",
         "ShaderReference": "texture"
     },
     "CollisionComponent": {
-        "CollisionType": 1
+        "CollisionType": 1,
+        "Scale": [
+            1.0,
+            1.0
+        ],
+        "IsStatic": false,
+        "EnableReflection": false
     },
     "LogicComponent": {
         "Behaviour": "LuaTest"

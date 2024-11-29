@@ -76,20 +76,54 @@ function RoomScript:Update(identifier)
         local playerTransform = GetTransform(RoomData.playerIdentifier)
         local playerPos = {x = playerTransform.position.x , y = playerTransform.position.y}
 
-    -- Check if reset is true and if player is inside the room
-    if reset 
-    and playerPos.x > minRoomSize.x and playerPos.y > minRoomSize.y
-    and playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
-        reset = false
-        local minRoomSizeVec = Vector2D(minRoomSize.x + roomOffset.x, minRoomSize.y + roomOffset.y)
-        local maxRoomSizeVec = Vector2D(maxRoomSize.x - roomOffset.x, maxRoomSize.y - roomOffset.y)
-        -- Generate enemy count and spawn enemies
-        enemyCount = RandomInt(1, maxEnemyCount)
-        for i = 1, enemyCount do
-            local randomEnemyIndex = RandomInt(1, #enemies)
-            local enemy = enemies[randomEnemyIndex]
-            local randPos = RandomVector2D(minRoomSizeVec, maxRoomSizeVec)
-            CreateInstanceWithParams(enemy, randPos, "Middleground")
+        -- Check if reset is true and if player is inside the room
+        if RoomData.reset 
+        and playerPos.x > RoomData.minRoomSize.x and playerPos.y > RoomData.minRoomSize.y
+        and playerPos.x < RoomData.maxRoomSize.x and playerPos.y < RoomData.maxRoomSize.y then
+            RoomData.reset = false
+            local minRoomSizeVec = Vector2D(
+                RoomData.minRoomSize.x + RoomData.roomOffset.x, 
+                RoomData.minRoomSize.y + RoomData.roomOffset.y
+            )
+            local maxRoomSizeVec = Vector2D(
+                RoomData.maxRoomSize.x - RoomData.roomOffset.x, 
+                RoomData.maxRoomSize.y - RoomData.roomOffset.y
+            )
+            -- Generate enemy count and spawn enemies
+            RoomData.enemyCount = RandomInt(1, RoomData.maxEnemyCount)
+            for i = 1, RoomData.enemyCount do
+                -- Choose random enemy
+                local randomEnemyIndex = RandomInt(1, #enemies)
+                -- Random enemy name
+                local enemy = enemies[randomEnemyIndex]
+                -- Get random position
+                local randPos = RandomVector2D(minRoomSizeVec, maxRoomSizeVec)
+                -- Create the enemy instance and return GameObject ID
+                local enemyInstance = CreateInstanceWithParams(enemy, randPos, "Background")
+            end
+        end
+        
+        -- Check if player is outside room bounds and set reset to true
+        if playerPos.x < RoomData.minRoomSize.x or playerPos.y < RoomData.minRoomSize.y or
+           playerPos.x > RoomData.maxRoomSize.x or playerPos.y > RoomData.maxRoomSize.y then
+            reset = true
+        end
+
+        if Input:CheckKeyTriggered(KEY_T) then
+            -- create Portal
+            LogRoomDataFields()
+            local portalInstance = CreateInstance(RoomData.portalPrefab)
+            local params = {
+                playerIdentifier = RoomData.playerIdentifier,
+                position = Vector2D(RoomData.portalPos.x, RoomData.portalPos.y),
+                layer = "Background"
+            }
+            CallExternWithParams("PortalScript", "Initialise", portalInstance, params)
+        end
+    
+        -- Check if all enemies are cleared
+        if RoomData.enemyCount <= 0 then
+            RoomData.clear = true
         end
     end
 
