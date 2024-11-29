@@ -45,7 +45,7 @@ namespace Engine
 		//===================//
 		// Default constructor thaat initialize the model and shader ref to color
 		TextComponent() : shaderRef_("text"), fontName(), textContent("Sample Text"), fontSize(48.0f), 
-			textAlignment(TextAlignment::Center),textColor(PresetColor::COLOR_BLACK), isFollowCamera(false) {}
+			textAlignment(TextAlignment::Center),textColor(PresetColor::COLOR_BLACK){}
 
 		// Get the reference to the shader program
 		const std::string& GetShaderRef() const { return shaderRef_; };
@@ -57,7 +57,6 @@ namespace Engine
 		std::string fontName;
 		std::string textContent;
 		TextAlignment textAlignment;
-		bool isFollowCamera;
 		float fontSize;
 		Color4D textColor;
 	};

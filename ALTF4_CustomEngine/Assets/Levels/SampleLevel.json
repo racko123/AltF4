@@ -190,7 +190,6 @@
                 "FontName": "Handwriting1",
                 "FontSize": 120.0,
                 "TextContent": "Hello World!",
-                "isFollowCamera": true,
                 "TextAlignment": 2,
                 "RGBAColor": [
                     0.0,
@@ -250,7 +249,6 @@
                 "FontName": "Handwriting2",
                 "FontSize": 120.0,
                 "TextContent": "abcdefghijklmnopqrstuvwxyz",
-                "isFollowCamera": false,
                 "TextAlignment": 2,
                 "RGBAColor": [
                     1.0,
