@@ -71,7 +71,7 @@
             "Name": "GameManager_Instance",
             "Prefab": "GameManager",
             "DataComponent": {
-                "Data": "playerID = 13\nroomID = 11\nportalPosX = 800\nportalPosY = 80\nmaxEnemy = 3\nportalPrefab = Portal"
+                "Data": "portalPosX = 800\nportalPosY = 80\nmaxEnemy = 3\nportalPrefab = Portal"
             }
         },
         {

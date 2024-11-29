@@ -396,8 +396,17 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 				try 
 				{
-					float numericValue = std::stof(value);
-					paramTable[key] = numericValue;
+					// check if it is an integer or float based on '.'
+					if (value.find_first_of('.') == std::string::npos)
+					{
+						int numericValue = std::stoi(value);
+						paramTable[key] = numericValue;				
+					}
+					else
+					{
+						float numericValue = std::stof(value);
+						paramTable[key] = numericValue;
+					}
 				}
 				catch (...) // ignore all errors
 				{
