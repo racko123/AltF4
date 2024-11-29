@@ -42,7 +42,9 @@ namespace Engine
 		Playing,
 		Paused,
 		Resume,
-		Stopped
+		Stopping,
+		Stopped,
+		Loading
 	};
 
 	class SceneManager

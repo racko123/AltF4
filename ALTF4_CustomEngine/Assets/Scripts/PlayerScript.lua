@@ -1,102 +1,145 @@
 local PlayerScript = {}
 
--- data map
-local DataMap = {}
-function GetData(identifier)
-    if not DataMap[identifier] then
-        DataMap[identifier] = {}
-    end
-    return DataMap[identifier]
-end
+-- global parameters
+_G.playerHealth = 3
 
-function PlayerScript:Test(identifier)
-    Log("Called by an external source for ID" .. identifier)
+-- shared data
+local playerData = {}
+local timer = 0
+-- map for the 8 directions
+local directionMap = {
+    Vector2D(0, -1),  -- 1: Up
+    Vector2D(-1, 0),  -- 2: Left
+    Vector2D(0, 1),   -- 3: Down
+    Vector2D(1, 0),   -- 4: Right
+    Vector2D(1, -1),  -- 5: Up-Right
+    Vector2D(-1, 1),  -- 6: Down-Left
+    Vector2D(-1, -1), -- 7: Up-Left
+    Vector2D(1, 1),   -- 8: Down-Right
+}
+
+-- get mapping
+function GetDirectionIndex(direction)
+    for index, vector in ipairs(directionMap) do
+        if vector.x == direction.x and vector.y == direction.y then
+            return index
+        end
+    end
+    return nil
 end
 
 function PlayerScript:Start(identifier)
-    -- retrieve data
-    local data = GetData(identifier)
+    -- load data from data component
+    local data = GetObjectData(identifier)
 
-    -- set data and references
-    data.moveSpeed = 100
-    data.force = GetForces(identifier)
-    data.transform = GetTransform(identifier)
-    data.scaleSpeed = 50 * DeltaTime()
-    data.rotationSpeed = 180 * DeltaTime()
-    data.audio = GetAudio(identifier)
-    data.physics = GetPhysics(identifier)
+    -- set data
+    playerData.moveSpeed = data.moveSpeed
+    playerData.shootSound = data.shootSound
+    playerData.bulletSpeed = data.bulletSpeed
+    playerData.bulletDuration = data.bulletDuration
+    playerData.bulletPrefab = data.bulletPrefab
+
+    -- set references
+    playerData.force = GetForces(identifier)
+    playerData.transform = GetTransform(identifier)
+    playerData.audio = GetAudio(identifier)
+    playerData.physics = GetPhysics(identifier)
     
-    -- init
-    data.force:AddForce(Vector2D(0, -1), data.moveSpeed, -1, false)
-    data.force:AddForce(Vector2D(-1, 0), data.moveSpeed, -1, false)
-    data.force:AddForce(Vector2D(0, 1), data.moveSpeed, -1, false)
-    data.force:AddForce(Vector2D(1, 0), data.moveSpeed, -1, false)
+    -- init forces
+    for i = 1, #directionMap do
+        local direction = directionMap[i]
+        playerData.force:AddForce(direction, playerData.moveSpeed, -1, false)
+    end
+end
+
+function PlayerScript:Takedamage(identifier)
+    local collision = GetCollision(identifier)
+    timer = timer + DeltaTime()
+
+    if collision:IsColliding() and playerHealth > 0 and timer > 1 then
+    print("hit")
+        playerHealth = playerHealth - 1
+        timer = 0
+    end
+
+    if playerHealth <= 0 then
+        LoadScene("Menu")
+    end
+end
+
+-- Shoot Function
+function PlayerScript:Shoot(identifier)
+    local transform = GetTransform(identifier)
+    
+    -- create bullet
+    local bulletInstance = CreateInstance(playerData.bulletPrefab)
+    
+    -- set trajectory
+    local mousePos = Input:CheckMouseWorldPosition()
+    local trajectory = mousePos - transform.position
+
+    -- initialise bullet
+    local params = {
+         duration = playerData.bulletDuration,
+         speed = playerData.bulletSpeed,
+         direction = NormaliseVector(trajectory),
+         position = transform.position,
+         layer = "Foreground"
+    }
+    CallExternWithParams("BulletScript", "Initialise", bulletInstance, params)
+end
+
+-- move function
+function PlayerScript:MovePlayer()
+    local moveDirection = Vector2D(0, 0)
+
+    -- reset all forces
+    playerData.force:SetAllForces(false)
+
+    -- Check input and combine directions
+    if Input:CheckKeyHeld(KEY_W) then
+        moveDirection = moveDirection + Vector2D(0, -1)
+    end
+    if Input:CheckKeyHeld(KEY_A) then
+        moveDirection = moveDirection + Vector2D(-1, 0)
+    end
+    if Input:CheckKeyHeld(KEY_S) then
+        moveDirection = moveDirection + Vector2D(0, 1)
+    end
+    if Input:CheckKeyHeld(KEY_D) then
+        moveDirection = moveDirection + Vector2D(1, 0)
+    end
+
+    -- check if there is valid direction mapped
+    local directionIndex = GetDirectionIndex(moveDirection)
+    if directionIndex then
+        -- note that c++ index starts from 0
+        playerData.force:SetForce(directionIndex - 1, true)
+    end
 end
 
 function PlayerScript:Update(identifier)
-    -- retrieve data
-    local data = GetData(identifier)
+    -- player movement
+    PlayerScript:MovePlayer()
 
-    if Input:CheckKeyHeld(KEY_W) then
-        data.force:SetForce(0, true)
-    else
-        data.force:SetForce(0, false)
-	end
-
-    if Input:CheckKeyHeld(KEY_A) then
-        data.force:SetForce(1, true)
-    else
-        data.force:SetForce(1, false)
-	end
-
-    if Input:CheckKeyHeld(KEY_S) then
-        data.force:SetForce(2, true)
-    else
-        data.force:SetForce(2, false)
-	end
-
-    if Input:CheckKeyHeld(KEY_D) then
-        data.force:SetForce(3, true)
-    else
-        data.force:SetForce(3, false)
-	end
-
-    if Input:CheckKeyHeld(KEY_UP) then
-        data.transform.scale.y = data.transform.scale.y + data.scaleSpeed
-    end
-
-    if Input:CheckKeyHeld(KEY_DOWN) then
-        data.transform.scale.y = data.transform.scale.y - data.scaleSpeed
-    end
-
-    if Input:CheckKeyHeld(KEY_LEFT) then
-        data.transform.scale.x = data.transform.scale.x - data.scaleSpeed
-    end
-
-    if Input:CheckKeyHeld(KEY_RIGHT) then
-        data.transform.scale.x = data.transform.scale.x + data.scaleSpeed
-    end
-
-    if Input:CheckKeyHeld(KEY_R) then
-        data.transform.rotation = data.transform.rotation + data.rotationSpeed
-    end
-
-	if data.physics.velocity.x == 0 and data.physics.velocity.y == 0 then
-		data.audio:Pause()
+    -- walking sound
+	if playerData.physics.velocity.x == 0 and playerData.physics.velocity.y == 0 then
+		playerData.audio:Pause()
 	else
-		data.audio:Resume()
+		playerData.audio:Resume()
+		playerData.audio:SetVolume(_G.sfxVolume)
 	end
 	
 	-- play sounds
 	if Input:CheckMouseButtonTriggered(0) then
-        PlayAudioOneShot("Unlock", 0.3)
+		PlayAudioOneShot(playerData.shootSound, _G.sfxVolume)
+		PlayerScript:Shoot(identifier)
 	end
+
+    PlayerScript:Takedamage(identifier)
 end
 
 function PlayerScript:Exit(identifier)
-    -- clean up
-    local data = GetData(identifier)
-    data = nil
 end
 
 return PlayerScript

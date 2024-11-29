@@ -87,9 +87,17 @@ namespace Window
 		// Sets the window size
 		static void SetWindowSize(int width, int height);
 
-		// Sets full screen / windowed
+		// Sets the window to full screen mode
 		static void SetFullscreen();
+
+		// Sets the window to windowed mode
 		static void SetWindowed();
+
+		// Set the cursor visibility
+		static void SetCursorVisible(bool active);
+
+		// Terminates the glfw application
+		static void Quit();
 
 		//===================//
 		// Data Members
@@ -134,12 +142,20 @@ namespace Window
 		// Scale of the window with respects to 1600, 900
 		static inline GLdouble windowScale;
 
+		// Width of the monitor
+		static inline GLint monitorWidth;
+
+		// Height of the monitor
+		static inline GLint monitorHeight;
+
 		// Hard coded values to represent when windowScale is 1.0
 		static const inline GLint windowDefaultWidth{ 1600 };
 		static const inline GLint windowDefaultHeight{ 900 };
 
 		// Aspect Ratio of the window
 		static inline GLdouble windowAspectRatio;
+
+		// Default aspect ratio for the window calculated using the default width and height
 		static const inline GLdouble windowDefaultAspectRatio{ static_cast<GLdouble>(windowDefaultWidth) / windowDefaultHeight };
 
 		// Time between previous and current frames

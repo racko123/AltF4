@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file       game_object_manager.hpp
@@ -60,19 +60,21 @@ namespace Engine
 		bool lockColor{ false };
 		bool lockCollision{ false };
 		bool lockLogic{ false };
+		bool lockData{ false };
 		bool lockCamera{ false };
 		bool lockAudio{ false };
 		bool lockAnimation{ false };
 		bool lockForces{ false };
 		bool lockTimer{ false };
 		bool lockText{ false };
-		
+		bool lockAI{ false };
+
 		void LockAll()
 		{
 			lockPhysics = lockTransform = lockTexture =
 				lockColor = lockCollision = lockLogic =
 				lockCamera = lockAnimation = lockAudio =
-				lockText = true;
+				lockText = lockData = lockAI = true;
 		}
 
 		void Reset()
@@ -88,211 +90,211 @@ namespace Engine
 			isPrefabInstance = false;
 			prefabName = "";
 			lockPhysics = lockTransform = lockTexture =
-				lockColor = lockCollision = lockLogic = 
+				lockColor = lockCollision = lockLogic =
 				lockCamera = lockAnimation = lockAudio =
-				lockText = false;
+			    lockText = lockData = lockAI = false;
 		}
 	};
 
 	// Layer class
 	class Layer
 	{
-		public:
-			// Add an game object to the layer
-			void Add(GameObject obj);
+	public:
+		// Add an game object to the layer
+		void Add(GameObject obj);
 
-			// Remove a game object from the layer
-			void Remove(GameObject obj);
+		// Remove a game object from the layer
+		void Remove(GameObject obj);
 
-			// Get all game objects in the layer
-			std::vector<GameObject> const& GetAllGameObjects() const;
+		// Get all game objects in the layer
+		std::vector<GameObject> const& GetAllGameObjects() const;
 
-			// Clears all game objects from layer
-			void Clear();
+		// Clears all game objects from layer
+		void Clear();
 
-			// Check if layer contains game object
-			bool HasGameObject(GameObject obj) const;
+		// Check if layer contains game object
+		bool HasGameObject(GameObject obj) const;
 
-			// Priority for the layer, higher value = higher priority
-			// int priority;
+		// Priority for the layer, higher value = higher priority
+		// int priority;
 
-		private:
-			// vector of objects for that layer
-			std::vector<GameObject> gameObjects_;
+	private:
+		// vector of objects for that layer
+		std::vector<GameObject> gameObjects_;
 	};
 
 	// This class manages the lifecycle and components of game objects.
 	class GameObjectManager
 	{
-		public:
-			// Parameterised constructor for GameObjectManager with default pool sizes and
-			// reference to the component manager.
-			GameObjectManager(ComponentManager& componentManager, EventManager& eventManager, 
-				size_t defaultSize = 1024);
+	public:
+		// Parameterised constructor for GameObjectManager with default pool sizes and
+		// reference to the component manager.
+		GameObjectManager(ComponentManager& componentManager, EventManager& eventManager,
+			size_t defaultSize = 1024);
 
-			// Creates and returns a new game object identifier.
-			GameObject CreateGameObject();
+		// Creates and returns a new game object identifier.
+		GameObject CreateGameObject();
 
-			// Destroys the specified game object
-			void DestroyGameObject(GameObject gameObject);
-	
-			// Creates a new instance of the specified game object by name. This will
-			// search the prefab list for the game object source if available and return
-			// an new instance of that game object.
-			GameObject CreatePrefabInstance(std::string const& name);
+		// Destroys the specified game object
+		void DestroyGameObject(GameObject gameObject);
 
-			// Creates a clone of the specified game object.
-			GameObject CreateClone(GameObject source);
+		// Creates a new instance of the specified game object by name. This will
+		// search the prefab list for the game object source if available and return
+		// an new instance of that game object.
+		GameObject CreatePrefabInstance(std::string const& name);
 
-			// Marks the specified game object as a prefab. Marked game objects will remain 
-			// in the pool but will not be considered active for updates in the system.
-			// Note that if you register a prefab with the same name, the previous prefab
-			// registered will be discarded. This may lead to unexpected results.
-			void RegisterPrefab(std::string const& name, GameObject gameObject);
+		// Creates a clone of the specified game object.
+		GameObject CreateClone(GameObject source);
 
-			// Delete prefab from registry. Note that this does not delete the prefab file
-			void DeletePrefab(GameObject source);
+		// Marks the specified game object as a prefab. Marked game objects will remain 
+		// in the pool but will not be considered active for updates in the system.
+		// Note that if you register a prefab with the same name, the previous prefab
+		// registered will be discarded. This may lead to unexpected results.
+		void RegisterPrefab(std::string const& name, GameObject gameObject);
 
-			// Returns an identifier to the prefab
-			GameObject GetPrefabIdentifier(std::string const& name);
+		// Delete prefab from registry. Note that this does not delete the prefab file
+		void DeletePrefab(GameObject source);
 
-			// Returns true if prefab with that name is registered in the game object manager.
-			bool IsPrefabRegistered(std::string const& name);
+		// Returns an identifier to the prefab
+		GameObject GetPrefabIdentifier(std::string const& name);
 
-			// Returns the name of the game object stored in the pool.
-			std::string const& GetObjectName(GameObject gameObject) const;
+		// Returns true if prefab with that name is registered in the game object manager.
+		bool IsPrefabRegistered(std::string const& name);
 
-			// Returns true if the game object reference is an instance of a prefab.
-			bool IsPrefabInstanced(GameObject gameObject);
+		// Returns the name of the game object stored in the pool.
+		std::string const& GetObjectName(GameObject gameObject) const;
 
-			// Returns the game object data in the pool.
-			GameObjectData& GetObjectData(GameObject gameObject);
+		// Returns true if the game object reference is an instance of a prefab.
+		bool IsPrefabInstanced(GameObject gameObject);
 
-			// Rename prefab
-			void RenamePrefab(GameObject gameObject, std::string const& name);
+		// Returns the game object data in the pool.
+		GameObjectData& GetObjectData(GameObject gameObject);
 
-			// Rename game object
-			void RenameObject(GameObject gameObject, std::string const& name);
+		// Rename prefab
+		void RenamePrefab(GameObject gameObject, std::string const& name);
 
-			// Adds a specified component to the game object.
-			template<typename T>
-			T& AddComponent(GameObject gameObject);
+		// Rename game object
+		void RenameObject(GameObject gameObject, std::string const& name);
 
-			// Removes the specified component from the game object.
-			template<typename T>
-			void RemoveComponent(GameObject gameObject);
+		// Adds a specified component to the game object.
+		template<typename T>
+		T& AddComponent(GameObject gameObject);
 
-			// Checks if the game object has the specified component.
-			template<typename T>
-			bool IsComponentActive(GameObject gameObject);
+		// Removes the specified component from the game object.
+		template<typename T>
+		void RemoveComponent(GameObject gameObject);
 
-			// Returns a reference to the specified component from the game object.
-			template<typename T>
-			T& GetComponent(GameObject gameObject);
+		// Checks if the game object has the specified component.
+		template<typename T>
+		bool IsComponentActive(GameObject gameObject);
 
-			// Copies the specified component from the source game object to the destination game object.
-			template<typename T>
-			void CopyComponent(GameObject destination, GameObject source);
+		// Returns a reference to the specified component from the game object.
+		template<typename T>
+		T& GetComponent(GameObject gameObject);
 
-			// Get the first object in the memory with the name
-			GameObject FindGameObjectByName(std::string const& name);
+		// Copies the specified component from the source game object to the destination game object.
+		template<typename T>
+		void CopyComponent(GameObject destination, GameObject source);
 
-			// Returns true if the game objet is active.
-			bool IsGameObjectActive(GameObject identifier) const;
+		// Get the first object in the memory with the name
+		GameObject FindGameObjectByName(std::string const& name);
 
-			// Returns a constant reference to the list of all active game objects.
-			std::vector<GameObject> const& GetAllActiveGameObjects() const;
+		// Returns true if the game objet is active.
+		bool IsGameObjectActive(GameObject identifier) const;
 
-			// Moves the position of the target in the active game object list.
-			// moveCount refers to the amount of steps to take.
-			// If you want to move the target towards the front of the list, use a negative value.
-			// If you want to move the target towards the back of the list, use a positive value.
-			// If the value given exceeds the size of the list, the target will be placed at either
-			// end of the list instead depending if it is a positive or negative value.
-			void SwapActivePositions(GameObject target, int moveCount);
+		// Returns a constant reference to the list of all active game objects.
+		std::vector<GameObject> const& GetAllActiveGameObjects() const;
 
-			// Returns the prefab list
-			std::vector<std::pair<std::string, GameObject>> const& GetPrefabList() const;
+		// Moves the position of the target in the active game object list.
+		// moveCount refers to the amount of steps to take.
+		// If you want to move the target towards the front of the list, use a negative value.
+		// If you want to move the target towards the back of the list, use a positive value.
+		// If the value given exceeds the size of the list, the target will be placed at either
+		// end of the list instead depending if it is a positive or negative value.
+		void SwapActivePositions(GameObject target, int moveCount);
 
-			// Resizes the pool of game objects and components to the specified new size.
-			bool ResizePool(size_t newSize);
+		// Returns the prefab list
+		std::vector<std::pair<std::string, GameObject>> const& GetPrefabList() const;
 
-			// Resets all game objects. (Excluding Prefabs)
-			void ResetActiveObjects();
+		// Resizes the pool of game objects and components to the specified new size.
+		bool ResizePool(size_t newSize);
 
-			// Reset all prefabs
-			void ResetPrefabs();
+		// Resets all game objects. (Excluding Prefabs)
+		void ResetActiveObjects();
 
-			// Resets all game objects. (Including Prefabs)
-			void Reset();
+		// Reset all prefabs
+		void ResetPrefabs();
 
-			// Clears all game objects.
-			void Clear();
+		// Resets all game objects. (Including Prefabs)
+		void Reset();
 
-			////////////
-			// LAYERS //
-			////////////
-			
-			// Add an game object to a specialised layer by name
-			void AddGameObjectToLayer(GameObject gameObject, std::string const& layerName);
+		// Clears all game objects.
+		void Clear();
 
-			// Remove game object from the specialised layer by name
-			void RemoveGameObjectFromLayer(GameObject gameObject, std::string const& layerName);
+		////////////
+		// LAYERS //
+		////////////
 
-			// Remove game object from all layers
-			void RemoveGameObjectFromAllLayers(GameObject gameObject);
+		// Add an game object to a specialised layer by name
+		void AddGameObjectToLayer(GameObject gameObject, std::string const& layerName);
 
-			// Checks if layer exist in the layer map
-			bool HasLayer(std::string const& layerName);
+		// Remove game object from the specialised layer by name
+		void RemoveGameObjectFromLayer(GameObject gameObject, std::string const& layerName);
 
-			// Add a new layer, creates an empty vector
-			void AddLayer(std::string const& layerName);
+		// Remove game object from all layers
+		void RemoveGameObjectFromAllLayers(GameObject gameObject);
 
-			// Remove the layer, include the vector stored
-			void RemoveLayer(std::string const& layerName);
+		// Checks if layer exist in the layer map
+		bool HasLayer(std::string const& layerName);
 
-			// Remove all objects from layer
-			void RemoveLayerGameObjects(std::string const& layerName);
+		// Add a new layer, creates an empty vector
+		void AddLayer(std::string const& layerName);
 
-			// Get the list of layers the game object reside in
-			std::vector<std::string> GetLayersFromGameObject(GameObject gameObject);
+		// Remove the layer, include the vector stored
+		void RemoveLayer(std::string const& layerName);
 
-			// Get all game objects from the specified layer
-			std::vector<GameObject> const& GetAllGameObjectsFromLayer(std::string layerName);
+		// Remove all objects from layer
+		void RemoveLayerGameObjects(std::string const& layerName);
 
-			// Get a reference to game object layers
-			// Meant for serialisation or editor
-			std::unordered_map<std::string, Layer> const& GetLayers() const;
+		// Get the list of layers the game object reside in
+		std::vector<std::string> GetLayersFromGameObject(GameObject gameObject);
 
-			// Get priority from the layer
-			// int GetLayerPriority(std::string const& layerName) const;
-			// 
-			// // Set priority to the layer
-			// void SetLayerPriority(std::string const& layerName, int priority);
+		// Get all game objects from the specified layer
+		std::vector<GameObject> const& GetAllGameObjectsFromLayer(std::string layerName);
+
+		// Get a reference to game object layers
+		// Meant for serialisation or editor
+		std::unordered_map<std::string, Layer> const& GetLayers() const;
+
+		// Get priority from the layer
+		// int GetLayerPriority(std::string const& layerName) const;
+		// 
+		// // Set priority to the layer
+		// void SetLayerPriority(std::string const& layerName, int priority);
 
 
-		protected:
-			// Pool for storing game objects.
-			std::vector<GameObjectData> gameObjectPool_;
+	protected:
+		// Pool for storing game objects.
+		std::vector<GameObjectData> gameObjectPool_;
 
-			// Marker for managing the current state of the object pool.
-			size_t poolMarker_;
+		// Marker for managing the current state of the object pool.
+		size_t poolMarker_;
 
-			// List of currently active game objects.
-			std::vector<GameObject> activeGameObjects_;
+		// List of currently active game objects.
+		std::vector<GameObject> activeGameObjects_;
 
-			// Stores the list of prefabs
-			std::vector<std::pair<std::string, GameObject>> prefabList_;
+		// Stores the list of prefabs
+		std::vector<std::pair<std::string, GameObject>> prefabList_;
 
-			// Game Object Layering System
-			std::vector<GameObject> emptyVector{}; // empty reference placeholder
-			std::unordered_map<std::string, Layer> gameObjectLayers_;
+		// Game Object Layering System
+		std::vector<GameObject> emptyVector{}; // empty reference placeholder
+		std::unordered_map<std::string, Layer> gameObjectLayers_;
 
-			// Reference to the component manager
-			ComponentManager& componentManager_;
+		// Reference to the component manager
+		ComponentManager& componentManager_;
 
-			// Reference to the event manager
-			EventManager& eventManager_;
+		// Reference to the event manager
+		EventManager& eventManager_;
 	};
 }
 

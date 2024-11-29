@@ -27,19 +27,8 @@
 
 namespace Engine
 {
-	// unique ptr wrapper for sounds
-	struct FMODSoundDeleter
-	{
-		inline void operator()(FMOD::Sound* sound) const
-		{
-			if (sound != nullptr)
-			{
-				sound->release();
-				sound = nullptr;
-			}
-		}
-	};
-	using FMODSoundPtr = std::unique_ptr<FMOD::Sound, FMODSoundDeleter>;
+	// Type alias
+	using FMODSoundPtr = FMOD::Sound*;
 
 	// Forward declaration
 	class AudioManager;
@@ -54,8 +43,11 @@ namespace Engine
 	//this struct loads the audio
 	struct AudioLoader
 	{
-		//loads the audio file and returns a unique pointer by rvo
-		static FMODSoundPtr LoadAudioFile(AudioManager& manager, std::string const& filePath, AudioType type);
+		//this function loads the audio file and returns a unique pointer by rvo
+		static FMODSoundPtr LoadAudioFile(
+			AudioManager& manager,			// reference to audio manager which facilitates interactions with FMOD
+			std::string const& filePath,	// path to the audio file
+			AudioType type);				// audio type (BGM/SFX)
 	};
 }
 

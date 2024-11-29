@@ -24,6 +24,7 @@
 void Engine::LogicSystem::Initialise()
 {
 	COMPONENT_MANAGER.RegisterComponent<LogicComponent>("LogicComponent");
+	COMPONENT_MANAGER.RegisterComponent<DataComponent>("DataComponent");
 
 	// Trigger Start() for all logic components when game starts
 	EventCallbackIdentifier onGameStateChange = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)
@@ -45,6 +46,7 @@ void Engine::LogicSystem::Initialise()
 				if (data == static_cast<char>(GameState::Playing))
 				{
 					SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Start);
+					component.SetNewStartFlag(false);
 				}
 				else if (data == static_cast<char>(GameState::Stopped))
 				{
@@ -70,6 +72,7 @@ void Engine::LogicSystem::Initialise()
 				}
 
 				SCRIPT_MANAGER.CallBehaviour(data.second, component.behaviour, BehaviourFunctionType::Start);
+				component.SetNewStartFlag(false);
 			}
 		});
 	EVENT_MANAGER.Subscribe<EventType::OnAddComponent>(onAddComponentID);
@@ -91,6 +94,31 @@ void Engine::LogicSystem::Initialise()
 			}
 		});
 	EVENT_MANAGER.Subscribe<EventType::OnRemoveComponent>(onRemoveComponentID);
+
+	// Ensure Start is properly called on object instances at run time
+	EventCallbackIdentifier onAddGameObject = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)
+		{
+			if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing) return;
+			auto& data = context.GetContext<EventType::AddObject>();
+			if (GAME_OBJECT_MANAGER.IsComponentActive<LogicComponent>(data))
+			{
+				GAME_OBJECT_MANAGER.GetComponent<LogicComponent>(data).SetNewStartFlag(true);
+			}
+		});
+	EVENT_MANAGER.Subscribe<EventType::AddObject>(onAddGameObject);
+	
+	// Ensure Exit is properly called on object destroy at run time
+	EventCallbackIdentifier onDestroyGameObject = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)
+		{
+			if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing) return;
+			auto& data = context.GetContext<EventType::RemoveObject>();
+			if (GAME_OBJECT_MANAGER.IsComponentActive<LogicComponent>(data))
+			{
+				std::string behaviour = GAME_OBJECT_MANAGER.GetComponent<LogicComponent>(data).behaviour;
+				SCRIPT_MANAGER.CallBehaviour(data, behaviour, BehaviourFunctionType::Exit);
+			}
+		});
+	EVENT_MANAGER.Subscribe<EventType::RemoveObject>(onDestroyGameObject);
 }
 
 void Engine::LogicSystem::Update()

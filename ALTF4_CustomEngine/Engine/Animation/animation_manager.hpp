@@ -56,6 +56,7 @@ namespace Engine
 		};
 
 		void LoadAnimation();
+		void Clear();
 
 		static inline std::string const animationFileDirectory = "Assets/Animation/";
 		std::unordered_map<AnimationName, Animation> animationMap;

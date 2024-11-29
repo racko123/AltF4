@@ -32,10 +32,19 @@
         "ShaderReference": "texture"
     },
     "CollisionComponent": {
-        "CollisionType": 1
+        "CollisionType": 1,
+        "Scale": [
+            0.5,
+            0.699999988079071
+        ],
+        "IsStatic": false,
+        "EnableReflection": false
     },
     "LogicComponent": {
         "Behaviour": "PlayerScript"
+    },
+    "DataComponent": {
+        "Data": "moveSpeed = 100\nshootSound = Electricity_Spark\n\nbulletPrefab = Bullet\nbulletSpeed = 1000\nbulletDuration = 3"
     },
     "CameraComponent": {
         "CameraHeight": 900,

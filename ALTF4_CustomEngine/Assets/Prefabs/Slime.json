@@ -29,11 +29,16 @@
     },
     "TextureComponent": {
         "ModelReference": "Slime",
-        "ShaderReference": "texture",
-        "Layer": 1
+        "ShaderReference": "texture"
     },
     "CollisionComponent": {
-        "CollisionType": 2
+        "CollisionType": 1,
+        "Scale": [
+            1.0,
+            1.0
+        ],
+        "IsStatic": false,
+        "EnableReflection": false
     },
     "LogicComponent": {
         "Behaviour": "EnemyScript"

@@ -1,12 +1,33 @@
 local EnemyScript = {}
+local datamap = {}
+local timer = 0
 
 function EnemyScript:Start(identifier)
+datamap[identifier] = {health = 3}
+end
+
+-- Function that handles enemy health and damage logic
+function EnemyScript:TakeDamage(identifier)
+    local collision = GetCollision(identifier)
+
+    timer = timer + DeltaTime()
+
+    if collision:IsColliding() and datamap[identifier]["health"] > 0 and timer >= 1 then
+        datamap[identifier]["health"] = datamap[identifier]["health"] - 1
+        timer = 0
+    end
+
+    if datamap[identifier]["health"] <= 0 then
+        local data = DestroyObject(identifier)
+    end
+
 end
 
 function EnemyScript:Update(identifier)
+
     local pursuitDistance = 50
     local transform = GetTransform(identifier)
-    local target = FindObject("Player")
+    local target = FindObject("Player_Instance")
 
     if transform and target then
         local targetTransform = GetTransform(target)
@@ -23,6 +44,8 @@ function EnemyScript:Update(identifier)
     else
         Log("No target!")
     end
+
+    EnemyScript:TakeDamage(identifier)
 end
 
 function EnemyScript:Exit(identifier)

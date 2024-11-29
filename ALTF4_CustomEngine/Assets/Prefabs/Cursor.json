@@ -1,5 +1,5 @@
 {
-    "Name": "SampleText",
+    "Name": "Cursor",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -13,19 +13,16 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            200.0,
-            50.0
+            48.0,
+            48.0
         ],
         "Tag": 0
     },
-    "TextComponent": {
-        "FontName": "Handwriting1",
-        "TextContent": "texture",
-        "RGBAColor": [
-            1.0,
-            0.0,
-            0.0,
-            1.0
-        ]
+    "TextureComponent": {
+        "ModelReference": "Game_UI_Cursor",
+        "ShaderReference": "texture"
+    },
+    "LogicComponent": {
+        "Behaviour": "Cursor"
     }
 }

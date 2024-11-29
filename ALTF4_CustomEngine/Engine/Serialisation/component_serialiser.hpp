@@ -26,12 +26,14 @@
 #include "../Systems/Graphics/text_component.hpp"
 #include "../Systems/Physics/physics_component.hpp"
 #include "../Systems/Logic/logic_component.hpp"
+#include "../Systems/Logic/data_component.hpp"
 #include "../Systems/Transform/transform_component.hpp"
 #include "../Systems/Camera/camera_component.hpp"
 #include "../Systems/Animation/animation_component.hpp"
 #include "../Systems/Audio/audio_component.hpp"
 #include "../Systems/Physics/forces_component.hpp"
 #include "../Systems/Timer/timer_component.hpp"
+#include "../Systems/AI/ai_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -113,6 +115,18 @@ namespace Engine
 
 		// Deserialiser for ForcesComponent
 		static void Deserialise(TextComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for DataComponent
+		static void Serialise(DataComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Serialiser for DataComponent
+		static void Deserialise(DataComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for AIComponent
+		static void Serialise(AIComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Serialiser for AIComponent
+		static void Deserialise(AIComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Get data from the json file by key. If key is missing, default value is used.
 		template<typename T>

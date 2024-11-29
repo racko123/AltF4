@@ -20,16 +20,15 @@
 //===================//
 
 // Pre-compiled header for standard libraries
-#include "../../../Precompiled/pch.hpp"
+#include "../../Precompiled/pch.hpp"
 
-#include "ai_component.hpp"
-#include <queue>
 //===================//
 //  DECLARATIONS
 //===================//
 
 namespace Engine
 {
+
 	class Node {
 	public:
 		Vector2D pos;
@@ -46,9 +45,14 @@ namespace Engine
 
 	class AIManager {
 	public:
+		AIManager();
 		float CalculateDistance(Node* a, Node* b);
-		std::vector<Vector2D> reconstructPath(Node* current);
-		std::vector<Vector2D> aStar(std::vector<std::vector<int>>& grid, Vector2D start, Vector2D goal);
+		std::vector<Vector2D> ReconstructPath(Node* current);
+		std::vector<Vector2D> AStar(Vector2D start, Vector2D goal);
+		void MoveObject();
+	private:
+
+		std::vector<std::vector<int>> grid;
 	};
 }
 

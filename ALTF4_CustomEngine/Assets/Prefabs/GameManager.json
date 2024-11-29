@@ -1,5 +1,5 @@
 {
-    "Name": "NewGameObject_18",
+    "Name": "GameManager",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -8,18 +8,20 @@
         ],
         "Parent": 0,
         "Position": [
-            0.0,
-            0.0
+            800.0,
+            450.0
         ],
         "Rotation": 0.0,
         "Scale": [
-            100.0,
-            100.0
+            1600.0,
+            900.0
         ],
         "Tag": 0
     },
-    "TextureComponent": {
-        "ModelReference": "Background",
-        "ShaderReference": "texture"
+    "LogicComponent": {
+        "Behaviour": "RoomScript"
+    },
+    "DataComponent": {
+        "Data": ""
     }
 }

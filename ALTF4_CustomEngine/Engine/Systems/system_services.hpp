@@ -42,7 +42,7 @@
 #include "../Camera/camera_manager.hpp"
 #include "../Animation/animation_manager.hpp"
 #include "../Font/font_manager.hpp"
-#include "AI/ai_manager.hpp"
+#include "../AI/ai_manager.hpp"
 
 // Includes for component referencing
 #include "Physics/physics_component.hpp"

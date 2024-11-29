@@ -19,8 +19,7 @@
         "Tag": 0
     },
     "TextureComponent": {
-        "ModelReference": "Background",
-        "ShaderReference": "texture",
-        "Layer" : 0
+        "ModelReference": "menu_backdrop",
+        "ShaderReference": "texture"
     }
 }

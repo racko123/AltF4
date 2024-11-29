@@ -23,6 +23,7 @@
 #include "../../../Precompiled/pch.hpp"
 
 #include "../system.hpp"
+#include "../Transform/transform_component.hpp"
 #include "ai_component.hpp"
 
 //===================//

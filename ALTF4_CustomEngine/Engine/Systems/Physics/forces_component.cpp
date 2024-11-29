@@ -46,6 +46,13 @@ namespace Engine
 		forcesVector[index].isActive = active;
 	}
 
+	void ForcesComponent::SetAllForces(bool active)
+	{
+		for (Force& force : forcesVector)
+		{
+			force.isActive = active;
+		}
+	}
  
 	//constructor for force struct
 	Force::Force(Vector2D inputDirection, float inputMagnitude, float inputLifetime, bool inputActive)

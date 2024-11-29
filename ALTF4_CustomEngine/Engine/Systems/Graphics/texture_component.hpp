@@ -49,8 +49,6 @@ namespace Engine
 		//===================//
 		std::string modelRef_;
 		std::string shaderRef_;
-		
-		//int layer;
 	};
 }
 

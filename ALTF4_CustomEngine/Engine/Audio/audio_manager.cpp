@@ -27,6 +27,7 @@
 
 namespace Engine
 {
+    // This is the constructor
     AudioManager::AudioManager(int maxChannels) : system_(nullptr, FMODSystemDeleter())
     {
         FMOD::System* newSystem = nullptr;
@@ -39,10 +40,11 @@ namespace Engine
         result = newSystem->init(maxChannels, FMOD_INIT_NORMAL, nullptr);
         CheckFMODResult(result);    //check if the FMOD system was initialised successfully
 
-        //move newSystem to system
+        //transfer newSystem to system_ to manage its lifetime through the FMODSystemDeleter
         system_.reset(newSystem);
     }
 
+    // This function a sound immediately without creating an audio channel.
     void AudioManager::PlayAudioOneShot(FMOD::Sound const& sound, float volume)
     {
         char soundName[256]; // Buffer to hold the sound name
@@ -74,7 +76,7 @@ namespace Engine
         }
     }   
 
-    //this function creates and plays a new audio channel
+    // This function creates and plays a new audio channel
     FMOD::Channel* AudioManager::CreateAudioChannel(FMOD::Sound const& sound)
     {
         FMOD::Channel* channel = nullptr;
@@ -87,11 +89,13 @@ namespace Engine
         return channel;
     }
 
+    // This function updates the FMOD system
     void AudioManager::UpdateFMODSystem()
     {
         system_->update();
     }
 
+    // This function checks the result of FMOD operations
     void AudioManager::CheckFMODResult(FMOD_RESULT result)
     {
         if (result != FMOD_OK)  //FMOD_OK means no errors.      if there are errors,
@@ -102,6 +106,7 @@ namespace Engine
         }
     }
 
+    // This function sets the master volume for the audio system
     void AudioManager::SetMasterVolume(float volume)
     {
         FMOD::ChannelGroup* masterGroup;
@@ -109,6 +114,7 @@ namespace Engine
         masterGroup->setVolume(volume);
     }
 
+    // This function returns the current master volume of the audio system
     float AudioManager::GetMasterVolume() const
     {
         float volume{};
@@ -116,6 +122,12 @@ namespace Engine
         system_->getMasterChannelGroup(&masterGroup);
         masterGroup->getVolume(&volume);
         return volume;
+    }
+
+    // This function clears all the sound channels and sound mappings
+    void AudioManager::Clear()
+    {
+        soundMap_.clear();
     }
 
 } // end of namespace Engine

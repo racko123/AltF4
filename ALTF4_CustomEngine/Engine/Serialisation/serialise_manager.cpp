@@ -109,6 +109,16 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<LogicComponent>(prefab), jsonFile["LogicComponent"]);
 		}
 
+		if (jsonFile.contains("DataComponent"))
+		{
+			if (manager.IsComponentActive<DataComponent>(prefab) == false)
+			{
+				manager.AddComponent<DataComponent>(prefab);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<DataComponent>(prefab), jsonFile["DataComponent"]);
+		}
+
 		if (jsonFile.contains("CameraComponent"))
 		{
 			if (manager.IsComponentActive<CameraComponent>(prefab) == false)
@@ -162,6 +172,15 @@ namespace Engine
 				manager.AddComponent<TextComponent>(prefab);
 			}
 			ComponentSerialiser::Deserialise(manager.GetComponent<TextComponent>(prefab), jsonFile["TextComponent"]);
+		}
+
+		if (jsonFile.contains("AIComponent"))
+		{
+			if (manager.IsComponentActive<AIComponent>(prefab) == false)
+			{
+				manager.AddComponent<AIComponent>(prefab);
+			}
+			ComponentSerialiser::Deserialise(manager.GetComponent<AIComponent>(prefab), jsonFile["AIComponent"]);
 		}
 
 		if (manager.IsPrefabRegistered(prefabName) == false)
@@ -256,7 +275,9 @@ namespace Engine
 
 		if (!file.is_open())
 		{
-			THROW_ERROR("Unable to open Input File");
+			Window::Console::Log("Unable to open Input File");
+			return;
+			// THROW_ERROR("Unable to open Input File");
 		}
 
 		nlohmann::ordered_json jsonArray;
@@ -468,6 +489,17 @@ namespace Engine
 			if (isPrefab) manager.GetObjectData(gameObject).lockLogic = false;
 		}
 
+		if (jsonFile.contains("DataComponent"))
+		{
+			if (manager.IsComponentActive<DataComponent>(gameObject) == false)
+			{
+				manager.AddComponent<DataComponent>(gameObject);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<DataComponent>(gameObject), jsonFile["DataComponent"]);
+			if (isPrefab) manager.GetObjectData(gameObject).lockData = false;
+		}
+
 		if (jsonFile.contains("CameraComponent"))
 		{
 			if (manager.IsComponentActive<CameraComponent>(gameObject) == false)
@@ -535,6 +567,17 @@ namespace Engine
 			if (isPrefab) manager.GetObjectData(gameObject).lockText = false;
 		}
 
+		if (jsonFile.contains("AIComponent"))
+		{
+			if (manager.IsComponentActive<AIComponent>(gameObject) == false)
+			{
+				manager.AddComponent<AIComponent>(gameObject);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<AIComponent>(gameObject), jsonFile["AIComponent"]);
+			if (isPrefab) manager.GetObjectData(gameObject).lockAI = false;
+		}
+
 		return gameObject;
 	}
 
@@ -584,6 +627,12 @@ namespace Engine
 			ComponentSerialiser::Serialise(manager.GetComponent<LogicComponent>(obj), jsonFile["LogicComponent"]);
 		}
 
+		if (manager.IsComponentActive<DataComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockData == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<DataComponent>(obj), jsonFile["DataComponent"]);
+		}
+
 		if (manager.IsComponentActive<CameraComponent>(obj))
 		{
 			if (data.isPrefabInstance == false || data.lockCamera == false)
@@ -619,6 +668,11 @@ namespace Engine
 			if (data.isPrefabInstance == false || data.lockText == false)
 				ComponentSerialiser::Serialise(manager.GetComponent<TextComponent>(obj), jsonFile["TextComponent"]);
 		}
-	}
 
+		if (manager.IsComponentActive<AIComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockAI == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<AIComponent>(obj), jsonFile["AIComponent"]);
+		}
+	}
 }

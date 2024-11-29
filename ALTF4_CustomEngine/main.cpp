@@ -133,6 +133,23 @@ int main()
 					gameViewBuffer.GameViewBufferStart();
 				}
 #endif
+				// Check if there is game state is transitioning to a stop due to QuitApplication called in game
+				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopping)
+				{
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+
+#if _DEBUG == false
+					Window::GLFWApplication::Quit();
+					continue;
+#endif
+				}
+				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Loading)
+				{
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+					gameEngine.GetSceneManager().LoadScene();
+					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Playing);
+				}
+
 				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Ready)
 				{
 					// reset glfw time
@@ -208,12 +225,12 @@ int main()
 		gameViewBuffer.DeleteGameViewBuffer();
 #endif
 		// Terminate game engine
-		// Handled by destructor for proper cleanup after an exception
-		// gameEngine.Terminate();
+		gameEngine.Terminate();
 
 		// Clean resources
 		Window::Console::Log("Clearing resources...");
 		glfwDestroyWindow(Window::GLFWApplication::ptrWindow);
+		Window::GLFWApplication::ptrWindow = nullptr;
 		glfwTerminate();
 		Window::Console::Log("Windows application terminated");
 

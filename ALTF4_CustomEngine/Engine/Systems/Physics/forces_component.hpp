@@ -62,6 +62,9 @@ namespace Engine
 			// Note that these forces must be initialised in Start() NOT Update()
 			void SetForce(int index, bool active = true);
 
+			// function to enable and disable all forces
+			void SetAllForces(bool active = true);
+
 			//this vector stores all the forces that will be acting on one game object.
 			std::vector<Force>forcesVector;
 

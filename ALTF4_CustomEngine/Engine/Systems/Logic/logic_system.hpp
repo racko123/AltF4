@@ -27,6 +27,9 @@
 // Provides the logic component class
 #include "logic_component.hpp"
 
+// Provides the data component class
+#include "data_component.hpp"
+
 //===================//
 //  DECLARATIONS
 //===================//
