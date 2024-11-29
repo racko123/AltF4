@@ -967,3 +967,142 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: Engine::AssetManager::GetTexture
 Line: 263
 ====================================
+====================================
+Error Report: 2024-11-29 15:42:35
+
+[2024-11-29 15:36:21] Console Initialised
+[2024-11-29 15:36:21] Using window settings from Assets/config.json
+[2024-11-29 15:36:22] Loaded Lua Script: BGMScript
+[2024-11-29 15:36:22] Loaded Lua Script: BulletScript
+[2024-11-29 15:36:22] Loaded Lua Script: Button
+[2024-11-29 15:36:22] Loaded Lua Script: Cursor
+[2024-11-29 15:36:22] Loaded Lua Script: CutsceneScript
+[2024-11-29 15:36:22] Loaded Lua Script: EnemyScript
+[2024-11-29 15:36:22] Loaded Lua Script: FullscreenButton
+[2024-11-29 15:36:22] Loaded Lua Script: HUDScript
+[2024-11-29 15:36:22] Loaded Lua Script: LevelLoader
+[2024-11-29 15:36:22] Loaded Lua Script: LuaTest
+[2024-11-29 15:36:22] Loaded Lua Script: PauseScreen
+[2024-11-29 15:36:22] Loaded Lua Script: PlayerScript
+[2024-11-29 15:36:22] Loaded Lua Script: PortalScript
+[2024-11-29 15:36:22] Loaded Lua Script: RoomScript
+[2024-11-29 15:36:22] Loaded Lua Script: SliderScript
+[2024-11-29 15:36:22] Loaded Texture File: Background
+[2024-11-29 15:36:22] Loaded Texture File: Beholder
+[2024-11-29 15:36:22] Loaded Texture File: Beholder_Spritesheet
+[2024-11-29 15:36:22] Loaded Texture File: GameOver_Background
+[2024-11-29 15:36:22] Loaded Texture File: GameOver_MainMenu
+[2024-11-29 15:36:22] Loaded Texture File: GameOver_Quit
+[2024-11-29 15:36:22] Loaded Texture File: GameOver_Restart
+[2024-11-29 15:36:22] Loaded Texture File: Game_UI_Cursor
+[2024-11-29 15:36:22] Loaded Texture File: HUD_EnergyBar
+[2024-11-29 15:36:22] Loaded Texture File: HUD_Frame
+[2024-11-29 15:36:22] Loaded Texture File: HUD_HeartDamaged
+[2024-11-29 15:36:22] Loaded Texture File: HUD_HeartFull
+[2024-11-29 15:36:22] Loaded Texture File: HUD_Weapon_1
+[2024-11-29 15:36:22] Loaded Texture File: HUD_Weapon_2
+[2024-11-29 15:36:22] Loaded Texture File: IntroCutscene
+[2024-11-29 15:36:22] Loaded Texture File: menu_backdrop
+[2024-11-29 15:36:22] Loaded Texture File: Menu_UI_Cursor
+[2024-11-29 15:36:22] Loaded Texture File: Open_Door
+[2024-11-29 15:36:22] Loaded Texture File: Options_Back_Button
+[2024-11-29 15:36:22] Loaded Texture File: Options_Fullscreen_Button
+[2024-11-29 15:36:22] Loaded Texture File: Options_Fullscreen_Checkmark1
+[2024-11-29 15:36:22] Loaded Texture File: Options_Fullscreen_Checkmark2
+[2024-11-29 15:36:22] Loaded Texture File: Options_Menu_Background
+[2024-11-29 15:36:22] Loaded Texture File: Options_Menu_Slider
+[2024-11-29 15:36:22] Loaded Texture File: Options_Menu_SliderFrame
+[2024-11-29 15:36:22] Loaded Texture File: Options_Music_Button
+[2024-11-29 15:36:22] Loaded Texture File: Options_Sound_Button
+[2024-11-29 15:36:22] Loaded Texture File: Pause_Menu_Background
+[2024-11-29 15:36:22] Loaded Texture File: Pause_Menu_MainMenu_Button
+[2024-11-29 15:36:22] Loaded Texture File: Pause_Menu_Options_Button
+[2024-11-29 15:36:22] Loaded Texture File: Pause_Menu_Quit_Button
+[2024-11-29 15:36:22] Loaded Texture File: Pause_Menu_Restart_Button
+[2024-11-29 15:36:22] Loaded Texture File: Pause_Menu_Resume_Button
+[2024-11-29 15:36:22] Loaded Texture File: Player
+[2024-11-29 15:36:22] Loaded Texture File: Player_Spritesheet
+[2024-11-29 15:36:22] Loaded Texture File: Slime
+[2024-11-29 15:36:22] Loaded Texture File: Slime_Spritesheet
+[2024-11-29 15:36:22] Loaded Texture File: UI_Menu_Credits_Button
+[2024-11-29 15:36:22] Loaded Texture File: UI_Menu_Options_Button
+[2024-11-29 15:36:22] Loaded Texture File: UI_Menu_Quit_Button
+[2024-11-29 15:36:22] Loaded Texture File: UI_Menu_Start_Button
+[2024-11-29 15:36:22] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2024-11-29 15:36:22] Loaded Texture File: WinCutscene
+[2024-11-29 15:36:22] Loaded Shader File: color
+[2024-11-29 15:36:22] Loaded Shader File: text
+[2024-11-29 15:36:22] Loaded Shader File: texture
+[2024-11-29 15:36:22] Loaded Music File: BGM1_WIP
+[2024-11-29 15:36:22] Loaded Music File: MenuBGM
+[2024-11-29 15:36:22] Loaded Sound File: ChestOpen
+[2024-11-29 15:36:22] Loaded Sound File: DoorUnlock
+[2024-11-29 15:36:22] Loaded Sound File: Electricity_Spark
+[2024-11-29 15:36:22] Loaded Sound File: ExplosiveBow Shoot
+[2024-11-29 15:36:22] Loaded Sound File: ExplosiveBow Ultimate
+[2024-11-29 15:36:22] Loaded Sound File: Footstep1
+[2024-11-29 15:36:22] Loaded Sound File: Footstep2
+[2024-11-29 15:36:22] Loaded Sound File: Footstep3
+[2024-11-29 15:36:22] Loaded Sound File: Footstep4
+[2024-11-29 15:36:22] Loaded Sound File: Footsteps
+[2024-11-29 15:36:22] Loaded Sound File: LightningRod Shoot
+[2024-11-29 15:36:22] Loaded Sound File: LightningRod Ultimate
+[2024-11-29 15:36:22] Loaded Sound File: LightningRod Wall 1
+[2024-11-29 15:36:22] Loaded Sound File: LightningRod Wall 2
+[2024-11-29 15:36:22] Loaded Sound File: PickUpSound
+[2024-11-29 15:36:22] Loaded Sound File: PlayerDamaged
+[2024-11-29 15:36:22] Loaded Sound File: SlimeAttack
+[2024-11-29 15:36:22] Loaded Sound File: SlimeDamaged 2
+[2024-11-29 15:36:22] Loaded Sound File: SlimeDamaged
+[2024-11-29 15:36:22] Loaded Sound File: SlimeStep 1
+[2024-11-29 15:36:22] Loaded Sound File: SlimeStep 2
+[2024-11-29 15:36:22] Loaded Sound File: Unlock
+[2024-11-29 15:36:22] Loaded Sound File: Water_Splashes
+[2024-11-29 15:36:22] Loaded Font File: Handwriting1
+[2024-11-29 15:36:22] Loaded Font File: Handwriting2
+[2024-11-29 15:36:22] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-29 15:36:22] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-29 15:36:22] Allocated Data for CollisionComponent: 421.88 KB
+[2024-11-29 15:36:22] Allocated Data for LogicComponent: 234.38 KB
+[2024-11-29 15:36:22] Allocated Data for DataComponent: 117.19 KB
+[2024-11-29 15:36:22] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-29 15:36:22] Allocated Data for AnimationComponent: 562.50 KB
+[2024-11-29 15:36:22] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-29 15:36:22] Allocated Data for AudioComponent: 257.81 KB
+[2024-11-29 15:36:22] Allocated Data for ForcesComponent: 117.19 KB
+[2024-11-29 15:36:22] Allocated Data for AIComponent: 46.88 KB
+[2024-11-29 15:36:22] Allocated Data for TextureComponent: 210.94 KB
+[2024-11-29 15:36:22] Allocated Data for ColorComponent: 281.25 KB
+[2024-11-29 15:36:22] Allocated Data for TextComponent: 375.00 KB
+[2024-11-29 15:36:22] System: TransformSystem
+[2024-11-29 15:36:22] System: PhysicsSystem
+[2024-11-29 15:36:22] System: CollisionSystem
+[2024-11-29 15:36:22] System: LogicSystem
+[2024-11-29 15:36:22] System: TimerSystem
+[2024-11-29 15:36:22] System: AnimationSystem
+[2024-11-29 15:36:22] System: CameraSystem
+[2024-11-29 15:36:22] System: AudioSystem
+[2024-11-29 15:36:22] System: ForcesSystem
+[2024-11-29 15:36:22] System: AISystem
+[2024-11-29 15:36:22] System: GraphicsSystem
+[2024-11-29 15:36:22] Load Prefab: AudioPlayer
+[2024-11-29 15:36:22] Load Prefab: Background
+[2024-11-29 15:36:22] Load Prefab: Beholder
+[2024-11-29 15:36:22] Load Prefab: Bullet
+[2024-11-29 15:36:22] Load Prefab: Collider
+[2024-11-29 15:36:22] Load Prefab: Cursor
+[2024-11-29 15:36:22] Load Prefab: GameManager
+[2024-11-29 15:36:22] Load Prefab: LevelManager
+[2024-11-29 15:36:22] Load Prefab: Player
+[2024-11-29 15:36:22] Load Prefab: Portal
+[2024-11-29 15:36:22] Load Prefab: Slime
+[2024-11-29 15:36:22] Loaded Level: Menu
+[2024-11-29 15:36:22] Total Object Count: 9
+[2024-11-29 15:36:22] ------ Game is Initialising ------
+[2024-11-29 15:36:23] ------ Game is Playing ------
+
+Error Message: ResumeAllAudio was called unnecessarily. Nothing was paused beforehand
+Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_CustomEngine\Engine\Systems\Audio\audio_system.cpp
+Function: Engine::AudioSystem::ResumeAllAudio
+Line: 156
+====================================
