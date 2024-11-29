@@ -67,6 +67,24 @@
             "ID": 13,
             "Name": "Player_Instance",
             "Prefab": "Player",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    750.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    90.0,
+                    90.0
+                ],
+                "Tag": 0
+            },
             "ForcesComponent": null
         },
         {

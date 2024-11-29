@@ -1,0 +1,9 @@
+{
+    "AnimationName": "beholder_death",
+    "SpriteSheetFile": "Beholder_Spritesheet",
+    "Row": 4,
+    "Column": 10,
+    "Indices" : [
+        30, 31, 32, 33, 34, 35, 36, 37, 38, 39
+    ]
+}

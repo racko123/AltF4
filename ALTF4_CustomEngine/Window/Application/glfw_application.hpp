@@ -80,6 +80,9 @@ namespace Window
 		// GLFW Callback function when the window gets resized
 		static void FrameBufferSizeCallback(GLFWwindow* window, int width, int height);
 
+		// GLFW function to force the application to minimise
+		static void ForceMinimise();
+
 		// GLFW Set FPS Limit for Application
 		static void SetFpsLimit(double fpsLimit);
 

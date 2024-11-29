@@ -269,10 +269,15 @@ void Window::GLFWApplication::FrameBufferSizeCallback(GLFWwindow* window, int wi
 	glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 }
 
+void Window::GLFWApplication::ForceMinimise()
+{
+	glfwIconifyWindow(ptrWindow);
+	windowFocused = false;
+}
+
 void Window::GLFWApplication::FocusCallback(GLFWwindow* window, int focused)
 {
-	// Unreferenced Parameter
-	(void)(window);
+	UNREFERENCED_PARAMETER(window);
 
 	windowFocused = static_cast<bool>(focused);
 

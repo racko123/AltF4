@@ -27,16 +27,9 @@
         "IsStatic": true,
         "EnableReflection": false
     },
-    "ColorComponent": {
-        "ModelReference": "square",
-        "ShaderReference": "color",
-        "RGBAColor": [
-            0.0,
-            1.0,
-            0.0,
-            1.0
-        ],
-        "Layer": 0
+    "TextureComponent": {
+        "ModelReference": "Open_Door",
+        "ShaderReference": "texture"
     },
     "LogicComponent": {
         "Behaviour": "PortalScript"

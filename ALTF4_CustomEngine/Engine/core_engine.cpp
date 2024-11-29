@@ -127,6 +127,14 @@ void Engine::GameEngine::Update()
 		if (Window::GLFWApplication::isFullscreen) Window::GLFWApplication::SetWindowed();
 		else Window::GLFWApplication::SetFullscreen();
 	}
+
+	if (inputManager_.CheckKeyHeld(GLFW_KEY_LEFT_CONTROL) && 
+		inputManager_.CheckKeyTriggered(GLFW_KEY_LEFT_ALT)) //&&
+		//inputManager_.CheckKeyHeld(GLFW_KEY_DELETE))
+	{
+		Window::GLFWApplication::ForceMinimise();
+	}
+
 #endif
 
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)
