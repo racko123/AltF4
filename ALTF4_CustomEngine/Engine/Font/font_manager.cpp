@@ -37,7 +37,7 @@ namespace Engine
         glBindVertexArray(0);
     }
 
-    void FontManager::RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment)
+    void FontManager::RenderText(FontLoader* currentFont, TextComponent& textComponent, Vector2D position, float scale)
     {
         float heightMultiplier = static_cast<float>(Window::GLFWApplication::windowHeight) / Window::GLFWApplication::windowDefaultHeight;
         scale *= heightMultiplier;
@@ -49,7 +49,7 @@ namespace Engine
 		float textWidth{ 0.f };
 		float textHeight{ 0.f };
 
-		for (char c : text)
+		for (char c : textComponent.textContent)
 		{
 			Character ch = currentFont->characters.at(c);
 			textWidth += (ch.advance >> 6) * scale;
@@ -61,7 +61,7 @@ namespace Engine
 		glActiveTexture(GL_TEXTURE0);
 		glBindVertexArray(FontManager::textVAO);
 
-		for (char c : text) 
+		for (char c : textComponent.textContent)
 		{
 			Character ch = currentFont->characters.at(c);
 
@@ -70,53 +70,56 @@ namespace Engine
 				THROW_ERROR("Invalid texture ID for character: " + c);
 			}
 
-            float xpos{};
-            float ypos{};
-            switch (textAlignment)
+            // set the bearing offsets
+            float xpos{ ch.bearing.x * scale };
+            float ypos{ (ch.size.y - ch.bearing.y) * scale };
+            switch (textComponent.textAlignment)
             {
                 case TextAlignment::TopLeft:
                     // Top-left: Position text at the starting point
-                    xpos = newPosition.x;
-                    ypos = newPosition.y;
+                    xpos += newPosition.x;
+                    ypos += newPosition.y;
                     break;
 
                 case TextAlignment::TopRight:
                     // Top-right: Position text based on the width of the text
-                    xpos = newPosition.x - textWidth;
-                    ypos = newPosition.y;
+                    xpos += newPosition.x - textWidth;
+                    ypos += newPosition.y;
                     break;
 
                 default:
                 case TextAlignment::Center:
                     // Center: Position text so it's centered at newPosition
-                    xpos = newPosition.x - textWidth / 2.0f;
-                    ypos = newPosition.y + textHeight / 2.0f;
+                    xpos += newPosition.x - textWidth / 2.0f;
+                    ypos += newPosition.y + textHeight / 2.0f;
                     break;
 
                 case TextAlignment::BottomLeft:
                     // Bottom-left: Position text at the bottom-left corner
-                    xpos = newPosition.x;
-                    ypos = newPosition.y + textHeight;
+                    xpos += newPosition.x;
+                    ypos += newPosition.y + textHeight;
                     break;
 
                 case TextAlignment::BottomRight:
                     // Bottom-right: Position text based on both the width and height
-                    xpos = newPosition.x - textWidth;
-                    ypos = newPosition.y + textHeight;
+                    xpos += newPosition.x - textWidth;
+                    ypos += newPosition.y + textHeight;
                     break;
 
                 case TextAlignment::MiddleLeft:
                     // Middle-left: Position text so it’s vertically centered but aligned to the left
-                    xpos = newPosition.x;
-                    ypos = newPosition.y + textHeight / 2.0f;
+                    xpos += newPosition.x;
+                    ypos += newPosition.y + textHeight / 2.0f;
                     break;
 
                 case TextAlignment::MiddleRight:
                     // Middle-right: Position text so it’s vertically centered but aligned to the right
-                    xpos = newPosition.x - textWidth;
-                    ypos = newPosition.y + textHeight / 2.0f;
+                    xpos += newPosition.x - textWidth;
+                    ypos += newPosition.y + textHeight / 2.0f;
                     break;
             }
+
+
 
             // Apply scale to the character's width and height
             float w = ch.size.x * scale;

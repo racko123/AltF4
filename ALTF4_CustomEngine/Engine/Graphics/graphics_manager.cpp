@@ -582,8 +582,7 @@ namespace Engine
 		++drawCallCount;
 	}
 
-	void Engine::GraphicsManager::DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, float fontSize, 
-		Color4D const& color, TextAlignment textAlignment, Shader& componentShader)
+	void Engine::GraphicsManager::DrawText(FontLoader* currentFont, Vector2D position, TextComponent& textComponent, Shader& componentShader)
 	{
 		if (currentShader != componentShader.GetProgramHandle())
 		{
@@ -599,7 +598,7 @@ namespace Engine
 			(
 				textColorLocation,
 				1,
-				glm::value_ptr((glm::vec4)color)
+				glm::value_ptr((glm::vec4)textComponent.textColor)
 			);
 		}
 		else
@@ -620,8 +619,8 @@ namespace Engine
 		}
 
 		// needs to change
-		float newScale = fontSize / static_cast<float>(currentFont->GetDefaultFontSize());
-		FontManager::RenderText(currentFont, text, position, newScale, textAlignment);
+		float newScale = textComponent.fontSize / static_cast<float>(currentFont->GetDefaultFontSize());
+		FontManager::RenderText(currentFont, textComponent, position, newScale);
 
 		++drawCallTextCount;
 		++drawCallCount;
@@ -733,7 +732,7 @@ namespace Engine
 
 	void GraphicsManager::ResetDrawCallCount()
 	{
-		drawCallCount = drawCallColorCount = drawCallTextureCount = 0;
+		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
 	}
 
 

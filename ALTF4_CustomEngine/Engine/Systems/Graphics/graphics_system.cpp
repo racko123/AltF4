@@ -254,11 +254,8 @@ namespace Engine
 
 					GRAPHICS_MANAGER.DrawText(
 						ASSET_MANAGER.GetFont(textComponent.fontName),
-						textComponent.textContent,
 						transform.position,
-						textComponent.fontSize,
-						textComponent.textColor,
-						textComponent.textAlignment,
+						textComponent,
 						ASSET_MANAGER.GetShader("text"));
 				}
 			}
