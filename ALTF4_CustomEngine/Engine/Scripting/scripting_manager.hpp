@@ -1,5 +1,5 @@
 /*========================================================================================//
-|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+|  All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
 \file		scripting_manager.hpp
@@ -7,6 +7,7 @@
 \brief		This file contains the declarations for the ScriptManager class, which is
 			responsible for managing c++ and lua scripts within the engine.
 \log		11/09/24 - Created file
+            24/11/24 - Added extern calls
 */
 //========================================================================================//
 

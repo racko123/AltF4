@@ -7,6 +7,7 @@
 \brief		This file contains the defintions for the ScriptManager class, which is
 			responsible for managing c++ and lua scripts within the engine.
 \log		11/09/24 - Created file
+			24/11/24 - Added extern calls
 */
 //========================================================================================//
 
