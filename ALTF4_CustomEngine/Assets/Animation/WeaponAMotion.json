@@ -1,0 +1,9 @@
+{
+    "AnimationName": "weaponA_projectile_motion",
+    "SpriteSheetFile": "WeaponA_Projectile_Spritesheet",
+    "Row": 2,
+    "Column": 7,
+    "Indices" : [
+        0, 1, 2, 3, 4, 5, 6
+    ]
+}
