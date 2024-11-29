@@ -6,14 +6,14 @@
                 13
             ]
         },
-        "DefaultLayer": {
-            "ID": [
-                14
-            ]
-        },
         "Overlay": {
             "ID": [
                 12
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                14
             ]
         }
     },
@@ -21,10 +21,7 @@
         {
             "ID": 11,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "DataComponent": {
-                "Data": "bgm = BGM1_WIP"
-            }
+            "Prefab": "AudioPlayer"
         },
         {
             "ID": 12,

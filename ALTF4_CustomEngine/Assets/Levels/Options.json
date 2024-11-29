@@ -3,59 +3,56 @@
     "Layers": {
         "Background": {
             "ID": [
-                13
-            ]
-        },
-        "UserInterface": {
-            "ID": [
-                21,
-                22,
-                24,
-                23
+                14
             ]
         },
         "BackInterface": {
             "ID": [
+                21,
                 20,
                 19,
                 18,
-                17,
-                15,
-                16
+                16,
+                17
+            ]
+        },
+        "UserInterface": {
+            "ID": [
+                22,
+                23,
+                25,
+                24
             ]
         },
         "Cursor": {
+            "ID": [
+                13
+            ]
+        },
+        "Overlay": {
             "ID": [
                 12
             ]
         },
         "Middleground": {
             "ID": [
-                14
-            ]
-        },
-        "Overlay": {
-            "ID": [
-                11
+                15
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 10,
+            "ID": 11,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "DataComponent": {
-                "Data": "bgm = BGM1_WIP\nhasSlider = 1"
-            }
+            "Prefab": "AudioPlayer"
         },
         {
-            "ID": 11,
+            "ID": 12,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -64,7 +61,7 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -73,7 +70,7 @@
             }
         },
         {
-            "ID": 14,
+            "ID": 15,
             "Name": "Options_Screen",
             "Prefab": "Background",
             "TextureComponent": {
@@ -82,7 +79,7 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 16,
             "Name": "FullScreen_Text",
             "TransformComponent": {
                 "FollowParent": false,
@@ -108,7 +105,7 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 17,
             "Name": "FullScreen_CheckBox",
             "TransformComponent": {
                 "FollowParent": false,
@@ -137,7 +134,7 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 18,
             "Name": "MusicText",
             "TransformComponent": {
                 "FollowParent": false,
@@ -163,7 +160,7 @@
             }
         },
         {
-            "ID": 18,
+            "ID": 19,
             "Name": "MusicSliderBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -189,7 +186,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 20,
             "Name": "SFXText",
             "TransformComponent": {
                 "FollowParent": false,
@@ -215,7 +212,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 21,
             "Name": "SFXSliderBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -241,7 +238,7 @@
             }
         },
         {
-            "ID": 21,
+            "ID": 22,
             "Name": "MusicSlider",
             "TransformComponent": {
                 "FollowParent": false,
@@ -273,7 +270,7 @@
             }
         },
         {
-            "ID": 22,
+            "ID": 23,
             "Name": "SFXSlider",
             "TransformComponent": {
                 "FollowParent": false,
@@ -305,7 +302,7 @@
             }
         },
         {
-            "ID": 23,
+            "ID": 24,
             "Name": "Button_Back",
             "TransformComponent": {
                 "FollowParent": false,
@@ -337,7 +334,7 @@
             }
         },
         {
-            "ID": 24,
+            "ID": 25,
             "Name": "FullscreenTick",
             "TransformComponent": {
                 "FollowParent": false,

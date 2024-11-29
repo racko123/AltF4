@@ -99,6 +99,7 @@ function RoomScript:CreatePortal()
         layer = "Background"
     }
     CallExternWithParams("PortalScript", "Initialise", portalInstance, params)
+    PlayAudioOneShot("DoorUnlock", _G.sfxVolume)
 end
 
 function RoomScript:Update(identifier)

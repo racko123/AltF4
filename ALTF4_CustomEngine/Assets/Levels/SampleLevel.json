@@ -58,10 +58,7 @@
         {
             "ID": 12,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "DataComponent": {
-                "Data": "bgm = BGM1_WIP"
-            }
+            "Prefab": "AudioPlayer"
         },
         {
             "ID": 13,

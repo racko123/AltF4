@@ -3,30 +3,30 @@
     "Layers": {
         "Background": {
             "ID": [
-                18
+                17
             ]
         },
         "UserInterface": {
             "ID": [
-                12,
-                14,
-                11
+                11,
+                13,
+                12
             ]
         },
         "Overlay": {
             "ID": [
-                16
+                15
             ]
         },
         "Cursor": {
             "ID": [
-                17
+                16
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 12,
+            "ID": 11,
             "Name": "ButtonRestart",
             "TransformComponent": {
                 "FollowParent": false,
@@ -58,7 +58,7 @@
             }
         },
         {
-            "ID": 11,
+            "ID": 12,
             "Name": "ButtonMenu",
             "TransformComponent": {
                 "FollowParent": false,
@@ -90,7 +90,7 @@
             }
         },
         {
-            "ID": 14,
+            "ID": 13,
             "Name": "ButtonQuit",
             "TransformComponent": {
                 "FollowParent": false,
@@ -122,20 +122,17 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 14,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "DataComponent": {
-                "Data": "bgm = BGM1_WIP"
-            }
+            "Prefab": "AudioPlayer"
         },
         {
-            "ID": 16,
+            "ID": 15,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 17,
+            "ID": 16,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -144,7 +141,7 @@
             }
         },
         {
-            "ID": 18,
+            "ID": 17,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {

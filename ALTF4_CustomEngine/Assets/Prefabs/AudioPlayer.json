@@ -4,11 +4,11 @@
         "Behaviour": "BGMScript"
     },
     "DataComponent": {
-        "Data": "bgm = BGM1_WIP"
+        "Data": "bgm = MenuBGM"
     },
     "AudioComponent": {
         "AudioFile": "",
-        "Volume": 0.0,
+        "Volume": 0.5,
         "IsLooping": false,
         "IsPlaying": false
     }

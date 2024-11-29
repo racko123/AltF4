@@ -157,16 +157,7 @@
         {
             "ID": 15,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "DataComponent": {
-                "Data": "bgm = MenuBGM"
-            },
-            "AudioComponent": {
-                "AudioFile": "MenuBGM",
-                "Volume": 0.5,
-                "IsLooping": false,
-                "IsPlaying": false
-            }
+            "Prefab": "AudioPlayer"
         },
         {
             "ID": 16,

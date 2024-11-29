@@ -9,7 +9,7 @@ function Button:Update(identifier)
 
 	if IsPointInBox(mousePos, transform.position, transform.scale) then
 		if Input:CheckMouseButtonTriggered(0) then
-			PlayAudioOneShot("Unlock", _G.sfxVolume)
+			PlayAudioOneShot("PickUpSound", _G.sfxVolume)
 			-- Get Data from DataComponent
 			local paramTable = GetObjectData(identifier)
             
