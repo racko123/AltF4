@@ -1,35 +1,80 @@
 local RoomScript = {}
 
+local RoomData = {}
+local data = {}
 
-local playerIdentifier = 0
-local enemyCount = 0
-local enemySpawn = false
-local maxEnemyCount = 3
-local reset = true
-local clear = false
-local minRoomSize = {x = 0, y = 0}
-local maxRoomSize = {x = 0, y = 0}
 local enemies = {"Slime"}
-local roomOffset = {x = 50, y = 50}
 
 function RoomScript:Start(identifier)
-    playerIdentifier = FindObject("Player_Instance");
+    -- Reset Data
+    RoomData = {}
+    data = {}
+    
+    -- Get data from data component
+    data = GetObjectData(identifier)
+
+    -- set data
+    if data.playerID ~= nil and data.roomID ~= nil then
+    RoomData.playerIdentifier = math.floor(tonumber(data.playerID))
+    RoomData.roomIdentifier = math.floor(tonumber(data.roomID))
+    end
+    RoomData.portalPrefab = data.portalPrefab
+    RoomData.portalPos = {x = data.portalPosX, y = data.portalPosY}
+
+    --RoomData.enemy = data.enemy to set enemy on the data
+    RoomData.enemyCount = 0
+    RoomData.enemySpawn = false
+    RoomData.maxEnemyCount = math.floor(tonumber(data.maxEnemy))
+    
+    RoomData.reset = true
+    RoomData.clear = false
 
     -- Get room's position and room size
-    local transform = GetTransform(identifier)
+    local transform = GetTransform(RoomData.roomIdentifier)
     local position = transform.position
     local roomSize = transform.scale
 
     -- Initialize room boundaries
-    minRoomSize = {x = position.x - roomSize.x / 2, y = position.y - roomSize.y / 2}
-    maxRoomSize = {x = position.x + roomSize.x / 2, y = position.y + roomSize.y / 2}
+    RoomData.minRoomSize = {
+        x = position.x - roomSize.x / 2, 
+        y = position.y - roomSize.y / 2}
+    RoomData.maxRoomSize = {
+        x = position.x + roomSize.x / 2,
+         y = position.y + roomSize.y / 2}
+    RoomData.roomOffset = {x = 50, y = 50}
 
+end
+function LogRoomData()
+    for key, value in pairs(RoomData) do
+        if type(value) == "table" then
+            -- If the value is a table, print its contents recursively
+            Log(key .. ": " .. tostring(value))
+            for subkey, subvalue in pairs(value) do
+                Log("  " .. subkey .. ": " .. tostring(subvalue))
+            end
+        else
+            -- Log simple fields
+            Log(key .. ": " .. tostring(value))
+        end
+    end
+end
+function LogRoomDataFields()
+    Log("playerIdentifier: " .. tostring(RoomData.playerIdentifier))
+    Log("roomIdentifier: " .. tostring(RoomData.roomIdentifier))
+    Log("portalPrefab: " .. tostring(RoomData.portalPrefab))
+    Log("portalPosX: " .. tostring(RoomData.portalPos.x))
+    Log("portalPosY: " .. tostring(RoomData.portalPos.y))
+    Log("maxEnemyCount: " .. tostring(RoomData.maxEnemyCount))
+    Log("enemyCount: " .. tostring(RoomData.enemyCount))
+    Log("reset: " .. tostring(RoomData.reset))
+    Log("clear: " .. tostring(RoomData.clear))
 end
 
 function RoomScript:Update(identifier)
     
-    local playerTransform = GetTransform(playerIdentifier)
-    local playerPos = {x = playerTransform.position.x , y = playerTransform.position.y}
+    if RoomData.playerIdentifier ~= nil then
+        local playerTransform = GetTransform(RoomData.playerIdentifier)
+        local playerPos = {x = playerTransform.position.x , y = playerTransform.position.y}
 
     -- Check if reset is true and if player is inside the room
     if reset 
@@ -47,17 +92,9 @@ function RoomScript:Update(identifier)
             CreateInstanceWithParams(enemy, randPos, "Middleground")
         end
     end
-    
-    -- Check if player is outside room bounds and set reset to true
-    if playerPos.x < minRoomSize.x or playerPos.y < minRoomSize.y or
-       playerPos.x > maxRoomSize.x or playerPos.y > maxRoomSize.y then
-        reset = true
-    end
 
-    -- Check if all enemies are cleared
-    if enemyCount <= 0 then
-        clear = true
-    end
+
+
 
 end
 

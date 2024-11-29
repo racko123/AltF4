@@ -269,6 +269,7 @@ namespace Engine
                 colliderA.size = transformA.scale;
 
                 colliderA.UpdateAABB();
+        
 
                 for (size_t j = i + 1; j < collisionPool.GetAllActiveObjectIndexes().size(); ++j)
                 {

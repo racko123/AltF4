@@ -20,5 +20,8 @@
     },
     "LogicComponent": {
         "Behaviour": "RoomScript"
+    },
+    "DataComponent": {
+        "Data": ""
     }
 }
