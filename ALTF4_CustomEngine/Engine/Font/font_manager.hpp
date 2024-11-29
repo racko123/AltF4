@@ -5,7 +5,6 @@
 \file       font_manager.hpp
 \author     Ang Jing Ting (a.jingting@digipen.edu)
 \brief      This file includes function declarations for the font manager.
-			
 \log        31/10/2024 - Created file
 */
 //========================================================================================//
@@ -43,7 +42,7 @@ namespace Engine
 		FontManager();
 
 		// Function to render text strings
-		static void RenderText(FontLoader* currentFont, const std::string& text, Vector2D position, float scale, TextAlignment textAlignment);
+		static void RenderText(FontLoader* currentFont, TextComponent& textComponent, Vector2D position, float scale);
 
 		// static variables for VAO and VBO specifically for text rendering
 		static inline GLuint textVAO, textVBO;

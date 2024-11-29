@@ -2,12 +2,13 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		animation_manager.cpp
-@author  	
+\file       animation_manager.cpp
+\author		Lim Jun Kiat (junkiat.lim@digipen.edu)
+\brief      This file includes function definitions for animation to manage all processing of
+			animations within the game.
+\log        15/10/24 - Created file
 */
 //========================================================================================//
-
-
 //===================//
 //  HEADERS
 //===================//

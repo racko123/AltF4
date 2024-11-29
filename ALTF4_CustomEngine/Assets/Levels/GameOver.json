@@ -1,0 +1,153 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "Background": {
+            "ID": [
+                17
+            ]
+        },
+        "UserInterface": {
+            "ID": [
+                11,
+                13,
+                12
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                15
+            ]
+        },
+        "Cursor": {
+            "ID": [
+                16
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 11,
+            "Name": "ButtonRestart",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    500.0,
+                    750.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    360.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "GameOver_Restart",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel"
+            }
+        },
+        {
+            "ID": 12,
+            "Name": "ButtonMenu",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    825.0,
+                    750.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    360.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "GameOver_MainMenu",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu"
+            }
+        },
+        {
+            "ID": 13,
+            "Name": "ButtonQuit",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1200.0,
+                    750.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    240.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "GameOver_Quit",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Quit"
+            }
+        },
+        {
+            "ID": 14,
+            "Name": "AudioPlayer_Instance",
+            "Prefab": "AudioPlayer"
+        },
+        {
+            "ID": 15,
+            "Name": "LevelManager_Instance",
+            "Prefab": "LevelManager"
+        },
+        {
+            "ID": 16,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor",
+            "TextureComponent": {
+                "ModelReference": "Menu_UI_Cursor",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 17,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "GameOver_Background",
+                "ShaderReference": "texture"
+            }
+        }
+    ]
+}

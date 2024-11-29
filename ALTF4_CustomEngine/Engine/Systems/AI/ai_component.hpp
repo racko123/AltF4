@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       ai_component.hpp
-@author  	briantyuancheng.toh@digipen.edu
+@author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 @brief    	This file contains the definition for the ai component. It will contain
 			the various information for the ai component to use.
 @log		18/11/24 - Created file
@@ -27,19 +27,25 @@
 
 namespace Engine
 {
+	// current status for the ai state machine
 	enum class AIState : char
 	{
 		Roam,
 		Attack
 	};
-	class AIComponent : public Engine::Component
-	{
-	public:
-		AIComponent() : currentState(AIState::Roam) {}
 
-		//std::vector<Vector2D> waypoints;
-		//Vector2D destination;
-		AIState currentState;
+	// component that holds the current status of the ai state machine
+	class AIComponent : public Component
+	{
+		public:
+			// default constructor
+			AIComponent() : currentState(AIState::Roam) {}
+
+			//std::vector<Vector2D> waypoints;
+			//Vector2D destination;
+
+			// current state
+			AIState currentState;
 	};
 }
 

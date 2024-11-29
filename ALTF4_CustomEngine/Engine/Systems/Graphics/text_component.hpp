@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       color_component.hpp
-@author  	a.jingting@digipen.edu
+@author  	Ang Jing Ting (a.jingting@digipen.edu)
 @brief    	This file contains the definition for the text component.
 @log		31/10/24 - Created file
 */
@@ -45,7 +45,7 @@ namespace Engine
 		//===================//
 		// Default constructor thaat initialize the model and shader ref to color
 		TextComponent() : shaderRef_("text"), fontName(), textContent("Sample Text"), fontSize(48.0f), 
-			textAlignment(TextAlignment::Center),textColor(PresetColor::COLOR_BLACK) {}
+			textAlignment(TextAlignment::Center),textColor(PresetColor::COLOR_BLACK){}
 
 		// Get the reference to the shader program
 		const std::string& GetShaderRef() const { return shaderRef_; };

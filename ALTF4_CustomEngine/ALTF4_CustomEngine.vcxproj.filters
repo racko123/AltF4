@@ -308,12 +308,6 @@
     <ClInclude Include="Engine\Scripting\Cpp\cpp_behaviour.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Engine\Scripting\Cpp\enemy_behaviour.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Engine\Scripting\Cpp\player_behaviour.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Engine\Scripting\Lua\lua_helper.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>

@@ -27,12 +27,14 @@
 
 namespace Window
 {
+	// represents the mode to launch the application in
 	enum class LaunchMode : char
 	{
 		Editor,
 		Standalone
 	};
 
+	// configuration wrapper for initialisation
 	struct Config
 	{
 		// success check

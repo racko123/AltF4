@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file       texture_component.hpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the declaration for the texture component
 @log		18/09/24 - Created file
 */

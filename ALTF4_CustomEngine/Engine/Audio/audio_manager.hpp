@@ -43,16 +43,9 @@ namespace Engine
 
 	// Type alias for std::unique_ptr<FMOD::System, FMODSystemDeleter>
 	using FMODSystemPtr = std::unique_ptr<FMOD::System, FMODSystemDeleter>;
+
 	// Type alias for FMOD::Channel*
 	using FMODChannelPtr = FMOD::Channel*;
-
-	// This is a struct to place sound in 3D space
-	struct Vector3D
-	{
-		float x;
-		float y;
-		float z;
-	};
 
 	// This class is responsible for managing audio playback within the game,
 	// utilizing the FMOD sound system.

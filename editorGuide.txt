@@ -1,5 +1,9 @@
 Game Editor Windows
 
+[Undo / Redo]
+Changes made can be undo using CTRL-Z and redo using CTRL-Y
+Note: Redo works for simple data changes and may have unexpected results if game objects are created and destroyed
+
 [Menu Bar]
 Controls
 - Play / Pause / Stop
@@ -8,6 +12,16 @@ Debug
 - Draw Collision / Draw Physics / Enable All / Disable
 	: Debug draw the collision shapes, or velocity lines, 
 	  or debug draw both, or disable debug draw
+
+Gizmo
+- Translate / Rotate / Scale
+	: Set the mode of transformation for moving objects in the scene view
+	  You can use the hotkeys 1, 2 or 3 respectively to set the modes
+
+Snapping
+- Freeform / Pixel Size
+	: Set the snapping mode for moving objects in the scene view
+	  Setting the pixel size ensures object with in those intervals
 
 [Scene View / Game View] under [Controls]
 - "Scene View" when game state is stopped. Uses the editor camera
@@ -86,6 +100,8 @@ User can preview each asset by clicking on the name of the asset.
 User can play and listen to the various sound files in music and sound.
 For text-editable assets, a textbox will be shown and can be edited and saved. 
 The user should always reload lua scripts via options if there are any changes to the text file.
+
+For each asset, there are additional options such as opening the file destination
 
 [Console]
 The console displays all logs and the time stamp. This includes any compile or logic errors from Lua scripts.

@@ -508,3 +508,32 @@ bool Engine::Layer::HasGameObject(GameObject obj) const
 	auto it = std::find(gameObjects_.begin(), gameObjects_.end(), obj);
 	return (it != gameObjects_.end());
 }
+
+
+// set all the lock flags to true
+void Engine::GameObjectData::LockAll()
+{
+	lockPhysics = lockTransform = lockTexture =
+		lockColor = lockCollision = lockLogic =
+		lockCamera = lockAnimation = lockAudio =
+		lockText = lockData = lockAI = true;
+}
+
+// resets the game object data
+void Engine::GameObjectData::Reset()
+{
+	active = false;
+	name = "";
+	layers.clear();
+
+	isAPrefab = false;
+	isPrefabRenamed = false;
+	oldName = "";
+
+	isPrefabInstance = false;
+	prefabName = "";
+	lockPhysics = lockTransform = lockTexture =
+		lockColor = lockCollision = lockLogic =
+		lockCamera = lockAnimation = lockAudio =
+		lockText = lockData = lockAI = false;
+}

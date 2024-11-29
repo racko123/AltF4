@@ -3,31 +3,32 @@
     "Layers": {
         "Background": {
             "ID": [
-                17
+                18
             ]
         },
         "UserInterface": {
             "ID": [
-                10,
                 11,
                 12,
-                13
+                13,
+                14
             ]
         },
         "Overlay": {
             "ID": [
-                15
+                16,
+                19
             ]
         },
         "Cursor": {
             "ID": [
-                16
+                17
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 10,
+            "ID": 11,
             "Name": "ButtonStart",
             "TransformComponent": {
                 "FollowParent": false,
@@ -55,11 +56,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = IntroCutscene"
             }
         },
         {
-            "ID": 11,
+            "ID": 12,
             "Name": "ButtonOptions",
             "TransformComponent": {
                 "FollowParent": false,
@@ -91,7 +92,7 @@
             }
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "ButtonCredits",
             "TransformComponent": {
                 "FollowParent": false,
@@ -123,7 +124,7 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "ButtonQuit",
             "TransformComponent": {
                 "FollowParent": false,
@@ -155,20 +156,17 @@
             }
         },
         {
-            "ID": 14,
+            "ID": 15,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "DataComponent": {
-                "Data": "bgm = BGM1_WIP"
-            }
+            "Prefab": "AudioPlayer"
         },
         {
-            "ID": 15,
+            "ID": 16,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 16,
+            "ID": 17,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -177,12 +175,46 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 18,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
                 "ModelReference": "menu_backdrop",
                 "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 19,
+            "Name": "BuildNumberText",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1580.0,
+                    870.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            },
+            "TextComponent": {
+                "FontName": "Handwriting1",
+                "FontSize": 32.0,
+                "TextContent": "ALTF4 M3 Build",
+                "TextAlignment": 6,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
             }
         }
     ]

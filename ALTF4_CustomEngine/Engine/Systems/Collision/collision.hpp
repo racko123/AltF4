@@ -3,8 +3,8 @@
 //========================================================================================*/
 /*!
 \file       collision.hpp
-\author     Hermione See (h.see@digipen.edu)
-\co-author	Ang Zi Hui (a.zihui@digipen.edu)
+\author     Hermione See (h.see@digipen.edu)	| 50%
+\co-author	Ang Zi Hui (a.zihui@digipen.edu)	| 50%
 \brief      This file contains function declarations for collision detection between 2D
 			objects such as Axis-Aligned Bounding Boxes (AABBs), line segments, and circles.
 \log        13/09/24 - Created file

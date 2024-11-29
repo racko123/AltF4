@@ -6,48 +6,42 @@
                 11
             ]
         },
-        "Foreground": {
-            "ID": [
-                13
-            ]
-        },
         "MainCollision": {
             "ID": [
                 13
             ]
         },
-        "UserInterface": {
+        "Foreground": {
             "ID": [
-                19,
-                20,
-                21,
-                22,
-                23
+                13
             ]
         },
         "BackInterface": {
             "ID": [
-                18
+                20
+            ]
+        },
+        "UserInterface": {
+            "ID": [
+                21,
+                22,
+                23,
+                24,
+                25
             ]
         },
         "Cursor": {
             "ID": [
-                24
-            ]
-        },
-        "DefaultLayer": {
-            "ID": [
-                25,
-                26,
-                27,
-                28
+                26
             ]
         },
         "Overlay": {
             "ID": [
+                19,
+                15,
                 16,
                 17,
-                15
+                18
             ]
         }
     },
@@ -64,10 +58,7 @@
         {
             "ID": 12,
             "Name": "AudioPlayer_Instance",
-            "Prefab": "AudioPlayer",
-            "DataComponent": {
-                "Data": "bgm = BGM1_WIP"
-            }
+            "Prefab": "AudioPlayer"
         },
         {
             "ID": 13,
@@ -80,7 +71,7 @@
             "Name": "GameManager_Instance",
             "Prefab": "GameManager",
             "DataComponent": {
-                "Data": "playerID = 13\nroomID = 11\nportalPosX = 800\nportalPosY = 80\nmaxEnemy = 3\nportalPrefab = Portal"
+                "Data": "portalPosX = 800\nportalPosY = 80\nmaxEnemy = 3\nportalPrefab = Portal"
             }
         },
         {
@@ -117,11 +108,75 @@
                 "Behaviour": "PauseScreen"
             },
             "DataComponent": {
-                "Data": "backgroundPosX = 0\nbackgroundPosY = 0\n\nquitButtonPosX = -115\nquitButtonPosY = -200"
+                "Data": "backgroundPosX = 0\nbackgroundPosY = 0\n\nresumeButtonPosX = -75\nresumeButtonPosY = 100\n\nrestartButtonPosX = -75\nrestartButtonPosY = -50\n\nquitButtonPosX = -75\nquitButtonPosY = -200"
             }
         },
         {
             "ID": 17,
+            "Name": "PauseScreen_ResumeButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -1000.0,
+                    -1000.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    480.0,
+                    80.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Pause_Menu_Resume_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "setGameState = 1"
+            }
+        },
+        {
+            "ID": 18,
+            "Name": "PauseScreen_RestartButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -1000.0,
+                    -1000.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    480.0,
+                    80.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Pause_Menu_Restart_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel\n\nsetGameState = 3"
+            }
+        },
+        {
+            "ID": 19,
             "Name": "PauseScreen_QuitButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -136,8 +191,8 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    488.0,
-                    81.33333587646484
+                    480.0,
+                    80.0
                 ],
                 "Tag": 0
             },
@@ -149,11 +204,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu\n\nsetGameState = 3"
             }
         },
         {
-            "ID": 18,
+            "ID": 20,
             "Name": "HUD_MainFrame",
             "TransformComponent": {
                 "FollowParent": false,
@@ -182,7 +237,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 21,
             "Name": "HUD_Heart_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -211,7 +266,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 22,
             "Name": "HUD_Heart_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -240,7 +295,7 @@
             }
         },
         {
-            "ID": 21,
+            "ID": 23,
             "Name": "HUD_Heart_3",
             "TransformComponent": {
                 "FollowParent": false,
@@ -269,7 +324,7 @@
             }
         },
         {
-            "ID": 22,
+            "ID": 24,
             "Name": "HUD_Weapon",
             "TransformComponent": {
                 "FollowParent": false,
@@ -298,7 +353,7 @@
             }
         },
         {
-            "ID": 23,
+            "ID": 25,
             "Name": "HUD_Energy",
             "TransformComponent": {
                 "FollowParent": false,
@@ -327,7 +382,7 @@
             }
         },
         {
-            "ID": 24,
+            "ID": 26,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -336,7 +391,7 @@
             }
         },
         {
-            "ID": 25,
+            "ID": 27,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -355,12 +410,12 @@
                     1600.0,
                     1600.0
                 ],
-                "Tag": 0
+                "Tag": 3
             }
         },
         {
-            "ID": 26,
-            "Name": "Collider_Instance_Clone",
+            "ID": 28,
+            "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
                 "FollowParent": false,
@@ -378,12 +433,12 @@
                     1600.0,
                     1600.0
                 ],
-                "Tag": 0
+                "Tag": 3
             }
         },
         {
-            "ID": 27,
-            "Name": "Collider_Instance_Clone",
+            "ID": 29,
+            "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
                 "FollowParent": false,
@@ -401,12 +456,12 @@
                     1600.0,
                     1600.0
                 ],
-                "Tag": 0
+                "Tag": 3
             }
         },
         {
-            "ID": 28,
-            "Name": "Collider_Instance_Clone",
+            "ID": 30,
+            "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
                 "FollowParent": false,
@@ -424,7 +479,7 @@
                     1600.0,
                     1600.0
                 ],
-                "Tag": 0
+                "Tag": 3
             }
         }
     ]

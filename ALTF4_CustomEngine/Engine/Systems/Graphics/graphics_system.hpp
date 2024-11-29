@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		graphics_system.hpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the declaration for the Graphics System. This system will 
 			handle the rendering of texture.
 @log		18/09/2024 - Created file

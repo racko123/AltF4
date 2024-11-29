@@ -79,18 +79,25 @@ namespace Engine
 			//this function checks whether a specific sound file exists in the assetmanager's collection of sounds
 			bool HasSound(std::string const& fileName) const;
 
+			// function to get all music or a specific music file
 			std::unordered_map<std::string, FMODSoundPtr> const& GetAllMusic() const;
 			FMOD::Sound const& GetMusic(std::string const& fileName) const;
 
 			//this function checks whether a specific music file exists in the assetmanager's collection of music
 			bool HasMusic(std::string const& fileName) const;
 
+			// function get all shader or a specific shader file
 			std::unordered_map<std::string, Shader>& GetAllShaders();
 			Shader& GetShader(std::string const& fileName);
+
+			// check if shader file exist
 			bool HasShader(std::string const& fileName) const;
 
+			// function to get all fonts or a specific font file
 			std::unordered_map<std::string, std::unique_ptr<FontLoader>>& GetAllFonts();
 			FontLoader* GetFont(std::string const& fileName);
+
+			// check if font file exist
 			bool HasFont(std::string const& fileName) const;
 
 			// Getter for sound file directory
@@ -139,9 +146,6 @@ namespace Engine
 			//std::unordered_map<std::string, Animation> animations_;
 			std::unordered_map<std::string, std::unique_ptr<FontLoader>> fonts_;
 	};
-
 }
-
-
 
 #endif// __ASSET_MANAGER__  

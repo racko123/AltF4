@@ -130,4 +130,8 @@ namespace Engine
         line_ = CreateLine(position);
     }
 
+    std::vector<size_t> const& CollisionComponent::GetTargets() const
+    {
+        return collisionTargets;
+    }
 }

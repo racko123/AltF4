@@ -38,6 +38,7 @@
 
 namespace Editor
 {
+	// represents the type of gizmo for the editor
 	enum class GizmoType
 	{
 		Translation,

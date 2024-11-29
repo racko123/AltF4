@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		graphics_manager.hpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the declaration for the Graphics Manager. This system will
 			handle the rendering of texture.
 @log		18/10/2024 - Created file
@@ -94,8 +94,7 @@ namespace Engine
 
 		// Render with Text
 		//DrawText(text, vec(postion), scale, rotation, color, shader)
-		void DrawText(FontLoader* currentFont, const std::string& text, Vector2D position, float fontSize, 
-			Color4D const& color, TextAlignment textAlignment, Shader& componentShader);
+		void DrawText(FontLoader* currentFont, Vector2D position, TextComponent& textComponent, Shader& componentShader);
 
 		// Draw a line with the specified start and end positions, color, and line width
 		void DebugDrawLine

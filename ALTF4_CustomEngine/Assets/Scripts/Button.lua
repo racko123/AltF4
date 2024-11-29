@@ -9,9 +9,14 @@ function Button:Update(identifier)
 
 	if IsPointInBox(mousePos, transform.position, transform.scale) then
 		if Input:CheckMouseButtonTriggered(0) then
-			PlayAudioOneShot("Unlock", _G.sfxVolume)
+			PlayAudioOneShot("PickUpSound", _G.sfxVolume)
 			-- Get Data from DataComponent
 			local paramTable = GetObjectData(identifier)
+            
+            if paramTable["setGameState"] then
+                currentGameState = paramTable["setGameState"]
+            end
+
 			if paramTable["scriptName"] and paramTable["functionName"] then
 				CallExternWithParams(paramTable["scriptName"], paramTable["functionName"], identifier, paramTable)
 			end

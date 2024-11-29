@@ -2,15 +2,17 @@
 |  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
 //========================================================================================*/
 /*!
-\file		animation_manager.hpp
-@author  	
+\file       animation_manager.hpp
+\author     Lim Jun Kiat (junkiat.lim@digipen.edu)
+\brief      This file includes function declarations for animation to manage all processing of
+            animations within the game.
+\log        15/10/24 - Created file
 */
 //========================================================================================//
 
 // Header Guard
 #ifndef __ANIMATION_MANAGER__ 
 #define __ANIMATION_MANAGER__ 
-
 
 // Pre-compiled header for standard libraries
 #include "../../Precompiled/pch.hpp"
@@ -21,52 +23,51 @@
 // Reference to Graphics Manager
 #include "../Graphics/graphics_manager.hpp"
 
-
 //===================//
 //  DECLARATION
 //===================//
 namespace Engine
 {
-	class AnimationManager
-	{
-	public:
-		using AnimationName = std::string;
+    // Manages animations in the system
+    class AnimationManager {
+    public:
+        using AnimationName = std::string; // Alias for animation name type
 
-		AnimationManager(GraphicsManager& graphicsManager_, AssetManager& assetManager_); 
+        // Constructor to initialize the AnimationManager with required dependencies
+        AnimationManager(GraphicsManager& graphicsManager_, AssetManager& assetManager_);
 
-		void AddAnimationFromSprite
-		(
-			const std::string& animationName, 
-			GLuint textureID,
-			int row, 
-			int column, 
-			std::vector<int>& indices
-		);
+        // Adds an animation from a sprite sheet with specified parameters
+        void AddAnimationFromSprite(
+            const std::string& animationName,
+            GLuint textureID,
+            int row,
+            int column,
+            std::vector<int>& indices
+        );
 
-		struct Animation
-		{
-			Animation() {};
-			Animation(int row_, int column_)
-				: row(row_), column(column_), currentIndex(0) {}
-			std::vector<AnimationName> animationName;
-			size_t currentIndex;
-			int row;
-			int column;
-			size_t totalFrame;
-		};
+        // Represents an individual animation with its properties
+        struct Animation {
+            Animation() {}; // Default constructor
+            Animation(int row_, int column_) // Constructor to initialize animation with row and column
+                : row(row_), column(column_), currentIndex(0) {}
 
-		void LoadAnimation();
-		void Clear();
+            std::vector<AnimationName> animationName; // Names of animations
+            size_t currentIndex; // Current frame index
+            int row; // Row in the sprite sheet
+            int column; // Column in the sprite sheet
+            size_t totalFrame; // Total number of frames
+        };
 
-		static inline std::string const animationFileDirectory = "Assets/Animation/";
-		std::unordered_map<AnimationName, Animation> animationMap;
-		GraphicsManager& graphicsManager;
-		AssetManager& assetManager;
-	};
+        void LoadAnimation(); // Loads all animations into the system
+        void Clear(); // Clears all loaded animations
 
+        // Directory for animation assets
+        static inline std::string const animationFileDirectory = "Assets/Animation/";
+
+        std::unordered_map<AnimationName, Animation> animationMap; // Maps animation names to animations
+        GraphicsManager& graphicsManager; // Reference to the graphics manager
+        AssetManager& assetManager; // Reference to the asset manager
+    };
 }
 
-
-
 #endif // __ANIMATION_MANAGER__
-

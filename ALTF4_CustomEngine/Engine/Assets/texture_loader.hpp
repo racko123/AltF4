@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		texture_loader.hpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the definition for the loading of texture.
 @log		18/09/2024 - Created file
 */

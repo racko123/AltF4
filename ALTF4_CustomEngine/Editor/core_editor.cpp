@@ -3,8 +3,8 @@
 //========================================================================================*/
 /*!
 \file		core_editor.cpp
-\author		Kok Rui Huang (ruihuang.kok@digipen.edu)					|95%
-\co-author  Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)		|5%
+\author		Kok Rui Huang (ruihuang.kok@digipen.edu)					| 95%
+\co-author  Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)		| 5%
 \brief		This file contains defintions of core editor for the custom engine.
 \log		11/10/24 - Create file
 			15/11/24 - Add quality of life updates
@@ -777,7 +777,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 void Editor::GameEditor::DrawLayerEditor()
 {
 	// Start of GUI
-	ImGui::Begin("Layer Manager", NULL);
+	ImGui::Begin("Layer Manager", NULL, CustomWindowFlags_Default);
 
 	// UI to select a layer
 	ImGui::Text("Selected Layer:");
@@ -894,7 +894,7 @@ void Editor::GameEditor::DrawLayerEditor()
 void Editor::GameEditor::DrawPrefabList()
 {
 	// Start of GUI
-	ImGui::Begin("Prefab List", NULL, ImGuiWindowFlags_MenuBar);
+	ImGui::Begin("Prefab List", NULL, CustomWindowFlags_MenuBar);
 
 	// Menu Bar
 	if (ImGui::BeginMenuBar())
@@ -3307,6 +3307,9 @@ void Editor::GameEditor::DrawDiagonostic()
 		ImGui::Spacing();
 
 		ImGui::Text("Color Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallColorCount);
+		ImGui::Spacing();
+
+		ImGui::Text("Text Draw Calls: %d Calls", gameEngine_.GetGraphicsManager().drawCallTextCount);
 		ImGui::Spacing();
 
 		ImGui::EndTabItem();

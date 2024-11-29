@@ -34,11 +34,20 @@ function PortalScript:Update(identifier)
 
     if playerPos.x > minRoomSize.x and playerPos.y > minRoomSize.y and
        playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
-        local params = {
-            sceneName = "SampleLevel",
-            duration = 0.2
-        }
-        CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+
+        if _G.roomCount >= 3 then
+            local params = {
+                sceneName = "VictoryCutscene",
+            }
+            CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+            _G.currentGameState = 3
+        else 
+            local params = {
+                sceneName = "SampleLevel",
+                duration = 0.2
+            }
+            CallExternWithParams("LevelLoader", "LoadLevel", identifier, params) 
+        end
     end
 end
 

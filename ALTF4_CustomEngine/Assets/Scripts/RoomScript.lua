@@ -1,3 +1,11 @@
+_G.currentGameState = 0
+-- 0 initialising
+-- 1 playing
+-- 2 paused
+-- 3 stopping
+_G.currentEnemyCount = 0
+_G.roomCount = 0
+
 local RoomScript = {}
 
 local RoomData = {}
@@ -10,22 +18,29 @@ function RoomScript:Start(identifier)
     RoomData = {}
     data = {}
     
+    -- Initialize game
+    if not (_G.currentGameState == 1) then
+        currentGameState = 1
+        _G.playerHealth = 3
+        roomCount = 0
+    end
+    
     -- Get data from data component
     data = GetObjectData(identifier)
 
     -- set data
-    if data.playerID ~= nil and data.roomID ~= nil then
-    RoomData.playerIdentifier = math.floor(tonumber(data.playerID))
-    RoomData.roomIdentifier = math.floor(tonumber(data.roomID))
-    end
+    RoomData.playerIdentifier = FindObject("Player_Instance")
+    RoomData.roomIdentifier = FindObject("Background_Instance")
     RoomData.portalPrefab = data.portalPrefab
-    RoomData.portalPos = {x = data.portalPosX, y = data.portalPosY}
+    RoomData.portalPos = Vector2D(data.portalPosX, data.portalPosY)
 
     --RoomData.enemy = data.enemy to set enemy on the data
     RoomData.enemyCount = 0
+    RoomData.spawnPortal = false
     RoomData.enemySpawn = false
-    RoomData.maxEnemyCount = math.floor(tonumber(data.maxEnemy))
+    RoomData.maxEnemyCount = data["maxEnemy"]
     
+    roomCount = roomCount + 1
     RoomData.reset = true
     RoomData.clear = false
 
@@ -42,8 +57,8 @@ function RoomScript:Start(identifier)
         x = position.x + roomSize.x / 2,
          y = position.y + roomSize.y / 2}
     RoomData.roomOffset = {x = 50, y = 50}
-
 end
+
 function LogRoomData()
     for key, value in pairs(RoomData) do
         if type(value) == "table" then
@@ -58,6 +73,7 @@ function LogRoomData()
         end
     end
 end
+
 function LogRoomDataFields()
     Log("playerIdentifier: " .. tostring(RoomData.playerIdentifier))
     Log("roomIdentifier: " .. tostring(RoomData.roomIdentifier))
@@ -70,14 +86,28 @@ function LogRoomDataFields()
     Log("clear: " .. tostring(RoomData.clear))
 end
 
+function RoomScript:CreatePortal()
+    -- create Portal
+    LogRoomDataFields()
+    RoomData.spawnPortal = true
+    local portalInstance = CreateInstance(RoomData.portalPrefab)
+    local params = {
+        playerIdentifier = RoomData.playerIdentifier,
+        position = Vector2D(RoomData.portalPos.x, RoomData.portalPos.y),
+        layer = "Background"
+    }
+    CallExternWithParams("PortalScript", "Initialise", portalInstance, params)
+    PlayAudioOneShot("DoorUnlock", _G.sfxVolume)
+end
+
 function RoomScript:Update(identifier)
     
-    if RoomData.playerIdentifier ~= nil then
+    --if RoomData.playerIdentifier ~= nil then
         local playerTransform = GetTransform(RoomData.playerIdentifier)
-        local playerPos = {x = playerTransform.position.x , y = playerTransform.position.y}
+        local playerPos = playerTransform.position * 1
 
         -- Check if reset is true and if player is inside the room
-        if RoomData.reset 
+        if RoomData.reset == true
         and playerPos.x > RoomData.minRoomSize.x and playerPos.y > RoomData.minRoomSize.y
         and playerPos.x < RoomData.maxRoomSize.x and playerPos.y < RoomData.maxRoomSize.y then
             RoomData.reset = false
@@ -101,6 +131,8 @@ function RoomScript:Update(identifier)
                 -- Create the enemy instance and return GameObject ID
                 local enemyInstance = CreateInstanceWithParams(enemy, randPos, "Background")
             end
+
+            currentEnemyCount = RoomData.enemyCount
         end
         
         -- Check if player is outside room bounds and set reset to true
@@ -109,23 +141,20 @@ function RoomScript:Update(identifier)
             reset = true
         end
 
-        if Input:CheckKeyTriggered(KEY_T) then
-            -- create Portal
-            LogRoomDataFields()
-            local portalInstance = CreateInstance(RoomData.portalPrefab)
-            local params = {
-                playerIdentifier = RoomData.playerIdentifier,
-                position = Vector2D(RoomData.portalPos.x, RoomData.portalPos.y),
-                layer = "Background"
-            }
-            CallExternWithParams("PortalScript", "Initialise", portalInstance, params)
+        -- cheat code
+        if Input:CheckKeyTriggered(KEY_F1) and RoomData.spawnPortal == false then
+            RoomScript:CreatePortal()
         end
-    
+        
+        if currentEnemyCount == 0 and RoomData.spawnPortal == false then
+            RoomScript:CreatePortal()
+        end
+
         -- Check if all enemies are cleared
         if RoomData.enemyCount <= 0 then
             RoomData.clear = true
         end
-    end
+    --end
 
 
 

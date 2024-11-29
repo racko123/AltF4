@@ -3,7 +3,7 @@
 //========================================================================================*/
 /*!
 \file		graphics_system.cpp
-@author  	junkiat.lim@digipen.edu
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 @brief    	This file contains the definition for the Graphics System. This system will
 			handle the rendering of texture.
 @log		18/09/2024 - Created file
@@ -254,11 +254,8 @@ namespace Engine
 
 					GRAPHICS_MANAGER.DrawText(
 						ASSET_MANAGER.GetFont(textComponent.fontName),
-						textComponent.textContent,
 						transform.position,
-						textComponent.fontSize,
-						textComponent.textColor,
-						textComponent.textAlignment,
+						textComponent,
 						ASSET_MANAGER.GetShader("text"));
 				}
 			}

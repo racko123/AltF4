@@ -16,7 +16,7 @@
             100.0,
             150.0
         ],
-        "Tag": 0
+        "Tag": 3
     },
     "CollisionComponent": {
         "CollisionType": 1,
