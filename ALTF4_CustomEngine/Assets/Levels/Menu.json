@@ -10,8 +10,8 @@
             "ID": [
                 11,
                 12,
-                13,
-                14
+                14,
+                13
             ]
         },
         "Overlay": {
@@ -93,7 +93,7 @@
         },
         {
             "ID": 13,
-            "Name": "ButtonCredits",
+            "Name": "ButtonHowToPlay",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -102,25 +102,25 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    175.0,
+                    200.0,
                     780.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    300.0,
-                    60.0
+                    323.0,
+                    38.9156608581543
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "UI_Menu_Credits_Button",
+                "ModelReference": "altf4_ui_pausemenu_button_howtoplay",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": ""
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = HowToPlay"
             }
         },
         {
