@@ -62,9 +62,9 @@ Window::Config Window::LoadConfig(std::string const& configFilePath)
 		nlohmann::ordered_json& jsonEngineSettings = jsonArray["EngineSettings"];
 
 		// Load launch mode
-		bool launchAsEditor = jsonEngineSettings.contains("launch_as_editor") ? jsonEngineSettings["launch_as_editor"].get<bool>() : true;
-		configFile.mode = (launchAsEditor) ? LaunchMode::Editor : LaunchMode::Standalone;
-
+		//bool launchAsEditor = jsonEngineSettings.contains("launch_as_editor") ? jsonEngineSettings["launch_as_editor"].get<bool>() : true;
+		//configFile.mode = (launchAsEditor) ? LaunchMode::Editor : LaunchMode::Standalone;
+		
 		// Load engine fps
 		configFile.fps = jsonEngineSettings.contains("fps") ? jsonEngineSettings["fps"].get<int>() : 60;
 

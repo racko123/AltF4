@@ -388,7 +388,19 @@ bool Engine::AssetManager::IsValidFileExtension(std::string const& fileExtension
 void Engine::AssetManager::Clear()
 {
     textures_.clear();
+
+    for (auto& [str, ptr] : music_)
+    {
+        ptr->release();
+    }
+
     music_.clear();
+
+    for (auto& [str, ptr] : sounds_)
+    {
+        ptr->release();
+    }
+
     sounds_.clear();
     shaders_.clear();
     fonts_.clear();

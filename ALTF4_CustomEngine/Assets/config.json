@@ -6,7 +6,6 @@
       },
 
     "EngineSettings": {
-        "launch_as_editor" : true,
         "scene": "Menu",
         "fps": 60,
         "fixedDeltaTime": 0.02,

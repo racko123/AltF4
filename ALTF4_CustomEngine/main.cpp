@@ -42,7 +42,7 @@ int main()
 		Window::Console::Log("Console Initialised");
 
 		Window::Config configFile = Window::LoadConfig("Assets/config.json");
-		Window::GLFWApplication::mode = configFile.mode;
+		// Window::GLFWApplication::mode = configFile.mode;
 
 		if (configFile.success == true)
 		{
@@ -59,6 +59,9 @@ int main()
 		Engine::GameEngine gameEngine(configFile.maxObjects);
 
 #if _DEBUG
+		// Launch Editor
+		Window::GLFWApplication::mode = Window::LaunchMode::Editor;
+
 		// Initialise ImGui interface
 		Window::ImGuiHelper imguiHelper;
 		
@@ -72,6 +75,9 @@ int main()
 
 		// Initialise imgui interface
 		imguiHelper.Initialise(Window::GLFWApplication::ptrWindow);
+#else
+		// Launch Game
+		Window::GLFWApplication::mode = Window::LaunchMode::Standalone;
 #endif
 
 		// Set FPS
@@ -96,7 +102,7 @@ int main()
 			Engine::GameState::Ready : Engine::GameState::Stopped, false);
 #else
 		gameEngine.GetSceneManager().SetGameState(Engine::GameState::Ready);
-		Window::GLFWApplication::SetFullscreen();
+		//Window::GLFWApplication::SetFullscreen();
 #endif
 
 		// Game loop

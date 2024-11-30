@@ -46,7 +46,7 @@ namespace Window
 		int height;
 
 		// engine settings
-		LaunchMode mode;
+		// LaunchMode mode;
 		std::string scene;
 		int fps;
 		int maxObjects;

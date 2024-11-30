@@ -194,7 +194,6 @@ void Engine::GameEngine::Terminate()
 	// serialiseManager_.Clear();
 	// aiManager_.Clear();
 	scriptingManager_.Clear();
-	audioManager_.Clear();
 	systemManager_.Clear();
 	componentManager_.Clear();
 	gameObjectManager_.Clear();
@@ -202,4 +201,5 @@ void Engine::GameEngine::Terminate()
 	inputManager_.Clear();
 	assetManager_.Clear();
 	graphicsManager_.Clear();
+	audioManager_.Clear();
 }
