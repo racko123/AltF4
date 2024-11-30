@@ -557,12 +557,16 @@ void Editor::GameEditor::DrawAssetView()
 					if (ImGui::Button("Create GameObject with this Texture"))
 					{
 						size_t gameObject = gameEngine_.GetGameObjectManager().CreateGameObject();
+						// add transform
 						Engine::TransformComponent& tfComp = gameEngine_.GetGameObjectManager().
 							AddComponent<Engine::TransformComponent>(gameObject);
-						Engine::CollisionComponent& colComp = gameEngine_.GetGameObjectManager().
+						// add collision
+						gameEngine_.GetGameObjectManager().
 							AddComponent<Engine::CollisionComponent>(gameObject);
+						// add texture
 						Engine::TextureComponent& textComp = gameEngine_.GetGameObjectManager().
 							AddComponent<Engine::TextureComponent>(gameObject);
+						// set values
 						tfComp.position.Set(Window::GLFWApplication::windowDefaultWidth / 2.0f,
 							Window::GLFWApplication::windowDefaultHeight / 2.0f);
 						tfComp.scale = gameEngine_.GetAssetManager().GetTextureSize(fileName);
