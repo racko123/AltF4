@@ -31,11 +31,9 @@ function EnemySpawner:SpawnEnemy(identifier, params)
             spawnCount = spawnCount - 1
             spawnData.spawn = false
             spawnData.currentSpawnTime = spawnData.coolDown
-            Log("Spawn")
             Log("Pos " .. position.x .. " " .. position.y)
             Log("identifier " .. identifier)
-        else
-            Log("NotSpawning")
+            PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
         end
     end
 end
@@ -52,10 +50,10 @@ function EnemySpawner:Update(identifier)
                 spawnData.spawn = false
                 local position = GetTransform(identifier).position
                 local enemy = spawnData.enemyName
-                Log("Update")
                 Log("Pos " .. position.x .. " " .. position.y)
                 Log("identifier " .. identifier)
                 CreateInstanceWithParams(enemy, position, "Background")
+                PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
                 spawnData.currentSpawnTime = spawnData.coolDown
             end
         end
