@@ -3,28 +3,28 @@
     "Layers": {
         "Background": {
             "ID": [
-                16
+                20
             ]
         },
         "UserInterface": {
             "ID": [
-                10
+                16
             ]
         },
         "Overlay": {
             "ID": [
-                14
+                18
             ]
         },
         "Cursor": {
             "ID": [
-                15
+                19
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 10,
+            "ID": 16,
             "Name": "ButtonBack",
             "TransformComponent": {
                 "FollowParent": false,
@@ -45,7 +45,7 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Back_Button",
+                "ModelReference": "HowToPlay_Back",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
@@ -56,17 +56,17 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 17,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 14,
+            "ID": 18,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 15,
+            "ID": 19,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -75,7 +75,7 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 20,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {

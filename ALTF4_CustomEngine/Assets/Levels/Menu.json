@@ -3,32 +3,32 @@
     "Layers": {
         "Background": {
             "ID": [
-                19
+                23
             ]
         },
         "Overlay": {
             "ID": [
-                17,
-                20
+                21,
+                24
             ]
         },
         "Cursor": {
             "ID": [
-                18
+                22
             ]
         },
         "Foreground": {
             "ID": [
-                10,
-                13,
-                14,
-                15
+                16,
+                17,
+                18,
+                19
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 10,
+            "ID": 16,
             "Name": "ButtonStart",
             "TransformComponent": {
                 "FollowParent": false,
@@ -49,7 +49,7 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "StartGame_Button",
+                "ModelReference": "MainMenu_StartGameButton",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
@@ -60,7 +60,7 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 17,
             "Name": "ButtonOptions",
             "TransformComponent": {
                 "FollowParent": false,
@@ -81,7 +81,7 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Options_Button",
+                "ModelReference": "MainMenu_OptionsButton",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "ID": 14,
+            "ID": 18,
             "Name": "ButtonHowToPlay",
             "TransformComponent": {
                 "FollowParent": false,
@@ -113,7 +113,7 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "HowToPlay_Button",
+                "ModelReference": "MainMenu_HowToPlayButton",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
@@ -124,7 +124,7 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 19,
             "Name": "ButtonQuit",
             "TransformComponent": {
                 "FollowParent": false,
@@ -145,7 +145,7 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "QuitGame_Button",
+                "ModelReference": "MainMenu_QuitGameButton",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
@@ -156,17 +156,17 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 20,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 17,
+            "ID": 21,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 18,
+            "ID": 22,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -175,7 +175,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 23,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -184,7 +184,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 24,
             "Name": "BuildNumberText",
             "TransformComponent": {
                 "FollowParent": false,

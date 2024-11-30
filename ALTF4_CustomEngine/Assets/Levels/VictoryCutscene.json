@@ -3,19 +3,25 @@
     "Layers": {
         "Background": {
             "ID": [
-                15
+                18,
+                19
             ]
         },
         "Overlay": {
             "ID": [
-                14,
-                17
+                17,
+                21
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                19
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 13,
+            "ID": 16,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer",
             "DataComponent": {
@@ -29,13 +35,40 @@
             }
         },
         {
-            "ID": 14,
+            "ID": 17,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 15,
+            "ID": 18,
             "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    450.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    2361.0,
+                    1328.0625
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "IntroCutscene",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 19,
+            "Name": "VictoryBackground",
             "Prefab": "Background",
             "TextureComponent": {
                 "ModelReference": "Victory_Background",
@@ -43,7 +76,7 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 20,
             "Name": "CutsceneManager",
             "LogicComponent": {
                 "Behaviour": "CutsceneScript"
@@ -53,7 +86,7 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 21,
             "Name": "Text",
             "TransformComponent": {
                 "FollowParent": false,
@@ -75,7 +108,7 @@
             },
             "TextComponent": {
                 "FontName": "Handwriting1",
-                "FontSize": 96.0,
+                "FontSize": 80.0,
                 "TextContent": "Thank you for playing!",
                 "TextAlignment": 2,
                 "RGBAColor": [

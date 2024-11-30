@@ -19,7 +19,7 @@
         "Tag": 0
     },
     "TextureComponent": {
-        "ModelReference": "Back_Button",
+        "ModelReference": "HowToPlay_Back",
         "ShaderReference": "texture"
     },
     "LogicComponent": {

@@ -3,56 +3,56 @@
     "Layers": {
         "Background": {
             "ID": [
-                15
-            ]
-        },
-        "BackInterface": {
-            "ID": [
-                23,
-                22,
-                21,
-                20,
-                17,
-                18
+                19
             ]
         },
         "UserInterface": {
             "ID": [
-                24,
+                28,
+                29,
+                23,
+                30
+            ]
+        },
+        "BackInterface": {
+            "ID": [
+                27,
+                26,
                 25,
-                19,
-                26
+                24,
+                21,
+                22
             ]
         },
         "Cursor": {
             "ID": [
-                14
-            ]
-        },
-        "Overlay": {
-            "ID": [
-                13
+                18
             ]
         },
         "Middleground": {
             "ID": [
-                16
+                20
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                17
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 10,
+            "ID": 16,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 13,
+            "ID": 17,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 14,
+            "ID": 18,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -61,7 +61,7 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 19,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -70,7 +70,7 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 20,
             "Name": "Options_Screen",
             "Prefab": "Background",
             "TextureComponent": {
@@ -79,7 +79,7 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 21,
             "Name": "FullScreen_Text",
             "TransformComponent": {
                 "FollowParent": false,
@@ -100,12 +100,12 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "FullscreenButton",
+                "ModelReference": "Options_FullscreenButton",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 18,
+            "ID": 22,
             "Name": "FullScreen_CheckBox",
             "TransformComponent": {
                 "FollowParent": false,
@@ -134,7 +134,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 23,
             "Name": "FullscreenTick",
             "TransformComponent": {
                 "FollowParent": false,
@@ -160,7 +160,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 24,
             "Name": "MusicText",
             "TransformComponent": {
                 "FollowParent": false,
@@ -181,12 +181,12 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Music_Button",
+                "ModelReference": "Options_Music_Button",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 21,
+            "ID": 25,
             "Name": "MusicSliderBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -212,7 +212,7 @@
             }
         },
         {
-            "ID": 22,
+            "ID": 26,
             "Name": "SFXText",
             "TransformComponent": {
                 "FollowParent": false,
@@ -233,12 +233,12 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "SFX_Button",
+                "ModelReference": "Options_SFX_Button",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 23,
+            "ID": 27,
             "Name": "SFXSliderBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -264,7 +264,7 @@
             }
         },
         {
-            "ID": 24,
+            "ID": 28,
             "Name": "MusicSlider",
             "TransformComponent": {
                 "FollowParent": false,
@@ -296,7 +296,7 @@
             }
         },
         {
-            "ID": 25,
+            "ID": 29,
             "Name": "SFXSlider",
             "TransformComponent": {
                 "FollowParent": false,
@@ -328,7 +328,7 @@
             }
         },
         {
-            "ID": 26,
+            "ID": 30,
             "Name": "Button_Back",
             "TransformComponent": {
                 "FollowParent": false,
@@ -349,7 +349,7 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Back_Button",
+                "ModelReference": "Options_BackButton",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {

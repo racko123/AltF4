@@ -19,7 +19,7 @@
         "Tag": 0
     },
     "TextureComponent": {
-        "ModelReference": "Yes_Button",
+        "ModelReference": "QuitPrompt_Yes_Button",
         "ShaderReference": "texture"
     },
     "LogicComponent": {
