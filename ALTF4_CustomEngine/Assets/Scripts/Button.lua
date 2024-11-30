@@ -15,12 +15,29 @@ function Button:Start(identifier)
 	data.defaultScale = data.transform.scale * 1
 	data.hoverScale = data.transform.scale * 1.1
 	data.pressedScale = data.transform.scale * 0.95
+
+	-- Get Data from DataComponent
+	data.paramTable = GetObjectData(identifier)
 end
 
 function Button:Update(identifier)
 	local data = Button:GetData(identifier)
-	local mousePos = Input:CheckMouseWorldPosition()
 
+	if _G.isLoading == true then
+		return
+	end
+
+	if data.paramTable["priority"] then
+		-- quit buttons should have a minimum priority of 10
+		if data.paramTable["priority"] < 10 and _G.isQuitting == true then
+			return
+		end
+	else
+		return
+	end
+
+	local mousePos = Input:CheckMouseWorldPosition()
+	
 	if IsPointInBox(mousePos, data.transform.position, data.transform.scale) then		
 		data.transform.scale = data.hoverScale
 
@@ -30,15 +47,13 @@ function Button:Update(identifier)
 
 		if Input:CheckMouseButtonReleased(0) then
 			PlayAudioOneShot("PickUpSound", _G.sfxVolume)
-			-- Get Data from DataComponent
-			local paramTable = GetObjectData(identifier)
-            
-            if paramTable["setGameState"] then
-                currentGameState = paramTable["setGameState"]
+			
+            if data.paramTable["setGameState"] then
+                currentGameState = data.paramTable["setGameState"]
             end
 
-			if paramTable["scriptName"] and paramTable["functionName"] then
-				CallExternWithParams(paramTable["scriptName"], paramTable["functionName"], identifier, paramTable)
+			if data.paramTable["scriptName"] and data.paramTable["functionName"] then
+				CallExternWithParams(data.paramTable["scriptName"], data.paramTable["functionName"], identifier, data.paramTable)
 			end
 		end	
 	else

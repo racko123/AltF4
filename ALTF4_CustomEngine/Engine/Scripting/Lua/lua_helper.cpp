@@ -169,6 +169,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return &services.GetGameObjectManager().GetComponent<PhysicsComponent>(identifier);
 		});
 
+	// Remove Physics function
+	luaInterpretor.set_function("RemovePhysics", [&services](size_t identifier)
+		{
+			services.GetGameObjectManager().RemoveComponent<PhysicsComponent>(identifier);
+		});
+
 	//===================//
 	//  COLLISION CMP
 	//===================//

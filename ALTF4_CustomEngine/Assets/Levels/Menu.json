@@ -3,32 +3,32 @@
     "Layers": {
         "Background": {
             "ID": [
-                18
-            ]
-        },
-        "UserInterface": {
-            "ID": [
-                11,
-                12,
-                14,
-                13
+                19
             ]
         },
         "Overlay": {
             "ID": [
-                16,
-                19
+                17,
+                20
             ]
         },
         "Cursor": {
             "ID": [
-                17
+                18
+            ]
+        },
+        "Foreground": {
+            "ID": [
+                10,
+                13,
+                14,
+                15
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 11,
+            "ID": 10,
             "Name": "ButtonStart",
             "TransformComponent": {
                 "FollowParent": false,
@@ -38,29 +38,29 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    175.0,
+                    200.0,
                     640.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    300.0,
-                    60.0
+                    320.0,
+                    40.0
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "UI_Menu_Start_Button",
+                "ModelReference": "StartGame_Button",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = IntroCutscene"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = IntroCutscene\n\npriority = 0"
             }
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "ButtonOptions",
             "TransformComponent": {
                 "FollowParent": false,
@@ -70,29 +70,29 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    175.0,
+                    165.0,
                     710.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    300.0,
-                    60.0
+                    252.0,
+                    40.0
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "UI_Menu_Options_Button",
+                "ModelReference": "Options_Button",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Options"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Options\n\npriority = 0"
             }
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "ButtonHowToPlay",
             "TransformComponent": {
                 "FollowParent": false,
@@ -102,29 +102,29 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    200.0,
+                    215.0,
                     780.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    323.0,
-                    38.9156608581543
+                    332.0,
+                    40.0
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "altf4_ui_pausemenu_button_howtoplay",
+                "ModelReference": "HowToPlay_Button",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = HowToPlay"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = HowToPlay\n\npriority = 0"
             }
         },
         {
-            "ID": 14,
+            "ID": 15,
             "Name": "ButtonQuit",
             "TransformComponent": {
                 "FollowParent": false,
@@ -134,39 +134,39 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    175.0,
+                    190.0,
                     850.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     300.0,
-                    60.0
+                    40.00003433227539
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "UI_Menu_Quit_Button",
+                "ModelReference": "QuitGame_Button",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Quit"
+                "Data": "scriptName = QuitPromptScript\nfunctionName = OpenPrompt\n\npriority = 0"
             }
         },
         {
-            "ID": 15,
+            "ID": 16,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 16,
+            "ID": 17,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 17,
+            "ID": 18,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -175,7 +175,7 @@
             }
         },
         {
-            "ID": 18,
+            "ID": 19,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -184,7 +184,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 20,
             "Name": "BuildNumberText",
             "TransformComponent": {
                 "FollowParent": false,

@@ -31,7 +31,7 @@ function EnemyScript:TakeDamage(identifier)
     if datamap[identifier]["health"] <= 0 then
         --local data = DestroyObject(identifier)
         _G.currentEnemyCount = _G.currentEnemyCount - 1
-
+        PlayAudioOneShot("SlimeStep 2", _G.sfxVolume)
         local slimeAnim = GetAnimation(identifier)
         GetTransform(identifier).tag = 86 -- prevent unnecessary collisions
         slimeAnim.current = "death"

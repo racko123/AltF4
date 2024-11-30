@@ -3,30 +3,30 @@
     "Layers": {
         "Background": {
             "ID": [
-                17
+                18
             ]
         },
         "UserInterface": {
             "ID": [
-                11,
-                13,
-                12
+                10,
+                14,
+                13
             ]
         },
         "Overlay": {
             "ID": [
-                15
+                16
             ]
         },
         "Cursor": {
             "ID": [
-                16
+                17
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 11,
+            "ID": 10,
             "Name": "ButtonRestart",
             "TransformComponent": {
                 "FollowParent": false,
@@ -36,13 +36,13 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    500.0,
-                    750.0
+                    800.0,
+                    660.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    360.0,
-                    60.0
+                    248.0,
+                    40.000038146972656
                 ],
                 "Tag": 0
             },
@@ -54,11 +54,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel\n\npriority = 0"
             }
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "ButtonMenu",
             "TransformComponent": {
                 "FollowParent": false,
@@ -68,13 +68,13 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    825.0,
-                    750.0
+                    800.0,
+                    725.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    360.0,
-                    60.0
+                    312.0,
+                    39.99997329711914
                 ],
                 "Tag": 0
             },
@@ -86,11 +86,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu\n\npriority = 0"
             }
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "ButtonQuit",
             "TransformComponent": {
                 "FollowParent": false,
@@ -100,39 +100,39 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1200.0,
-                    750.0
+                    800.0,
+                    790.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    240.0,
-                    60.0
+                    304.0,
+                    39.999996185302734
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "GameOver_Quit",
+                "ModelReference": "GameOver_QuitGame",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Quit"
+                "Data": "scriptName = QuitPromptScript\nfunctionName = OpenPrompt\n\npriority = 0"
             }
         },
         {
-            "ID": 14,
+            "ID": 15,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer"
         },
         {
-            "ID": 15,
+            "ID": 16,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 16,
+            "ID": 17,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -141,7 +141,7 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 18,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {

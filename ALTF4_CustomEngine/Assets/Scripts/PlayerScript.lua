@@ -185,14 +185,6 @@ function PlayerScript:Update(identifier)
         return
     end
 
-    if not (_G.currentGameState == 1) then
-        playerData.force:SetAllForces(false)
-        return
-    end
-
-    -- player movement
-    PlayerScript:MovePlayer()
-
     -- walking sound
 	if playerData.physics.velocity.x == 0 and playerData.physics.velocity.y == 0 then
 		playerData.audio:Pause()
@@ -200,6 +192,14 @@ function PlayerScript:Update(identifier)
 		playerData.audio:Resume()
 		playerData.audio:SetVolume(_G.sfxVolume)
 	end
+
+    if not (_G.currentGameState == 1) then
+        playerData.force:SetAllForces(false)
+        return
+    end
+
+    -- player movement
+    PlayerScript:MovePlayer()
 	
 	-- play sounds
 	if Input:CheckMouseButtonTriggered(0) then

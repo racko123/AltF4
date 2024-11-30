@@ -3,12 +3,7 @@
     "Layers": {
         "Background": {
             "ID": [
-                12
-            ]
-        },
-        "Foreground": {
-            "ID": [
-                14
+                10
             ]
         },
         "MainCollision": {
@@ -16,49 +11,57 @@
                 14
             ]
         },
-        "UserInterface": {
+        "Foreground": {
             "ID": [
-                22,
-                23,
-                24,
-                25,
-                26
+                14
             ]
         },
         "BackInterface": {
             "ID": [
-                21
+                23
+            ]
+        },
+        "UserInterface": {
+            "ID": [
+                24,
+                25,
+                26,
+                27,
+                28,
+                17
             ]
         },
         "Cursor": {
             "ID": [
-                27
-            ]
-        },
-        "Overlay": {
-            "ID": [
-                20,
-                16,
-                17,
-                18,
-                19
+                29
             ]
         },
         "DefaultLayer": {
             "ID": [
-                32,
-                33,
                 34,
                 35,
                 36,
                 37,
-                38
+                38,
+                39,
+                41,
+                21
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                22,
+                16,
+                18,
+                19,
+                20,
+                21
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 12,
+            "ID": 10,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -96,7 +99,74 @@
                 ],
                 "Tag": 0
             },
-            "ForcesComponent": null
+            "ForcesComponent": {
+                "ForcesVector": [
+                    {
+                        "Direction": [
+                            0.0,
+                            -1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            -1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            0.0,
+                            1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            1.0,
+                            0.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            1.0,
+                            -1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            -1.0,
+                            1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            -1.0,
+                            -1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    },
+                    {
+                        "Direction": [
+                            1.0,
+                            1.0
+                        ],
+                        "Lifetime": -1.0,
+                        "Magnitude": 100.0
+                    }
+                ]
+            }
         },
         {
             "ID": 15,
@@ -140,7 +210,7 @@
                 "Behaviour": "PauseScreen"
             },
             "DataComponent": {
-                "Data": "backgroundPosX = 0\nbackgroundPosY = 0\n\nresumeButtonPosX = -75\nresumeButtonPosY = 100\n\nrestartButtonPosX = -75\nrestartButtonPosY = -50\n\nquitButtonPosX = -75\nquitButtonPosY = -200"
+                "Data": "backgroundPosX = 0\nbackgroundPosY = 0\n\nresumeButtonPosX = 0\nresumeButtonPosY = 100\n\nrestartButtonPosX = 0\nrestartButtonPosY = 20\n\nhowToPlayButtonPosX = 0\nhowToPlayButtonPosY = -60\n\nmainMenuButtonPosX = 0\nmainMenuButtonPosY = -140\n\nquitButtonPosX = 0\nquitButtonPosY = -220"
             }
         },
         {
@@ -159,20 +229,20 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    480.0,
-                    80.0
+                    445.0,
+                    50.0
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Pause_Menu_Resume_Button",
+                "ModelReference": "ResumeGame_Button",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "setGameState = 1"
+                "Data": "setGameState = 1\n\npriority = 0"
             }
         },
         {
@@ -191,24 +261,88 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    480.0,
-                    80.0
+                    305.0,
+                    50.0
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Pause_Menu_Restart_Button",
+                "ModelReference": "Restart_Button",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel\n\nsetGameState = 3"
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = SampleLevel\n\nsetGameState = 3\n\npriority = 0"
             }
         },
         {
             "ID": 20,
+            "Name": "PauseScreen_HowToPlayButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -1000.0,
+                    -1000.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    415.0,
+                    50.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "HowToPlay_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = PauseScreen\nfunctionName = OpenHowToPlay\n\npriority = 0"
+            }
+        },
+        {
+            "ID": 21,
+            "Name": "PauseScreen_MainMenuButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -1000.0,
+                    -1000.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    205.0,
+                    50.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Back_Button",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu\n\nsetGameState = 3\n\npriority = 0"
+            }
+        },
+        {
+            "ID": 22,
             "Name": "PauseScreen_QuitButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -223,24 +357,24 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    480.0,
-                    80.0
+                    325.0,
+                    50.0
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Pause_Menu_Quit_Button",
+                "ModelReference": "QuitGame_Button",
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = LevelLoader\nfunctionName = LoadLevel\nsceneName = Menu\n\nsetGameState = 3"
+                "Data": "scriptName = QuitPromptScript\nfunctionName = OpenPrompt\n\npriority = 0"
             }
         },
         {
-            "ID": 21,
+            "ID": 23,
             "Name": "HUD_MainFrame",
             "TransformComponent": {
                 "FollowParent": false,
@@ -251,7 +385,7 @@
                 "Parent": 0,
                 "Position": [
                     250.0,
-                    110.0
+                    100.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -269,7 +403,7 @@
             }
         },
         {
-            "ID": 22,
+            "ID": 24,
             "Name": "HUD_Heart_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -280,65 +414,7 @@
                 "Parent": 0,
                 "Position": [
                     200.0,
-                    50.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    82.0,
-                    82.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "HUD_HeartFull",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "HUDScript"
-            }
-        },
-        {
-            "ID": 23,
-            "Name": "HUD_Heart_2",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    275.0,
-                    50.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    82.0,
-                    82.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "HUD_HeartFull",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "HUDScript"
-            }
-        },
-        {
-            "ID": 24,
-            "Name": "HUD_Heart_3",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    350.0,
-                    50.0
+                    60.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -357,6 +433,64 @@
         },
         {
             "ID": 25,
+            "Name": "HUD_Heart_2",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    275.0,
+                    60.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    82.0,
+                    82.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "HUD_HeartFull",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "HUDScript"
+            }
+        },
+        {
+            "ID": 26,
+            "Name": "HUD_Heart_3",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    350.0,
+                    60.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    82.0,
+                    82.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "HUD_HeartFull",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "HUDScript"
+            }
+        },
+        {
+            "ID": 27,
             "Name": "HUD_Weapon",
             "TransformComponent": {
                 "FollowParent": false,
@@ -367,7 +501,7 @@
                 "Parent": 0,
                 "Position": [
                     100.0,
-                    90.0
+                    80.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -385,7 +519,7 @@
             }
         },
         {
-            "ID": 26,
+            "ID": 28,
             "Name": "HUD_Energy",
             "TransformComponent": {
                 "FollowParent": false,
@@ -396,7 +530,7 @@
                 "Parent": 0,
                 "Position": [
                     326.2322998046875,
-                    120.20596313476563
+                    110.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -414,7 +548,7 @@
             }
         },
         {
-            "ID": 27,
+            "ID": 29,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -423,7 +557,7 @@
             }
         },
         {
-            "ID": 28,
+            "ID": 30,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -446,7 +580,7 @@
             }
         },
         {
-            "ID": 29,
+            "ID": 31,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -469,7 +603,7 @@
             }
         },
         {
-            "ID": 30,
+            "ID": 32,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -492,7 +626,7 @@
             }
         },
         {
-            "ID": 31,
+            "ID": 33,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -515,7 +649,7 @@
             }
         },
         {
-            "ID": 32,
+            "ID": 34,
             "Name": "EnemySpawner_Instance1",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -538,7 +672,7 @@
             }
         },
         {
-            "ID": 33,
+            "ID": 35,
             "Name": "EnemySpawner_Instance2",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -561,7 +695,7 @@
             }
         },
         {
-            "ID": 34,
+            "ID": 36,
             "Name": "EnemySpawner_Instance3",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -584,7 +718,7 @@
             }
         },
         {
-            "ID": 35,
+            "ID": 37,
             "Name": "EnemySpawner_Instance4",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -607,7 +741,7 @@
             }
         },
         {
-            "ID": 36,
+            "ID": 38,
             "Name": "EnemySpawner_Instance5",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -630,7 +764,7 @@
             }
         },
         {
-            "ID": 37,
+            "ID": 39,
             "Name": "EnemySpawner_Instance6",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -653,7 +787,7 @@
             }
         },
         {
-            "ID": 38,
+            "ID": 41,
             "Name": "EnemySpawner_Instance7",
             "Prefab": "EnemySpawner",
             "TransformComponent": {

@@ -3,18 +3,19 @@
     "Layers": {
         "Background": {
             "ID": [
-                14
+                15
             ]
         },
         "Overlay": {
             "ID": [
-                13
+                14,
+                17
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer",
             "DataComponent": {
@@ -28,27 +29,61 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 14,
+            "ID": 15,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
-                "ModelReference": "VictoryScreen",
+                "ModelReference": "Victory_Background",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 15,
+            "ID": 16,
             "Name": "CutsceneManager",
             "LogicComponent": {
                 "Behaviour": "CutsceneScript"
             },
             "DataComponent": {
                 "Data": "duration = 3\nsceneName = Menu"
+            }
+        },
+        {
+            "ID": 17,
+            "Name": "Text",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    460.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            },
+            "TextComponent": {
+                "FontName": "Handwriting1",
+                "FontSize": 96.0,
+                "TextContent": "Thank you for playing!",
+                "TextAlignment": 2,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
             }
         }
     ]

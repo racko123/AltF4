@@ -4,9 +4,10 @@ local portalTransform
 local playerTransform
 local minRoomSize
 local maxRoomSize
+local transitioning
 
 function PortalScript:Initialise(identifier, params)
-
+    transitioning = false
 
     -- render object    
     AddObjectToLayer(identifier, params.layer)
@@ -23,6 +24,10 @@ function PortalScript:Initialise(identifier, params)
         maxRoomSize = {
         x = portalPos.x + portalScale.x / 2, 
         y = portalPos.y + portalScale.y / 2}
+
+    local portalBase = CreateInstanceWithParams("Portal_Base",  params.position, params.layer)
+    local baseTransform = GetTransform(portalBase)
+    baseTransform.position = params.position + Vector2D(0, (portalTransform.scale.y + baseTransform.scale.y) / 2)
 end
 
 
@@ -32,21 +37,27 @@ end
 function PortalScript:Update(identifier)
     local playerPos = playerTransform.position
 
-    if playerPos.x > minRoomSize.x and playerPos.y > minRoomSize.y and
-       playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
+    if transitioning == false then
+        if playerPos.x > minRoomSize.x and playerPos.y > minRoomSize.y and 
+            playerPos.x < maxRoomSize.x and playerPos.y < maxRoomSize.y then
 
-        if _G.roomCount >= 3 then
-            local params = {
-                sceneName = "VictoryCutscene",
-            }
-            CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
-            _G.currentGameState = 3
-        else 
-            local params = {
-                sceneName = "SampleLevel",
-                duration = 0.2
-            }
-            CallExternWithParams("LevelLoader", "LoadLevel", identifier, params) 
+            transitioning = true
+
+            if _G.roomCount >= 3 then
+                local params = {
+                    sceneName = "VictoryCutscene",
+                }
+                CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+                _G.currentGameState = 3
+                PlayAudioOneShot("ChestOpen", _G.sfxVolume)
+            else 
+                local params = {
+                    sceneName = "SampleLevel",
+                    duration = 0.2
+                }
+                CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+                PlayAudioOneShot("ChestOpen", _G.sfxVolume)
+            end
         end
     end
 end

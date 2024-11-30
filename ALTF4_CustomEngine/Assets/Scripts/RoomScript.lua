@@ -160,10 +160,10 @@ function RoomScript:Update(identifier)
     end
     
     -- Check if player is outside room bounds and set reset to true
-    if playerPos.x < RoomData.minRoomSize.x or playerPos.y < RoomData.minRoomSize.y or
-        playerPos.x > RoomData.maxRoomSize.x or playerPos.y > RoomData.maxRoomSize.y then
-        reset = true
-    end
+    --if playerPos.x < RoomData.minRoomSize.x or playerPos.y < RoomData.minRoomSize.y or
+    --    playerPos.x > RoomData.maxRoomSize.x or playerPos.y > RoomData.maxRoomSize.y then
+    --    reset = true
+    --end
 
     -- cheat code
     if Input:CheckKeyTriggered(KEY_F1) and RoomData.spawnPortal == false then

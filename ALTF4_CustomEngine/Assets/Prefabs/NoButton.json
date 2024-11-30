@@ -1,0 +1,31 @@
+{
+    "Name": "NoButton",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            140.0,
+            50.0
+        ],
+        "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "No_Button",
+        "ShaderReference": "texture"
+    },
+    "LogicComponent": {
+        "Behaviour": "Button"
+    },
+    "DataComponent": {
+        "Data": "scriptName = QuitPromptScript\nfunctionName = ClosePrompt\n\npriority = 10"
+    }
+}
