@@ -191,6 +191,7 @@ namespace Engine
 		GLuint drawCallColorCount;
 		GLuint drawCallCount;
 		bool objectChangedFlag;
+		GLuint textureUnit;
 	};
 }
 

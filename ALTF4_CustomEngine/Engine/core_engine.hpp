@@ -210,6 +210,9 @@ namespace Engine
 		// Getter for CameraManager
 		AIManager& GetAIManager() { return aiManager_; }
 
+		// Getter for AnimationManager
+		AnimationManager& GetAnimationManager() { return animationManager_; }
+
 	private:
 		// Max objects that can be allocated
 		size_t maxObjects_;

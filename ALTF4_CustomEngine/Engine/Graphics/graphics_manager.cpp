@@ -35,6 +35,7 @@ namespace Engine
 		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
 		textureUnit = 0;
 		objectChangedFlag = true;
+		textureUnit = 0;
 	}
 
 
