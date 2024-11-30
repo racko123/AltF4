@@ -6,14 +6,6 @@
                 19
             ]
         },
-        "UserInterface": {
-            "ID": [
-                28,
-                29,
-                23,
-                30
-            ]
-        },
         "BackInterface": {
             "ID": [
                 27,
@@ -24,19 +16,27 @@
                 22
             ]
         },
+        "UserInterface": {
+            "ID": [
+                28,
+                29,
+                23,
+                30
+            ]
+        },
         "Cursor": {
             "ID": [
                 18
             ]
         },
-        "Middleground": {
-            "ID": [
-                20
-            ]
-        },
         "Overlay": {
             "ID": [
                 17
+            ]
+        },
+        "Middleground": {
+            "ID": [
+                20
             ]
         }
     },
@@ -149,8 +149,8 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    49.0,
-                    40.83333206176758
+                    48.0,
+                    40.0
                 ],
                 "Tag": 0
             },

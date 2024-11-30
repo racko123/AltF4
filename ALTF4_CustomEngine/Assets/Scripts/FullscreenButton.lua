@@ -18,7 +18,7 @@ function FullscreenButton:Update(identifier)
 	end
 
 	if _G.fullscreen == 1 then
-		fullscreenTickTransform.position.x = 990
+		fullscreenTickTransform.position.x = 1000
 	else
 		fullscreenTickTransform.position.x = -1000
 	end
