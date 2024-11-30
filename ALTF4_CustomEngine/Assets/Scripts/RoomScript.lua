@@ -17,6 +17,7 @@ function RoomScript:Start(identifier)
     -- Reset Data
     RoomData = {}
     data = {}
+    SpawnInstance = {}
     
     -- Initialize game
     if not (_G.currentGameState == 1) then
@@ -33,6 +34,14 @@ function RoomScript:Start(identifier)
     RoomData.roomIdentifier = FindObject("Background_Instance")
     RoomData.portalPrefab = data.portalPrefab
     RoomData.portalPos = Vector2D(data.portalPosX, data.portalPosY)
+
+    -- Enemy Spawner
+    RoomData.spawnerCount = data.maxSpawner
+    RoomData.SpawnInstance = {}
+    for i = 1, data.maxSpawner do
+        local value = "EnemySpawner_Instance" .. i
+        RoomData.SpawnInstance[i] = value
+    end
 
     --RoomData.enemy = data.enemy to set enemy on the data
     RoomData.enemyCount = 0
@@ -84,11 +93,11 @@ function LogRoomDataFields()
     Log("enemyCount: " .. tostring(RoomData.enemyCount))
     Log("reset: " .. tostring(RoomData.reset))
     Log("clear: " .. tostring(RoomData.clear))
+    Log("spawnerCount: " .. tostring( RoomData.spawnerCount))
 end
 
 function RoomScript:CreatePortal()
     -- create Portal
-    LogRoomDataFields()
     RoomData.spawnPortal = true
     local portalInstance = CreateInstance(RoomData.portalPrefab)
     local params = {
@@ -100,61 +109,75 @@ function RoomScript:CreatePortal()
     PlayAudioOneShot("DoorUnlock", _G.sfxVolume)
 end
 
+function RoomScript:SpawnEnemy()
+    local minRoomSizeVec = Vector2D(
+        RoomData.minRoomSize.x + RoomData.roomOffset.x, 
+        RoomData.minRoomSize.y + RoomData.roomOffset.y
+    )
+    local maxRoomSizeVec = Vector2D(
+        RoomData.maxRoomSize.x - RoomData.roomOffset.x, 
+        RoomData.maxRoomSize.y - RoomData.roomOffset.y
+    )
+    for index, name in ipairs(RoomData.SpawnInstance) do
+        Log("SpawnInstance[" .. index .. "] = " .. tostring(name))
+    end
+
+    -- Generate enemy count and spawn enemies
+    RoomData.enemyCount = RandomInt(1, RoomData.maxEnemyCount)
+    Log("EnemyCount: " ..  RoomData.enemyCount)
+    for i = 1, RoomData.enemyCount do
+        -- Choose random enemy
+        local randomEnemyIndex = RandomInt(1, #enemies)
+        -- Random enemy name
+        local enemyName = enemies[randomEnemyIndex]
+        -- Get random spawner
+        local randomSpawnerIndex = RandomInt(1, RoomData.spawnerCount)
+        -- Get the random spawner instance name and idnex
+        local spawnerName = RoomData.SpawnInstance[randomSpawnerIndex]
+        local spawnerInstance = FindObject(spawnerName)
+        local params = {
+            enemy = enemyName
+        }
+        Log("Spawner Instance " .. spawnerInstance)
+        CallExternWithParams("EnemySpawner", "SpawnEnemy", spawnerInstance, params)
+    end
+
+    currentEnemyCount = RoomData.enemyCount
+
+end
+
 function RoomScript:Update(identifier)
     
-    --if RoomData.playerIdentifier ~= nil then
-        local playerTransform = GetTransform(RoomData.playerIdentifier)
-        local playerPos = playerTransform.position * 1
+    local playerTransform = GetTransform(RoomData.playerIdentifier)
+    local playerPos = playerTransform.position * 1
 
-        -- Check if reset is true and if player is inside the room
-        if RoomData.reset == true
-        and playerPos.x > RoomData.minRoomSize.x and playerPos.y > RoomData.minRoomSize.y
-        and playerPos.x < RoomData.maxRoomSize.x and playerPos.y < RoomData.maxRoomSize.y then
-            RoomData.reset = false
-            local minRoomSizeVec = Vector2D(
-                RoomData.minRoomSize.x + RoomData.roomOffset.x, 
-                RoomData.minRoomSize.y + RoomData.roomOffset.y
-            )
-            local maxRoomSizeVec = Vector2D(
-                RoomData.maxRoomSize.x - RoomData.roomOffset.x, 
-                RoomData.maxRoomSize.y - RoomData.roomOffset.y
-            )
-            -- Generate enemy count and spawn enemies
-            RoomData.enemyCount = RandomInt(1, RoomData.maxEnemyCount)
-            for i = 1, RoomData.enemyCount do
-                -- Choose random enemy
-                local randomEnemyIndex = RandomInt(1, #enemies)
-                -- Random enemy name
-                local enemy = enemies[randomEnemyIndex]
-                -- Get random position
-                local randPos = RandomVector2D(minRoomSizeVec, maxRoomSizeVec)
-                -- Create the enemy instance and return GameObject ID
-                local enemyInstance = CreateInstanceWithParams(enemy, randPos, "Background")
-            end
+    -- Check if reset is true and if player is inside the room
+    if RoomData.reset == true
+    and playerPos.x > RoomData.minRoomSize.x and playerPos.y > RoomData.minRoomSize.y
+    and playerPos.x < RoomData.maxRoomSize.x and playerPos.y < RoomData.maxRoomSize.y then
+        RoomData.reset = false
+        RoomScript:SpawnEnemy()
+    end
+    
+    -- Check if player is outside room bounds and set reset to true
+    if playerPos.x < RoomData.minRoomSize.x or playerPos.y < RoomData.minRoomSize.y or
+        playerPos.x > RoomData.maxRoomSize.x or playerPos.y > RoomData.maxRoomSize.y then
+        reset = true
+    end
 
-            currentEnemyCount = RoomData.enemyCount
-        end
-        
-        -- Check if player is outside room bounds and set reset to true
-        if playerPos.x < RoomData.minRoomSize.x or playerPos.y < RoomData.minRoomSize.y or
-           playerPos.x > RoomData.maxRoomSize.x or playerPos.y > RoomData.maxRoomSize.y then
-            reset = true
-        end
+    -- cheat code
+    if Input:CheckKeyTriggered(KEY_F1) and RoomData.spawnPortal == false then
+        RoomScript:CreatePortal()
+    end
+    
+    if currentEnemyCount == 0 and RoomData.spawnPortal == false then
+        RoomScript:CreatePortal()
+    end
 
-        -- cheat code
-        if Input:CheckKeyTriggered(KEY_F1) and RoomData.spawnPortal == false then
-            RoomScript:CreatePortal()
-        end
-        
-        if currentEnemyCount == 0 and RoomData.spawnPortal == false then
-            RoomScript:CreatePortal()
-        end
-
-        -- Check if all enemies are cleared
-        if RoomData.enemyCount <= 0 then
-            RoomData.clear = true
-        end
-    --end
+    -- Check if all enemies are cleared
+    if RoomData.enemyCount <= 0 then
+        RoomData.clear = true
+    end
 
 
 

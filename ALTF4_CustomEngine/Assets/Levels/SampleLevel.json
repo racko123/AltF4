@@ -1,53 +1,64 @@
 {
-    "MainCamera": 13,
+    "MainCamera": 14,
     "Layers": {
         "Background": {
             "ID": [
-                11
+                12
             ]
         },
         "Foreground": {
             "ID": [
-                13
+                14
             ]
         },
         "MainCollision": {
             "ID": [
-                13
+                14
             ]
         },
         "UserInterface": {
             "ID": [
-                21,
                 22,
                 23,
                 24,
-                25
+                25,
+                26
             ]
         },
         "BackInterface": {
             "ID": [
-                20
+                21
             ]
         },
         "Cursor": {
             "ID": [
-                26
+                27
             ]
         },
         "Overlay": {
             "ID": [
-                19,
-                15,
+                20,
                 16,
                 17,
-                18
+                18,
+                19
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 11,
+            "ID": 12,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -56,7 +67,7 @@
             }
         },
         {
-            "ID": 12,
+            "ID": 13,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer",
             "DataComponent": {
@@ -64,7 +75,7 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 14,
             "Name": "Player_Instance",
             "Prefab": "Player",
             "TransformComponent": {
@@ -88,20 +99,20 @@
             "ForcesComponent": null
         },
         {
-            "ID": 14,
+            "ID": 15,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager",
             "DataComponent": {
-                "Data": "portalPosX = 800\nportalPosY = 80\nmaxEnemy = 3\nportalPrefab = Portal"
+                "Data": "portalPosX = 800\nportalPosY = 80\nmaxEnemy = 3\nmaxSpawner = 7\nportalPrefab = Portal"
             }
         },
         {
-            "ID": 15,
+            "ID": 16,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 16,
+            "ID": 17,
             "Name": "PauseScreen_Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -133,7 +144,7 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 18,
             "Name": "PauseScreen_ResumeButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -165,7 +176,7 @@
             }
         },
         {
-            "ID": 18,
+            "ID": 19,
             "Name": "PauseScreen_RestartButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -197,7 +208,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 20,
             "Name": "PauseScreen_QuitButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -229,7 +240,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 21,
             "Name": "HUD_MainFrame",
             "TransformComponent": {
                 "FollowParent": false,
@@ -258,7 +269,7 @@
             }
         },
         {
-            "ID": 21,
+            "ID": 22,
             "Name": "HUD_Heart_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -287,7 +298,7 @@
             }
         },
         {
-            "ID": 22,
+            "ID": 23,
             "Name": "HUD_Heart_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -316,7 +327,7 @@
             }
         },
         {
-            "ID": 23,
+            "ID": 24,
             "Name": "HUD_Heart_3",
             "TransformComponent": {
                 "FollowParent": false,
@@ -345,7 +356,7 @@
             }
         },
         {
-            "ID": 24,
+            "ID": 25,
             "Name": "HUD_Weapon",
             "TransformComponent": {
                 "FollowParent": false,
@@ -374,7 +385,7 @@
             }
         },
         {
-            "ID": 25,
+            "ID": 26,
             "Name": "HUD_Energy",
             "TransformComponent": {
                 "FollowParent": false,
@@ -403,7 +414,7 @@
             }
         },
         {
-            "ID": 26,
+            "ID": 27,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor",
             "TextureComponent": {
@@ -412,7 +423,7 @@
             }
         },
         {
-            "ID": 27,
+            "ID": 28,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -435,7 +446,7 @@
             }
         },
         {
-            "ID": 28,
+            "ID": 29,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -458,7 +469,7 @@
             }
         },
         {
-            "ID": 29,
+            "ID": 30,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -481,7 +492,7 @@
             }
         },
         {
-            "ID": 30,
+            "ID": 31,
             "Name": "Collider_Instance",
             "Prefab": "Collider",
             "TransformComponent": {
@@ -501,6 +512,167 @@
                     1600.0
                 ],
                 "Tag": 3
+            }
+        },
+        {
+            "ID": 32,
+            "Name": "EnemySpawner_Instance1",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    200.0,
+                    250.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 33,
+            "Name": "EnemySpawner_Instance2",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    400.0,
+                    250.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 34,
+            "Name": "EnemySpawner_Instance3",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    600.0,
+                    250.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 35,
+            "Name": "EnemySpawner_Instance4",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    250.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 36,
+            "Name": "EnemySpawner_Instance5",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1000.0,
+                    250.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 37,
+            "Name": "EnemySpawner_Instance6",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1200.0,
+                    250.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 38,
+            "Name": "EnemySpawner_Instance7",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1400.0,
+                    250.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
             }
         }
     ]
