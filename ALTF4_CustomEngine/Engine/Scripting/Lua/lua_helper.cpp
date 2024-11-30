@@ -205,6 +205,29 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	//===================//
+	//  ANIMATION CMP
+	//===================//
+
+	luaInterpretor.new_usertype<AnimationComponent>(
+		// AnimationComponent is not allowed to be constructed
+		"AnimationComponent", sol::no_constructor,
+		// Variables for AnimationComponent
+		"current", &AnimationComponent::currentAnimation,
+		"isActive", &AnimationComponent::isActive,
+		"setToStop", &AnimationComponent::setNextAnimationToStop,
+		// Functions for AnimationComponent
+		"Play", &AnimationComponent::Play,
+		"Pause", &AnimationComponent::Pause,
+		"Reset", &AnimationComponent::Reset
+	);
+
+	// Get Animation function
+	luaInterpretor.set_function("GetAnimation", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<AnimationComponent>(identifier);
+		});
+
+	//===================//
 	//  TEXTURE CMP
 	//===================//
 

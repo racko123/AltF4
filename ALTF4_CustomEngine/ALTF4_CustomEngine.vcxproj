@@ -135,7 +135,10 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClCompile Include="Engine\Inputs\input_manager.cpp" />
     <ClCompile Include="Engine\Objects\game_object_manager.cpp" />
     <ClCompile Include="Engine\Scripting\Cpp\cpp_helper.cpp" />
-    <ClCompile Include="Engine\Scripting\Lua\lua_helper.cpp" />
+    <ClCompile Include="Engine\Scripting\Lua\lua_helper.cpp">
+      <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">/bigobj %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
     <ClCompile Include="Engine\Scripting\scripting_manager.cpp" />
     <ClCompile Include="Engine\Serialisation\component_serialiser.cpp" />
     <ClCompile Include="Engine\Serialisation\serialise_manager.cpp" />

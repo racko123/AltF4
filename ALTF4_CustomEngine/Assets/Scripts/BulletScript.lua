@@ -48,10 +48,21 @@ function BulletScript:Update(identifier)
         return
     end
     
+    local anim = GetAnimation(identifier)
+    local physics = GetPhysics(identifier)
+
+    if anim.current == "impact" then
+        if anim.isActive == false then
+            DestroyObject(identifier)
+        end
+
+        physics.velocity = Vector2D(0, 0)
+        return
+    end
+
     -- update based on instanced data
     data.current = data.current + DeltaTime()
-
-    local physics = GetPhysics(identifier)
+  
     local collision = GetCollision(identifier)
 
     if data.velocityFlag == true then
@@ -65,15 +76,26 @@ function BulletScript:Update(identifier)
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
             if targetTransform.tag == 0 or targetTransform.tag == 1 then
+                PlayAudioOneShot("Electricity_Spark", _G.sfxVolume)
                 DestroyObject(identifier)
+                --local anim = GetAnimation(identifier)
+                --GetTransform(identifier).tag = 86 -- prevent unnecessary collisions
+                --anim.current = "impact"
+                --anim.setToStop = true
+            end
+
+            if targetTransform.tag == 3 then
+                --PlayAudioOneShot("Electricity_Spark", _G.sfxVolume * 0.05)
             end
         end
     end
 
     -- bullet expires
     if data.current >= data.duration then
-        DestroyObject(identifier)
-        return
+        local anim = GetAnimation(identifier)
+        GetTransform(identifier).tag = 86 -- prevent unnecessary collisions
+        anim.current = "impact"
+        anim.setToStop = true
     end
 end
 

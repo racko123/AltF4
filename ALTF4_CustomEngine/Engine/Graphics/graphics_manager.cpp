@@ -33,6 +33,7 @@ namespace Engine
 		//}
 
 		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
+		textureUnit = 0;
 		objectChangedFlag = true;
 		textureUnit = 0;
 	}
@@ -717,6 +718,12 @@ namespace Engine
 	{
 		instanceTransformMatrix.clear();
 		instanceTransformMatrix.reserve(16);
+	}
+
+	void GraphicsManager::ClearModels()
+	{
+		models_.clear();
+		textureUnit = 0;
 	}
 
 	void GraphicsManager::Clear()

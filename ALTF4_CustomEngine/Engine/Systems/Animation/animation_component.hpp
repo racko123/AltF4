@@ -57,7 +57,7 @@ namespace Engine
 
         // Default constructor
         AnimationComponent()
-            : currentFrameIndex_(0), currentTimeFrame_(0.0f), isActive(false), currentAnimation_(""), layer(0) {}
+            : currentFrameIndex_(0), currentTimeFrame_(0.0f), isActive(false), currentAnimation(""), layer(0), setNextAnimationToStop(false) {}
 
         // Add a new animation sequence
         void AddAnimation(const std::string& animName, const std::vector<std::string>& textureNames,
@@ -93,21 +93,23 @@ namespace Engine
         //float elapsedTime;                                            // elapsed time since animation started
         bool isActive;                                                  // whether animation is playing
         //bool isLooping;                                               // whether animation loops
-        // Layer
-        int layer;
+       
+        int layer;                                                      // Layer
+
+        std::string currentAnimation;                                   // Current playing animation
+        bool setNextAnimationToStop;                                    // Flag to stop at the next animation
 
     private:
 
         std::unordered_map<std::string, AnimationData> animations_;     // storage for all available animations
-        std::string currentAnimation_;                                  // Current playing animation
+        
+        std::string cachedAnimation_;                                   // Cache to check if animation has been changed
         size_t currentFrameIndex_;                                      // Current frame index
         float currentTimeFrame_;                                        // Time spent in current frame
         std::function<void()> endCallback_;                             // Callback when animation ends
 
         friend class AnimationSystem;                                   // system access to private members
         friend class ComponentSerialiser;                               // serializer access to private members
-        friend class Editor::GameEditor;                                // game editor to view and change values
-
     };
 
 }   // namespace Engine

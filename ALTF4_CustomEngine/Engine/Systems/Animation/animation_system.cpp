@@ -50,10 +50,23 @@ namespace Engine {
             AnimationComponent& component = componentPool.GetObjectReference(index);
 
             // skip if animation not active
-            if (!component.isActive || component.currentAnimation_.empty()) { continue; }
+            if (!component.isActive || component.currentAnimation.empty() || 
+                component.animations_.find(component.currentAnimation) == component.animations_.end()) 
+            {
+                continue;
+            }
 
-            const auto& animation = component.animations_[component.currentAnimation_];
-            if (animation.frames.empty()) { continue; }
+            const auto& animation = component.animations_[component.currentAnimation];
+            if (animation.frames.empty()) 
+            { 
+                continue; 
+            }
+
+            if (component.cachedAnimation_ != component.currentAnimation)
+            {
+                component.cachedAnimation_ = component.currentAnimation;
+                component.currentFrameIndex_ = 0;
+            }
 
             // update animation time
             component.currentTimeFrame_ += deltaTime;
@@ -69,7 +82,7 @@ namespace Engine {
 
                 if (component.currentFrameIndex_ >= animation.frames.size())
                 {
-                    if (animation.isLooping)
+                    if (animation.isLooping && component.setNextAnimationToStop == false)
                     {
                         component.currentFrameIndex_ = 0;
                     }

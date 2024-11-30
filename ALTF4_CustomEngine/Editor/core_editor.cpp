@@ -298,9 +298,11 @@ void Editor::GameEditor::DrawAssetView()
 
 			if (ImGui::MenuItem("Reload Textures"))
 			{
-				gameEngine_.GetGraphicsManager().models_.clear();
+
+				gameEngine_.GetGraphicsManager().ClearModels();
+				gameEngine_.GetAnimationManager().Clear();
 				gameEngine_.GetAssetManager().LoadTextureFiles();
-				gameEngine_.GetGraphicsManager().textureUnit = 1;
+
 				// Setup graphics
 				for (auto const& [textureName, textureData] : gameEngine_.GetAssetManager().GetAllTextures())
 				{
@@ -308,17 +310,18 @@ void Editor::GameEditor::DrawAssetView()
 				}
 				gameEngine_.GetGraphicsManager().InitialiseColorModel();
 
-				//Load Sprite Sheets
+				//for (auto const& [textureName, textureData] : gameEngine_.GetAssetManager().GetAllTextures())
+				//{
+				//	auto it = gameEngine_.GetGraphicsManager().models_.find(textureName);
+				//	if (it != gameEngine_.GetGraphicsManager().models_.end())
+				//	{
+				//		Window::Console::Log("Replaced Previous Texture: " + textureName);
+				//	}
+				//
+				//	gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureData.index);
+				//}
+
 				gameEngine_.GetAnimationManager().LoadAnimation();
-				
-				for (auto const& [textureName, textureData] : gameEngine_.GetAssetManager().GetAllTextures())
-				{
-					auto it = gameEngine_.GetGraphicsManager().models_.find(textureName);
-					if (it != gameEngine_.GetGraphicsManager().models_.end())
-					{
-						Window::Console::Log("Replaced Previous Texture: " + textureName);
-					}
-				}
 			}
 
 			if (ImGui::MenuItem("Reload Prefabs"))
@@ -1998,54 +2001,54 @@ void Editor::GameEditor::DrawInspector()
 
 					// Animation
 					ImGui::Text("Current Animation:");
-					ImGui::InputText("##AnimationName", &animation.currentAnimation_,
+					ImGui::InputText("##AnimationName", &animation.currentAnimation,
 						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
 
-					ImGui::Text("Animation Data:");
-					int x = 0;
-					for (auto& [name, data] : animation.animations_)
-					{
-						if (ImGui::CollapsingHeader(("Animation: " + name).c_str()))
-						{
-							ImGui::Text("Name of Animation:");
-							ImGui::InputText(("##AnimationName" + std::to_string(x)).c_str(), &data.name,
-								ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
-							ImGui::Separator();
-							for (int y{}; y < data.frames.size(); ++y)
-							{
-								ImGui::InputText(("##AnimationDataFrameName" + std::to_string(x) + std::to_string(y)).c_str(),
-									&data.frames[y].textureName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
-								ImGui::SameLine();
-								if (ImGui::Button(("[TBD] Remove##AnimationDataFrame" + std::to_string(x) + std::to_string(y)).c_str()))
-								{
-
-								}
-							}
-
-							if (ImGui::Button(("Add Animation Frame##" + std::to_string(x)).c_str()))
-							{
-								data.frames.push_back(Engine::Frame());
-							}
-
-							ImGui::Text("Duration:");
-							ImGui::InputFloat(("##AnimationDuration" + std::to_string(x)).c_str(), &data.totalDuration);
-
-							ImGui::Text("Is Looping:");
-							ImGui::Checkbox(("##AnimationIsLooping" + std::to_string(x)).c_str(), &data.isLooping);
-
-							if (ImGui::Button("[TBD] Remove Animation Clip"))
-							{
-								animation.animations_.erase(data.name);
-							}
-						}
-						++x;
-
-					}
-
-					if (ImGui::Button("[TBD] Add Animation Clip"))
-					{
-						animation.AddAnimation("NewAnimation", { "Frame0" }, 0, true);
-					}
+					//ImGui::Text("Animation Data:");
+					//int x = 0;
+					//for (auto& [name, data] : animation.animations_)
+					//{
+					//	if (ImGui::CollapsingHeader(("Animation: " + name).c_str()))
+					//	{
+					//		ImGui::Text("Name of Animation:");
+					//		ImGui::InputText(("##AnimationName" + std::to_string(x)).c_str(), &data.name,
+					//			ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+					//		ImGui::Separator();
+					//		for (int y{}; y < data.frames.size(); ++y)
+					//		{
+					//			ImGui::InputText(("##AnimationDataFrameName" + std::to_string(x) + std::to_string(y)).c_str(),
+					//				&data.frames[y].textureName, ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+					//			ImGui::SameLine();
+					//			if (ImGui::Button(("[TBD] Remove##AnimationDataFrame" + std::to_string(x) + std::to_string(y)).c_str()))
+					//			{
+					//
+					//			}
+					//		}
+					//
+					//		if (ImGui::Button(("Add Animation Frame##" + std::to_string(x)).c_str()))
+					//		{
+					//			data.frames.push_back(Engine::Frame());
+					//		}
+					//
+					//		ImGui::Text("Duration:");
+					//		ImGui::InputFloat(("##AnimationDuration" + std::to_string(x)).c_str(), &data.totalDuration);
+					//
+					//		ImGui::Text("Is Looping:");
+					//		ImGui::Checkbox(("##AnimationIsLooping" + std::to_string(x)).c_str(), &data.isLooping);
+					//
+					//		if (ImGui::Button("[TBD] Remove Animation Clip"))
+					//		{
+					//			animation.animations_.erase(data.name);
+					//		}
+					//	}
+					//	++x;
+					//
+					//}
+					//
+					//if (ImGui::Button("[TBD] Add Animation Clip"))
+					//{
+					//	animation.AddAnimation("NewAnimation", { "Frame0" }, 0, true);
+					//}
 
 					// Remove Component
 					if (ImGui::Button("Remove Animation"))

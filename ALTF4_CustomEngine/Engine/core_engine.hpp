@@ -195,6 +195,9 @@ namespace Engine
 		// Getter for GraphicsManager
 		GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
 
+		// Getter for AnimationManager
+		AnimationManager& GetAnimationManager() { return animationManager_; }
+
 		// Getter for AudioManager
 		AudioManager& GetAudioManager() { return audioManager_; }
 
@@ -206,9 +209,6 @@ namespace Engine
 
 		// Getter for CameraManager
 		AIManager& GetAIManager() { return aiManager_; }
-
-		// Getter for AnimationManager
-		AnimationManager& GetAnimationManager() { return animationManager_; }
 
 	private:
 		// Max objects that can be allocated
