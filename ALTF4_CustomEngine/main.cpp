@@ -141,6 +141,9 @@ int main()
 #if _DEBUG == false
 					Window::GLFWApplication::Quit();
 					continue;
+#else
+					// editor mode should be re-enabled by default
+					Window::GLFWApplication::mode = Window::LaunchMode::Editor;
 #endif
 				}
 				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Loading)

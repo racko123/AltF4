@@ -134,7 +134,8 @@ void Engine::GameEngine::Update()
 	{
 		Window::GLFWApplication::ForceMinimise();
 	}
-
+#else
+	if (inputManager_.CheckKeyTriggered(GLFW_KEY_ESCAPE)) Window::GLFWApplication::mode = Window::LaunchMode::Editor;
 #endif
 
 	if (sceneManager_.GetCurrentGameState() == GameState::Playing)

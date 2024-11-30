@@ -47,6 +47,22 @@ void Editor::GameEditor::DrawEditorGUI()
 						Window::Console::Log("Game will not execute if Lua scripts cannot be compiled.");
 					}
 				}
+
+				if (ImGui::MenuItem("Play Maximised"))
+				{
+					gameEngine_.GetSceneManager().LoadScene();
+
+					if (gameEngine_.GetScriptingManager().LoadLuaScripts() == true)
+					{
+						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
+						ImGui::SetWindowFocus("Game View"); 
+						Window::GLFWApplication::mode = Window::LaunchMode::Standalone;
+					}
+					else
+					{
+						Window::Console::Log("Game will not execute if Lua scripts cannot be compiled.");
+					}
+				}	
 			}
 			else
 			{
@@ -63,6 +79,11 @@ void Editor::GameEditor::DrawEditorGUI()
 					{
 						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Paused);
 					}
+				}
+
+				if (ImGui::MenuItem("Maximise"))
+				{
+					Window::GLFWApplication::mode = Window::LaunchMode::Standalone;
 				}
 
 				if (ImGui::MenuItem("Stop"))

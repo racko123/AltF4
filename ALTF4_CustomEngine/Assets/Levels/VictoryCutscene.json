@@ -10,11 +10,6 @@
             "ID": [
                 12
             ]
-        },
-        "DefaultLayer": {
-            "ID": [
-                14
-            ]
         }
     },
     "GameObjects": [
@@ -23,7 +18,7 @@
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer",
             "DataComponent": {
-                "Data": "bgm = BGM1_WIP"
+                "Data": "bgm = MenuBGMNoBass"
             },
             "AudioComponent": {
                 "AudioFile": "MenuBGM",
