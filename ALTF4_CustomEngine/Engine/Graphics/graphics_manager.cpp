@@ -34,6 +34,7 @@ namespace Engine
 
 		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
 		objectChangedFlag = true;
+		textureUnit = 0;
 	}
 
 
@@ -44,7 +45,6 @@ namespace Engine
 	)
 	{
 		// unique id for each texture
-		static GLuint textureUnit = 0;
 		++textureUnit;
 
 		// vertex position attributes

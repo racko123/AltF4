@@ -49,6 +49,7 @@ namespace Engine
 	{
 		// reset draw call value
 		GRAPHICS_MANAGER.ResetDrawCallCount();
+		
 
 		glClear(GL_COLOR_BUFFER_BIT);
 		// For transparency of image 

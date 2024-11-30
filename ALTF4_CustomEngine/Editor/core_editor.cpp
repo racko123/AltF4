@@ -298,7 +298,19 @@ void Editor::GameEditor::DrawAssetView()
 
 			if (ImGui::MenuItem("Reload Textures"))
 			{
+				gameEngine_.GetGraphicsManager().models_.clear();
 				gameEngine_.GetAssetManager().LoadTextureFiles();
+				gameEngine_.GetGraphicsManager().textureUnit = 1;
+				// Setup graphics
+				for (auto const& [textureName, textureData] : gameEngine_.GetAssetManager().GetAllTextures())
+				{
+					gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureData.index);
+				}
+				gameEngine_.GetGraphicsManager().InitialiseColorModel();
+
+				//Load Sprite Sheets
+				gameEngine_.GetAnimationManager().LoadAnimation();
+				
 				for (auto const& [textureName, textureData] : gameEngine_.GetAssetManager().GetAllTextures())
 				{
 					auto it = gameEngine_.GetGraphicsManager().models_.find(textureName);
@@ -306,8 +318,6 @@ void Editor::GameEditor::DrawAssetView()
 					{
 						Window::Console::Log("Replaced Previous Texture: " + textureName);
 					}
-
-					gameEngine_.GetGraphicsManager().InitialiseTextureModel(textureName, textureData.index);
 				}
 			}
 
