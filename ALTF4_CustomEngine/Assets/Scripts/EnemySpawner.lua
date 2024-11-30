@@ -33,7 +33,7 @@ function EnemySpawner:SpawnEnemy(identifier, params)
             spawnData.currentSpawnTime = spawnData.coolDown
             Log("Pos " .. position.x .. " " .. position.y)
             Log("identifier " .. identifier)
-            PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
+            PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
         end
     end
 end
@@ -53,7 +53,7 @@ function EnemySpawner:Update(identifier)
                 Log("Pos " .. position.x .. " " .. position.y)
                 Log("identifier " .. identifier)
                 CreateInstanceWithParams(enemy, position, "Background")
-                PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
+                PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
                 spawnData.currentSpawnTime = spawnData.coolDown
             end
         end
