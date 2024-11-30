@@ -56,9 +56,9 @@ namespace Engine
             THROW_ERROR("Animation not found: " + name);
         }
 
-        if (currentAnimation_ != name || restart)
+        if (currentAnimation != name || restart)
         {
-            currentAnimation_ = name;
+            currentAnimation = name;
             currentFrameIndex_ = 0;
             currentTimeFrame_ = 0.0f;
         }
@@ -68,6 +68,7 @@ namespace Engine
 
     void AnimationComponent::Play()
     {
+        setNextAnimationToStop = false;
         isActive = true;
     }
 
@@ -90,9 +91,9 @@ namespace Engine
 
     std::string AnimationComponent::GetCurrentTextureName() const
     {
-        if (currentAnimation_.empty()) { return ""; }
+        if (currentAnimation.empty()) { return ""; }
 
-        const auto& animation = animations_.at(currentAnimation_);
+        const auto& animation = animations_.at(currentAnimation);
 
         if (animation.frames.empty()) { return ""; }
 
@@ -101,7 +102,7 @@ namespace Engine
 
     std::string AnimationComponent::GetCurrentAnimationName() const
     {
-        return currentAnimation_;
+        return currentAnimation;
     }
 
     void AnimationComponent::SetEndCallback(const std::function<void()>& callback)

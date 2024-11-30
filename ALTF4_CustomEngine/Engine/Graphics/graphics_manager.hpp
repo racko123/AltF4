@@ -149,6 +149,9 @@ namespace Engine
 		// Clear the instanceTransformMatrix
 		void ClearInstanceTransform();
 
+		// Clear the models container
+		void ClearModels();
+
 		// Clear the varius containers 
 		void Clear();
 
@@ -173,7 +176,9 @@ namespace Engine
 		// Data Member
 		//===================//
 
-		// Map container that holds all the model
+		// unique id for each texture
+		GLuint textureUnit;
+		// Map container that holds all the model	
 		std::unordered_map<std::string, Model> models_;
 		GLuint currentShader = std::numeric_limits<GLuint>().max();
 		std::unordered_map<std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;

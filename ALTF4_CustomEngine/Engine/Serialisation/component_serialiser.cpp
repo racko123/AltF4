@@ -200,9 +200,9 @@ namespace Engine
 		}
 
 		// store current animation state
-		if (!component.currentAnimation_.empty())
+		if (!component.currentAnimation.empty())
 		{
-			jsonFile["defaultAnimation"] = component.currentAnimation_;
+			jsonFile["defaultAnimation"] = component.currentAnimation;
 		}
 	}
 

@@ -195,6 +195,9 @@ namespace Engine
 		// Getter for GraphicsManager
 		GraphicsManager& GetGraphicsManager() { return graphicsManager_; }
 
+		// Getter for AnimationManager
+		AnimationManager& GetAnimationManager() { return animationManager_; }
+
 		// Getter for AudioManager
 		AudioManager& GetAudioManager() { return audioManager_; }
 

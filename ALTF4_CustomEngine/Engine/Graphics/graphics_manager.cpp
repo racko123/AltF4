@@ -33,6 +33,7 @@ namespace Engine
 		//}
 
 		drawCallCount = drawCallColorCount = drawCallTextureCount = drawCallTextCount = 0;
+		textureUnit = 0;
 		objectChangedFlag = true;
 	}
 
@@ -44,7 +45,6 @@ namespace Engine
 	)
 	{
 		// unique id for each texture
-		static GLuint textureUnit = 0;
 		++textureUnit;
 
 		// vertex position attributes
@@ -717,6 +717,12 @@ namespace Engine
 	{
 		instanceTransformMatrix.clear();
 		instanceTransformMatrix.reserve(16);
+	}
+
+	void GraphicsManager::ClearModels()
+	{
+		models_.clear();
+		textureUnit = 0;
 	}
 
 	void GraphicsManager::Clear()

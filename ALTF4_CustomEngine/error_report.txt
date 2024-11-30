@@ -1106,3 +1106,1901 @@ Source File: D:\Projects\Year 2 Trimester 1 Projects\team_altf4_f24\ALTF4_Custom
 Function: Engine::AudioSystem::ResumeAllAudio
 Line: 156
 ====================================
+====================================
+Error Report: 2024-11-30 16:44:18
+
+[2024-11-30 16:31:27] Console Initialised
+[2024-11-30 16:31:27] Using window settings from Assets/config.json
+[2024-11-30 16:31:28] Loaded Lua Script: BGMScript
+[2024-11-30 16:31:28] Loaded Lua Script: BulletScript
+[2024-11-30 16:31:28] Loaded Lua Script: Button
+[2024-11-30 16:31:28] Loaded Lua Script: Cursor
+[2024-11-30 16:31:28] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:31:28] Loaded Lua Script: EnemyScript
+[2024-11-30 16:31:28] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:31:28] Loaded Lua Script: HUDScript
+[2024-11-30 16:31:28] Loaded Lua Script: LevelLoader
+[2024-11-30 16:31:28] Loaded Lua Script: LuaTest
+[2024-11-30 16:31:28] Loaded Lua Script: PauseScreen
+[2024-11-30 16:31:28] Loaded Lua Script: PlayerScript
+[2024-11-30 16:31:28] Loaded Lua Script: PortalScript
+[2024-11-30 16:31:28] Loaded Lua Script: RoomScript
+[2024-11-30 16:31:28] Loaded Lua Script: SliderScript
+[2024-11-30 16:31:28] Loaded Texture File: altf4_ui_howtoplay_background
+[2024-11-30 16:31:28] Loaded Texture File: altf4_ui_pausemenu_button_howtoplay
+[2024-11-30 16:31:28] Loaded Texture File: Background
+[2024-11-30 16:31:28] Loaded Texture File: Beholder
+[2024-11-30 16:31:28] Loaded Texture File: Beholder_Spritesheet
+[2024-11-30 16:31:28] Loaded Texture File: GameOver_Background
+[2024-11-30 16:31:28] Loaded Texture File: GameOver_MainMenu
+[2024-11-30 16:31:28] Loaded Texture File: GameOver_Quit
+[2024-11-30 16:31:28] Loaded Texture File: GameOver_Restart
+[2024-11-30 16:31:28] Loaded Texture File: Game_UI_Cursor
+[2024-11-30 16:31:28] Loaded Texture File: HUD_EnergyBar
+[2024-11-30 16:31:28] Loaded Texture File: HUD_Frame
+[2024-11-30 16:31:28] Loaded Texture File: HUD_HeartDamaged
+[2024-11-30 16:31:28] Loaded Texture File: HUD_HeartFull
+[2024-11-30 16:31:28] Loaded Texture File: HUD_Weapon_1
+[2024-11-30 16:31:28] Loaded Texture File: HUD_Weapon_2
+[2024-11-30 16:31:28] Loaded Texture File: IntroCutscene
+[2024-11-30 16:31:28] Loaded Texture File: menu_backdrop
+[2024-11-30 16:31:28] Loaded Texture File: Menu_UI_Cursor
+[2024-11-30 16:31:28] Loaded Texture File: Open_Door
+[2024-11-30 16:31:28] Loaded Texture File: Options_Back_Button
+[2024-11-30 16:31:28] Loaded Texture File: Options_Fullscreen_Button
+[2024-11-30 16:31:28] Loaded Texture File: Options_Fullscreen_Checkmark1
+[2024-11-30 16:31:28] Loaded Texture File: Options_Fullscreen_Checkmark2
+[2024-11-30 16:31:28] Loaded Texture File: Options_Menu_Background
+[2024-11-30 16:31:28] Loaded Texture File: Options_Menu_Slider
+[2024-11-30 16:31:28] Loaded Texture File: Options_Menu_SliderFrame
+[2024-11-30 16:31:28] Loaded Texture File: Options_Music_Button
+[2024-11-30 16:31:28] Loaded Texture File: Options_Sound_Button
+[2024-11-30 16:31:28] Loaded Texture File: Pause_Menu_Background
+[2024-11-30 16:31:28] Loaded Texture File: Pause_Menu_MainMenu_Button
+[2024-11-30 16:31:28] Loaded Texture File: Pause_Menu_Options_Button
+[2024-11-30 16:31:28] Loaded Texture File: Pause_Menu_Quit_Button
+[2024-11-30 16:31:28] Loaded Texture File: Pause_Menu_Restart_Button
+[2024-11-30 16:31:28] Loaded Texture File: Pause_Menu_Resume_Button
+[2024-11-30 16:31:28] Loaded Texture File: Player
+[2024-11-30 16:31:28] Loaded Texture File: Player_Spritesheet
+[2024-11-30 16:31:28] Loaded Texture File: Slime
+[2024-11-30 16:31:28] Loaded Texture File: Slime_Spritesheet
+[2024-11-30 16:31:28] Loaded Texture File: UI_Menu_Credits_Button
+[2024-11-30 16:31:28] Loaded Texture File: UI_Menu_Options_Button
+[2024-11-30 16:31:28] Loaded Texture File: UI_Menu_Quit_Button
+[2024-11-30 16:31:28] Loaded Texture File: UI_Menu_Start_Button
+[2024-11-30 16:31:28] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2024-11-30 16:31:28] Loaded Texture File: WinCutscene
+[2024-11-30 16:31:28] Loaded Shader File: color
+[2024-11-30 16:31:28] Loaded Shader File: text
+[2024-11-30 16:31:28] Loaded Shader File: texture
+[2024-11-30 16:31:28] Loaded Music File: CutsceneBGM
+[2024-11-30 16:31:28] Loaded Music File: InGameBGM
+[2024-11-30 16:31:28] Loaded Music File: MenuBGM
+[2024-11-30 16:31:28] Loaded Music File: MenuBGMNoBass
+[2024-11-30 16:31:28] Loaded Sound File: ChestOpen
+[2024-11-30 16:31:28] Loaded Sound File: DoorUnlock
+[2024-11-30 16:31:28] Loaded Sound File: Electricity_Spark
+[2024-11-30 16:31:28] Loaded Sound File: ExplosiveBow Shoot
+[2024-11-30 16:31:28] Loaded Sound File: ExplosiveBow Ultimate
+[2024-11-30 16:31:28] Loaded Sound File: Footstep1
+[2024-11-30 16:31:28] Loaded Sound File: Footstep2
+[2024-11-30 16:31:28] Loaded Sound File: Footstep3
+[2024-11-30 16:31:28] Loaded Sound File: Footstep4
+[2024-11-30 16:31:28] Loaded Sound File: Footsteps
+[2024-11-30 16:31:28] Loaded Sound File: LightningRod Shoot
+[2024-11-30 16:31:28] Loaded Sound File: LightningRod Ultimate
+[2024-11-30 16:31:28] Loaded Sound File: LightningRod Wall 1
+[2024-11-30 16:31:28] Loaded Sound File: LightningRod Wall 2
+[2024-11-30 16:31:29] Loaded Sound File: PickUpSound
+[2024-11-30 16:31:29] Loaded Sound File: PlayerDamaged
+[2024-11-30 16:31:29] Loaded Sound File: SlimeAttack
+[2024-11-30 16:31:29] Loaded Sound File: SlimeDamaged 2
+[2024-11-30 16:31:29] Loaded Sound File: SlimeDamaged
+[2024-11-30 16:31:29] Loaded Sound File: SlimeStep 1
+[2024-11-30 16:31:29] Loaded Sound File: SlimeStep 2
+[2024-11-30 16:31:29] Loaded Sound File: Unlock
+[2024-11-30 16:31:29] Loaded Sound File: Water_Splashes
+[2024-11-30 16:31:29] Loaded Font File: Handwriting1
+[2024-11-30 16:31:29] Loaded Font File: Handwriting2
+[2024-11-30 16:31:29] Allocated Data for TransformComponent: 187.50 KB
+[2024-11-30 16:31:29] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-11-30 16:31:29] Allocated Data for CollisionComponent: 445.31 KB
+[2024-11-30 16:31:29] Allocated Data for LogicComponent: 281.25 KB
+[2024-11-30 16:31:29] Allocated Data for DataComponent: 140.62 KB
+[2024-11-30 16:31:29] Allocated Data for TimerComponent: 468.75 KB
+[2024-11-30 16:31:29] Allocated Data for AnimationComponent: 773.44 KB
+[2024-11-30 16:31:29] Allocated Data for CameraComponent: 351.56 KB
+[2024-11-30 16:31:29] Allocated Data for AudioComponent: 304.69 KB
+[2024-11-30 16:31:29] Allocated Data for ForcesComponent: 140.62 KB
+[2024-11-30 16:31:29] Allocated Data for AIComponent: 46.88 KB
+[2024-11-30 16:31:29] Allocated Data for TextureComponent: 257.81 KB
+[2024-11-30 16:31:29] Allocated Data for ColorComponent: 328.12 KB
+[2024-11-30 16:31:29] Allocated Data for TextComponent: 445.31 KB
+[2024-11-30 16:31:29] System: TransformSystem
+[2024-11-30 16:31:29] System: PhysicsSystem
+[2024-11-30 16:31:29] System: CollisionSystem
+[2024-11-30 16:31:29] System: LogicSystem
+[2024-11-30 16:31:29] System: TimerSystem
+[2024-11-30 16:31:29] System: AnimationSystem
+[2024-11-30 16:31:29] System: CameraSystem
+[2024-11-30 16:31:29] System: AudioSystem
+[2024-11-30 16:31:29] System: ForcesSystem
+[2024-11-30 16:31:29] System: AISystem
+[2024-11-30 16:31:29] System: GraphicsSystem
+[2024-11-30 16:31:29] Load Prefab: AudioPlayer
+[2024-11-30 16:31:29] Load Prefab: Background
+[2024-11-30 16:31:29] Load Prefab: Beholder
+[2024-11-30 16:31:29] Load Prefab: Bullet
+[2024-11-30 16:31:29] Load Prefab: Collider
+[2024-11-30 16:31:29] Load Prefab: Cursor
+[2024-11-30 16:31:29] Load Prefab: GameManager
+[2024-11-30 16:31:29] Load Prefab: LevelManager
+[2024-11-30 16:31:29] Load Prefab: Player
+[2024-11-30 16:31:29] Load Prefab: Portal
+[2024-11-30 16:31:29] Load Prefab: Slime
+[2024-11-30 16:31:29] Loaded Level: Menu
+[2024-11-30 16:31:29] Total Object Count: 9
+[2024-11-30 16:31:29] ------ Game has Stopped ------
+[2024-11-30 16:31:33] Loaded Level: SampleLevel
+[2024-11-30 16:31:33] Total Object Count: 20
+[2024-11-30 16:31:33] ------ Game has Stopped ------
+[2024-11-30 16:31:33] Loaded Level: SampleLevel
+[2024-11-30 16:31:33] Total Object Count: 20
+[2024-11-30 16:31:34] Loaded Level: SampleLevel
+[2024-11-30 16:31:34] Total Object Count: 20
+[2024-11-30 16:31:34] Loaded Lua Script: BGMScript
+[2024-11-30 16:31:34] Loaded Lua Script: BulletScript
+[2024-11-30 16:31:34] Loaded Lua Script: Button
+[2024-11-30 16:31:34] Loaded Lua Script: Cursor
+[2024-11-30 16:31:34] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:31:34] Loaded Lua Script: EnemyScript
+[2024-11-30 16:31:34] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:31:34] Loaded Lua Script: HUDScript
+[2024-11-30 16:31:34] Loaded Lua Script: LevelLoader
+[2024-11-30 16:31:34] Loaded Lua Script: LuaTest
+[2024-11-30 16:31:34] Loaded Lua Script: PauseScreen
+[2024-11-30 16:31:34] Loaded Lua Script: PlayerScript
+[2024-11-30 16:31:34] Loaded Lua Script: PortalScript
+[2024-11-30 16:31:34] Loaded Lua Script: RoomScript
+[2024-11-30 16:31:34] Loaded Lua Script: SliderScript
+[2024-11-30 16:31:34] ------ Game is Initialising ------
+[2024-11-30 16:31:34] ------ Game is Playing ------
+[2024-11-30 16:31:37] playerIdentifier: 13
+[2024-11-30 16:31:37] roomIdentifier: 11
+[2024-11-30 16:31:37] portalPrefab: Portal
+[2024-11-30 16:31:37] portalPosX: 800.0
+[2024-11-30 16:31:37] portalPosY: 80.0
+[2024-11-30 16:31:37] maxEnemyCount: 3
+[2024-11-30 16:31:37] enemyCount: 1
+[2024-11-30 16:31:37] reset: false
+[2024-11-30 16:31:37] clear: false
+[2024-11-30 16:31:43] Loaded Level: SampleLevel
+[2024-11-30 16:31:43] Total Object Count: 20
+[2024-11-30 16:31:43] ------ Game has Stopped ------
+[2024-11-30 16:33:56] Loaded Level: SampleLevel
+[2024-11-30 16:33:56] Total Object Count: 20
+[2024-11-30 16:33:56] Loaded Lua Script: BGMScript
+[2024-11-30 16:33:56] Loaded Lua Script: BulletScript
+[2024-11-30 16:33:56] Loaded Lua Script: Button
+[2024-11-30 16:33:56] Loaded Lua Script: Cursor
+[2024-11-30 16:33:56] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:33:56] Loaded Lua Script: EnemyScript
+[2024-11-30 16:33:56] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:33:56] Loaded Lua Script: HUDScript
+[2024-11-30 16:33:56] Loaded Lua Script: LevelLoader
+[2024-11-30 16:33:56] Loaded Lua Script: LuaTest
+[2024-11-30 16:33:56] Loaded Lua Script: PauseScreen
+[2024-11-30 16:33:56] Loaded Lua Script: PlayerScript
+[2024-11-30 16:33:56] Loaded Lua Script: PortalScript
+[2024-11-30 16:33:56] Loaded Lua Script: RoomScript
+[2024-11-30 16:33:56] Loaded Lua Script: SliderScript
+[2024-11-30 16:33:56] ------ Game is Initialising ------
+[2024-11-30 16:33:56] ------ Game is Playing ------
+[2024-11-30 16:34:05] ------ Game is Loading ------
+[2024-11-30 16:34:05] Loaded Level: GameOver
+[2024-11-30 16:34:05] Total Object Count: 7
+[2024-11-30 16:34:05] ------ Game has Stopped ------
+[2024-11-30 16:34:05] Loaded Level: GameOver
+[2024-11-30 16:34:05] Total Object Count: 7
+[2024-11-30 16:34:05] ------ Game is Playing ------
+[2024-11-30 16:34:08] ------ Game is Loading ------
+[2024-11-30 16:34:08] Loaded Level: SampleLevel
+[2024-11-30 16:34:08] Total Object Count: 20
+[2024-11-30 16:34:08] ------ Game has Stopped ------
+[2024-11-30 16:34:08] Loaded Level: SampleLevel
+[2024-11-30 16:34:08] Total Object Count: 20
+[2024-11-30 16:34:08] ------ Game is Playing ------
+[2024-11-30 16:34:21] Loaded Level: SampleLevel
+[2024-11-30 16:34:21] Total Object Count: 20
+[2024-11-30 16:34:21] ------ Game has Stopped ------
+[2024-11-30 16:34:59] Loaded Level: SampleLevel
+[2024-11-30 16:34:59] Total Object Count: 20
+[2024-11-30 16:34:59] Loaded Lua Script: BGMScript
+[2024-11-30 16:34:59] Loaded Lua Script: BulletScript
+[2024-11-30 16:34:59] Loaded Lua Script: Button
+[2024-11-30 16:34:59] Loaded Lua Script: Cursor
+[2024-11-30 16:34:59] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:34:59] Loaded Lua Script: EnemyScript
+[2024-11-30 16:34:59] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:34:59] Loaded Lua Script: HUDScript
+[2024-11-30 16:34:59] Loaded Lua Script: LevelLoader
+[2024-11-30 16:34:59] Loaded Lua Script: LuaTest
+[2024-11-30 16:34:59] Loaded Lua Script: PauseScreen
+[2024-11-30 16:34:59] Loaded Lua Script: PlayerScript
+[2024-11-30 16:34:59] Loaded Lua Script: PortalScript
+[2024-11-30 16:34:59] Loaded Lua Script: RoomScript
+[2024-11-30 16:34:59] Loaded Lua Script: SliderScript
+[2024-11-30 16:34:59] ------ Game is Initialising ------
+[2024-11-30 16:34:59] ------ Game is Playing ------
+[2024-11-30 16:35:00] WARNING! Attempted to reference an inactive object!
+[2024-11-30 16:35:04] WARNING! Attempted to reference an inactive object!
+[2024-11-30 16:35:11] ------ Game is Loading ------
+[2024-11-30 16:35:11] Loaded Level: GameOver
+[2024-11-30 16:35:11] Total Object Count: 7
+[2024-11-30 16:35:11] ------ Game has Stopped ------
+[2024-11-30 16:35:11] Loaded Level: GameOver
+[2024-11-30 16:35:11] Total Object Count: 7
+[2024-11-30 16:35:11] ------ Game is Playing ------
+[2024-11-30 16:35:13] ------ Game is Loading ------
+[2024-11-30 16:35:13] Loaded Level: SampleLevel
+[2024-11-30 16:35:13] Total Object Count: 20
+[2024-11-30 16:35:13] ------ Game has Stopped ------
+[2024-11-30 16:35:13] Loaded Level: SampleLevel
+[2024-11-30 16:35:13] Total Object Count: 20
+[2024-11-30 16:35:13] ------ Game is Playing ------
+[2024-11-30 16:35:18] WARNING! Attempted to reference an inactive object!
+[2024-11-30 16:35:18] WARNING! Attempted to reference an inactive object!
+[2024-11-30 16:35:20] playerIdentifier: 13
+[2024-11-30 16:35:20] roomIdentifier: 11
+[2024-11-30 16:35:20] portalPrefab: Portal
+[2024-11-30 16:35:20] portalPosX: 800.0
+[2024-11-30 16:35:20] portalPosY: 80.0
+[2024-11-30 16:35:20] maxEnemyCount: 3
+[2024-11-30 16:35:20] enemyCount: 2
+[2024-11-30 16:35:20] reset: false
+[2024-11-30 16:35:20] clear: false
+[2024-11-30 16:35:24] Loaded Level: SampleLevel
+[2024-11-30 16:35:24] Total Object Count: 20
+[2024-11-30 16:35:24] ------ Game has Stopped ------
+[2024-11-30 16:37:30] Saved Prefab: Player
+[2024-11-30 16:37:31] Loaded Level: SampleLevel
+[2024-11-30 16:37:31] Total Object Count: 20
+[2024-11-30 16:37:31] Loaded Lua Script: BGMScript
+[2024-11-30 16:37:31] Loaded Lua Script: BulletScript
+[2024-11-30 16:37:31] Loaded Lua Script: Button
+[2024-11-30 16:37:31] Loaded Lua Script: Cursor
+[2024-11-30 16:37:31] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:37:31] Loaded Lua Script: EnemyScript
+[2024-11-30 16:37:31] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:37:31] Loaded Lua Script: HUDScript
+[2024-11-30 16:37:31] Loaded Lua Script: LevelLoader
+[2024-11-30 16:37:31] Loaded Lua Script: LuaTest
+[2024-11-30 16:37:31] Loaded Lua Script: PauseScreen
+[2024-11-30 16:37:31] Loaded Lua Script: PlayerScript
+[2024-11-30 16:37:31] Loaded Lua Script: PortalScript
+[2024-11-30 16:37:31] Loaded Lua Script: RoomScript
+[2024-11-30 16:37:31] Loaded Lua Script: SliderScript
+[2024-11-30 16:37:31] ------ Game is Initialising ------
+[2024-11-30 16:37:31] ------ Game is Playing ------
+[2024-11-30 16:37:34] Loaded Level: SampleLevel
+[2024-11-30 16:37:34] Total Object Count: 20
+[2024-11-30 16:37:34] ------ Game has Stopped ------
+[2024-11-30 16:40:05] Loaded Level: SampleLevel
+[2024-11-30 16:40:05] Total Object Count: 20
+[2024-11-30 16:40:05] Loaded Lua Script: BGMScript
+[2024-11-30 16:40:05] Loaded Lua Script: BulletScript
+[2024-11-30 16:40:05] Loaded Lua Script: Button
+[2024-11-30 16:40:05] Loaded Lua Script: Cursor
+[2024-11-30 16:40:05] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:40:05] Loaded Lua Script: EnemyScript
+[2024-11-30 16:40:05] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:40:05] Loaded Lua Script: HUDScript
+[2024-11-30 16:40:05] Loaded Lua Script: LevelLoader
+[2024-11-30 16:40:05] Loaded Lua Script: LuaTest
+[2024-11-30 16:40:05] Loaded Lua Script: PauseScreen
+[2024-11-30 16:40:05] Loaded Lua Script: PlayerScript
+[2024-11-30 16:40:05] Loaded Lua Script: PortalScript
+[2024-11-30 16:40:05] Loaded Lua Script: RoomScript
+[2024-11-30 16:40:05] Loaded Lua Script: SliderScript
+[2024-11-30 16:40:05] ------ Game is Initialising ------
+[2024-11-30 16:40:05] ------ Game is Playing ------
+[2024-11-30 16:40:07] playerIdentifier: 13
+[2024-11-30 16:40:07] roomIdentifier: 11
+[2024-11-30 16:40:07] portalPrefab: Portal
+[2024-11-30 16:40:07] portalPosX: 800.0
+[2024-11-30 16:40:07] portalPosY: 80.0
+[2024-11-30 16:40:07] maxEnemyCount: 3
+[2024-11-30 16:40:07] enemyCount: 1
+[2024-11-30 16:40:07] reset: false
+[2024-11-30 16:40:07] clear: false
+[2024-11-30 16:40:11] Loaded Level: SampleLevel
+[2024-11-30 16:40:11] Total Object Count: 20
+[2024-11-30 16:40:11] ------ Game has Stopped ------
+[2024-11-30 16:40:38] Loaded Level: SampleLevel
+[2024-11-30 16:40:38] Total Object Count: 20
+[2024-11-30 16:40:38] Loaded Lua Script: BGMScript
+[2024-11-30 16:40:38] Loaded Lua Script: BulletScript
+[2024-11-30 16:40:38] Loaded Lua Script: Button
+[2024-11-30 16:40:38] Loaded Lua Script: Cursor
+[2024-11-30 16:40:38] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:40:38] Loaded Lua Script: EnemyScript
+[2024-11-30 16:40:38] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:40:38] Loaded Lua Script: HUDScript
+[2024-11-30 16:40:38] Loaded Lua Script: LevelLoader
+[2024-11-30 16:40:38] Loaded Lua Script: LuaTest
+[2024-11-30 16:40:38] Loaded Lua Script: PauseScreen
+[2024-11-30 16:40:38] Loaded Lua Script: PlayerScript
+[2024-11-30 16:40:38] Loaded Lua Script: PortalScript
+[2024-11-30 16:40:38] Loaded Lua Script: RoomScript
+[2024-11-30 16:40:38] Loaded Lua Script: SliderScript
+[2024-11-30 16:40:38] ------ Game is Initialising ------
+[2024-11-30 16:40:38] ------ Game is Playing ------
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:39] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:40] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:41] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:42] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:43] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:44] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] playerIdentifier: 13
+[2024-11-30 16:40:45] roomIdentifier: 11
+[2024-11-30 16:40:45] portalPrefab: Portal
+[2024-11-30 16:40:45] portalPosX: 800.0
+[2024-11-30 16:40:45] portalPosY: 80.0
+[2024-11-30 16:40:45] maxEnemyCount: 3
+[2024-11-30 16:40:45] enemyCount: 2
+[2024-11-30 16:40:45] reset: false
+[2024-11-30 16:40:45] clear: false
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:45] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:46] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:40:48] Loaded Level: SampleLevel
+[2024-11-30 16:40:48] Total Object Count: 20
+[2024-11-30 16:40:48] ------ Game has Stopped ------
+[2024-11-30 16:41:19] Loaded Level: SampleLevel
+[2024-11-30 16:41:19] Total Object Count: 20
+[2024-11-30 16:41:19] Loaded Lua Script: BGMScript
+[2024-11-30 16:41:19] Loaded Lua Script: BulletScript
+[2024-11-30 16:41:19] Loaded Lua Script: Button
+[2024-11-30 16:41:19] Loaded Lua Script: Cursor
+[2024-11-30 16:41:19] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:41:19] Loaded Lua Script: EnemyScript
+[2024-11-30 16:41:19] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:41:19] Loaded Lua Script: HUDScript
+[2024-11-30 16:41:19] Loaded Lua Script: LevelLoader
+[2024-11-30 16:41:19] Loaded Lua Script: LuaTest
+[2024-11-30 16:41:19] Loaded Lua Script: PauseScreen
+[2024-11-30 16:41:19] Loaded Lua Script: PlayerScript
+[2024-11-30 16:41:19] Loaded Lua Script: PortalScript
+[2024-11-30 16:41:19] Loaded Lua Script: RoomScript
+[2024-11-30 16:41:19] Loaded Lua Script: SliderScript
+[2024-11-30 16:41:19] ------ Game is Initialising ------
+[2024-11-30 16:41:19] ------ Game is Playing ------
+[2024-11-30 16:41:20] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:20] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:20] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:20] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:20] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:20] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:20] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:21] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:22] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] playerIdentifier: 13
+[2024-11-30 16:41:23] roomIdentifier: 11
+[2024-11-30 16:41:23] portalPrefab: Portal
+[2024-11-30 16:41:23] portalPosX: 800.0
+[2024-11-30 16:41:23] portalPosY: 80.0
+[2024-11-30 16:41:23] maxEnemyCount: 3
+[2024-11-30 16:41:23] enemyCount: 1
+[2024-11-30 16:41:23] reset: false
+[2024-11-30 16:41:23] clear: false
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:23] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:24] Error calling 'Update': Assets/Scripts/BulletScript.lua:57: attempt to index a nil value (global 'physics')
+stack traceback:
+	Assets/Scripts/BulletScript.lua:57: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:27] Loaded Level: SampleLevel
+[2024-11-30 16:41:27] Total Object Count: 20
+[2024-11-30 16:41:27] ------ Game has Stopped ------
+[2024-11-30 16:41:41] Loaded Level: SampleLevel
+[2024-11-30 16:41:41] Total Object Count: 20
+[2024-11-30 16:41:41] Loaded Lua Script: BGMScript
+[2024-11-30 16:41:41] Loaded Lua Script: BulletScript
+[2024-11-30 16:41:41] Loaded Lua Script: Button
+[2024-11-30 16:41:41] Loaded Lua Script: Cursor
+[2024-11-30 16:41:41] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:41:41] Loaded Lua Script: EnemyScript
+[2024-11-30 16:41:41] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:41:41] Loaded Lua Script: HUDScript
+[2024-11-30 16:41:41] Loaded Lua Script: LevelLoader
+[2024-11-30 16:41:41] Loaded Lua Script: LuaTest
+[2024-11-30 16:41:41] Loaded Lua Script: PauseScreen
+[2024-11-30 16:41:41] Loaded Lua Script: PlayerScript
+[2024-11-30 16:41:41] Loaded Lua Script: PortalScript
+[2024-11-30 16:41:41] Loaded Lua Script: RoomScript
+[2024-11-30 16:41:41] Loaded Lua Script: SliderScript
+[2024-11-30 16:41:41] ------ Game is Initialising ------
+[2024-11-30 16:41:41] ------ Game is Playing ------
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:43] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:44] Error calling 'Update': stack index 3, expected userdata, received number: value is not a valid userdata (bad argument into 'void(Vector2D)')
+stack traceback:
+	[C]: in metamethod 'newindex'
+	Assets/Scripts/BulletScript.lua:59: in function <Assets/Scripts/BulletScript.lua:38>
+[2024-11-30 16:41:45] Loaded Level: SampleLevel
+[2024-11-30 16:41:45] Total Object Count: 20
+[2024-11-30 16:41:45] ------ Game has Stopped ------
+[2024-11-30 16:42:13] Loaded Level: SampleLevel
+[2024-11-30 16:42:13] Total Object Count: 20
+[2024-11-30 16:42:13] Loaded Lua Script: BGMScript
+[2024-11-30 16:42:13] Loaded Lua Script: BulletScript
+[2024-11-30 16:42:13] Loaded Lua Script: Button
+[2024-11-30 16:42:13] Loaded Lua Script: Cursor
+[2024-11-30 16:42:13] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:42:13] Loaded Lua Script: EnemyScript
+[2024-11-30 16:42:13] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:42:13] Loaded Lua Script: HUDScript
+[2024-11-30 16:42:13] Loaded Lua Script: LevelLoader
+[2024-11-30 16:42:13] Loaded Lua Script: LuaTest
+[2024-11-30 16:42:13] Loaded Lua Script: PauseScreen
+[2024-11-30 16:42:13] Loaded Lua Script: PlayerScript
+[2024-11-30 16:42:13] Loaded Lua Script: PortalScript
+[2024-11-30 16:42:13] Loaded Lua Script: RoomScript
+[2024-11-30 16:42:13] Loaded Lua Script: SliderScript
+[2024-11-30 16:42:13] ------ Game is Initialising ------
+[2024-11-30 16:42:13] ------ Game is Playing ------
+[2024-11-30 16:42:16] playerIdentifier: 13
+[2024-11-30 16:42:16] roomIdentifier: 11
+[2024-11-30 16:42:16] portalPrefab: Portal
+[2024-11-30 16:42:16] portalPosX: 800.0
+[2024-11-30 16:42:16] portalPosY: 80.0
+[2024-11-30 16:42:16] maxEnemyCount: 3
+[2024-11-30 16:42:16] enemyCount: 1
+[2024-11-30 16:42:16] reset: false
+[2024-11-30 16:42:16] clear: false
+[2024-11-30 16:42:36] Loaded Level: SampleLevel
+[2024-11-30 16:42:36] Total Object Count: 20
+[2024-11-30 16:42:36] ------ Game has Stopped ------
+[2024-11-30 16:42:36] Loaded Level: SampleLevel
+[2024-11-30 16:42:36] Total Object Count: 20
+[2024-11-30 16:42:36] Loaded Lua Script: BGMScript
+[2024-11-30 16:42:36] Loaded Lua Script: BulletScript
+[2024-11-30 16:42:36] Loaded Lua Script: Button
+[2024-11-30 16:42:36] Loaded Lua Script: Cursor
+[2024-11-30 16:42:36] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:42:36] Loaded Lua Script: EnemyScript
+[2024-11-30 16:42:36] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:42:36] Loaded Lua Script: HUDScript
+[2024-11-30 16:42:36] Loaded Lua Script: LevelLoader
+[2024-11-30 16:42:36] Loaded Lua Script: LuaTest
+[2024-11-30 16:42:36] Loaded Lua Script: PauseScreen
+[2024-11-30 16:42:36] Loaded Lua Script: PlayerScript
+[2024-11-30 16:42:36] Loaded Lua Script: PortalScript
+[2024-11-30 16:42:36] Loaded Lua Script: RoomScript
+[2024-11-30 16:42:36] Loaded Lua Script: SliderScript
+[2024-11-30 16:42:36] ------ Game is Initialising ------
+[2024-11-30 16:42:36] ------ Game is Playing ------
+[2024-11-30 16:42:39] playerIdentifier: 13
+[2024-11-30 16:42:39] roomIdentifier: 11
+[2024-11-30 16:42:39] portalPrefab: Portal
+[2024-11-30 16:42:39] portalPosX: 800.0
+[2024-11-30 16:42:39] portalPosY: 80.0
+[2024-11-30 16:42:39] maxEnemyCount: 3
+[2024-11-30 16:42:39] enemyCount: 1
+[2024-11-30 16:42:39] reset: false
+[2024-11-30 16:42:39] clear: false
+[2024-11-30 16:42:46] Loaded Level: SampleLevel
+[2024-11-30 16:42:46] Total Object Count: 20
+[2024-11-30 16:42:46] ------ Game has Stopped ------
+[2024-11-30 16:43:04] Loaded Level: SampleLevel
+[2024-11-30 16:43:04] Total Object Count: 20
+[2024-11-30 16:43:04] Loaded Lua Script: BGMScript
+[2024-11-30 16:43:04] Loaded Lua Script: BulletScript
+[2024-11-30 16:43:04] Loaded Lua Script: Button
+[2024-11-30 16:43:04] Loaded Lua Script: Cursor
+[2024-11-30 16:43:04] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:43:04] Loaded Lua Script: EnemyScript
+[2024-11-30 16:43:04] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:43:04] Loaded Lua Script: HUDScript
+[2024-11-30 16:43:04] Loaded Lua Script: LevelLoader
+[2024-11-30 16:43:04] Loaded Lua Script: LuaTest
+[2024-11-30 16:43:04] Loaded Lua Script: PauseScreen
+[2024-11-30 16:43:04] Loaded Lua Script: PlayerScript
+[2024-11-30 16:43:04] Loaded Lua Script: PortalScript
+[2024-11-30 16:43:04] Loaded Lua Script: RoomScript
+[2024-11-30 16:43:04] Loaded Lua Script: SliderScript
+[2024-11-30 16:43:04] ------ Game is Initialising ------
+[2024-11-30 16:43:04] ------ Game is Playing ------
+[2024-11-30 16:43:07] playerIdentifier: 13
+[2024-11-30 16:43:07] roomIdentifier: 11
+[2024-11-30 16:43:07] portalPrefab: Portal
+[2024-11-30 16:43:07] portalPosX: 800.0
+[2024-11-30 16:43:07] portalPosY: 80.0
+[2024-11-30 16:43:07] maxEnemyCount: 3
+[2024-11-30 16:43:07] enemyCount: 1
+[2024-11-30 16:43:07] reset: false
+[2024-11-30 16:43:07] clear: false
+[2024-11-30 16:43:20] Loaded Level: SampleLevel
+[2024-11-30 16:43:20] Total Object Count: 20
+[2024-11-30 16:43:20] ------ Game has Stopped ------
+[2024-11-30 16:43:48] Loaded Level: SampleLevel
+[2024-11-30 16:43:48] Total Object Count: 20
+[2024-11-30 16:43:48] Loaded Lua Script: BGMScript
+[2024-11-30 16:43:48] Loaded Lua Script: BulletScript
+[2024-11-30 16:43:48] Loaded Lua Script: Button
+[2024-11-30 16:43:48] Loaded Lua Script: Cursor
+[2024-11-30 16:43:48] Loaded Lua Script: CutsceneScript
+[2024-11-30 16:43:48] Loaded Lua Script: EnemyScript
+[2024-11-30 16:43:48] Loaded Lua Script: FullscreenButton
+[2024-11-30 16:43:48] Loaded Lua Script: HUDScript
+[2024-11-30 16:43:48] Loaded Lua Script: LevelLoader
+[2024-11-30 16:43:48] Loaded Lua Script: LuaTest
+[2024-11-30 16:43:48] Loaded Lua Script: PauseScreen
+[2024-11-30 16:43:48] Loaded Lua Script: PlayerScript
+[2024-11-30 16:43:48] Loaded Lua Script: PortalScript
+[2024-11-30 16:43:48] Loaded Lua Script: RoomScript
+[2024-11-30 16:43:48] Loaded Lua Script: SliderScript
+[2024-11-30 16:43:48] ------ Game is Initialising ------
+[2024-11-30 16:43:48] ------ Game is Playing ------
+[2024-11-30 16:43:52] WARNING! Attempted to reference an inactive object!
+[2024-11-30 16:43:55] WARNING! Attempted to reference an inactive object!
+[2024-11-30 16:43:55] playerIdentifier: 13
+[2024-11-30 16:43:55] roomIdentifier: 11
+[2024-11-30 16:43:55] portalPrefab: Portal
+[2024-11-30 16:43:55] portalPosX: 800.0
+[2024-11-30 16:43:55] portalPosY: 80.0
+[2024-11-30 16:43:55] maxEnemyCount: 3
+[2024-11-30 16:43:55] enemyCount: 2
+[2024-11-30 16:43:55] reset: false
+[2024-11-30 16:43:55] clear: false
+[2024-11-30 16:44:11] Loaded Level: SampleLevel
+[2024-11-30 16:44:11] Total Object Count: 20
+[2024-11-30 16:44:11] ------ Game has Stopped ------
+
+Error Message: file_size: The system cannot find the file specified.: "Assets/Scripts/BulletScript.lua"
+====================================

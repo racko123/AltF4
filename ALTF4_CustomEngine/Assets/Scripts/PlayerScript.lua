@@ -46,7 +46,8 @@ function PlayerScript:Start(identifier)
     playerData.transform = GetTransform(identifier)
     playerData.audio = GetAudio(identifier)
     playerData.physics = GetPhysics(identifier)
-    
+    playerData.animation = GetAnimation(identifier)
+
     -- find images
     local h1 = FindObject("HUD_Heart_1")
     local h2 = FindObject("HUD_Heart_2")
@@ -65,7 +66,7 @@ function PlayerScript:Start(identifier)
     end
 end
 
-function PlayerScript:Takedamage(identifier)
+function PlayerScript:TakeDamage(identifier)
     local collision = GetCollision(identifier)
     timer = timer + DeltaTime()
     
@@ -79,6 +80,7 @@ function PlayerScript:Takedamage(identifier)
                 if playerHealth > 0 and timer > 1 then
                     --print("hit")
                     playerHealth = playerHealth - 1
+                    PlayAudioOneShot("PlayerDamaged", _G.sfxVolume)
                     timer = 0
                 end
             end
@@ -91,10 +93,8 @@ function PlayerScript:Takedamage(identifier)
     end
 
     if playerHealth <= 0 then
-        local params = {
-            sceneName = "GameOver"
-        }
-        CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+        playerData.animation.current = "death"
+        playerData.animation.setToStop = true  
         _G.currentGameState = 3
     end
 end
@@ -148,10 +148,43 @@ function PlayerScript:MovePlayer()
     if directionIndex then
         -- note that c++ index starts from 0
         playerData.force:SetForce(directionIndex - 1, true)
+        playerData.animation.current = "walk"
+    else
+        playerData.animation.current = "idle"
     end
 end
 
 function PlayerScript:Update(identifier)
+
+    -- player health UI
+    if playerHealth == 3 then
+        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.fullHeartImage
+    elseif playerHealth == 2 then
+        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
+    elseif playerHealth == 1 then
+        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.damagedHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
+    else
+        playerHealthUI.health1.texture = playerHealthUI.damagedHeartImage
+        playerHealthUI.health2.texture = playerHealthUI.damagedHeartImage
+        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
+    end
+
+    -- play the death animation
+    -- during this stage, it cannot be paused anyway
+    if playerData.animation.current == "death" and playerData.animation.isActive == false then
+        local params = {
+            sceneName = "GameOver",
+        }
+        CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+        return
+    end
+
     if not (_G.currentGameState == 1) then
         playerData.force:SetAllForces(false)
         return
@@ -174,26 +207,7 @@ function PlayerScript:Update(identifier)
 		PlayerScript:Shoot(identifier)
 	end
 
-    -- player health UI
-    if playerHealth == 3 then
-        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
-        playerHealthUI.health2.texture = playerHealthUI.fullHeartImage
-        playerHealthUI.health3.texture = playerHealthUI.fullHeartImage
-    elseif playerHealth == 2 then
-        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
-        playerHealthUI.health2.texture = playerHealthUI.fullHeartImage
-        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
-    elseif playerHealth == 1 then
-        playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
-        playerHealthUI.health2.texture = playerHealthUI.damagedHeartImage
-        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
-    else
-        playerHealthUI.health1.texture = playerHealthUI.damagedHeartImage
-        playerHealthUI.health2.texture = playerHealthUI.damagedHeartImage
-        playerHealthUI.health3.texture = playerHealthUI.damagedHeartImage
-    end
-
-    PlayerScript:Takedamage(identifier)
+    PlayerScript:TakeDamage(identifier)
 end
 
 function PlayerScript:Exit(identifier)

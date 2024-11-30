@@ -3,7 +3,7 @@ local datamap = {}
 local timer = 0
 
 function EnemyScript:Start(identifier)
-datamap[identifier] = {health = 3}
+datamap[identifier] = {health = 3, isDead = false}
 end
 
 -- Function that handles enemy health and damage logic
@@ -21,6 +21,7 @@ function EnemyScript:TakeDamage(identifier)
             if targetTransform.tag == 2 then
                 if datamap[identifier]["health"] > 0 and timer >= 0.5 then
                     datamap[identifier]["health"] = datamap[identifier]["health"] - 1
+                    PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
                     timer = 0
                 end
             end
@@ -28,8 +29,13 @@ function EnemyScript:TakeDamage(identifier)
     end
 
     if datamap[identifier]["health"] <= 0 then
-        local data = DestroyObject(identifier)
+        --local data = DestroyObject(identifier)
         _G.currentEnemyCount = _G.currentEnemyCount - 1
+
+        local slimeAnim = GetAnimation(identifier)
+        GetTransform(identifier).tag = 86 -- prevent unnecessary collisions
+        slimeAnim.current = "death"
+        slimeAnim.setToStop = true
     end
 
 end
@@ -38,9 +44,18 @@ function EnemyScript:Update(identifier)
     if not (_G.currentGameState == 1) then
         return
     end
+   
+    local anim = GetAnimation(identifier)
+    if anim.current == "death" then
+        if anim.isActive == false then
+            DestroyObject(identifier)
+        end
 
-    local pursuitDistance = 50
+        return
+    end
+
     local transform = GetTransform(identifier)
+    local pursuitDistance = 50 
     local target = FindObject("Player_Instance")
 
     if transform and target then
