@@ -102,7 +102,7 @@ int main()
 			Engine::GameState::Ready : Engine::GameState::Stopped, false);
 #else
 		gameEngine.GetSceneManager().SetGameState(Engine::GameState::Ready);
-		//Window::GLFWApplication::SetFullscreen();
+		Window::GLFWApplication::SetFullscreen();
 #endif
 
 		// Game loop
