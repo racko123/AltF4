@@ -41,16 +41,16 @@ function PlayerScript:Start(identifier)
     playerData.bulletSpeed = data.bulletSpeed
     playerData.bulletDuration = data.bulletDuration
     playerData.bulletPrefab = data.bulletPrefab
-    print("Start")
-    print(data.bulletDuration)
-        print(data.bulletSpeed)
-
+ 
     -- set references
     playerData.force = GetForces(identifier)
     playerData.transform = GetTransform(identifier)
     playerData.audio = GetAudio(identifier)
     playerData.physics = GetPhysics(identifier)
     playerData.animation = GetAnimation(identifier)
+	
+    -- scale for flipping direction
+    playerData.scaleX = playerData.transform.scale.x
 
     -- find images
     local h1 = FindObject("HUD_Heart_1")
@@ -134,12 +134,14 @@ function PlayerScript:MovePlayer()
     end
     if Input:CheckKeyHeld(KEY_A) then
         moveDirection = moveDirection + Vector2D(-1, 0)
+        playerData.transform.scale.x = playerData.scaleX
     end
     if Input:CheckKeyHeld(KEY_S) then
         moveDirection = moveDirection + Vector2D(0, 1)
     end
     if Input:CheckKeyHeld(KEY_D) then
         moveDirection = moveDirection + Vector2D(1, 0)
+        playerData.transform.scale.x = -playerData.scaleX
     end
 
     -- check if there is valid direction mapped
@@ -198,14 +200,6 @@ function PlayerScript:Update(identifier)
         return
     end
 
-    if not (_G.currentGameState == 1) then
-        playerData.force:SetAllForces(false)
-        return
-    end
-
-    -- player movement
-    PlayerScript:MovePlayer()
-
     -- walking sound
 	if playerData.physics.velocity.x == 0 and playerData.physics.velocity.y == 0 then
 		playerData.audio:Pause()
@@ -213,6 +207,18 @@ function PlayerScript:Update(identifier)
 		playerData.audio:Resume()
 		playerData.audio:SetVolume(_G.sfxVolume)
 	end
+
+    if not (_G.currentGameState == 1) then
+        playerData.force:SetAllForces(false)
+        
+        if not (playerData.animation.current == "death") then
+	playerData.animation.current = "idle"
+        end
+        return
+    end
+
+    -- player movement
+    PlayerScript:MovePlayer()
 	
 	-- play sounds
 	if Input:CheckMouseButtonTriggered(0) then

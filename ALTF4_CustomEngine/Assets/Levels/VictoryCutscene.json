@@ -3,18 +3,25 @@
     "Layers": {
         "Background": {
             "ID": [
-                14
+                18,
+                19
             ]
         },
         "Overlay": {
             "ID": [
-                13
+                17,
+                21
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                19
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 12,
+            "ID": 16,
             "Name": "AudioPlayer_Instance",
             "Prefab": "AudioPlayer",
             "DataComponent": {
@@ -28,27 +35,88 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 17,
             "Name": "LevelManager_Instance",
             "Prefab": "LevelManager"
         },
         {
-            "ID": 14,
+            "ID": 18,
             "Name": "Background_Instance",
             "Prefab": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    450.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    2361.0,
+                    1328.0625
+                ],
+                "Tag": 0
+            },
             "TextureComponent": {
-                "ModelReference": "VictoryScreen",
+                "ModelReference": "IntroCutscene",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 15,
+            "ID": 19,
+            "Name": "VictoryBackground",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "Victory_Background",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 20,
             "Name": "CutsceneManager",
             "LogicComponent": {
                 "Behaviour": "CutsceneScript"
             },
             "DataComponent": {
                 "Data": "duration = 3\nsceneName = Menu"
+            }
+        },
+        {
+            "ID": 21,
+            "Name": "Text",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    800.0,
+                    460.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            },
+            "TextComponent": {
+                "FontName": "Handwriting1",
+                "FontSize": 80.0,
+                "TextContent": "Thank you for playing!",
+                "TextAlignment": 2,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
             }
         }
     ]

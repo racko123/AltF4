@@ -76,13 +76,14 @@ function BulletScript:Update(identifier)
             end
 
             if targetTransform.tag == 3 then
-                --PlayAudioOneShot("Electricity_Spark", _G.sfxVolume * 0.05)
+                --PlayAudioOneShot("Electricity_Spark", _G.sfxVolume * 0.1)
             end
         end
     end
 
     -- bullet expires
     if data.current >= data.duration then
+        PlayAudioOneShot("Electricity_Spark", _G.sfxVolume * 0.1)
         local anim = GetAnimation(identifier)
         GetTransform(identifier).tag = 86 -- prevent unnecessary collisions
         anim.current = "impact"

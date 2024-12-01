@@ -1,7 +1,7 @@
 local LevelLoader = {}
 
 local fadeIn = false
-local isLoading = false
+_G.isLoading = false
 local elapsedTime = 0
 local duration = 1
 local defaultDuration = 1

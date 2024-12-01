@@ -557,10 +557,16 @@ void Editor::GameEditor::DrawAssetView()
 					if (ImGui::Button("Create GameObject with this Texture"))
 					{
 						size_t gameObject = gameEngine_.GetGameObjectManager().CreateGameObject();
+						// add transform
 						Engine::TransformComponent& tfComp = gameEngine_.GetGameObjectManager().
 							AddComponent<Engine::TransformComponent>(gameObject);
+						// add collision
+						gameEngine_.GetGameObjectManager().
+							AddComponent<Engine::CollisionComponent>(gameObject);
+						// add texture
 						Engine::TextureComponent& textComp = gameEngine_.GetGameObjectManager().
 							AddComponent<Engine::TextureComponent>(gameObject);
+						// set values
 						tfComp.position.Set(Window::GLFWApplication::windowDefaultWidth / 2.0f,
 							Window::GLFWApplication::windowDefaultHeight / 2.0f);
 						tfComp.scale = gameEngine_.GetAssetManager().GetTextureSize(fileName);
@@ -1589,6 +1595,16 @@ void Editor::GameEditor::DrawInspector()
 					//ImGui::Text("Render Layer:");
 					//ImGui::Combo("##TextureRenderLayer", &texture.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
 					//	static_cast<int>(gameEngine_.GetGraphicsManager().renderOrderNames.size()));
+
+					if (gameObjectManager.IsComponentActive<Engine::TransformComponent>(selectedIdentifier_) &&
+						currentTextureIndex != -1)
+					{
+						if (ImGui::Button("Revert to Image Defaults"))
+						{
+							gameObjectManager.GetComponent<Engine::TransformComponent>(selectedIdentifier_).scale
+								= gameEngine_.GetAssetManager().GetTextureSize(texture.modelRef_);
+						}
+					}
 
 					// Remove Component
 					if (ImGui::Button("Remove Texture"))

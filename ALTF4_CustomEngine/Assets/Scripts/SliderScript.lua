@@ -13,6 +13,9 @@ function SliderScript:Start(identifier)
 	local data = SliderScript:GetData(identifier)
 	local params = GetObjectData(identifier)
 	data.transform = GetTransform(identifier)
+	data.defaultScale = data.transform.scale * 1
+	data.hoverScale = data.transform.scale * 1.1
+	data.pressedScale = data.transform.scale * 0.95
 	
 	data.type = params.type
 	data.minX = params.minX
@@ -33,6 +36,13 @@ function SliderScript:Update(identifier)
 	local mousePos = Input:CheckMouseWorldPosition()
 
 	if IsPointInBox(mousePos, data.transform.position, data.transform.scale) then
+		
+		data.transform.scale = data.hoverScale
+
+		if Input:CheckMouseButtonHeld(0) then
+				data.transform.scale = data.pressedScale
+			end
+
 		if Input:CheckMouseButtonHeld(0) then
 			data.transform.position.x = mousePos.x
 
@@ -56,6 +66,8 @@ function SliderScript:Update(identifier)
 				CallExternWithParams("BGMScript", "SetSFX", 0, params)
 			end
 		end
+	else
+		data.transform.scale = data.defaultScale
 	end
 end
 
