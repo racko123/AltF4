@@ -450,11 +450,13 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  OBJECT MANAGEMENT
 	//===================//
 
+	// Create a prefab instance 
 	luaInterpretor.set_function("CreateInstance", [&services](std::string const& instanceName)
 		{
 			return services.GetGameObjectManager().CreatePrefabInstance(instanceName);
 		});
 
+	// Create a prefab instance with params
 	luaInterpretor.set_function("CreateInstanceWithParams", [&services](std::string const& instanceName, 
 		Vector2D const& position, std::string const& layer)
 		{
@@ -465,31 +467,37 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return newInstance;
 		});
 
+	// Create a clone of a object
 	luaInterpretor.set_function("CreateClone", [&services](size_t identifier)
 		{
 			return services.GetGameObjectManager().CreateClone(identifier);
 		});
 
+	// Destroy the object
 	luaInterpretor.set_function("DestroyObject", [&services](size_t identifier)
 		{
 			services.GetGameObjectManager().DestroyGameObject(identifier);
 		});
-
+	
+	// Find a objectID by name
 	luaInterpretor.set_function("FindObject", [&services](std::string const& name)
 		{
 			return services.GetGameObjectManager().FindGameObjectByName(name);
 		});
 
+	// Add a object to the layer
 	luaInterpretor.set_function("AddObjectToLayer", [&services](size_t identifier, std::string const& name)
 		{
 			return services.GetGameObjectManager().AddGameObjectToLayer(identifier, name);
 		});
 
+	// Remove a object from a layer
 	luaInterpretor.set_function("RemoveObjectToLayer", [&services](size_t identifier, std::string const& name)
 		{
 			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
 		});
 
+	// Get all objects from the layer chosen
 	luaInterpretor.set_function("GetObjectsFromLayer", [&services](std::string const& name)
 		{
 			return services.GetGameObjectManager().GetAllGameObjectsFromLayer(name);
@@ -502,18 +510,21 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	static std::random_device rd;
 	static std::default_random_engine dre(rd());
 
+	// Get random int number from a range
 	luaInterpretor.set_function("RandomInt", [](int min, int max)
 		{		
 			std::uniform_int_distribution<int> dist(min, max);
 			return dist(dre);
 		});
 
+	// Get random float number from a range
 	luaInterpretor.set_function("Random", [](float min, float max)
 		{
 			std::uniform_real_distribution<float> dist(min, max);
 			return dist(dre);
 		});
 
+	// Get a random vector from a range
 	luaInterpretor.set_function("RandomVector2D", [](Vector2D min, Vector2D max)
 		{
 			// Ensure valid input (min should be less than max)
@@ -535,6 +546,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  CAMERA
 	//===================//
 
+	// Get the position of the camera
 	luaInterpretor.set_function("GetCameraPosition", [&services]()
 		{
 			size_t id = services.GetCameraManager().GetActiveCamera();
@@ -551,11 +563,13 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  EXTERN CALLS
 	//===================//
 
+	// Call external script function with a identifier
 	luaInterpretor.set_function("CallExtern", [&services](std::string const& behaviourName, std::string const& functionName, size_t identifier)
 		{
 			services.GetScriptingManager().CallExtern(behaviourName, functionName, identifier);
 		});
 
+	// Call external script function with a identifier with params
 	luaInterpretor.set_function("CallExternWithParams", [&services](std::string const& behaviourName, std::string const& functionName, size_t identifier, sol::table table)
 		{
 			services.GetScriptingManager().CallExternWithParams(behaviourName, functionName, identifier, table);
@@ -565,16 +579,19 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  SCENE MANAGEMENT
 	//===================//
 
+	// Quit application
 	luaInterpretor.set_function("QuitApplication", [&services]()
 		{
 			services.GetSceneManager().SetGameState(Engine::GameState::Stopping);
 		});
 
+	// Get the name of the current scene
 	luaInterpretor.set_function("GetCurrentScene", [&services]()
 		{
 			return services.GetSceneManager().GetCurrentSceneName();
 		});
 
+	// Load a new scene
 	luaInterpretor.set_function("LoadScene", [&services](std::string const& name)
 		{
 			try
@@ -592,11 +609,13 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  SYSTEM TIME
 	//===================//
 
+	// Get the delta time
 	luaInterpretor.set_function("DeltaTime", []()
 		{
 			return static_cast<float>(Window::GLFWApplication::deltaTime);
 		});
 
+	// Get the fixed delta time
 	luaInterpretor.set_function("FixedDeltaTime", []()
 		{
 			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
@@ -605,17 +624,20 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//===================//
 	//  GLFW SETTINGS
 	//===================//
-
+	
+	// Set the cursor to visible
 	luaInterpretor.set_function("SetCursorVisible", [](bool active)
 		{
 			Window::GLFWApplication::SetCursorVisible(active);
 		});
 
+	// Set the applicaation to full screen
 	luaInterpretor.set_function("SetFullscreen", []()
 		{
 			Window::GLFWApplication::SetFullscreen();
 		});
 
+	// Set the application to windowed screen
 	luaInterpretor.set_function("SetWindowed", []()
 		{
 			Window::GLFWApplication::SetWindowed();

@@ -58,15 +58,21 @@ namespace Engine
             size_t totalFrame; // Total number of frames
         };
 
-        void LoadAnimation(); // Loads all animations into the system
-        void Clear(); // Clears all loaded animations
+        // Loads all animations created in Assets/Animation into the system
+        void LoadAnimation(); 
+
+        // Clears all loaded animations
+        void Clear(); 
 
         // Directory for animation assets
         static inline std::string const animationFileDirectory = "Assets/Animation/";
 
-        std::unordered_map<AnimationName, Animation> animationMap; // Maps animation names to animations
-        GraphicsManager& graphicsManager; // Reference to the graphics manager
-        AssetManager& assetManager; // Reference to the asset manager
+        // Maps animation names to animations
+        std::unordered_map<AnimationName, Animation> animationMap; 
+        // Reference to the graphics manager
+        GraphicsManager& graphicsManager; 
+        // Reference to the asset manager
+        AssetManager& assetManager; 
     };
 }
 

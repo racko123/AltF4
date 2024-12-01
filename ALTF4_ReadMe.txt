@@ -31,6 +31,25 @@ Demo Input:
 	  through to a new game until F2 is pressed again.
 - F3 key: Brings the player to the end of the game to the victory screen.
 
+Working Features:
+- Movement
+- Lightning Rod Shooting
+- Lightning Rod Projectile richochet behaviour
+- Combat & Health System
+- Slime Enemy
+- Beholder Enemy
+- Enemy Spawning at a random position
+- Player Win & Lose condition
+- Room to room portal
+- Locking & unlocking of doors
+- Audio System
+
+Known Bugs:
+"Collision System:
+- Player collision with wall is not properly done
+- Bullet richochets weirdly on extreme edges of walls 
+- Bullet can collide with each other
+
 Team Members:
 Jun Kiat (junkiat.lim@digipen.edu)
 	Product Manager, Production / Graphics Champion
