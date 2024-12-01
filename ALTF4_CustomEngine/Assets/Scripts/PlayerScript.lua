@@ -159,6 +159,7 @@ function PlayerScript:Update(identifier)
 
     -- God Mode cheat code
     if Input:CheckKeyTriggered(KEY_F2) then
+        PlayAudioOneShot("PickUpSound", _G.sfxVolume)
         godMode = not godMode
     end
 
