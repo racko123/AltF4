@@ -45,8 +45,8 @@ namespace Engine
     // Create Axis Aligned Bounding Box (AABB) collision for the object
     AABB CollisionComponent::CreateAABB(const Vector2D& pos) const
     {
-        Vector2D minPoint = { pos.x - size.x * scale.x, pos.y - size.y * scale.y };
-        Vector2D maxPoint = { pos.x + size.x * scale.x, pos.y + size.y * scale.y };
+        Vector2D minPoint = { pos.x - size.x * fabs(scale.x), pos.y - size.y * fabs(scale.y) };
+        Vector2D maxPoint = { pos.x + size.x * fabs(scale.x), pos.y + size.y * fabs(scale.y) };
 
         return AABB(minPoint, maxPoint);
     }
@@ -64,8 +64,8 @@ namespace Engine
     // Update the AABB based on current position, size, and scale
     void CollisionComponent::UpdateAABB()
     {
-        Vector2D halfX(size.x * scale.x * 0.5f, 0); // half width
-        Vector2D halfY(0, size.y * scale.y * 0.5f); // half height
+        Vector2D halfX(size.x * fabs(scale.x) * 0.5f, 0); // half width
+        Vector2D halfY(0, size.y * fabs(scale.y) * 0.5f); // half height
 
         Vector2D bottomLeft = position - halfX - halfY;
         Vector2D topRight = position + halfX + halfY;
@@ -76,7 +76,7 @@ namespace Engine
     // Create Circle collision for the object
     Circle CollisionComponent::CreateCircle(const Vector2D& newPosition) const
     {
-        float radius = size.x * 0.5f * scale.x;
+        float radius = fabs(scale.x) * 0.5f * fabs(scale.x);
         return Circle(newPosition, radius);
     }
 
@@ -98,11 +98,11 @@ namespace Engine
 
     LineSegment CollisionComponent::CreateLine(const Vector2D& newPosition) const
     {
-        Vector2D startPt = { newPosition.x - size.x * scale.x * 0.5f,
-                             newPosition.y - size.y * scale.y * 0.5f };
+        Vector2D startPt = { newPosition.x - size.x * fabs(scale.x) * 0.5f,
+                             newPosition.y - size.y * fabs(scale.y) * 0.5f };
 
-        Vector2D endPt   = { newPosition.x + size.x * scale.x * 0.5f,
-                             newPosition.y + size.y * scale.y * 0.5f };
+        Vector2D endPt   = { newPosition.x + size.x * fabs(scale.x) * 0.5f,
+                             newPosition.y + size.y * fabs(scale.y) * 0.5f };
 
         return LineSegment(startPt, endPt);
     }

@@ -736,7 +736,9 @@ void Editor::GameEditor::DrawSceneHierachy()
 	// Game Object Hierachy
 	// flag to check if an item is clicked in the editor
 	bool itemClicked = false;
-	for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
+	std::vector<size_t> gameObjectList = gameEngine_.GetGameObjectManager().GetAllActiveGameObjects();
+	std::sort(gameObjectList.begin(), gameObjectList.end());
+	for (size_t identifier : gameObjectList)
 	{
 		std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
 		std::string displayName = objectName + " (ID: " + std::to_string(identifier) + ")";
