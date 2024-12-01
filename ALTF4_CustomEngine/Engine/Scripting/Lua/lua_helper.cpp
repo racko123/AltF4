@@ -414,7 +414,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			while (std::getline(iss, line))
 			{
 				size_t equalPos = line.find('=');
-				if (equalPos == std::string::npos) continue; 
+				if (equalPos == std::string::npos) continue;
 
 				std::string key = line.substr(0, equalPos);
 				std::string value = line.substr(equalPos + 1);
@@ -425,24 +425,29 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 				try 
 				{
-					// check if it is an integer or float based on '.'
-					if (value.find_first_of('.') == std::string::npos)
-					{
-						int numericValue = std::stoi(value);
-						paramTable[key] = numericValue;				
-					}
-					else
-					{
-						float numericValue = std::stof(value);
-						paramTable[key] = numericValue;
-					}
+					if (!value.empty() && std::all_of(value.begin(), value.end(), ::isdigit)) 
+						{
+							paramTable[key] = std::stoi(value);
+						}
+					else 
+						{
+							std::istringstream iss(value);
+							float f;
+							if ((iss >> f) && (iss.eof()))
+							{
+								paramTable[key] = std::stof(value);
+							}
+							else
+							{
+								paramTable[key] = value; // Assign as string if not numeric
+							}
+						}
 				}
-				catch (...) // ignore all errors
+				catch (...) 
 				{
-					paramTable[key] = value;
+					paramTable[key] = value; // Fallback in case of unexpected error
 				}
 			}
-
 			return paramTable;
 		});
 
