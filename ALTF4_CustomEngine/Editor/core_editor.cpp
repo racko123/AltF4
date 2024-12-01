@@ -562,8 +562,11 @@ void Editor::GameEditor::DrawAssetView()
 						// add transform
 						Engine::TransformComponent& tfComp = gameEngine_.GetGameObjectManager().
 							AddComponent<Engine::TransformComponent>(gameObject);
-						// add collision
+						// add physics
 						gameEngine_.GetGameObjectManager().
+							AddComponent<Engine::PhysicsComponent>(gameObject);
+						// add collision
+						Engine::CollisionComponent& colComp = gameEngine_.GetGameObjectManager().
 							AddComponent<Engine::CollisionComponent>(gameObject);
 						// add texture
 						Engine::TextureComponent& textComp = gameEngine_.GetGameObjectManager().
@@ -574,6 +577,7 @@ void Editor::GameEditor::DrawAssetView()
 						tfComp.scale = gameEngine_.GetAssetManager().GetTextureSize(fileName);
 						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
 						textComp.modelRef_ = fileName;
+						colComp.SetCollisionType(CollisionType::Rectangle);
 						changeHistory_.RecordState(gameObject, Editor::ChangeType::CreateGameObject);
 					}
 				}
