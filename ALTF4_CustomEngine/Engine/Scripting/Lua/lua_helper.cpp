@@ -426,22 +426,22 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				try 
 				{
 					if (!value.empty() && std::all_of(value.begin(), value.end(), ::isdigit)) 
-						{
-							paramTable[key] = std::stoi(value);
-						}
+					{
+						paramTable[key] = std::stoi(value);
+					}
 					else 
+					{
+						std::istringstream iss_value(value);
+						float f;
+						if ((iss_value >> f) && (iss_value.eof()))
 						{
-							std::istringstream iss_value(value);
-							float f;
-							if ((iss_value >> f) && (iss_value.eof()))
-								{
-									paramTable[key] = std::stof(value);
-								}
-							else
-								{
-									paramTable[key] = value; // Assign as string if not numeric
-								}
+							paramTable[key] = std::stof(value);
 						}
+						else
+						{
+							paramTable[key] = value; // Assign as string if not numeric
+						}
+					}
 				}
 				catch (...) 
 				{
