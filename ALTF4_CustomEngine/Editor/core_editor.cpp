@@ -40,6 +40,7 @@ void Editor::GameEditor::DrawEditorGUI()
 					if (gameEngine_.GetScriptingManager().LoadLuaScripts() == true)
 					{
 						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
+						changeHistory_.ClearLogs();
 						ImGui::SetWindowFocus("Game View");
 					}
 					else
@@ -55,6 +56,7 @@ void Editor::GameEditor::DrawEditorGUI()
 					if (gameEngine_.GetScriptingManager().LoadLuaScripts() == true)
 					{
 						gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Ready);
+						changeHistory_.ClearLogs();
 						ImGui::SetWindowFocus("Game View"); 
 						Window::GLFWApplication::mode = Window::LaunchMode::Standalone;
 					}
@@ -207,10 +209,10 @@ void Editor::GameEditor::DrawEditorGUI()
 	}
 
 	// Redo button
-	if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Y))
-	{
-		changeHistory_.RedoChange();
-	}
+	//if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Y))
+	//{
+	//	changeHistory_.RedoChange();
+	//}
 }
 
 void Editor::GameEditor::InitialiseFileDropCallback()
@@ -692,6 +694,8 @@ void Editor::GameEditor::DrawSceneHierachy()
 
 	if (ImGui::Button("Load Level"))
 	{
+		changeHistory_.ClearLogs();
+
 		fileFinder_.UseFileFinder("Choose Level To Load", "Assets/Levels", ".json",
 			[this](std::string const& fileName)
 			{
@@ -738,10 +742,10 @@ void Editor::GameEditor::DrawSceneHierachy()
 	bool itemClicked = false;
 	std::vector<size_t> gameObjectList = gameEngine_.GetGameObjectManager().GetAllActiveGameObjects();
 	std::sort(gameObjectList.begin(), gameObjectList.end());
-	for (size_t identifier : gameObjectList)
+	for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 	{
 		std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
-		std::string displayName = objectName + " (ID: " + std::to_string(identifier) + ")";
+		std::string displayName = objectName + "##(ID: " + std::to_string(identifier) + ")";
 
 		if (ImGui::Selectable(displayName.c_str(), selectedIdentifier_ == identifier))
 		{

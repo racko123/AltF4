@@ -57,6 +57,9 @@ namespace Editor
 			// records the current state of the game object
 			void RecordState(size_t index, ChangeType type = ChangeType::UpdateGameObject);
 
+			// clear all change logs
+			void ClearLogs();
+
 			// undo a change, reverting to a previous state for the game object
 			bool UndoChange();
 

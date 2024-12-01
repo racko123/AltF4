@@ -201,7 +201,7 @@ function PlayerScript:Update(identifier)
     end
 
     -- player health UI
-    if playerHealth == 3 then
+    if playerHealth >= 3 then
         playerHealthUI.health1.texture = playerHealthUI.fullHeartImage
         playerHealthUI.health2.texture = playerHealthUI.fullHeartImage
         playerHealthUI.health3.texture = playerHealthUI.fullHeartImage

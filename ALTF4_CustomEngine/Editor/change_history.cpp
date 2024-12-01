@@ -87,6 +87,13 @@ void Editor::ChangeHistory::RecordState(size_t index, ChangeType type)
 	}
 }
 
+void Editor::ChangeHistory::ClearLogs()
+{
+	isPreviousStateSet_ = false;
+	backLogs_.clear();
+	frontLogs_.clear();
+}
+
 bool Editor::ChangeHistory::UndoChange()
 {
 	if (backLogs_.empty() == true)
@@ -150,6 +157,7 @@ bool Editor::ChangeHistory::UndoChange()
 
 	backLogs_.pop_back();
 	frontLogs_.push_back(stateToApply);
+	isPreviousStateSet_ = false;
 	return true;
 }
 
