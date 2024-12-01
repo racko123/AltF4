@@ -122,7 +122,7 @@ function PlayerScript:Shoot(identifier)
 end
 
 -- move function
-function PlayerScript:MovePlayer()
+function PlayerScript:MovePlayer(identifier)
     local moveDirection = Vector2D(0, 0)
 
     -- reset all forces
@@ -143,6 +143,34 @@ function PlayerScript:MovePlayer()
         moveDirection = moveDirection + Vector2D(1, 0)
         playerData.transform.scale.x = -playerData.scaleX
     end
+
+    local collision = GetCollision(identifier)
+    if collision:IsColliding() then
+        local collisionTargets = collision:GetTargets()
+        for i = 1, #collisionTargets do
+            local targetTransform = GetTransform(collisionTargets[i])
+            if targetTransform.tag == 3 then
+                local playerPos = playerData.transform.position
+                local targetPos = targetTransform.position
+
+                if moveDirection.x > 0 and playerPos.x < targetPos.x then
+                    moveDirection.x = 0 -- Stop movement to the right
+                elseif moveDirection.x < 0 and playerPos.x > targetPos.x then
+                    moveDirection.x = 0 -- Stop movement to the left
+                end
+            elseif targetTransform.tag == 4 then
+                local playerPos = playerData.transform.position
+                local targetPos = targetTransform.position
+
+                if moveDirection.y > 0 and playerPos.y < targetPos.y then
+                    moveDirection.y = 0 -- Stop movement downward
+                elseif moveDirection.y < 0 and playerPos.y > targetPos.y then
+                    moveDirection.y = 0 -- Stop movement upward
+                end
+            end
+        end      
+    end
+
 
     -- check if there is valid direction mapped
     local directionIndex = GetDirectionIndex(moveDirection)
@@ -219,7 +247,7 @@ function PlayerScript:Update(identifier)
     end
 
     -- player movement
-    PlayerScript:MovePlayer()
+    PlayerScript:MovePlayer(identifier)
 	
 	-- play sounds
 	if Input:CheckMouseButtonTriggered(0) then
