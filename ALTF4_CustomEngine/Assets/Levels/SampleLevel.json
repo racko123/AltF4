@@ -6,14 +6,19 @@
                 16
             ]
         },
+        "MainCollision": {
+            "ID": [
+                18
+            ]
+        },
         "Foreground": {
             "ID": [
                 18
             ]
         },
-        "MainCollision": {
+        "BackInterface": {
             "ID": [
-                18
+                27
             ]
         },
         "UserInterface": {
@@ -26,24 +31,9 @@
                 21
             ]
         },
-        "BackInterface": {
-            "ID": [
-                27
-            ]
-        },
         "Cursor": {
             "ID": [
                 33
-            ]
-        },
-        "Overlay": {
-            "ID": [
-                26,
-                20,
-                22,
-                23,
-                24,
-                25
             ]
         },
         "DefaultLayer": {
@@ -55,6 +45,16 @@
                 42,
                 43,
                 44,
+                25
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                26,
+                20,
+                22,
+                23,
+                24,
                 25
             ]
         }
@@ -94,8 +94,8 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    90.0,
-                    90.0
+                    160.0,
+                    160.0
                 ],
                 "Tag": 0
             },

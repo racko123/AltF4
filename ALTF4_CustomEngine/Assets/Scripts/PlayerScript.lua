@@ -109,7 +109,7 @@ function PlayerScript:Shoot(identifier)
     local mousePos = Input:CheckMouseWorldPosition()
     local trajectory = mousePos - transform.position
     local direction = NormaliseVector(trajectory)
-    local offset = direction * 40
+    local offset = direction * 75
     -- initialise bullet
     local params = {
          duration = playerData.bulletDuration,

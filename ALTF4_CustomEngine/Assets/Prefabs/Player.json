@@ -22,16 +22,16 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            90.0,
-            90.0
+            160.0,
+            160.0
         ],
         "Tag": 0
     },
     "CollisionComponent": {
         "CollisionType": 1,
         "Scale": [
-            0.5,
-            0.699999988079071
+            0.30000001192092896,
+            0.5
         ],
         "IsStatic": false,
         "EnableReflection": false
@@ -71,6 +71,14 @@
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
+            "hurt": {
+                "frames": [
+                    "player_hurt1",
+                    "player_hurt2"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
             "walk": {
                 "frames": [
                     "player_walk1",
@@ -85,14 +93,6 @@
                     "player_walk10",
                     "player_walk11",
                     "player_walk12"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
-            "hurt": {
-                "frames": [
-                    "player_hurt1",
-                    "player_hurt2"
                 ],
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true

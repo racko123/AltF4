@@ -29,7 +29,7 @@ function RangeEnemyScript:Shoot(identifier)
 
     local trajectory = targetTransform.position - transform.position
     local direction = NormaliseVector(trajectory)
-    local offset = direction * 45
+    local offset = direction * 75
     -- initialise bullet
     local params = {
          duration = rangedEnemyData.bulletDuration,
