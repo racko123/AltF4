@@ -3,7 +3,7 @@ local datamap = {}
 local timer = 0
 
 function EnemyScript:Start(identifier)
-datamap[identifier] = {health = 3, isDead = false}
+datamap[identifier] = {health = 3}
 end
 
 -- Function that handles enemy health and damage logic

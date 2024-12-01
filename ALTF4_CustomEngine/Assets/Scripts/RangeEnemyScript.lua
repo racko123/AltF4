@@ -16,7 +16,6 @@ end
 -- Shoot Function
 function RangeEnemyScript:Shoot(identifier)
     local beholderAnim = GetAnimation(identifier)
-    GetTransform(identifier).tag = 86 -- prevent unnecessary collisions
     beholderAnim.current = "attack"
 
     local transform = GetTransform(identifier)

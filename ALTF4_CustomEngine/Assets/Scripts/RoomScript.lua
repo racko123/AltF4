@@ -11,7 +11,7 @@ local RoomScript = {}
 local RoomData = {}
 local data = {}
 
-local enemies = {"Slime"}
+local enemies = {"Slime", "Beholder"}
 
 function RoomScript:Start(identifier)
     -- Reset Data

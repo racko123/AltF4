@@ -16,7 +16,11 @@
             100.0,
             150.0
         ],
-        "Tag": 3
+        "Tag": 5
+    },
+    "TextureComponent": {
+        "ModelReference": "Open_Door",
+        "ShaderReference": "texture"
     },
     "CollisionComponent": {
         "CollisionType": 1,
@@ -26,10 +30,6 @@
         ],
         "IsStatic": true,
         "EnableReflection": false
-    },
-    "TextureComponent": {
-        "ModelReference": "Open_Door",
-        "ShaderReference": "texture"
     },
     "LogicComponent": {
         "Behaviour": "PortalScript"
