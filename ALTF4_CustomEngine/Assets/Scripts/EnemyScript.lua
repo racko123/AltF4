@@ -20,9 +20,15 @@ function EnemyScript:TakeDamage(identifier)
             --Log("Target Tag: " .. targetTransform.tag)
             if targetTransform.tag == 2 then
                 if datamap[identifier]["health"] > 0 and timer >= 0.5 then
-                    datamap[identifier]["health"] = datamap[identifier]["health"] - 1
-                    PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
-                    timer = 0
+                    if godMode then 
+                        PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
+                        datamap[identifier]["health"] = 0
+                        timer = 0
+                    else
+                        PlayAudioOneShot("SlimeDamaged", _G.sfxVolume)
+                        datamap[identifier]["health"] = datamap[identifier]["health"] - 1
+                        timer = 0
+                    end
                 end
             end
         end

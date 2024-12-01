@@ -246,6 +246,9 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Window\Console\console.hpp" />
     <ClInclude Include="Window\ImGui\imgui_helper.hpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Assets\Scripts\RangeEnemyScript.lua" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

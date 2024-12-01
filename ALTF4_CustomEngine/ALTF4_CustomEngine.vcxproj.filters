@@ -399,4 +399,7 @@
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Assets\Scripts\RangeEnemyScript.lua" />
+  </ItemGroup>
 </Project>

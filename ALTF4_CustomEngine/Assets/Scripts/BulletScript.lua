@@ -51,15 +51,6 @@ function BulletScript:Update(identifier)
     local anim = GetAnimation(identifier)
     local physics = GetPhysics(identifier)
 
-    if anim.current == "impact" then
-        if anim.isActive == false then
-            DestroyObject(identifier)
-        end
-
-        physics.velocity = Vector2D(0, 0)
-        return
-    end
-
     -- update based on instanced data
     data.current = data.current + DeltaTime()
   
@@ -97,6 +88,15 @@ function BulletScript:Update(identifier)
         GetTransform(identifier).tag = 86 -- prevent unnecessary collisions
         anim.current = "impact"
         anim.setToStop = true
+    end
+
+    if anim.current == "impact" then
+        if anim.isActive == false then
+            DestroyObject(identifier)
+        end
+
+        physics.velocity = Vector2D(0, 0)
+        return
     end
 end
 
