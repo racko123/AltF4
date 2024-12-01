@@ -38,7 +38,7 @@ Jing Ting (a.jingting@digipen.edu)
 	Programmer, Graphics Champion
 Rui Huang (ruihuang.kok@digipen.edu)
 	Technical Lead, Engine / Level Editor Champion
-April (a.zihui@digipen.edu)
+Zi Hui (a.zihui@digipen.edu)
 	Programmer, Math / Physics Champion
 Hermione (h.see@digipen.edu)
 	Programmer, Collision Champion
