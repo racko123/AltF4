@@ -56,9 +56,6 @@ namespace Engine
 		// Default constructor
 		GraphicsManager();
 
-		// Initialise all texture and color model
-		// void InitialiseModel();
-
 		// Helper function to initialise texture model. For UV coordinate, bottom left is {0, 0} while top right is {1, 1}
 		void InitialiseTextureModel
 		(
@@ -158,6 +155,7 @@ namespace Engine
 		// Reset Draw Call Number
 		void ResetDrawCallCount();
 
+		// Set object changed flag to true when new object has been added or removed 
 		void ObjectChanged();
 
 
@@ -180,9 +178,22 @@ namespace Engine
 		GLuint textureUnit;
 		// Map container that holds all the model	
 		std::unordered_map<std::string, Model> models_;
+		// The current shader program
 		GLuint currentShader = std::numeric_limits<GLuint>().max();
+		// The render layer
 		std::unordered_map<std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
-		std::vector<std::string> const renderOrder{ "Background", "Middleground", "Foreground", "DefaultLayer", "BackInterface", "UserInterface", "Overlay", "Cursor"};
+		// The render order
+		std::vector<std::string> const renderOrder
+		{ 
+			"Background", 
+			"Middleground", 
+			"Foreground", 
+			"DefaultLayer", 
+			"BackInterface", 
+			"UserInterface", 
+			"Overlay", 
+			"Cursor"
+		};
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
 		// counts for draw calls
@@ -190,6 +201,7 @@ namespace Engine
 		GLuint drawCallTextureCount;
 		GLuint drawCallColorCount;
 		GLuint drawCallCount;
+		// Flag to see if new object has been added or removed
 		bool objectChangedFlag;
 	};
 }

@@ -47,26 +47,41 @@ namespace Engine
 
         // Represents an individual animation with its properties
         struct Animation {
-            Animation() {}; // Default constructor
-            Animation(int row_, int column_) // Constructor to initialize animation with row and column
+
+            // Default constructor
+            Animation() {}; 
+
+            // Constructor to initialize animation with row and column
+            Animation(int row_, int column_) 
                 : row(row_), column(column_), currentIndex(0) {}
 
-            std::vector<AnimationName> animationName; // Names of animations
-            size_t currentIndex; // Current frame index
-            int row; // Row in the sprite sheet
-            int column; // Column in the sprite sheet
-            size_t totalFrame; // Total number of frames
+            // Vector of animations animation names
+            std::vector<AnimationName> animationName; 
+            // Current frame index
+            size_t currentIndex; 
+            // Row in the sprite sheet
+            int row; 
+            // Column in the sprite sheet
+            int column; 
+            // Total number of frames
+            size_t totalFrame; 
         };
 
-        void LoadAnimation(); // Loads all animations into the system
-        void Clear(); // Clears all loaded animations
+        // Loads all animations created in Assets/Animation into the system
+        void LoadAnimation(); 
+
+        // Clears all loaded animations
+        void Clear(); 
 
         // Directory for animation assets
         static inline std::string const animationFileDirectory = "Assets/Animation/";
 
-        std::unordered_map<AnimationName, Animation> animationMap; // Maps animation names to animations
-        GraphicsManager& graphicsManager; // Reference to the graphics manager
-        AssetManager& assetManager; // Reference to the asset manager
+        // Maps animation names to animations
+        std::unordered_map<AnimationName, Animation> animationMap; 
+        // Reference to the graphics manager
+        GraphicsManager& graphicsManager; 
+        // Reference to the asset manager
+        AssetManager& assetManager; 
     };
 }
 
