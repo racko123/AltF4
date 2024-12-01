@@ -233,7 +233,7 @@ namespace Engine
                 TransformComponent& transform = transformPool.GetObjectReference(index);
 
                 collision.position = transform.position;
-                collision.size = transform.scale;
+                collision.size = Vector2D(fabs(transform.scale.x), fabs(transform.scale.y));
 
                 collision.UpdateAABB();
             }
@@ -267,7 +267,7 @@ namespace Engine
 
                 // update position and size of AABB collider A
                 colliderA.position = transformA.position;
-                colliderA.size = transformA.scale;
+                colliderA.size = Vector2D(fabs(transformA.scale.x), fabs(transformA.scale.y));
 
                 colliderA.UpdateAABB();
         
@@ -283,7 +283,7 @@ namespace Engine
 
                         // update position and size of AABB collider B
                         colliderB.position = transformB.position;
-                        colliderB.size = transformB.scale;
+                        colliderB.size = Vector2D(fabs(transformB.scale.x), fabs(transformB.scale.y));
 
                         colliderB.UpdateAABB();
 
@@ -642,8 +642,8 @@ namespace Engine
     {
         Vector2D posDiff = collider2.position - collider1.position;
 
-        Vector2D size1 = Vector2D(collider1.size.x * collider1.scale.x, collider1.size.y * collider1.scale.y);
-        Vector2D size2 = Vector2D(collider2.size.x * collider2.scale.x, collider2.size.y * collider2.scale.y);
+        Vector2D size1 = Vector2D(collider1.size.x * fabs(collider1.scale.x), collider1.size.y * fabs(collider1.scale.y));
+        Vector2D size2 = Vector2D(collider2.size.x * fabs(collider2.scale.x), collider2.size.y * fabs(collider2.scale.y));
 
         float maxDistance = bufferDistance + (ComputeLength(size1) + ComputeLength(size2)) * 0.5f;
 
