@@ -39,6 +39,7 @@ Options:
 - Create New Game Objects / Create Prefab Instances
 	: Create a new game object, or create a new game object instance using the prefab.
 	  After creating the object, it will appear in the object list below.
+	  New components can then be added to the object as required.
 
 Current Level:
 - Rename / Save / Load levels (Running the simulation will discard unsaved changes)
