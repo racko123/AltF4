@@ -18,16 +18,17 @@ function PortalScript:Initialise(identifier, params)
     playerTransform = GetTransform(params.playerIdentifier)
     local portalScale = portalTransform.scale
     local portalPos = portalTransform.position
-    minRoomSize = {
-        x = portalPos.x - portalScale.x / 2, 
-        y = portalPos.y - portalScale.y / 2}
-        maxRoomSize = {
-        x = portalPos.x + portalScale.x / 2, 
-        y = portalPos.y + portalScale.y / 2}
-
+    
     local portalBase = CreateInstanceWithParams("Portal_Base",  params.position, params.layer)
     local baseTransform = GetTransform(portalBase)
     baseTransform.position = params.position + Vector2D(0, (portalTransform.scale.y + baseTransform.scale.y) / 2)
+
+    minRoomSize = {
+        x = baseTransform.position.x - baseTransform.scale.x / 2, 
+        y = baseTransform.position.y - baseTransform.scale.y / 2}
+        maxRoomSize = {
+        x = baseTransform.position.x + baseTransform.scale.x / 2, 
+        y = baseTransform.position.y + baseTransform.scale.y / 2}
 end
 
 

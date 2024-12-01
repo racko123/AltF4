@@ -2,6 +2,7 @@ local PlayerScript = {}
 
 -- global parameters
 _G.playerHealth = 3
+_G.godMode = false
 
 -- shared data
 local playerHealthUI = {}
@@ -72,34 +73,29 @@ end
 function PlayerScript:TakeDamage(identifier)
     local collision = GetCollision(identifier)
     timer = timer + DeltaTime()
-    
+
     if collision:IsColliding() then
         local collisionTargets = collision:GetTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            --Log("Target: " .. collisionTargets[i])
-            --Log("Target Tag: " .. targetTransform.tag)
             if targetTransform.tag == 1 or targetTransform.tag == 2 then
                 if playerHealth > 0 and timer > 1 then
-                    --print("hit")
+                    if not godMode then
                     playerHealth = playerHealth - 1
                     PlayAudioOneShot("PlayerDamaged", _G.sfxVolume)
                     timer = 0
+                    end
                 end
             end
         end      
     end
-
-    -- cheat code
-    if Input:CheckKeyTriggered(KEY_F2) then
-        playerHealth = 69420
-    end
-
+    
     if playerHealth <= 0 then
         playerData.animation.current = "death"
         playerData.animation.setToStop = true  
         _G.currentGameState = 3
     end
+
 end
 
 -- Shoot Function
@@ -126,7 +122,7 @@ function PlayerScript:Shoot(identifier)
 end
 
 -- move function
-function PlayerScript:MovePlayer()
+function PlayerScript:MovePlayer(identifier)
     local moveDirection = Vector2D(0, 0)
 
     -- reset all forces
@@ -148,6 +144,34 @@ function PlayerScript:MovePlayer()
         playerData.transform.scale.x = -playerData.scaleX
     end
 
+    local collision = GetCollision(identifier)
+    if collision:IsColliding() then
+        local collisionTargets = collision:GetTargets()
+        for i = 1, #collisionTargets do
+            local targetTransform = GetTransform(collisionTargets[i])
+            if targetTransform.tag == 3 then
+                local playerPos = playerData.transform.position
+                local targetPos = targetTransform.position
+
+                if moveDirection.x > 0 and playerPos.x < targetPos.x then
+                    moveDirection.x = 0 -- Stop movement to the right
+                elseif moveDirection.x < 0 and playerPos.x > targetPos.x then
+                    moveDirection.x = 0 -- Stop movement to the left
+                end
+            elseif targetTransform.tag == 4 then
+                local playerPos = playerData.transform.position
+                local targetPos = targetTransform.position
+
+                if moveDirection.y > 0 and playerPos.y < targetPos.y then
+                    moveDirection.y = 0 -- Stop movement downward
+                elseif moveDirection.y < 0 and playerPos.y > targetPos.y then
+                    moveDirection.y = 0 -- Stop movement upward
+                end
+            end
+        end      
+    end
+
+
     -- check if there is valid direction mapped
     local directionIndex = GetDirectionIndex(moveDirection)
     if directionIndex then
@@ -160,6 +184,21 @@ function PlayerScript:MovePlayer()
 end
 
 function PlayerScript:Update(identifier)
+
+    -- God Mode cheat code
+    if Input:CheckKeyTriggered(KEY_F2) then
+        PlayAudioOneShot("PickUpSound", _G.sfxVolume)
+        godMode = not godMode
+    end
+
+    -- Victory screen cheat
+    if Input:CheckKeyTriggered(KEY_F3) then
+            local params = {
+            sceneName = "VictoryCutscene"
+        }
+        CallExternWithParams("LevelLoader", "LoadLevel", identifier, params)
+        _G.currentGameState = 3
+    end
 
     -- player health UI
     if playerHealth == 3 then
@@ -208,7 +247,7 @@ function PlayerScript:Update(identifier)
     end
 
     -- player movement
-    PlayerScript:MovePlayer()
+    PlayerScript:MovePlayer(identifier)
 	
 	-- play sounds
 	if Input:CheckMouseButtonTriggered(0) then
