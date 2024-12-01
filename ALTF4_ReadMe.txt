@@ -46,9 +46,7 @@ Working Features:
 
 Known Bugs:
 "Collision System:
-- Player collision with wall is not properly done
-- Bullet richochets weirdly on extreme edges of walls 
-- Bullet can collide with each other
+- Bullet richochets weirdly on extreme edges of walls
 
 Team Members:
 Jun Kiat (junkiat.lim@digipen.edu)
