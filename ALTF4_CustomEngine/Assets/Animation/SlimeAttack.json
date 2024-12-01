@@ -1,9 +1,0 @@
-{
-    "AnimationName": "slime_attack",
-    "SpriteSheetFile": "Slime_Spritesheet",
-    "Row": 5,
-    "Column": 15,
-    "Indices" : [
-        30, 31, 32, 33, 34, 35, 36, 37, 38
-    ]
-}

@@ -1,9 +1,0 @@
-{
-    "AnimationName": "player_hurt",
-    "SpriteSheetFile": "Player_Spritesheet",
-    "Row": 4,
-    "Column": 17,
-    "Indices" : [
-        34, 35
-    ]
-}

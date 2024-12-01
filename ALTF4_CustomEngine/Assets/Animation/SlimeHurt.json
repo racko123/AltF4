@@ -1,9 +1,0 @@
-{
-    "AnimationName": "slime_hurt",
-    "SpriteSheetFile": "Slime_Spritesheet",
-    "Row": 5,
-    "Column": 15,
-    "Indices" : [
-        45, 46
-    ]
-}

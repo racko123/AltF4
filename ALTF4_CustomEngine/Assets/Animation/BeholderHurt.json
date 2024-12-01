@@ -1,9 +1,0 @@
-{
-    "AnimationName": "beholder_hurt",
-    "SpriteSheetFile": "Beholder_Spritesheet",
-    "Row": 4,
-    "Column": 10,
-    "Indices" : [
-        20, 21
-    ]
-}
