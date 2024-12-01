@@ -3004,3 +3004,587 @@ stack traceback:
 
 Error Message: file_size: The system cannot find the file specified.: "Assets/Scripts/BulletScript.lua"
 ====================================
+====================================
+Error Report: 2024-12-01 12:17:55
+
+[2024-12-01 12:17:42] Console Initialised
+[2024-12-01 12:17:42] Using window settings from Assets/config.json
+[2024-12-01 12:17:42] Loaded Lua Script: BGMScript
+[2024-12-01 12:17:42] Loaded Lua Script: BulletScript
+[2024-12-01 12:17:42] Loaded Lua Script: Button
+[2024-12-01 12:17:42] Loaded Lua Script: Cursor
+[2024-12-01 12:17:42] Loaded Lua Script: CutsceneScript
+[2024-12-01 12:17:42] Loaded Lua Script: EnemyScript
+[2024-12-01 12:17:42] Loaded Lua Script: EnemySpawner
+[2024-12-01 12:17:42] Loaded Lua Script: FullscreenButton
+[2024-12-01 12:17:42] Loaded Lua Script: HUDScript
+[2024-12-01 12:17:42] Loaded Lua Script: LevelLoader
+[2024-12-01 12:17:42] Loaded Lua Script: LuaTest
+[2024-12-01 12:17:42] Loaded Lua Script: PauseScreen
+[2024-12-01 12:17:42] Loaded Lua Script: PlayerScript
+[2024-12-01 12:17:42] Loaded Lua Script: PortalScript
+[2024-12-01 12:17:42] Loaded Lua Script: RangeEnemyScript
+[2024-12-01 12:17:42] Loaded Lua Script: RoomScript
+[2024-12-01 12:17:42] Loaded Lua Script: SliderScript
+[2024-12-01 12:17:42] Loaded Texture File: altf4_ui_howtoplay_background
+[2024-12-01 12:17:42] Loaded Texture File: altf4_ui_pausemenu_button_howtoplay
+[2024-12-01 12:17:42] Loaded Texture File: Background
+[2024-12-01 12:17:42] Loaded Texture File: Beholder
+[2024-12-01 12:17:42] Loaded Texture File: Beholder_Spritesheet
+[2024-12-01 12:17:42] Loaded Texture File: GameOver_Background
+[2024-12-01 12:17:42] Loaded Texture File: GameOver_MainMenu
+[2024-12-01 12:17:42] Loaded Texture File: GameOver_Quit
+[2024-12-01 12:17:42] Loaded Texture File: GameOver_Restart
+[2024-12-01 12:17:42] Loaded Texture File: Game_UI_Cursor
+[2024-12-01 12:17:42] Loaded Texture File: HUD_EnergyBar
+[2024-12-01 12:17:42] Loaded Texture File: HUD_Frame
+[2024-12-01 12:17:42] Loaded Texture File: HUD_HeartDamaged
+[2024-12-01 12:17:42] Loaded Texture File: HUD_HeartFull
+[2024-12-01 12:17:42] Loaded Texture File: HUD_Weapon_1
+[2024-12-01 12:17:42] Loaded Texture File: HUD_Weapon_2
+[2024-12-01 12:17:42] Loaded Texture File: IntroCutscene
+[2024-12-01 12:17:42] Loaded Texture File: menu_backdrop
+[2024-12-01 12:17:42] Loaded Texture File: Menu_UI_Cursor
+[2024-12-01 12:17:42] Loaded Texture File: Open_Door
+[2024-12-01 12:17:42] Loaded Texture File: Options_Back_Button
+[2024-12-01 12:17:42] Loaded Texture File: Options_Fullscreen_Button
+[2024-12-01 12:17:42] Loaded Texture File: Options_Fullscreen_Checkmark1
+[2024-12-01 12:17:42] Loaded Texture File: Options_Fullscreen_Checkmark2
+[2024-12-01 12:17:42] Loaded Texture File: Options_Menu_Background
+[2024-12-01 12:17:42] Loaded Texture File: Options_Menu_Slider
+[2024-12-01 12:17:42] Loaded Texture File: Options_Menu_SliderFrame
+[2024-12-01 12:17:42] Loaded Texture File: Options_Music_Button
+[2024-12-01 12:17:42] Loaded Texture File: Options_Sound_Button
+[2024-12-01 12:17:42] Loaded Texture File: Pause_Menu_Background
+[2024-12-01 12:17:42] Loaded Texture File: Pause_Menu_MainMenu_Button
+[2024-12-01 12:17:42] Loaded Texture File: Pause_Menu_Options_Button
+[2024-12-01 12:17:42] Loaded Texture File: Pause_Menu_Quit_Button
+[2024-12-01 12:17:42] Loaded Texture File: Pause_Menu_Restart_Button
+[2024-12-01 12:17:42] Loaded Texture File: Pause_Menu_Resume_Button
+[2024-12-01 12:17:42] Loaded Texture File: Player
+[2024-12-01 12:17:42] Loaded Texture File: Player_Spritesheet
+[2024-12-01 12:17:42] Loaded Texture File: Slime
+[2024-12-01 12:17:42] Loaded Texture File: Slime_Spritesheet
+[2024-12-01 12:17:42] Loaded Texture File: UI_Menu_Credits_Button
+[2024-12-01 12:17:42] Loaded Texture File: UI_Menu_Options_Button
+[2024-12-01 12:17:42] Loaded Texture File: UI_Menu_Quit_Button
+[2024-12-01 12:17:42] Loaded Texture File: UI_Menu_Start_Button
+[2024-12-01 12:17:42] Loaded Texture File: VictoryScreen
+[2024-12-01 12:17:42] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2024-12-01 12:17:42] Loaded Texture File: WinCutscene
+[2024-12-01 12:17:42] Loaded Shader File: color
+[2024-12-01 12:17:42] Loaded Shader File: text
+[2024-12-01 12:17:42] Loaded Shader File: texture
+[2024-12-01 12:17:42] Loaded Music File: CutsceneBGM
+[2024-12-01 12:17:42] Loaded Music File: InGameBGM
+[2024-12-01 12:17:42] Loaded Music File: MenuBGM
+[2024-12-01 12:17:42] Loaded Music File: MenuBGMNoBass
+[2024-12-01 12:17:42] Loaded Sound File: ChestOpen
+[2024-12-01 12:17:42] Loaded Sound File: DoorUnlock
+[2024-12-01 12:17:42] Loaded Sound File: Electricity_Spark
+[2024-12-01 12:17:42] Loaded Sound File: ExplosiveBow Shoot
+[2024-12-01 12:17:42] Loaded Sound File: ExplosiveBow Ultimate
+[2024-12-01 12:17:42] Loaded Sound File: Footstep1
+[2024-12-01 12:17:42] Loaded Sound File: Footstep2
+[2024-12-01 12:17:42] Loaded Sound File: Footstep3
+[2024-12-01 12:17:42] Loaded Sound File: Footstep4
+[2024-12-01 12:17:42] Loaded Sound File: Footsteps
+[2024-12-01 12:17:42] Loaded Sound File: LightningRod Shoot
+[2024-12-01 12:17:42] Loaded Sound File: LightningRod Ultimate
+[2024-12-01 12:17:42] Loaded Sound File: LightningRod Wall 1
+[2024-12-01 12:17:42] Loaded Sound File: LightningRod Wall 2
+[2024-12-01 12:17:42] Loaded Sound File: PickUpSound
+[2024-12-01 12:17:42] Loaded Sound File: PlayerDamaged
+[2024-12-01 12:17:42] Loaded Sound File: SlimeAttack
+[2024-12-01 12:17:42] Loaded Sound File: SlimeDamaged 2
+[2024-12-01 12:17:42] Loaded Sound File: SlimeDamaged
+[2024-12-01 12:17:42] Loaded Sound File: SlimeStep 1
+[2024-12-01 12:17:42] Loaded Sound File: SlimeStep 2
+[2024-12-01 12:17:42] Loaded Sound File: Unlock
+[2024-12-01 12:17:42] Loaded Sound File: Water_Splashes
+[2024-12-01 12:17:42] Loaded Font File: Handwriting1
+[2024-12-01 12:17:42] Loaded Font File: Handwriting2
+[2024-12-01 12:17:42] Allocated Data for TransformComponent: 187.50 KB
+[2024-12-01 12:17:42] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-12-01 12:17:42] Allocated Data for CollisionComponent: 445.31 KB
+[2024-12-01 12:17:42] Allocated Data for LogicComponent: 281.25 KB
+[2024-12-01 12:17:42] Allocated Data for DataComponent: 140.62 KB
+[2024-12-01 12:17:42] Allocated Data for TimerComponent: 468.75 KB
+[2024-12-01 12:17:42] Allocated Data for AnimationComponent: 773.44 KB
+[2024-12-01 12:17:42] Allocated Data for CameraComponent: 351.56 KB
+[2024-12-01 12:17:42] Allocated Data for AudioComponent: 304.69 KB
+[2024-12-01 12:17:42] Allocated Data for ForcesComponent: 140.62 KB
+[2024-12-01 12:17:42] Allocated Data for AIComponent: 46.88 KB
+[2024-12-01 12:17:42] Allocated Data for TextureComponent: 257.81 KB
+[2024-12-01 12:17:42] Allocated Data for ColorComponent: 328.12 KB
+[2024-12-01 12:17:42] Allocated Data for TextComponent: 445.31 KB
+[2024-12-01 12:17:42] System: TransformSystem
+[2024-12-01 12:17:42] System: PhysicsSystem
+[2024-12-01 12:17:42] System: CollisionSystem
+[2024-12-01 12:17:42] System: LogicSystem
+[2024-12-01 12:17:42] System: TimerSystem
+[2024-12-01 12:17:42] System: AnimationSystem
+[2024-12-01 12:17:42] System: CameraSystem
+[2024-12-01 12:17:42] System: AudioSystem
+[2024-12-01 12:17:42] System: ForcesSystem
+[2024-12-01 12:17:42] System: AISystem
+[2024-12-01 12:17:42] System: GraphicsSystem
+[2024-12-01 12:17:42] Load Prefab: AudioPlayer
+[2024-12-01 12:17:42] Load Prefab: Background
+[2024-12-01 12:17:42] Load Prefab: Beholder
+[2024-12-01 12:17:42] Load Prefab: Bullet
+[2024-12-01 12:17:42] Load Prefab: Collider
+[2024-12-01 12:17:42] Load Prefab: Cursor
+[2024-12-01 12:17:42] Load Prefab: EnemySpawner
+[2024-12-01 12:17:42] Load Prefab: GameManager
+[2024-12-01 12:17:42] Load Prefab: LevelManager
+[2024-12-01 12:17:42] Load Prefab: Player
+[2024-12-01 12:17:42] Load Prefab: Portal
+[2024-12-01 12:17:42] Load Prefab: Slime
+[2024-12-01 12:17:42] Loaded Level: Menu
+[2024-12-01 12:17:42] Total Object Count: 9
+[2024-12-01 12:17:42] ------ Game has Stopped ------
+[2024-12-01 12:17:44] Loaded Level: Menu
+[2024-12-01 12:17:44] Total Object Count: 9
+[2024-12-01 12:17:44] Loaded Lua Script: BGMScript
+[2024-12-01 12:17:44] Loaded Lua Script: BulletScript
+[2024-12-01 12:17:44] Loaded Lua Script: Button
+[2024-12-01 12:17:44] Loaded Lua Script: Cursor
+[2024-12-01 12:17:44] Loaded Lua Script: CutsceneScript
+[2024-12-01 12:17:44] Loaded Lua Script: EnemyScript
+[2024-12-01 12:17:44] Loaded Lua Script: EnemySpawner
+[2024-12-01 12:17:44] Loaded Lua Script: FullscreenButton
+[2024-12-01 12:17:44] Loaded Lua Script: HUDScript
+[2024-12-01 12:17:44] Loaded Lua Script: LevelLoader
+[2024-12-01 12:17:44] Loaded Lua Script: LuaTest
+[2024-12-01 12:17:44] Loaded Lua Script: PauseScreen
+[2024-12-01 12:17:44] Loaded Lua Script: PlayerScript
+[2024-12-01 12:17:44] Loaded Lua Script: PortalScript
+[2024-12-01 12:17:44] Loaded Lua Script: RangeEnemyScript
+[2024-12-01 12:17:44] Loaded Lua Script: RoomScript
+[2024-12-01 12:17:44] Loaded Lua Script: SliderScript
+[2024-12-01 12:17:44] ------ Game is Initialising ------
+[2024-12-01 12:17:44] ------ Game is Playing ------
+[2024-12-01 12:17:46] Loaded Level: SampleLevel
+[2024-12-01 12:17:46] Total Object Count: 27
+[2024-12-01 12:17:46] ------ Game has Stopped ------
+[2024-12-01 12:17:46] Loaded Level: SampleLevel
+[2024-12-01 12:17:46] Total Object Count: 27
+[2024-12-01 12:17:47] Loaded Level: SampleLevel
+[2024-12-01 12:17:47] Total Object Count: 27
+[2024-12-01 12:17:48] Loaded Lua Script: BGMScript
+[2024-12-01 12:17:48] Loaded Lua Script: BulletScript
+[2024-12-01 12:17:48] Loaded Lua Script: Button
+[2024-12-01 12:17:48] Loaded Lua Script: Cursor
+[2024-12-01 12:17:48] Loaded Lua Script: CutsceneScript
+[2024-12-01 12:17:48] Loaded Lua Script: EnemyScript
+[2024-12-01 12:17:48] Loaded Lua Script: EnemySpawner
+[2024-12-01 12:17:48] Loaded Lua Script: FullscreenButton
+[2024-12-01 12:17:48] Loaded Lua Script: HUDScript
+[2024-12-01 12:17:48] Loaded Lua Script: LevelLoader
+[2024-12-01 12:17:48] Loaded Lua Script: LuaTest
+[2024-12-01 12:17:48] Loaded Lua Script: PauseScreen
+[2024-12-01 12:17:48] Loaded Lua Script: PlayerScript
+[2024-12-01 12:17:48] Loaded Lua Script: PortalScript
+[2024-12-01 12:17:48] Loaded Lua Script: RangeEnemyScript
+[2024-12-01 12:17:48] Loaded Lua Script: RoomScript
+[2024-12-01 12:17:48] Loaded Lua Script: SliderScript
+[2024-12-01 12:17:48] ------ Game is Initialising ------
+[2024-12-01 12:17:48] ------ Game is Playing ------
+[2024-12-01 12:17:48] SpawnInstance[1] = EnemySpawner_Instance1
+[2024-12-01 12:17:48] SpawnInstance[2] = EnemySpawner_Instance2
+[2024-12-01 12:17:48] SpawnInstance[3] = EnemySpawner_Instance3
+[2024-12-01 12:17:48] SpawnInstance[4] = EnemySpawner_Instance4
+[2024-12-01 12:17:48] SpawnInstance[5] = EnemySpawner_Instance5
+[2024-12-01 12:17:48] SpawnInstance[6] = EnemySpawner_Instance6
+[2024-12-01 12:17:48] SpawnInstance[7] = EnemySpawner_Instance7
+[2024-12-01 12:17:48] EnemyCount: 2
+[2024-12-01 12:17:48] Spawner Instance 35
+[2024-12-01 12:17:48] Pos 800.0 250.0
+[2024-12-01 12:17:48] identifier 35
+[2024-12-01 12:17:48] Spawner Instance 38
+[2024-12-01 12:17:48] Pos 1000.0 250.0
+[2024-12-01 12:17:48] identifier 36
+[2024-12-01 12:17:50] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:17:50] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:17:51] WARNING! Attempted to reference an inactive object!
+
+Error Message: invalid unordered_map<K, T> key
+====================================
+====================================
+Error Report: 2024-12-01 12:18:32
+
+[2024-12-01 12:18:13] Console Initialised
+[2024-12-01 12:18:13] Using window settings from Assets/config.json
+[2024-12-01 12:18:14] Loaded Lua Script: BGMScript
+[2024-12-01 12:18:14] Loaded Lua Script: BulletScript
+[2024-12-01 12:18:14] Loaded Lua Script: Button
+[2024-12-01 12:18:14] Loaded Lua Script: Cursor
+[2024-12-01 12:18:14] Loaded Lua Script: CutsceneScript
+[2024-12-01 12:18:14] Loaded Lua Script: EnemyScript
+[2024-12-01 12:18:14] Loaded Lua Script: EnemySpawner
+[2024-12-01 12:18:14] Loaded Lua Script: FullscreenButton
+[2024-12-01 12:18:14] Loaded Lua Script: HUDScript
+[2024-12-01 12:18:14] Loaded Lua Script: LevelLoader
+[2024-12-01 12:18:14] Loaded Lua Script: LuaTest
+[2024-12-01 12:18:14] Loaded Lua Script: PauseScreen
+[2024-12-01 12:18:14] Loaded Lua Script: PlayerScript
+[2024-12-01 12:18:14] Loaded Lua Script: PortalScript
+[2024-12-01 12:18:14] Loaded Lua Script: RangeEnemyScript
+[2024-12-01 12:18:14] Loaded Lua Script: RoomScript
+[2024-12-01 12:18:14] Loaded Lua Script: SliderScript
+[2024-12-01 12:18:14] Loaded Texture File: altf4_ui_howtoplay_background
+[2024-12-01 12:18:14] Loaded Texture File: altf4_ui_pausemenu_button_howtoplay
+[2024-12-01 12:18:14] Loaded Texture File: Background
+[2024-12-01 12:18:14] Loaded Texture File: Beholder
+[2024-12-01 12:18:14] Loaded Texture File: Beholder_Spritesheet
+[2024-12-01 12:18:14] Loaded Texture File: GameOver_Background
+[2024-12-01 12:18:14] Loaded Texture File: GameOver_MainMenu
+[2024-12-01 12:18:14] Loaded Texture File: GameOver_Quit
+[2024-12-01 12:18:14] Loaded Texture File: GameOver_Restart
+[2024-12-01 12:18:14] Loaded Texture File: Game_UI_Cursor
+[2024-12-01 12:18:14] Loaded Texture File: HUD_EnergyBar
+[2024-12-01 12:18:14] Loaded Texture File: HUD_Frame
+[2024-12-01 12:18:14] Loaded Texture File: HUD_HeartDamaged
+[2024-12-01 12:18:14] Loaded Texture File: HUD_HeartFull
+[2024-12-01 12:18:14] Loaded Texture File: HUD_Weapon_1
+[2024-12-01 12:18:14] Loaded Texture File: HUD_Weapon_2
+[2024-12-01 12:18:14] Loaded Texture File: IntroCutscene
+[2024-12-01 12:18:14] Loaded Texture File: menu_backdrop
+[2024-12-01 12:18:14] Loaded Texture File: Menu_UI_Cursor
+[2024-12-01 12:18:14] Loaded Texture File: Open_Door
+[2024-12-01 12:18:14] Loaded Texture File: Options_Back_Button
+[2024-12-01 12:18:14] Loaded Texture File: Options_Fullscreen_Button
+[2024-12-01 12:18:14] Loaded Texture File: Options_Fullscreen_Checkmark1
+[2024-12-01 12:18:14] Loaded Texture File: Options_Fullscreen_Checkmark2
+[2024-12-01 12:18:14] Loaded Texture File: Options_Menu_Background
+[2024-12-01 12:18:14] Loaded Texture File: Options_Menu_Slider
+[2024-12-01 12:18:14] Loaded Texture File: Options_Menu_SliderFrame
+[2024-12-01 12:18:14] Loaded Texture File: Options_Music_Button
+[2024-12-01 12:18:14] Loaded Texture File: Options_Sound_Button
+[2024-12-01 12:18:14] Loaded Texture File: Pause_Menu_Background
+[2024-12-01 12:18:14] Loaded Texture File: Pause_Menu_MainMenu_Button
+[2024-12-01 12:18:14] Loaded Texture File: Pause_Menu_Options_Button
+[2024-12-01 12:18:14] Loaded Texture File: Pause_Menu_Quit_Button
+[2024-12-01 12:18:14] Loaded Texture File: Pause_Menu_Restart_Button
+[2024-12-01 12:18:14] Loaded Texture File: Pause_Menu_Resume_Button
+[2024-12-01 12:18:14] Loaded Texture File: Player
+[2024-12-01 12:18:14] Loaded Texture File: Player_Spritesheet
+[2024-12-01 12:18:14] Loaded Texture File: Slime
+[2024-12-01 12:18:14] Loaded Texture File: Slime_Spritesheet
+[2024-12-01 12:18:14] Loaded Texture File: UI_Menu_Credits_Button
+[2024-12-01 12:18:14] Loaded Texture File: UI_Menu_Options_Button
+[2024-12-01 12:18:14] Loaded Texture File: UI_Menu_Quit_Button
+[2024-12-01 12:18:14] Loaded Texture File: UI_Menu_Start_Button
+[2024-12-01 12:18:14] Loaded Texture File: VictoryScreen
+[2024-12-01 12:18:14] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2024-12-01 12:18:14] Loaded Texture File: WinCutscene
+[2024-12-01 12:18:14] Loaded Shader File: color
+[2024-12-01 12:18:14] Loaded Shader File: text
+[2024-12-01 12:18:14] Loaded Shader File: texture
+[2024-12-01 12:18:14] Loaded Music File: CutsceneBGM
+[2024-12-01 12:18:14] Loaded Music File: InGameBGM
+[2024-12-01 12:18:14] Loaded Music File: MenuBGM
+[2024-12-01 12:18:14] Loaded Music File: MenuBGMNoBass
+[2024-12-01 12:18:14] Loaded Sound File: ChestOpen
+[2024-12-01 12:18:14] Loaded Sound File: DoorUnlock
+[2024-12-01 12:18:14] Loaded Sound File: Electricity_Spark
+[2024-12-01 12:18:14] Loaded Sound File: ExplosiveBow Shoot
+[2024-12-01 12:18:14] Loaded Sound File: ExplosiveBow Ultimate
+[2024-12-01 12:18:14] Loaded Sound File: Footstep1
+[2024-12-01 12:18:14] Loaded Sound File: Footstep2
+[2024-12-01 12:18:14] Loaded Sound File: Footstep3
+[2024-12-01 12:18:14] Loaded Sound File: Footstep4
+[2024-12-01 12:18:14] Loaded Sound File: Footsteps
+[2024-12-01 12:18:14] Loaded Sound File: LightningRod Shoot
+[2024-12-01 12:18:14] Loaded Sound File: LightningRod Ultimate
+[2024-12-01 12:18:14] Loaded Sound File: LightningRod Wall 1
+[2024-12-01 12:18:14] Loaded Sound File: LightningRod Wall 2
+[2024-12-01 12:18:14] Loaded Sound File: PickUpSound
+[2024-12-01 12:18:14] Loaded Sound File: PlayerDamaged
+[2024-12-01 12:18:14] Loaded Sound File: SlimeAttack
+[2024-12-01 12:18:14] Loaded Sound File: SlimeDamaged 2
+[2024-12-01 12:18:14] Loaded Sound File: SlimeDamaged
+[2024-12-01 12:18:14] Loaded Sound File: SlimeStep 1
+[2024-12-01 12:18:14] Loaded Sound File: SlimeStep 2
+[2024-12-01 12:18:14] Loaded Sound File: Unlock
+[2024-12-01 12:18:14] Loaded Sound File: Water_Splashes
+[2024-12-01 12:18:14] Loaded Font File: Handwriting1
+[2024-12-01 12:18:14] Loaded Font File: Handwriting2
+[2024-12-01 12:18:14] Allocated Data for TransformComponent: 187.50 KB
+[2024-12-01 12:18:14] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-12-01 12:18:14] Allocated Data for CollisionComponent: 445.31 KB
+[2024-12-01 12:18:14] Allocated Data for LogicComponent: 281.25 KB
+[2024-12-01 12:18:14] Allocated Data for DataComponent: 140.62 KB
+[2024-12-01 12:18:14] Allocated Data for TimerComponent: 468.75 KB
+[2024-12-01 12:18:14] Allocated Data for AnimationComponent: 773.44 KB
+[2024-12-01 12:18:14] Allocated Data for CameraComponent: 351.56 KB
+[2024-12-01 12:18:14] Allocated Data for AudioComponent: 304.69 KB
+[2024-12-01 12:18:14] Allocated Data for ForcesComponent: 140.62 KB
+[2024-12-01 12:18:14] Allocated Data for AIComponent: 46.88 KB
+[2024-12-01 12:18:14] Allocated Data for TextureComponent: 257.81 KB
+[2024-12-01 12:18:14] Allocated Data for ColorComponent: 328.12 KB
+[2024-12-01 12:18:14] Allocated Data for TextComponent: 445.31 KB
+[2024-12-01 12:18:14] System: TransformSystem
+[2024-12-01 12:18:14] System: PhysicsSystem
+[2024-12-01 12:18:14] System: CollisionSystem
+[2024-12-01 12:18:14] System: LogicSystem
+[2024-12-01 12:18:14] System: TimerSystem
+[2024-12-01 12:18:14] System: AnimationSystem
+[2024-12-01 12:18:14] System: CameraSystem
+[2024-12-01 12:18:14] System: AudioSystem
+[2024-12-01 12:18:14] System: ForcesSystem
+[2024-12-01 12:18:14] System: AISystem
+[2024-12-01 12:18:14] System: GraphicsSystem
+[2024-12-01 12:18:14] Load Prefab: AudioPlayer
+[2024-12-01 12:18:14] Load Prefab: Background
+[2024-12-01 12:18:14] Load Prefab: Beholder
+[2024-12-01 12:18:14] Load Prefab: Bullet
+[2024-12-01 12:18:14] Load Prefab: Collider
+[2024-12-01 12:18:14] Load Prefab: Cursor
+[2024-12-01 12:18:14] Load Prefab: EnemySpawner
+[2024-12-01 12:18:14] Load Prefab: GameManager
+[2024-12-01 12:18:14] Load Prefab: LevelManager
+[2024-12-01 12:18:14] Load Prefab: Player
+[2024-12-01 12:18:14] Load Prefab: Portal
+[2024-12-01 12:18:14] Load Prefab: Slime
+[2024-12-01 12:18:14] Loaded Level: Menu
+[2024-12-01 12:18:14] Total Object Count: 9
+[2024-12-01 12:18:14] ------ Game has Stopped ------
+[2024-12-01 12:18:23] Loaded Level: SampleLevel
+[2024-12-01 12:18:23] Total Object Count: 27
+[2024-12-01 12:18:23] ------ Game has Stopped ------
+[2024-12-01 12:18:23] Loaded Level: SampleLevel
+[2024-12-01 12:18:23] Total Object Count: 27
+[2024-12-01 12:18:24] Loaded Level: SampleLevel
+[2024-12-01 12:18:24] Total Object Count: 27
+[2024-12-01 12:18:24] Loaded Lua Script: BGMScript
+[2024-12-01 12:18:24] Loaded Lua Script: BulletScript
+[2024-12-01 12:18:24] Loaded Lua Script: Button
+[2024-12-01 12:18:24] Loaded Lua Script: Cursor
+[2024-12-01 12:18:24] Loaded Lua Script: CutsceneScript
+[2024-12-01 12:18:24] Loaded Lua Script: EnemyScript
+[2024-12-01 12:18:24] Loaded Lua Script: EnemySpawner
+[2024-12-01 12:18:24] Loaded Lua Script: FullscreenButton
+[2024-12-01 12:18:24] Loaded Lua Script: HUDScript
+[2024-12-01 12:18:24] Loaded Lua Script: LevelLoader
+[2024-12-01 12:18:24] Loaded Lua Script: LuaTest
+[2024-12-01 12:18:24] Loaded Lua Script: PauseScreen
+[2024-12-01 12:18:24] Loaded Lua Script: PlayerScript
+[2024-12-01 12:18:24] Loaded Lua Script: PortalScript
+[2024-12-01 12:18:24] Loaded Lua Script: RangeEnemyScript
+[2024-12-01 12:18:24] Loaded Lua Script: RoomScript
+[2024-12-01 12:18:24] Loaded Lua Script: SliderScript
+[2024-12-01 12:18:24] ------ Game is Initialising ------
+[2024-12-01 12:18:24] ------ Game is Playing ------
+[2024-12-01 12:18:24] SpawnInstance[1] = EnemySpawner_Instance1
+[2024-12-01 12:18:24] SpawnInstance[2] = EnemySpawner_Instance2
+[2024-12-01 12:18:24] SpawnInstance[3] = EnemySpawner_Instance3
+[2024-12-01 12:18:24] SpawnInstance[4] = EnemySpawner_Instance4
+[2024-12-01 12:18:24] SpawnInstance[5] = EnemySpawner_Instance5
+[2024-12-01 12:18:24] SpawnInstance[6] = EnemySpawner_Instance6
+[2024-12-01 12:18:24] SpawnInstance[7] = EnemySpawner_Instance7
+[2024-12-01 12:18:24] EnemyCount: 2
+[2024-12-01 12:18:24] Spawner Instance 32
+[2024-12-01 12:18:24] Pos 200.0 250.0
+[2024-12-01 12:18:24] identifier 32
+[2024-12-01 12:18:24] Spawner Instance 36
+[2024-12-01 12:18:24] Pos 1200.0 250.0
+[2024-12-01 12:18:24] identifier 37
+[2024-12-01 12:18:28] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:18:28] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:18:28] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:18:28] WARNING! Attempted to reference an inactive object!
+
+Error Message: invalid unordered_map<K, T> key
+====================================
+====================================
+Error Report: 2024-12-01 12:20:38
+
+[2024-12-01 12:20:23] Console Initialised
+[2024-12-01 12:20:23] Using window settings from Assets/config.json
+[2024-12-01 12:20:23] Loaded Lua Script: BGMScript
+[2024-12-01 12:20:23] Loaded Lua Script: BulletScript
+[2024-12-01 12:20:23] Loaded Lua Script: Button
+[2024-12-01 12:20:23] Loaded Lua Script: Cursor
+[2024-12-01 12:20:23] Loaded Lua Script: CutsceneScript
+[2024-12-01 12:20:23] Loaded Lua Script: EnemyScript
+[2024-12-01 12:20:23] Loaded Lua Script: EnemySpawner
+[2024-12-01 12:20:23] Loaded Lua Script: FullscreenButton
+[2024-12-01 12:20:23] Loaded Lua Script: HUDScript
+[2024-12-01 12:20:23] Loaded Lua Script: LevelLoader
+[2024-12-01 12:20:23] Loaded Lua Script: LuaTest
+[2024-12-01 12:20:23] Loaded Lua Script: PauseScreen
+[2024-12-01 12:20:23] Loaded Lua Script: PlayerScript
+[2024-12-01 12:20:23] Loaded Lua Script: PortalScript
+[2024-12-01 12:20:23] Loaded Lua Script: RangeEnemyScript
+[2024-12-01 12:20:23] Loaded Lua Script: RoomScript
+[2024-12-01 12:20:23] Loaded Lua Script: SliderScript
+[2024-12-01 12:20:23] Loaded Texture File: altf4_ui_howtoplay_background
+[2024-12-01 12:20:23] Loaded Texture File: altf4_ui_pausemenu_button_howtoplay
+[2024-12-01 12:20:23] Loaded Texture File: Background
+[2024-12-01 12:20:23] Loaded Texture File: Beholder
+[2024-12-01 12:20:23] Loaded Texture File: Beholder_Spritesheet
+[2024-12-01 12:20:23] Loaded Texture File: GameOver_Background
+[2024-12-01 12:20:23] Loaded Texture File: GameOver_MainMenu
+[2024-12-01 12:20:23] Loaded Texture File: GameOver_Quit
+[2024-12-01 12:20:23] Loaded Texture File: GameOver_Restart
+[2024-12-01 12:20:23] Loaded Texture File: Game_UI_Cursor
+[2024-12-01 12:20:23] Loaded Texture File: HUD_EnergyBar
+[2024-12-01 12:20:23] Loaded Texture File: HUD_Frame
+[2024-12-01 12:20:23] Loaded Texture File: HUD_HeartDamaged
+[2024-12-01 12:20:23] Loaded Texture File: HUD_HeartFull
+[2024-12-01 12:20:23] Loaded Texture File: HUD_Weapon_1
+[2024-12-01 12:20:23] Loaded Texture File: HUD_Weapon_2
+[2024-12-01 12:20:23] Loaded Texture File: IntroCutscene
+[2024-12-01 12:20:23] Loaded Texture File: menu_backdrop
+[2024-12-01 12:20:23] Loaded Texture File: Menu_UI_Cursor
+[2024-12-01 12:20:23] Loaded Texture File: Open_Door
+[2024-12-01 12:20:23] Loaded Texture File: Options_Back_Button
+[2024-12-01 12:20:23] Loaded Texture File: Options_Fullscreen_Button
+[2024-12-01 12:20:23] Loaded Texture File: Options_Fullscreen_Checkmark1
+[2024-12-01 12:20:23] Loaded Texture File: Options_Fullscreen_Checkmark2
+[2024-12-01 12:20:23] Loaded Texture File: Options_Menu_Background
+[2024-12-01 12:20:23] Loaded Texture File: Options_Menu_Slider
+[2024-12-01 12:20:23] Loaded Texture File: Options_Menu_SliderFrame
+[2024-12-01 12:20:23] Loaded Texture File: Options_Music_Button
+[2024-12-01 12:20:23] Loaded Texture File: Options_Sound_Button
+[2024-12-01 12:20:23] Loaded Texture File: Pause_Menu_Background
+[2024-12-01 12:20:23] Loaded Texture File: Pause_Menu_MainMenu_Button
+[2024-12-01 12:20:23] Loaded Texture File: Pause_Menu_Options_Button
+[2024-12-01 12:20:23] Loaded Texture File: Pause_Menu_Quit_Button
+[2024-12-01 12:20:23] Loaded Texture File: Pause_Menu_Restart_Button
+[2024-12-01 12:20:23] Loaded Texture File: Pause_Menu_Resume_Button
+[2024-12-01 12:20:23] Loaded Texture File: Player
+[2024-12-01 12:20:23] Loaded Texture File: Player_Spritesheet
+[2024-12-01 12:20:23] Loaded Texture File: Slime
+[2024-12-01 12:20:23] Loaded Texture File: Slime_Spritesheet
+[2024-12-01 12:20:23] Loaded Texture File: UI_Menu_Credits_Button
+[2024-12-01 12:20:23] Loaded Texture File: UI_Menu_Options_Button
+[2024-12-01 12:20:23] Loaded Texture File: UI_Menu_Quit_Button
+[2024-12-01 12:20:23] Loaded Texture File: UI_Menu_Start_Button
+[2024-12-01 12:20:23] Loaded Texture File: VictoryScreen
+[2024-12-01 12:20:23] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2024-12-01 12:20:23] Loaded Texture File: WinCutscene
+[2024-12-01 12:20:23] Loaded Shader File: color
+[2024-12-01 12:20:23] Loaded Shader File: text
+[2024-12-01 12:20:23] Loaded Shader File: texture
+[2024-12-01 12:20:23] Loaded Music File: CutsceneBGM
+[2024-12-01 12:20:23] Loaded Music File: InGameBGM
+[2024-12-01 12:20:23] Loaded Music File: MenuBGM
+[2024-12-01 12:20:23] Loaded Music File: MenuBGMNoBass
+[2024-12-01 12:20:23] Loaded Sound File: ChestOpen
+[2024-12-01 12:20:23] Loaded Sound File: DoorUnlock
+[2024-12-01 12:20:23] Loaded Sound File: Electricity_Spark
+[2024-12-01 12:20:23] Loaded Sound File: ExplosiveBow Shoot
+[2024-12-01 12:20:23] Loaded Sound File: ExplosiveBow Ultimate
+[2024-12-01 12:20:23] Loaded Sound File: Footstep1
+[2024-12-01 12:20:23] Loaded Sound File: Footstep2
+[2024-12-01 12:20:23] Loaded Sound File: Footstep3
+[2024-12-01 12:20:23] Loaded Sound File: Footstep4
+[2024-12-01 12:20:23] Loaded Sound File: Footsteps
+[2024-12-01 12:20:23] Loaded Sound File: LightningRod Shoot
+[2024-12-01 12:20:23] Loaded Sound File: LightningRod Ultimate
+[2024-12-01 12:20:23] Loaded Sound File: LightningRod Wall 1
+[2024-12-01 12:20:23] Loaded Sound File: LightningRod Wall 2
+[2024-12-01 12:20:23] Loaded Sound File: PickUpSound
+[2024-12-01 12:20:23] Loaded Sound File: PlayerDamaged
+[2024-12-01 12:20:23] Loaded Sound File: SlimeAttack
+[2024-12-01 12:20:23] Loaded Sound File: SlimeDamaged 2
+[2024-12-01 12:20:23] Loaded Sound File: SlimeDamaged
+[2024-12-01 12:20:23] Loaded Sound File: SlimeStep 1
+[2024-12-01 12:20:23] Loaded Sound File: SlimeStep 2
+[2024-12-01 12:20:23] Loaded Sound File: Unlock
+[2024-12-01 12:20:23] Loaded Sound File: Water_Splashes
+[2024-12-01 12:20:23] Loaded Font File: Handwriting1
+[2024-12-01 12:20:23] Loaded Font File: Handwriting2
+[2024-12-01 12:20:23] Allocated Data for TransformComponent: 187.50 KB
+[2024-12-01 12:20:23] Allocated Data for PhysicsComponent: 93.75 KB
+[2024-12-01 12:20:23] Allocated Data for CollisionComponent: 445.31 KB
+[2024-12-01 12:20:23] Allocated Data for LogicComponent: 281.25 KB
+[2024-12-01 12:20:23] Allocated Data for DataComponent: 140.62 KB
+[2024-12-01 12:20:23] Allocated Data for TimerComponent: 468.75 KB
+[2024-12-01 12:20:23] Allocated Data for AnimationComponent: 773.44 KB
+[2024-12-01 12:20:23] Allocated Data for CameraComponent: 351.56 KB
+[2024-12-01 12:20:23] Allocated Data for AudioComponent: 304.69 KB
+[2024-12-01 12:20:23] Allocated Data for ForcesComponent: 140.62 KB
+[2024-12-01 12:20:23] Allocated Data for AIComponent: 46.88 KB
+[2024-12-01 12:20:23] Allocated Data for TextureComponent: 257.81 KB
+[2024-12-01 12:20:23] Allocated Data for ColorComponent: 328.12 KB
+[2024-12-01 12:20:23] Allocated Data for TextComponent: 445.31 KB
+[2024-12-01 12:20:23] System: TransformSystem
+[2024-12-01 12:20:23] System: PhysicsSystem
+[2024-12-01 12:20:23] System: CollisionSystem
+[2024-12-01 12:20:23] System: LogicSystem
+[2024-12-01 12:20:23] System: TimerSystem
+[2024-12-01 12:20:23] System: AnimationSystem
+[2024-12-01 12:20:23] System: CameraSystem
+[2024-12-01 12:20:23] System: AudioSystem
+[2024-12-01 12:20:23] System: ForcesSystem
+[2024-12-01 12:20:23] System: AISystem
+[2024-12-01 12:20:23] System: GraphicsSystem
+[2024-12-01 12:20:23] Load Prefab: AudioPlayer
+[2024-12-01 12:20:23] Load Prefab: Background
+[2024-12-01 12:20:23] Load Prefab: Beholder
+[2024-12-01 12:20:23] Load Prefab: Bullet
+[2024-12-01 12:20:23] Load Prefab: Collider
+[2024-12-01 12:20:23] Load Prefab: Cursor
+[2024-12-01 12:20:23] Load Prefab: EnemySpawner
+[2024-12-01 12:20:23] Load Prefab: GameManager
+[2024-12-01 12:20:23] Load Prefab: LevelManager
+[2024-12-01 12:20:23] Load Prefab: Player
+[2024-12-01 12:20:23] Load Prefab: Portal
+[2024-12-01 12:20:23] Load Prefab: Slime
+[2024-12-01 12:20:23] Loaded Level: Menu
+[2024-12-01 12:20:23] Total Object Count: 9
+[2024-12-01 12:20:23] ------ Game has Stopped ------
+[2024-12-01 12:20:27] Loaded Level: SampleLevel
+[2024-12-01 12:20:27] Total Object Count: 27
+[2024-12-01 12:20:27] ------ Game has Stopped ------
+[2024-12-01 12:20:27] Loaded Level: SampleLevel
+[2024-12-01 12:20:27] Total Object Count: 27
+[2024-12-01 12:20:28] Loaded Level: SampleLevel
+[2024-12-01 12:20:28] Total Object Count: 27
+[2024-12-01 12:20:28] Loaded Lua Script: BGMScript
+[2024-12-01 12:20:28] Loaded Lua Script: BulletScript
+[2024-12-01 12:20:28] Loaded Lua Script: Button
+[2024-12-01 12:20:28] Loaded Lua Script: Cursor
+[2024-12-01 12:20:28] Loaded Lua Script: CutsceneScript
+[2024-12-01 12:20:28] Loaded Lua Script: EnemyScript
+[2024-12-01 12:20:28] Loaded Lua Script: EnemySpawner
+[2024-12-01 12:20:28] Loaded Lua Script: FullscreenButton
+[2024-12-01 12:20:28] Loaded Lua Script: HUDScript
+[2024-12-01 12:20:28] Loaded Lua Script: LevelLoader
+[2024-12-01 12:20:28] Loaded Lua Script: LuaTest
+[2024-12-01 12:20:28] Loaded Lua Script: PauseScreen
+[2024-12-01 12:20:28] Loaded Lua Script: PlayerScript
+[2024-12-01 12:20:28] Loaded Lua Script: PortalScript
+[2024-12-01 12:20:28] Loaded Lua Script: RangeEnemyScript
+[2024-12-01 12:20:28] Loaded Lua Script: RoomScript
+[2024-12-01 12:20:28] Loaded Lua Script: SliderScript
+[2024-12-01 12:20:28] ------ Game is Initialising ------
+[2024-12-01 12:20:28] ------ Game is Playing ------
+[2024-12-01 12:20:28] SpawnInstance[1] = EnemySpawner_Instance1
+[2024-12-01 12:20:28] SpawnInstance[2] = EnemySpawner_Instance2
+[2024-12-01 12:20:28] SpawnInstance[3] = EnemySpawner_Instance3
+[2024-12-01 12:20:28] SpawnInstance[4] = EnemySpawner_Instance4
+[2024-12-01 12:20:28] SpawnInstance[5] = EnemySpawner_Instance5
+[2024-12-01 12:20:28] SpawnInstance[6] = EnemySpawner_Instance6
+[2024-12-01 12:20:28] SpawnInstance[7] = EnemySpawner_Instance7
+[2024-12-01 12:20:28] EnemyCount: 3
+[2024-12-01 12:20:28] Spawner Instance 37
+[2024-12-01 12:20:28] Pos 1200.0 250.0
+[2024-12-01 12:20:28] identifier 37
+[2024-12-01 12:20:28] Spawner Instance 37
+[2024-12-01 12:20:28] Spawner Instance 33
+[2024-12-01 12:20:28] Pos 200.0 250.0
+[2024-12-01 12:20:28] identifier 32
+[2024-12-01 12:20:28] Pos 1200.0 250.0
+[2024-12-01 12:20:28] identifier 37
+[2024-12-01 12:20:30] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:20:30] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:20:32] WARNING! Attempted to reference an inactive object!
+[2024-12-01 12:20:32] WARNING! Attempted to reference an inactive object!
+
+Error Message: invalid unordered_map<K, T> key
+====================================

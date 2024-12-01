@@ -41,6 +41,9 @@ function PlayerScript:Start(identifier)
     playerData.bulletSpeed = data.bulletSpeed
     playerData.bulletDuration = data.bulletDuration
     playerData.bulletPrefab = data.bulletPrefab
+    print("Start")
+    print(data.bulletDuration)
+        print(data.bulletSpeed)
 
     -- set references
     playerData.force = GetForces(identifier)
