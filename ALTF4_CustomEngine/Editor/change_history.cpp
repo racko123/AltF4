@@ -75,10 +75,10 @@ void Editor::ChangeHistory::RecordState(size_t index, ChangeType type)
 		case ChangeType::DestroyGameObject:
 		{
 			// if changes are found
-			if (prevState_.jsonFile != newState.jsonFile)
-			{
-				backLogs_.push_back(prevState_);;
-			}
+			//if (prevState_.jsonFile != newState.jsonFile)
+			//{
+			//	backLogs_.push_back(prevState_);;
+			//}
 
 			// push the new state onto the stack
 			backLogs_.push_back(newState);
