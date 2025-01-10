@@ -144,7 +144,7 @@ namespace Window
 		// Height of the window
 		static inline GLint windowHeight;
 
-		// Scale of the window with respects to 1600, 900
+		// Scale of the window with respects to 1920, 1080
 		static inline GLdouble windowScale;
 
 		// Width of the monitor
@@ -154,8 +154,8 @@ namespace Window
 		static inline GLint monitorHeight;
 
 		// Hard coded values to represent when windowScale is 1.0
-		static const inline GLint windowDefaultWidth{ 1600 };
-		static const inline GLint windowDefaultHeight{ 900 };
+		static const inline GLint windowDefaultWidth{ 1920 };
+		static const inline GLint windowDefaultHeight{ 1080 };
 
 		// Aspect Ratio of the window
 		static inline GLdouble windowAspectRatio;
