@@ -29,7 +29,7 @@ Window::Config Window::LoadConfig(std::string const& configFilePath)
 
 	if (!file.is_open())
 	{
-		THROW_ERROR("Unable to open Input File");
+		THROW_ERROR("Unable to open Input File: " + configFilePath);
 	}
 
 	nlohmann::ordered_json jsonArray;

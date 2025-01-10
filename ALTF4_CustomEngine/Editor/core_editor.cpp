@@ -273,6 +273,32 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 	}
 }
 
+void Editor::GameEditor::DisplayDirectoryTree(std::filesystem::path const& directory, std::string const& fileExtensions, 
+	std::filesystem::path& selectedFilePath)
+{
+	for (auto const& entry : std::filesystem::directory_iterator(directory))
+	{
+		if (entry.is_directory())
+		{
+			// Create a collapsible tree node for directories
+			if (ImGui::TreeNode(entry.path().filename().string().c_str()))
+			{
+				// Recursively display subdirectories
+				DisplayDirectoryTree(entry.path(), fileExtensions, selectedFilePath);
+				ImGui::TreePop();
+			}
+		}
+		else if (entry.is_regular_file() && fileExtensions.find(entry.path().extension().string()) != std::string::npos)
+		{
+			// Display files as selectable items
+			if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
+			{
+				selectedFilePath = entry.path();
+			}
+		}
+	}
+}
+
 void Editor::GameEditor::DrawAssetView()
 {
 	// Static variable for Asset View
@@ -342,132 +368,48 @@ void Editor::GameEditor::DrawAssetView()
 	// Asset List
 	ImGui::BeginChild("Asset List", ImVec2(0, 0), true);
 
+	// Main Code with Tabs
 	if (ImGui::BeginTabBar("Asset Categories"))
 	{
 		// Textures Tab
 		if (ImGui::BeginTabItem("Textures"))
 		{
-			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetTextureFileDirectory()))
-			{
-				if (entry.path().extension() == ".png" ||
-					entry.path().extension() == ".jpg")
-				{
-					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
-					{
-						selectedFilePath = entry.path();
-					}
-				}
-			}
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetTextureFileDirectory(), ".png.jpg", selectedFilePath);
 			ImGui::EndTabItem();
 		}
 
 		// Music Tab
 		if (ImGui::BeginTabItem("Music"))
 		{
-			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetMusicFileDirectory()))
-			{
-				if (entry.path().extension() == ".mp3" ||
-					entry.path().extension() == ".wav")
-				{
-					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
-					{
-						selectedFilePath = entry.path();
-					}
-				}
-			}
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetMusicFileDirectory(), ".mp3.wav", selectedFilePath);
 			ImGui::EndTabItem();
 		}
 
 		// Sound Tab
 		if (ImGui::BeginTabItem("Sound"))
 		{
-			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetSoundFileDirectory()))
-			{
-				if (entry.path().extension() == ".mp3" ||
-					entry.path().extension() == ".wav")
-				{
-					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
-					{
-						selectedFilePath = entry.path();
-					}
-				}
-			}
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetSoundFileDirectory(), ".mp3.wav", selectedFilePath);
 			ImGui::EndTabItem();
 		}
 
 		// Shaders Tab
 		if (ImGui::BeginTabItem("Shaders"))
 		{
-			for (const auto& entry : std::filesystem::directory_iterator(gameEngine_.GetAssetManager().GetShaderFileDirectory()))
-			{
-				if (entry.path().extension() == ".vert" ||
-					entry.path().extension() == ".frag")
-				{
-					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
-					{
-						selectedFilePath = entry.path();
-
-						std::ifstream file(selectedFilePath);
-						if (file.is_open())
-						{
-							fileContent.assign((std::istreambuf_iterator<char>(file)),
-								std::istreambuf_iterator<char>());
-							file.close();
-						}
-					}
-				}
-			}
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetShaderFileDirectory(), ".vert.frag", selectedFilePath);
 			ImGui::EndTabItem();
 		}
 
 		// Scripts Tab
 		if (ImGui::BeginTabItem("Scripts"))
 		{
-			for (const auto& entry : std::filesystem::directory_iterator("Assets/Scripts/"))
-			{
-				if (entry.path().extension() == ".lua")
-				{
-					if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
-					{
-						selectedFilePath = entry.path();
-
-						std::ifstream file(selectedFilePath);
-						if (file.is_open())
-						{
-							fileContent.assign((std::istreambuf_iterator<char>(file)),
-								std::istreambuf_iterator<char>());
-							file.close();
-						}
-					}
-				}
-			}
+			DisplayDirectoryTree("Assets/Scripts/", ".lua", selectedFilePath);
 			ImGui::EndTabItem();
 		}
 
 		// Json File Tab
 		if (ImGui::BeginTabItem("Json"))
 		{
-			for (std::filesystem::directory_entry const& entry : std::filesystem::recursive_directory_iterator("Assets/"))
-			{
-				if (entry.is_regular_file())
-				{
-					if (entry.path().extension() == ".json")
-					{
-						if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
-						{
-							selectedFilePath = entry.path();
-
-							std::ifstream file(selectedFilePath);
-							if (file.is_open())
-							{
-								fileContent.assign((std::istreambuf_iterator<char>(file)),
-									std::istreambuf_iterator<char>());
-								file.close();
-							}
-						}
-					}
-				}
-			}
+			DisplayDirectoryTree("Assets/Prefabs/", ".json", selectedFilePath);
 			ImGui::EndTabItem();
 		}
 

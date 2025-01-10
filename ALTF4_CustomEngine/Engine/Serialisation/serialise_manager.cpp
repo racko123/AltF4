@@ -197,7 +197,7 @@ namespace Engine
 
 		if (!file.is_open())
 		{
-			THROW_ERROR("Unable to open Input File");
+			THROW_ERROR("Unable to open Input File: " + fileName);
 		}
 
 		nlohmann::ordered_json jsonArray;
@@ -275,7 +275,7 @@ namespace Engine
 
 		if (!file.is_open())
 		{
-			Window::Console::Log("Unable to open Input File");
+			Window::Console::Log("Unable to open Input File: " + levelName);
 			return;
 			// THROW_ERROR("Unable to open Input File");
 		}

@@ -72,6 +72,8 @@ namespace Editor
 			void DrawGameView();
 			void DrawConsole();
 			void DrawDiagonostic();
+			void DisplayDirectoryTree(std::filesystem::path const& directory, std::string const& fileExtensions, 
+				std::filesystem::path& selectedFilePath);
 
 			// Preset Flags
 			// Name is based on ImGuiWindowFlags

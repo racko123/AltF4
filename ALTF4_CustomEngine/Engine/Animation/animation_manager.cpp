@@ -35,7 +35,7 @@ namespace Engine
 
 			if (!file.is_open())
 			{
-				THROW_ERROR("Unable to open Input File");
+				THROW_ERROR("Unable to open Input File: " + entry.path().string());
 			}
 
 			nlohmann::ordered_json jsonFile;

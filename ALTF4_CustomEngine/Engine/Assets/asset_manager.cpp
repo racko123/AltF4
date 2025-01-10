@@ -29,7 +29,7 @@ std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string c
     }
 
     std::vector<FileDirectory> directories;
-    for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(directory))
+    for (std::filesystem::directory_entry const& entry : std::filesystem::recursive_directory_iterator(directory))
     {
         if (entry.is_regular_file())
         {
@@ -47,7 +47,7 @@ std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string c
     }
 
     std::vector<FileDirectory> directories;
-    for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(directory))
+    for (std::filesystem::directory_entry const& entry : std::filesystem::recursive_directory_iterator(directory))
     {
         if (entry.is_regular_file() && entry.path().extension() == fileExtension)
         {
@@ -65,7 +65,7 @@ std::vector<Engine::FileDirectory> Engine::AssetManager::FindFiles(std::string c
     }
 
     std::vector<FileDirectory> directories;
-    for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(directory))
+    for (std::filesystem::directory_entry const& entry : std::filesystem::recursive_directory_iterator(directory))
     {
         if (entry.is_regular_file() && IsValidFileExtension(entry.path().extension().string(), fileExtension))
         {
