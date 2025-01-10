@@ -27,7 +27,7 @@ bool Engine::LuaScriptLoader::Load(ScriptingManager& manager)
 {
 	try
 	{
-		for (auto& entry : std::filesystem::directory_iterator(scriptFilePath))
+		for (auto& entry : std::filesystem::recursive_directory_iterator(scriptFilePath))
 		{
 			if (entry.path().extension() == ".lua")
 			{

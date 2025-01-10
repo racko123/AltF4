@@ -73,7 +73,7 @@ namespace Editor
 			void DrawConsole();
 			void DrawDiagonostic();
 			void DisplayDirectoryTree(std::filesystem::path const& directory, std::string const& fileExtensions, 
-				std::filesystem::path& selectedFilePath);
+				std::filesystem::path& selectedFilePath, std::string& fileContent);
 
 			// Preset Flags
 			// Name is based on ImGuiWindowFlags

@@ -274,7 +274,7 @@ void Editor::GameEditor::FileDropCallback(GLFWwindow* window, int count, const c
 }
 
 void Editor::GameEditor::DisplayDirectoryTree(std::filesystem::path const& directory, std::string const& fileExtensions, 
-	std::filesystem::path& selectedFilePath)
+	std::filesystem::path& selectedFilePath, std::string& fileContent)
 {
 	for (auto const& entry : std::filesystem::directory_iterator(directory))
 	{
@@ -284,7 +284,7 @@ void Editor::GameEditor::DisplayDirectoryTree(std::filesystem::path const& direc
 			if (ImGui::TreeNode(entry.path().filename().string().c_str()))
 			{
 				// Recursively display subdirectories
-				DisplayDirectoryTree(entry.path(), fileExtensions, selectedFilePath);
+				DisplayDirectoryTree(entry.path(), fileExtensions, selectedFilePath, fileContent);
 				ImGui::TreePop();
 			}
 		}
@@ -294,6 +294,14 @@ void Editor::GameEditor::DisplayDirectoryTree(std::filesystem::path const& direc
 			if (ImGui::Selectable(entry.path().filename().string().c_str(), selectedFilePath == entry.path()))
 			{
 				selectedFilePath = entry.path();
+
+				std::ifstream file(selectedFilePath);
+				if (file.is_open())
+				{
+					fileContent.assign((std::istreambuf_iterator<char>(file)),
+						std::istreambuf_iterator<char>());
+					file.close();
+				}
 			}
 		}
 	}
@@ -374,42 +382,42 @@ void Editor::GameEditor::DrawAssetView()
 		// Textures Tab
 		if (ImGui::BeginTabItem("Textures"))
 		{
-			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetTextureFileDirectory(), ".png.jpg", selectedFilePath);
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetTextureFileDirectory(), ".png.jpg", selectedFilePath, fileContent);
 			ImGui::EndTabItem();
 		}
 
 		// Music Tab
 		if (ImGui::BeginTabItem("Music"))
 		{
-			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetMusicFileDirectory(), ".mp3.wav", selectedFilePath);
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetMusicFileDirectory(), ".mp3.wav", selectedFilePath, fileContent);
 			ImGui::EndTabItem();
 		}
 
 		// Sound Tab
 		if (ImGui::BeginTabItem("Sound"))
 		{
-			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetSoundFileDirectory(), ".mp3.wav", selectedFilePath);
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetSoundFileDirectory(), ".mp3.wav", selectedFilePath, fileContent);
 			ImGui::EndTabItem();
 		}
 
 		// Shaders Tab
 		if (ImGui::BeginTabItem("Shaders"))
 		{
-			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetShaderFileDirectory(), ".vert.frag", selectedFilePath);
+			DisplayDirectoryTree(gameEngine_.GetAssetManager().GetShaderFileDirectory(), ".vert.frag", selectedFilePath, fileContent);
 			ImGui::EndTabItem();
 		}
 
 		// Scripts Tab
 		if (ImGui::BeginTabItem("Scripts"))
 		{
-			DisplayDirectoryTree("Assets/Scripts/", ".lua", selectedFilePath);
+			DisplayDirectoryTree("Assets/Scripts/", ".lua", selectedFilePath, fileContent);
 			ImGui::EndTabItem();
 		}
 
 		// Json File Tab
 		if (ImGui::BeginTabItem("Json"))
 		{
-			DisplayDirectoryTree("Assets/Prefabs/", ".json", selectedFilePath);
+			DisplayDirectoryTree("Assets/Prefabs/", ".json", selectedFilePath, fileContent);
 			ImGui::EndTabItem();
 		}
 
