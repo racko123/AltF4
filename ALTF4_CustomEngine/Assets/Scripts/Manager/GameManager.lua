@@ -1,12 +1,22 @@
+--@file		GameManager.lua
+--@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
+--@brief    Manages the game state and properties
+--@date		13/01/2024
+
 local GameManager = {}
 
+-----------
+-- OTHER --
+-----------
+
 function GameManager:Start(identifier)
-	if not GlobalDataExist("GameState") then
-		SetGlobalData("GameState", "Initialising")
-	endif
+	SetGlobalData("GameState", "Default")
 end
 
 function GameManager:Update(identifier)
+	if Input:CheckKeyTriggered(KEY_ESCAPE) then
+		CallExternWithParams("SceneLoader", "LoadScene", identifier, { sceneName = "Quit" })
+	end
 end
 
 function GameManager:Exit(identifier)

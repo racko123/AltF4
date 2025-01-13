@@ -1,0 +1,15 @@
+{
+    "Name": "AudioManager",
+    "LogicComponent": {
+        "Behaviour": "AudioManager"
+    },
+    "DataComponent": {
+        "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+    },
+    "AudioComponent": {
+        "AudioFile": "Menu",
+        "Volume": 0.0,
+        "IsLooping": false,
+        "IsPlaying": false
+    }
+}

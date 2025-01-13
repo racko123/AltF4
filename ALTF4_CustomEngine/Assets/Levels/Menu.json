@@ -1,16 +1,16 @@
 {
-    "MainCamera": 0,
+    "MainCamera": 1,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                0
+                1
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 0,
-            "Name": "NewGameObject_0",
+            "ID": 1,
+            "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -33,6 +33,19 @@
                 "ModelReference": "Placeholder",
                 "ShaderReference": "texture"
             }
+        },
+        {
+            "ID": 2,
+            "Name": "AudioManager_Instance",
+            "Prefab": "AudioManager",
+            "DataComponent": {
+                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+            }
+        },
+        {
+            "ID": 4,
+            "Name": "GameManager_Instance",
+            "Prefab": "GameManager"
         }
     ]
 }
