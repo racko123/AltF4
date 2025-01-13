@@ -8,6 +8,7 @@
 			responsible for managing c++ and lua scripts within the engine.
 \log		11/09/24 - Created file
             24/11/24 - Added extern calls
+			13/01/25 - Added global data table
 */
 //========================================================================================//
 
@@ -46,8 +47,11 @@ namespace Engine
 	class SystemServices;
 
 	class ScriptingManager
-	{
+	{	
 		public:
+			// data consists of either a string or a number
+			using GenericData = std::variant<std::string, double>;
+
 			// Loads and registers C++ scripts to the manager
 			void LoadCppScripts(SystemServices& services);
 
@@ -84,6 +88,18 @@ namespace Engine
 			// Returns a reference to the lua interpretor
 			sol::state& GetLuaInterpretor();
 
+			// Gets the value associated with the given key
+			GenericData GetData(std::string const& key);
+
+			// Checks if the data exist in the data map
+			bool DataExist(std::string const& key);
+
+			// Edits the value associated with the given key, or adds the key-value pair if the key does not exist
+			void SetData(std::string const& key, GenericData const& value);
+
+			// Clears all key-value pairs from the data map
+			void ClearAllData();
+
 			// Clear all behaviours
 			void Clear();
 
@@ -96,6 +112,9 @@ namespace Engine
 
 			// Container for storing unique pointers to behaviours
 			std::unordered_map<std::string, std::unique_ptr<Behaviour>> behaviours_;
+
+			// Container for storing a map of data	
+			std::map<std::string, GenericData> dataMap_;
 	};
 }
 

@@ -7,6 +7,7 @@
 @brief    	This file contains the definitions for the Logic System. This system will
 			handle the registeration, starting and update for behaviours of objects.
 @log		12/10/2024 - Created file
+			13/01/25 - Clear global data on initialise and stop
 */
 //========================================================================================//
 
@@ -25,6 +26,8 @@ void Engine::LogicSystem::Initialise()
 {
 	COMPONENT_MANAGER.RegisterComponent<LogicComponent>("LogicComponent");
 	COMPONENT_MANAGER.RegisterComponent<DataComponent>("DataComponent");
+	
+	SCRIPT_MANAGER.ClearAllData();
 
 	// Trigger Start() for all logic components when game starts
 	EventCallbackIdentifier onGameStateChange = EVENT_MANAGER.RegisterCallback([this](EventContext const& context)
@@ -33,6 +36,9 @@ void Engine::LogicSystem::Initialise()
 
 			if (data != static_cast<char>(GameState::Playing) &&
 				data != static_cast<char>(GameState::Stopped)) return;
+
+			// reset global data on stop
+			if (data == static_cast<char>(GameState::Stopped)) SCRIPT_MANAGER.ClearAllData();
 
 			for (size_t identifier : COMPONENT_MANAGER.GetComponentPool<LogicComponent>().GetAllActiveObjectIndexes())
 			{

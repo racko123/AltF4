@@ -8,6 +8,7 @@
 			responsible for managing c++ and lua scripts within the engine.
 \log		11/09/24 - Created file
 			24/11/24 - Added extern calls
+			13/01/25 - Added global data table functions
 */
 //========================================================================================//
 
@@ -187,6 +188,33 @@ void Engine::ScriptingManager::CallExternWithParams(std::string const& behaviour
 sol::state& Engine::ScriptingManager::GetLuaInterpretor()
 {
 	return luaInterpretor_;
+}
+
+Engine::ScriptingManager::GenericData Engine::ScriptingManager::GetData(std::string const& key)
+{
+	if (dataMap_.find(key) != dataMap_.end()) 
+	{
+		return dataMap_[key];
+	}
+
+	// return empty just in case theres no data stored
+	Window::Console::LogV("Attempted to GetData with a Key that has no data: ", key);
+	return "";
+}
+
+bool Engine::ScriptingManager::DataExist(std::string const& key)
+{
+	return dataMap_.find(key) != dataMap_.end();
+}
+
+void Engine::ScriptingManager::SetData(std::string const& key, GenericData const& value)
+{
+	dataMap_[key] = value;
+}
+
+void Engine::ScriptingManager::ClearAllData()
+{
+	dataMap_.clear();
 }
 
 void Engine::ScriptingManager::Clear()

@@ -1,12 +1,7 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "DefaultLayer": {
-            "ID": [
-                0
-            ]
-        },
-        "Foreground": {
+        "0:DefaultLayer": {
             "ID": [
                 0
             ]
@@ -15,7 +10,7 @@
     "GameObjects": [
         {
             "ID": 0,
-            "Name": "Placeholder",
+            "Name": "NewGameObject_0",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -24,8 +19,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    929.406005859375,
-                    580.4651489257813
+                    960.0,
+                    540.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [

@@ -27,6 +27,7 @@ Engine::GameObjectManager::GameObjectManager(ComponentManager& componentManager,
 {
 	gameObjectPool_.resize(defaultSize);
 	activeGameObjects_.reserve(defaultSize);
+	InitialiseDefaultLayers();
 }
 
 Engine::GameObject Engine::GameObjectManager::CreateGameObject()
@@ -295,8 +296,9 @@ void Engine::GameObjectManager::ResetActiveObjects()
 	}
 
 	activeGameObjects_.clear();
-	// Remove all layers
+	// Reset all layers
 	gameObjectLayers_.clear();
+	InitialiseDefaultLayers();
 	eventManager_.Trigger<EventType::ResetObject>("");
 }
 
@@ -325,8 +327,9 @@ void Engine::GameObjectManager::Reset()
 	
 	// Reset components
 	componentManager_.Reset();
-	// Remove all layers
+	// Reset all layers
 	gameObjectLayers_.clear();
+	InitialiseDefaultLayers();
 	eventManager_.Trigger<EventType::ResetObject>("");
 }
 
@@ -336,6 +339,19 @@ void Engine::GameObjectManager::Clear()
 	gameObjectLayers_.clear();
 	activeGameObjects_.clear();
 	gameObjectPool_.clear();
+}
+
+void Engine::GameObjectManager::InitialiseDefaultLayers()
+{
+	AddLayer("0:DefaultLayer");
+	AddLayer("1:Background");
+	AddLayer("2:Middleground");
+	AddLayer("3:Foreground");
+	AddLayer("4:BackInterface");
+	AddLayer("5:UserInterface");
+	AddLayer("6:FrontInterface");
+	AddLayer("7:Overlay");
+	AddLayer("8:Cursor");
 }
 
 void Engine::GameObjectManager::AddGameObjectToLayer(GameObject gameObject, std::string const& layerName)

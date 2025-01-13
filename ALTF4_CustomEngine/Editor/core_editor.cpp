@@ -525,7 +525,7 @@ void Editor::GameEditor::DrawAssetView()
 						tfComp.position.Set(Window::GLFWApplication::windowDefaultWidth / 2.0f,
 							Window::GLFWApplication::windowDefaultHeight / 2.0f);
 						tfComp.scale = gameEngine_.GetAssetManager().GetTextureSize(fileName);
-						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
+						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "0:DefaultLayer");
 						textComp.modelRef_ = fileName;
 						colComp.SetCollisionType(CollisionType::Rectangle);
 						changeHistory_.RecordState(gameObject, Editor::ChangeType::CreateGameObject);
@@ -669,7 +669,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 			if (ImGui::MenuItem("Create New Game Object"))
 			{
 				Engine::GameObject gameObject = gameEngine_.GetGameObjectManager().CreateGameObject();
-				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "0:DefaultLayer");
 				changeHistory_.RecordState(gameObject, Editor::ChangeType::CreateGameObject);
 			}
 
@@ -681,7 +681,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 					{
 						Engine::GameObject gameObject = gameEngine_.GetGameObjectManager().CreatePrefabInstance(prefab.first);
 						changeHistory_.RecordState(gameObject, Editor::ChangeType::CreateGameObject);
-						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
+						gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "0:DefaultLayer");
 					}
 				}
 				ImGui::EndMenu();
@@ -744,7 +744,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 		if (ImGui::MenuItem("Clone"))
 		{
 			size_t gameObject = gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
-			gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "DefaultLayer");
+			gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "0:DefaultLayer");
 			changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::CreateGameObject);
 			ImGui::CloseCurrentPopup();
 		}

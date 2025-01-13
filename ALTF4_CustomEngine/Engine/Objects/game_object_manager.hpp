@@ -216,6 +216,9 @@ namespace Engine
 		// LAYERS //
 		////////////
 
+		// Adds the default layers that are built-in the engine
+		void InitialiseDefaultLayers();
+
 		// Add an game object to a specialised layer by name
 		void AddGameObjectToLayer(GameObject gameObject, std::string const& layerName);
 

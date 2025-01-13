@@ -404,6 +404,21 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//		return services.GetGameObjectManager().GetComponent<DataComponent>(identifier);
 	//	});
 
+	luaInterpretor.set_function("GlobalDataExist", [&services](std::string const& key)
+		{
+			return services.GetScriptingManager().DataExist(key);
+		});
+
+	luaInterpretor.set_function("SetGlobalData", [&services](std::string const& key, Engine::ScriptingManager::GenericData const& data)
+		{
+			return services.GetScriptingManager().SetData(key, data);
+		});
+
+	luaInterpretor.set_function("GetGlobalData", [&services](std::string const& key)
+		{
+			return services.GetScriptingManager().GetData(key);
+		});
+
 	// Get the data from data component using \n and = as seperators
 	luaInterpretor.set_function("GetObjectData", [&services, &luaInterpretor](size_t identifier)
 		{
