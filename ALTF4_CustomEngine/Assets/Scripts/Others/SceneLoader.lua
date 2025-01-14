@@ -5,6 +5,7 @@
 
 local SceneLoader = {}
 
+
 ---------------
 -- FUNCTIONS --
 ---------------
@@ -17,6 +18,25 @@ function SceneLoader:LoadScene(identifier, table)
         SetGlobalData("GameState", "Loading")
         LoadScene(table.sceneName)
     end
+end
+
+-----------
+-- OTHER --
+-----------
+
+-- Fading Params
+local isFading  -- boolean
+local fadeType  -- integer
+local Fader     -- object
+
+function SceneLoader:Start(identifier)
+    isFading = true
+end
+
+function SceneLoader:Update(identifier)
+end
+
+function SceneLoader:Exit(identifier)
 end
 
 return SceneLoader

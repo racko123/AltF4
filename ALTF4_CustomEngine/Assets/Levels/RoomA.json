@@ -1,0 +1,79 @@
+{
+    "MainCamera": 2,
+    "Layers": {
+        "1:Background": {
+            "ID": [
+                2
+            ]
+        },
+        "2:Middleground": {
+            "ID": [
+                5
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 3,
+            "Name": "AudioManager_Instance",
+            "Prefab": "AudioManager",
+            "DataComponent": {
+                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+            }
+        },
+        {
+            "ID": 4,
+            "Name": "GameManager_Instance",
+            "Prefab": "GameManager"
+        },
+        {
+            "ID": 5,
+            "Name": "Player",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    945.120849609375,
+                    593.6436157226563
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    100.0,
+                    100.0
+                ],
+                "Tag": 0
+            },
+            "AnimationComponent": null
+        },
+        {
+            "ID": 2,
+            "Name": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    2112.0,
+                    1344.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Room_Background",
+                "ShaderReference": "texture"
+            }
+        }
+    ]
+}

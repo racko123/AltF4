@@ -1,15 +1,21 @@
 {
-    "MainCamera": 1,
+    "MainCamera": 2,
     "Layers": {
-        "0:DefaultLayer": {
+        "1:Background": {
             "ID": [
-                1
+                2
+            ]
+        },
+        "2:Middleground": {
+            "ID": [
+                3,
+                4
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 1,
+            "ID": 2,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -24,18 +30,70 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    704.0,
-                    448.0
+                    1920.0,
+                    1080.0
                 ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Placeholder",
+                "ModelReference": "Menu_Background",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 2,
+            "ID": 3,
+            "Name": "StartGameButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    315.0,
+                    910.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    480.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Menu_StartGame",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 4,
+            "Name": "QuitGameButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    300.0,
+                    1000.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    450.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Menu_QuitGame",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 5,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -43,7 +101,7 @@
             }
         },
         {
-            "ID": 4,
+            "ID": 6,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         }
