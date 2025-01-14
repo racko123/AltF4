@@ -15,7 +15,7 @@ end
 
 function GameManager:Update(identifier)
 	if Input:CheckKeyTriggered(KEY_ESCAPE) then
-		CallExternWithParams("SceneLoader", "LoadScene", identifier, { sceneName = "Quit" })
+		CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Quit", fadeIn = true, fadeDuration = 2.0 })
 	end
 end
 

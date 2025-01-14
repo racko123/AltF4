@@ -1,0 +1,6 @@
+{
+    "Name": "SceneManager",
+    "LogicComponent": {
+        "Behaviour": "SceneManager"
+    }
+}

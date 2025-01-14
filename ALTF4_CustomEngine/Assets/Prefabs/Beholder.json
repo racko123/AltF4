@@ -1,0 +1,82 @@
+{
+    "Name": "Beholder",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            400.0,
+            300.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            192.0,
+            192.0
+        ],
+        "Tag": 1
+    },
+    "AnimationComponent": {
+        "Animations": {
+            "attack": {
+                "frames": [
+                    "beholder_attack1",
+                    "beholder_attack2",
+                    "beholder_attack3",
+                    "beholder_attack4",
+                    "beholder_attack5",
+                    "beholder_attack6",
+                    "beholder_attack7",
+                    "beholder_attack8",
+                    "beholder_attack9",
+                    "beholder_attack10"
+                ],
+                "frameDuration": 0.1,
+                "isLooping": true
+            },
+            "death": {
+                "frames": [
+                    "beholder_death1",
+                    "beholder_death2",
+                    "beholder_death3",
+                    "beholder_death4",
+                    "beholder_death5",
+                    "beholder_death6",
+                    "beholder_death7",
+                    "beholder_death8",
+                    "beholder_death9",
+                    "beholder_death10"
+                ],
+                "frameDuration": 0.1,
+                "isLooping": true
+            },
+            "idlewalk": {
+                "frames": [
+                    "beholder_idlewalk1",
+                    "beholder_idlewalk2",
+                    "beholder_idlewalk3",
+                    "beholder_idlewalk4",
+                    "beholder_idlewalk5",
+                    "beholder_idlewalk6",
+                    "beholder_idlewalk7",
+                    "beholder_idlewalk8",
+                    "beholder_idlewalk9",
+                    "beholder_idlewalk10"
+                ],
+                "frameDuration": 0.1,
+                "isLooping": true
+            },
+            "hurt": {
+                "frames": [
+                    "beholder_hurt1",
+                    "beholder_hurt2"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            }
+        },
+        "defaultAnimation": "idlewalk"
+    }
+}

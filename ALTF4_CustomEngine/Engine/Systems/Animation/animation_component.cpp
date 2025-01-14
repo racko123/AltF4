@@ -91,7 +91,8 @@ namespace Engine
 
     std::string AnimationComponent::GetCurrentTextureName() const
     {
-        if (currentAnimation.empty()) { return ""; }
+        if (currentAnimation.empty() || 
+            animations_.find(currentAnimation) == animations_.end()) { return ""; }
 
         const auto& animation = animations_.at(currentAnimation);
 

@@ -3588,3 +3588,417 @@ Error Report: 2024-12-01 12:20:38
 
 Error Message: invalid unordered_map<K, T> key
 ====================================
+====================================
+Error Report: 2025-01-14 15:34:05
+
+[2025-01-14 15:33:50] Console Initialised
+[2025-01-14 15:33:50] Using window settings from Assets/config.json
+[2025-01-14 15:33:50] Loaded Lua Script: AudioManager
+[2025-01-14 15:33:50] Loaded Lua Script: GameManager
+[2025-01-14 15:33:50] Loaded Lua Script: SceneLoader
+[2025-01-14 15:33:50] Loaded Lua Script: Template
+[2025-01-14 15:33:50] Loaded Lua Script: Cursor
+[2025-01-14 15:33:50] Loaded Texture File: HUD_Background
+[2025-01-14 15:33:50] Loaded Texture File: HUD_Cursor
+[2025-01-14 15:33:50] Loaded Texture File: HUD_EmptyHeart
+[2025-01-14 15:33:50] Loaded Texture File: HUD_EnergyBar
+[2025-01-14 15:33:50] Loaded Texture File: HUD_Heart
+[2025-01-14 15:33:50] Loaded Texture File: Menu_Background
+[2025-01-14 15:33:50] Loaded Texture File: Menu_QuitGame
+[2025-01-14 15:33:50] Loaded Texture File: Menu_StartGame
+[2025-01-14 15:33:51] Loaded Texture File: Room_Background
+[2025-01-14 15:33:51] Loaded Texture File: Beholder_Spritesheet
+[2025-01-14 15:33:51] Loaded Texture File: Player_Spritesheet
+[2025-01-14 15:33:51] Loaded Texture File: Slime_Spritesheet
+[2025-01-14 15:33:51] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-14 15:33:51] Loaded Shader File: color
+[2025-01-14 15:33:51] Loaded Shader File: text
+[2025-01-14 15:33:51] Loaded Shader File: texture
+[2025-01-14 15:33:51] Loaded Music File: Cutscene
+[2025-01-14 15:33:51] Loaded Music File: Game
+[2025-01-14 15:33:51] Loaded Music File: Menu
+[2025-01-14 15:33:51] Loaded Sound File: Placeholder
+[2025-01-14 15:33:51] Loaded Font File: Handwriting
+[2025-01-14 15:33:51] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-14 15:33:51] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-14 15:33:51] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-14 15:33:51] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-14 15:33:51] Allocated Data for DataComponent: 140.62 KB
+[2025-01-14 15:33:51] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-14 15:33:51] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-14 15:33:51] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-14 15:33:51] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-14 15:33:51] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-14 15:33:51] Allocated Data for AIComponent: 46.88 KB
+[2025-01-14 15:33:51] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-14 15:33:51] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-14 15:33:51] Allocated Data for TextComponent: 445.31 KB
+[2025-01-14 15:33:51] System: TransformSystem
+[2025-01-14 15:33:51] System: PhysicsSystem
+[2025-01-14 15:33:51] System: CollisionSystem
+[2025-01-14 15:33:51] System: LogicSystem
+[2025-01-14 15:33:51] System: TimerSystem
+[2025-01-14 15:33:51] System: AnimationSystem
+[2025-01-14 15:33:51] System: CameraSystem
+[2025-01-14 15:33:51] System: AudioSystem
+[2025-01-14 15:33:51] System: ForcesSystem
+[2025-01-14 15:33:51] System: AISystem
+[2025-01-14 15:33:51] System: GraphicsSystem
+[2025-01-14 15:33:51] Load Prefab: AudioManager
+[2025-01-14 15:33:51] Load Prefab: Beholder
+[2025-01-14 15:33:51] Load Prefab: Bullet
+[2025-01-14 15:33:51] Load Prefab: Fader
+[2025-01-14 15:33:51] Load Prefab: GameManager
+[2025-01-14 15:33:51] Load Prefab: Player
+[2025-01-14 15:33:51] Load Prefab: SceneManager
+[2025-01-14 15:33:51] Load Prefab: Slime
+[2025-01-14 15:33:51] Loaded Level: Menu
+[2025-01-14 15:33:51] Total Object Count: 5
+[2025-01-14 15:33:51] ------ Game has Stopped ------
+[2025-01-14 15:33:56] Loaded Level: RoomA
+[2025-01-14 15:33:56] Total Object Count: 9
+[2025-01-14 15:33:56] ------ Game has Stopped ------
+[2025-01-14 15:33:56] Loaded Level: RoomA
+[2025-01-14 15:33:56] Total Object Count: 9
+[2025-01-14 15:33:59] Loaded Level: RoomA
+[2025-01-14 15:33:59] Total Object Count: 9
+[2025-01-14 15:33:59] Loaded Lua Script: AudioManager
+[2025-01-14 15:33:59] Loaded Lua Script: GameManager
+[2025-01-14 15:33:59] Loaded Lua Script: SceneLoader
+[2025-01-14 15:33:59] Loaded Lua Script: Template
+[2025-01-14 15:33:59] Loaded Lua Script: Cursor
+[2025-01-14 15:33:59] ------ Game is Initialising ------
+[2025-01-14 15:33:59] ------ Game is Playing ------
+
+Error Message: invalid unordered_map<K, T> key
+====================================
+====================================
+Error Report: 2025-01-14 15:36:19
+
+[2025-01-14 15:36:08] Console Initialised
+[2025-01-14 15:36:08] Using window settings from Assets/config.json
+[2025-01-14 15:36:08] Loaded Lua Script: AudioManager
+[2025-01-14 15:36:08] Loaded Lua Script: GameManager
+[2025-01-14 15:36:08] Loaded Lua Script: SceneLoader
+[2025-01-14 15:36:08] Loaded Lua Script: Template
+[2025-01-14 15:36:08] Loaded Lua Script: Cursor
+[2025-01-14 15:36:08] Loaded Texture File: HUD_Background
+[2025-01-14 15:36:08] Loaded Texture File: HUD_Cursor
+[2025-01-14 15:36:08] Loaded Texture File: HUD_EmptyHeart
+[2025-01-14 15:36:08] Loaded Texture File: HUD_EnergyBar
+[2025-01-14 15:36:08] Loaded Texture File: HUD_Heart
+[2025-01-14 15:36:08] Loaded Texture File: Menu_Background
+[2025-01-14 15:36:08] Loaded Texture File: Menu_QuitGame
+[2025-01-14 15:36:08] Loaded Texture File: Menu_StartGame
+[2025-01-14 15:36:08] Loaded Texture File: Room_Background
+[2025-01-14 15:36:08] Loaded Texture File: Beholder_Spritesheet
+[2025-01-14 15:36:09] Loaded Texture File: Player_Spritesheet
+[2025-01-14 15:36:09] Loaded Texture File: Slime_Spritesheet
+[2025-01-14 15:36:09] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-14 15:36:09] Loaded Shader File: color
+[2025-01-14 15:36:09] Loaded Shader File: text
+[2025-01-14 15:36:09] Loaded Shader File: texture
+[2025-01-14 15:36:09] Loaded Music File: Cutscene
+[2025-01-14 15:36:09] Loaded Music File: Game
+[2025-01-14 15:36:09] Loaded Music File: Menu
+[2025-01-14 15:36:09] Loaded Sound File: Placeholder
+[2025-01-14 15:36:09] Loaded Font File: Handwriting
+[2025-01-14 15:36:09] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-14 15:36:09] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-14 15:36:09] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-14 15:36:09] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-14 15:36:09] Allocated Data for DataComponent: 140.62 KB
+[2025-01-14 15:36:09] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-14 15:36:09] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-14 15:36:09] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-14 15:36:09] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-14 15:36:09] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-14 15:36:09] Allocated Data for AIComponent: 46.88 KB
+[2025-01-14 15:36:09] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-14 15:36:09] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-14 15:36:09] Allocated Data for TextComponent: 445.31 KB
+[2025-01-14 15:36:09] System: TransformSystem
+[2025-01-14 15:36:09] System: PhysicsSystem
+[2025-01-14 15:36:09] System: CollisionSystem
+[2025-01-14 15:36:09] System: LogicSystem
+[2025-01-14 15:36:09] System: TimerSystem
+[2025-01-14 15:36:09] System: AnimationSystem
+[2025-01-14 15:36:09] System: CameraSystem
+[2025-01-14 15:36:09] System: AudioSystem
+[2025-01-14 15:36:09] System: ForcesSystem
+[2025-01-14 15:36:09] System: AISystem
+[2025-01-14 15:36:09] System: GraphicsSystem
+[2025-01-14 15:36:09] Load Prefab: AudioManager
+[2025-01-14 15:36:09] Load Prefab: Beholder
+[2025-01-14 15:36:09] Load Prefab: Bullet
+[2025-01-14 15:36:09] Load Prefab: Fader
+[2025-01-14 15:36:09] Load Prefab: GameManager
+[2025-01-14 15:36:09] Load Prefab: Player
+[2025-01-14 15:36:09] Load Prefab: SceneManager
+[2025-01-14 15:36:09] Load Prefab: Slime
+[2025-01-14 15:36:09] Loaded Level: Menu
+[2025-01-14 15:36:09] Total Object Count: 5
+[2025-01-14 15:36:09] ------ Game has Stopped ------
+[2025-01-14 15:36:11] Loaded Level: RoomA
+[2025-01-14 15:36:11] Total Object Count: 9
+[2025-01-14 15:36:11] ------ Game has Stopped ------
+[2025-01-14 15:36:11] Loaded Level: RoomA
+[2025-01-14 15:36:11] Total Object Count: 9
+
+Error Message: invalid unordered_map<K, T> key
+====================================
+====================================
+Error Report: 2025-01-14 16:03:02
+
+[2025-01-14 16:02:13] Console Initialised
+[2025-01-14 16:02:13] Using window settings from Assets/config.json
+[2025-01-14 16:02:14] Loaded Lua Script: AudioManager
+[2025-01-14 16:02:14] Loaded Lua Script: GameManager
+[2025-01-14 16:02:14] Loaded Lua Script: SceneManager
+[2025-01-14 16:02:14] Loaded Lua Script: Template
+[2025-01-14 16:02:14] Loaded Lua Script: Cursor
+[2025-01-14 16:02:14] Loaded Texture File: HUD_Background
+[2025-01-14 16:02:14] Loaded Texture File: HUD_Cursor
+[2025-01-14 16:02:14] Loaded Texture File: HUD_EmptyHeart
+[2025-01-14 16:02:14] Loaded Texture File: HUD_EnergyBar
+[2025-01-14 16:02:14] Loaded Texture File: HUD_Heart
+[2025-01-14 16:02:14] Loaded Texture File: Menu_Background
+[2025-01-14 16:02:14] Loaded Texture File: Menu_QuitGame
+[2025-01-14 16:02:14] Loaded Texture File: Menu_StartGame
+[2025-01-14 16:02:14] Loaded Texture File: Room_Background
+[2025-01-14 16:02:14] Loaded Texture File: Beholder_Spritesheet
+[2025-01-14 16:02:14] Loaded Texture File: Player_Spritesheet
+[2025-01-14 16:02:14] Loaded Texture File: Slime_Spritesheet
+[2025-01-14 16:02:14] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-14 16:02:14] Loaded Shader File: color
+[2025-01-14 16:02:14] Loaded Shader File: text
+[2025-01-14 16:02:14] Loaded Shader File: texture
+[2025-01-14 16:02:14] Loaded Music File: Cutscene
+[2025-01-14 16:02:14] Loaded Music File: Game
+[2025-01-14 16:02:14] Loaded Music File: Menu
+[2025-01-14 16:02:14] Loaded Sound File: Placeholder
+[2025-01-14 16:02:14] Loaded Font File: Handwriting
+[2025-01-14 16:02:14] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-14 16:02:14] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-14 16:02:14] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-14 16:02:14] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-14 16:02:14] Allocated Data for DataComponent: 140.62 KB
+[2025-01-14 16:02:14] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-14 16:02:14] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-14 16:02:14] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-14 16:02:14] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-14 16:02:14] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-14 16:02:14] Allocated Data for AIComponent: 46.88 KB
+[2025-01-14 16:02:14] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-14 16:02:14] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-14 16:02:14] Allocated Data for TextComponent: 445.31 KB
+[2025-01-14 16:02:14] System: TransformSystem
+[2025-01-14 16:02:14] System: PhysicsSystem
+[2025-01-14 16:02:14] System: CollisionSystem
+[2025-01-14 16:02:14] System: LogicSystem
+[2025-01-14 16:02:14] System: TimerSystem
+[2025-01-14 16:02:14] System: AnimationSystem
+[2025-01-14 16:02:14] System: CameraSystem
+[2025-01-14 16:02:14] System: AudioSystem
+[2025-01-14 16:02:14] System: ForcesSystem
+[2025-01-14 16:02:14] System: AISystem
+[2025-01-14 16:02:14] System: GraphicsSystem
+[2025-01-14 16:02:14] Load Prefab: AudioManager
+[2025-01-14 16:02:14] Load Prefab: Beholder
+[2025-01-14 16:02:14] Load Prefab: Bullet
+[2025-01-14 16:02:14] Load Prefab: Fader
+[2025-01-14 16:02:14] Load Prefab: GameManager
+[2025-01-14 16:02:14] Load Prefab: Player
+[2025-01-14 16:02:14] Load Prefab: SceneManager
+[2025-01-14 16:02:14] Load Prefab: Slime
+[2025-01-14 16:02:14] Loaded Level: Menu
+[2025-01-14 16:02:14] Total Object Count: 5
+[2025-01-14 16:02:14] ------ Game has Stopped ------
+[2025-01-14 16:02:21] Loaded Level: RoomA
+[2025-01-14 16:02:21] Total Object Count: 9
+[2025-01-14 16:02:21] ------ Game has Stopped ------
+[2025-01-14 16:02:21] Loaded Level: RoomA
+[2025-01-14 16:02:21] Total Object Count: 9
+[2025-01-14 16:02:26] Saved Prefab: SceneManager
+[2025-01-14 16:03:01] Loaded Level: RoomA
+[2025-01-14 16:03:01] Total Object Count: 9
+[2025-01-14 16:03:01] Loaded Lua Script: AudioManager
+[2025-01-14 16:03:01] Loaded Lua Script: GameManager
+[2025-01-14 16:03:01] Loaded Lua Script: SceneManager
+[2025-01-14 16:03:01] Loaded Lua Script: Template
+[2025-01-14 16:03:01] Loaded Lua Script: Cursor
+[2025-01-14 16:03:01] ------ Game is Initialising ------
+[2025-01-14 16:03:01] ------ Game is Playing ------
+
+Error Message: lua: error: stack index 1, expected string, received nil
+====================================
+====================================
+Error Report: 2025-01-14 16:03:24
+
+[2025-01-14 16:03:19] Console Initialised
+[2025-01-14 16:03:19] Using window settings from Assets/config.json
+[2025-01-14 16:03:19] Loaded Lua Script: AudioManager
+[2025-01-14 16:03:19] Loaded Lua Script: GameManager
+[2025-01-14 16:03:19] Loaded Lua Script: SceneManager
+[2025-01-14 16:03:19] Loaded Lua Script: Template
+[2025-01-14 16:03:19] Loaded Lua Script: Cursor
+[2025-01-14 16:03:19] Loaded Texture File: HUD_Background
+[2025-01-14 16:03:19] Loaded Texture File: HUD_Cursor
+[2025-01-14 16:03:19] Loaded Texture File: HUD_EmptyHeart
+[2025-01-14 16:03:19] Loaded Texture File: HUD_EnergyBar
+[2025-01-14 16:03:19] Loaded Texture File: HUD_Heart
+[2025-01-14 16:03:19] Loaded Texture File: Menu_Background
+[2025-01-14 16:03:19] Loaded Texture File: Menu_QuitGame
+[2025-01-14 16:03:19] Loaded Texture File: Menu_StartGame
+[2025-01-14 16:03:19] Loaded Texture File: Room_Background
+[2025-01-14 16:03:19] Loaded Texture File: Beholder_Spritesheet
+[2025-01-14 16:03:20] Loaded Texture File: Player_Spritesheet
+[2025-01-14 16:03:20] Loaded Texture File: Slime_Spritesheet
+[2025-01-14 16:03:20] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-14 16:03:20] Loaded Shader File: color
+[2025-01-14 16:03:20] Loaded Shader File: text
+[2025-01-14 16:03:20] Loaded Shader File: texture
+[2025-01-14 16:03:20] Loaded Music File: Cutscene
+[2025-01-14 16:03:20] Loaded Music File: Game
+[2025-01-14 16:03:20] Loaded Music File: Menu
+[2025-01-14 16:03:20] Loaded Sound File: Placeholder
+[2025-01-14 16:03:20] Loaded Font File: Handwriting
+[2025-01-14 16:03:20] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-14 16:03:20] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-14 16:03:20] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-14 16:03:20] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-14 16:03:20] Allocated Data for DataComponent: 140.62 KB
+[2025-01-14 16:03:20] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-14 16:03:20] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-14 16:03:20] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-14 16:03:20] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-14 16:03:20] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-14 16:03:20] Allocated Data for AIComponent: 46.88 KB
+[2025-01-14 16:03:20] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-14 16:03:20] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-14 16:03:20] Allocated Data for TextComponent: 445.31 KB
+[2025-01-14 16:03:20] System: TransformSystem
+[2025-01-14 16:03:20] System: PhysicsSystem
+[2025-01-14 16:03:20] System: CollisionSystem
+[2025-01-14 16:03:20] System: LogicSystem
+[2025-01-14 16:03:20] System: TimerSystem
+[2025-01-14 16:03:20] System: AnimationSystem
+[2025-01-14 16:03:20] System: CameraSystem
+[2025-01-14 16:03:20] System: AudioSystem
+[2025-01-14 16:03:20] System: ForcesSystem
+[2025-01-14 16:03:20] System: AISystem
+[2025-01-14 16:03:20] System: GraphicsSystem
+[2025-01-14 16:03:20] Load Prefab: AudioManager
+[2025-01-14 16:03:20] Load Prefab: Beholder
+[2025-01-14 16:03:20] Load Prefab: Bullet
+[2025-01-14 16:03:20] Load Prefab: Fader
+[2025-01-14 16:03:20] Load Prefab: GameManager
+[2025-01-14 16:03:20] Load Prefab: Player
+[2025-01-14 16:03:20] Load Prefab: SceneManager
+[2025-01-14 16:03:20] Load Prefab: Slime
+[2025-01-14 16:03:20] Loaded Level: Menu
+[2025-01-14 16:03:20] Total Object Count: 5
+[2025-01-14 16:03:20] ------ Game has Stopped ------
+[2025-01-14 16:03:22] Loaded Level: RoomA
+[2025-01-14 16:03:22] Total Object Count: 9
+[2025-01-14 16:03:22] ------ Game has Stopped ------
+[2025-01-14 16:03:22] Loaded Level: RoomA
+[2025-01-14 16:03:22] Total Object Count: 9
+[2025-01-14 16:03:23] Loaded Level: RoomA
+[2025-01-14 16:03:23] Total Object Count: 9
+[2025-01-14 16:03:23] Loaded Lua Script: AudioManager
+[2025-01-14 16:03:23] Loaded Lua Script: GameManager
+[2025-01-14 16:03:23] Loaded Lua Script: SceneManager
+[2025-01-14 16:03:23] Loaded Lua Script: Template
+[2025-01-14 16:03:23] Loaded Lua Script: Cursor
+[2025-01-14 16:03:23] ------ Game is Initialising ------
+[2025-01-14 16:03:23] ------ Game is Playing ------
+
+Error Message: lua: error: stack index 1, expected string, received nil
+====================================
+====================================
+Error Report: 2025-01-14 16:03:55
+
+[2025-01-14 16:03:42] Console Initialised
+[2025-01-14 16:03:42] Using window settings from Assets/config.json
+[2025-01-14 16:03:43] Loaded Lua Script: AudioManager
+[2025-01-14 16:03:43] Loaded Lua Script: GameManager
+[2025-01-14 16:03:43] Loaded Lua Script: SceneManager
+[2025-01-14 16:03:43] Loaded Lua Script: Template
+[2025-01-14 16:03:43] Loaded Lua Script: Cursor
+[2025-01-14 16:03:43] Loaded Texture File: HUD_Background
+[2025-01-14 16:03:43] Loaded Texture File: HUD_Cursor
+[2025-01-14 16:03:43] Loaded Texture File: HUD_EmptyHeart
+[2025-01-14 16:03:43] Loaded Texture File: HUD_EnergyBar
+[2025-01-14 16:03:43] Loaded Texture File: HUD_Heart
+[2025-01-14 16:03:43] Loaded Texture File: Menu_Background
+[2025-01-14 16:03:43] Loaded Texture File: Menu_QuitGame
+[2025-01-14 16:03:43] Loaded Texture File: Menu_StartGame
+[2025-01-14 16:03:43] Loaded Texture File: Room_Background
+[2025-01-14 16:03:43] Loaded Texture File: Beholder_Spritesheet
+[2025-01-14 16:03:43] Loaded Texture File: Player_Spritesheet
+[2025-01-14 16:03:43] Loaded Texture File: Slime_Spritesheet
+[2025-01-14 16:03:43] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-14 16:03:43] Loaded Shader File: color
+[2025-01-14 16:03:43] Loaded Shader File: text
+[2025-01-14 16:03:43] Loaded Shader File: texture
+[2025-01-14 16:03:43] Loaded Music File: Cutscene
+[2025-01-14 16:03:43] Loaded Music File: Game
+[2025-01-14 16:03:43] Loaded Music File: Menu
+[2025-01-14 16:03:43] Loaded Sound File: Placeholder
+[2025-01-14 16:03:43] Loaded Font File: Handwriting
+[2025-01-14 16:03:43] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-14 16:03:43] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-14 16:03:43] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-14 16:03:43] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-14 16:03:43] Allocated Data for DataComponent: 140.62 KB
+[2025-01-14 16:03:43] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-14 16:03:43] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-14 16:03:43] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-14 16:03:43] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-14 16:03:43] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-14 16:03:43] Allocated Data for AIComponent: 46.88 KB
+[2025-01-14 16:03:43] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-14 16:03:43] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-14 16:03:43] Allocated Data for TextComponent: 445.31 KB
+[2025-01-14 16:03:43] System: TransformSystem
+[2025-01-14 16:03:43] System: PhysicsSystem
+[2025-01-14 16:03:43] System: CollisionSystem
+[2025-01-14 16:03:43] System: LogicSystem
+[2025-01-14 16:03:43] System: TimerSystem
+[2025-01-14 16:03:43] System: AnimationSystem
+[2025-01-14 16:03:43] System: CameraSystem
+[2025-01-14 16:03:43] System: AudioSystem
+[2025-01-14 16:03:43] System: ForcesSystem
+[2025-01-14 16:03:43] System: AISystem
+[2025-01-14 16:03:43] System: GraphicsSystem
+[2025-01-14 16:03:43] Load Prefab: AudioManager
+[2025-01-14 16:03:43] Load Prefab: Beholder
+[2025-01-14 16:03:43] Load Prefab: Bullet
+[2025-01-14 16:03:43] Load Prefab: Fader
+[2025-01-14 16:03:43] Load Prefab: GameManager
+[2025-01-14 16:03:43] Load Prefab: Player
+[2025-01-14 16:03:43] Load Prefab: SceneManager
+[2025-01-14 16:03:43] Load Prefab: Slime
+[2025-01-14 16:03:43] Loaded Level: Menu
+[2025-01-14 16:03:43] Total Object Count: 5
+[2025-01-14 16:03:43] ------ Game has Stopped ------
+[2025-01-14 16:03:45] Loaded Level: RoomA
+[2025-01-14 16:03:45] Total Object Count: 9
+[2025-01-14 16:03:45] ------ Game has Stopped ------
+[2025-01-14 16:03:45] Loaded Level: RoomA
+[2025-01-14 16:03:45] Total Object Count: 9
+[2025-01-14 16:03:48] Current Level Saved: RoomA
+[2025-01-14 16:03:48] Total Object Count: 9
+[2025-01-14 16:03:53] Loaded Level: RoomA
+[2025-01-14 16:03:53] Total Object Count: 9
+[2025-01-14 16:03:53] Loaded Lua Script: AudioManager
+[2025-01-14 16:03:53] Loaded Lua Script: GameManager
+[2025-01-14 16:03:53] Loaded Lua Script: SceneManager
+[2025-01-14 16:03:53] Loaded Lua Script: Template
+[2025-01-14 16:03:53] Loaded Lua Script: Cursor
+[2025-01-14 16:03:53] ------ Game is Initialising ------
+[2025-01-14 16:03:53] ------ Game is Playing ------
+
+Error Message: lua: error: stack index 1, expected string, received nil
+====================================

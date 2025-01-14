@@ -401,5 +401,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Scripts\RangeEnemyScript.lua" />
+    <None Include="Assets\Prefabs\Beholder.json" />
   </ItemGroup>
 </Project>

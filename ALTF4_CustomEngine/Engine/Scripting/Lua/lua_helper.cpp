@@ -470,12 +470,6 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//  OBJECT MANAGEMENT
 	//===================//
 
-	// Create an empty game object
-	luaInterpretor.set_function("CreateEmpty", [&services]()
-		{
-			return services.GetGameObjectManager().CreateGameObject();
-		});
-
 	// Create a prefab instance 
 	luaInterpretor.set_function("CreateInstance", [&services](std::string const& instanceName)
 		{

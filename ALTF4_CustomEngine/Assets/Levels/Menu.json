@@ -1,21 +1,21 @@
 {
-    "MainCamera": 2,
+    "MainCamera": 8,
     "Layers": {
         "1:Background": {
             "ID": [
-                2
+                8
             ]
         },
         "2:Middleground": {
             "ID": [
-                3,
-                4
+                9,
+                10
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 2,
+            "ID": 8,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -41,7 +41,7 @@
             }
         },
         {
-            "ID": 3,
+            "ID": 9,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -67,7 +67,7 @@
             }
         },
         {
-            "ID": 4,
+            "ID": 10,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -93,7 +93,7 @@
             }
         },
         {
-            "ID": 5,
+            "ID": 11,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -101,7 +101,7 @@
             }
         },
         {
-            "ID": 6,
+            "ID": 12,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         }

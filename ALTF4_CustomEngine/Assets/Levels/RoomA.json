@@ -1,20 +1,33 @@
 {
-    "MainCamera": 2,
+    "MainCamera": 0,
     "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                10
+            ]
+        },
         "1:Background": {
             "ID": [
-                2
+                11
             ]
         },
         "2:Middleground": {
             "ID": [
-                5
+                12,
+                13,
+                14,
+                15
+            ]
+        },
+        "8:Cursor": {
+            "ID": [
+                16
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 3,
+            "ID": 8,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -22,35 +35,17 @@
             }
         },
         {
-            "ID": 4,
+            "ID": 9,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         },
         {
-            "ID": 5,
-            "Name": "Player",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    945.120849609375,
-                    593.6436157226563
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    100.0,
-                    100.0
-                ],
-                "Tag": 0
-            },
-            "AnimationComponent": null
+            "ID": 10,
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
         },
         {
-            "ID": 2,
+            "ID": 11,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -73,6 +68,131 @@
             "TextureComponent": {
                 "ModelReference": "Room_Background",
                 "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 12,
+            "Name": "Player_Instance",
+            "Prefab": "Player",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    300.0,
+                    300.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    192.0
+                ],
+                "Tag": 0
+            },
+            "CameraComponent": {
+                "CameraHeight": 1080,
+                "Rotation": 0.0
+            }
+        },
+        {
+            "ID": 13,
+            "Name": "Beholder_Instance",
+            "Prefab": "Beholder",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1655.206298828125,
+                    216.19557189941406
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    192.0
+                ],
+                "Tag": 1
+            }
+        },
+        {
+            "ID": 14,
+            "Name": "Slime_Instance",
+            "Prefab": "Slime",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1500.467041015625,
+                    330.9281311035156
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    96.0,
+                    96.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 15,
+            "Name": "Bullet_Instance",
+            "Prefab": "Bullet",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1331.560546875,
+                    404.12420654296875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    96.0,
+                    96.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 16,
+            "Name": "Cursor",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    0.0,
+                    0.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    42.0,
+                    42.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "HUD_Cursor",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Cursor"
             }
         }
     ]

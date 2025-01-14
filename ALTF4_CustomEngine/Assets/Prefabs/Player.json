@@ -1,0 +1,95 @@
+{
+    "Name": "Player",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            300.0,
+            300.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            192.0,
+            192.0
+        ],
+        "Tag": 0
+    },
+    "CameraComponent": {
+        "CameraHeight": 1080,
+        "Rotation": 0.0
+    },
+    "AnimationComponent": {
+        "Animations": {
+            "idle": {
+                "frames": [
+                    "player_idle1",
+                    "player_idle2",
+                    "player_idle3",
+                    "player_idle4",
+                    "player_idle5",
+                    "player_idle6",
+                    "player_idle7",
+                    "player_idle8",
+                    "player_idle9",
+                    "player_idle10"
+                ],
+                "frameDuration": 0.1,
+                "isLooping": true
+            },
+            "hurt": {
+                "frames": [
+                    "player_hurt1",
+                    "player_hurt2"
+                ],
+                "frameDuration": 0.1,
+                "isLooping": true
+            },
+            "walk": {
+                "frames": [
+                    "player_walk1",
+                    "player_walk2",
+                    "player_walk3",
+                    "player_walk4",
+                    "player_walk5",
+                    "player_walk6",
+                    "player_walk7",
+                    "player_walk8",
+                    "player_walk9",
+                    "player_walk10",
+                    "player_walk11",
+                    "player_walk12"
+                ],
+                "frameDuration": 0.1,
+                "isLooping": true
+            },
+            "death": {
+                "frames": [
+                    "player_death1",
+                    "player_death2",
+                    "player_death3",
+                    "player_death4",
+                    "player_death5",
+                    "player_death6",
+                    "player_death7",
+                    "player_death8",
+                    "player_death9",
+                    "player_death10",
+                    "player_death11",
+                    "player_death12",
+                    "player_death13",
+                    "player_death14",
+                    "player_death15",
+                    "player_death16",
+                    "player_death17"
+                ],
+                "frameDuration": 0.1,
+                "isLooping": true
+            }
+        },
+        "defaultAnimation": "walk"
+    }
+}
