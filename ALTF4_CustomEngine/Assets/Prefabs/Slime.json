@@ -18,6 +18,9 @@
         ],
         "Tag": 0
     },
+    "LogicComponent": {
+        "Behaviour": "MeleeEnemy"
+    },
     "AnimationComponent": {
         "Animations": {
             "idle": {
@@ -32,6 +35,14 @@
                     "slime_idle8"
                 ],
                 "frameDuration": 0.20000000298023224,
+                "isLooping": true
+            },
+            "hurt": {
+                "frames": [
+                    "slime_hurt1",
+                    "slime_hurt2"
+                ],
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "walk": {
@@ -49,29 +60,7 @@
                     "slime_walk11",
                     "slime_walk12"
                 ],
-                "frameDuration": 0.1,
-                "isLooping": true
-            },
-            "hurt": {
-                "frames": [
-                    "slime_hurt1",
-                    "slime_hurt2"
-                ],
-                "frameDuration": 0.1,
-                "isLooping": true
-            },
-            "attack": {
-                "frames": [
-                    "slime_attack1",
-                    "slime_attack2",
-                    "slime_attack3",
-                    "slime_attack4",
-                    "slime_attack5",
-                    "slime_attack6",
-                    "slime_attack7",
-                    "slime_attack8"
-                ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "death": {
@@ -91,7 +80,21 @@
                     "slime_death13",
                     "slime_death14"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "attack": {
+                "frames": [
+                    "slime_attack1",
+                    "slime_attack2",
+                    "slime_attack3",
+                    "slime_attack4",
+                    "slime_attack5",
+                    "slime_attack6",
+                    "slime_attack7",
+                    "slime_attack8"
+                ],
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             }
         },
