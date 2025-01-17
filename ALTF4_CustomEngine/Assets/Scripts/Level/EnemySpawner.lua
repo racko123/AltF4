@@ -35,9 +35,9 @@ function EnemySpawner:Start(identifier)
     end
 
     -- Save the types of enemies that the spawner can spawn
-    for i = 1, count do
-        local value = "enemy" .. i
-        local enemyName = spawnerData[value]
+    for i = 1, #spawnerData.enemies do
+        local enemyName = spawnerData.enemies[i]
+        Log(enemyName)
         table.insert(EnemyTable[identifier].enemyNames, enemyName)
     end
 end
@@ -99,9 +99,6 @@ function EnemySpawner:Update(identifier)
     -- Spawn the enemy 
     if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
         EnemySpawner:SpawnEnemy(identifier)
-
-    end
-    if (_G.currentGameState == 1) then
 
     end
 end

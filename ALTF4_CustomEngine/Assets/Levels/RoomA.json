@@ -195,7 +195,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "enemy1 = Beholder"
+                "Data": "enemies = { Beholder, Slime }"
             }
         }
     ]
