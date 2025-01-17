@@ -5,13 +5,13 @@ local spawnCount = 0;
 function EnemySpawner:Start(identifier)
 
     -- If the identifier exists in EnemyTable, increment the spawn count
-    if EnemyTable[identifer] then
+    if EnemyTable[identifier] then
         EnemyTable[identifier].spawn = EnemyTable[identifier].spawn + 1
 
     -- If the identifier does not exist, initialize it with default values
     else
         
-        EnemyTable[identifer] = 
+        EnemyTable[identifier] = 
         {
             spawnCount = 0,
             coolDown = 1,
@@ -23,8 +23,8 @@ function EnemySpawner:Start(identifier)
 end
 
 
-function EnemySpawner:IsSpawnOnCoolDown(identifer)
-    if EnemyTable[identifer].currentSpawnTime <= 0 then
+function EnemySpawner:IsSpawnOnCoolDown(identifier)
+    if EnemyTable[identifier].currentSpawnTime <= 0 then
         return true
     end
     return false
@@ -46,7 +46,7 @@ function EnemySpawner:SpawnEnemy(identifier, params)
     local position = GetTransform(identifier).position
     
     local enemy = params.enemy
-    insert(EnemyTable[identifer].enemyNames, enemy)
+    insert(EnemyTable[identifier].enemyNames, enemy)
 
     if (_G.currentGameState == 1) then 
         if EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
@@ -59,6 +59,8 @@ function EnemySpawner:SpawnEnemy(identifier, params)
         end
     end
 end
+
+
 
 function EnemySpawner:Update(identifier)
     if (_G.currentGameState == 1) then
