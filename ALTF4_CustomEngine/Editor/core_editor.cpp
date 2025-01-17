@@ -9,6 +9,7 @@
 \log		11/10/24 - Create file
 			15/11/24 - Add quality of life updates
 			21/11/24 - Integrate undo system
+			17/01/25 - Layering system improvements
 */
 //========================================================================================//
 
@@ -616,6 +617,26 @@ void Editor::GameEditor::DrawAssetView()
 			oss << "explorer /select, \"" << absolutePath.string() << "\"";
 			std::system(oss.str().c_str());
 		}
+
+		if (ImGui::Button("Delete Asset"))
+		{
+			if (std::filesystem::exists(selectedFilePath))
+			{
+				try
+				{
+					std::filesystem::remove(selectedFilePath);
+					Window::Console::LogV("File deleted successfully: ", selectedFilePath);
+				}
+				catch (const std::filesystem::filesystem_error& e)
+				{
+					Window::Console::LogV("Error deleting file: ", e.what());
+				}
+			}
+			else
+			{
+				Window::Console::LogV("Error: File does not exist: ", selectedFilePath);
+			}
+		}
 	}
 	else
 	{
@@ -694,18 +715,26 @@ void Editor::GameEditor::DrawSceneHierachy()
 	// Game Object Hierachy
 	// flag to check if an item is clicked in the editor
 	bool itemClicked = false;
-	std::vector<size_t> gameObjectList = gameEngine_.GetGameObjectManager().GetAllActiveGameObjects();
-	std::sort(gameObjectList.begin(), gameObjectList.end());
+	std::vector<size_t> gameObjectList = gameEngine_.GetGameObjectManager().GetAllGameObjectsFromActiveLayers();
+
+	// std::sort(gameObjectList.begin(), gameObjectList.end());
+
 	for (size_t identifier : gameEngine_.GetGameObjectManager().GetAllActiveGameObjects())
 	{
 		std::string objectName = gameEngine_.GetGameObjectManager().GetObjectName(identifier);
 		std::string displayName = objectName + "##(ID: " + std::to_string(identifier) + ")";
+
+		bool isFaded = (std::binary_search(gameObjectList.begin(), gameObjectList.end(), identifier) == false);
+
+		if (isFaded) ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.5f, 0.5f, 0.5f, 1.0f));
 
 		if (ImGui::Selectable(displayName.c_str(), selectedIdentifier_ == identifier))
 		{
 			itemClicked = true;
 			selectedIdentifier_ = identifier;
 		}
+
+		if (isFaded) ImGui::PopStyleColor();
 
 		if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
 		{
@@ -830,6 +859,42 @@ void Editor::GameEditor::DrawLayerEditor()
 			}
 		}
 
+		ImGui::Separator();
+
+		if (ImGui::Button("Isolate Current Layer"))
+		{
+			for (auto& [layerName, layer] : gameEngine_.GetGameObjectManager().GetLayers())
+			{
+				if (layerName == selectedLayer) gameEngine_.GetGameObjectManager().EnableLayer(layerName);
+				else gameEngine_.GetGameObjectManager().EnableLayer(layerName, false);
+			}
+		}
+
+		if (gameEngine_.GetGameObjectManager().IsLayerActive(selectedLayer))
+		{
+			if (ImGui::Button("Disable Layer"))
+			{
+				gameEngine_.GetGameObjectManager().EnableLayer(selectedLayer, false);
+			}
+		}
+		else
+		{
+			if (ImGui::Button("Enable Layer"))
+			{
+				gameEngine_.GetGameObjectManager().EnableLayer(selectedLayer);
+			}
+		}
+
+		if (ImGui::Button("Enable All Layers"))
+		{
+			for (auto& [layerName, layer] : gameEngine_.GetGameObjectManager().GetLayers())
+			{
+				gameEngine_.GetGameObjectManager().EnableLayer(layerName);
+			}
+		}
+
+		ImGui::Separator();
+
 		// options to add the object to the layer
 		if (validObjectFlag == true)
 		{
@@ -850,8 +915,8 @@ void Editor::GameEditor::DrawLayerEditor()
 			{
 				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, selectedLayer);
 			}
-		}
-
+		}	
+		
 		if (ImGui::Button("Remove All Objects"))
 		{
 			gameEngine_.GetGameObjectManager().RemoveLayerGameObjects(selectedLayer);
@@ -2618,10 +2683,11 @@ void Editor::GameEditor::DrawSceneView()
 				selectedIdentifier_ = SIZE_MAX;
 				break;
 			}
-
+			
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TransformComponent>(gameObject))
 			{
-				validObjectFlag = true;
+				std::vector<size_t> gameObjectList = gameEngine_.GetGameObjectManager().GetAllGameObjectsFromActiveLayers();
+				validObjectFlag = std::binary_search(gameObjectList.begin(), gameObjectList.end(), gameObject);
 				break;
 			}
 		}
@@ -2999,7 +3065,7 @@ void Editor::GameEditor::DrawSceneView()
 
 	// Clickable object to change selected identifier
 	// Doing it in reverse to ensure the buttons are stacked from the front to the back
-	auto const& activeGameObjects = gameEngine_.GetGameObjectManager().GetAllActiveGameObjects();
+	auto const& activeGameObjects = gameEngine_.GetGameObjectManager().GetAllGameObjectsFromActiveLayers();
 	for (size_t x = activeGameObjects.size(); x > 0; --x)
 	{
 		size_t gameObject = activeGameObjects[x - 1];

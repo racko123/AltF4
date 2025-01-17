@@ -129,38 +129,41 @@ void Engine::LogicSystem::Initialise()
 
 void Engine::LogicSystem::Update()
 {
-	for (size_t identifier : COMPONENT_MANAGER.GetComponentPool<LogicComponent>().GetAllActiveObjectIndexes())
+	for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
 	{
-		LogicComponent& component = GAME_OBJECT_MANAGER.GetComponent<LogicComponent>(identifier);
+		for (size_t identifier : COMPONENT_MANAGER.GetComponentPool<LogicComponent>().GetAllActiveObjectIndexes())
+		{
+			LogicComponent& component = GAME_OBJECT_MANAGER.GetComponent<LogicComponent>(identifier);
 
-		if (component.behaviour.empty() || SCRIPT_MANAGER.IsBehaviourRegistered(component.behaviour) == false)
-		{
-			continue;
-		}
+			if (component.behaviour.empty() || SCRIPT_MANAGER.IsBehaviourRegistered(component.behaviour) == false)
+			{
+				continue;
+			}
 
-		// If the flag is set due to add component on run time, call Start() instead
-		if (component.newStartFlag == true)
-		{
-			SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Start);
-			component.prevBehaviour = component.behaviour;
-			component.newStartFlag = false;
-		}
-		else
-		{
-			if (component.prevBehaviour == component.behaviour)
+			// If the flag is set due to add component on run time, call Start() instead
+			if (component.newStartFlag == true)
 			{
-				SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Update);
-			}
-			else if (component.prevBehaviour == "")
-			{
-				component.prevBehaviour = component.behaviour;
-				SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Update);
-			}
-			else if (component.prevBehaviour != component.behaviour)
-			{				
-				SCRIPT_MANAGER.CallBehaviour(identifier, component.prevBehaviour, BehaviourFunctionType::Exit);
 				SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Start);
 				component.prevBehaviour = component.behaviour;
+				component.newStartFlag = false;
+			}
+			else
+			{
+				if (component.prevBehaviour == component.behaviour)
+				{
+					SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Update);
+				}
+				else if (component.prevBehaviour == "")
+				{
+					component.prevBehaviour = component.behaviour;
+					SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Update);
+				}
+				else if (component.prevBehaviour != component.behaviour)
+				{
+					SCRIPT_MANAGER.CallBehaviour(identifier, component.prevBehaviour, BehaviourFunctionType::Exit);
+					SCRIPT_MANAGER.CallBehaviour(identifier, component.behaviour, BehaviourFunctionType::Start);
+					component.prevBehaviour = component.behaviour;
+				}
 			}
 		}
 	}

@@ -632,14 +632,15 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	// Get the delta time
 	luaInterpretor.set_function("DeltaTime", []()
 		{
-			return static_cast<float>(Window::GLFWApplication::deltaTime);
-		});
-
-	// Get the fixed delta time
-	luaInterpretor.set_function("FixedDeltaTime", []()
-		{
 			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
 		});
+
+	// deprecated, fixed delta time is the default
+	// Get the fixed delta time
+	//luaInterpretor.set_function("FixedDeltaTime", []()
+	//	{
+	//		return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
+	//	});
 
 	//===================//
 	//  GLFW SETTINGS
