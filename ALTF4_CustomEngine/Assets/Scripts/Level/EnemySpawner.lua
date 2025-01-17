@@ -4,58 +4,68 @@ local spawnCount = 0;
 
 function EnemySpawner:Start(identifier)
 
-    -- If the identifier exists in EnemyTable, increment the spawn count
-    if EnemyTable[identifier] then
-        EnemyTable[identifier].spawn = EnemyTable[identifier].spawn + 1
+    -- Initialize
+    EnemyTable[identifier] = 
+    {
+        spawnCount = 1,
+        coolDown = 1,
+        currentSpawnTime = 0,
+        enemyNames = {},
+        enemySpawnIndex = 1
+    }
 
-    -- If the identifier does not exist, initialize it with default values
-    else
-        
-        EnemyTable[identifier] = 
-        {
-            spawnCount = 0,
-            coolDown = 1,
-            currentSpawnTime = 0,
-            enemyNames = {},
-            enemySpawnIndex = 1
-        }
+    -- Get data of enemy to be spawned
+    local spawnerData = GetObjectData(identifier)
+    -- enemyCount , number of enemies
+    -- enemy1, enemy2 ... for enemy names
+
+    for i = 1, spawnerData.enemyCount do
+        local value = "enemy" .. i
+        local enemyName = spawnerData[value]
+        table.insert(EnemyTable[identifier].enemyNames, enemyName)
     end
+
+    -- Optional: Override spawnCount if provided
+    if spawnerData.spawnCount then
+        EnemyTable[identifier].spawnCount = spawnerData.spawnCount
+    end
+
 end
 
 
 function EnemySpawner:IsSpawnOnCoolDown(identifier)
-    if EnemyTable[identifier].currentSpawnTime <= 0 then
-        return true
-    end
-    return false
+    return EnemyTable[identifier].currentSpawnTime <= 0
 end
 
 
-function EnemySpawner:SpawnEnemy(identifier, params)
-
-    -- Ensure the identifier exists in the EnemyTable
+function EnemySpawner:SpawnEnemy(identifier)
+    
     local spawnData = EnemyTable[identifier]
     if not spawnData then
-        Log("Error: Identifier " .. identifier .. " does not exist in EnemyTable.")
+        Log("Error: Spawn data for identifier '" .. tostring(identifier) .. "' not found.")
         return
     end
 
-    -- Increment the spawn count
-    spawnData.spawnCount = (spawnData.spawnCount or 0) + 1
-    
-    local position = GetTransform(identifier).position
-    
-    local enemy = params.enemy
-    insert(EnemyTable[identifier].enemyNames, enemy)
 
-    if (_G.currentGameState == 1) then 
-        if EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
-            CreateInstanceWithParams(enemy, position, "Background")
-             spawnData.spawnCount = spawnData.spawnCount - 1
-            spawnData.currentSpawnTime = spawnData.coolDown
-            Log("Pos " .. position.x .. " " .. position.y)
-            Log("identifier " .. identifier)
-            PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
+    if self:IsSpawnOnCoolDown(identifier) == true then
+        -- Choose random enemy from list
+        local enemyIndex =  RandomInt(1, #spawnData.enemyNames)
+        local enemy = spawnData.enemyNames[enemyIndex]
+
+        -- Spawn the enemy
+        local position = GetTransform(identifier).position
+        CreateInstanceWithParams(enemy, position, "Background")
+
+        -- Update Spawn Data
+        spawnData.spawnCount = spawnData.spawnCount - 1
+        spawnData.currentSpawnTime = spawnData.coolDown
+        Log("Pos " .. position.x .. " " .. position.y)
+        Log("identifier " .. identifier)
+        --PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
+
+        -- Destroy Object if it has spawned all mosnters
+        if spawnData.spawnCount <= 0 then
+            DestroyObject(identifier)
         end
     end
 end
@@ -63,28 +73,23 @@ end
 
 
 function EnemySpawner:Update(identifier)
+    local spawnData = EnemyTable[identifier]
     if (_G.currentGameState == 1) then
-        if spawnData.currentSpawnTime > 0 then 
-            spawnData.currentSpawnTime = spawnData.currentSpawnTime - DeltaTime()    
+        -- Reduce cooldown timer
+        if spawnData.currentSpawnTime > 0 then
+            spawnData.currentSpawnTime = spawnData.currentSpawnTime - DeltaTime()
         end
 
-        if spawnCount > 0 then
-            if EnemySpawner:IsSpawnOnCoolDown() == true then
-                spawnCount = spawnCount - 1
-                spawnData.spawn = false
-                local position = GetTransform(identifier).position
-                local enemy = spawnData.enemyName
-                Log("Pos " .. position.x .. " " .. position.y)
-                Log("identifier " .. identifier)
-                CreateInstanceWithParams(enemy, position, "Background")
-                PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
-                spawnData.currentSpawnTime = spawnData.coolDown
-            end
+
+        if spawnData.spawnCount > 0 and self:IsSpawnOnCoolDown() == true then
+            self:SpawnEnemy(identifier)
         end
     end
 end
 
 function EnemySpawner:Exit(identifier)
+    -- Cleanup spawner data
+    EnemyTable[identifier] = nil
 end
 
 return EnemySpawner
