@@ -71,7 +71,7 @@ function EnemySpawner:SpawnEnemy(identifier)
 
         -- Spawn the enemy
         local position = GetTransform(identifier).position
-        CreateInstanceWithParams(enemy, position, "Background")
+        CreateInstanceWithParams(enemy, position, "2:Middleground")
 
         -- Update Spawn Data
         spawnData.spawnCount = spawnData.spawnCount - 1
@@ -90,17 +90,19 @@ end
 
 function EnemySpawner:Update(identifier)
     local spawnData = EnemyTable[identifier]
+
+    -- Reduce cooldown timer
+    if spawnData.currentSpawnTime > 0 then
+        spawnData.currentSpawnTime = spawnData.currentSpawnTime - DeltaTime()
+    end
+
+    -- Spawn the enemy 
+    if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
+        EnemySpawner:SpawnEnemy(identifier)
+
+    end
     if (_G.currentGameState == 1) then
-        -- Reduce cooldown timer
-        if spawnData.currentSpawnTime > 0 then
-            spawnData.currentSpawnTime = spawnData.currentSpawnTime - DeltaTime()
-        end
 
-        -- Spawn the enemy 
-        if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
-            EnemySpawner:SpawnEnemy(identifier)
-
-        end
     end
 end
 
