@@ -7,30 +7,42 @@ function EnemySpawner:Start(identifier)
     EnemyTable[identifier] = 
     {
         spawnCount = 1,
-        coolDown = 1,
+        coolDown = 2,
         currentSpawnTime = 1,
         enemyNames = {},
         enemySpawnIndex = 1
     }
 
-    -- Get data of enemy to be spawned
+    -- Get data component of spawner
     local spawnerData = GetObjectData(identifier)
-    -- enemyCount , number of enemies
-    -- enemy1, enemy2 ... for enemy names
-    -- Optional: Override spawnCount if provided
-    if spawnerData.spawnCount then
-        EnemyTable[identifier].spawnCount = spawnerData.spawnCount
+
+    -- Count is the number of types of enemy
+    local count = 0
+    for key, value in pairs(spawnerData) do
+        count = count + 1
     end
 
-    for i = 1, EnemyTable[identifier].spawnCount do
+    if count == 0 then
+        EnemyTable[identifier].spawnCount = 0
+        Log("Set the enemy in the spawner at spawner: " .. identifier)
+        return
+    end
+
+    -- Can set the enemyCount to set the number of enemies the spawner will spawn
+    if spawnerData.enemyCount then
+        EnemyTable[identifier].spawnCount = spawnerData.enemyCount
+        count = count - 1
+    end
+
+    -- Save the types of enemies that the spawner can spawn
+    for i = 1, count do
         local value = "enemy" .. i
         local enemyName = spawnerData[value]
         table.insert(EnemyTable[identifier].enemyNames, enemyName)
     end
-
-
 end
 
+-- Check if the spawner can spawn enemy already as it has a cooldown
 function EnemySpawner:IsSpawnOnCoolDown(identifier)
     local spawnData = EnemyTable[identifier]
     if not spawnData then
@@ -40,15 +52,18 @@ function EnemySpawner:IsSpawnOnCoolDown(identifier)
     return spawnData.currentSpawnTime <= 0
 end
 
+
+-- The function to spawn the enemy
 function EnemySpawner:SpawnEnemy(identifier)
     
+    -- Check if the spawner is initialized
     local spawnData = EnemyTable[identifier]
     if not spawnData then
         Log("Error: Spawn data for identifier '" .. tostring(identifier) .. "' not found.")
         return
     end
 
-
+    -- If the spawner can spawn
     if EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
         -- Choose random enemy from list
         local enemyIndex =  RandomInt(1, #spawnData.enemyNames)
@@ -72,6 +87,7 @@ function EnemySpawner:SpawnEnemy(identifier)
     end
 end
 
+
 function EnemySpawner:Update(identifier)
     local spawnData = EnemyTable[identifier]
     if (_G.currentGameState == 1) then
@@ -80,7 +96,7 @@ function EnemySpawner:Update(identifier)
             spawnData.currentSpawnTime = spawnData.currentSpawnTime - DeltaTime()
         end
 
-
+        -- Spawn the enemy 
         if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
             EnemySpawner:SpawnEnemy(identifier)
 
