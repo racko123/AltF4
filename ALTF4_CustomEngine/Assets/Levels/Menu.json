@@ -1,15 +1,15 @@
 {
-    "MainCamera": 1,
+    "MainCamera": 3,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                1
+                3
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 1,
+            "ID": 3,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -35,7 +35,7 @@
             }
         },
         {
-            "ID": 2,
+            "ID": 4,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -43,7 +43,7 @@
             }
         },
         {
-            "ID": 4,
+            "ID": 5,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         }

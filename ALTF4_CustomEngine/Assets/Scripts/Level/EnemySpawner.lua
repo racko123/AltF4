@@ -1,15 +1,14 @@
-
-local spawnCount = 0;
+local EnemySpawner = {}
+EnemyTable = {}
 
 
 function EnemySpawner:Start(identifier)
-
     -- Initialize
     EnemyTable[identifier] = 
     {
         spawnCount = 1,
         coolDown = 1,
-        currentSpawnTime = 0,
+        currentSpawnTime = 1,
         enemyNames = {},
         enemySpawnIndex = 1
     }
@@ -18,25 +17,28 @@ function EnemySpawner:Start(identifier)
     local spawnerData = GetObjectData(identifier)
     -- enemyCount , number of enemies
     -- enemy1, enemy2 ... for enemy names
-
-    for i = 1, spawnerData.enemyCount do
-        local value = "enemy" .. i
-        local enemyName = spawnerData[value]
-        table.insert(EnemyTable[identifier].enemyNames, enemyName)
-    end
-
     -- Optional: Override spawnCount if provided
     if spawnerData.spawnCount then
         EnemyTable[identifier].spawnCount = spawnerData.spawnCount
     end
 
-end
+    for i = 1, EnemyTable[identifier].spawnCount do
+        local value = "enemy" .. i
+        local enemyName = spawnerData[value]
+        table.insert(EnemyTable[identifier].enemyNames, enemyName)
+    end
 
+
+end
 
 function EnemySpawner:IsSpawnOnCoolDown(identifier)
-    return EnemyTable[identifier].currentSpawnTime <= 0
+    local spawnData = EnemyTable[identifier]
+    if not spawnData then
+        Log("Error: EnemyTable entry for identifier '" .. tostring(identifier) .. "' not found.")
+        return false -- or return a default value
+    end
+    return spawnData.currentSpawnTime <= 0
 end
-
 
 function EnemySpawner:SpawnEnemy(identifier)
     
@@ -47,7 +49,7 @@ function EnemySpawner:SpawnEnemy(identifier)
     end
 
 
-    if self:IsSpawnOnCoolDown(identifier) == true then
+    if EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
         -- Choose random enemy from list
         local enemyIndex =  RandomInt(1, #spawnData.enemyNames)
         local enemy = spawnData.enemyNames[enemyIndex]
@@ -70,8 +72,6 @@ function EnemySpawner:SpawnEnemy(identifier)
     end
 end
 
-
-
 function EnemySpawner:Update(identifier)
     local spawnData = EnemyTable[identifier]
     if (_G.currentGameState == 1) then
@@ -81,15 +81,14 @@ function EnemySpawner:Update(identifier)
         end
 
 
-        if spawnData.spawnCount > 0 and self:IsSpawnOnCoolDown() == true then
-            self:SpawnEnemy(identifier)
+        if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
+            EnemySpawner:SpawnEnemy(identifier)
+
         end
     end
 end
 
 function EnemySpawner:Exit(identifier)
-    -- Cleanup spawner data
-    EnemyTable[identifier] = nil
 end
 
 return EnemySpawner
