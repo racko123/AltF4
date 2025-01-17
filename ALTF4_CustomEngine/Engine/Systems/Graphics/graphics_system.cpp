@@ -71,9 +71,9 @@ namespace Engine
 		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
-		if (GRAPHICS_MANAGER.objectChangedFlag)
+		//if (GRAPHICS_MANAGER.objectChangedFlag)
 		{
-			GRAPHICS_MANAGER.objectChangedFlag = false;
+			//GRAPHICS_MANAGER.objectChangedFlag = false;
 			// Clear the previous frame's layer data
 			for (auto& layer : GRAPHICS_MANAGER.renderLayer)
 			{
@@ -83,6 +83,10 @@ namespace Engine
 			for (int x{}; x < GRAPHICS_MANAGER.renderOrder.size(); ++x)
 			{
 				std::string layerName = GRAPHICS_MANAGER.renderOrder[x];
+
+				// skip layer is it is not active
+				if (GAME_OBJECT_MANAGER.IsLayerActive(layerName) == false) continue;
+
 				for (size_t index : GAME_OBJECT_MANAGER.GetAllGameObjectsFromLayer(layerName))
 				{
 					if (transformPool.IsObjectActive(index) == false)

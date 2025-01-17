@@ -459,6 +459,48 @@ std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllGameObje
 	}
 }
 
+std::vector<Engine::GameObject> Engine::GameObjectManager::GetAllGameObjectsFromActiveLayers()
+{
+	std::vector<Engine::GameObject> gameObjects;
+
+	for (auto const& [layerName, layer] : gameObjectLayers_)
+	{
+		if (layer.IsLayerActive() == false) continue;
+
+		for (GameObject const& id : layer.GetAllGameObjects())
+		{
+			if (std::find(gameObjects.begin(), gameObjects.end(), id) == gameObjects.end())
+			{
+				gameObjects.push_back(id);
+			}
+		}
+	}
+
+	return gameObjects;
+}
+
+void Engine::GameObjectManager::EnableLayer(std::string layerName, bool active)
+{
+	auto it = gameObjectLayers_.find(layerName);
+	if (it != gameObjectLayers_.end())
+	{
+		it->second.EnableLayer(active);
+	}
+}
+
+bool Engine::GameObjectManager::IsLayerActive(std::string layerName)
+{
+	auto it = gameObjectLayers_.find(layerName);
+	if (it != gameObjectLayers_.end())
+	{
+		return it->second.IsLayerActive();
+	}
+	else
+	{
+		return true;
+	}
+}
+
 std::unordered_map<std::string, Engine::Layer> const& Engine::GameObjectManager::GetLayers() const
 {
 	return gameObjectLayers_;
@@ -525,6 +567,15 @@ bool Engine::Layer::HasGameObject(GameObject obj) const
 	return (it != gameObjects_.end());
 }
 
+void Engine::Layer::EnableLayer(bool active)
+{
+	isActive = active;
+}
+
+bool Engine::Layer::IsLayerActive() const
+{
+	return isActive;
+}
 
 // set all the lock flags to true
 void Engine::GameObjectData::LockAll()
