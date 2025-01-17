@@ -10,11 +10,23 @@ end
 
 function MeleeEnemy:Update(identifier)
     local transform = GetTransform(identifier)
-        local pursuitDistance = 50 
-        local target = FindObject("Player_Instance")
+    local collision = GetCollision(identifier)
 
-        if transform and target then
-            local targetTransform = GetTransform(target)
+    local pursuitDistance = 50 
+    local target = FindObject("Player_Instance")
+
+    if transform and target then
+        local targetTransform = GetTransform(target)
+
+        if collision:IsColliding() then
+            for i ,collisiontarget in ipairs(collision:GetTargets()) do
+                local targetCollision = GetTransform(collisiontarget)
+
+                if targetCollision.tag == 1 then
+                Log("tag 1")
+                end
+            end
+        else 
 
             if targetTransform then
                 local direction = targetTransform.position - transform.position
@@ -22,12 +34,14 @@ function MeleeEnemy:Update(identifier)
 
                 if length > pursuitDistance then
                     local normalisedDirection = direction / length
-                    transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
+                    transform.position = transform.position + normalisedDirection * 100 * FixedDeltaTime()
                 end
-            end
-        else
-            Log("No target!")
+            end   
         end
+
+    else
+        Log("No target!")
+    end
 end
 
 function MeleeEnemy:Exit(identifier)
