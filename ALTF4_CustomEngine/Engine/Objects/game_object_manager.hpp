@@ -96,10 +96,19 @@ namespace Engine
 		// Check if layer contains game object
 		bool HasGameObject(GameObject obj) const;
 
+		// Enable or disable the layer (note that it only affects graphics system)
+		void EnableLayer(bool active = true);
+
+		// Check if layer is active
+		bool IsLayerActive() const;
+
 		// Priority for the layer, higher value = higher priority
 		// int priority;
 
 	private:
+		// flag to check if layer is active
+		bool isActive = true;
+
 		// vector of objects for that layer
 		std::vector<GameObject> gameObjects_;
 	};
@@ -245,6 +254,15 @@ namespace Engine
 
 		// Get all game objects from the specified layer
 		std::vector<GameObject> const& GetAllGameObjectsFromLayer(std::string layerName);
+
+		// Get all game objects from only active layers
+		std::vector<GameObject> GetAllGameObjectsFromActiveLayers();
+
+		// Enables or disables the layer
+		void EnableLayer(std::string layerName, bool active = true);
+
+		// Check if the layer is hidden or active
+		bool IsLayerActive(std::string layerName);
 
 		// Get a reference to game object layers
 		// Meant for serialisation or editor

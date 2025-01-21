@@ -9,6 +9,7 @@
 			allow Lua to interface with C++ functions namely SystemServices.
 \log		14/09/24 - Created file
 			21/11/24 - Added new functions to lua to interface with C++ functions
+			17/01/25 - Added support for array data
 */
 //========================================================================================//
 
@@ -433,6 +434,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 				std::string key = line.substr(0, equalPos);
 				std::string value = line.substr(equalPos + 1);
+
 				key.erase(0, key.find_first_not_of(" \t"));
 				key.erase(key.find_last_not_of(" \t") + 1);
 				value.erase(0, value.find_first_not_of(" \t"));
@@ -440,7 +442,26 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 				try 
 				{
-					if (!value.empty() && std::all_of(value.begin(), value.end(), ::isdigit)) 
+					if (value[0] == '{' && value[value.size() - 1] == '}') 
+					{
+						std::string arrayData = value.substr(1, value.size() - 2);
+
+						std::vector<std::string> elements;
+						std::string element;
+
+						std::istringstream arrayDataStream(arrayData);	
+
+						while (std::getline(arrayDataStream, element, ','))
+						{
+							// trim array element
+							element.erase(0, element.find_first_not_of(" \t"));
+							element.erase(element.find_last_not_of(" \t") + 1);
+							elements.push_back(element);
+						}
+
+						paramTable[key] = elements;
+					}
+					else if (!value.empty() && std::all_of(value.begin(), value.end(), isdigit)) 
 					{
 						paramTable[key] = std::stoi(value);
 					}
@@ -632,14 +653,15 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	// Get the delta time
 	luaInterpretor.set_function("DeltaTime", []()
 		{
-			return static_cast<float>(Window::GLFWApplication::deltaTime);
-		});
-
-	// Get the fixed delta time
-	luaInterpretor.set_function("FixedDeltaTime", []()
-		{
 			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
 		});
+
+	// deprecated, fixed delta time is the default
+	// Get the fixed delta time
+	//luaInterpretor.set_function("FixedDeltaTime", []()
+	//	{
+	//		return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
+	//	});
 
 	//===================//
 	//  GLFW SETTINGS

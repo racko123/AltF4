@@ -42,58 +42,61 @@ namespace Engine {
 
     void AnimationSystem::Update()
     {
-        float deltaTime = DELTA_TIME_EXPLICIT;
+        float deltaTime = FIXED_DELTA_TIME;
         auto& componentPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 
-        for (size_t index : componentPool.GetAllActiveObjectIndexes())
+        for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
         {
-            AnimationComponent& component = componentPool.GetObjectReference(index);
-
-            // skip if animation not active
-            if (!component.isActive || component.currentAnimation.empty() || 
-                component.animations_.find(component.currentAnimation) == component.animations_.end()) 
+            for (size_t index : componentPool.GetAllActiveObjectIndexes())
             {
-                continue;
-            }
+                AnimationComponent& component = componentPool.GetObjectReference(index);
 
-            const auto& animation = component.animations_[component.currentAnimation];
-            if (animation.frames.empty()) 
-            { 
-                continue; 
-            }
-
-            if (component.cachedAnimation_ != component.currentAnimation)
-            {
-                component.cachedAnimation_ = component.currentAnimation;
-                component.currentFrameIndex_ = 0;
-            }
-
-            // update animation time
-            component.currentTimeFrame_ += deltaTime;
-
-            // check if need to advance to next frame
-            bool frameChanged = false;
-
-            while (component.currentTimeFrame_ >= animation.frames[component.currentFrameIndex_].duration)
-            {
-                component.currentTimeFrame_ -= animation.frames[component.currentFrameIndex_].duration;
-                component.currentFrameIndex_++;
-                frameChanged = true;
-
-                if (component.currentFrameIndex_ >= animation.frames.size())
+                // skip if animation not active
+                if (!component.isActive || component.currentAnimation.empty() ||
+                    component.animations_.find(component.currentAnimation) == component.animations_.end())
                 {
-                    if (animation.isLooping && component.setNextAnimationToStop == false)
-                    {
-                        component.currentFrameIndex_ = 0;
-                    }
-                    else
-                    {
-                        component.currentFrameIndex_ = animation.frames.size() - 1;
-                        component.isActive = false;
+                    continue;
+                }
 
-                        if (component.endCallback_) {  component.endCallback_(); }
+                const auto& animation = component.animations_[component.currentAnimation];
+                if (animation.frames.empty())
+                {
+                    continue;
+                }
 
-                        break;
+                if (component.cachedAnimation_ != component.currentAnimation)
+                {
+                    component.cachedAnimation_ = component.currentAnimation;
+                    component.currentFrameIndex_ = 0;
+                }
+
+                // update animation time
+                component.currentTimeFrame_ += deltaTime;
+
+                // check if need to advance to next frame
+                bool frameChanged = false;
+
+                while (component.currentTimeFrame_ >= animation.frames[component.currentFrameIndex_].duration)
+                {
+                    component.currentTimeFrame_ -= animation.frames[component.currentFrameIndex_].duration;
+                    component.currentFrameIndex_++;
+                    frameChanged = true;
+
+                    if (component.currentFrameIndex_ >= animation.frames.size())
+                    {
+                        if (animation.isLooping && component.setNextAnimationToStop == false)
+                        {
+                            component.currentFrameIndex_ = 0;
+                        }
+                        else
+                        {
+                            component.currentFrameIndex_ = animation.frames.size() - 1;
+                            component.isActive = false;
+
+                            if (component.endCallback_) { component.endCallback_(); }
+
+                            break;
+                        }
                     }
                 }
             }
