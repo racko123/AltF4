@@ -773,7 +773,10 @@ void Editor::GameEditor::DrawSceneHierachy()
 		if (ImGui::MenuItem("Clone"))
 		{
 			size_t gameObject = gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
-			gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "0:DefaultLayer");
+			for (auto& layer : gameEngine_.GetGameObjectManager().GetLayersFromGameObject(selectedIdentifier_))
+			{
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layer);
+			}
 			changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::CreateGameObject);
 			ImGui::CloseCurrentPopup();
 		}

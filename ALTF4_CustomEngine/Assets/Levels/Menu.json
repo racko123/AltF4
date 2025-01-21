@@ -1,21 +1,33 @@
 {
-    "MainCamera": 8,
+    "MainCamera": 9,
     "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                17
+            ]
+        },
         "1:Background": {
             "ID": [
-                8
+                9
             ]
         },
         "2:Middleground": {
             "ID": [
-                9,
-                10
+                10,
+                13,
+                11,
+                12
+            ]
+        },
+        "7:Overlay": {
+            "ID": [
+                16
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 8,
+            "ID": 9,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -36,12 +48,12 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Menu_Background",
+                "ModelReference": "MainMenu_Background",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 9,
+            "ID": 10,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -52,7 +64,7 @@
                 "Parent": 0,
                 "Position": [
                     315.0,
-                    910.0
+                    720.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -62,12 +74,70 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Menu_StartGame",
+                "ModelReference": "MainMenu_StartGameButton",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 480\ndefaultY = 60\nhoverScale = 1.2"
+            }
+        },
+        {
+            "ID": 11,
+            "Name": "OptionsButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    265.0,
+                    800.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    378.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "MainMenu_OptionsButton",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 10,
+            "ID": 12,
+            "Name": "CreditsButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    255.0,
+                    880.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    360.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "MainMenu_CreditsButton",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 13,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -78,7 +148,7 @@
                 "Parent": 0,
                 "Position": [
                     300.0,
-                    1000.0
+                    960.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -88,12 +158,12 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "Menu_QuitGame",
+                "ModelReference": "MainMenu_QuitGameButton",
                 "ShaderReference": "texture"
             }
         },
         {
-            "ID": 11,
+            "ID": 14,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -101,9 +171,43 @@
             }
         },
         {
-            "ID": 12,
+            "ID": 15,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
+        },
+        {
+            "ID": 16,
+            "Name": "Cursor",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    0.0,
+                    0.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    42.0,
+                    42.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "HUD_Cursor",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Cursor"
+            }
+        },
+        {
+            "ID": 17,
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
         }
     ]
 }

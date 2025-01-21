@@ -18,9 +18,10 @@ local fadeType          -- boolean
 local Fader             -- object
 
 function SceneManager:LoadScene(identifier, table)
+    Log("Loading Scene: " .. table.sceneName)
     SetGlobalData("GameState", "Loading")
     sceneName = table.sceneName
-    SceneManager:StartFade(table.fadeIn, table.fadeDuration)
+    SceneManager:StartFade(true, 2)
 end
 
 function SceneManager:StartFade(fadeIn, duration)
@@ -79,6 +80,7 @@ end
 -----------
 
 function SceneManager:Start(identifier)
+    sceneName = ""
     SceneManager:StartFade(false, 1.0)
 end
 

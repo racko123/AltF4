@@ -476,6 +476,7 @@ std::vector<Engine::GameObject> Engine::GameObjectManager::GetAllGameObjectsFrom
 		}
 	}
 
+	std::sort(gameObjects.begin(), gameObjects.end());
 	return gameObjects;
 }
 
