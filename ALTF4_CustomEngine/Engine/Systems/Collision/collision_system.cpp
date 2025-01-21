@@ -5,7 +5,7 @@
 \file       collision_system.cpp
 \author     Hermione See (h.see@digipen.edu)
 \brief      This file contains definitions for Collision System class that handles all
-			the processes of collision component data.
+            the processes of collision component data.
 \log        20/09/24 - Created file
             27/09/24 - Made changes to solve frame by frame issue
 */
@@ -40,7 +40,7 @@ namespace Engine
 
         // list of all active collision components
         ObjectPool<CollisionComponent>& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
-        ObjectPool<PhysicsComponent>& physicsPool     = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+        ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
         ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 
         for (int x = 0; x < Window::GLFWApplication::fixedTimeSteps; ++x)
@@ -79,7 +79,7 @@ namespace Engine
         // Get the component pools
         auto& collisionPool = COMPONENT_MANAGER.GetComponentPool<CollisionComponent>();
         auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
-        auto& physicsPool   = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
+        auto& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();
 
         // Update collider positions for debug even if the game is not playing
         if (SCENE_MANAGER.GetCurrentGameState() != GameState::Playing)
@@ -270,7 +270,7 @@ namespace Engine
                 colliderA.size = Vector2D(fabs(transformA.scale.x), fabs(transformA.scale.y));
 
                 colliderA.UpdateAABB();
-        
+
 
                 for (size_t j = i + 1; j < collisionPool.GetAllActiveObjectIndexes().size(); ++j)
                 {
@@ -297,7 +297,7 @@ namespace Engine
         }
         //std::cout << "Pair: " << potentialPairs.size() << std::endl;
         return potentialPairs;
-        
+
     }
 
     std::vector<CollisionPair> CollisionSystem::ValidateCollisionPairs(
@@ -349,18 +349,47 @@ namespace Engine
             CollisionComponent& colliderB = collisionPool.GetObjectReference(pair.objectBIndex);
 
             // check for physics component
-            if (physicsPool.IsObjectActive(pair.objectAIndex) && physicsPool.IsObjectActive(pair.objectBIndex))
+            if (collisionPool.IsObjectActive(pair.objectAIndex) &&
+                collisionPool.IsObjectActive(pair.objectBIndex))
             {
-                PhysicsComponent& physicsA = physicsPool.GetObjectReference(pair.objectAIndex);
-                PhysicsComponent& physicsB = physicsPool.GetObjectReference(pair.objectBIndex);
+                // check for physics component within object
+                bool hasPhysicsA = physicsPool.IsObjectActive(pair.objectAIndex);
+                bool hasPhysicsB = physicsPool.IsObjectActive(pair.objectBIndex);
 
-                if (CheckCollision(colliderA, colliderB, physicsA, physicsB))
+                // check if both obj have physics component
+                if (hasPhysicsA && hasPhysicsB)
                 {
-                    colliderA.SetColliding(true);
-                    colliderB.SetColliding(true);
-                    colliderA.collisionTargets.push_back(pair.objectBIndex);
-                    colliderB.collisionTargets.push_back(pair.objectAIndex);
-                    collidingPairs.push_back(pair);
+                    PhysicsComponent& physicsA = physicsPool.GetObjectReference(pair.objectAIndex);
+                    PhysicsComponent& physicsB = physicsPool.GetObjectReference(pair.objectBIndex);
+
+                    Vector2D normalAtCollision = { 0,0 };
+
+                    if (CheckCollision(colliderA, colliderB, physicsA, physicsB))
+                    {
+                        colliderA.SetColliding(true);
+                        colliderB.SetColliding(true);
+                        colliderA.collisionTargets.push_back(pair.objectBIndex);
+                        colliderB.collisionTargets.push_back(pair.objectAIndex);
+
+                        //enemy and wall
+                        if (((!colliderA.isStatic && !colliderA.enableReflection) && (colliderB.isStatic && colliderB.enableReflection)) ||
+                            ((!colliderB.isStatic && !colliderB.enableReflection) && (colliderA.isStatic && colliderA.enableReflection)) ||
+
+                            //bullet and wall
+                            (!colliderA.isStatic && colliderA.enableReflection && colliderB.isStatic && colliderB.enableReflection) ||
+                            (!colliderB.isStatic && colliderB.enableReflection && colliderA.isStatic && colliderA.enableReflection) ||
+
+                            //enemy and enemy
+                            //(!colliderA.isStatic && !colliderA.enableReflection && !colliderB.isStatic && !colliderB.enableReflection) ||
+
+                            //bullet and bullet
+                            (!colliderA.isStatic && colliderA.enableReflection && !colliderB.isStatic && colliderB.enableReflection) ||
+                            (!colliderB.isStatic && colliderB.enableReflection && !colliderA.isStatic && colliderA.enableReflection))
+
+                            ResolvePenetration(normalAtCollision, colliderA, colliderB, physicsA, physicsB);
+
+                        collidingPairs.push_back(pair);
+                    }
                 }
             }
             // check for static collisions
@@ -589,6 +618,63 @@ namespace Engine
             firstTimeOfCollision);
     }
 
+    //as of now resolves penetration for AABB-AABB case only
+    void CollisionSystem::ResolvePenetration(
+        Vector2D& normalAtCollision,
+        CollisionComponent& collider1,
+        CollisionComponent& collider2,
+        PhysicsComponent& physics1,
+        PhysicsComponent& physics2)
+    {
+        // Calculate the half extents of the AABBs
+        Vector2D halfExtents1 = (collider1.GetAABB().max - collider1.GetAABB().min) * 0.5f;
+        Vector2D halfExtents2 = (collider2.GetAABB().max - collider2.GetAABB().min) * 0.5f;
+
+        // Calculate the difference between the positions of the colliders
+        Vector2D difference = collider2.position - collider1.position;
+
+        // Calculate overlap along the x and y axes
+        float overlapX = halfExtents1.x + halfExtents2.x - std::abs(difference.x);
+        float overlapY = halfExtents1.y + halfExtents2.y - std::abs(difference.y);
+
+        // If there's an overlap on both axes, resolve penetration
+        if (overlapX > 0 && overlapY > 0)
+        {
+            // Choose the axis with the smaller overlap for resolution
+            float minOverlap = std::min(overlapX, overlapY);
+            Vector2D penetrationResolution;
+
+            // Resolve based on axis of minimum overlap
+            if (overlapX < overlapY)
+            {
+                penetrationResolution = Vector2D((difference.x < 0 ? -1 : 1) * overlapX, 0);
+            }
+            else
+            {
+                penetrationResolution = Vector2D(0, (difference.y < 0 ? -1 : 1) * overlapY);
+            }
+
+            const float penetrationThreshold = 0.01f; // Small enough to be negligible
+            if (minOverlap < penetrationThreshold) return;
+
+            // Scale resolution by frame time for position adjustment
+            Vector2D scaledResolution = penetrationResolution * (1.0f / FIXED_DELTA_TIME);
+
+            // Apply penetration resolution and adjust velocities
+            if (!collider1.isStatic)
+            {
+                collider1.position -= scaledResolution * 0.5f;
+                physics1.velocity -= penetrationResolution * (1.0f / FIXED_DELTA_TIME);
+            }
+
+            if (!collider2.isStatic)
+            {
+                collider2.position += scaledResolution * 0.5f;
+                physics2.velocity += penetrationResolution * (1.0f / FIXED_DELTA_TIME);
+            }
+        }
+    }
+
     void CollisionSystem::ResolveReflection(CollisionComponent& collider1, CollisionComponent& collider2,
         PhysicsComponent& physics1, PhysicsComponent& physics2)
     {
@@ -618,22 +704,39 @@ namespace Engine
         float restitution = 0.8f; // Adjust this based on your simulation
 
         // Calculate impulse scalar
+        const float maxImpulse = 100.0f;
         float impulseMagnitude = -(1 + restitution) * velocityAlongNormal;
         impulseMagnitude /= (collider1.isStatic ? 0 : 1 / physics1.mass) +
             (collider2.isStatic ? 0 : 1 / physics2.mass);
+        impulseMagnitude = std::clamp(impulseMagnitude, -maxImpulse, maxImpulse);
 
         // Calculate impulse vector
         Vector2D impulse = collisionNormal * impulseMagnitude;
 
         // Apply impulse to the objects (only if they are not static)
-        if (!collider1.isStatic) 
+        if (!collider1.isStatic && collider1.enableReflection)
         {
             physics1.velocity -= impulse / physics1.mass;
         }
 
-        if (!collider2.isStatic) 
+        if (!collider2.isStatic && collider2.enableReflection)
         {
             physics2.velocity += impulse / physics2.mass;
+        }
+
+        const float dampingFactor = 0.98f;
+        physics1.velocity *= dampingFactor;
+        physics2.velocity *= dampingFactor;
+
+        const float velocityThreshold = 0.1f;
+        if (ComputeLength(physics1.velocity) < velocityThreshold)
+        {
+            physics1.velocity = Vector2D(0, 0);
+        }
+
+        if (ComputeLength(physics2.velocity) < velocityThreshold)
+        {
+            physics2.velocity = Vector2D(0, 0);
         }
     }
 
