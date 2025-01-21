@@ -37,7 +37,7 @@ function EnemySpawner:Start(identifier)
     -- Save the types of enemies that the spawner can spawn
     for i = 1, #spawnerData.enemies do
         local enemyName = spawnerData.enemies[i]
-        Log(enemyName)
+        -- Log(enemyName)
         table.insert(EnemyTable[identifier].enemyNames, enemyName)
     end
 end
@@ -76,8 +76,8 @@ function EnemySpawner:SpawnEnemy(identifier)
         -- Update Spawn Data
         spawnData.spawnCount = spawnData.spawnCount - 1
         spawnData.currentSpawnTime = spawnData.coolDown
-        Log("Pos " .. position.x .. " " .. position.y)
-        Log("identifier " .. identifier)
+        -- Log("Pos " .. position.x .. " " .. position.y)
+        -- Log("identifier " .. identifier)
         --PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
 
         -- Destroy Object if it has spawned all mosnters
