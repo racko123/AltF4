@@ -10,7 +10,7 @@ local GameManager = {}
 -----------
 
 function GameManager:Start(identifier)
-	SetGlobalData("GameState", "Default")
+	SetGlobalData("GameState", "Playing")
 end
 
 function GameManager:Update(identifier)
