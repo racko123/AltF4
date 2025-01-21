@@ -1,11 +1,6 @@
 {
     "MainCamera": 9,
     "Layers": {
-        "0:DefaultLayer": {
-            "ID": [
-                17
-            ]
-        },
         "1:Background": {
             "ID": [
                 9
@@ -13,10 +8,10 @@
         },
         "2:Middleground": {
             "ID": [
-                10,
-                13,
                 11,
-                12
+                12,
+                10,
+                13
             ]
         },
         "7:Overlay": {
@@ -172,8 +167,8 @@
         },
         {
             "ID": 15,
-            "Name": "GameManager_Instance",
-            "Prefab": "GameManager"
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
         },
         {
             "ID": 16,
@@ -203,11 +198,6 @@
             "LogicComponent": {
                 "Behaviour": "Cursor"
             }
-        },
-        {
-            "ID": 17,
-            "Name": "SceneManager_Instance",
-            "Prefab": "SceneManager"
         }
     ]
 }

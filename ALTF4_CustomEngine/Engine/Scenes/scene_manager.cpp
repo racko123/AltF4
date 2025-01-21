@@ -29,6 +29,12 @@ void Engine::SceneManager::SetScene(std::string scene)
 
 void Engine::SceneManager::SaveScene()
 {
+	if (GetCurrentGameState() != Engine::GameState::Stopped)
+	{
+		Window::Console::Log("Save operation is only permitted when the game is not running.");
+		return;
+	}
+
 	// Save level
 	serialiseManager_.SaveLevel(currentScene);
 	Window::Console::Log("Current Level Saved: " + currentScene);
