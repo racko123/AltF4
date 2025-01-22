@@ -203,6 +203,12 @@ void Editor::GameEditor::DrawEditorGUI()
 	errorPopUp_.DrawErrorPopUp();
 	fileFinder_.DrawFileFinder();
 
+	// Save button
+	if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_S))
+	{
+		gameEngine_.GetSceneManager().SaveScene();
+	}
+
 	// Undo button
 	if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Z))
 	{
@@ -773,8 +779,43 @@ void Editor::GameEditor::DrawSceneHierachy()
 		if (ImGui::MenuItem("Clone"))
 		{
 			size_t gameObject = gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
-			gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, "0:DefaultLayer");
+			for (auto& layer : gameEngine_.GetGameObjectManager().GetLayersFromGameObject(selectedIdentifier_))
+			{
+				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layer);
+			}
 			changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::CreateGameObject);
+			ImGui::CloseCurrentPopup();
+		}
+
+		if (selectedLayer.empty() == false)
+		{
+			auto const& gameObjects = gameEngine_.GetGameObjectManager().GetAllGameObjectsFromLayer(selectedLayer);
+			bool isInLayer = std::find(gameObjects.begin(), gameObjects.end(), selectedIdentifier_) != gameObjects.end();
+
+			if (isInLayer == false)
+			{
+				if (ImGui::MenuItem("Add to Selected Layer"))
+				{
+					gameEngine_.GetGameObjectManager().AddGameObjectToLayer(selectedIdentifier_, selectedLayer);
+					changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::UpdateGameObject);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+			else
+			{
+				if (ImGui::MenuItem("Remove from Selected Layer"))
+				{
+					gameEngine_.GetGameObjectManager().RemoveGameObjectFromLayer(selectedIdentifier_, selectedLayer);
+					changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::UpdateGameObject);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+		}
+
+		if (ImGui::MenuItem("Remove from All Layers"))
+		{
+			gameEngine_.GetGameObjectManager().RemoveGameObjectFromAllLayers(selectedIdentifier_);
+			changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::UpdateGameObject);
 			ImGui::CloseCurrentPopup();
 		}
 
@@ -810,7 +851,6 @@ void Editor::GameEditor::DrawLayerEditor()
 
 	// UI to select a layer
 	ImGui::Text("Selected Layer:");
-	static std::string selectedLayer;
 	if (ImGui::BeginCombo("##SelectedLayer", selectedLayer.empty() ? "Choose a Layer" : selectedLayer.c_str()))
 	{
 		for (const auto& [layerName, layer] : gameEngine_.GetGameObjectManager().GetLayers())
