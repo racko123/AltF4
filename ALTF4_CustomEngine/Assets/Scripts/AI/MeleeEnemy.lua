@@ -40,9 +40,23 @@ function MeleeEnemy:Pathfinding(identifier)
                 local oppdirection = direction * -1
                 local opplength = math.sqrt(oppdirection.x * oppdirection.x + oppdirection.y * oppdirection.y)
                 local normalisedDirection = oppdirection / opplength
-                transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
 
-                if EnemyTable[identifier].timer >= 0.5 then
+                -- Add random rotation within 90 degrees
+                local angle = (math.random() - 0.5) * math.pi / 2 -- Random angle between -45 and 45 degrees
+                local cosAngle = math.cos(angle)
+                local sinAngle = math.sin(angle)
+
+                -- Rotate the normalisedDirection vector
+                local rotatedDirection = {
+                    x = normalisedDirection.x * cosAngle - normalisedDirection.y * sinAngle,
+                    y = normalisedDirection.x * sinAngle + normalisedDirection.y * cosAngle
+                }
+
+                -- Move enemy in the randomized direction
+                transform.position.x = transform.position.x + rotatedDirection.x * 100 * DeltaTime()
+                transform.position.y = transform.position.y + rotatedDirection.y * 100 * DeltaTime()
+
+                if EnemyTable[identifier].timer >= 3.5 then
                     EnemyTable[identifier].collisionflag = 0
                     EnemyTable[identifier].timer = 0
                 end
