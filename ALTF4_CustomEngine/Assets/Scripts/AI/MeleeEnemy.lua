@@ -1,50 +1,79 @@
---@file		MeleeEnemy.lua
---@author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
---@brief    AI for Melee Enemy
---@date		16/01/2024
-
+-- @file		MeleeEnemy.lua
+-- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
+-- @brief    AI for Melee Enemy
+-- @date		16/01/2024
 local MeleeEnemy = {}
+local EnemyTable = {}
 
-function MeleeEnemy:Start(identifier)
-end
+---------------
+-- FUNCTIONS --
+---------------
 
-function MeleeEnemy:Update(identifier)
+function MeleeEnemy:Pathfinding(identifier)
+
     local transform = GetTransform(identifier)
     local collision = GetCollision(identifier)
-
-    local pursuitDistance = 50 
-    local collisionflag = 0
     local target = FindObject("Player_Instance")
 
     if transform and target then
         local targetTransform = GetTransform(target)
 
         if collision:IsColliding() then
-            for i ,collisiontarget in ipairs(collision:GetTargets()) do
+            for i, collisiontarget in ipairs(collision:GetTargets()) do
                 local targetCollision = GetTransform(collisiontarget)
 
                 if targetCollision.tag == 1 then
-                collisionflag = 1
+                    EnemyTable[identifier].collisionflag = 1
                 end
             end
-        else 
 
-            if targetTransform then
-                local direction = targetTransform.position - transform.position
-                local length = math.sqrt(direction.x * direction.x + direction.y * direction.y)
+        elseif targetTransform then
+            local direction = targetTransform.position - transform.position
+            local length = math.sqrt(direction.x * direction.x + direction.y * direction.y)
 
-                if length > pursuitDistance and collisionflag == 0 then
-                    local normalisedDirection = direction / length
-                    transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
-                elseif collisionflag == 1 then
-                Log("Log")
+            if length > EnemyTable[identifier].pursuitDistance and EnemyTable[identifier].collisionflag == 0 then
+                local normalisedDirection = direction / length
+                transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
+
+            elseif EnemyTable[identifier].collisionflag == 1 then
+
+                local oppdirection = direction * -1
+                local opplength = math.sqrt(oppdirection.x * oppdirection.x + oppdirection.y * oppdirection.y)
+                local normalisedDirection = oppdirection / opplength
+                transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
+
+                if EnemyTable[identifier].timer >= 0.5 then
+                    EnemyTable[identifier].collisionflag = 0
+                    EnemyTable[identifier].timer = 0
                 end
-            end   
+
+                EnemyTable[identifier].timer = EnemyTable[identifier].timer + DeltaTime()
+            end
+            if length < EnemyTable[identifier].pursuitDistance then
+                EnemyTable[identifier].collisionflag = 1
+            end
         end
 
     else
         Log("No target!")
     end
+end
+
+-----------
+-- OTHER --
+-----------
+
+function MeleeEnemy:Start(identifier)
+    -- Initialize
+    EnemyTable[identifier] = {
+        collisionflag = 0,
+        pursuitDistance = 50,
+        timer = 0
+    }
+end
+
+function MeleeEnemy:Update(identifier)
+    MeleeEnemy:Pathfinding(identifier)
 end
 
 function MeleeEnemy:Exit(identifier)
