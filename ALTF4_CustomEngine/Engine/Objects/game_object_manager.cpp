@@ -343,15 +343,20 @@ void Engine::GameObjectManager::Clear()
 
 void Engine::GameObjectManager::InitialiseDefaultLayers()
 {
-	AddLayer("0:DefaultLayer");
-	AddLayer("1:Background");
-	AddLayer("2:Middleground");
-	AddLayer("3:Foreground");
-	AddLayer("4:BackInterface");
-	AddLayer("5:UserInterface");
-	AddLayer("6:FrontInterface");
-	AddLayer("7:Overlay");
-	AddLayer("8:Cursor");
+	for (std::string const& layer : DEFAULT_RENDER_LAYERS)
+	{
+		AddLayer(layer);
+	}
+
+	//AddLayer("0:DefaultLayer");
+	//AddLayer("1:Background");
+	//AddLayer("2:Middleground");
+	//AddLayer("3:Foreground");
+	//AddLayer("4:BackInterface");
+	//AddLayer("5:UserInterface");
+	//AddLayer("6:FrontInterface");
+	//AddLayer("7:Overlay");
+	//AddLayer("8:Cursor");
 }
 
 void Engine::GameObjectManager::AddGameObjectToLayer(GameObject gameObject, std::string const& layerName)
@@ -443,6 +448,27 @@ std::vector<std::string> Engine::GameObjectManager::GetLayersFromGameObject(Game
 	}
 
 	return layers;
+}
+
+std::string Engine::GameObjectManager::GetHighestRenderLayerFromGameObject(GameObject gameObject) const
+{
+	std::string layer;
+	
+	for (auto it = gameObjectLayers_.begin(); it != gameObjectLayers_.end(); ++it)
+	{
+		if (it->second.HasGameObject(gameObject))
+		{
+			for (auto it2 = DEFAULT_RENDER_LAYERS.begin(); it2 != DEFAULT_RENDER_LAYERS.end(); ++it2)
+			{
+				if (*it2 == it->first)
+				{
+					layer = it->first;
+				}
+			}
+		}
+	}
+
+	return layer;
 }
 
 std::vector<Engine::GameObject> const& Engine::GameObjectManager::GetAllGameObjectsFromLayer(std::string layerName)
