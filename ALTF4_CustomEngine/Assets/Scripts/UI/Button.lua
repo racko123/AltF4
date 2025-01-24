@@ -6,7 +6,7 @@
 
 local Button = {}
 Button.currentCooldownTime = 0
-Button.cooldownDuration = 50
+Button.cooldownDuration = 3
 
 function Button:Start(identifier)
 end
