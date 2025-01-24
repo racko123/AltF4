@@ -111,6 +111,9 @@ namespace Editor
 			// Selected identifier
 			size_t selectedIdentifier_;
 
+			// Selected layer in the editor
+			std::string selectedLayer;
+
 			// Current Grid Snap
 			// default should be zero
 			int currentGridSnapValue_ = 0;
