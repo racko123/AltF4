@@ -91,33 +91,38 @@ namespace Engine
 	}
 
 	// Serialises the data in ParticleCompoment
-	void ComponentSerialiser::Serialise(ParticleComponent const& component, nlohmann::ordered_json& jsonFile) {
-		jsonFile["useTexture"] = component.useTexture;
+	void ComponentSerialiser::Serialise(ParticleComponent const& component, nlohmann::ordered_json& jsonFile) 
+	{	
+		jsonFile["emissionType"] = component.emissionType;
+		jsonFile["threshold"] = component.threshold;
 		jsonFile["particleCount"] = component.particleCount;
 		jsonFile["directions"] = component.directions;
 		jsonFile["particleSize"] = component.particleSize;
-		jsonFile["particleColor"] = { component.particleColor.r, component.particleColor.g, component.particleColor.b };
-
+		jsonFile["RGBAColor"] = { component.particleColor.red ,component.particleColor.green,
+								component.particleColor.blue ,component.particleColor.alpha };
 		jsonFile["ModelReference"] = component.GetModelRef();
 		jsonFile["ShaderReference"] = component.GetShaderRef();
 	}
 
 	// Deserialises the data in ParticleCompoment
-	void ComponentSerialiser::Deserialise(ParticleComponent& component, nlohmann::ordered_json const& jsonFile) {
-		component.useTexture = GetData<bool>(jsonFile, "useTexture", component.useTexture);
+	void ComponentSerialiser::Deserialise(ParticleComponent& component, nlohmann::ordered_json const& jsonFile) 
+	{
+		component.emissionType = GetData<int>(jsonFile, "emissionType", component.emissionType);
 		component.particleCount = GetData<int>(jsonFile, "particleCount", component.particleCount);
 		component.directions = GetData<int>(jsonFile, "directions", component.directions);
 		component.particleSize = GetData<float>(jsonFile, "particleSize", component.particleSize);
-		std::vector<float> color = GetData<std::vector<float>>(jsonFile, "particleColor", { component.particleColor.r, component.particleColor.g, component.particleColor.b });
-		component.particleColor = glm::vec3(color[0], color[1], color[2]);
-
+		component.threshold = GetData<float>(jsonFile, "rotation", component.threshold);
+		component.particleColor.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.particleColor.red);
+		component.particleColor.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.particleColor.green);
+		component.particleColor.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.particleColor.blue);
+		component.particleColor.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.particleColor.alpha);
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
 	}
 
 	// Serialises the data in CollisionComponent
-	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) {
-
+	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) 
+	{
 		jsonFile["CollisionType"] = component.GetCollisionType();
 		jsonFile["Scale"] = { component.scale.x, component.scale.y};
 		jsonFile["IsStatic"] = component.isStatic;
@@ -125,8 +130,8 @@ namespace Engine
 	}
 
 	// Deserialises the data in CollisionComponent
-	void ComponentSerialiser::Deserialise(CollisionComponent& component, nlohmann::ordered_json const& jsonFile) {
-
+	void ComponentSerialiser::Deserialise(CollisionComponent& component, nlohmann::ordered_json const& jsonFile) 
+	{
 		component.SetCollisionType(GetData<CollisionType>(jsonFile, "CollisionType", component.GetCollisionType()));
 		Vector2D scale{};
 		scale.x = GetArrayData<float>(jsonFile, "Scale", 0, component.scale.x);

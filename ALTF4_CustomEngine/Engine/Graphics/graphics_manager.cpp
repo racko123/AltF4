@@ -464,17 +464,6 @@ namespace Engine
 			std::exit(EXIT_FAILURE);
 		}
 		
-		GLint uniformTimeVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uTime");
-		if ((uniformTimeVariableLocation < 0) == false)
-		{
-			glUniform1f(uniformTimeVariableLocation, (float)glfwGetTime());
-			glUniform1i(glGetUniformLocation(componentShader.GetProgramHandle(), "useTexture"), uniformUseTexture ? 1 : 0);
-			glUniform1i(glGetUniformLocation(componentShader.GetProgramHandle(), "particleCount"), uniformParticleCount);
-			glUniform1i(glGetUniformLocation(componentShader.GetProgramHandle(), "directions"), uniformDirections);
-			glUniform1f(glGetUniformLocation(componentShader.GetProgramHandle(), "particleSize"), uniformParticleSize);
-			glUniform3fv(glGetUniformLocation(componentShader.GetProgramHandle(), "particleColor"), 1, glm::value_ptr(uniformParticleColor));
-		}
-
 		// Check if the texture unit has changed
 		GLint lastTextureUnit = -1;
 		if (lastTextureUnit != static_cast<GLint>(componentModel.textureUnit_))
@@ -537,6 +526,47 @@ namespace Engine
 		++drawCallTextureCount;
 	}
 
+	void GraphicsManager::DrawParticle(glm::mat3 const& transformMatrix, int emissionType, int particleCount, int directions, 
+		float particleSize, Color4D const& color, float threshold, Shader& componentShader)
+	{
+		if (currentShader != componentShader.GetProgramHandle())
+		{
+			componentShader.UseShaderProgram();
+			currentShader = componentShader.GetProgramHandle();
+		}
+
+		Model& componentModel = models_["square"];
+		glBindVertexArray(componentModel.vaoID_);
+
+		static GLint modelUniformLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uModel_to_NDC");
+		if (modelUniformLocation >= 0)
+		{
+			glUniformMatrix3fv
+			(
+				modelUniformLocation,
+				1,
+				GL_FALSE,
+				glm::value_ptr(transformMatrix)
+			);
+		}
+		else
+		{
+			Window::Console::Log("Uniform variable doesn't exist!!!");
+			std::exit(EXIT_FAILURE);
+		}
+
+		componentShader.SetShaderUniform("uTime", (float)glfwGetTime());
+		componentShader.SetShaderUniform("emissionType", emissionType);
+		componentShader.SetShaderUniform("threshold", threshold);
+		componentShader.SetShaderUniform("particleCount", particleCount);
+		componentShader.SetShaderUniform("directions", directions);
+		componentShader.SetShaderUniform("particleSize", particleSize);
+		componentShader.SetShaderUniform("particleColor", color);
+
+		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
+		++drawCallColorCount;
+		++drawCallCount;
+	}
 
 	void Engine::GraphicsManager::DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader)
 	{

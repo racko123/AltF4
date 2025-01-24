@@ -34,7 +34,7 @@ namespace Engine
 			//===================//
 		
 			// Default constructor that initialize the shader ref to particle
-			ParticleComponent() : modelRef_(), shaderRef_("particle") {}
+			ParticleComponent() : modelRef_("square"), shaderRef_("particle") {}
 
 			// Get the reference to the shader program
 			std::string GetShaderRef() const { return shaderRef_; };
@@ -48,11 +48,13 @@ namespace Engine
 
 			std::string modelRef_;
 			std::string shaderRef_;
-			bool useTexture = false;
+			
+			int emissionType = 0;
 			int particleCount = 100;
 			int directions = 16;
+			float threshold = 0.2f;
 			float particleSize = 0.001f;
-			glm::vec3 particleColor = glm::vec3(1.0f, 1.0f, 1.0f);
+			Color4D particleColor = PresetColor::COLOR_WHITE;
 
 	};
 }

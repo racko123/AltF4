@@ -86,6 +86,10 @@ namespace Engine
 		// Render with texture
 		void DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader);
 
+		// Render with particles
+		void DrawParticle(glm::mat3 const& transformMatrix, int emissionType, int particleCount, int directions, 
+			float particleSize, Color4D const& color, float threshold, Shader& componentShader);
+
 		// Render with color
 		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader);
 
@@ -157,13 +161,6 @@ namespace Engine
 
 		// Set object changed flag to true when new object has been added or removed 
 		void ObjectChanged();
-
-		// uniform constants
-		static inline int uniformUseTexture;
-		static inline int uniformParticleCount;
-		static inline int uniformDirections;
-		static inline float uniformParticleSize;
-		static inline glm::vec3 uniformParticleColor;
 
 		// Model or Mesh 
 		struct Model

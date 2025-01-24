@@ -178,7 +178,6 @@ namespace Engine
 				continue;
 			}
 
-
 			// Texture of the current batch / instance drawing
 			std::string currentTexture = objectIndices[0].first;
 
@@ -189,31 +188,16 @@ namespace Engine
 
 				// Texture of the current object
 				std::string objectTexture;
-				std::string shaderName;
 
 				// If it is using texture component
 				if (texturePool.IsObjectActive(pair.second))
 				{
 					objectTexture = texturePool.GetObjectReference(pair.second).GetModelRef();
-					shaderName = texturePool.GetObjectReference(pair.second).GetShaderRef();
-				}
-				else if (particlePool.IsObjectActive(pair.second))
-				{
-					ParticleComponent& comp = particlePool.GetObjectReference(pair.second);
-					objectTexture = comp.GetModelRef();
-					shaderName = comp.GetShaderRef();
-
-					GRAPHICS_MANAGER.uniformUseTexture = comp.useTexture;
-					GRAPHICS_MANAGER.uniformParticleCount = comp.particleCount;
-					GRAPHICS_MANAGER.uniformDirections = comp.directions;
-					GRAPHICS_MANAGER.uniformParticleSize = comp.particleSize;
-					GRAPHICS_MANAGER.uniformParticleColor = comp.particleColor;
 				}
 				// Else if it is using animation component
 				else if (animationPool.IsObjectActive(pair.second))
 				{
 					objectTexture = animationPool.GetObjectReference(pair.second).GetCurrentTextureName();
-					shaderName = "texture";
 				}
 
 				// If texture has changed, batch / instance draw the previous object with that texture
@@ -223,7 +207,7 @@ namespace Engine
 					(
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
-						ASSET_MANAGER.GetShader(shaderName)
+						ASSET_MANAGER.GetShader("texture")
 					);
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
@@ -231,6 +215,7 @@ namespace Engine
 			
 				// Reference to the components needed for rendering
 				TransformComponent& transform = transformPool.GetObjectReference(pair.second);
+
 				// Calculate the transformation matrix
 				Matrix3x3 componentTransformMatrix;
 				componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
@@ -250,7 +235,7 @@ namespace Engine
 					(
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
-						ASSET_MANAGER.GetShader(shaderName)
+						ASSET_MANAGER.GetShader("texture")
 					);
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
@@ -266,6 +251,21 @@ namespace Engine
 						colorComponent.GetModelRef(),
 						colorComponent.color_,
 						ASSET_MANAGER.GetShader("color")
+					);
+				}
+				else if (particlePool.IsObjectActive(pair.second))
+				{
+					ParticleComponent& comp = particlePool.GetObjectReference(pair.second);
+					GRAPHICS_MANAGER.DrawParticle
+					(
+						componentTransformMatrix,
+						comp.emissionType,
+						comp.particleCount,
+						comp.directions,
+						comp.particleSize,
+						comp.particleColor,
+						comp.threshold,
+						ASSET_MANAGER.GetShader("particle")
 					);
 				}
 				else if (textPool.IsObjectActive(pair.second))

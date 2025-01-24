@@ -1724,54 +1724,16 @@ void Editor::GameEditor::DrawInspector()
 
 					ImGui::BeginDisabled(objectData.lockParticle);
 
-					// Texture Reference
-					// Dropdown
-					ImGui::Text("Main Texture:");
-
-					int currentTextureIndex = -1;
-
-					// Get texture names from asset manager
-					static std::vector<char const*> textureList;
-					static size_t textureCount = 0;
-					static char const* firstTexture{};
-
-					if (textureList.empty() ||
-						firstTexture != textureList[0] ||
-						textureCount != gameEngine_.GetAssetManager().GetAllTextures().size())
-					{
-						textureCount = 0;
-						textureList.clear();
-						for (auto& pair : gameEngine_.GetAssetManager().GetAllTextures())
-						{
-							textureList.push_back(pair.first.c_str());
-							++textureCount;
-						}
-					}
-
-					for (int x = 0; x < textureList.size(); ++x)
-					{
-						if (textureList[x] == particle.modelRef_)
-						{
-							currentTextureIndex = x;
-							break;
-						}
-					}
-
-					if (ImGui::Combo("##Particle", &currentTextureIndex,
-						textureList.data(), static_cast<int>(textureList.size())))
-					{
-						particle.modelRef_ = textureList[currentTextureIndex];
-					}
-
+					// Particle Settings
 					ImGui::Text("Particle Settings:");
 
-					ImGui::Checkbox("Use Texture", &particle.useTexture);
+					ImGui::InputInt("Emission Type", &particle.emissionType);
 					ImGui::InputInt("Particle Count", &particle.particleCount);
 					ImGui::InputInt("Directions", &particle.directions);
 					ImGui::InputFloat("Particle Size", &particle.particleSize);
-
+					ImGui::InputFloat("Threshold", &particle.threshold);
 					ImGui::Text("Color:");
-					ImGui::InputFloat3("##Color", &particle.particleColor[0]);
+					ImGui::InputFloat4("##Color", &particle.particleColor[0]);
 
 					// Remove Component
 					if (ImGui::Button("Remove Particle"))

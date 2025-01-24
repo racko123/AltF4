@@ -1,21 +1,21 @@
 {
-    "MainCamera": 9,
+    "MainCamera": 0,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
                 10,
-                11
+                9
             ]
         },
         "3:Foreground": {
             "ID": [
-                9
+                11
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 11,
+            "ID": 9,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -41,8 +41,13 @@
             }
         },
         {
-            "ID": 9,
-            "Name": "NewGameObject_9",
+            "ID": 10,
+            "Name": "Player_Instance",
+            "Prefab": "Player"
+        },
+        {
+            "ID": 11,
+            "Name": "ParticleSystem",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -51,10 +56,10 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1177.5369873046875,
+                    1000.0,
                     544.4334716796875
                 ],
-                "Rotation": 0.0,
+                "Rotation": 89.5999984741211,
                 "Scale": [
                     1000.0,
                     1000.0
@@ -62,23 +67,19 @@
                 "Tag": 0
             },
             "ParticleComponent": {
-                "useTexture": false,
-                "particleCount": 100,
-                "directions": 16,
-                "particleSize": 0.0010000000474974513,
-                "particleColor": [
+                "emissionType": 0,
+                "particleCount": 36,
+                "directions": 10,
+                "particleSize": 0.009999999776482582,
+                "RGBAColor": [
                     1.0,
                     1.0,
+                    0.0,
                     1.0
                 ],
                 "ModelReference": "HUD_Cursor",
                 "ShaderReference": "particle"
             }
-        },
-        {
-            "ID": 10,
-            "Name": "Player_Instance",
-            "Prefab": "Player"
         }
     ]
 }
