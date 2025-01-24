@@ -538,6 +538,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
 		});
 
+	// Remove a object from a layer
+	luaInterpretor.set_function("RemoveFromAllLayers", [&services](size_t identifier)
+		{
+			return services.GetGameObjectManager().RemoveGameObjectFromAllLayers(identifier);
+		});
+
 	// Get all objects from the layer chosen
 	luaInterpretor.set_function("GetObjectsFromLayer", [&services](std::string const& name)
 		{

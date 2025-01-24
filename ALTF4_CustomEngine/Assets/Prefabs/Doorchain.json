@@ -1,0 +1,61 @@
+{
+    "Name": "Doorchain",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            130.0,
+            150.0
+        ],
+        "Tag": 0
+    },
+    "LogicComponent": {
+        "Behaviour": "Doorchain"
+    },
+    "AnimationComponent": {
+        "Animations": {
+            "idle": {
+                "frames": [
+                    "chain_idle1",
+                    "chain_idle2",
+                    "chain_idle3",
+                    "chain_idle4",
+                    "chain_idle5",
+                    "chain_idle6",
+                    "chain_idle7",
+                    "chain_idle8",
+                    "chain_idle9",
+                    "chain_idle10"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "open": {
+                "frames": [
+                    "chain_open1",
+                    "chain_open2",
+                    "chain_open3",
+                    "chain_open4",
+                    "chain_open5",
+                    "chain_open6",
+                    "chain_open7",
+                    "chain_open8",
+                    "chain_open9",
+                    "chain_open10"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": false
+            }
+        },
+        "defaultAnimation": "idle"
+    }
+}

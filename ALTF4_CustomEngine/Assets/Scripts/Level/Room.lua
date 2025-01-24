@@ -18,9 +18,9 @@ end
 
 
 function Room:EnemyKilled(identifier)
-{
     enemyCount = enemyCount - 1
-}
+end
+
 
 
 
