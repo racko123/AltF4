@@ -252,6 +252,9 @@ namespace Engine
 		// Get the list of layers the game object reside in
 		std::vector<std::string> GetLayersFromGameObject(GameObject gameObject);
 
+		// Get the top highest layer (last layer for rendering for the game object)
+		std::string GetHighestRenderLayerFromGameObject(GameObject gameObject) const;
+
 		// Get all game objects from the specified layer
 		std::vector<GameObject> const& GetAllGameObjectsFromLayer(std::string layerName);
 

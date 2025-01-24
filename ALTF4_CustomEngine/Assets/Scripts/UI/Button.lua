@@ -1,28 +1,78 @@
---@file		Button.lua
---@author  	
---@brief    
---@date		
+--@file     Button.lua
+--@author   Ang Zi Hui (a.zihui@digipen.edu)
+--@brief    Button
+--@date     17/01/2025
+
 
 local Button = {}
+Button.currentCooldownTime = 0
+Button.cooldownDuration = 50
 
 function Button:Start(identifier)
 end
 
+function Button:AnimateButton(transform, targetSizeX, targetSizeY, speed)
+    transform.scale.x = Button:lerp(transform.scale.x, targetSizeX, speed)
+    transform.scale.y = Button:lerp(transform.scale.y, targetSizeY, speed)
+end
+
+--used for interpolation
+function Button:lerp(current, target, speed)
+    local difference = target - current
+    if math.abs(difference) < 0.1 then
+        return target
+    else
+        return current + difference * speed
+    end
+end
+
+
 function Button:Update(identifier)
-    local data = GetObjectData(identifier)
+    local buttonData = GetObjectData(identifier)
     local mousePosition = Input:CheckMouseWorldPosition()
     local transform = GetTransform(identifier)
-  
-    if IsPointInBox(mousePosition, transform.position, transform.scale) then
-        if Input:CheckMouseButtonTriggered(0) then           
-            CallExternWithParams(data.scriptName, data.functionName, identifier, data)
+    buttonData.currentCooldownTime = buttonData.currentCooldownTime or 0
+
+    -- Button cooldown timer
+    if Button.currentCooldownTime > 0 then
+        Button.currentCooldownTime = Button.currentCooldownTime - DeltaTime()
+    end
+
+    --Mouse Hover
+    if IsPointInInteractableBox(mousePosition, identifier) then
+        Button:AnimateButton
+        (
+            transform, 
+            buttonData.defaultX * buttonData.hoverScale, 
+            buttonData.defaultY * buttonData.hoverScale, 
+            buttonData.hoverSpeed
+        )
+
+        --Button Triggered
+        if Input:CheckMouseButtonTriggered(0) then
+            --if the button cooldown is over, then can do things
+            if Button.currentCooldownTime <= 0 then
+                CallExternWithParams(buttonData.scriptName, buttonData.functionName, identifier, buttonData)
+                Button:AnimateButton
+                (
+                    transform, 
+                    buttonData.defaultX * buttonData.pressedScale, 
+                    buttonData.defaultY * buttonData.pressedScale, 
+                    buttonData.pressedSpeed
+                )
+                --then set the button on cooldown
+                Button.currentCooldownTime = Button.cooldownDuration
+            end
         end
 
-        transform.scale.x = data.defaultX * data.hoverScale
-        transform.scale.y = data.defaultY * data.hoverScale
-    else 
-        transform.scale.x = data.defaultX
-        transform.scale.y = data.defaultY
+    else--Mouse no longer hovering
+        Button:AnimateButton
+        (
+            transform, 
+            buttonData.defaultX, 
+            buttonData.defaultY, 
+            buttonData.unhoverSpeed
+        )
     end
 end
 
