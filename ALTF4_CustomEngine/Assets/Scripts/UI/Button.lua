@@ -39,7 +39,7 @@ function Button:Update(identifier)
     end
 
     --Mouse Hover
-    if IsPointInBox(mousePosition, transform.position, transform.scale) then
+    if IsPointInInteractableBox(mousePosition, identifier) then
         Button:AnimateButton
         (
             transform, 
