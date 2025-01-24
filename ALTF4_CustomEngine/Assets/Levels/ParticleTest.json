@@ -1,0 +1,44 @@
+{
+    "MainCamera": 9,
+    "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                9,
+                10
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 9,
+            "Name": "NewGameObject_9",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1177.5369873046875,
+                    544.4334716796875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1000.0,
+                    1000.0
+                ],
+                "Tag": 0
+            },
+            "ParticleComponent": {
+                "ModelReference": "HUD_Cursor",
+                "ShaderReference": "particle"
+            }
+        },
+        {
+            "ID": 10,
+            "Name": "Player_Instance",
+            "Prefab": "Player"
+        }
+    ]
+}

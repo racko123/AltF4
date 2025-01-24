@@ -90,6 +90,18 @@ namespace Engine
 		//component.layer = GetData<int>(jsonFile, "Layer", component.layer);
 	}
 
+	// Serialises the data in ParticleCompoment
+	void ComponentSerialiser::Serialise(ParticleComponent const& component, nlohmann::ordered_json& jsonFile) {
+		jsonFile["ModelReference"] = component.GetModelRef();
+		jsonFile["ShaderReference"] = component.GetShaderRef();
+	}
+
+	// Deserialises the data in ParticleCompoment
+	void ComponentSerialiser::Deserialise(ParticleComponent& component, nlohmann::ordered_json const& jsonFile) {
+		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
+		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
+	}
+
 	// Serialises the data in CollisionComponent
 	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) {
 

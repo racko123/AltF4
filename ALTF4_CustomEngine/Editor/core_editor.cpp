@@ -1103,6 +1103,15 @@ void Editor::GameEditor::DrawInspector()
 					}
 				}
 
+				// Add Particle Component 
+				if (gameObjectManager.IsComponentActive<Engine::ParticleComponent>(selectedIdentifier_) == false)
+				{
+					if (ImGui::MenuItem("Add Particle"))
+					{
+						gameObjectManager.AddComponent<Engine::ParticleComponent>(selectedIdentifier_);
+					}
+				}
+
 				// Add Color Component
 				if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false &&
 					gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
@@ -1274,6 +1283,12 @@ void Editor::GameEditor::DrawInspector()
 					if (data.lockTexture && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::TextureComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockParticle && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ParticleComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ParticleComponent>
 							(index, selectedIdentifier_);
 					}
 
@@ -1675,6 +1690,83 @@ void Editor::GameEditor::DrawInspector()
 					if (ImGui::Button("Remove Texture"))
 					{
 						gameObjectManager.RemoveComponent<Engine::TextureComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
+			else if (component == "ParticleComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::ParticleComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockParticle ? "Locked##Particle" : "Unlocked##Particle"))
+					{
+						objectData.lockParticle = !objectData.lockParticle;
+						if (objectData.lockParticle == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ParticleComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::ParticleComponent& particle =
+						gameObjectManager.GetComponent<Engine::ParticleComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockParticle);
+
+					// Texture Reference
+					// Dropdown
+					ImGui::Text("Main Texture:");
+
+					int currentTextureIndex = -1;
+
+					// Get texture names from asset manager
+					static std::vector<char const*> textureList;
+					static size_t textureCount = 0;
+					static char const* firstTexture{};
+
+					if (textureList.empty() ||
+						firstTexture != textureList[0] ||
+						textureCount != gameEngine_.GetAssetManager().GetAllTextures().size())
+					{
+						textureCount = 0;
+						textureList.clear();
+						for (auto& pair : gameEngine_.GetAssetManager().GetAllTextures())
+						{
+							textureList.push_back(pair.first.c_str());
+							++textureCount;
+						}
+					}
+
+					for (int x = 0; x < textureList.size(); ++x)
+					{
+						if (textureList[x] == particle.modelRef_)
+						{
+							currentTextureIndex = x;
+							break;
+						}
+					}
+
+					if (ImGui::Combo("##Particle", &currentTextureIndex,
+						textureList.data(), static_cast<int>(textureList.size())))
+					{
+						particle.modelRef_ = textureList[currentTextureIndex];
+					}
+
+					// Remove Component
+					if (ImGui::Button("Remove Particle"))
+					{
+						gameObjectManager.RemoveComponent<Engine::ParticleComponent>(selectedIdentifier_);
 					}
 
 					ImGui::EndDisabled();
@@ -2512,6 +2604,16 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::MenuItem("Add Color"))
 				{
 					gameObjectManager.AddComponent<Engine::ColorComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Particle Component
+			if (gameObjectManager.IsComponentActive<Engine::ParticleComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Particle"))
+				{
+					gameObjectManager.AddComponent<Engine::ParticleComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -3370,6 +3472,11 @@ void Editor::GameEditor::DrawDiagonostic()
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::TextureComponent>(identifier))
 			{
 				memory += sizeof(Engine::TextureComponent);
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ParticleComponent>(identifier))
+			{
+				memory += sizeof(Engine::ParticleComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(identifier))

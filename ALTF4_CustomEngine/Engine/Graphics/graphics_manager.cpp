@@ -463,6 +463,19 @@ namespace Engine
 			Window::Console::Log("Uniform variable doesn't exist!!!");
 			std::exit(EXIT_FAILURE);
 		}
+		
+		GLint uniformTimeVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uTime");
+		if (uniformTimeVariableLocation < 0)
+		{
+			// ignore
+			//Window::Console::Log("Uniform variable doesn't exist!!!");
+			//std::exit(EXIT_FAILURE);
+		}
+		else
+		{
+			// Set the uniform value only if it has changed
+			glUniform1f(uniformTimeVariableLocation, (float)glfwGetTime());
+		}
 
 		// Check if the texture unit has changed
 		static GLint lastTextureUnit = -1;

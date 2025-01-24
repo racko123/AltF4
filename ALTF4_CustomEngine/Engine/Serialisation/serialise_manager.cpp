@@ -79,6 +79,16 @@ namespace Engine
 			ComponentSerialiser::Deserialise(manager.GetComponent<TextureComponent>(prefab), jsonFile["TextureComponent"]);
 		}
 
+		if (jsonFile.contains("ParticleComponent"))
+		{
+			if (manager.IsComponentActive<ParticleComponent>(prefab) == false)
+			{
+				manager.AddComponent<ParticleComponent>(prefab);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<ParticleComponent>(prefab), jsonFile["ParticleComponent"]);
+		}
+
 		if (jsonFile.contains("CollisionComponent"))
 		{
 			if (manager.IsComponentActive<CollisionComponent>(prefab) == false)
@@ -478,6 +488,17 @@ namespace Engine
 			if (isPrefab) manager.GetObjectData(gameObject).lockColor = false;
 		}
 
+		if (jsonFile.contains("ParticleComponent"))
+		{
+			if (manager.IsComponentActive<ParticleComponent>(gameObject) == false)
+			{
+				manager.AddComponent<ParticleComponent>(gameObject);
+			}
+
+			ComponentSerialiser::Deserialise(manager.GetComponent<ParticleComponent>(gameObject), jsonFile["ParticleComponent"]);
+			if (isPrefab) manager.GetObjectData(gameObject).lockParticle = false;
+		}
+
 		if (jsonFile.contains("LogicComponent"))
 		{
 			if (manager.IsComponentActive<LogicComponent>(gameObject) == false)
@@ -619,6 +640,12 @@ namespace Engine
 		{
 			if (data.isPrefabInstance == false || data.lockColor == false)
 			ComponentSerialiser::Serialise(manager.GetComponent<ColorComponent>(obj), jsonFile["ColorComponent"]);
+		}
+
+		if (manager.IsComponentActive<ParticleComponent>(obj))
+		{
+			if (data.isPrefabInstance == false || data.lockParticle == false)
+				ComponentSerialiser::Serialise(manager.GetComponent<ParticleComponent>(obj), jsonFile["ParticleComponent"]);
 		}
 
 		if (manager.IsComponentActive<LogicComponent>(obj))

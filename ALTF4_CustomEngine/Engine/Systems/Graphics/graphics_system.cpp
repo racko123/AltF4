@@ -30,6 +30,7 @@ namespace Engine
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextComponent>("TextComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::ParticleComponent>("ParticleComponent");
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 
@@ -67,6 +68,7 @@ namespace Engine
 
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
+		auto& particlePool = COMPONENT_MANAGER.GetComponentPool<ParticleComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
@@ -109,6 +111,11 @@ namespace Engine
 						ColorComponent& colorComponent = colorPool.GetObjectReference(index);
 						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 					}
+					else if (particlePool.IsObjectActive(index))
+					{
+						ParticleComponent& particleComponent = particlePool.GetObjectReference(index);
+						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(particleComponent.GetModelRef(), index));
+					}
 					
 					if (textPool.IsObjectActive(index))
 					{
@@ -135,6 +142,7 @@ namespace Engine
 	{
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
+		auto& particlePool = COMPONENT_MANAGER.GetComponentPool<ParticleComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
@@ -173,7 +181,7 @@ namespace Engine
 
 			// Texture of the current batch / instance drawing
 			std::string currentTexture = objectIndices[0].first;
-			
+
 			// Render each active object in the current layer
 			for (size_t i{}; i < objectIndices.size(); ++i)
 			{
@@ -181,30 +189,37 @@ namespace Engine
 
 				// Texture of the current object
 				std::string objectTexture;
+				std::string shaderName;
 
 				// If it is using texture component
 				if (texturePool.IsObjectActive(pair.second))
 				{
 					objectTexture = texturePool.GetObjectReference(pair.second).GetModelRef();
+					shaderName = texturePool.GetObjectReference(pair.second).GetShaderRef();
+				}
+				else if (particlePool.IsObjectActive(pair.second))
+				{
+					objectTexture = particlePool.GetObjectReference(pair.second).GetModelRef();
+					shaderName = particlePool.GetObjectReference(pair.second).GetShaderRef();
 				}
 				// Else if it is using animation component
 				else if (animationPool.IsObjectActive(pair.second))
 				{
 					objectTexture = animationPool.GetObjectReference(pair.second).GetCurrentTextureName();
+					shaderName = "texture";
 				}
 
 				// If texture has changed, batch / instance draw the previous object with that texture
-				if (currentTexture != objectTexture)
+				if (shaderName == "particle" || currentTexture != objectTexture)
 				{
 					GRAPHICS_MANAGER.DrawTexture
 					(
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
-						ASSET_MANAGER.GetShader("texture")
+						ASSET_MANAGER.GetShader(shaderName)
 					);
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
-
 				}
 			
 				// Reference to the components needed for rendering
@@ -222,13 +237,13 @@ namespace Engine
 				GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 	
 				// If it is the last object, draw the remaining object and clear the instance transform
-				if (i == objectIndices.size() - 1)
+				if (shaderName == "particle" || i == objectIndices.size() - 1)
 				{
 					GRAPHICS_MANAGER.DrawTexture
 					(
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
-						ASSET_MANAGER.GetShader("texture")
+						ASSET_MANAGER.GetShader(shaderName)
 					);
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
