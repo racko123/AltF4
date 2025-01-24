@@ -697,4 +697,41 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			Vector2D topRight = boxPosition + halfSize;
 			return IsPointWithinAABB(point, bottomLeft, topRight);
 		});
+
+
+	luaInterpretor.set_function("IsPointInInteractableBox", [&services](Vector2D const& point, GameObject identifier)
+		{
+			auto aabbCheck = [](Vector2D const& point, Vector2D const& boxPosition, Vector2D const& boxSize) -> bool
+				{
+					Vector2D halfSize = boxSize * 0.5f;
+					Vector2D bottomLeft = boxPosition - halfSize;
+					Vector2D topRight = boxPosition + halfSize;
+					return IsPointWithinAABB(point, bottomLeft, topRight);
+				};
+
+			TransformComponent& targetTransform = services.GetGameObjectManager().GetComponent<TransformComponent>(identifier);		
+			if (aabbCheck(point, targetTransform.position, targetTransform.scale) == false) return false;
+
+			std::string targetLayer = services.GetGameObjectManager().GetHighestRenderLayerFromGameObject(identifier);
+			bool startChecking = false;
+
+			for (std::string const& layer : DEFAULT_RENDER_LAYERS)
+			{
+				if (layer == targetLayer)
+				{
+					startChecking = true;
+					continue;
+				}
+
+				if (startChecking == false) continue;
+
+				for (GameObject id : services.GetGameObjectManager().GetAllGameObjectsFromLayer(layer))
+				{
+					TransformComponent& compareTransform = services.GetGameObjectManager().GetComponent<TransformComponent>(id);
+					if (aabbCheck(point, compareTransform.position, compareTransform.scale) == true) return false;
+				}
+			}
+
+			return true;
+		});
 }

@@ -203,4 +203,18 @@
 #define PI 3.141592653589f
 #define UNREFERENCED_PARAMETER(x) (void)x
 
+// Also represents the render order of the graphics manager
+std::vector<std::string> const DEFAULT_RENDER_LAYERS
+{
+	"0:DefaultLayer",
+	"1:Background",
+	"2:Middleground",
+	"3:Foreground",
+	"4:BackInterface",
+	"5:UserInterface",
+	"6:FrontInterface",
+	"7:Overlay",
+	"8:Cursor"
+};
+
 #endif// __PCH__

@@ -183,18 +183,18 @@ namespace Engine
 		// The render layer
 		std::unordered_map<std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
 		// The render order
-		std::vector<std::string> const renderOrder
-		{ 	
-			"0:DefaultLayer",
-			"1:Background",
-			"2:Middleground",
-			"3:Foreground",
-			"4:BackInterface", 
-			"5:UserInterface",
-			"6:FrontInterface",
-			"7:Overlay", 
-			"8:Cursor"
-		};
+		//std::vector<std::string> const renderOrder
+		//{ 	
+		//	"0:DefaultLayer",
+		//	"1:Background",
+		//	"2:Middleground",
+		//	"3:Foreground",
+		//	"4:BackInterface", 
+		//	"5:UserInterface",
+		//	"6:FrontInterface",
+		//	"7:Overlay", 
+		//	"8:Cursor"
+		//};
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
 		// counts for draw calls
