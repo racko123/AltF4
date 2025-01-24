@@ -69,6 +69,8 @@ void main()
     }
 
     fFragColor.xyz = clamp(fFragColor.xyz, 0.0, 1.0);
+    fFragColor.a = particleColor.a;
+
     float brightness = length(fFragColor.xyz);  
     
     if (brightness < threshold) 
