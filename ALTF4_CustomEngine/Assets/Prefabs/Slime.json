@@ -1,5 +1,14 @@
 {
     "Name": "Slime",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -37,14 +46,6 @@
                 "frameDuration": 0.20000000298023224,
                 "isLooping": true
             },
-            "hurt": {
-                "frames": [
-                    "slime_hurt1",
-                    "slime_hurt2"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
             "walk": {
                 "frames": [
                     "slime_walk1",
@@ -59,6 +60,28 @@
                     "slime_walk10",
                     "slime_walk11",
                     "slime_walk12"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "hurt": {
+                "frames": [
+                    "slime_hurt1",
+                    "slime_hurt2"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "attack": {
+                "frames": [
+                    "slime_attack1",
+                    "slime_attack2",
+                    "slime_attack3",
+                    "slime_attack4",
+                    "slime_attack5",
+                    "slime_attack6",
+                    "slime_attack7",
+                    "slime_attack8"
                 ],
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true
@@ -79,20 +102,6 @@
                     "slime_death12",
                     "slime_death13",
                     "slime_death14"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
-            "attack": {
-                "frames": [
-                    "slime_attack1",
-                    "slime_attack2",
-                    "slime_attack3",
-                    "slime_attack4",
-                    "slime_attack5",
-                    "slime_attack6",
-                    "slime_attack7",
-                    "slime_attack8"
                 ],
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true

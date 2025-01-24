@@ -9,6 +9,20 @@ local EnemyTable = {}
 -- FUNCTIONS --
 ---------------
 
+function MeleeEnemy:AvoidObstacle(identifier, pos, dir)
+    if dir.x > 0 then
+        pos.x = pos.x + 100 * DeltaTime()
+    elseif dir.x < 0 then
+        pos.x = pos.x - 100 * DeltaTime()
+
+    elseif dir.y > 0 then
+        pos.y = pos.y + 100 * DeltaTime()
+    elseif dir.y < 0 then
+        pos.y = pos.y - 100 * DeltaTime()
+    end
+end
+
+-- Function For enemy to Path to player
 function MeleeEnemy:Pathfinding(identifier)
 
     local transform = GetTransform(identifier)
@@ -23,7 +37,7 @@ function MeleeEnemy:Pathfinding(identifier)
                 local targetCollision = GetTransform(collisiontarget)
 
                 if targetCollision.tag == 1 then
-                    EnemyTable[identifier].collisionflag = 1
+                    MeleeEnemy:AvoidObstacle(identifier, transform.position, direction)
                 end
             end
 
@@ -36,33 +50,9 @@ function MeleeEnemy:Pathfinding(identifier)
                 transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
 
             elseif EnemyTable[identifier].collisionflag == 1 then
-
-                local oppdirection = direction * -1
-                local opplength = math.sqrt(oppdirection.x * oppdirection.x + oppdirection.y * oppdirection.y)
-                local normalisedDirection = oppdirection / opplength
-
-                -- Add random rotation within 90 degrees
-                local angle = (math.random() - 0.5) * math.pi / 2 -- Random angle between -45 and 45 degrees
-                local cosAngle = math.cos(angle)
-                local sinAngle = math.sin(angle)
-
-                -- Rotate the normalisedDirection vector
-                local rotatedDirection = {
-                    x = normalisedDirection.x * cosAngle - normalisedDirection.y * sinAngle,
-                    y = normalisedDirection.x * sinAngle + normalisedDirection.y * cosAngle
-                }
-
-                -- Move enemy in the randomized direction
-                transform.position.x = transform.position.x + rotatedDirection.x * 500 * DeltaTime()
-                transform.position.y = transform.position.y + rotatedDirection.y * 500 * DeltaTime()
-
-                -- Stops Enemy from moving in the randomized direction
-                if EnemyTable[identifier].timer >= 0.3 then
-                    EnemyTable[identifier].collisionflag = 0
-                    EnemyTable[identifier].timer = 0
-                end
-
-                EnemyTable[identifier].timer = EnemyTable[identifier].timer + DeltaTime()
+                print(direction.x)
+                print(direction.y)
+                MeleeEnemy:AvoidObstacle(identifier, transform.position, direction)
             end
 
             -- Test statement for collision
