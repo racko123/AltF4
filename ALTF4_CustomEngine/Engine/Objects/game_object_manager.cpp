@@ -453,17 +453,20 @@ std::vector<std::string> Engine::GameObjectManager::GetLayersFromGameObject(Game
 std::string Engine::GameObjectManager::GetHighestRenderLayerFromGameObject(GameObject gameObject) const
 {
 	std::string layer;
-	for (auto it = std::prev(gameObjectLayers_.end()); it != std::prev(gameObjectLayers_.begin()); --it)
-	{		
+	
+	for (auto it = gameObjectLayers_.begin(); it != gameObjectLayers_.end(); ++it)
+	{
 		if (it->second.HasGameObject(gameObject))
 		{
-			if (std::find(DEFAULT_RENDER_LAYERS.begin(), DEFAULT_RENDER_LAYERS.end(), it->first) != DEFAULT_RENDER_LAYERS.end())
+			for (auto it2 = DEFAULT_RENDER_LAYERS.begin(); it2 != DEFAULT_RENDER_LAYERS.end(); ++it2)
 			{
-				layer = it->first;
+				if (*it2 == it->first)
+				{
+					layer = it->first;
+				}
 			}
 		}
 	}
-
 
 	return layer;
 }

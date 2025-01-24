@@ -713,11 +713,14 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			if (aabbCheck(point, targetTransform.position, targetTransform.scale) == false) return false;
 
 			std::string targetLayer = services.GetGameObjectManager().GetHighestRenderLayerFromGameObject(identifier);
+
+			// initial flag to skip unnecessary checks
 			bool startChecking = false;
 
-			for (std::string const& layer : DEFAULT_RENDER_LAYERS)
+			// ignore cursor layer
+			for (size_t x{}; x < DEFAULT_RENDER_LAYERS.size() - 1; ++x)
 			{
-				if (layer == targetLayer)
+				if (targetLayer == DEFAULT_RENDER_LAYERS[x])
 				{
 					startChecking = true;
 					continue;
@@ -725,7 +728,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 				if (startChecking == false) continue;
 
-				for (GameObject id : services.GetGameObjectManager().GetAllGameObjectsFromLayer(layer))
+				for (GameObject id : services.GetGameObjectManager().GetAllGameObjectsFromLayer(DEFAULT_RENDER_LAYERS[x]))
 				{
 					TransformComponent& compareTransform = services.GetGameObjectManager().GetComponent<TransformComponent>(id);
 					if (aabbCheck(point, compareTransform.position, compareTransform.scale) == true) return false;
