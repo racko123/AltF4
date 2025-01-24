@@ -106,6 +106,9 @@ namespace Engine
         bool CheckCollision(const CollisionComponent& collider1, const CollisionComponent& collider2,
             const PhysicsComponent& physics1, const PhysicsComponent& physics2);
 
+        void ResolvePenetration(Vector2D& normalAtCollision, CollisionComponent& collider1,
+            CollisionComponent& collider2, PhysicsComponent& physics1, PhysicsComponent& physics2);
+
         // resolve the reflection collision state between the two objects
         void ResolveReflection(CollisionComponent& collider1, CollisionComponent& collider2,
             PhysicsComponent& physics1, PhysicsComponent& physics2);
