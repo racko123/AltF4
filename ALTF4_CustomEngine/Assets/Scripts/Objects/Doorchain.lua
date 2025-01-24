@@ -1,6 +1,7 @@
 local Doorchain = {}
 local DoorTable = {}
 
+local time = 2
 function Doorchain:Start(identifier)
     -- Initialize
     DoorTable[identifier] = 
@@ -24,6 +25,13 @@ function Doorchain:Update(identifier)
     local animation = GetAnimation(identifier)
     local transform = GetTransform(identifier)
 
+    if time > 0 then 
+        time = time - DeltaTime()
+    else
+        animation.current = "open"
+        time = -100
+    end
+
     if animation.isActive == false then
         -- Empty Door Spawn Timer
         if DoorTable[identifier].animationStopped == false then
@@ -43,6 +51,10 @@ function Doorchain:Update(identifier)
             local emptyDoorPos = position
             emptyDoorPos.y = emptyDoorPos.y - 30
             CreateInstanceWithParams("EmptyDoor", emptyDoorPos, "2:Middleground")
+
+            local doorPotalpos = position
+            doorPotalpos.y = doorPotalpos.y + 100
+            CreateInstanceWithParams("DoorPortal", doorPotalpos, "3:Foreground")
     
             -- Destroy the chain object
             DestroyObject(identifier)
@@ -52,7 +64,7 @@ function Doorchain:Update(identifier)
 end
 
 function Doorchain:Exit(identifier)
-    DoorTable[identifier] = {}
+    Doorchain = {}
 end
 
 return Doorchain

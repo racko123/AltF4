@@ -22,8 +22,8 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            130.0,
-            150.0
+            140.0,
+            50.0
         ],
         "Tag": 0
     },
@@ -32,18 +32,18 @@
         "ShaderReference": "texture"
     },
     "CollisionComponent": {
-        "CollisionType": 0,
+        "CollisionType": 1,
         "Scale": [
             1.0,
             1.0
         ],
-        "IsStatic": false,
-        "EnableReflection": true
+        "IsStatic": true,
+        "EnableReflection": false
     },
     "LogicComponent": {
-        "Behaviour": ""
+        "Behaviour": "DoorExit"
     },
     "DataComponent": {
-        "Data": ""
+        "Data": "scene = \"\""
     }
 }

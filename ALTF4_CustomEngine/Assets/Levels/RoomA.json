@@ -1,34 +1,34 @@
 {
-    "MainCamera": 15,
+    "MainCamera": 18,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                13,
-                19
+                16,
+                22
             ]
         },
         "1:Background": {
             "ID": [
-                14
+                17
             ]
         },
         "2:Middleground": {
             "ID": [
-                15,
-                16,
-                17,
-                20
+                18,
+                19,
+                20,
+                23
             ]
         },
         "8:Cursor": {
             "ID": [
-                18
+                21
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 11,
+            "ID": 14,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -36,17 +36,17 @@
             }
         },
         {
-            "ID": 12,
+            "ID": 15,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         },
         {
-            "ID": 13,
+            "ID": 16,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 14,
+            "ID": 17,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -72,7 +72,7 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 18,
             "Name": "Player_Instance",
             "Prefab": "Player",
             "TransformComponent": {
@@ -94,12 +94,12 @@
                 "Tag": 0
             },
             "CameraComponent": {
-                "CameraHeight": 1080,
+                "CameraHeight": 991,
                 "Rotation": 0.0
             }
         },
         {
-            "ID": 16,
+            "ID": 19,
             "Name": "Beholder_Instance",
             "Prefab": "Beholder",
             "TransformComponent": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 20,
             "Name": "Slime_Instance",
             "Prefab": "Slime",
             "TransformComponent": {
@@ -145,7 +145,7 @@
             }
         },
         {
-            "ID": 18,
+            "ID": 21,
             "Name": "Cursor",
             "TransformComponent": {
                 "FollowParent": false,
@@ -174,7 +174,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 22,
             "Name": "EnemySpawner_Instance",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -200,7 +200,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 23,
             "Name": "Doorchain_Instance",
             "Prefab": "Doorchain",
             "TransformComponent": {
