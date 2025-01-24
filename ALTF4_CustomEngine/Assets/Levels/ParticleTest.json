@@ -3,12 +3,43 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                9,
-                10
+                10,
+                11
+            ]
+        },
+        "3:Foreground": {
+            "ID": [
+                9
             ]
         }
     },
     "GameObjects": [
+        {
+            "ID": 11,
+            "Name": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1920.0,
+                    1080.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "MainMenu_Background",
+                "ShaderReference": "texture"
+            }
+        },
         {
             "ID": 9,
             "Name": "NewGameObject_9",
@@ -31,6 +62,15 @@
                 "Tag": 0
             },
             "ParticleComponent": {
+                "useTexture": false,
+                "particleCount": 100,
+                "directions": 16,
+                "particleSize": 0.0010000000474974513,
+                "particleColor": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
                 "ModelReference": "HUD_Cursor",
                 "ShaderReference": "particle"
             }

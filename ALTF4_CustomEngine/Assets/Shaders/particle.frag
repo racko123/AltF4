@@ -6,10 +6,11 @@ layout (location = 0) out vec4 fFragColor;
 uniform sampler2D uTex2d;
 uniform float uTime;
 
-int particleCount = 100;
-int directions = 32;
-float particleSize = 0.0005;
-vec3 particleColor = vec3(1.0, 0.0, 0.0);
+uniform bool useTexture;
+uniform int particleCount;
+uniform int directions;
+uniform float particleSize;
+uniform vec3 particleColor;
 
 vec3 drawParticles(vec2 uv, vec2 startPosition, vec2 direction, float time, float duration, int particleCount)
 {
@@ -21,8 +22,16 @@ vec3 drawParticles(vec2 uv, vec2 startPosition, vec2 direction, float time, floa
     {
         float offset = float(x) / float(particleCount);     
         vec2 particlePosition = startPosition + mod(offset + delta * time, 1.0) * direction;
-    	float fade = (1.0 - 5 * dot(particlePosition - startPosition, particlePosition - startPosition));
-   		color += mix(particleColor, vec3(0.0), smoothstep(0.0, particleSize, dot(uv - particlePosition, uv - particlePosition))) * fade;
+    	float fade = (1.0 - 3 * dot(particlePosition - startPosition, particlePosition - startPosition));
+
+        if (useTexture) 
+        {
+            color += mix(texture(uTex2d, particlePosition).xyz, vec3(0.0), smoothstep(0.0, particleSize, dot(uv - particlePosition, uv - particlePosition))) * fade;
+   		}
+        else
+        {
+            color += mix(particleColor, vec3(0.0), smoothstep(0.0, particleSize, dot(uv - particlePosition, uv - particlePosition))) * fade;
+        }
     }
     
     return color;
@@ -39,5 +48,14 @@ void main()
         vec2 direction = vec2(cos(angle), sin(angle));
         float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
         fFragColor += vec4(drawParticles(vTexCoord, center, direction, uTime, randomValue, particleCount / directions), 1.0);
+    }
+
+    fFragColor.xyz = clamp(fFragColor.xyz, 0.0, 1.0);
+    float brightness = length(fFragColor.xyz);
+    
+    float threshold = 0.5;
+    if (brightness < threshold) 
+    {
+        discard;
     }
 }

@@ -465,16 +465,14 @@ namespace Engine
 		}
 		
 		GLint uniformTimeVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uTime");
-		if (uniformTimeVariableLocation < 0)
+		if ((uniformTimeVariableLocation < 0) == false)
 		{
-			// ignore
-			//Window::Console::Log("Uniform variable doesn't exist!!!");
-			//std::exit(EXIT_FAILURE);
-		}
-		else
-		{
-			// Set the uniform value only if it has changed
 			glUniform1f(uniformTimeVariableLocation, (float)glfwGetTime());
+			glUniform1i(glGetUniformLocation(componentShader.GetProgramHandle(), "useTexture"), uniformUseTexture ? 1 : 0);
+			glUniform1i(glGetUniformLocation(componentShader.GetProgramHandle(), "particleCount"), uniformParticleCount);
+			glUniform1i(glGetUniformLocation(componentShader.GetProgramHandle(), "directions"), uniformDirections);
+			glUniform1f(glGetUniformLocation(componentShader.GetProgramHandle(), "particleSize"), uniformParticleSize);
+			glUniform3fv(glGetUniformLocation(componentShader.GetProgramHandle(), "particleColor"), 1, glm::value_ptr(uniformParticleColor));
 		}
 
 		// Check if the texture unit has changed

@@ -1,6 +1,11 @@
 {
     "MainCamera": 9,
     "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                17
+            ]
+        },
         "1:Background": {
             "ID": [
                 9
@@ -199,8 +204,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    0.0,
-                    0.0
+                    960.0,
+                    540.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -215,6 +220,41 @@
             },
             "LogicComponent": {
                 "Behaviour": "Cursor"
+            }
+        },
+        {
+            "ID": 17,
+            "Name": "NewGameObject_17",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1000.0,
+                    1000.0
+                ],
+                "Tag": 0
+            },
+            "ParticleComponent": {
+                "useTexture": false,
+                "particleCount": 100,
+                "directions": 16,
+                "particleSize": 0.0010000000474974513,
+                "particleColor": [
+                    0.0,
+                    1.0,
+                    1.0
+                ],
+                "ModelReference": "RoomB",
+                "ShaderReference": "particle"
             }
         }
     ]

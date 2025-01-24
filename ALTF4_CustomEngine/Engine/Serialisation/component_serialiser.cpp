@@ -92,12 +92,25 @@ namespace Engine
 
 	// Serialises the data in ParticleCompoment
 	void ComponentSerialiser::Serialise(ParticleComponent const& component, nlohmann::ordered_json& jsonFile) {
+		jsonFile["useTexture"] = component.useTexture;
+		jsonFile["particleCount"] = component.particleCount;
+		jsonFile["directions"] = component.directions;
+		jsonFile["particleSize"] = component.particleSize;
+		jsonFile["particleColor"] = { component.particleColor.r, component.particleColor.g, component.particleColor.b };
+
 		jsonFile["ModelReference"] = component.GetModelRef();
 		jsonFile["ShaderReference"] = component.GetShaderRef();
 	}
 
 	// Deserialises the data in ParticleCompoment
 	void ComponentSerialiser::Deserialise(ParticleComponent& component, nlohmann::ordered_json const& jsonFile) {
+		component.useTexture = GetData<bool>(jsonFile, "useTexture", component.useTexture);
+		component.particleCount = GetData<int>(jsonFile, "particleCount", component.particleCount);
+		component.directions = GetData<int>(jsonFile, "directions", component.directions);
+		component.particleSize = GetData<float>(jsonFile, "particleSize", component.particleSize);
+		std::vector<float> color = GetData<std::vector<float>>(jsonFile, "particleColor", { component.particleColor.r, component.particleColor.g, component.particleColor.b });
+		component.particleColor = glm::vec3(color[0], color[1], color[2]);
+
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
 	}

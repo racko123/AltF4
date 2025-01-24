@@ -1763,6 +1763,16 @@ void Editor::GameEditor::DrawInspector()
 						particle.modelRef_ = textureList[currentTextureIndex];
 					}
 
+					ImGui::Text("Particle Settings:");
+
+					ImGui::Checkbox("Use Texture", &particle.useTexture);
+					ImGui::InputInt("Particle Count", &particle.particleCount);
+					ImGui::InputInt("Directions", &particle.directions);
+					ImGui::InputFloat("Particle Size", &particle.particleSize);
+
+					ImGui::Text("Color:");
+					ImGui::InputFloat3("##Color", &particle.particleColor[0]);
+
 					// Remove Component
 					if (ImGui::Button("Remove Particle"))
 					{

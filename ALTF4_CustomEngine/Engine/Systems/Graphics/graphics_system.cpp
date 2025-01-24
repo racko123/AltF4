@@ -199,8 +199,15 @@ namespace Engine
 				}
 				else if (particlePool.IsObjectActive(pair.second))
 				{
-					objectTexture = particlePool.GetObjectReference(pair.second).GetModelRef();
-					shaderName = particlePool.GetObjectReference(pair.second).GetShaderRef();
+					ParticleComponent& comp = particlePool.GetObjectReference(pair.second);
+					objectTexture = comp.GetModelRef();
+					shaderName = comp.GetShaderRef();
+
+					GRAPHICS_MANAGER.uniformUseTexture = comp.useTexture;
+					GRAPHICS_MANAGER.uniformParticleCount = comp.particleCount;
+					GRAPHICS_MANAGER.uniformDirections = comp.directions;
+					GRAPHICS_MANAGER.uniformParticleSize = comp.particleSize;
+					GRAPHICS_MANAGER.uniformParticleColor = comp.particleColor;
 				}
 				// Else if it is using animation component
 				else if (animationPool.IsObjectActive(pair.second))
@@ -210,7 +217,7 @@ namespace Engine
 				}
 
 				// If texture has changed, batch / instance draw the previous object with that texture
-				if (shaderName == "particle" || currentTexture != objectTexture)
+				if (currentTexture != objectTexture)
 				{
 					GRAPHICS_MANAGER.DrawTexture
 					(
@@ -237,7 +244,7 @@ namespace Engine
 				GRAPHICS_MANAGER.instanceTransformMatrix.push_back(componentTransformMatrix);
 	
 				// If it is the last object, draw the remaining object and clear the instance transform
-				if (shaderName == "particle" || i == objectIndices.size() - 1)
+				if (i == objectIndices.size() - 1)
 				{
 					GRAPHICS_MANAGER.DrawTexture
 					(

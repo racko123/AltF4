@@ -158,6 +158,12 @@ namespace Engine
 		// Set object changed flag to true when new object has been added or removed 
 		void ObjectChanged();
 
+		// uniform constants
+		static inline int uniformUseTexture;
+		static inline int uniformParticleCount;
+		static inline int uniformDirections;
+		static inline float uniformParticleSize;
+		static inline glm::vec3 uniformParticleColor;
 
 		// Model or Mesh 
 		struct Model

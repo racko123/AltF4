@@ -48,6 +48,12 @@ namespace Engine
 
 			std::string modelRef_;
 			std::string shaderRef_;
+			bool useTexture = false;
+			int particleCount = 100;
+			int directions = 16;
+			float particleSize = 0.001f;
+			glm::vec3 particleColor = glm::vec3(1.0f, 1.0f, 1.0f);
+
 	};
 }
 
