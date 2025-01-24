@@ -53,16 +53,19 @@ function MeleeEnemy:Pathfinding(identifier)
                 }
 
                 -- Move enemy in the randomized direction
-                transform.position.x = transform.position.x + rotatedDirection.x * 100 * DeltaTime()
-                transform.position.y = transform.position.y + rotatedDirection.y * 100 * DeltaTime()
+                transform.position.x = transform.position.x + rotatedDirection.x * 500 * DeltaTime()
+                transform.position.y = transform.position.y + rotatedDirection.y * 500 * DeltaTime()
 
-                if EnemyTable[identifier].timer >= 3.5 then
+                -- Stops Enemy from moving in the randomized direction
+                if EnemyTable[identifier].timer >= 0.3 then
                     EnemyTable[identifier].collisionflag = 0
                     EnemyTable[identifier].timer = 0
                 end
 
                 EnemyTable[identifier].timer = EnemyTable[identifier].timer + DeltaTime()
             end
+
+            -- Test statement for collision
             if length < EnemyTable[identifier].pursuitDistance then
                 EnemyTable[identifier].collisionflag = 1
             end
