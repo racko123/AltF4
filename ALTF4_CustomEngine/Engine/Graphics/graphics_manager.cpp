@@ -457,7 +457,7 @@ namespace Engine
 
 		// Set uniform value
 		// Cache uniform location if not already cached
-		static GLint uniformVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uTex2d");
+		GLint uniformVariableLocation = glGetUniformLocation(componentShader.GetProgramHandle(), "uTex2d");
 		if (uniformVariableLocation < 0)
 		{
 			Window::Console::Log("Uniform variable doesn't exist!!!");
@@ -476,7 +476,7 @@ namespace Engine
 		}
 
 		// Check if the texture unit has changed
-		static GLint lastTextureUnit = -1;
+		GLint lastTextureUnit = -1;
 		if (lastTextureUnit != static_cast<GLint>(componentModel.textureUnit_))
 		{
 			// Set the uniform value only if it has changed
