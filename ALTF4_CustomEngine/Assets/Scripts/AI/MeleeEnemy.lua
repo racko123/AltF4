@@ -9,17 +9,29 @@ local EnemyTable = {}
 -- FUNCTIONS --
 ---------------
 
-function MeleeEnemy:AvoidObstacle(identifier, pos, dir)
-    if dir.x > 0 then
-        pos.x = pos.x + 100 * DeltaTime()
-    elseif dir.x < 0 then
-        pos.x = pos.x - 100 * DeltaTime()
+function MeleeEnemy:AvoidObstacle(identifier, position, direction)
+    -- Normalize the collision normal
+    local magnitude = math.sqrt(direction.x ^ 2 + direction.y ^ 2)
+    if magnitude == 0 then
+        return
+    end -- Prevent division by zero
+    local normal = {
+        x = direction.x / magnitude,
+        y = direction.y / magnitude
+    }
 
-    elseif dir.y > 0 then
-        pos.y = pos.y + 100 * DeltaTime()
-    elseif dir.y < 0 then
-        pos.y = pos.y - 100 * DeltaTime()
-    end
+    -- Calculate the tangent vector for sliding along the wall
+    local tangent = {
+        x = -normal.y,
+        y = normal.x
+    }
+
+    -- Use a fixed sliding speed
+    local slideSpeed = 100 * DeltaTime()
+
+    -- Move the agent along the tangent
+    position.x = position.x + tangent.x * slideSpeed
+    position.y = position.y + tangent.y * slideSpeed
 end
 
 -- Function For enemy to Path to player
@@ -29,40 +41,50 @@ function MeleeEnemy:Pathfinding(identifier)
     local collision = GetCollision(identifier)
     local target = FindObject("Player_Instance")
 
-    if transform and target then
-        local targetTransform = GetTransform(target)
+    if not transform or not target then
+        Log("Missing transform or target!")
+        return
+    end
 
-        if collision:IsColliding() then
-            for i, collisiontarget in ipairs(collision:GetTargets()) do
-                local targetCollision = GetTransform(collisiontarget)
+    local targetTransform = GetTransform(target)
 
-                if targetCollision.tag == 1 then
-                    MeleeEnemy:AvoidObstacle(identifier, transform.position, direction)
-                end
-            end
+    if not targetTransform then
+        Log("Player position not found!")
+        return
+    end
 
-        elseif targetTransform then
-            local direction = targetTransform.position - transform.position
-            local length = math.sqrt(direction.x * direction.x + direction.y * direction.y)
+    local direction = targetTransform.position - transform.position
+    local length = math.sqrt(direction.x * direction.x + direction.y * direction.y)
+    local normalisedDirection = direction / length
 
-            if length > EnemyTable[identifier].pursuitDistance and EnemyTable[identifier].collisionflag == 0 then
-                local normalisedDirection = direction / length
-                transform.position = transform.position + normalisedDirection * 100 * DeltaTime()
-
-            elseif EnemyTable[identifier].collisionflag == 1 then
-                print(direction.x)
-                print(direction.y)
-                MeleeEnemy:AvoidObstacle(identifier, transform.position, direction)
-            end
-
-            -- Test statement for collision
-            if length < EnemyTable[identifier].pursuitDistance then
-                EnemyTable[identifier].collisionflag = 1
+    -- Check collision state
+    if collision:IsColliding() then
+        -- Handle obstacle avoidance
+        for _, collisionTarget in ipairs(collision:GetTargets()) do
+            local obstacleTransform = GetTransform(collisionTarget)
+            if obstacleTransform and obstacleTransform.tag == 1 then -- Check obstacle tag
+                -- Calculate collision normal from the obstacle's position
+                local collisionNormal = {
+                    x = transform.position.x - obstacleTransform.position.x,
+                    y = transform.position.y - obstacleTransform.position.y
+                }
+                MeleeEnemy:AvoidObstacle(identifier, transform.position, collisionNormal)
+                EnemyTable[identifier].collisionflag = true
+                return -- Exit early to avoid pursuit logic during wall-following
             end
         end
+    end
 
-    else
-        Log("No target!")
+    -- If no collision or finished avoiding, pursue the target
+    if not collision:IsColliding() then
+        EnemyTable[identifier].collisionflag = false
+    end
+
+    -- Pursue the target directly
+    if not EnemyTable[identifier].collisionflag and length > EnemyTable[identifier].pursuitDistance then
+        local moveSpeed = 100 * DeltaTime()
+        transform.position.x = transform.position.x + normalisedDirection.x * moveSpeed
+        transform.position.y = transform.position.y + normalisedDirection.y * moveSpeed
     end
 end
 
@@ -73,9 +95,9 @@ end
 function MeleeEnemy:Start(identifier)
     -- Initialize
     EnemyTable[identifier] = {
-        collisionflag = 0,
         pursuitDistance = 50,
-        timer = 0
+        timer = 0,
+        collisionflag = false
     }
 end
 
