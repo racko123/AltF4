@@ -1,0 +1,9 @@
+{
+    "AnimationName": "cursor_idle",
+    "SpriteSheetFile": "Cursor_Spritesheet",
+    "Row": 2,
+    "Column": 3,
+    "Indices" : [
+        3, 4, 5
+    ]
+}
