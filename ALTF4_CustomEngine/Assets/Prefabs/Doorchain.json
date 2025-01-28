@@ -21,6 +21,9 @@
     "LogicComponent": {
         "Behaviour": "Doorchain"
     },
+    "DataComponent": {
+        "Data": ""
+    },
     "AnimationComponent": {
         "Animations": {
             "idle": {

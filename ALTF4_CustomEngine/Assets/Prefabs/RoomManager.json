@@ -1,3 +1,6 @@
 {
-    "Name": "RoomManager"
+    "Name": "RoomManager",
+    "LogicComponent": {
+        "Behaviour": "Room"
+    }
 }

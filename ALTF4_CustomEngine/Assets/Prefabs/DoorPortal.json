@@ -41,9 +41,6 @@
         "EnableReflection": false
     },
     "LogicComponent": {
-        "Behaviour": "DoorExit"
-    },
-    "DataComponent": {
-        "Data": "scene = \"\""
+        "Behaviour": "DoorPortal"
     }
 }

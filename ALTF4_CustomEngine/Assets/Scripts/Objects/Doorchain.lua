@@ -4,12 +4,18 @@ local DoorTable = {}
 local time = 2
 function Doorchain:Start(identifier)
     -- Initialize
+    local data = GetObjectData(identifier)
+
+
     DoorTable[identifier] = 
     {
         spawnTime = 0.6,
         currentTime = 0,
-        animationStopped = false
+        animationStopped = false,
+        scene = data.scene,
+        destroy = false
     }
+    
 
 end
 
@@ -51,10 +57,17 @@ function Doorchain:Update(identifier)
             local emptyDoorPos = position
             emptyDoorPos.y = emptyDoorPos.y - 30
             CreateInstanceWithParams("EmptyDoor", emptyDoorPos, "2:Middleground")
-
+            
             local doorPotalpos = position
             doorPotalpos.y = doorPotalpos.y + 100
-            CreateInstanceWithParams("DoorPortal", doorPotalpos, "3:Foreground")
+
+            local params = 
+            {
+                scene = DoorTable[identifier].scene
+            }
+
+            CreateInstanceWithParams("DoorPortal", doorPotalpos, "2:Middleground")
+            CallExternWithParams("DoorPortal", "SetScene", identifier, params)
     
             -- Destroy the chain object
             DestroyObject(identifier)
