@@ -40,6 +40,10 @@ function EnemySpawner:Start(identifier)
         -- Log(enemyName)
         table.insert(EnemyTable[identifier].enemyNames, enemyName)
     end
+
+    -- Give enemy count data to Room Script
+    local params = {enemyCount = EnemyTable[identifier].spawnCount}
+    CallExternWithParams("Room", "InitializeEnemyCount", identifier, params)
 end
 
 -- Check if the spawner can spawn enemy already as it has a cooldown
@@ -104,6 +108,7 @@ function EnemySpawner:Update(identifier)
 end
 
 function EnemySpawner:Exit(identifier)
+    EnemyTable[identifier] = {}
 end
 
 return EnemySpawner

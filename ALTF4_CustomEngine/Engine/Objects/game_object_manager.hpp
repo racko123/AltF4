@@ -58,6 +58,7 @@ namespace Engine
 		bool lockTransform{ false };
 		bool lockPhysics{ false };
 		bool lockTexture{ false };
+		bool lockParticle{ false };
 		bool lockColor{ false };
 		bool lockCollision{ false };
 		bool lockLogic{ false };

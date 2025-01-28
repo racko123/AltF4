@@ -1,0 +1,9 @@
+{
+    "AnimationName": "chain_open",
+    "SpriteSheetFile": "Doorchain_Spritesheet",
+    "Row": 2,
+    "Column": 11,
+    "Indices" : [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+    ]
+}

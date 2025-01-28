@@ -34,6 +34,7 @@
 #include "../Systems/Physics/forces_component.hpp"
 #include "../Systems/Timer/timer_component.hpp"
 #include "../Systems/AI/ai_component.hpp"
+#include "../Systems/Graphics/particle_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -61,6 +62,12 @@ namespace Engine
 
 		// Deserialiser for TextureComponent
 		static void Deserialise(TextureComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for ParticleComponent
+		static void Serialise(ParticleComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for ParticleCompoment
+		static void Deserialise(ParticleComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Serialiser for CollisionComponent
 		static void Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile);

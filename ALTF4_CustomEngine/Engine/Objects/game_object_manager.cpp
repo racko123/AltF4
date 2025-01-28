@@ -251,6 +251,8 @@ void Engine::GameObjectManager::SwapActivePositions(GameObject target, int moveC
 		{
 			if (newIterator == activeGameObjects_.end() - 1) break;
 			++newIterator;
+			std::iter_swap(iterator, newIterator);
+			++iterator;
 		}
 	}
 	else
@@ -259,12 +261,9 @@ void Engine::GameObjectManager::SwapActivePositions(GameObject target, int moveC
 		{
 			if (newIterator == activeGameObjects_.begin()) break;
 			--newIterator;
+			std::iter_swap(iterator, newIterator);
+			--iterator;
 		}
-	}
-
-	if (newIterator != iterator)
-	{
-		std::iter_swap(iterator, newIterator);
 	}
 }
 
@@ -610,7 +609,7 @@ void Engine::GameObjectData::LockAll()
 	lockPhysics = lockTransform = lockTexture =
 		lockColor = lockCollision = lockLogic =
 		lockCamera = lockAnimation = lockAudio =
-		lockText = lockData = lockAI = true;
+		lockText = lockData = lockAI = lockParticle = true;
 }
 
 // resets the game object data
@@ -629,5 +628,5 @@ void Engine::GameObjectData::Reset()
 	lockPhysics = lockTransform = lockTexture =
 		lockColor = lockCollision = lockLogic =
 		lockCamera = lockAnimation = lockAudio =
-		lockText = lockData = lockAI = false;
+		lockText = lockData = lockAI = lockParticle = false;
 }

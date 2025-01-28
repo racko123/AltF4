@@ -398,10 +398,13 @@
     <ClInclude Include="Engine\Systems\Logic\data_component.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Engine\Systems\Graphics\particle_component.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Scripts\RangeEnemyScript.lua" />
     <None Include="Assets\Prefabs\Beholder.json" />
-    <None Include="Assets\Levels\Credits.json" />
+    <None Include="Assets\Scripts\AI\MeleeEnemy.lua" />
   </ItemGroup>
 </Project>

@@ -404,7 +404,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//	{
 	//		return services.GetGameObjectManager().GetComponent<DataComponent>(identifier);
 	//	});
-
+	
 	luaInterpretor.set_function("GlobalDataExist", [&services](std::string const& key)
 		{
 			return services.GetScriptingManager().DataExist(key);
@@ -536,6 +536,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("RemoveObjectToLayer", [&services](size_t identifier, std::string const& name)
 		{
 			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
+		});
+
+	// Remove a object from a layer
+	luaInterpretor.set_function("RemoveFromAllLayers", [&services](size_t identifier)
+		{
+			return services.GetGameObjectManager().RemoveGameObjectFromAllLayers(identifier);
 		});
 
 	// Get all objects from the layer chosen

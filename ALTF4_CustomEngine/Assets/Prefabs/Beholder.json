@@ -1,5 +1,14 @@
 {
     "Name": "Beholder",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -8,8 +17,8 @@
         ],
         "Parent": 0,
         "Position": [
-            400.0,
-            300.0
+            0.0,
+            0.0
         ],
         "Rotation": 0.0,
         "Scale": [
@@ -17,6 +26,15 @@
             192.0
         ],
         "Tag": 1
+    },
+    "CollisionComponent": {
+        "CollisionType": 1,
+        "Scale": [
+            0.699999988079071,
+            0.699999988079071
+        ],
+        "IsStatic": true,
+        "EnableReflection": false
     },
     "AnimationComponent": {
         "Animations": {
@@ -33,7 +51,7 @@
                     "beholder_attack9",
                     "beholder_attack10"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "death": {
@@ -49,7 +67,7 @@
                     "beholder_death9",
                     "beholder_death10"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "idlewalk": {
@@ -65,7 +83,7 @@
                     "beholder_idlewalk9",
                     "beholder_idlewalk10"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "hurt": {

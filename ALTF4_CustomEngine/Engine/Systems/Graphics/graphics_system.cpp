@@ -30,6 +30,7 @@ namespace Engine
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextureComponent>("TextureComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextComponent>("TextComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::ParticleComponent>("ParticleComponent");
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 
@@ -67,6 +68,7 @@ namespace Engine
 
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
+		auto& particlePool = COMPONENT_MANAGER.GetComponentPool<ParticleComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
@@ -109,6 +111,11 @@ namespace Engine
 						ColorComponent& colorComponent = colorPool.GetObjectReference(index);
 						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(colorComponent.GetModelRef(), index));
 					}
+					else if (particlePool.IsObjectActive(index))
+					{
+						ParticleComponent& particleComponent = particlePool.GetObjectReference(index);
+						GRAPHICS_MANAGER.renderLayer[layerName].emplace_back(std::make_pair(particleComponent.GetModelRef(), index));
+					}
 					
 					if (textPool.IsObjectActive(index))
 					{
@@ -135,6 +142,7 @@ namespace Engine
 	{
 		auto& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();
 		auto& texturePool = COMPONENT_MANAGER.GetComponentPool<TextureComponent>();
+		auto& particlePool = COMPONENT_MANAGER.GetComponentPool<ParticleComponent>();
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
@@ -170,10 +178,9 @@ namespace Engine
 				continue;
 			}
 
-
 			// Texture of the current batch / instance drawing
 			std::string currentTexture = objectIndices[0].first;
-			
+
 			// Render each active object in the current layer
 			for (size_t i{}; i < objectIndices.size(); ++i)
 			{
@@ -204,11 +211,11 @@ namespace Engine
 					);
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
-
 				}
 			
 				// Reference to the components needed for rendering
 				TransformComponent& transform = transformPool.GetObjectReference(pair.second);
+
 				// Calculate the transformation matrix
 				Matrix3x3 componentTransformMatrix;
 				componentTransformMatrix = GRAPHICS_MANAGER.CalculateTransformationMatrix
@@ -244,6 +251,21 @@ namespace Engine
 						colorComponent.GetModelRef(),
 						colorComponent.color_,
 						ASSET_MANAGER.GetShader("color")
+					);
+				}
+				else if (particlePool.IsObjectActive(pair.second))
+				{
+					ParticleComponent& comp = particlePool.GetObjectReference(pair.second);
+					GRAPHICS_MANAGER.DrawParticle
+					(
+						componentTransformMatrix,
+						comp.emissionType,
+						comp.particleCount,
+						comp.directions,
+						comp.particleSize,
+						comp.particleColor,
+						comp.threshold,
+						ASSET_MANAGER.GetShader("particle")
 					);
 				}
 				else if (textPool.IsObjectActive(pair.second))

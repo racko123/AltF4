@@ -1,5 +1,14 @@
 {
     "Name": "Slime",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -8,15 +17,27 @@
         ],
         "Parent": 0,
         "Position": [
-            100.0,
-            100.0
+            0.0,
+            0.0
         ],
         "Rotation": 0.0,
         "Scale": [
             96.0,
             96.0
         ],
-        "Tag": 0
+        "Tag": 1
+    },
+    "CollisionComponent": {
+        "CollisionType": 1,
+        "Scale": [
+            0.699999988079071,
+            0.699999988079071
+        ],
+        "IsStatic": true,
+        "EnableReflection": false
+    },
+    "LogicComponent": {
+        "Behaviour": "MeleeEnemy"
     },
     "AnimationComponent": {
         "Animations": {
@@ -49,7 +70,7 @@
                     "slime_walk11",
                     "slime_walk12"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "hurt": {
@@ -57,8 +78,8 @@
                     "slime_hurt1",
                     "slime_hurt2"
                 ],
-                "frameDuration": 0.1,
-                "isLooping": true
+                "frameDuration": 0.10000000149011612,
+                "isLooping": false
             },
             "attack": {
                 "frames": [
@@ -71,8 +92,8 @@
                     "slime_attack7",
                     "slime_attack8"
                 ],
-                "frameDuration": 0.1,
-                "isLooping": true
+                "frameDuration": 0.10000000149011612,
+                "isLooping": false
             },
             "death": {
                 "frames": [
@@ -91,8 +112,8 @@
                     "slime_death13",
                     "slime_death14"
                 ],
-                "frameDuration": 0.1,
-                "isLooping": true
+                "frameDuration": 0.10000000149011612,
+                "isLooping": false
             }
         },
         "defaultAnimation": "walk"
