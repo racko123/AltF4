@@ -27,6 +27,15 @@
         ],
         "Tag": 1
     },
+    "CollisionComponent": {
+        "CollisionType": 1,
+        "Scale": [
+            1.0,
+            1.0
+        ],
+        "IsStatic": false,
+        "EnableReflection": false
+    },
     "AnimationComponent": {
         "Animations": {
             "death": {
