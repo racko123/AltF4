@@ -86,6 +86,10 @@ namespace Engine
 		// Render with texture
 		void DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader);
 
+		// Render with particles
+		void DrawParticle(glm::mat3 const& transformMatrix, int emissionType, int particleCount, int directions, 
+			float particleSize, Color4D const& color, float threshold, Shader& componentShader);
+
 		// Render with color
 		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader);
 
@@ -158,7 +162,6 @@ namespace Engine
 		// Set object changed flag to true when new object has been added or removed 
 		void ObjectChanged();
 
-
 		// Model or Mesh 
 		struct Model
 		{
@@ -183,18 +186,18 @@ namespace Engine
 		// The render layer
 		std::unordered_map<std::string, std::vector<std::pair<std::string, size_t>>> renderLayer;
 		// The render order
-		std::vector<std::string> const renderOrder
-		{ 	
-			"0:DefaultLayer",
-			"1:Background",
-			"2:Middleground",
-			"3:Foreground",
-			"4:BackInterface", 
-			"5:UserInterface",
-			"6:FrontInterface",
-			"7:Overlay", 
-			"8:Cursor"
-		};
+		//std::vector<std::string> const renderOrder
+		//{ 	
+		//	"0:DefaultLayer",
+		//	"1:Background",
+		//	"2:Middleground",
+		//	"3:Foreground",
+		//	"4:BackInterface", 
+		//	"5:UserInterface",
+		//	"6:FrontInterface",
+		//	"7:Overlay", 
+		//	"8:Cursor"
+		//};
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
 		// counts for draw calls
