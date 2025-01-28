@@ -1,28 +1,28 @@
 {
-    "MainCamera": 9,
+    "MainCamera": 11,
     "Layers": {
         "1:Background": {
             "ID": [
-                9
+                11
             ]
         },
         "2:Middleground": {
             "ID": [
-                11,
+                13,
+                14,
                 12,
-                10,
-                13
+                15
             ]
         },
         "8:Cursor": {
             "ID": [
-                16
+                18
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 9,
+            "ID": 11,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -48,7 +48,7 @@
             }
         },
         {
-            "ID": 10,
+            "ID": 12,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -76,11 +76,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 480\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 0.1\nunhoverSpeed = 0.2\npressedSpeed = 0.5"
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 480\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 11,
+            "ID": 13,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -108,11 +108,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 378\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 0.1\nunhoverSpeed = 0.2\npressedSpeed = 0.5"
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 378\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 12,
+            "ID": 14,
             "Name": "CreditsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -140,11 +140,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 360\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 0.1\nunhoverSpeed = 0.2\npressedSpeed = 0.5"
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Credits\n\ndefaultX = 360\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 13,
+            "ID": 15,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -172,11 +172,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 450\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 0.1\nunhoverSpeed = 0.2\npressedSpeed = 0.5"
+                "Data": "scriptName = QuitConfirmation\nfunctionName = OpenPrompt\n\ndefaultX = 450\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 14,
+            "ID": 16,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -184,12 +184,12 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 17,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 16,
+            "ID": 18,
             "Name": "Cursor",
             "TransformComponent": {
                 "FollowParent": false,

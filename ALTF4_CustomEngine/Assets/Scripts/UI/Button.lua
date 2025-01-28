@@ -6,14 +6,15 @@
 
 local Button = {}
 Button.currentCooldownTime = 0
-Button.cooldownDuration = 50
+Button.cooldownDuration = 3
+Button.isClicked = false
 
 function Button:Start(identifier)
 end
 
 function Button:AnimateButton(transform, targetSizeX, targetSizeY, speed)
-    transform.scale.x = Button:lerp(transform.scale.x, targetSizeX, speed)
-    transform.scale.y = Button:lerp(transform.scale.y, targetSizeY, speed)
+    transform.scale.x = Button:lerp(transform.scale.x, targetSizeX, speed * DeltaTime())
+    transform.scale.y = Button:lerp(transform.scale.y, targetSizeY, speed * DeltaTime())
 end
 
 --used for interpolation
@@ -31,7 +32,7 @@ function Button:Update(identifier)
     local buttonData = GetObjectData(identifier)
     local mousePosition = Input:CheckMouseWorldPosition()
     local transform = GetTransform(identifier)
-    buttonData.currentCooldownTime = buttonData.currentCooldownTime or 0
+    buttonData.currentCooldownTime = buttonData.currentCooldownTime
 
     -- Button cooldown timer
     if Button.currentCooldownTime > 0 then
@@ -49,20 +50,29 @@ function Button:Update(identifier)
         )
 
         --Button Triggered
-        if Input:CheckMouseButtonTriggered(0) then
+        if Input:CheckMouseButtonTriggered(0) and Button.currentCooldownTime <= 0 then
             --if the button cooldown is over, then can do things
-            if Button.currentCooldownTime <= 0 then
+            Button.isClicked = true
                 CallExternWithParams(buttonData.scriptName, buttonData.functionName, identifier, buttonData)
                 Button:AnimateButton
                 (
                     transform, 
                     buttonData.defaultX * buttonData.pressedScale, 
                     buttonData.defaultY * buttonData.pressedScale, 
-                    buttonData.pressedSpeed
+                    5.0
                 )
+
+                --reset scale back to normal after trigger animation
+                Button:AnimateButton
+                (
+                    transform, 
+                    buttonData.defaultX, 
+                    buttonData.defaultY, 
+                    buttonData.unhoverSpeed
+                )
+
                 --then set the button on cooldown
                 Button.currentCooldownTime = Button.cooldownDuration
-            end
         end
 
     else--Mouse no longer hovering
@@ -73,6 +83,10 @@ function Button:Update(identifier)
             buttonData.defaultY, 
             buttonData.unhoverSpeed
         )
+    end
+
+    if Button.isClicked then
+        Button.isClicked = false
     end
 end
 

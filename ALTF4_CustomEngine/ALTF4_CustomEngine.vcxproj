@@ -248,6 +248,7 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <ClInclude Include="Window\ImGui\imgui_helper.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\Levels\Credits.json" />
     <None Include="Assets\Prefabs\Beholder.json" />
     <None Include="Assets\Scripts\AI\MeleeEnemy.lua" />
     <None Include="Assets\Scripts\RangeEnemyScript.lua" />
