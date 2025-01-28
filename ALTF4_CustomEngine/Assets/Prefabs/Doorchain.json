@@ -1,5 +1,5 @@
 {
-    "Name": "Doorchain",
+    "Name": "DoorChain",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -13,7 +13,7 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            130.0,
+            202.1999969482422,
             150.0
         ],
         "Tag": 0

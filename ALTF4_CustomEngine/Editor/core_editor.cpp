@@ -826,6 +826,18 @@ void Editor::GameEditor::DrawSceneHierachy()
 			ImGui::CloseCurrentPopup();
 		}
 
+		if (ImGui::MenuItem("Shift To Top"))
+		{
+			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, -999);
+			ImGui::CloseCurrentPopup();
+		}
+
+		if (ImGui::MenuItem("Shift To Bottom"))
+		{
+			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, 999);
+			ImGui::CloseCurrentPopup();
+		}
+
 		if (ImGui::MenuItem("Shift Up"))
 		{
 			gameEngine_.GetGameObjectManager().SwapActivePositions(selectedIdentifier_, -1);

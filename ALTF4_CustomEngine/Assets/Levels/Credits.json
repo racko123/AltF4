@@ -1,56 +1,25 @@
 {
-    "MainCamera": 9,
+    "MainCamera": 16,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                13
-            ]
-        },
-        "1:Background": {
-            "ID": [
-                9
+                21
             ]
         },
         "5:UserInterface": {
             "ID": [
-                13
+                21
             ]
         },
         "8:Cursor": {
             "ID": [
-                12
+                20
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 9,
-            "Name": "Background",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    540.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    1920.0,
-                    1080.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "MainMenu_Background",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 10,
+            "ID": 17,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -58,41 +27,17 @@
             }
         },
         {
-            "ID": 11,
+            "ID": 18,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 12,
-            "Name": "Cursor",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    0.0,
-                    0.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    42.0,
-                    42.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "HUD_Cursor",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "Cursor"
-            }
+            "ID": 20,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor"
         },
         {
-            "ID": 13,
+            "ID": 21,
             "Name": "Back",
             "PhysicsComponent": {
                 "FrictionFactor": 0.949999988079071,

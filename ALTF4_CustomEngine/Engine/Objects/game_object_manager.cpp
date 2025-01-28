@@ -251,6 +251,8 @@ void Engine::GameObjectManager::SwapActivePositions(GameObject target, int moveC
 		{
 			if (newIterator == activeGameObjects_.end() - 1) break;
 			++newIterator;
+			std::iter_swap(iterator, newIterator);
+			++iterator;
 		}
 	}
 	else
@@ -259,12 +261,9 @@ void Engine::GameObjectManager::SwapActivePositions(GameObject target, int moveC
 		{
 			if (newIterator == activeGameObjects_.begin()) break;
 			--newIterator;
+			std::iter_swap(iterator, newIterator);
+			--iterator;
 		}
-	}
-
-	if (newIterator != iterator)
-	{
-		std::iter_swap(iterator, newIterator);
 	}
 }
 

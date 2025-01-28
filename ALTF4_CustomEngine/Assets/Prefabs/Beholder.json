@@ -17,8 +17,8 @@
         ],
         "Parent": 0,
         "Position": [
-            400.0,
-            300.0
+            0.0,
+            0.0
         ],
         "Rotation": 0.0,
         "Scale": [
@@ -30,30 +30,14 @@
     "CollisionComponent": {
         "CollisionType": 1,
         "Scale": [
-            1.0,
-            1.0
+            0.699999988079071,
+            0.699999988079071
         ],
-        "IsStatic": false,
+        "IsStatic": true,
         "EnableReflection": false
     },
     "AnimationComponent": {
         "Animations": {
-            "death": {
-                "frames": [
-                    "beholder_death1",
-                    "beholder_death2",
-                    "beholder_death3",
-                    "beholder_death4",
-                    "beholder_death5",
-                    "beholder_death6",
-                    "beholder_death7",
-                    "beholder_death8",
-                    "beholder_death9",
-                    "beholder_death10"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
             "attack": {
                 "frames": [
                     "beholder_attack1",
@@ -66,6 +50,22 @@
                     "beholder_attack8",
                     "beholder_attack9",
                     "beholder_attack10"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "death": {
+                "frames": [
+                    "beholder_death1",
+                    "beholder_death2",
+                    "beholder_death3",
+                    "beholder_death4",
+                    "beholder_death5",
+                    "beholder_death6",
+                    "beholder_death7",
+                    "beholder_death8",
+                    "beholder_death9",
+                    "beholder_death10"
                 ],
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true

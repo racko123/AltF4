@@ -5,18 +5,16 @@
 
 local PlayerScript = {}
 
--- global parameters
-_G.playerHealth = 3
-
--- shared data
-local playerHealthUI = {}
-local playerData = {}
-local timer = 0
-
 -- move function
 function PlayerScript:Movement(identifier)
+    -- load data from data component
+    playerData = GetObjectData(identifier)
+    local transform = GetTransform(identifier)
+    local animation = GetAnimation(identifier)
+    
+    -- direction
     local moveDirection = Vector2D(0, 0)
-
+    
     -- player moving up
     if Input:CheckKeyHeld(KEY_W) then
         moveDirection = moveDirection + Vector2D(0, -1)
@@ -28,41 +26,28 @@ function PlayerScript:Movement(identifier)
     -- player moving left
     if Input:CheckKeyHeld(KEY_A) then
         moveDirection = moveDirection + Vector2D(-1, 0)
-        playerData.transform.scale.x = playerData.scaleX
+        transform.scale.x = playerData.scaleX
     end
     -- player moving right
     if Input:CheckKeyHeld(KEY_D) then
         moveDirection = moveDirection + Vector2D(1, 0)
-        playerData.transform.scale.x = -playerData.scaleX
+        transform.scale.x = -playerData.scaleX
     end
 
     -- normalize direction and calculate velocity
     if moveDirection.x ~= 0 or moveDirection.y ~= 0 then
-        moveDirection = NormaliseVector(moveDirection) -- ensure consistent speed in diagonal directions
-        playerData.velocity = moveDirection * playerData.moveSpeed
-        playerData.animation.current = "walk"
+        -- ensure consistent speed in diagonal directions
+        moveDirection = NormaliseVector(moveDirection)
+        animation.current = "walk"
     else
-        playerData.velocity = Vector2D(0, 0)
-        playerData.animation.current = "idle"
+        moveDirection = Vector2D(0, 0)
+        animation.current = "idle"
     end
 
-    playerData.transform.position = playerData.transform.position + playerData.velocity * DeltaTime()
+    transform.position = transform.position + moveDirection * playerData.moveSpeed * DeltaTime()
 end
 
-function PlayerScript:Start(identifier)  
-    -- load data from data component
-    playerData = GetObjectData(identifier)
-
-    -- set player movespeed
-    playerData.moveSpeed = 400
-    
-    -- set references
-    playerData.transform = GetTransform(identifier)
-    playerData.animation = GetAnimation(identifier)
-	
-    -- scale for flipping direction
-    playerData.scaleX = playerData.transform.scale.x
-
+function PlayerScript:Start(identifier)
     -- -- find images
     -- local health1 = FindObject("HUD_Heart_1")
     -- local health2 = FindObject("HUD_Heart_2")
@@ -76,12 +61,8 @@ function PlayerScript:Start(identifier)
     
 end
 
--- function PlayerScript:TakeDamage(identifier)
-
--- end
-
-
 function PlayerScript:Update(identifier)
+    -- player movement
     PlayerScript:Movement(identifier)
 end
 

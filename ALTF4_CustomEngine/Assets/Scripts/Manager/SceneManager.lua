@@ -54,8 +54,11 @@ function SceneManager:Fading()
     fadeTimer = fadeTimer + DeltaTime()
     local progress = fadeTimer / fadeDuration
 
-    local faderColor = GetColor(Fader)
+    local faderColor = GetColor(Fader)    
+    local faderTransform = GetTransform(Fader)
     
+    faderTransform.position = GetCameraPosition()
+
     if fadeType then
         faderColor.color.alpha = math.min(progress, 1)
     else

@@ -1,40 +1,36 @@
 {
-    "MainCamera": 18,
+    "MainCamera": 20,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                16,
-                22
+                26,
+                17,
+                18,
+                19
             ]
         },
         "1:Background": {
             "ID": [
-                17
+                24
             ]
         },
         "2:Middleground": {
             "ID": [
-                18,
-                19,
                 20,
-                23
+                21,
+                22,
+                25
             ]
         },
         "8:Cursor": {
             "ID": [
-                21
-            ]
-        },
-        "CollisionLayer": {
-            "ID": [
-                14,
-                15
+                23
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 14,
+            "ID": 17,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -42,18 +38,93 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 18,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         },
         {
-            "ID": 16,
+            "ID": 19,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 17,
-            "Name": "Background",
+            "ID": 20,
+            "Name": "Player_Instance",
+            "Prefab": "Player",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    1280.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    192.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 21,
+            "Name": "Beholder_Instance",
+            "Prefab": "Beholder",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1175.62939453125,
+                    331.3478698730469
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    192.0
+                ],
+                "Tag": 1
+            }
+        },
+        {
+            "ID": 22,
+            "Name": "Slime_Instance",
+            "Prefab": "Slime",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1237.4068603515625,
+                    468.00518798828125
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    96.0,
+                    96.0
+                ],
+                "Tag": 1
+            }
+        },
+        {
+            "ID": 23,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor"
+        },
+        {
+            "ID": 24,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -67,8 +138,8 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    2112.0,
-                    1344.0
+                    2880.0,
+                    1920.0
                 ],
                 "Tag": 0
             },
@@ -78,9 +149,9 @@
             }
         },
         {
-            "ID": 18,
-            "Name": "Player_Instance",
-            "Prefab": "Player",
+            "ID": 25,
+            "Name": "Doorchain_Instance",
+            "Prefab": "DoorChain",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -89,8 +160,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    473.8978576660156,
-                    411.66082763671875
+                    960.0,
+                    -230.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -98,107 +169,10 @@
                     192.0
                 ],
                 "Tag": 0
-            },
-            "CameraComponent": {
-                "CameraHeight": 991,
-                "Rotation": 0.0
             }
         },
         {
-            "ID": 19,
-            "Name": "Beholder_Instance",
-            "Prefab": "Beholder",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1175.612060546875,
-                    349.82257080078125
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    192.0
-                ],
-                "Tag": 1
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": false,
-                "EnableReflection": false
-            }
-        },
-        {
-            "ID": 20,
-            "Name": "Slime_Instance",
-            "Prefab": "Slime",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1226.7852783203125,
-                    225.08009338378906
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    96.0,
-                    96.0
-                ],
-                "Tag": 0
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": true,
-                "EnableReflection": false
-            }
-        },
-        {
-            "ID": 21,
-            "Name": "Cursor",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    0.0,
-                    0.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    42.0,
-                    42.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "HUD_Cursor",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "Cursor"
-            }
-        },
-        {
-            "ID": 22,
+            "ID": 26,
             "Name": "EnemySpawner_Instance",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -209,78 +183,15 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1021.6705322265625,
-                    514.173828125
+                    2184.813720703125,
+                    -43.459197998046875
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    0.0,
-                    0.0
+                    100.0,
+                    100.0
                 ],
                 "Tag": 0
-            },
-            "DataComponent": {
-                "Data": "enemies = { Beholder, Slime }"
-            }
-        },
-        {
-            "ID": 23,
-            "Name": "Doorchain_Instance",
-            "Prefab": "Doorchain",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    0.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    130.0,
-                    150.0
-                ],
-                "Tag": 0
-            },
-            "AnimationComponent": {
-                "Animations": {
-                    "idle": {
-                        "frames": [
-                            "chain_idle1",
-                            "chain_idle2",
-                            "chain_idle3",
-                            "chain_idle4",
-                            "chain_idle5",
-                            "chain_idle6",
-                            "chain_idle7",
-                            "chain_idle8",
-                            "chain_idle9",
-                            "chain_idle10"
-                        ],
-                        "frameDuration": 0.10000000149011612,
-                        "isLooping": true
-                    },
-                    "open": {
-                        "frames": [
-                            "chain_open1",
-                            "chain_open2",
-                            "chain_open3",
-                            "chain_open4",
-                            "chain_open5",
-                            "chain_open6",
-                            "chain_open7",
-                            "chain_open8",
-                            "chain_open9",
-                            "chain_open10"
-                        ],
-                        "frameDuration": 0.10000000149011612,
-                        "isLooping": false
-                    }
-                },
-                "defaultAnimation": "idle"
             }
         }
     ]

@@ -30,6 +30,9 @@
     "LogicComponent": {
         "Behaviour": "PlayerScript"
     },
+    "DataComponent": {
+        "Data": "moveSpeed = 400\nscaleX = 192\n"
+    },
     "CameraComponent": {
         "CameraHeight": 1080,
         "Rotation": 0.0
@@ -52,14 +55,6 @@
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
-            "hurt": {
-                "frames": [
-                    "player_hurt1",
-                    "player_hurt2"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
             "walk": {
                 "frames": [
                     "player_walk1",
@@ -74,6 +69,14 @@
                     "player_walk10",
                     "player_walk11",
                     "player_walk12"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "hurt": {
+                "frames": [
+                    "player_hurt1",
+                    "player_hurt2"
                 ],
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true
