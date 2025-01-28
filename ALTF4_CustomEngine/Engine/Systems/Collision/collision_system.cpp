@@ -386,7 +386,7 @@ namespace Engine
                             (!colliderA.isStatic && colliderA.enableReflection && !colliderB.isStatic && colliderB.enableReflection) ||
                             (!colliderB.isStatic && colliderB.enableReflection && !colliderA.isStatic && colliderA.enableReflection))
 
-                            ResolvePenetration(normalAtCollision, colliderA, colliderB, physicsA, physicsB);
+                            ResolvePenetration(colliderA, colliderB, physicsA, physicsB);
 
                         collidingPairs.push_back(pair);
                     }
@@ -620,7 +620,6 @@ namespace Engine
 
     //as of now resolves penetration for AABB-AABB case only
     void CollisionSystem::ResolvePenetration(
-        Vector2D& normalAtCollision,
         CollisionComponent& collider1,
         CollisionComponent& collider2,
         PhysicsComponent& physics1,
