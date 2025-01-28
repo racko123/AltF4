@@ -4002,3 +4002,345 @@ Error Report: 2025-01-14 16:03:55
 
 Error Message: lua: error: stack index 1, expected string, received nil
 ====================================
+====================================
+Error Report: 2025-01-24 16:40:33
+
+[2025-01-24 16:40:31] Console Initialised
+[2025-01-24 16:40:31] Using window settings from Assets/config.json
+[2025-01-24 16:40:31] Loaded Lua Script: EnemySpawner
+[2025-01-24 16:40:31] Loaded Lua Script: AudioManager
+[2025-01-24 16:40:31] Loaded Lua Script: GameManager
+[2025-01-24 16:40:31] Loaded Lua Script: SceneManager
+[2025-01-24 16:40:31] Loaded Lua Script: Template
+[2025-01-24 16:40:31] Loaded Lua Script: Button
+[2025-01-24 16:40:31] Loaded Lua Script: Cursor
+[2025-01-24 16:40:31] Loaded Texture File: Door_Base
+[2025-01-24 16:40:31] Loaded Texture File: Open_Door
+[2025-01-24 16:40:31] Loaded Texture File: PlainBackground
+[2025-01-24 16:40:31] Loaded Texture File: RoomA
+[2025-01-24 16:40:32] Loaded Texture File: RoomB
+[2025-01-24 16:40:32] Loaded Texture File: Room_Background
+[2025-01-24 16:40:32] Loaded Texture File: Beholder_Spritesheet
+[2025-01-24 16:40:32] Loaded Texture File: Cursor_Spritesheet
+[2025-01-24 16:40:32] Loaded Texture File: Doorchain_Spritesheet
+[2025-01-24 16:40:32] Loaded Texture File: Player_Spritesheet
+[2025-01-24 16:40:32] Loaded Texture File: Slime_Spritesheet
+[2025-01-24 16:40:32] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-24 16:40:32] Loaded Texture File: GameOver_Background
+[2025-01-24 16:40:32] Loaded Texture File: GameOver_MainMenuButton
+[2025-01-24 16:40:32] Loaded Texture File: GameOver_QuitGameButton
+[2025-01-24 16:40:32] Loaded Texture File: GameOver_RestartButton
+[2025-01-24 16:40:32] Loaded Texture File: HowToPlay_BackButton
+[2025-01-24 16:40:32] Loaded Texture File: HowToPlay_Background
+[2025-01-24 16:40:32] Loaded Texture File: HUD_Background
+[2025-01-24 16:40:32] Loaded Texture File: HUD_Cursor
+[2025-01-24 16:40:32] Loaded Texture File: HUD_EmptyHeart
+[2025-01-24 16:40:32] Loaded Texture File: HUD_EnergyBar
+[2025-01-24 16:40:32] Loaded Texture File: HUD_Heart
+[2025-01-24 16:40:32] Loaded Texture File: HUD_WeaponA
+[2025-01-24 16:40:32] Loaded Texture File: HUD_WeaponB
+[2025-01-24 16:40:32] Loaded Texture File: MainMenu_Background
+[2025-01-24 16:40:32] Loaded Texture File: MainMenu_CreditsButton
+[2025-01-24 16:40:32] Loaded Texture File: MainMenu_OptionsButton
+[2025-01-24 16:40:32] Loaded Texture File: MainMenu_QuitGameButton
+[2025-01-24 16:40:32] Loaded Texture File: MainMenu_StartGameButton
+[2025-01-24 16:40:32] Loaded Texture File: Options_BackButton
+[2025-01-24 16:40:32] Loaded Texture File: Options_Background
+[2025-01-24 16:40:32] Loaded Texture File: Options_Checkbox
+[2025-01-24 16:40:32] Loaded Texture File: Options_Checkmark
+[2025-01-24 16:40:32] Loaded Texture File: Options_FullscreenButton
+[2025-01-24 16:40:32] Loaded Texture File: Options_MusicButton
+[2025-01-24 16:40:32] Loaded Texture File: Options_SFXButton
+[2025-01-24 16:40:32] Loaded Texture File: Options_SliderBackground
+[2025-01-24 16:40:32] Loaded Texture File: Options_SliderButton
+[2025-01-24 16:40:32] Loaded Texture File: Pause_Background
+[2025-01-24 16:40:32] Loaded Texture File: Pause_HowToPlayButton
+[2025-01-24 16:40:32] Loaded Texture File: Pause_MainMenuButton
+[2025-01-24 16:40:32] Loaded Texture File: Pause_OptionsButton
+[2025-01-24 16:40:32] Loaded Texture File: Pause_QuitGameButton
+[2025-01-24 16:40:32] Loaded Texture File: Pause_RestartButton
+[2025-01-24 16:40:32] Loaded Texture File: Pause_ResumeGameButton
+[2025-01-24 16:40:32] Loaded Texture File: QuitConfirmation_Background
+[2025-01-24 16:40:32] Loaded Texture File: QuitConfirmation_NoButton
+[2025-01-24 16:40:32] Loaded Texture File: QuitConfirmation_YesButton
+[2025-01-24 16:40:32] Loaded Shader File: color
+[2025-01-24 16:40:32] Loaded Shader File: particle
+[2025-01-24 16:40:32] Loaded Shader File: text
+[2025-01-24 16:40:32] Loaded Shader File: texture
+[2025-01-24 16:40:33] Loaded Music File: Cutscene
+[2025-01-24 16:40:33] Loaded Music File: Game
+[2025-01-24 16:40:33] Loaded Music File: Menu
+[2025-01-24 16:40:33] Loaded Sound File: Placeholder
+[2025-01-24 16:40:33] Loaded Font File: Handwriting
+[2025-01-24 16:40:33] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-24 16:40:33] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-24 16:40:33] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-24 16:40:33] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-24 16:40:33] Allocated Data for DataComponent: 140.62 KB
+[2025-01-24 16:40:33] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-24 16:40:33] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-24 16:40:33] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-24 16:40:33] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-24 16:40:33] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-24 16:40:33] Allocated Data for AIComponent: 46.88 KB
+[2025-01-24 16:40:33] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-24 16:40:33] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-24 16:40:33] Allocated Data for TextComponent: 445.31 KB
+[2025-01-24 16:40:33] Allocated Data for ParticleComponent: 351.56 KB
+[2025-01-24 16:40:33] System: TransformSystem
+[2025-01-24 16:40:33] System: PhysicsSystem
+[2025-01-24 16:40:33] System: CollisionSystem
+[2025-01-24 16:40:33] System: LogicSystem
+[2025-01-24 16:40:33] System: TimerSystem
+[2025-01-24 16:40:33] System: AnimationSystem
+[2025-01-24 16:40:33] System: CameraSystem
+[2025-01-24 16:40:33] System: AudioSystem
+[2025-01-24 16:40:33] System: ForcesSystem
+[2025-01-24 16:40:33] System: AISystem
+[2025-01-24 16:40:33] System: GraphicsSystem
+[2025-01-24 16:40:33] Load Prefab: AudioManager
+[2025-01-24 16:40:33] Load Prefab: Beholder
+[2025-01-24 16:40:33] Load Prefab: Bullet
+[2025-01-24 16:40:33] Load Prefab: EnemySpawner
+[2025-01-24 16:40:33] Load Prefab: Fader
+[2025-01-24 16:40:33] Load Prefab: GameManager
+[2025-01-24 16:40:33] Load Prefab: Player
+[2025-01-24 16:40:33] Load Prefab: SceneManager
+[2025-01-24 16:40:33] Load Prefab: Slime
+[2025-01-24 16:40:33] Loaded Level: Menu
+[2025-01-24 16:40:33] Total Object Count: 9
+[2025-01-24 16:40:33] ------ Game has Stopped ------
+
+Error Message: Shader not found: 
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetShader
+Line: 284
+====================================
+====================================
+Error Report: 2025-01-24 16:42:37
+
+[2025-01-24 16:42:35] Console Initialised
+[2025-01-24 16:42:35] Using window settings from Assets/config.json
+[2025-01-24 16:42:35] Loaded Lua Script: EnemySpawner
+[2025-01-24 16:42:35] Loaded Lua Script: AudioManager
+[2025-01-24 16:42:35] Loaded Lua Script: GameManager
+[2025-01-24 16:42:35] Loaded Lua Script: SceneManager
+[2025-01-24 16:42:35] Loaded Lua Script: Template
+[2025-01-24 16:42:35] Loaded Lua Script: Button
+[2025-01-24 16:42:35] Loaded Lua Script: Cursor
+[2025-01-24 16:42:35] Loaded Texture File: Door_Base
+[2025-01-24 16:42:35] Loaded Texture File: Open_Door
+[2025-01-24 16:42:36] Loaded Texture File: PlainBackground
+[2025-01-24 16:42:36] Loaded Texture File: RoomA
+[2025-01-24 16:42:36] Loaded Texture File: RoomB
+[2025-01-24 16:42:36] Loaded Texture File: Room_Background
+[2025-01-24 16:42:36] Loaded Texture File: Beholder_Spritesheet
+[2025-01-24 16:42:36] Loaded Texture File: Cursor_Spritesheet
+[2025-01-24 16:42:36] Loaded Texture File: Doorchain_Spritesheet
+[2025-01-24 16:42:36] Loaded Texture File: Player_Spritesheet
+[2025-01-24 16:42:36] Loaded Texture File: Slime_Spritesheet
+[2025-01-24 16:42:36] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-24 16:42:36] Loaded Texture File: GameOver_Background
+[2025-01-24 16:42:36] Loaded Texture File: GameOver_MainMenuButton
+[2025-01-24 16:42:36] Loaded Texture File: GameOver_QuitGameButton
+[2025-01-24 16:42:36] Loaded Texture File: GameOver_RestartButton
+[2025-01-24 16:42:36] Loaded Texture File: HowToPlay_BackButton
+[2025-01-24 16:42:36] Loaded Texture File: HowToPlay_Background
+[2025-01-24 16:42:36] Loaded Texture File: HUD_Background
+[2025-01-24 16:42:36] Loaded Texture File: HUD_Cursor
+[2025-01-24 16:42:36] Loaded Texture File: HUD_EmptyHeart
+[2025-01-24 16:42:36] Loaded Texture File: HUD_EnergyBar
+[2025-01-24 16:42:36] Loaded Texture File: HUD_Heart
+[2025-01-24 16:42:36] Loaded Texture File: HUD_WeaponA
+[2025-01-24 16:42:36] Loaded Texture File: HUD_WeaponB
+[2025-01-24 16:42:36] Loaded Texture File: MainMenu_Background
+[2025-01-24 16:42:36] Loaded Texture File: MainMenu_CreditsButton
+[2025-01-24 16:42:36] Loaded Texture File: MainMenu_OptionsButton
+[2025-01-24 16:42:36] Loaded Texture File: MainMenu_QuitGameButton
+[2025-01-24 16:42:36] Loaded Texture File: MainMenu_StartGameButton
+[2025-01-24 16:42:36] Loaded Texture File: Options_BackButton
+[2025-01-24 16:42:36] Loaded Texture File: Options_Background
+[2025-01-24 16:42:36] Loaded Texture File: Options_Checkbox
+[2025-01-24 16:42:36] Loaded Texture File: Options_Checkmark
+[2025-01-24 16:42:37] Loaded Texture File: Options_FullscreenButton
+[2025-01-24 16:42:37] Loaded Texture File: Options_MusicButton
+[2025-01-24 16:42:37] Loaded Texture File: Options_SFXButton
+[2025-01-24 16:42:37] Loaded Texture File: Options_SliderBackground
+[2025-01-24 16:42:37] Loaded Texture File: Options_SliderButton
+[2025-01-24 16:42:37] Loaded Texture File: Pause_Background
+[2025-01-24 16:42:37] Loaded Texture File: Pause_HowToPlayButton
+[2025-01-24 16:42:37] Loaded Texture File: Pause_MainMenuButton
+[2025-01-24 16:42:37] Loaded Texture File: Pause_OptionsButton
+[2025-01-24 16:42:37] Loaded Texture File: Pause_QuitGameButton
+[2025-01-24 16:42:37] Loaded Texture File: Pause_RestartButton
+[2025-01-24 16:42:37] Loaded Texture File: Pause_ResumeGameButton
+[2025-01-24 16:42:37] Loaded Texture File: QuitConfirmation_Background
+[2025-01-24 16:42:37] Loaded Texture File: QuitConfirmation_NoButton
+[2025-01-24 16:42:37] Loaded Texture File: QuitConfirmation_YesButton
+[2025-01-24 16:42:37] Loaded Shader File: color
+[2025-01-24 16:42:37] Loaded Shader File: particle
+[2025-01-24 16:42:37] Loaded Shader File: text
+[2025-01-24 16:42:37] Loaded Shader File: texture
+[2025-01-24 16:42:37] Loaded Music File: Cutscene
+[2025-01-24 16:42:37] Loaded Music File: Game
+[2025-01-24 16:42:37] Loaded Music File: Menu
+[2025-01-24 16:42:37] Loaded Sound File: Placeholder
+[2025-01-24 16:42:37] Loaded Font File: Handwriting
+[2025-01-24 16:42:37] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-24 16:42:37] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-24 16:42:37] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-24 16:42:37] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-24 16:42:37] Allocated Data for DataComponent: 140.62 KB
+[2025-01-24 16:42:37] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-24 16:42:37] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-24 16:42:37] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-24 16:42:37] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-24 16:42:37] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-24 16:42:37] Allocated Data for AIComponent: 46.88 KB
+[2025-01-24 16:42:37] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-24 16:42:37] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-24 16:42:37] Allocated Data for TextComponent: 445.31 KB
+[2025-01-24 16:42:37] Allocated Data for ParticleComponent: 351.56 KB
+[2025-01-24 16:42:37] System: TransformSystem
+[2025-01-24 16:42:37] System: PhysicsSystem
+[2025-01-24 16:42:37] System: CollisionSystem
+[2025-01-24 16:42:37] System: LogicSystem
+[2025-01-24 16:42:37] System: TimerSystem
+[2025-01-24 16:42:37] System: AnimationSystem
+[2025-01-24 16:42:37] System: CameraSystem
+[2025-01-24 16:42:37] System: AudioSystem
+[2025-01-24 16:42:37] System: ForcesSystem
+[2025-01-24 16:42:37] System: AISystem
+[2025-01-24 16:42:37] System: GraphicsSystem
+[2025-01-24 16:42:37] Load Prefab: AudioManager
+[2025-01-24 16:42:37] Load Prefab: Beholder
+[2025-01-24 16:42:37] Load Prefab: Bullet
+[2025-01-24 16:42:37] Load Prefab: EnemySpawner
+[2025-01-24 16:42:37] Load Prefab: Fader
+[2025-01-24 16:42:37] Load Prefab: GameManager
+[2025-01-24 16:42:37] Load Prefab: Player
+[2025-01-24 16:42:37] Load Prefab: SceneManager
+[2025-01-24 16:42:37] Load Prefab: Slime
+[2025-01-24 16:42:37] Loaded Level: Menu
+[2025-01-24 16:42:37] Total Object Count: 9
+[2025-01-24 16:42:37] ------ Game has Stopped ------
+
+Error Message: Shader not found: 
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetShader
+Line: 284
+====================================
+====================================
+Error Report: 2025-01-24 16:43:03
+
+[2025-01-24 16:43:01] Console Initialised
+[2025-01-24 16:43:01] Using window settings from Assets/config.json
+[2025-01-24 16:43:01] Loaded Lua Script: EnemySpawner
+[2025-01-24 16:43:01] Loaded Lua Script: AudioManager
+[2025-01-24 16:43:01] Loaded Lua Script: GameManager
+[2025-01-24 16:43:01] Loaded Lua Script: SceneManager
+[2025-01-24 16:43:01] Loaded Lua Script: Template
+[2025-01-24 16:43:01] Loaded Lua Script: Button
+[2025-01-24 16:43:01] Loaded Lua Script: Cursor
+[2025-01-24 16:43:01] Loaded Texture File: Door_Base
+[2025-01-24 16:43:01] Loaded Texture File: Open_Door
+[2025-01-24 16:43:01] Loaded Texture File: PlainBackground
+[2025-01-24 16:43:01] Loaded Texture File: RoomA
+[2025-01-24 16:43:02] Loaded Texture File: RoomB
+[2025-01-24 16:43:02] Loaded Texture File: Room_Background
+[2025-01-24 16:43:02] Loaded Texture File: Beholder_Spritesheet
+[2025-01-24 16:43:02] Loaded Texture File: Cursor_Spritesheet
+[2025-01-24 16:43:02] Loaded Texture File: Doorchain_Spritesheet
+[2025-01-24 16:43:02] Loaded Texture File: Player_Spritesheet
+[2025-01-24 16:43:02] Loaded Texture File: Slime_Spritesheet
+[2025-01-24 16:43:02] Loaded Texture File: WeaponA_Projectile_Spritesheet
+[2025-01-24 16:43:02] Loaded Texture File: GameOver_Background
+[2025-01-24 16:43:02] Loaded Texture File: GameOver_MainMenuButton
+[2025-01-24 16:43:02] Loaded Texture File: GameOver_QuitGameButton
+[2025-01-24 16:43:02] Loaded Texture File: GameOver_RestartButton
+[2025-01-24 16:43:02] Loaded Texture File: HowToPlay_BackButton
+[2025-01-24 16:43:02] Loaded Texture File: HowToPlay_Background
+[2025-01-24 16:43:02] Loaded Texture File: HUD_Background
+[2025-01-24 16:43:02] Loaded Texture File: HUD_Cursor
+[2025-01-24 16:43:02] Loaded Texture File: HUD_EmptyHeart
+[2025-01-24 16:43:02] Loaded Texture File: HUD_EnergyBar
+[2025-01-24 16:43:02] Loaded Texture File: HUD_Heart
+[2025-01-24 16:43:02] Loaded Texture File: HUD_WeaponA
+[2025-01-24 16:43:02] Loaded Texture File: HUD_WeaponB
+[2025-01-24 16:43:02] Loaded Texture File: MainMenu_Background
+[2025-01-24 16:43:02] Loaded Texture File: MainMenu_CreditsButton
+[2025-01-24 16:43:02] Loaded Texture File: MainMenu_OptionsButton
+[2025-01-24 16:43:02] Loaded Texture File: MainMenu_QuitGameButton
+[2025-01-24 16:43:02] Loaded Texture File: MainMenu_StartGameButton
+[2025-01-24 16:43:02] Loaded Texture File: Options_BackButton
+[2025-01-24 16:43:02] Loaded Texture File: Options_Background
+[2025-01-24 16:43:02] Loaded Texture File: Options_Checkbox
+[2025-01-24 16:43:02] Loaded Texture File: Options_Checkmark
+[2025-01-24 16:43:02] Loaded Texture File: Options_FullscreenButton
+[2025-01-24 16:43:02] Loaded Texture File: Options_MusicButton
+[2025-01-24 16:43:02] Loaded Texture File: Options_SFXButton
+[2025-01-24 16:43:02] Loaded Texture File: Options_SliderBackground
+[2025-01-24 16:43:02] Loaded Texture File: Options_SliderButton
+[2025-01-24 16:43:02] Loaded Texture File: Pause_Background
+[2025-01-24 16:43:02] Loaded Texture File: Pause_HowToPlayButton
+[2025-01-24 16:43:02] Loaded Texture File: Pause_MainMenuButton
+[2025-01-24 16:43:02] Loaded Texture File: Pause_OptionsButton
+[2025-01-24 16:43:02] Loaded Texture File: Pause_QuitGameButton
+[2025-01-24 16:43:02] Loaded Texture File: Pause_RestartButton
+[2025-01-24 16:43:02] Loaded Texture File: Pause_ResumeGameButton
+[2025-01-24 16:43:02] Loaded Texture File: QuitConfirmation_Background
+[2025-01-24 16:43:02] Loaded Texture File: QuitConfirmation_NoButton
+[2025-01-24 16:43:02] Loaded Texture File: QuitConfirmation_YesButton
+[2025-01-24 16:43:02] Loaded Shader File: color
+[2025-01-24 16:43:02] Loaded Shader File: particle
+[2025-01-24 16:43:02] Loaded Shader File: text
+[2025-01-24 16:43:02] Loaded Shader File: texture
+[2025-01-24 16:43:02] Loaded Music File: Cutscene
+[2025-01-24 16:43:03] Loaded Music File: Game
+[2025-01-24 16:43:03] Loaded Music File: Menu
+[2025-01-24 16:43:03] Loaded Sound File: Placeholder
+[2025-01-24 16:43:03] Loaded Font File: Handwriting
+[2025-01-24 16:43:03] Allocated Data for TransformComponent: 187.50 KB
+[2025-01-24 16:43:03] Allocated Data for PhysicsComponent: 93.75 KB
+[2025-01-24 16:43:03] Allocated Data for CollisionComponent: 445.31 KB
+[2025-01-24 16:43:03] Allocated Data for LogicComponent: 281.25 KB
+[2025-01-24 16:43:03] Allocated Data for DataComponent: 140.62 KB
+[2025-01-24 16:43:03] Allocated Data for TimerComponent: 468.75 KB
+[2025-01-24 16:43:03] Allocated Data for AnimationComponent: 773.44 KB
+[2025-01-24 16:43:03] Allocated Data for CameraComponent: 351.56 KB
+[2025-01-24 16:43:03] Allocated Data for AudioComponent: 304.69 KB
+[2025-01-24 16:43:03] Allocated Data for ForcesComponent: 140.62 KB
+[2025-01-24 16:43:03] Allocated Data for AIComponent: 46.88 KB
+[2025-01-24 16:43:03] Allocated Data for TextureComponent: 257.81 KB
+[2025-01-24 16:43:03] Allocated Data for ColorComponent: 328.12 KB
+[2025-01-24 16:43:03] Allocated Data for TextComponent: 445.31 KB
+[2025-01-24 16:43:03] Allocated Data for ParticleComponent: 351.56 KB
+[2025-01-24 16:43:03] System: TransformSystem
+[2025-01-24 16:43:03] System: PhysicsSystem
+[2025-01-24 16:43:03] System: CollisionSystem
+[2025-01-24 16:43:03] System: LogicSystem
+[2025-01-24 16:43:03] System: TimerSystem
+[2025-01-24 16:43:03] System: AnimationSystem
+[2025-01-24 16:43:03] System: CameraSystem
+[2025-01-24 16:43:03] System: AudioSystem
+[2025-01-24 16:43:03] System: ForcesSystem
+[2025-01-24 16:43:03] System: AISystem
+[2025-01-24 16:43:03] System: GraphicsSystem
+[2025-01-24 16:43:03] Load Prefab: AudioManager
+[2025-01-24 16:43:03] Load Prefab: Beholder
+[2025-01-24 16:43:03] Load Prefab: Bullet
+[2025-01-24 16:43:03] Load Prefab: EnemySpawner
+[2025-01-24 16:43:03] Load Prefab: Fader
+[2025-01-24 16:43:03] Load Prefab: GameManager
+[2025-01-24 16:43:03] Load Prefab: Player
+[2025-01-24 16:43:03] Load Prefab: SceneManager
+[2025-01-24 16:43:03] Load Prefab: Slime
+[2025-01-24 16:43:03] Loaded Level: Menu
+[2025-01-24 16:43:03] Total Object Count: 9
+[2025-01-24 16:43:03] ------ Game has Stopped ------
+
+Error Message: Shader not found: 
+Source File: C:\GitHub\team_altf4_f24\ALTF4_CustomEngine\Engine\Assets\asset_manager.cpp
+Function: Engine::AssetManager::GetShader
+Line: 284
+====================================
