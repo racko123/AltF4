@@ -1,28 +1,28 @@
 {
-    "MainCamera": 11,
+    "MainCamera": 13,
     "Layers": {
         "1:Background": {
             "ID": [
-                11
+                13
             ]
         },
         "2:Middleground": {
             "ID": [
-                13,
+                15,
+                16,
                 14,
-                12,
-                15
+                17
             ]
         },
         "8:Cursor": {
             "ID": [
-                18
+                20
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 11,
+            "ID": 13,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -48,7 +48,7 @@
             }
         },
         {
-            "ID": 12,
+            "ID": 14,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -80,7 +80,7 @@
             }
         },
         {
-            "ID": 13,
+            "ID": 15,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -108,11 +108,11 @@
                 "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 378\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+                "Data": "scriptName = Options\nfunctionName = OpenPopUp\n\ndefaultX = 378\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 14,
+            "ID": 16,
             "Name": "CreditsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -144,7 +144,7 @@
             }
         },
         {
-            "ID": 15,
+            "ID": 17,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -176,7 +176,7 @@
             }
         },
         {
-            "ID": 16,
+            "ID": 18,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -184,12 +184,12 @@
             }
         },
         {
-            "ID": 17,
+            "ID": 19,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 18,
+            "ID": 20,
             "Name": "Cursor",
             "TransformComponent": {
                 "FollowParent": false,
