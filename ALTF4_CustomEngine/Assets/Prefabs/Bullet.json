@@ -16,7 +16,20 @@
             96.0,
             96.0
         ],
-        "Tag": 0
+        "Tag": 2
+    },
+    "CollisionComponent": {
+        "CollisionType": 2,
+        "ObjectType": 0,
+        "Scale": [
+            0.4000000059604645,
+            0.4000000059604645
+        ],
+        "IsStatic": false,
+        "EnableReflection": false
+    },
+    "LogicComponent": {
+        "Behaviour": "BulletScript"
     },
     "AnimationComponent": {
         "Animations": {
@@ -44,6 +57,19 @@
                     "weaponA_projectile_impact7"
                 ],
                 "frameDuration": 0.1,
+                "isLooping": true
+            },
+            "impact": {
+                "frames": [
+                    "weaponA_projectile_impact1",
+                    "weaponA_projectile_impact2",
+                    "weaponA_projectile_impact3",
+                    "weaponA_projectile_impact4",
+                    "weaponA_projectile_impact5",
+                    "weaponA_projectile_impact6",
+                    "weaponA_projectile_impact7"
+                ],
+                "frameDuration": 0.09000000357627869,
                 "isLooping": true
             }
         },

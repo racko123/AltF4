@@ -24,6 +24,12 @@
             "ID": [
                 21
             ]
+        },
+        "CollisionLayer": {
+            "ID": [
+                14,
+                15
+            ]
         }
     },
     "GameObjects": [
@@ -83,8 +89,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    809.7274780273438,
-                    213.6769561767578
+                    473.8978576660156,
+                    411.66082763671875
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -110,8 +116,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    757.988525390625,
-                    512.1480712890625
+                    1175.612060546875,
+                    349.82257080078125
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -119,6 +125,15 @@
                     192.0
                 ],
                 "Tag": 1
+            },
+            "CollisionComponent": {
+                "CollisionType": 1,
+                "Scale": [
+                    1.0,
+                    1.0
+                ],
+                "IsStatic": false,
+                "EnableReflection": false
             }
         },
         {
@@ -142,6 +157,15 @@
                     96.0
                 ],
                 "Tag": 0
+            },
+            "CollisionComponent": {
+                "CollisionType": 1,
+                "Scale": [
+                    1.0,
+                    1.0
+                ],
+                "IsStatic": true,
+                "EnableReflection": false
             }
         },
         {

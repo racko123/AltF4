@@ -1,5 +1,14 @@
 {
     "Name": "Slime",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -17,6 +26,9 @@
             96.0
         ],
         "Tag": 0
+    },
+    "LogicComponent": {
+        "Behaviour": "MeleeEnemy"
     },
     "AnimationComponent": {
         "Animations": {
@@ -49,7 +61,7 @@
                     "slime_walk11",
                     "slime_walk12"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "hurt": {
@@ -57,7 +69,7 @@
                     "slime_hurt1",
                     "slime_hurt2"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "attack": {
@@ -71,7 +83,7 @@
                     "slime_attack7",
                     "slime_attack8"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             },
             "death": {
@@ -91,7 +103,7 @@
                     "slime_death13",
                     "slime_death14"
                 ],
-                "frameDuration": 0.1,
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             }
         },
