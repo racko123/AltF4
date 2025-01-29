@@ -1,0 +1,81 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                23
+            ]
+        },
+        "2:Middleground": {
+            "ID": [
+                19
+            ]
+        },
+        "8:Cursor": {
+            "ID": [
+                22
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 20,
+            "Name": "AudioManager_Instance",
+            "Prefab": "AudioManager",
+            "DataComponent": {
+                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+            }
+        },
+        {
+            "ID": 21,
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
+        },
+        {
+            "ID": 22,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor"
+        },
+        {
+            "ID": 23,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "HowToPlay_Background",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 19,
+            "Name": "BackButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    472.3535461425781,
+                    934.8593139648438
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    260.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "HowToPlay_BackButton",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\n\ndefaultX = 260\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
+        }
+    ]
+}
