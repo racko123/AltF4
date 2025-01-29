@@ -1,0 +1,39 @@
+{
+    "Name": "WallCollider",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            100.0,
+            100.0
+        ],
+        "Tag": 2
+    },
+    "CollisionComponent": {
+        "CollisionType": 1,
+        "Scale": [
+            1.0,
+            1.0
+        ],
+        "IsStatic": true,
+        "EnableReflection": false
+    }
+}

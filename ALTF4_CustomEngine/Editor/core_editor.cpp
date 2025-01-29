@@ -215,6 +215,19 @@ void Editor::GameEditor::DrawEditorGUI()
 		changeHistory_.UndoChange();
 	}
 
+	// Duplicate button
+	if (selectedIdentifier_ > 0 && ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_D))
+	{
+		size_t gameObject = gameEngine_.GetGameObjectManager().CreateClone(selectedIdentifier_);
+		for (auto& layer : gameEngine_.GetGameObjectManager().GetLayersFromGameObject(selectedIdentifier_))
+		{
+			gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layer);
+		}
+		changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::CreateGameObject);
+		selectedIdentifier_ = gameObject;
+		ImGui::CloseCurrentPopup();
+	}
+
 	// Redo button
 	//if (ImGui::IsKeyDown(ImGuiKey::ImGuiKey_LeftCtrl) && ImGui::IsKeyPressed(ImGuiKey::ImGuiKey_Y))
 	//{
@@ -784,6 +797,7 @@ void Editor::GameEditor::DrawSceneHierachy()
 				gameEngine_.GetGameObjectManager().AddGameObjectToLayer(gameObject, layer);
 			}
 			changeHistory_.RecordState(selectedIdentifier_, Editor::ChangeType::CreateGameObject);
+			selectedIdentifier_ = gameObject;
 			ImGui::CloseCurrentPopup();
 		}
 

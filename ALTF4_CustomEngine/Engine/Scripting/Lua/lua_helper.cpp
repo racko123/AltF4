@@ -73,6 +73,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		sol::meta_function::division, static_cast<Vector2D(*)(Vector2D const&, float)>(operator/)
 	);
 
+	luaInterpretor.set_function("DotVector", &ComputeDotProduct);
+
 	luaInterpretor.set_function("NormaliseVector", [](Vector2D const& v) 
 		{ 
 			Vector2D nv;
@@ -185,7 +187,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"CollisionComponent", sol::no_constructor,
 		// Functions for CollisionComponent
 		"IsColliding", &CollisionComponent::IsColliding,
-		"GetTargets", &CollisionComponent::GetTargets
+		"GetTargets", &CollisionComponent::GetTargets,
+		"scale", &CollisionComponent::scale
 	);
 
 	// Get Collision function

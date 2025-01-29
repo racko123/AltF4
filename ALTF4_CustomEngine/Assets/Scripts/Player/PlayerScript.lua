@@ -11,7 +11,8 @@ function PlayerScript:Movement(identifier)
     playerData = GetObjectData(identifier)
     local transform = GetTransform(identifier)
     local animation = GetAnimation(identifier)
-    
+    local collision = GetCollision(identifier)
+
     -- direction
     local moveDirection = Vector2D(0, 0)
     
@@ -32,6 +33,50 @@ function PlayerScript:Movement(identifier)
     if Input:CheckKeyHeld(KEY_D) then
         moveDirection = moveDirection + Vector2D(1, 0)
         transform.scale.x = -playerData.scaleX
+    end
+    
+    -- wall collisions
+    if collision:IsColliding() then
+        local collisionTargets = collision:GetTargets()
+        for i = 1, #collisionTargets do
+            local targetTransform = GetTransform(collisionTargets[i])
+            if targetTransform.tag == 2 then
+                local topVector = targetTransform.position - Vector2D(0, targetTransform.scale.y / 2) - transform.position
+                local bottomVector = targetTransform.position + Vector2D(0, targetTransform.scale.y / 2) - transform.position
+                local rightVector = targetTransform.position + Vector2D(targetTransform.scale.x / 2, 0) - transform.position
+                local leftVector = targetTransform.position - Vector2D(targetTransform.scale.x / 2, 0) - transform.position
+                
+                -- have to abs transform.scale.x since it may get flipped depending on character direction
+                local xScale = math.abs(transform.scale.x) / collision.scale.x
+                local yScale = transform.scale.y / collision.scale.y
+
+                -- Check horizontal collision
+                if DotVector(rightVector, moveDirection) and DotVector(leftVector, moveDirection) then
+                    if moveDirection.x > 0 then
+                        if transform.position.x < targetTransform.position.x and transform.position.x + xScale > targetTransform.position.x then
+                            moveDirection.x = 0
+                        end
+                    elseif moveDirection.x < 0 then
+                        if transform.position.x > targetTransform.position.x and transform.position.x - xScale < targetTransform.position.x then
+                            moveDirection.x = 0
+                        end
+                    end
+                end
+
+                -- Check vertical collision
+                if DotVector(topVector, moveDirection) and DotVector(bottomVector, moveDirection) then
+                    if moveDirection.y > 0 then
+                        if transform.position.y < targetTransform.position.y and transform.position.y + yScale > targetTransform.position.y then
+                            moveDirection.y = 0
+                        end
+                    elseif moveDirection.y < 0 then
+                        if transform.position.y > targetTransform.position.y and transform.position.y - yScale < targetTransform.position.y then
+                            moveDirection.y = 0
+                        end
+                    end
+                end
+            end
+        end
     end
 
     -- normalize direction and calculate velocity
