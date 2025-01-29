@@ -1,5 +1,14 @@
 {
     "Name": "Player",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -21,14 +30,14 @@
     "CollisionComponent": {
         "CollisionType": 1,
         "Scale": [
-            0.699999988079071,
+            0.4000000059604645,
             0.699999988079071
         ],
-        "IsStatic": false,
-        "EnableReflection": true
+        "IsStatic": true,
+        "EnableReflection": false
     },
     "LogicComponent": {
-        "Behaviour": "PlayerScript"
+        "Behaviour": "PlayerController"
     },
     "DataComponent": {
         "Data": "moveSpeed = 400\nscaleX = 192\n"

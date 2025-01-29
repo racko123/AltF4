@@ -13,13 +13,16 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            202.1999969482422,
-            150.0
+            170.0,
+            192.0
         ],
         "Tag": 0
     },
     "LogicComponent": {
         "Behaviour": "Doorchain"
+    },
+    "DataComponent": {
+        "Data": ""
     },
     "AnimationComponent": {
         "Animations": {

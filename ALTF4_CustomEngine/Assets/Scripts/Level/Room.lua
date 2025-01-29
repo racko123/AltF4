@@ -1,8 +1,15 @@
 local Room = {}
 
+_G.spawnID = 0
+_G.spawnPosition = Vector2D(0, 0)
+
 local enemyCount = 0
 local initialized = false
 local RoomTable = {}
+
+
+-- to be deleted
+local time = 2
 
 function Room:InitializeEnemyCount(identifier, table)
     if initialized == false then
@@ -13,14 +20,14 @@ end
 
 
 function Room:LoadLevel(identifier, params)
-    RoomTable[identifier].loadLevel = true
-    RoomTable[identifier].sceneName = params.sceneName
+    LoadScene(params.sceneName)
 end
 
 
 function Room:Start(identifier)
     enemyCount = 0
     initialized = false
+
     RoomTable[identifier] = 
     {
         sceneName = "",
@@ -34,9 +41,6 @@ function Room:EnemyKilled(identifier)
 end
 
 
-
-
-
 function Room:Update(identifier)
     if initialized == true and enemyCount <= 0 then
         Log("Room cleared")
@@ -44,13 +48,27 @@ function Room:Update(identifier)
     end
 
     if RoomTable[identifier].loadLevel == true then
-        Log("Loading new scene")
-        LoadScene(RoomTable[identifier].sceneName)
+        CallExtern("Doorchain", "ChainOpen", identifier)
     end
+
+
+    -- Test animation to be deleted
+    if time > 0 then 
+        time = time - DeltaTime()
+    elseif time <= 0 and RoomTable[identifier].loadLevel == false then
+        RoomTable[identifier].loadLevel = true
+        
+        CallExtern("Doorchain", "ChainOpen", identifier)
+    end
+
+
 end
 
 function Room:Exit(identifier)
     RoomTable[identifier] = {}
+    enemyCount = 0
+    initialized = false
+    local loadLevel = false
 end
 
 return Room

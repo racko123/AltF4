@@ -54,6 +54,7 @@ namespace Engine
 			int directions = 16;
 			float threshold = 0.2f;
 			float particleSize = 0.001f;
+			float speed = 1.0f;
 			Color4D particleColor = PresetColor::COLOR_WHITE;
 
 	};

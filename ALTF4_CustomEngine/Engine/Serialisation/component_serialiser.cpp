@@ -94,6 +94,7 @@ namespace Engine
 	void ComponentSerialiser::Serialise(ParticleComponent const& component, nlohmann::ordered_json& jsonFile) 
 	{	
 		jsonFile["emissionType"] = component.emissionType;
+		jsonFile["speed"] = component.speed;
 		jsonFile["threshold"] = component.threshold;
 		jsonFile["particleCount"] = component.particleCount;
 		jsonFile["directions"] = component.directions;
@@ -111,7 +112,8 @@ namespace Engine
 		component.particleCount = GetData<int>(jsonFile, "particleCount", component.particleCount);
 		component.directions = GetData<int>(jsonFile, "directions", component.directions);
 		component.particleSize = GetData<float>(jsonFile, "particleSize", component.particleSize);
-		component.threshold = GetData<float>(jsonFile, "rotation", component.threshold);
+		component.threshold = GetData<float>(jsonFile, "threshold", component.threshold);
+		component.speed = GetData<float>(jsonFile, "speed", component.speed);
 		component.particleColor.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.particleColor.red);
 		component.particleColor.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.particleColor.green);
 		component.particleColor.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.particleColor.blue);

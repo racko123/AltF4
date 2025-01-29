@@ -1,5 +1,5 @@
 {
-    "Name": "DoorPortal",
+    "Name": "WallCollider",
     "PhysicsComponent": {
         "FrictionFactor": 0.949999988079071,
         "IsUsingExternalForces": false,
@@ -22,14 +22,10 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            140.0,
-            50.0
+            100.0,
+            100.0
         ],
-        "Tag": 0
-    },
-    "TextureComponent": {
-        "ModelReference": "Door_Base",
-        "ShaderReference": "texture"
+        "Tag": 2
     },
     "CollisionComponent": {
         "CollisionType": 1,
@@ -38,12 +34,6 @@
             1.0
         ],
         "IsStatic": true,
-        "EnableReflection": false
-    },
-    "LogicComponent": {
-        "Behaviour": "DoorExit"
-    },
-    "DataComponent": {
-        "Data": "scene = \"\""
+        "EnableReflection": true
     }
 }

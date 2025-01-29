@@ -1,5 +1,5 @@
 {
-    "Name": "EmptyDoor",
+    "Name": "PortalSpawnPoint",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -13,13 +13,15 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            140.0,
-            200.0
+            0.0,
+            0.0
         ],
         "Tag": 0
     },
-    "TextureComponent": {
-        "ModelReference": "Open_Door",
-        "ShaderReference": "texture"
+    "LogicComponent": {
+        "Behaviour": "PortalSpawnPoint"
+    },
+    "DataComponent": {
+        "Data": "id = -1"
     }
 }

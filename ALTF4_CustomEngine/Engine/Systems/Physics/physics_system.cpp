@@ -37,6 +37,8 @@ namespace Engine
 	//updates the physics system for all active objects.
 	void PhysicsSystem::Update()
 	{
+		if (SCRIPT_MANAGER.isInGameStatePaused) return;
+
 		ObjectPool<TransformComponent>& transformPool = COMPONENT_MANAGER.GetComponentPool<TransformComponent>();	//retrieve object pool for transform
 		ObjectPool<PhysicsComponent>& physicsPool = COMPONENT_MANAGER.GetComponentPool<PhysicsComponent>();			//retrieve object pool for physics
 		ObjectPool<ForcesComponent>& forcesPool = COMPONENT_MANAGER.GetComponentPool<ForcesComponent>();			//retrieve object pool for forces

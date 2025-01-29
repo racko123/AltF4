@@ -12,16 +12,17 @@ uniform int directions;
 uniform float particleSize;
 uniform vec4 particleColor;
 uniform float threshold;
+uniform float speed;
 
-vec3 drawParticles(vec2 uv, vec2 startPosition, vec2 direction, float time, float duration, int particleCount, float fadeAmount)
+vec3 drawParticles(vec2 uv, vec2 startPosition, vec2 direction, float time, float duration, float speed, int particleCount, float fadeAmount)
 {
     vec3 color = vec3(0.0);
 
-    float delta = 3.0 / (duration * float(particleCount));
+    float delta = 3.0 * speed / duration;
 
     for (int x = 0; x < particleCount; ++x)
     {
-        float offset = float(x) / float(particleCount);     
+        float offset = float(x) * speed / float(particleCount);     
         vec2 particlePosition = startPosition + mod(offset + delta * time, 1.0) * direction;
     	float fade = (1.0 - fadeAmount * dot(particlePosition - startPosition, particlePosition - startPosition));
 
@@ -39,32 +40,47 @@ void main()
     {
         for (int x = 0; x < directions; ++x)
         {
-            float angle = 2.0 * 3.142 / directions * x;
-            vec2 direction = vec2(cos(angle), sin(angle));
-            vec2 position = vec2(0.0);
-            float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
-            fFragColor += vec4(drawParticles(vCoord, position, direction, uTime, randomValue, particleCount / directions, 5.0), 1.0);
+            int count = int(ceil(float(particleCount) * (x + 1) / float(directions))) - int(ceil(float(particleCount) * x / float(directions)));
+            
+            if (count > 0)
+            {
+                float angle = 2.0 * 3.142 / directions * x;
+                vec2 direction = vec2(cos(angle), sin(angle));
+                vec2 position = vec2(0.0);
+                float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
+                fFragColor += vec4(drawParticles(vCoord, position, direction, uTime, randomValue, speed, count, 5.0), 1.0);
+            }
         }
     }
     else if (emissionType == 1)
     {
         for (int x = 0; x < directions; ++x)
         {
-            float angle = 2.0 * 3.142 / directions * x;
-            vec2 direction = vec2(cos(angle), sin(angle));
-            vec2 position = vec2(0.0);
-            float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
-            fFragColor += vec4(drawParticles(vCoord, position, direction, -uTime, randomValue, particleCount / directions, 5.0), 1.0);
+            int count = int(ceil(float(particleCount) * (x + 1) / float(directions))) - int(ceil(float(particleCount) * x / float(directions)));
+            
+            if (count > 0)
+            {
+                float angle = 2.0 * 3.142 / directions * x;
+                vec2 direction = vec2(cos(angle), sin(angle));
+                vec2 position = vec2(0.0);
+                float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
+                fFragColor += vec4(drawParticles(vCoord, position, direction, -uTime, randomValue, speed, count, 5.0), 1.0);
+            }
         }
     }
     else
     {
         for (int x = 0; x < directions; ++x)
         {
-            vec2 direction = vec2(1.0, 0.0);
-            vec2 position = vec2(-0.5, -0.5 + x * (1.0 / directions));
-            float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
-            fFragColor += vec4(drawParticles(vCoord, position, direction, uTime, randomValue, particleCount / directions, 1.0), 1.0);
+            int count = int(ceil(float(particleCount) * (x + 1) / float(directions))) - int(ceil(float(particleCount) * x / float(directions)));
+            
+            if (count > 0)
+            {
+                vec2 direction = vec2(1.0, 0.0);
+                vec2 position = vec2(-0.5, -0.5 + x * (1.0 / directions));
+                float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
+                fFragColor += vec4(drawParticles(vCoord, position, direction, uTime, randomValue, speed, count, 1.0), 1.0);
+            }
         }
     }
 

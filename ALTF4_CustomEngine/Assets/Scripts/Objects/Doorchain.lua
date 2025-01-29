@@ -1,70 +1,42 @@
 local Doorchain = {}
-local DoorTable = {}
 
-local time = 2
+local open = false
+local dooropen = false
+
 function Doorchain:Start(identifier)
-    -- Initialize
-    DoorTable[identifier] = 
-    {
-        spawnTime = 0.6,
-        currentTime = 0,
-        animationStopped = false
-    }
-
+    dooropen = false
+    open = false
 end
 
 
 -- The function to open the door
-function Doorchain:OpenDoor(identifier)
-    local animation = GetAnimation(identifier)
-    animation.current = "open"
+function Doorchain:ChainOpen(identifier)
+    open = true
 end
 
 
 function Doorchain:Update(identifier)
-    local animation = GetAnimation(identifier)
-    local transform = GetTransform(identifier)
 
-    if time > 0 then 
-        time = time - DeltaTime()
-    else
+    local animation = GetAnimation(identifier)
+
+    if open == true then
         animation.current = "open"
-        time = -100
     end
 
+    -- Destroy object when open animation is done
     if animation.isActive == false then
-        -- Empty Door Spawn Timer
-        if DoorTable[identifier].animationStopped == false then
-            RemoveFromAllLayers(identifier)
-            DoorTable[identifier].animationStopped = true
+        if dooropen == false then
+            dooropen = true
+            CallExtern("DoorPortal", "OpenDoor", identifier)
         end
-        
-        if DoorTable[identifier].currentTime < DoorTable[identifier].spawnTime then
-            DoorTable[identifier].currentTime = DoorTable[identifier].currentTime + DeltaTime()
-        end
-
-        -- Spawn when time is up
-        if DoorTable[identifier].currentTime > DoorTable[identifier].spawnTime then
-
-            -- Get pos of chain and spawn the empty door
-            local position = transform.position
-            local emptyDoorPos = position
-            emptyDoorPos.y = emptyDoorPos.y - 30
-            CreateInstanceWithParams("EmptyDoor", emptyDoorPos, "2:Middleground")
-
-            local doorPotalpos = position
-            doorPotalpos.y = doorPotalpos.y + 100
-            CreateInstanceWithParams("DoorPortal", doorPotalpos, "3:Foreground")
-    
-            -- Destroy the chain object
-            DestroyObject(identifier)
-        end
- 
+        -- Destroy the chain object
+        DestroyObject(identifier)
     end
 end
 
 function Doorchain:Exit(identifier)
-    Doorchain = {}
+    dooropen = false
+    open = false
 end
 
 return Doorchain

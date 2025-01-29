@@ -3,31 +3,32 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                20
+                19
             ]
         },
         "2:Middleground": {
             "ID": [
-                22,
-                23,
                 21,
-                24
+                22,
+                20,
+                23,
+                27
             ]
         },
         "8:Cursor": {
             "ID": [
-                27
+                26
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 20,
+            "ID": 19,
             "Name": "Background_Instance",
             "Prefab": "Background"
         },
         {
-            "ID": 21,
+            "ID": 20,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -38,7 +39,7 @@
                 "Parent": 0,
                 "Position": [
                     315.0,
-                    720.0
+                    640.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -52,14 +53,14 @@
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
-                "Behaviour": "ButtonScript"
+                "Behaviour": "Button"
             },
             "DataComponent": {
                 "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 480\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 22,
+            "ID": 21,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -84,14 +85,14 @@
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
-                "Behaviour": "ButtonScript"
+                "Behaviour": "Button"
             },
             "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Options\n\ndefaultX = 378\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 378\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 23,
+            "ID": 22,
             "Name": "CreditsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -116,14 +117,14 @@
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
-                "Behaviour": "ButtonScript"
+                "Behaviour": "Button"
             },
             "DataComponent": {
                 "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Credits\n\ndefaultX = 360\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 24,
+            "ID": 23,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -148,14 +149,14 @@
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
-                "Behaviour": "ButtonScript"
+                "Behaviour": "Button"
             },
             "DataComponent": {
                 "Data": "scriptName = QuitConfirmation\nfunctionName = OpenPrompt\n\ndefaultX = 450\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         },
         {
-            "ID": 25,
+            "ID": 24,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -163,14 +164,46 @@
             }
         },
         {
-            "ID": 26,
+            "ID": 25,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 27,
+            "ID": 26,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
+        },
+        {
+            "ID": 27,
+            "Name": "HowToPlayButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    315.0,
+                    720.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    480.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Pause_HowToPlayButton",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "Button"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = HowToPlay\n\ndefaultX = 480\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
         }
     ]
 }
