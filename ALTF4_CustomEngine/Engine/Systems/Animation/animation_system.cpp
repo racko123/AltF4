@@ -42,6 +42,8 @@ namespace Engine {
 
     void AnimationSystem::Update()
     {
+        if (SCRIPT_MANAGER.isInGameStatePaused) return;
+
         float deltaTime = FIXED_DELTA_TIME;
         auto& componentPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
 

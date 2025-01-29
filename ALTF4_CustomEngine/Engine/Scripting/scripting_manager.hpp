@@ -103,6 +103,9 @@ namespace Engine
 			// Clear all behaviours
 			void Clear();
 
+			// Special flag that handles specific pauses with some systems
+			bool isInGameStatePaused = false;
+
 		private:
 			// Lua interpreter for dynamic scripting
 			sol::state luaInterpretor_;

@@ -36,6 +36,8 @@ namespace Engine
 
     void TimerSystem::Update()
     {
+        if (SCRIPT_MANAGER.isInGameStatePaused) return;
+
         float deltaTime = DELTA_TIME_EXPLICIT;
 
         auto& componentPool = COMPONENT_MANAGER.GetComponentPool<TimerComponent>();

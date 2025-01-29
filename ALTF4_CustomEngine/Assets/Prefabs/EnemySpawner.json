@@ -22,6 +22,6 @@
         "Behaviour": "EnemySpawner"
     },
     "DataComponent": {
-        "Data": "enemies = { Slime }\nenemyCount = 10"
+        "Data": "enemies = { Slime }\nenemyCount = 0"
     }
 }
