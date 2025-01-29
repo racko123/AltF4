@@ -43,6 +43,7 @@ function EnemySpawner:Start(identifier)
 
     -- Give enemy count data to Room Script
     local params = {enemyCount = EnemyTable[identifier].spawnCount}
+
     CallExternWithParams("Room", "InitializeEnemyCount", identifier, params)
 end
 

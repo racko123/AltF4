@@ -310,6 +310,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return &services.GetGameObjectManager().GetComponent<TextureComponent>(identifier);
 		});
 
+	luaInterpretor.set_function("SetTexture", [&services](size_t identifier, std::string model)
+		{
+			auto& texture = services.GetGameObjectManager().GetComponent<TextureComponent>(identifier);
+			texture.SetModel(model);
+		});
+
 	//===================//
 	//  INPUTS
 	//===================//

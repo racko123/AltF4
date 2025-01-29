@@ -42,6 +42,8 @@ namespace Engine
 		// Get the reference to the model or mesh
 		std::string GetModelRef() const { return modelRef_; };
 
+		// Set the model model
+		void SetModel(std::string model) { modelRef_ = model; };
 		
 	//private:
 		//===================//
