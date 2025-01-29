@@ -10,9 +10,9 @@ end
 
 function UIElement:Update(identifier)
     local objectData = GetObjectData(identifier)
-	local cameraPosition = GetCameraPosition()
+	local cameraPosition = GetUICameraPosition()
 	local transform = GetTransform(identifier)
-	transform.position = Vector2D(objectData.xPos + cameraPosition.x - 960, objectData.yPos - cameraPosition.y - 540)
+	transform.position = Vector2D(objectData.xPos + cameraPosition.x, objectData.yPos + cameraPosition.y)
 end
 
 function UIElement:Exit(identifier)

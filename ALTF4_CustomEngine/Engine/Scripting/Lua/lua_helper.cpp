@@ -75,6 +75,17 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 
 	luaInterpretor.set_function("DotVector", &ComputeDotProduct);
 
+	luaInterpretor.set_function("RotateVector", [](Vector2D const& v, float angle)
+		{
+			Vector2D nv;
+			float cosA = cosf(angle);
+			float sinA = sinf(angle);
+
+			nv.x = cosA * v.x - sinA * v.y;
+			nv.y = sinA * v.x + cosA * v.y;
+			return nv;
+		});
+
 	luaInterpretor.set_function("NormaliseVector", [](Vector2D const& v) 
 		{ 
 			Vector2D nv;
@@ -148,6 +159,26 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	//(ForcesComponent& forcesComponent, Vector2D& direction, float magnitude, float lifetime)
 	//{ forcesComponent.AddForce(direction, magnitude, lifetime); });
 
+	//===================//
+	//  TIMER CMP
+	//===================//
+	
+	luaInterpretor.new_usertype<TimerComponent>(
+		"TimerComponent", sol::no_constructor,
+		"duration", &TimerComponent::duration,
+		"IsActive", &TimerComponent::IsActive,
+		"Start", &TimerComponent::Start,
+		"Pause", &TimerComponent::Pause,
+		"Resume", &TimerComponent::Resume,
+		"Reset", &TimerComponent::Reset,
+		"GetElapsedTime", &TimerComponent::GetElapsedTime
+	);
+
+	// Get Timer function
+	luaInterpretor.set_function("GetTimer", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<TimerComponent>(identifier);
+		});
 
 	//===================//
 	//  PHYSICS CMP
@@ -188,6 +219,19 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		// Functions for CollisionComponent
 		"IsColliding", &CollisionComponent::IsColliding,
 		"GetTargets", &CollisionComponent::GetTargets,
+		"GetActiveTargets", [&services](CollisionComponent& self)
+		{
+			std::vector<size_t> targets;
+			std::copy_if(
+				self.collisionTargets.begin(), self.collisionTargets.end(),
+				std::back_inserter(targets),
+				[&services](size_t const& val)
+				{
+					return services.GetGameObjectManager().IsGameObjectActive(val);
+				}
+			);
+			return targets;
+		},
 		"scale", &CollisionComponent::scale
 	);
 
@@ -604,6 +648,20 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 				services.GetGameObjectManager().IsComponentActive<TransformComponent>(id))
 			{
 				return services.GetGameObjectManager().GetComponent<TransformComponent>(id).position;
+			}
+
+			return Vector2D(Window::GLFWApplication::windowDefaultWidth / 2.0f, Window::GLFWApplication::windowDefaultHeight / 2.0f);
+		});
+	
+	// Get the positioon of the UI camera
+	luaInterpretor.set_function("GetUICameraPosition", [&services]()
+		{
+			size_t id = services.GetCameraManager().GetActiveCamera();
+			if (services.GetGameObjectManager().IsGameObjectActive(id) &&
+				services.GetGameObjectManager().IsComponentActive<TransformComponent>(id))
+			{
+				return services.GetGameObjectManager().GetComponent<TransformComponent>(id).position - 
+					Vector2D(Window::GLFWApplication::windowDefaultWidth / 2.0f, Window::GLFWApplication::windowDefaultHeight / 2.0f);
 			}
 
 			return Vector2D(Window::GLFWApplication::windowDefaultWidth / 2.0f, Window::GLFWApplication::windowDefaultHeight / 2.0f);

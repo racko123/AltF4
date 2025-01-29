@@ -1,58 +1,505 @@
 {
-    "MainCamera": 26,
+    "MainCamera": 22,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                18
+                40
             ]
         },
         "1:Background": {
             "ID": [
-                30
+                26
             ]
         },
         "2:Middleground": {
             "ID": [
-                26,
-                27,
-                28,
-                31
+                22,
+                23,
+                24,
+                27
             ]
         },
         "4:BackInterface": {
             "ID": [
-                18,
-                19,
-                20,
-                21
-            ]
-        },
-        "8:Cursor": {
-            "ID": [
-                29
-            ]
-        },
-        "MainCollision": {
-            "ID": [
-                34,
-                36,
-                33,
-                32,
-                26,
-                35,
-                37,
-                38,
-                39,
                 40,
                 41,
                 42,
                 43
+            ]
+        },
+        "5:UserInterface": {
+            "ID": [
+                45,
+                44
+            ]
+        },
+        "8:Cursor": {
+            "ID": [
+                25
+            ]
+        },
+        "MainCollision": {
+            "ID": [
+                30,
+                32,
+                29,
+                28,
+                22,
+                31,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39
             ]
         }
     },
     "GameObjects": [
         {
             "ID": 18,
+            "Name": "EnemySpawner_Instance",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    2184.813720703125,
+                    -43.459197998046875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    100.0,
+                    100.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 19,
+            "Name": "AudioManager_Instance",
+            "Prefab": "AudioManager",
+            "DataComponent": {
+                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+            }
+        },
+        {
+            "ID": 20,
+            "Name": "GameManager_Instance",
+            "Prefab": "GameManager"
+        },
+        {
+            "ID": 21,
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
+        },
+        {
+            "ID": 22,
+            "Name": "Player_Instance",
+            "Prefab": "Player",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    1280.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    192.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 23,
+            "Name": "Beholder_Instance",
+            "Prefab": "Beholder",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1175.62939453125,
+                    331.3478698730469
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    192.0
+                ],
+                "Tag": 1
+            }
+        },
+        {
+            "ID": 24,
+            "Name": "Slime_Instance",
+            "Prefab": "Slime",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1237.4068603515625,
+                    468.00518798828125
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    96.0,
+                    96.0
+                ],
+                "Tag": 1
+            }
+        },
+        {
+            "ID": 25,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor"
+        },
+        {
+            "ID": 26,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    2880.0,
+                    1920.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "RoomA",
+                "ShaderReference": "texture"
+            }
+        },
+        {
+            "ID": 27,
+            "Name": "DoorChain_Instance",
+            "Prefab": "DoorChain",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    -230.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    192.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 28,
+            "Name": "WallCollider_Instance_1",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    945.46826171875,
+                    -299.0599365234375
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    3025.0,
+                    133.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 29,
+            "Name": "WallCollider_Instance_2",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -464.1352233886719,
+                    531.7891235351563
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    128.0,
+                    2112.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 30,
+            "Name": "WallCollider_Instance_3",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    2379.92626953125,
+                    531.7891235351563
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    128.0,
+                    2112.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 31,
+            "Name": "WallCollider_Instance_4",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    945.46826171875,
+                    1474.23193359375
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    3025.0,
+                    133.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 32,
+            "Name": "WallCollider_Instance_5",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    236.8083038330078,
+                    965.032958984375
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    668.0,
+                    98.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 33,
+            "Name": "WallCollider_Instance_6",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1676.271728515625,
+                    965.032958984375
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    668.0,
+                    98.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 34,
+            "Name": "WallCollider_Instance_7",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1678.6634521484375,
+                    202.03988647460938
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    668.0,
+                    98.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 35,
+            "Name": "WallCollider_Instance_8",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    233.999267578125,
+                    204.14901733398438
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    664.0,
+                    100.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 36,
+            "Name": "WallCollider_Instance_9",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -53.020145416259766,
+                    290.5375061035156
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    99.0,
+                    98.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 37,
+            "Name": "WallCollider_Instance_10",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    -48.23649215698242,
+                    876.535400390625
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    99.0,
+                    98.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 38,
+            "Name": "WallCollider_Instance_11",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1970.4671630859375,
+                    290.5375061035156
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    99.0,
+                    98.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 39,
+            "Name": "WallCollider_Instance_12",
+            "Prefab": "WallCollider",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1970.4671630859375,
+                    866.9679565429688
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    99.0,
+                    98.0
+                ],
+                "Tag": 2
+            }
+        },
+        {
+            "ID": 40,
             "Name": "HUD_Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -84,7 +531,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 41,
             "Name": "HUD_Heart_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -94,8 +541,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    16.731279373168945,
-                    -64.82747650146484
+                    230.0,
+                    70.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -109,14 +556,14 @@
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
-                "Behaviour": "UIElement"
+                "Behaviour": "HealthUIElement"
             },
             "DataComponent": {
-                "Data": "xPos = 280\nyPos = 120"
+                "Data": "xPos = 230\nyPos = 70\n\nheart = 1"
             }
         },
         {
-            "ID": 20,
+            "ID": 42,
             "Name": "HUD_Heart_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -126,8 +573,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    112.80499267578125,
-                    -64.82747650146484
+                    320.0,
+                    70.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -141,14 +588,14 @@
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
-                "Behaviour": "UIElement"
+                "Behaviour": "HealthUIElement"
             },
             "DataComponent": {
-                "Data": "xPos = 280\nyPos = 120"
+                "Data": "xPos = 320\nyPos = 70\n\nheart = 2"
             }
         },
         {
-            "ID": 21,
+            "ID": 43,
             "Name": "HUD_Heart_3",
             "TransformComponent": {
                 "FollowParent": false,
@@ -158,8 +605,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    208.87867736816406,
-                    -64.82747650146484
+                    410.0,
+                    70.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -173,16 +620,15 @@
                 "ShaderReference": "texture"
             },
             "LogicComponent": {
-                "Behaviour": "UIElement"
+                "Behaviour": "HealthUIElement"
             },
             "DataComponent": {
-                "Data": "xPos = 280\nyPos = 120"
+                "Data": "xPos = 410\nyPos = 70\n\nheart = 3"
             }
         },
         {
-            "ID": 22,
-            "Name": "EnemySpawner_Instance",
-            "Prefab": "EnemySpawner",
+            "ID": 44,
+            "Name": "HUD_UltimateBar",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -191,39 +637,30 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    2184.813720703125,
-                    -43.459197998046875
+                    360.0,
+                    132.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    100.0,
-                    100.0
+                    210.0,
+                    12.0
                 ],
                 "Tag": 0
-            }
-        },
-        {
-            "ID": 23,
-            "Name": "AudioManager_Instance",
-            "Prefab": "AudioManager",
+            },
+            "TextureComponent": {
+                "ModelReference": "HUD_EnergyBar",
+                "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "UltimateUIElement"
+            },
             "DataComponent": {
-                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+                "Data": "xPos = 360\nyPos = 132\nscaleX = 210"
             }
         },
         {
-            "ID": 24,
-            "Name": "GameManager_Instance",
-            "Prefab": "GameManager"
-        },
-        {
-            "ID": 25,
-            "Name": "SceneManager_Instance",
-            "Prefab": "SceneManager"
-        },
-        {
-            "ID": 26,
-            "Name": "Player_Instance",
-            "Prefab": "Player",
+            "ID": 45,
+            "Name": "HUD_Weapon",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -232,392 +669,32 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    960.0,
-                    1280.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    192.0
-                ],
-                "Tag": 0
-            }
-        },
-        {
-            "ID": 27,
-            "Name": "Beholder_Instance",
-            "Prefab": "Beholder",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1175.62939453125,
-                    331.3478698730469
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    192.0
-                ],
-                "Tag": 1
-            }
-        },
-        {
-            "ID": 28,
-            "Name": "Slime_Instance",
-            "Prefab": "Slime",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1237.4068603515625,
-                    468.00518798828125
+                    120.0,
+                    100.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     96.0,
                     96.0
                 ],
-                "Tag": 1
-            }
-        },
-        {
-            "ID": 29,
-            "Name": "Cursor_Instance",
-            "Prefab": "Cursor"
-        },
-        {
-            "ID": 30,
-            "Name": "Background_Instance",
-            "Prefab": "Background",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    540.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    2880.0,
-                    1920.0
-                ],
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "RoomA",
+                "ModelReference": "HUD_WeaponA",
                 "ShaderReference": "texture"
+            },
+            "LogicComponent": {
+                "Behaviour": "UIElement"
+            },
+            "DataComponent": {
+                "Data": "xPos = 120\nyPos = 100"
             }
         },
         {
-            "ID": 31,
-            "Name": "DoorChain_Instance",
-            "Prefab": "DoorChain",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    -230.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    192.0
-                ],
-                "Tag": 0
-            }
-        },
-        {
-            "ID": 32,
-            "Name": "WallCollider_Instance_1",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    945.46826171875,
-                    -299.0599365234375
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    3025.0,
-                    133.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 33,
-            "Name": "WallCollider_Instance_2",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    -464.1352233886719,
-                    531.7891235351563
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    128.0,
-                    2112.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 34,
-            "Name": "WallCollider_Instance_3",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    2379.92626953125,
-                    531.7891235351563
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    128.0,
-                    2112.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 35,
-            "Name": "WallCollider_Instance_4",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    945.46826171875,
-                    1474.23193359375
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    3025.0,
-                    133.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 36,
-            "Name": "WallCollider_Instance_5",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    236.8083038330078,
-                    965.032958984375
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    668.0,
-                    98.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 37,
-            "Name": "WallCollider_Instance_6",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1676.271728515625,
-                    965.032958984375
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    668.0,
-                    98.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 38,
-            "Name": "WallCollider_Instance_7",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1678.6634521484375,
-                    202.03988647460938
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    668.0,
-                    98.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 39,
-            "Name": "WallCollider_Instance_8",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    233.999267578125,
-                    204.14901733398438
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    664.0,
-                    100.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 40,
-            "Name": "WallCollider_Instance_9",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    -53.020145416259766,
-                    290.5375061035156
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    99.0,
-                    98.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 41,
-            "Name": "WallCollider_Instance_10",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    -48.23649215698242,
-                    876.535400390625
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    99.0,
-                    98.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 42,
-            "Name": "WallCollider_Instance_11",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1970.4671630859375,
-                    290.5375061035156
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    99.0,
-                    98.0
-                ],
-                "Tag": 2
-            }
-        },
-        {
-            "ID": 43,
-            "Name": "WallCollider_Instance_12",
-            "Prefab": "WallCollider",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1970.4671630859375,
-                    866.9679565429688
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    99.0,
-                    98.0
-                ],
-                "Tag": 2
+            "ID": 46,
+            "Name": "WeaponLogic",
+            "LogicComponent": {
+                "Behaviour": "PlayerWeaponA"
             }
         }
     ]

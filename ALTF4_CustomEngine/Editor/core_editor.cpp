@@ -1758,6 +1758,7 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::InputInt("Directions", &particle.directions);
 					ImGui::InputFloat("Particle Size", &particle.particleSize);
 					ImGui::InputFloat("Threshold", &particle.threshold);
+					ImGui::InputFloat("Speed", &particle.speed);
 					ImGui::Text("Color:");
 					ImGui::InputFloat4("##Color", &particle.particleColor[0]);
 

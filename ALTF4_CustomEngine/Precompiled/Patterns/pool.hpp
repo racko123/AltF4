@@ -209,7 +209,7 @@ T& ObjectPool<T>::GetObjectReference(size_t index)
 
     if (poolObjectStatus_[index] == false)
     {
-        Window::Console::Log("WARNING! Attempted to reference an inactive object!");
+        Window::Console::LogV("WARNING! Attempted to reference an inactive object! ID:", index, "Type:", typeid(T).name());
     }
 
     return poolObjects_[index];

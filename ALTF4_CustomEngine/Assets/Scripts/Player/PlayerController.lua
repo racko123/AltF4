@@ -1,12 +1,12 @@
--- @file		PlayerScript.lua
+-- @file		PlayerController.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief    Player Logic, includes movement and collision
 -- @date		24/01/2024
 
-local PlayerScript = {}
+local PlayerController = {}
 
 -- move function
-function PlayerScript:Movement(identifier)
+function PlayerController:Movement(identifier)
     -- load data from data component
     playerData = GetObjectData(identifier)
     local transform = GetTransform(identifier)
@@ -40,7 +40,7 @@ function PlayerScript:Movement(identifier)
         local collisionTargets = collision:GetTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if targetTransform.tag == 2 then
+            if targetTransform.tag == 1 or targetTransform.tag == 2 then
                 local topVector = targetTransform.position - Vector2D(0, targetTransform.scale.y / 2) - transform.position
                 local bottomVector = targetTransform.position + Vector2D(0, targetTransform.scale.y / 2) - transform.position
                 local rightVector = targetTransform.position + Vector2D(targetTransform.scale.x / 2, 0) - transform.position
@@ -92,26 +92,53 @@ function PlayerScript:Movement(identifier)
     transform.position = transform.position + moveDirection * playerData.moveSpeed * DeltaTime()
 end
 
-function PlayerScript:Start(identifier)
-    -- -- find images
-    -- local health1 = FindObject("HUD_Heart_1")
-    -- local health2 = FindObject("HUD_Heart_2")
-    -- local health3 = FindObject("HUD_Heart_3")
+function PlayerController:Collision(identifier)
+    local collision = GetCollision(identifier)
 
-    -- playerHealthUI.health1 = GetTexture(h1)
-    -- playerHealthUI.health2 = GetTexture(h2)
-    -- playerHealthUI.health3 = GetTexture(h3)
-    -- playerHealthUI.fullHeartImage = "HUD_HeartFull"
-    -- playerHealthUI.damagedHeartImage = "HUD_HeartDamaged"
+    if collision:IsColliding() then
+        local collisionTargets = collision:GetActiveTargets()
+        for i = 1, #collisionTargets do
+            local targetTransform = GetTransform(collisionTargets[i])
+            if targetTransform.tag == 3 then
+                SetGlobalData("PlayerHealth", GetGlobalData("PlayerHealth") - 1)
+            end
+        end
+    end
     
+    if GetGlobalData("PlayerHealth") <= 0 then
+        SetGlobalData("GameState", "Dead")
+        local animation = GetAnimation(identifier)
+        animation.current = "death"
+        animation.setToStop = true
+    end
 end
 
-function PlayerScript:Update(identifier)
+function PlayerController:Start(identifier)
+    SetGlobalData("PlayerHealth", 3)
+end
+
+function PlayerController:Update(identifier)
+    if GetGlobalData("GameState") == "Dead" then
+        local animation = GetAnimation(identifier)
+        
+        if not animation.isActive then
+            CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Menu" })
+        end
+
+        return
+    end
+
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
     -- player movement
-    PlayerScript:Movement(identifier)
+    PlayerController:Movement(identifier)
+    -- player collision
+    PlayerController:Collision(identifier)
 end
 
-function PlayerScript:Exit(identifier)
+function PlayerController:Exit(identifier)
 end
 
-return PlayerScript
+return PlayerController

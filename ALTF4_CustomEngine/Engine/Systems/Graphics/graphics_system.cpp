@@ -265,6 +265,7 @@ namespace Engine
 						comp.particleSize,
 						comp.particleColor,
 						comp.threshold,
+						comp.speed,
 						ASSET_MANAGER.GetShader("particle")
 					);
 				}

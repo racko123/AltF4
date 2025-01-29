@@ -3,31 +3,31 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                17
+                18
             ]
         },
         "2:Middleground": {
             "ID": [
-                19,
                 20,
-                18,
-                21
+                21,
+                19,
+                22
             ]
         },
         "8:Cursor": {
             "ID": [
-                24
+                25
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 17,
+            "ID": 18,
             "Name": "Background_Instance",
             "Prefab": "Background"
         },
         {
-            "ID": 18,
+            "ID": 19,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -59,7 +59,7 @@
             }
         },
         {
-            "ID": 19,
+            "ID": 20,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -91,7 +91,7 @@
             }
         },
         {
-            "ID": 20,
+            "ID": 21,
             "Name": "CreditsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -123,7 +123,7 @@
             }
         },
         {
-            "ID": 21,
+            "ID": 22,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -155,7 +155,7 @@
             }
         },
         {
-            "ID": 22,
+            "ID": 23,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -163,12 +163,12 @@
             }
         },
         {
-            "ID": 23,
+            "ID": 24,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 24,
+            "ID": 25,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         }

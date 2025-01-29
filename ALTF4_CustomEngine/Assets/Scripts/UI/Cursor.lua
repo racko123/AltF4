@@ -9,7 +9,7 @@ function Cursor:Start(identifier)
 end
 
 function Cursor:Update(identifier)
-	local mousePosition = Input:CheckMouseScreenPosition()
+	local mousePosition = Input:CheckMouseWorldPosition()
 	local transform = GetTransform(identifier)
 	transform.position = mousePosition
 end

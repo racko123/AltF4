@@ -49,7 +49,7 @@ namespace Engine
     void TimerComponent::Reset()
     {
         elapsedTime_ = 0.f;
-        isActive_ = true;
+        isActive_ = false;
     }
 
     // get callback for updating while timer is running
