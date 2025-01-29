@@ -1,9 +1,14 @@
 local Room = {}
 
+_G.spawnID = 0
+_G.spawnPosition = Vector2D(0, 0)
+
 local enemyCount = 0
 local initialized = false
 local RoomTable = {}
 
+
+-- to be deleted
 local time = 2
 
 function Room:InitializeEnemyCount(identifier, table)
@@ -15,15 +20,14 @@ end
 
 
 function Room:LoadLevel(identifier, params)
-    RoomTable[identifier].loadLevel = true
-    RoomTable[identifier].sceneName = params.sceneName
-    LoadScene(RoomTable[identifier].sceneName)
+    LoadScene(params.sceneName)
 end
 
 
 function Room:Start(identifier)
     enemyCount = 0
     initialized = false
+
     RoomTable[identifier] = 
     {
         sceneName = "",
@@ -43,16 +47,18 @@ function Room:Update(identifier)
         RoomTable[identifier].loadLevel = true
     end
 
-    -- Test animation
-    if type(RoomTable[identifier]) == "table" then
-        if time > 0 then 
-            time = time - DeltaTime()
-        elseif time <= 0 and RoomTable[identifier].loadLevel == false then
-            RoomTable[identifier].loadLevel = true
-            CallExternWithParams("Doorchain", "ChainOpen", identifier)
-        end
-    else
-        print("Warning: RoomTable[identifier] is not a table!", identifier, RoomTable[identifier])
+    if RoomTable[identifier].loadLevel == true then
+        CallExtern("Doorchain", "ChainOpen", identifier)
+    end
+
+
+    -- Test animation to be deleted
+    if time > 0 then 
+        time = time - DeltaTime()
+    elseif time <= 0 and RoomTable[identifier].loadLevel == false then
+        RoomTable[identifier].loadLevel = true
+        
+        CallExtern("Doorchain", "ChainOpen", identifier)
     end
 
 
@@ -60,6 +66,9 @@ end
 
 function Room:Exit(identifier)
     RoomTable[identifier] = {}
+    enemyCount = 0
+    initialized = false
+    local loadLevel = false
 end
 
 return Room

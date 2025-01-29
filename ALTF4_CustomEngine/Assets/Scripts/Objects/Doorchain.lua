@@ -1,9 +1,11 @@
 local Doorchain = {}
 
 local open = false
+local dooropen = false
 
 function Doorchain:Start(identifier)
- 
+    dooropen = false
+    open = false
 end
 
 
@@ -23,12 +25,17 @@ function Doorchain:Update(identifier)
 
     -- Destroy object when open animation is done
     if animation.isActive == false then
+        if dooropen == false then
+            dooropen = true
+            CallExtern("DoorPortal", "OpenDoor", identifier)
+        end
         -- Destroy the chain object
         DestroyObject(identifier)
     end
 end
 
 function Doorchain:Exit(identifier)
+    dooropen = false
     open = false
 end
 

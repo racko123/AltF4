@@ -22,6 +22,15 @@
         "ModelReference": "Closedoor_up",
         "ShaderReference": "texture"
     },
+    "CollisionComponent": {
+        "CollisionType": 1,
+        "Scale": [
+            1.0,
+            1.0
+        ],
+        "IsStatic": true,
+        "EnableReflection": false
+    },
     "LogicComponent": {
         "Behaviour": "DoorPortal"
     },
