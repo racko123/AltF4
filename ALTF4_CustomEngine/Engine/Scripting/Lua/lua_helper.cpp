@@ -275,6 +275,18 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"Reset", &AnimationComponent::Reset
 	);
 
+	// Pause specific systems
+	luaInterpretor.set_function("ProxyPause", [&services]()
+		{
+			services.GetScriptingManager().isInGameStatePaused = true;
+		});
+
+	// Resume specific systems
+	luaInterpretor.set_function("ProxyResume", [&services]()
+		{
+			services.GetScriptingManager().isInGameStatePaused = false;
+		});
+
 	// Get Animation function
 	luaInterpretor.set_function("GetAnimation", [&services](size_t identifier)
 		{
@@ -803,5 +815,15 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			}
 
 			return true;
+		});
+
+	//===================//
+	//  SPECIAL FUNCTIONS
+	//===================//
+	
+	// Change behaviour by name
+	luaInterpretor.set_function("ChangeBehaviour", [&services](size_t identifier, std::string behaviour)
+		{
+			services.GetGameObjectManager().GetComponent<LogicComponent>(identifier).behaviour = behaviour;
 		});
 }

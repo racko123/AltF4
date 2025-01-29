@@ -1,6 +1,6 @@
 -- @file		PlayerWeaponA.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
--- @brief    Player Logic, includes movement and collision
+-- @brief       
 -- @date		24/01/2024
 
 local PlayerWeaponA = {}

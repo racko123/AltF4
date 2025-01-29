@@ -115,6 +115,7 @@ end
 
 function PlayerController:Start(identifier)
     SetGlobalData("PlayerHealth", 3)
+    SetGlobalData("PlayerWeapon", 1)
 end
 
 function PlayerController:Update(identifier)
@@ -132,6 +133,18 @@ function PlayerController:Update(identifier)
         return
     end
 
+    if Input:CheckKeyTriggered(KEY_1) then
+        SetGlobalData("PlayerWeapon", 1)
+        local weapon = FindObject("WeaponLogic")
+        ChangeBehaviour(weapon, "PlayerWeaponA")
+    end
+
+    if Input:CheckKeyTriggered(KEY_2) then
+        SetGlobalData("PlayerWeapon", 2)
+        local weapon = FindObject("WeaponLogic")
+        ChangeBehaviour(weapon, "PlayerWeaponB")
+    end
+    
     -- player movement
     PlayerController:Movement(identifier)
     -- player collision
