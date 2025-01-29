@@ -304,18 +304,20 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"texture", &TextureComponent::modelRef_
 	);
 
-	// Get Texture function
+	// Get Texture Component function
 	luaInterpretor.set_function("GetTexture", [&services](size_t identifier)
 		{
 			return &services.GetGameObjectManager().GetComponent<TextureComponent>(identifier);
 		});
 
+	// Set Texture function
 	luaInterpretor.set_function("SetTexture", [&services](size_t identifier, std::string model)
 		{
 			auto& texture = services.GetGameObjectManager().GetComponent<TextureComponent>(identifier);
 			texture.SetModel(model);
 		});
 
+	// Get Texture Name function
 	luaInterpretor.set_function("GetTextureName", [&services](size_t identifier)
 		{
 			auto& texture = services.GetGameObjectManager().GetComponent<TextureComponent>(identifier);

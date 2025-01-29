@@ -56,7 +56,7 @@ function DoorPortal:Start(identifier)
     elseif GetTextureName(identifier) == CloseDoorBottom then
         openDoorTexture = OpenDoorBottom
         collisionScale.x = 1
-        collisionScale.y = 3
+        collisionScale.y = 2.75
     elseif GetTextureName(identifier) == CloseDoorRight then
         openDoorTexture = OpenDoorRight
         collisionScale.x = 2.2
