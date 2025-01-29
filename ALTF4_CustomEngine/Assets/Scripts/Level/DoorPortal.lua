@@ -3,6 +3,18 @@ local DoorTable = {}
 
 local open = false
 
+
+local CloseDoorTop = "Closedoor_up"             -- scale (192, 290)
+local CloseDoorBottom = "Closedoor_down"        -- scale (192, 90)
+local CloseDoorRight = "Closedoor_right"        -- scale (65, 150)
+local CloseDoorLeft = "Closedoor_left"          -- scale (65, 150)
+
+local OpenDoorTop = "Opendoor_up"
+local OpenDoorBottom = "Opendoor_down"
+local OpenDoorRight = "Opendoor_right"
+local OpenDoorLeft = "Opendoor_left"
+
+
 function DoorPortal:OpenDoor(identifier)
     open = true
 end
@@ -24,10 +36,38 @@ function DoorPortal:Start(identifier)
 
     -- Get own data
     local data = GetObjectData(identifier)
+    if data.id == -1 then
+        Log("Please set door spawn point id for object: " .. identifier)
+    end
 
     -- Get own collision
     local collision = GetCollision(identifier)
     local collisionScale = collision.scale
+
+    -- Texture for Open door
+    local openDoorTexture = ""
+
+    -- Set texture for open door and collision scale for player collision
+    local texture = GetTexture(identifier)
+    if GetTextureName(identifier) == CloseDoorTop then
+        openDoorTexture = OpenDoorTop
+        collisionScale.x = 1
+        collisionScale.y = 1
+    elseif GetTextureName(identifier) == CloseDoorBottom then
+        openDoorTexture = OpenDoorBottom
+        collisionScale.x = 1
+        collisionScale.y = 3
+    elseif GetTextureName(identifier) == CloseDoorRight then
+        openDoorTexture = OpenDoorRight
+        collisionScale.x = 2.2
+        collisionScale.y = 1
+    elseif GetTextureName(identifier) == CloseDoorLeft then
+        openDoorTexture = OpenDoorLeft
+        collisionScale.x = 2.2
+        collisionScale.y = 1
+    else
+        Log("Please set valid close door texture")
+    end
 
     -- Get min and max of portal size
     local min = 
@@ -47,7 +87,7 @@ function DoorPortal:Start(identifier)
         minSize = min,
         maxSize = max,
         scene = data.scene,
-        texture = data.texture,
+        texture = openDoorTexture,
         id = data.id,
         openTime = 0.3,
         hasOpen = false

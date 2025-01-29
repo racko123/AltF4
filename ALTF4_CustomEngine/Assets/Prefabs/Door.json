@@ -1,5 +1,5 @@
 {
-    "Name": "DoorBottom",
+    "Name": "Door",
     "TransformComponent": {
         "FollowParent": false,
         "LocalPosition": [
@@ -14,27 +14,27 @@
         "Rotation": 0.0,
         "Scale": [
             192.0,
-            90.0
+            290.0
         ],
         "Tag": 0
     },
     "TextureComponent": {
-        "ModelReference": "Closedoor_down",
+        "ModelReference": "Closedoor_up",
         "ShaderReference": "texture"
     },
     "CollisionComponent": {
         "CollisionType": 1,
         "Scale": [
             1.0,
-            1.5
+            1.0
         ],
         "IsStatic": true,
         "EnableReflection": false
     },
     "LogicComponent": {
-        "Behaviour": ""
+        "Behaviour": "DoorPortal"
     },
     "DataComponent": {
-        "Data": ""
+        "Data": "id = -1\nscene = RoomA"
     }
 }
