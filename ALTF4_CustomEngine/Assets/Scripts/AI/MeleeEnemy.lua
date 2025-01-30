@@ -1,6 +1,6 @@
 -- @file		MeleeEnemy.lua
 -- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
--- @brief    AI for Melee Enemy
+-- @brief       AI for Melee Enemy
 -- @date		16/01/2024
 local MeleeEnemy = {}
 local EnemyTable = {}
@@ -9,15 +9,32 @@ local EnemyTable = {}
 -- FUNCTIONS --
 ---------------
 
-function MeleeEnemy:AvoidObstacle(identifier, position, direction)
-    -- Normalize the collision normal
-    local magnitude = math.sqrt(direction.x ^ 2 + direction.y ^ 2)
+-- Updated collision avoidance considering obstacle scale
+function MeleeEnemy:AvoidObstacle(identifier, position, obstacleTransform)
+    -- Get the obstacle's bounding box and scale
+    local obstaclePos = obstacleTransform.position
+    local obstacleScale = obstacleTransform.scale
+
+    -- Calculate the closest point on the obstacle's surface (bounding box)
+    local closestPoint = {
+        x = math.max(obstaclePos.x - obstacleScale.x / 2, math.min(position.x, obstaclePos.x + obstacleScale.x / 2)),
+        y = math.max(obstaclePos.y - obstacleScale.y / 2, math.min(position.y, obstaclePos.y + obstacleScale.y / 2))
+    }
+
+    -- Calculate the vector from the enemy to the closest point on the obstacle's surface
+    local directionToObstacle = {
+        x = closestPoint.x - position.x,
+        y = closestPoint.y - position.y
+    }
+
+    -- Normalize the direction vector
+    local magnitude = math.sqrt(directionToObstacle.x ^ 2 + directionToObstacle.y ^ 2)
     if magnitude == 0 then
         return
-    end -- Prevent division by zero
+    end
     local normal = {
-        x = direction.x / magnitude,
-        y = direction.y / magnitude
+        x = directionToObstacle.x / magnitude,
+        y = directionToObstacle.y / magnitude
     }
 
     -- Calculate the tangent vector for sliding along the wall
@@ -34,9 +51,8 @@ function MeleeEnemy:AvoidObstacle(identifier, position, direction)
     position.y = position.y + tangent.y * slideSpeed
 end
 
--- Function For enemy to Path to player
+-- Main pathfinding logic
 function MeleeEnemy:Pathfinding(identifier)
-
     local transform = GetTransform(identifier)
     local collision = GetCollision(identifier)
     local target = FindObject("Player_Instance")
@@ -62,21 +78,14 @@ function MeleeEnemy:Pathfinding(identifier)
         -- Handle obstacle avoidance
         for _, collisionTarget in ipairs(collision:GetTargets()) do
             local obstacleTransform = GetTransform(collisionTarget)
-            if obstacleTransform and obstacleTransform.tag == 1 then -- Check obstacle tag
-                -- Calculate collision normal from the obstacle's position
-                local collisionNormal = {
-                    x = transform.position.x - obstacleTransform.position.x,
-                    y = transform.position.y - obstacleTransform.position.y
-                }
-                MeleeEnemy:AvoidObstacle(identifier, transform.position, collisionNormal)
+            if obstacleTransform and obstacleTransform.tag == 2 then -- Check obstacle tag
+                -- Now handle the obstacle avoidance with scale
+                MeleeEnemy:AvoidObstacle(identifier, transform.position, obstacleTransform)
                 EnemyTable[identifier].collisionflag = true
                 return -- Exit early to avoid pursuit logic during wall-following
             end
         end
-    end
-
-    -- If no collision or finished avoiding, pursue the target
-    if not collision:IsColliding() then
+    else
         EnemyTable[identifier].collisionflag = false
     end
 
