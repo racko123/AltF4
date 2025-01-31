@@ -183,6 +183,13 @@ namespace Engine
 			// Texture of the current batch / instance drawing
 			std::string currentTexture = objectIndices[0].first;
 
+			// Post processing flag
+			bool cachedEnablePostProcessing = false;
+			if (texturePool.IsObjectActive(objectIndices[0].second))
+			{
+				cachedEnablePostProcessing = texturePool.GetObjectReference(objectIndices[0].second).enablePostProcessing;
+			}
+
 			// Render each active object in the current layer
 			for (size_t i{}; i < objectIndices.size(); ++i)
 			{
@@ -190,11 +197,13 @@ namespace Engine
 
 				// Texture of the current object
 				std::string objectTexture;
+				bool enablePostProcessing = false;
 
 				// If it is using texture component
 				if (texturePool.IsObjectActive(pair.second))
 				{
 					objectTexture = texturePool.GetObjectReference(pair.second).GetModelRef();
+					enablePostProcessing = texturePool.GetObjectReference(pair.second).enablePostProcessing;
 				}
 				// Else if it is using animation component
 				else if (animationPool.IsObjectActive(pair.second))
@@ -209,8 +218,11 @@ namespace Engine
 					(
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
-						ASSET_MANAGER.GetShader("texture")
+						ASSET_MANAGER.GetShader("texture"),
+						cachedEnablePostProcessing
 					);
+
+					cachedEnablePostProcessing = enablePostProcessing;
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
 				}
@@ -237,8 +249,11 @@ namespace Engine
 					(
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
-						ASSET_MANAGER.GetShader("texture")
+						ASSET_MANAGER.GetShader("texture"),
+						cachedEnablePostProcessing
 					);
+
+					cachedEnablePostProcessing = enablePostProcessing;
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
 				}

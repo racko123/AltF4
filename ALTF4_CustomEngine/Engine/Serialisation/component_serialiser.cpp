@@ -73,11 +73,13 @@ namespace Engine
 		component.tag = GetData<size_t>(jsonFile, "Tag", component.tag);
 	}
 
-	// Serialises the data in TextureComponent
+	// Serialises the data in 
+
 	void ComponentSerialiser::Serialise(TextureComponent const& component, nlohmann::ordered_json& jsonFile) {
 		// Places the data in the written container before writing data
 		jsonFile["ModelReference"] = component.GetModelRef();
 		jsonFile["ShaderReference"] = component.GetShaderRef();
+		jsonFile["EnablePostProcessing"] = component.enablePostProcessing;
 		//jsonFile["Layer"] = component.layer;
 	}
 
@@ -87,6 +89,7 @@ namespace Engine
 		// Uses GetData for safer derefencing, uses default values if key is missing
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
+		component.enablePostProcessing = GetData<bool>(jsonFile, "EnablePostProcessing", component.enablePostProcessing);
 		//component.layer = GetData<int>(jsonFile, "Layer", component.layer);
 	}
 

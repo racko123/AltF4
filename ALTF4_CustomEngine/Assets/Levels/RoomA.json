@@ -85,7 +85,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "RoomA",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": true
             }
         },
         {
@@ -527,7 +528,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "HUD_Background",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "UIElement"
@@ -559,7 +561,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -591,7 +594,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -623,7 +627,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -655,7 +660,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "HUD_EnergyBar",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "UltimateUIElement"
@@ -687,7 +693,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "HUD_WeaponA",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "WeaponUIElement"
@@ -753,7 +760,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "Closedoor_right",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "CollisionComponent": {
                 "CollisionType": 1,

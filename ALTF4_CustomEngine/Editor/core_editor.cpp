@@ -1698,6 +1698,9 @@ void Editor::GameEditor::DrawInspector()
 						texture.modelRef_ = textureList[currentTextureIndex];
 					}
 
+					ImGui::Text("Enable Post Processing:");
+					ImGui::Checkbox("##PostProcessing", &texture.enablePostProcessing);
+
 					// Layer
 					//ImGui::Text("Render Layer:");
 					//ImGui::Combo("##TextureRenderLayer", &texture.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
