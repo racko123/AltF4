@@ -4,6 +4,7 @@
 -- @date		24/01/2024
 
 local PlayerController = {}
+local initialized = false
 
 -- move function
 function PlayerController:Movement(identifier)
@@ -114,16 +115,10 @@ function PlayerController:Collision(identifier)
 end
 
 function PlayerController:Start(identifier)
-end
-
-function PlayerController:Update(identifier)
-    SetGlobalData("PlayerHealth", 3)
-    SetGlobalData("PlayerWeapon", 1)
-
     initialized = false
     
-
 end
+
 
 function PlayerController:Update(identifier)
 
