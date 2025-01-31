@@ -1,0 +1,31 @@
+{
+    "Name": "BackButton",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            246.0,
+            60.0
+        ],
+        "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "Options_BackButton",
+        "ShaderReference": "texture"
+    },
+    "LogicComponent": {
+        "Behaviour": "ButtonScript"
+    },
+    "DataComponent": {
+        "Data": "scriptName = OptionsPopUp\nfunctionName = ClosePopUp\n\ndefaultX = 246\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+    }
+}

@@ -41,7 +41,7 @@ function PlayerController:Movement(identifier)
         local collisionTargets = collision:GetTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if targetTransform.tag == 1 or targetTransform.tag == 2 then
+            if targetTransform.tag == 2 then
                 local topVector = targetTransform.position - Vector2D(0, targetTransform.scale.y / 2) - transform.position
                 local bottomVector = targetTransform.position + Vector2D(0, targetTransform.scale.y / 2) - transform.position
                 local rightVector = targetTransform.position + Vector2D(targetTransform.scale.x / 2, 0) - transform.position
