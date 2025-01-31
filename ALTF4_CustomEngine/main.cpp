@@ -143,6 +143,7 @@ int main()
 				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Stopping)
 				{
 					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+					gameEngine.GetScriptingManager().ClearAllData();
 
 #if _DEBUG == false
 					Window::GLFWApplication::Quit();

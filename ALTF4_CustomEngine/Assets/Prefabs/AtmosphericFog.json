@@ -1,0 +1,37 @@
+{
+    "Name": "AtmosphericFog",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            948.3983154296875,
+            605.6547241210938
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            4500.0,
+            2800.0
+        ],
+        "Tag": 0
+    },
+    "ParticleComponent": {
+        "emissionType": 2,
+        "speed": 0.02500000037252903,
+        "threshold": 0.0,
+        "particleCount": 100,
+        "directions": 100,
+        "particleSize": 0.004999999888241291,
+        "RGBAColor": [
+            0.5,
+            0.5,
+            0.5,
+            0.15000000596046448
+        ],
+        "ModelReference": "square",
+        "ShaderReference": "particle"
+    }
+}
