@@ -13,6 +13,7 @@ function PlayerController:Movement(identifier)
     local transform = GetTransform(identifier)
     local animation = GetAnimation(identifier)
     local collision = GetCollision(identifier)
+    local audio = GetAudio(identifier)
 
     -- direction
     local moveDirection = Vector2D(0, 0)
@@ -83,9 +84,11 @@ function PlayerController:Movement(identifier)
     -- normalize direction and calculate velocity
     if moveDirection.x ~= 0 or moveDirection.y ~= 0 then
         -- ensure consistent speed in diagonal directions
+        audio:Resume()
         moveDirection = NormaliseVector(moveDirection)
         animation.current = "walk"
     else
+        audio:Pause()
         moveDirection = Vector2D(0, 0)
         animation.current = "idle"
     end
