@@ -24,6 +24,12 @@
                 66
             ]
         },
+        "3:Foreground": {
+            "ID": [
+                69,
+                70
+            ]
+        },
         "4:BackInterface": {
             "ID": [
                 44,
@@ -72,6 +78,16 @@
         }
     },
     "GameObjects": [
+        {
+            "ID": 69,
+            "Name": "AtmosphericFog_Instance",
+            "Prefab": "AtmosphericFog"
+        },
+        {
+            "ID": 70,
+            "Name": "PostProcessingLayer_Instance",
+            "Prefab": "PostProcessingLayer"
+        },
         {
             "ID": 24,
             "Name": "Background_Instance",
