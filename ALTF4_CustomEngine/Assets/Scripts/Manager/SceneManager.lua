@@ -21,7 +21,7 @@ function SceneManager:LoadScene(identifier, table)
     Log("Loading Scene: " .. table.sceneName)
     SetGlobalData("GameState", "Loading")
     sceneName = table.sceneName
-    SceneManager:StartFade(true, 2)
+    SceneManager:StartFade(true, 1)
 end
 
 function SceneManager:StartFade(fadeIn, duration)
