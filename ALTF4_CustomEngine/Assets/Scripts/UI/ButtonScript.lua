@@ -1,6 +1,6 @@
---@file     Button.lua
+--@file     ButtonScript.lua
 --@author   Ang Zi Hui (a.zihui@digipen.edu)
---@brief    Button
+--@brief    This file handles button functionality including hover (enlarge), and click (shrink) behaviour for UI interactions.
 --@date     17/01/2025
 
 
@@ -13,12 +13,12 @@ function Button:Start(identifier)
 end
 
 function Button:AnimateButton(transform, targetSizeX, targetSizeY, speed)
-    transform.scale.x = Button:lerp(transform.scale.x, targetSizeX, speed * DeltaTime())
-    transform.scale.y = Button:lerp(transform.scale.y, targetSizeY, speed * DeltaTime())
+    transform.scale.x = Button:Lerp(transform.scale.x, targetSizeX, speed * DeltaTime())
+    transform.scale.y = Button:Lerp(transform.scale.y, targetSizeY, speed * DeltaTime())
 end
 
 --used for interpolation
-function Button:lerp(current, target, speed)
+function Button:Lerp(current, target, speed)
     local difference = target - current
     if math.abs(difference) < 0.1 then
         return target
