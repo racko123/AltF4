@@ -6,8 +6,8 @@
 @author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 @brief    	This file contains the definitions for the Logic System. This system will
 			handle the registeration, starting and update for behaviours of objects.
-@log		12/10/2024 - Created file
-			13/01/25 - Clear global data on initialise and stop
+@log		12/10/24 - Created file
+			13/01/25 - Clear global data on initialise
 */
 //========================================================================================//
 
@@ -36,9 +36,6 @@ void Engine::LogicSystem::Initialise()
 
 			if (data != static_cast<char>(GameState::Playing) &&
 				data != static_cast<char>(GameState::Stopped)) return;
-
-			// reset global data on stop
-			if (data == static_cast<char>(GameState::Stopped)) SCRIPT_MANAGER.ClearAllData();
 
 			for (size_t identifier : COMPONENT_MANAGER.GetComponentPool<LogicComponent>().GetAllActiveObjectIndexes())
 			{

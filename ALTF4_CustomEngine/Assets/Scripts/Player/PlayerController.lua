@@ -4,7 +4,6 @@
 -- @date		24/01/2024
 
 local PlayerController = {}
-local initialized = false
 
 -- move function
 function PlayerController:Movement(identifier)
@@ -115,44 +114,19 @@ function PlayerController:Collision(identifier)
 end
 
 function PlayerController:Start(identifier)
-    SetGlobalData("PlayerHealth", 3)
-    SetGlobalData("PlayerWeapon", 1)
-    
-    -- Set player position if player has gone through portal
-    if spawnID ~= 0 then
-        local transform = GetTransform(identifier)
-        transform.position = spawnPosition
-    end
 end
 
 function PlayerController:Update(identifier)
-
-    
-
     if GetGlobalData("GameState") == "Dead" then
-        local animation = GetAnimation(identifier)
-        
+        local animation = GetAnimation(identifier)     
         if not animation.isActive then
             CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Menu" })
         end
-
         return
     end
 
     if GetGlobalData("GameState") ~= "Running" then
         return
-    end
-
-    if Input:CheckKeyTriggered(KEY_1) then
-        SetGlobalData("PlayerWeapon", 1)
-        local weapon = FindObject("WeaponLogic")
-        ChangeBehaviour(weapon, "PlayerWeaponA")
-    end
-
-    if Input:CheckKeyTriggered(KEY_2) then
-        SetGlobalData("PlayerWeapon", 2)
-        local weapon = FindObject("WeaponLogic")
-        ChangeBehaviour(weapon, "PlayerWeaponB")
     end
     
     -- player movement

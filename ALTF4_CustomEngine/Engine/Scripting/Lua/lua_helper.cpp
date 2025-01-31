@@ -10,6 +10,7 @@
 \log		14/09/24 - Created file
 			21/11/24 - Added new functions to lua to interface with C++ functions
 			17/01/25 - Added support for array data
+			30/01/25 - Added new functions to lua to interface with C++ functions
 */
 //========================================================================================//
 
@@ -493,6 +494,11 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return services.GetScriptingManager().GetData(key);
 		});
 
+	luaInterpretor.set_function("ClearGlobalData", [&services]()
+		{
+			services.GetScriptingManager().ClearAllData();
+		});
+
 	// Get the data from data component using \n and = as seperators
 	luaInterpretor.set_function("GetObjectData", [&services, &luaInterpretor](size_t identifier)
 		{
@@ -717,6 +723,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("QuitApplication", [&services]()
 		{
 			services.GetSceneManager().SetGameState(Engine::GameState::Stopping);
+			services.GetScriptingManager().ClearAllData();
 		});
 
 	// Get the name of the current scene

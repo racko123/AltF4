@@ -92,6 +92,7 @@ void Editor::GameEditor::DrawEditorGUI()
 				if (ImGui::MenuItem("Stop"))
 				{
 					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+					gameEngine_.GetScriptingManager().ClearAllData();
 					ImGui::SetWindowFocus("Scene View");
 				}
 			}

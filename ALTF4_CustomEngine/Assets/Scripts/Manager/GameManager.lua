@@ -10,11 +10,32 @@ local GameManager = {}
 -----------
 
 function GameManager:Start(identifier)
-	SetGlobalData("GameState", "Running")
     ProxyResume()
+
+    SetGlobalData("PlayerHealth", 3)
+    SetGlobalData("PlayerWeapon", 1)
+
+    -- Set player position if player has gone through portal
+    if spawnID ~= 0 then
+        local player = FindObject("Player_Instance")
+        local transform = GetTransform(player)
+        transform.position = spawnPosition
+    end
 end
 
-function GameManager:Update(identifier)
+function GameManager:Update(identifier)   
+    if Input:CheckKeyTriggered(KEY_1) then
+        SetGlobalData("PlayerWeapon", 1)
+        local weapon = FindObject("WeaponLogic")
+        ChangeBehaviour(weapon, "PlayerWeaponA")
+    end
+
+    if Input:CheckKeyTriggered(KEY_2) then
+        SetGlobalData("PlayerWeapon", 2)
+        local weapon = FindObject("WeaponLogic")
+        ChangeBehaviour(weapon, "PlayerWeaponB")
+    end  
+
     if Input:CheckKeyTriggered(KEY_ESCAPE) then
         if GetGlobalData("GameState") == "Running" then
             SetGlobalData("GameState", "Paused")
