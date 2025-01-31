@@ -13,10 +13,14 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            100.0,
-            100.0
+            500.0,
+            500.0
         ],
         "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "Spawner_Inactive",
+        "ShaderReference": "texture"
     },
     "LogicComponent": {
         "Behaviour": "EnemySpawner"
