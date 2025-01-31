@@ -578,7 +578,7 @@
                 "EnableReflection": false
             },
             "DataComponent": {
-                "Data": "id = 3\nscene = RoomA"
+                "Data": "id = 3\nscene = RoomC"
             }
         },
         {

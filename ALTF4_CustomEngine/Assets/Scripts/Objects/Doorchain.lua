@@ -20,7 +20,10 @@ function Doorchain:Update(identifier)
     local animation = GetAnimation(identifier)
 
     if open == true then
-        animation.current = "open"
+        local data = GetObjectData(identifier)
+        if data.permanentLock == "false" then
+            animation.current = "open"
+        end
     end
 
     -- Destroy object when open animation is done

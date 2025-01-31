@@ -3,8 +3,7 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                44,
-                51
+                44
             ]
         },
         "1:Background": {
@@ -18,7 +17,6 @@
                 29,
                 30,
                 55,
-                53,
                 52,
                 56,
                 54,
@@ -687,32 +685,6 @@
             }
         },
         {
-            "ID": 51,
-            "Name": "PortalSpawnPoint_Instance_1",
-            "Prefab": "PortalSpawnPoint",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    0.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    0.0,
-                    0.0
-                ],
-                "Tag": 0
-            },
-            "DataComponent": {
-                "Data": "id = 1"
-            }
-        },
-        {
             "ID": 52,
             "Name": "PortalSpawnPoint_Instance_2",
             "Prefab": "PortalSpawnPoint",
@@ -736,41 +708,6 @@
             },
             "DataComponent": {
                 "Data": "id = 2"
-            }
-        },
-        {
-            "ID": 53,
-            "Name": "Door_Instance_Top_1",
-            "Prefab": "Door",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    -260.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    290.0
-                ],
-                "Tag": 0
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": true,
-                "EnableReflection": false
-            },
-            "DataComponent": {
-                "Data": "id = 1\nscene = RoomA"
             }
         },
         {
@@ -833,6 +770,9 @@
                     192.0
                 ],
                 "Tag": 0
+            },
+            "DataComponent": {
+                "Data": "permanentLock = true"
             }
         },
         {
