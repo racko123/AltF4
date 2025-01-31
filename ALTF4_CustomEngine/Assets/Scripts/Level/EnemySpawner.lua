@@ -1,6 +1,9 @@
 local EnemySpawner = {}
 EnemyTable = {}
 
+local ActiveSpawner = "Spawner_Active"
+local InactiveSpawner = "Spawner_Inactive"
+
 
 function EnemySpawner:Start(identifier)
     -- Initialize
@@ -8,9 +11,12 @@ function EnemySpawner:Start(identifier)
     {
         spawnCount = 1,
         coolDown = 2,
-        currentSpawnTime = 1,
+        currentSpawnTime = 2,
         enemyNames = {},
-        enemySpawnIndex = 1
+        enemySpawnIndex = 1,
+        activeTextureTime = 0.3,
+        currentActiveTextureTime = 0.3,
+        active = false
     }
 
     -- Get data component of spawner
@@ -68,28 +74,20 @@ function EnemySpawner:SpawnEnemy(identifier)
         return
     end
 
-    -- If the spawner can spawn
-    if EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
-        -- Choose random enemy from list
-        local enemyIndex =  RandomInt(1, #spawnData.enemyNames)
-        local enemy = spawnData.enemyNames[enemyIndex]
+    -- Choose random enemy from list
+    local enemyIndex =  RandomInt(1, #spawnData.enemyNames)
+    local enemy = spawnData.enemyNames[enemyIndex]
 
-        -- Spawn the enemy
-        local position = GetTransform(identifier).position
-        CreateInstanceWithParams(enemy, position, "2:Middleground")
+    -- Spawn the enemy
+    local position = GetTransform(identifier).position
+    CreateInstanceWithParams(enemy, position, "2:Middleground")
 
-        -- Update Spawn Data
-        spawnData.spawnCount = spawnData.spawnCount - 1
-        spawnData.currentSpawnTime = spawnData.coolDown
-        -- Log("Pos " .. position.x .. " " .. position.y)
-        -- Log("identifier " .. identifier)
-        --PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
-
-        -- Destroy Object if it has spawned all mosnters
-        if spawnData.spawnCount <= 0 then
-            DestroyObject(identifier)
-        end
-    end
+    -- Update Spawn Data
+    spawnData.spawnCount = spawnData.spawnCount - 1
+    spawnData.currentSpawnTime = spawnData.coolDown
+    -- Log("Pos " .. position.x .. " " .. position.y)
+    -- Log("identifier " .. identifier)
+    --PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
 end
 
 
@@ -101,10 +99,29 @@ function EnemySpawner:Update(identifier)
         spawnData.currentSpawnTime = spawnData.currentSpawnTime - DeltaTime()
     end
 
+    -- Set Texture for active spawn circle
+    if spawnData.spawnCount > 0  and spawnData.currentSpawnTime < EnemyTable[identifier].coolDown / 2 then
+        SetTexture(identifier, ActiveSpawner)
+    end
+
+
+
     -- Spawn the enemy 
     if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
+        PlayAudioOneShot("Slime_Move 1", 0.5)
         EnemySpawner:SpawnEnemy(identifier)
+        spawnData.active = true
 
+    end
+
+    if spawnData.active == true then
+        spawnData.currentActiveTextureTime = spawnData.currentActiveTextureTime - DeltaTime()
+        if spawnData.currentActiveTextureTime <= 0 then 
+            spawnData.currentActiveTextureTime = spawnData.activeTextureTime
+            spawnData.active = false
+            SetTexture(identifier, InactiveSpawner)
+            
+        end
     end
 end
 

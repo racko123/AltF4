@@ -1,9 +1,14 @@
 {
-    "MainCamera": 31,
+    "MainCamera": 27,
     "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                43
+            ]
+        },
         "1:Background": {
             "ID": [
-                23
+                22
             ]
         },
         "2:Middleground": {
@@ -26,49 +31,62 @@
         "3:Foreground": {
             "ID": [
                 24,
-                25
+                25,
+                27,
+                28,
+                29,
+                52,
+                50,
+                53,
+                51,
+                54,
+                55
             ]
         },
         "4:BackInterface": {
             "ID": [
-                47,
-                48,
-                49,
-                50
+                43,
+                44,
+                45,
+                46
             ]
         },
         "5:UserInterface": {
             "ID": [
-                52,
-                51
+                48,
+                47
             ]
         },
         "8:Cursor": {
             "ID": [
-                34
+                30
             ]
         },
         "MainCollision": {
             "ID": [
+                33,
+                35,
+                32,
+                31,
+                27,
+                34,
                 37,
                 39,
                 36,
                 35,
                 31,
                 38,
+                39,
+                40,
                 41,
                 42,
-                43,
-                44,
-                45,
-                46,
-                40
+                36
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 23,
+            "ID": 22,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TransformComponent": {
@@ -143,30 +161,7 @@
             "Prefab": "RoomManager"
         },
         {
-            "ID": 27,
-            "Name": "EnemySpawner_Instance",
-            "Prefab": "EnemySpawner",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    2184.813720703125,
-                    -43.459197998046875
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    100.0,
-                    100.0
-                ],
-                "Tag": 0
-            }
-        },
-        {
-            "ID": 28,
+            "ID": 24,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -174,17 +169,17 @@
             }
         },
         {
-            "ID": 29,
+            "ID": 25,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         },
         {
-            "ID": 30,
+            "ID": 26,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 31,
+            "ID": 27,
             "Name": "Player_Instance",
             "Prefab": "Player",
             "TransformComponent": {
@@ -207,7 +202,7 @@
             }
         },
         {
-            "ID": 32,
+            "ID": 28,
             "Name": "Beholder_Instance",
             "Prefab": "Beholder",
             "TransformComponent": {
@@ -230,7 +225,7 @@
             }
         },
         {
-            "ID": 33,
+            "ID": 29,
             "Name": "Slime_Instance",
             "Prefab": "Slime",
             "TransformComponent": {
@@ -253,12 +248,12 @@
             }
         },
         {
-            "ID": 34,
+            "ID": 30,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 35,
+            "ID": 31,
             "Name": "WallCollider_Instance_1",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -281,7 +276,7 @@
             }
         },
         {
-            "ID": 36,
+            "ID": 32,
             "Name": "WallCollider_Instance_2",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -304,7 +299,7 @@
             }
         },
         {
-            "ID": 37,
+            "ID": 33,
             "Name": "WallCollider_Instance_3",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -327,7 +322,7 @@
             }
         },
         {
-            "ID": 38,
+            "ID": 34,
             "Name": "WallCollider_Instance_4",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -350,7 +345,7 @@
             }
         },
         {
-            "ID": 39,
+            "ID": 35,
             "Name": "WallCollider_Instance_5",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -373,7 +368,7 @@
             }
         },
         {
-            "ID": 40,
+            "ID": 36,
             "Name": "WallCollider_Instance_6",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -396,7 +391,7 @@
             }
         },
         {
-            "ID": 41,
+            "ID": 37,
             "Name": "WallCollider_Instance_7",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -419,7 +414,7 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 38,
             "Name": "WallCollider_Instance_8",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -442,7 +437,7 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 39,
             "Name": "WallCollider_Instance_9",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -465,7 +460,7 @@
             }
         },
         {
-            "ID": 44,
+            "ID": 40,
             "Name": "WallCollider_Instance_10",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -488,7 +483,7 @@
             }
         },
         {
-            "ID": 45,
+            "ID": 41,
             "Name": "WallCollider_Instance_11",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -511,7 +506,7 @@
             }
         },
         {
-            "ID": 46,
+            "ID": 42,
             "Name": "WallCollider_Instance_12",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -534,7 +529,7 @@
             }
         },
         {
-            "ID": 47,
+            "ID": 43,
             "Name": "HUD_Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -566,7 +561,7 @@
             }
         },
         {
-            "ID": 48,
+            "ID": 44,
             "Name": "HUD_Heart_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -598,7 +593,7 @@
             }
         },
         {
-            "ID": 49,
+            "ID": 45,
             "Name": "HUD_Heart_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -630,7 +625,7 @@
             }
         },
         {
-            "ID": 50,
+            "ID": 46,
             "Name": "HUD_Heart_3",
             "TransformComponent": {
                 "FollowParent": false,
@@ -662,7 +657,7 @@
             }
         },
         {
-            "ID": 51,
+            "ID": 47,
             "Name": "HUD_UltimateBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -694,7 +689,7 @@
             }
         },
         {
-            "ID": 52,
+            "ID": 48,
             "Name": "HUD_Weapon",
             "TransformComponent": {
                 "FollowParent": false,
@@ -726,67 +721,15 @@
             }
         },
         {
-            "ID": 53,
+            "ID": 49,
             "Name": "WeaponLogic",
             "LogicComponent": {
                 "Behaviour": "PlayerWeaponA"
             }
         },
         {
-            "ID": 54,
-            "Name": "PortalSpawnPoint_Instance",
-            "Prefab": "PortalSpawnPoint",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    1200.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    0.0,
-                    0.0
-                ],
-                "Tag": 0
-            },
-            "DataComponent": {
-                "Data": "id = 1"
-            }
-        },
-        {
-            "ID": 55,
-            "Name": "PortalSpawnPoint_Instance",
-            "Prefab": "PortalSpawnPoint",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    0.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    0.0,
-                    0.0
-                ],
-                "Tag": 0
-            },
-            "DataComponent": {
-                "Data": "id = 2"
-            }
-        },
-        {
-            "ID": 56,
-            "Name": "PortalSpawnPoint_Instance",
+            "ID": 50,
+            "Name": "PortalSpawnPoint_Instance_2",
             "Prefab": "PortalSpawnPoint",
             "TransformComponent": {
                 "FollowParent": false,
@@ -807,151 +750,12 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "id = 3"
+                "Data": "id = 2"
             }
         },
         {
-            "ID": 57,
-            "Name": "PortalSpawnPoint_Instance",
-            "Prefab": "PortalSpawnPoint",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    -180.0,
-                    650.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    0.0,
-                    0.0
-                ],
-                "Tag": 0
-            },
-            "DataComponent": {
-                "Data": "id = 4"
-            }
-        },
-        {
-            "ID": 58,
-            "Name": "Door_Instance",
-            "Prefab": "Door",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    -260.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    290.0
-                ],
-                "Tag": 0
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": true,
-                "EnableReflection": false
-            },
-            "DataComponent": {
-                "Data": "id = 1\nscene = RoomA"
-            }
-        },
-        {
-            "ID": 59,
-            "Name": "Door_Instance",
-            "Prefab": "Door",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    1465.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    90.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Closedoor_down",
-                "ShaderReference": "texture"
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": true,
-                "EnableReflection": false
-            },
-            "DataComponent": {
-                "Data": "id = 2\nscene = RoomA"
-            }
-        },
-        {
-            "ID": 60,
-            "Name": "Door_Instance",
-            "Prefab": "Door",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    -430.0,
-                    650.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    90.0,
-                    192.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Closedoor_left",
-                "ShaderReference": "texture"
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": true,
-                "EnableReflection": false
-            },
-            "DataComponent": {
-                "Data": "id = 3\nscene = RoomA"
-            }
-        },
-        {
-            "ID": 61,
-            "Name": "Door_Instance",
+            "ID": 51,
+            "Name": "Door_Instance_Right_2",
             "Prefab": "Door",
             "TransformComponent": {
                 "FollowParent": false,
@@ -985,12 +789,12 @@
                 "EnableReflection": false
             },
             "DataComponent": {
-                "Data": "id = 4\nscene = RoomA"
+                "Data": "id = 2\nscene = RoomB"
             }
         },
         {
-            "ID": 62,
-            "Name": "DoorChain_Instance",
+            "ID": 52,
+            "Name": "DoorChain_Instance_Top",
             "Prefab": "DoorChain",
             "TransformComponent": {
                 "FollowParent": false,
@@ -1009,57 +813,14 @@
                     192.0
                 ],
                 "Tag": 0
+            },
+            "DataComponent": {
+                "Data": "permanentLock = true"
             }
         },
         {
-            "ID": 63,
-            "Name": "DoorChain_Instance",
-            "Prefab": "DoorChain",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    1450.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    170.0,
-                    110.0
-                ],
-                "Tag": 0
-            }
-        },
-        {
-            "ID": 64,
-            "Name": "DoorChain_Instance",
-            "Prefab": "DoorChain",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    -415.0,
-                    650.0
-                ],
-                "Rotation": 90.0,
-                "Scale": [
-                    170.0,
-                    130.0
-                ],
-                "Tag": 0
-            }
-        },
-        {
-            "ID": 65,
-            "Name": "DoorChain_Instance",
+            "ID": 53,
+            "Name": "DoorChain_Instance_Right",
             "Prefab": "DoorChain",
             "TransformComponent": {
                 "FollowParent": false,
@@ -1076,6 +837,55 @@
                 "Scale": [
                     170.0,
                     130.0
+                ],
+                "Tag": 0
+            }
+        },
+        {
+            "ID": 54,
+            "Name": "EnemySpawner_Instance",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    871.212646484375,
+                    115.96382141113281
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    500.0,
+                    500.0
+                ],
+                "Tag": 0
+            },
+            "DataComponent": {
+                "Data": "enemies = { Slime }\nenemyCount = 1"
+            }
+        },
+        {
+            "ID": 55,
+            "Name": "EnemySpawner_Instance",
+            "Prefab": "EnemySpawner",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    2027.875,
+                    621.446044921875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    500.0,
+                    500.0
                 ],
                 "Tag": 0
             }

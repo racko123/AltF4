@@ -117,6 +117,27 @@ function PlayerController:Start(identifier)
 end
 
 function PlayerController:Update(identifier)
+    SetGlobalData("PlayerHealth", 3)
+    SetGlobalData("PlayerWeapon", 1)
+
+    initialized = false
+    
+
+end
+
+function PlayerController:Update(identifier)
+
+    -- Set player position if player has gone through portal
+    if initialized == false and spawnID ~= 0 then
+        initialized = true
+        Log("SpawnID: " .. spawnID)
+        Log("SpawnPos: " .. spawnPosition.x .. " " .. spawnPosition.y )
+        local transform = GetTransform(identifier)
+        transform.position = spawnPosition
+    end
+
+    
+
     if GetGlobalData("GameState") == "Dead" then
         local animation = GetAnimation(identifier)     
         if not animation.isActive then

@@ -3,18 +3,6 @@ local PortalSpawnPoint = {}
 
 
 function PortalSpawnPoint:Start(identifier)
-
-
-    
-end
-
-
-
-function PortalSpawnPoint:Update(identifier)
-
-end
-
-function PortalSpawnPoint:Exit(identifier)
     local data = GetObjectData(identifier)
     if data.id == -1 then 
         Log("Please set portal spawn point id for object: " .. identifier)
@@ -25,6 +13,16 @@ function PortalSpawnPoint:Exit(identifier)
         local position = GetTransform(identifier).position
         spawnPosition = position
     end
+end
+
+
+
+function PortalSpawnPoint:Update(identifier)
+
+end
+
+function PortalSpawnPoint:Exit(identifier)
+
 end
 
 return PortalSpawnPoint
