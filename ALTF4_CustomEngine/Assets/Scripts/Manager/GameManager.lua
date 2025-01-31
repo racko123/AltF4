@@ -10,6 +10,7 @@ local GameManager = {}
 -----------
 
 function GameManager:Start(identifier)
+	SetGlobalData("GameState", "Running")
     ProxyResume()
 
     SetGlobalData("PlayerHealth", 3)
