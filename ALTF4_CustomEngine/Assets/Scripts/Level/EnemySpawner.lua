@@ -108,8 +108,10 @@ function EnemySpawner:Update(identifier)
 
     -- Spawn the enemy 
     if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
+        PlayAudioOneShot("Slime_Move 1", 0.5)
         EnemySpawner:SpawnEnemy(identifier)
         spawnData.active = true
+
     end
 
     if spawnData.active == true then
@@ -118,6 +120,7 @@ function EnemySpawner:Update(identifier)
             spawnData.currentActiveTextureTime = spawnData.activeTextureTime
             spawnData.active = false
             SetTexture(identifier, InactiveSpawner)
+            
         end
     end
 end
