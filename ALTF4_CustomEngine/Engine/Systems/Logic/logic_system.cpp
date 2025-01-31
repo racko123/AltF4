@@ -130,7 +130,7 @@ void Engine::LogicSystem::Update()
 	{
 		for (size_t identifier : COMPONENT_MANAGER.GetComponentPool<LogicComponent>().GetAllActiveObjectIndexes())
 		{
-			//if (GAME_OBJECT_MANAGER.IsGameObjectActive(identifier) == false) continue;
+			if (GAME_OBJECT_MANAGER.IsGameObjectActive(identifier) == false) continue;
 
 			LogicComponent& component = GAME_OBJECT_MANAGER.GetComponent<LogicComponent>(identifier);
 

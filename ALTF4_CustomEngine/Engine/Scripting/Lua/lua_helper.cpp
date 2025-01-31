@@ -723,7 +723,6 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("QuitApplication", [&services]()
 		{
 			services.GetSceneManager().SetGameState(Engine::GameState::Stopping);
-			services.GetScriptingManager().ClearAllData();
 		});
 
 	// Get the name of the current scene
