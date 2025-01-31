@@ -170,7 +170,7 @@
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
-                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+                "Data": "bgmFile = Game\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
             }
         },
         {
