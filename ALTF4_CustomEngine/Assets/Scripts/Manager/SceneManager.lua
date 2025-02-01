@@ -21,7 +21,7 @@ function SceneManager:LoadScene(identifier, table)
     Log("Loading Scene: " .. table.sceneName)
     SetGlobalData("GameState", "Loading")
     sceneName = table.sceneName
-    SceneManager:StartFade(true, 2)
+    SceneManager:StartFade(true, 1)
 end
 
 function SceneManager:StartFade(fadeIn, duration)
@@ -32,9 +32,9 @@ function SceneManager:StartFade(fadeIn, duration)
 
     local cameraPosition = GetCameraPosition()
 
-    if Fader then
-        DestroyObject(Fader)
-    end
+    --if Fader then
+    --    DestroyObject(Fader)
+    --end
 
     Fader = CreateInstanceWithParams("Fader", cameraPosition, "7:Overlay")
     local faderColor = GetColor(Fader)
@@ -66,14 +66,15 @@ function SceneManager:Fading()
     end
 
     if fadeTimer >= fadeDuration then
-        isFading = false
-        DestroyObject(Fader)
-        Fader = nil
+        isFading = false  
 
         if sceneName == "Quit" then
             QuitApplication()
         elseif sceneName ~= "" then
             LoadScene(sceneName)
+        else
+            DestroyObject(Fader)
+            Fader = nil
         end
     end
 end

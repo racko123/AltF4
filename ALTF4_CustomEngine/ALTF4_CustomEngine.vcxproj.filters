@@ -406,5 +406,9 @@
     <None Include="Assets\Scripts\RangeEnemyScript.lua" />
     <None Include="Assets\Prefabs\Beholder.json" />
     <None Include="Assets\Scripts\AI\MeleeEnemy.lua" />
+    <None Include="Assets\Levels\Credits.json" />
+    <None Include="Assets\Scripts\UI\SliderScript.lua" />
+    <None Include="Assets\Levels\Options.json" />
+    <None Include="Assets\Scripts\UI\FullscreenToggleScript.lua" />
   </ItemGroup>
 </Project>

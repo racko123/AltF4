@@ -92,6 +92,7 @@ void Editor::GameEditor::DrawEditorGUI()
 				if (ImGui::MenuItem("Stop"))
 				{
 					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+					gameEngine_.GetScriptingManager().ClearAllData();
 					ImGui::SetWindowFocus("Scene View");
 				}
 			}
@@ -1696,6 +1697,9 @@ void Editor::GameEditor::DrawInspector()
 					{
 						texture.modelRef_ = textureList[currentTextureIndex];
 					}
+
+					ImGui::Text("Enable Post Processing:");
+					ImGui::Checkbox("##PostProcessing", &texture.enablePostProcessing);
 
 					// Layer
 					//ImGui::Text("Render Layer:");

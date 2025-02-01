@@ -41,24 +41,29 @@ function PlayerController:Movement(identifier)
         local collisionTargets = collision:GetTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if targetTransform.tag == 1 or targetTransform.tag == 2 then
-                local topVector = targetTransform.position - Vector2D(0, targetTransform.scale.y / 2) - transform.position
-                local bottomVector = targetTransform.position + Vector2D(0, targetTransform.scale.y / 2) - transform.position
-                local rightVector = targetTransform.position + Vector2D(targetTransform.scale.x / 2, 0) - transform.position
-                local leftVector = targetTransform.position - Vector2D(targetTransform.scale.x / 2, 0) - transform.position
+            if targetTransform.tag == 2 then
+                local topSide = targetTransform.position - Vector2D(0, targetTransform.scale.y / 2)
+                local bottomSide = targetTransform.position + Vector2D(0, targetTransform.scale.y / 2)
+                local rightSide = targetTransform.position + Vector2D(targetTransform.scale.x / 2, 0)
+                local leftSide = targetTransform.position - Vector2D(targetTransform.scale.x / 2, 0)
+
+                local topVector = topSide - transform.position
+                local bottomVector = bottomSide - transform.position
+                local rightVector = rightSide - transform.position
+                local leftVector = leftSide - transform.position
                 
                 -- have to abs transform.scale.x since it may get flipped depending on character direction
-                local xScale = math.abs(transform.scale.x) / collision.scale.x
-                local yScale = transform.scale.y / collision.scale.y
+                local xScale = math.abs(transform.scale.x) * collision.scale.x
+                local yScale = transform.scale.y * collision.scale.y
 
                 -- Check horizontal collision
                 if DotVector(rightVector, moveDirection) and DotVector(leftVector, moveDirection) then
                     if moveDirection.x > 0 then
-                        if transform.position.x < targetTransform.position.x and transform.position.x + xScale > targetTransform.position.x then
+                        if transform.position.x < targetTransform.position.x and transform.position.x + xScale > leftSide.x then
                             moveDirection.x = 0
                         end
                     elseif moveDirection.x < 0 then
-                        if transform.position.x > targetTransform.position.x and transform.position.x - xScale < targetTransform.position.x then
+                        if transform.position.x > targetTransform.position.x and transform.position.x - xScale < rightSide.x then
                             moveDirection.x = 0
                         end
                     end
@@ -67,11 +72,11 @@ function PlayerController:Movement(identifier)
                 -- Check vertical collision
                 if DotVector(topVector, moveDirection) and DotVector(bottomVector, moveDirection) then
                     if moveDirection.y > 0 then
-                        if transform.position.y < targetTransform.position.y and transform.position.y + yScale > targetTransform.position.y then
+                        if transform.position.y < targetTransform.position.y and transform.position.y + yScale > topSide.y then
                             moveDirection.y = 0
                         end
                     elseif moveDirection.y < 0 then
-                        if transform.position.y > targetTransform.position.y and transform.position.y - yScale < targetTransform.position.y then
+                        if transform.position.y > targetTransform.position.y and transform.position.y - yScale < bottomSide.y then
                             moveDirection.y = 0
                         end
                     end
@@ -115,44 +120,34 @@ function PlayerController:Collision(identifier)
 end
 
 function PlayerController:Start(identifier)
-    SetGlobalData("PlayerHealth", 3)
-    SetGlobalData("PlayerWeapon", 1)
+    initialized = false
     
+end
+
+
+function PlayerController:Update(identifier)
+
     -- Set player position if player has gone through portal
-    if spawnID ~= 0 then
+    if initialized == false and spawnID ~= 0 then
+        initialized = true
+        Log("SpawnID: " .. spawnID)
+        Log("SpawnPos: " .. spawnPosition.x .. " " .. spawnPosition.y )
         local transform = GetTransform(identifier)
         transform.position = spawnPosition
     end
-end
-
-function PlayerController:Update(identifier)
 
     
 
     if GetGlobalData("GameState") == "Dead" then
-        local animation = GetAnimation(identifier)
-        
+        local animation = GetAnimation(identifier)     
         if not animation.isActive then
             CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Menu" })
         end
-
         return
     end
 
     if GetGlobalData("GameState") ~= "Running" then
         return
-    end
-
-    if Input:CheckKeyTriggered(KEY_1) then
-        SetGlobalData("PlayerWeapon", 1)
-        local weapon = FindObject("WeaponLogic")
-        ChangeBehaviour(weapon, "PlayerWeaponA")
-    end
-
-    if Input:CheckKeyTriggered(KEY_2) then
-        SetGlobalData("PlayerWeapon", 2)
-        local weapon = FindObject("WeaponLogic")
-        ChangeBehaviour(weapon, "PlayerWeaponB")
     end
     
     -- player movement

@@ -1,0 +1,31 @@
+{
+  "Name": "Slider",
+  "TransformComponent": {
+    "FollowParent": false,
+    "LocalPosition": [
+      0.0,
+      0.0
+    ],
+    "Parent": 0,
+    "Position": [
+      0.0,
+      0.0
+    ],
+    "Rotation": 0.0,
+    "Scale": [
+      1536.0,
+      192.0
+    ],
+    "Tag": 0
+  },
+  "TextureComponent": {
+    "ModelReference": "Options_SliderBackground",
+    "ShaderReference": "texture"
+  },
+  "LogicComponent": {
+    "Behaviour": "SliderScript"
+  },
+  "DataComponent": {
+    "Data": "scriptName = OptionsPopUp\nfunctionName = OpenPopUp"
+  }
+}

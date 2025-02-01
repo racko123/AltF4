@@ -84,7 +84,7 @@ namespace Engine
 		void InitialiseColorCircle();
 
 		// Render with texture
-		void DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader);
+		void DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader, bool enablePostProcessing);
 
 		// Render with particles
 		void DrawParticle(glm::mat3 const& transformMatrix, int emissionType, int particleCount, int directions, 
