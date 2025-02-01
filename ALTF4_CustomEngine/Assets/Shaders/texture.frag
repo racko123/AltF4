@@ -10,6 +10,7 @@ uniform bool enablePostProcessing;
 #define MAX_LIGHTS 20
 vec4 ambientLightColor = vec4(0.1, 0.1, 0.1, 1.0);
 
+uniform vec4 lightSourceColors[MAX_LIGHTS];
 uniform vec4 lightSources[MAX_LIGHTS];
 uniform int lightCount;
 
@@ -29,7 +30,7 @@ void main()
     {
         vec4 texColor = texture(uTex2d, vTexCoord);
         float totalLight = 0.0;
-
+        vec4 totalLightColor = vec4(0.0, 0.0, 0.0, 0.0);
         for (int i = 0; i < lightCount; i++) 
         {
             float dist = length(vPosition - lightSources[i].xy);
@@ -37,12 +38,14 @@ void main()
             if (dist < lightSources[i].z) 
             {
                 float intensity = 1.0 - (dist / lightSources[i].z);
-                totalLight += intensity * intensity * lightSources[i].w;
+                intensity = intensity * intensity; // quadratic fall off
+                totalLight += intensity * lightSources[i].w;
+                totalLightColor += lightSourceColors[i] * intensity * lightSources[i].w;
             }
         }
 
         totalLight = clamp(totalLight, 0.0, 1.0);
-        vec4 color = mix(texColor * ambientLightColor, texColor, totalLight);
+        vec4 color = mix(texColor * ambientLightColor, texColor * totalLightColor, totalLight);
 
         // Initialise values
         float ambientOcclusion = 0.0;

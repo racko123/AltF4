@@ -1828,6 +1828,9 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Brightness");
 					ImGui::InputFloat("##Brightness", &light.brightness);
 
+					ImGui::Text("Color:");
+					ImGui::InputFloat4("##Color", light.color);
+
 					// Remove Component
 					if (ImGui::Button("Remove Light"))
 					{

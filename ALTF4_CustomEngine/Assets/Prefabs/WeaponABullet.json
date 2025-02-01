@@ -38,7 +38,13 @@
     },
     "LightComponent": {
         "range": 0.30000001192092896,
-        "brightness": 1.0
+        "brightness": 0.5,
+        "RGBAColor": [
+            0.6779999732971191,
+            0.847000002861023,
+            0.9020000100135803,
+            1.0
+        ]
     },
     "LogicComponent": {
         "Behaviour": "WeaponABullet"

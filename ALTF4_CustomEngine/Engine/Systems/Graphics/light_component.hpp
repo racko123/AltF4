@@ -39,6 +39,7 @@ namespace Engine
 			// Currently only treated as a point light
 			float brightness = 1.0f;
 			float range = 1.0f;
+			Color4D color = PresetColor::COLOR_WHITE;
 	};
 }
 

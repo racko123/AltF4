@@ -463,6 +463,9 @@ namespace Engine
 		{
 			glUniform4fv(glGetUniformLocation(componentShader.GetProgramHandle(), "lightSources"),
 				static_cast<GLsizei>(lightSources.size()), glm::value_ptr(lightSources[0]));
+
+			glUniform4fv(glGetUniformLocation(componentShader.GetProgramHandle(), "lightSourceColors"),
+				static_cast<GLsizei>(lightSourceColors.size()), glm::value_ptr(lightSourceColors[0]));
 		}
 
 		// Get the model and bind the VAO

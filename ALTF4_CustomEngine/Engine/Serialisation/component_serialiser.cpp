@@ -130,6 +130,8 @@ namespace Engine
 	{
 		jsonFile["range"] = component.range;
 		jsonFile["brightness"] = component.brightness;
+		jsonFile["RGBAColor"] = { component.color.red ,component.color.green,
+								  component.color.blue ,component.color.alpha };
 	}
 
 	// Deserialises the data in LightComponent
@@ -137,6 +139,10 @@ namespace Engine
 	{
 		component.range = GetData<float>(jsonFile, "range", component.range);
 		component.brightness = GetData<float>(jsonFile, "brightness", component.brightness);
+		component.color.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.color.red);
+		component.color.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.color.green);
+		component.color.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.color.blue);
+		component.color.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.color.alpha);
 	}
 
 	// Serialises the data in CollisionComponent

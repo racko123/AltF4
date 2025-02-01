@@ -142,6 +142,7 @@ namespace Engine
 
 			// Accumulate all light sources
 			GRAPHICS_MANAGER.lightSources.clear();
+			GRAPHICS_MANAGER.lightSourceColors.clear();
 			for (auto& index : lightPool.GetAllActiveObjectIndexes())
 			{
 				if (transformPool.IsObjectActive(index) == false)
@@ -161,6 +162,8 @@ namespace Engine
 						lightPool.GetObjectReference(index).range, 
 						lightPool.GetObjectReference(index).brightness)
 				);
+
+				GRAPHICS_MANAGER.lightSourceColors.push_back(lightPool.GetObjectReference(index).color);
 			}
 		}
 	}
