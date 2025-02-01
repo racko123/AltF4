@@ -457,6 +457,14 @@ namespace Engine
 		// Set post processing
 		componentShader.SetShaderUniform("enablePostProcessing", enablePostProcessing);
 
+		// Light sources
+		componentShader.SetShaderUniform("lightCount", static_cast<GLint>(lightSources.size()));
+		if (lightSources.size() > 0)
+		{
+			glUniform4fv(glGetUniformLocation(componentShader.GetProgramHandle(), "lightSources"),
+				static_cast<GLsizei>(lightSources.size()), glm::value_ptr(lightSources[0]));
+		}
+
 		// Get the model and bind the VAO
 		Model& componentModel = models_[model];
 		glBindVertexArray(componentModel.vaoID_);

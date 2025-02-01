@@ -33,6 +33,8 @@ namespace Engine
 		COMPONENT_MANAGER.RegisterComponent<Engine::ColorComponent>("ColorComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::TextComponent>("TextComponent");
 		COMPONENT_MANAGER.RegisterComponent<Engine::ParticleComponent>("ParticleComponent");
+		COMPONENT_MANAGER.RegisterComponent<Engine::LightComponent>("LightComponent");
+
 		SetBackgroundColor(0.0f, 0.0f, 0.0f, 0.0f);
 		glViewport(0, 0, Window::GLFWApplication::windowWidth, Window::GLFWApplication::windowHeight);
 
@@ -74,6 +76,7 @@ namespace Engine
 		auto& colorPool = COMPONENT_MANAGER.GetComponentPool<ColorComponent>();
 		auto& textPool = COMPONENT_MANAGER.GetComponentPool<TextComponent>();
 		auto& animationPool = COMPONENT_MANAGER.GetComponentPool<AnimationComponent>();
+		auto& lightPool = COMPONENT_MANAGER.GetComponentPool<LightComponent>();
 
 		//if (GRAPHICS_MANAGER.objectChangedFlag)
 		{
@@ -135,6 +138,29 @@ namespace Engine
 					{
 						return a.first < b.first;
 					});
+			}
+
+			// Accumulate all light sources
+			GRAPHICS_MANAGER.lightSources.clear();
+			for (auto& index : lightPool.GetAllActiveObjectIndexes())
+			{
+				if (transformPool.IsObjectActive(index) == false)
+				{
+					continue;
+				}
+
+				glm::mat3 viewMatrix = CAMERA_MANAGER.GetActiveCameraMatrix();
+				glm::vec2 lightPositionWorld = glm::vec2
+				(
+					transformPool.GetObjectReference(index).position.x - (Window::GLFWApplication::windowHeight * Window::GLFWApplication::windowAspectRatio / 2.0f),
+					(Window::GLFWApplication::windowDefaultHeight / 2.0f) - transformPool.GetObjectReference(index).position.y
+				);
+				glm::vec2 lightPositionView = glm::vec2(viewMatrix * glm::vec3(lightPositionWorld, 1.0f));
+				GRAPHICS_MANAGER.lightSources.push_back(
+					glm::vec4(lightPositionView, 
+						lightPool.GetObjectReference(index).range, 
+						lightPool.GetObjectReference(index).brightness)
+				);
 			}
 		}
 	}

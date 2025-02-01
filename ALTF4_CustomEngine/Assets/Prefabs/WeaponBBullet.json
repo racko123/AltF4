@@ -52,6 +52,10 @@
         "ModelReference": "square",
         "ShaderReference": "particle"
     },
+    "LightComponent": {
+        "range": 0.30000001192092896,
+        "brightness": 1.0
+    },
     "LogicComponent": {
         "Behaviour": "WeaponBBullet"
     },

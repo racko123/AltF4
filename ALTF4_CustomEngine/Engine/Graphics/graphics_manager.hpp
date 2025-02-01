@@ -200,6 +200,9 @@ namespace Engine
 		//};
 		//std::vector<const char*> renderOrderNames;
 		std::vector<glm::mat3> instanceTransformMatrix;
+
+		std::vector<glm::vec4> lightSources;
+
 		// counts for draw calls
 		GLuint drawCallTextCount;
 		GLuint drawCallTextureCount;

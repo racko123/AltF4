@@ -21,7 +21,7 @@
     "TextureComponent": {
         "ModelReference": "Spawner_Inactive",
         "ShaderReference": "texture",
-        "EnablePostProcessing": false
+        "EnablePostProcessing": true
     },
     "LogicComponent": {
         "Behaviour": "EnemySpawner"

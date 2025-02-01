@@ -125,6 +125,20 @@ namespace Engine
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
 	}
 
+	// Serialises the data in LightComponent
+	void ComponentSerialiser::Serialise(LightComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["range"] = component.range;
+		jsonFile["brightness"] = component.brightness;
+	}
+
+	// Deserialises the data in LightComponent
+	void ComponentSerialiser::Deserialise(LightComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		component.range = GetData<float>(jsonFile, "range", component.range);
+		component.brightness = GetData<float>(jsonFile, "brightness", component.brightness);
+	}
+
 	// Serialises the data in CollisionComponent
 	void ComponentSerialiser::Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile) 
 	{

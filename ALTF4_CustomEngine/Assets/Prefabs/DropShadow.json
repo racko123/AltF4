@@ -29,6 +29,10 @@
         ],
         "Layer": 0
     },
+    "LightComponent": {
+        "range": 0.5,
+        "brightness": 1.0
+    },
     "LogicComponent": {
         "Behaviour": "Follow"
     }
