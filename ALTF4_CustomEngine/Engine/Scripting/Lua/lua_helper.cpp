@@ -434,7 +434,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"Pause", &AudioComponent::SetPause,
 		"Toggle", &AudioComponent::TogglePause,
 		"SetVolume", &AudioComponent::SetVolume,
-		"SetUp", &AudioComponent::SetUpAudio
+		"SetUp", &AudioComponent::SetUpAudio,
+		"isPaused", &AudioComponent::isPaused
 	);
 
 	// Set Master Volume

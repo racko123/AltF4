@@ -85,14 +85,22 @@ function PlayerController:Movement(identifier)
         end
     end
 
+    local audio = GetAudio(identifier)
+
     -- normalize direction and calculate velocity
     if moveDirection.x ~= 0 or moveDirection.y ~= 0 then
         -- ensure consistent speed in diagonal directions
         moveDirection = NormaliseVector(moveDirection)
         animation.current = "walk"
+
+        if audio.isPaused then
+            audio:Play()
+            audio:SetVolume(GetGlobalData("SFXVolume"))
+        end
     else
         moveDirection = Vector2D(0, 0)
         animation.current = "idle"
+        audio:Pause()
     end
 
     transform.position = transform.position + moveDirection * playerData.moveSpeed * DeltaTime()
@@ -116,6 +124,9 @@ function PlayerController:Collision(identifier)
         local animation = GetAnimation(identifier)
         animation.current = "death"
         animation.setToStop = true
+
+        local audio = GetAudio(identifier)
+        audio:Pause()
     end
 end
 
@@ -135,8 +146,6 @@ function PlayerController:Update(identifier)
         local transform = GetTransform(identifier)
         transform.position = spawnPosition
     end
-
-    
 
     if GetGlobalData("GameState") == "Dead" then
         local animation = GetAnimation(identifier)     
