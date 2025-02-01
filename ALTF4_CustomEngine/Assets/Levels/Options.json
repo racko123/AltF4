@@ -3,70 +3,97 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                23,
-                24,
-                32,
-                25,
-                26,
                 28,
+                24,
+                34,
+                31,
+                32,
                 29,
                 30,
-                31,
-                27,
-                33
+                33,
+                35,
+                36,
+                37
             ]
         },
         "1:Background": {
             "ID": [
-                32
+                24
             ]
         },
         "4:BackInterface": {
             "ID": [
-                23,
-                32,
-                26,
-                30
+                28,
+                24,
+                31,
+                29,
+                36,
+                37
             ]
         },
         "5:UserInterface": {
             "ID": [
-                24,
-                25,
-                28,
-                29,
-                31,
-                27,
-                33
+                34,
+                32,
+                30,
+                33,
+                35
             ]
         },
         "8:Cursor": {
             "ID": [
-                22
+                27
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 20,
-            "Name": "AudioManager_Instance",
-            "Prefab": "AudioManager",
-            "DataComponent": {
-                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+            "ID": 24,
+            "Name": "OptionsBackground",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1920.0,
+                    1080.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Background",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             }
         },
         {
-            "ID": 21,
+            "ID": 25,
+            "Name": "AudioManager_Instance",
+            "Prefab": "AudioManager",
+            "DataComponent": {
+                "Data": "bgmFile = MainMenu\n\nmasterVolume = 1.0\nbgmVolume = 0.5\nsfxVolume = 0.5"
+            }
+        },
+        {
+            "ID": 26,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 22,
+            "ID": 27,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 23,
+            "ID": 28,
             "Name": "MusicLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -88,272 +115,12 @@
             },
             "TextureComponent": {
                 "ModelReference": "Options_MusicButton",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             }
         },
         {
-            "ID": 24,
-            "Name": "MusicSliderBar",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1100.0,
-                    350.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    1536.0,
-                    192.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_SliderBackground",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 25,
-            "Name": "Back",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    900.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    246.0,
-                    60.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_BackButton",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "ButtonScript"
-            },
-            "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 246\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
-            }
-        },
-        {
-            "ID": 26,
-            "Name": "FullscreenLabel",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    880.0,
-                    700.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    510.0,
-                    60.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_FullscreenButton",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 27,
-            "Name": "Checkmark",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1215.0,
-                    700.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    72.0,
-                    60.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_Checkmark",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 28,
-            "Name": "Checkbox",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1210.0,
-                    700.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    60.0,
-                    60.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_Checkbox",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "FullscreenToggleScript"
-            },
-            "DataComponent": {
-                "Data": "shownXPosition = 1215.000\nhiddenXPosition = -3215.000"
-            }
-        },
-        {
-            "ID": 29,
-            "Name": "SFXSliderBar",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1100.0,
-                    500.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    1536.0,
-                    192.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_SliderBackground",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 30,
-            "Name": "SFXLabel",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    500.0,
-                    500.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    198.0,
-                    60.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_SFXButton",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 31,
-            "Name": "SFXSliderHandle",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1105.0,
-                    500.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    72.0,
-                    96.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_SliderButton",
-                "ShaderReference": "texture"
-            },
-            "LogicComponent": {
-                "Behaviour": "SliderScript"
-            },
-            "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 72\ndefaultY = 96\nminimumX = 650\nmaximumX = 1480\n\naudioType = sfx\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
-            }
-        },
-        {
-            "ID": 32,
-            "Name": "OptionsBackground",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.949999988079071,
-                "IsUsingExternalForces": false,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    960.0,
-                    540.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    1920.0,
-                    1080.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Options_Background",
-                "ShaderReference": "texture"
-            }
-        },
-        {
-            "ID": 33,
+            "ID": 35,
             "Name": "MusicSliderHandle",
             "TransformComponent": {
                 "FollowParent": false,
@@ -375,13 +142,254 @@
             },
             "TextureComponent": {
                 "ModelReference": "Options_SliderButton",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "SliderScript"
             },
             "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 72\ndefaultY = 96\nminimumX = 720\nmaximumX = 1470\n\naudioType = music\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
+                "Data": "defaultXdimension = 72\ndefaultYdimension = 96\n\ndefaultXposition = 1105\nminimumXposition = 740\nmaximumXposition = 1460\nminimumYposition = 325\nminimumYposition = 370\n\naudioType = music\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
+            }
+        },
+        {
+            "ID": 37,
+            "Name": "MusicSliderBar",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1100.0,
+                    350.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    876.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_SliderBackground",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            },
+            "DataComponent": {
+                "Data": "audioType = music"
+            }
+        },
+        {
+            "ID": 29,
+            "Name": "SFXLabel",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    500.0,
+                    500.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    198.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_SFXButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            }
+        },
+        {
+            "ID": 30,
+            "Name": "SFXSliderHandle",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1105.0,
+                    500.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    72.0,
+                    96.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_SliderButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            },
+            "LogicComponent": {
+                "Behaviour": "SliderScript"
+            },
+            "DataComponent": {
+                "Data": "defaultXdimension = 72\ndefaultYdimension = 96\n\ndefaultXposition = 1105\nminimumXposition = 740\nmaximumXposition = 1460\n\naudioType = sfx\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
+            }
+        },
+        {
+            "ID": 36,
+            "Name": "SFXSliderBar",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1100.0,
+                    500.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    876.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_SliderBackground",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            },
+            "DataComponent": {
+                "Data": "audioType = sfx"
+            }
+        },
+        {
+            "ID": 31,
+            "Name": "FullscreenLabel",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    880.0,
+                    700.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    510.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_FullscreenButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            }
+        },
+        {
+            "ID": 32,
+            "Name": "Checkbox",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1210.0,
+                    700.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    60.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Checkbox",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            },
+            "LogicComponent": {
+                "Behaviour": "FullscreenToggleScript"
+            },
+            "DataComponent": {
+                "Data": "shownXPosition = 1215.000\nhiddenXPosition = -3215.000"
+            }
+        },
+        {
+            "ID": 33,
+            "Name": "Checkmark",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1215.0,
+                    700.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    72.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_Checkmark",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            }
+        },
+        {
+            "ID": 34,
+            "Name": "Back",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    900.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    246.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Options_BackButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 246\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         }
     ]

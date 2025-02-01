@@ -3,7 +3,6 @@
 --@brief    This file handles button functionality including hover (enlarge), and click (shrink) behaviour for UI interactions.
 --@date     17/01/2025
 
-
 local Button = {}
 Button.currentCooldownTime = 0
 Button.cooldownDuration = 3

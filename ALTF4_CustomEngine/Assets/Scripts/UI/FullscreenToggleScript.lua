@@ -27,6 +27,7 @@ function FullscreenToggle:SwitchFullscreenMode(shownXPosition, hiddenXPosition)
 		isFullscreen = false
 		SetWindowed()
 		checkmarkTransform.position.x = hiddenXPosition
+
 	--change from windowed mode to fullscreen
 	else
 		isFullscreen = true
@@ -42,7 +43,6 @@ function FullscreenToggle:Update(identifier)
 
 	if IsPointInBox(mousePosition, transform.position, transform.scale) then
 		if Input:CheckMouseButtonTriggered(0) then
-			--name of lua script, function name
 			FullscreenToggle:SwitchFullscreenMode(checkboxData.shownXPosition, checkboxData.hiddenXPosition)
 		end
 	end

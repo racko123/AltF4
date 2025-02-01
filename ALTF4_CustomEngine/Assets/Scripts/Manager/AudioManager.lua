@@ -9,22 +9,32 @@ local AudioManager = {}
 -- FUNCTIONS --
 ---------------
 
+local audioManagerIdentifier
+
 function AudioManager:SetBGMVolume(identifier, table)
 	-- set new values
-	SetGlobalData("BGMVolume", table[1])
+	SetGlobalData("BGMVolume", table.volume)
+
+	print("Audio Manager's Global BGM data: " .. table.volume)
 
 	-- update audio component
-	audio = GetAudio(identifier)
-	audio:SetVolume(bgmVolume)
+	audio = GetAudio(audioManagerIdentifier)
+	audio:SetVolume(table.volume)
 end
 
 function AudioManager:SetSFXVolume(identifier, table)
 	-- set new values
-	SetGlobalData("SFXVolume", table[1])
+	SetGlobalData("SFXVolume", table.volume)
+
+	print("Audio Manager's Global SFX data: " .. table.volume)
+
+	-- update audio component
+	audio = GetAudio(audioManagerIdentifier)
+	audio:SetVolume(table.volume)
 end
 
 function AudioManager:PlaySound(identifier, table)
-	PlayAudioOneShot(table[1], GetGlobalData("SFXVolume"))
+	PlayAudioOneShot(table.soundFile, GetGlobalData("SFXVolume"))
 end
 
 -----------
@@ -34,6 +44,8 @@ end
 function AudioManager:Start(identifier)
 	-- get data from data component
 	local data = GetObjectData(identifier)
+
+	audioManagerIdentifier = identifier
 
 	-- set up global data for volume control
 	if not GlobalDataExist("MasterVolume") then

@@ -3,32 +3,32 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                22
+                24
             ]
         },
         "2:Middleground": {
             "ID": [
-                24,
-                25,
-                23,
                 26,
-                30
+                27,
+                25,
+                28,
+                32
             ]
         },
         "8:Cursor": {
             "ID": [
-                29
+                31
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 22,
+            "ID": 24,
             "Name": "Background_Instance",
             "Prefab": "Background"
         },
         {
-            "ID": 23,
+            "ID": 25,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -50,7 +50,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "MainMenu_StartGameButton",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "ButtonScript"
@@ -60,7 +61,7 @@
             }
         },
         {
-            "ID": 24,
+            "ID": 26,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -82,7 +83,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "MainMenu_OptionsButton",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "ButtonScript"
@@ -92,7 +94,7 @@
             }
         },
         {
-            "ID": 25,
+            "ID": 27,
             "Name": "CreditsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -114,7 +116,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "MainMenu_CreditsButton",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "ButtonScript"
@@ -124,7 +127,7 @@
             }
         },
         {
-            "ID": 26,
+            "ID": 28,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -146,7 +149,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "MainMenu_QuitGameButton",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "ButtonScript"
@@ -156,25 +160,25 @@
             }
         },
         {
-            "ID": 27,
+            "ID": 29,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
-                "Data": "bgmFile = Menu\n\nmasterVolume = 0.5\nbgmVolume = 1.0\nsfxVolume = 1.0"
+                "Data": "bgmFile = MainMenu\n\nmasterVolume = 1.0\nbgmVolume = 0.5\nsfxVolume = 0.5"
             }
         },
         {
-            "ID": 28,
+            "ID": 30,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 29,
+            "ID": 31,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 30,
+            "ID": 32,
             "Name": "HowToPlayButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -196,7 +200,8 @@
             },
             "TextureComponent": {
                 "ModelReference": "MainMenu_HowToPlayButton",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false
             },
             "LogicComponent": {
                 "Behaviour": "ButtonScript"
