@@ -1,6 +1,6 @@
 --@file     SliderScript.lua
 --@author   Ang Zi Hui (a.zihui@digipen.edu)
---@brief    This file handles slider functionality.
+--@brief    This script handles the functionality of sliders for adjusting audio volume (BGM and SFX).
 --@date     28/01/2025
 
 local Slider = {}
@@ -52,12 +52,14 @@ function Slider:Update(identifier)
     local sfxSliderBarData = GetObjectData(sfxSliderBar)
 
     -- if mouse is on the music slider bar
-    if IsPointInBox(mousePosition, musicSliderBarTransform.position, musicSliderBarTransform.scale) and musicSliderBarData.audioType == "music" and sliderData.audioType == "music" then
+    if IsPointInBox(mousePosition, musicSliderBarTransform.position, musicSliderBarTransform.scale) 
+    and musicSliderBarData.audioType == "music" and sliderData.audioType == "music" then
+        --if mouse interacted with it then adjust volume accordingly
         if Input:CheckMouseButtonTriggered(0) or Input:CheckMouseButtonHeld(0) then
             local clampedX = math.max(
-                sliderData.minimumXposition, 
-                math.min(mousePosition.x, sliderData.maximumXposition)
-            )
+                                        sliderData.minimumXposition, 
+                                        math.min(mousePosition.x, sliderData.maximumXposition)
+                                     )
             transform.position.x = clampedX
 
             local bgmVolume = Slider:Normalise(transform.position.x, sliderData.minimumXposition, sliderData.maximumXposition)
@@ -67,12 +69,14 @@ function Slider:Update(identifier)
         end
 
     -- if mouse is on the sfx slider bar
-    elseif IsPointInBox(mousePosition, sfxSliderBarTransform.position, sfxSliderBarTransform.scale) and sfxSliderBarData.audioType == "sfx" and sliderData.audioType == "sfx" then
+    elseif IsPointInBox(mousePosition, sfxSliderBarTransform.position, sfxSliderBarTransform.scale) 
+    and sfxSliderBarData.audioType == "sfx" and sliderData.audioType == "sfx" then
+        --if mouse interacted with it then adjust volume accordingly
         if Input:CheckMouseButtonTriggered(0) or Input:CheckMouseButtonHeld(0) then
             local clampedX = math.max(
-                sliderData.minimumXposition, 
-                math.min(mousePosition.x, sliderData.maximumXposition)
-            )
+                                        sliderData.minimumXposition, 
+                                        math.min(mousePosition.x, sliderData.maximumXposition)
+                                     )
             transform.position.x = clampedX
 
             local sfxVolume = Slider:Normalise(transform.position.x, sliderData.minimumXposition, sliderData.maximumXposition)
@@ -84,14 +88,16 @@ function Slider:Update(identifier)
 
     -- Handle hover animation (enlarging when hovered)
     if IsPointInInteractableBox(mousePosition, identifier) then
-        Slider:AnimateSliderHandle(
+        Slider:AnimateSliderHandle
+        (
             transform, 
             sliderData.defaultXdimension * sliderData.hoverScale, 
             sliderData.defaultYdimension * sliderData.hoverScale, 
             sliderData.hoverSpeed
         )
     else
-        Slider:AnimateSliderHandle(
+        Slider:AnimateSliderHandle
+        (
             transform, 
             sliderData.defaultXdimension, 
             sliderData.defaultYdimension, 
@@ -99,7 +105,6 @@ function Slider:Update(identifier)
         )
     end
 end
-
 
 function Slider:Exit(identifier)
 end
