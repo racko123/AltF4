@@ -17,8 +17,8 @@ uniform int lightCount;
 // Parameters for ambient occlusion and bloom
 float radius = 3.0;
 float highlightStrength = 0.2; 
-float luminanceThreshold = 0.7;
-float bloomStrength = 0.01;
+float luminanceThreshold = 0.8;
+float bloomStrength = 0.005;
 
 void main()
 {
