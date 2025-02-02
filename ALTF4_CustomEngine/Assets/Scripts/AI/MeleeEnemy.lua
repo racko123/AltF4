@@ -9,6 +9,11 @@ local EnemyTable = {}
 -- FUNCTIONS --
 ---------------
 
+-- Function for enemy attacking player logic
+function MeleeEnemy:AttackDamage()
+
+end
+
 -- Updated collision avoidance considering obstacle scale
 function MeleeEnemy:AvoidObstacle(identifier, position, obstacleTransform)
     -- Get the obstacle's bounding box and scale
@@ -32,6 +37,7 @@ function MeleeEnemy:AvoidObstacle(identifier, position, obstacleTransform)
     if magnitude == 0 then
         return
     end
+
     local normal = {
         x = directionToObstacle.x / magnitude,
         y = directionToObstacle.y / magnitude
@@ -49,12 +55,20 @@ function MeleeEnemy:AvoidObstacle(identifier, position, obstacleTransform)
     -- Move the agent along the tangent
     position.x = position.x + tangent.x * slideSpeed
     position.y = position.y + tangent.y * slideSpeed
+
+    EnemyTable[identifier].collisionTimer = EnemyTable[identifier].collisionTimer + DeltaTime()
+    if EnemyTable[identifier].collisionTimer > 0.1 then
+        position.x = position.x - normal.x * slideSpeed
+        position.y = position.y - normal.y * slideSpeed
+        EnemyTable[identifier].collisionTimer = 0
+    end
 end
 
--- Main pathfinding logic
+-- Main pathfinding logic (Also contains Bullet collision Logic)
 function MeleeEnemy:Pathfinding(identifier)
     local transform = GetTransform(identifier)
     local collision = GetCollision(identifier)
+    local animation = GetAnimation(identifier)
     local target = FindObject("Player_Instance")
 
     if not transform or not target then
@@ -76,21 +90,29 @@ function MeleeEnemy:Pathfinding(identifier)
     -- Check collision state
     if collision:IsColliding() then
         -- Handle obstacle avoidance
-        for _, collisionTarget in ipairs(collision:GetTargets()) do
+        for _, collisionTarget in ipairs(collision:GetActiveTargets()) do
             local obstacleTransform = GetTransform(collisionTarget)
+
+            if obstacleTransform.tag == 3 then
+                -- Logic for bullet hits
+                EnemyTable[identifier].health = EnemyTable[identifier].health - GetGlobalData("PlayerDamage")
+                animation.current = "hurt"
+                animation.setToStop = true
+            end
+
             if obstacleTransform and obstacleTransform.tag == 2 then -- Check obstacle tag
                 -- Now handle the obstacle avoidance with scale
                 MeleeEnemy:AvoidObstacle(identifier, transform.position, obstacleTransform)
-                EnemyTable[identifier].collisionflag = true
+                EnemyTable[identifier].collisionFlag = true
                 return -- Exit early to avoid pursuit logic during wall-following
             end
         end
     else
-        EnemyTable[identifier].collisionflag = false
+        EnemyTable[identifier].collisionFlag = false
     end
 
     -- Pursue the target directly
-    if not EnemyTable[identifier].collisionflag and length > EnemyTable[identifier].pursuitDistance then
+    if not EnemyTable[identifier].collisionFlag and length > EnemyTable[identifier].pursuitDistance then
         local moveSpeed = 100 * DeltaTime()
         transform.position.x = transform.position.x + normalisedDirection.x * moveSpeed
         transform.position.y = transform.position.y + normalisedDirection.y * moveSpeed
@@ -107,13 +129,28 @@ function MeleeEnemy:Start(identifier)
     -- Initialize
     EnemyTable[identifier] = {
         pursuitDistance = 50,
-        timer = 0,
-        collisionflag = false
+        collisionTimer = 0,
+        collisionFlag = false,
+        health = 3,
+        damage = 1
     }
 end
 
 function MeleeEnemy:Update(identifier)
-    MeleeEnemy:Pathfinding(identifier)
+    if EnemyTable[identifier].health <= 0 then
+        local animation = GetAnimation(identifier)
+        animation.current = "death"
+        animation.setToStop = true
+
+        if not animation.isActive then
+            DestroyObject(identifier)
+        end
+        return
+    end
+
+    if GetGlobalData("GameState") == "Running" then
+        MeleeEnemy:Pathfinding(identifier)
+    end
 end
 
 function MeleeEnemy:Exit(identifier)
