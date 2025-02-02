@@ -1,0 +1,35 @@
+{
+    "Name": "DropShadow",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            987.2092895507813,
+            749.826904296875
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            70.0,
+            30.0
+        ],
+        "Tag": 0
+    },
+    "ColorComponent": {
+        "ModelReference": "circle",
+        "ShaderReference": "color",
+        "RGBAColor": [
+            0.0,
+            0.0,
+            0.0,
+            0.20000000298023224
+        ],
+        "Layer": 0
+    },
+    "LogicComponent": {
+        "Behaviour": "Follow"
+    }
+}

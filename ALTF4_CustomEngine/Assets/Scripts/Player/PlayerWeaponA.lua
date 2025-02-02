@@ -10,6 +10,8 @@ function PlayerWeaponA:Shoot()
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
     
+    PlayAudioOneShot("LightningRod_Shoot 1", GetGlobalData("SFXVolume"))
+
     -- set position
     local mousePos = Input:CheckMouseWorldPosition()
     local direction = NormaliseVector(mousePos - transform.position)
@@ -22,6 +24,10 @@ end
 function PlayerWeaponA:Ultimate()
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
+
+    PlayAudioOneShot("LightningRod_Shoot 1", GetGlobalData("SFXVolume"))
+    PlayAudioOneShot("LightningRod_Shoot 2", GetGlobalData("SFXVolume"))
+    PlayAudioOneShot("LightningRod_Shoot 3", GetGlobalData("SFXVolume"))
 
     -- direction towards mouse
     local mousePos = Input:CheckMouseWorldPosition()
