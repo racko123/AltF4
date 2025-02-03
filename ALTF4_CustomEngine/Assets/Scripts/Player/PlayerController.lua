@@ -103,7 +103,7 @@ function PlayerController:Collision(identifier)
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if targetTransform.tag == 3 then
+            if targetTransform.tag == 3 or targetTransform.tag == 1 then
                 SetGlobalData("PlayerHealth", GetGlobalData("PlayerHealth") - 1)
             end
         end
