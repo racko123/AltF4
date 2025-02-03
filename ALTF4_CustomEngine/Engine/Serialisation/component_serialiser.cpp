@@ -80,6 +80,7 @@ namespace Engine
 		jsonFile["ModelReference"] = component.GetModelRef();
 		jsonFile["ShaderReference"] = component.GetShaderRef();
 		jsonFile["EnablePostProcessing"] = component.enablePostProcessing;
+		jsonFile["EnableLighting"] = component.enableLighting;
 		//jsonFile["Layer"] = component.layer;
 	}
 
@@ -90,6 +91,7 @@ namespace Engine
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
 		component.enablePostProcessing = GetData<bool>(jsonFile, "EnablePostProcessing", component.enablePostProcessing);
+		component.enableLighting = GetData<bool>(jsonFile, "EnableLighting", component.enableLighting);
 		//component.layer = GetData<int>(jsonFile, "Layer", component.layer);
 	}
 
@@ -123,6 +125,26 @@ namespace Engine
 		component.particleColor.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.particleColor.alpha);
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
+	}
+
+	// Serialises the data in LightComponent
+	void ComponentSerialiser::Serialise(LightComponent const& component, nlohmann::ordered_json& jsonFile)
+	{
+		jsonFile["range"] = component.range;
+		jsonFile["brightness"] = component.brightness;
+		jsonFile["RGBAColor"] = { component.color.red ,component.color.green,
+								  component.color.blue ,component.color.alpha };
+	}
+
+	// Deserialises the data in LightComponent
+	void ComponentSerialiser::Deserialise(LightComponent& component, nlohmann::ordered_json const& jsonFile)
+	{
+		component.range = GetData<float>(jsonFile, "range", component.range);
+		component.brightness = GetData<float>(jsonFile, "brightness", component.brightness);
+		component.color.red = GetArrayData<float>(jsonFile, "RGBAColor", 0, component.color.red);
+		component.color.green = GetArrayData<float>(jsonFile, "RGBAColor", 1, component.color.green);
+		component.color.blue = GetArrayData<float>(jsonFile, "RGBAColor", 2, component.color.blue);
+		component.color.alpha = GetArrayData<float>(jsonFile, "RGBAColor", 3, component.color.alpha);
 	}
 
 	// Serialises the data in CollisionComponent
@@ -239,6 +261,9 @@ namespace Engine
 		{
 			jsonFile["defaultAnimation"] = component.currentAnimation;
 		}
+
+		jsonFile["EnablePostProcessing"] = component.enablePostProcessing;
+		jsonFile["EnableLighting"] = component.enableLighting;
 	}
 
 	void ComponentSerialiser::Deserialise(AnimationComponent& component, nlohmann::ordered_json const& jsonFile)
@@ -283,6 +308,9 @@ namespace Engine
 		{
 			component.PlayAnimation(jsonFile["defaultAnimation"].get<std::string>());
 		}
+
+		component.enablePostProcessing = GetData<bool>(jsonFile, "EnablePostProcessing", component.enablePostProcessing);
+		component.enableLighting = GetData<bool>(jsonFile, "EnableLighting", component.enableLighting);
 	}
 
 	void ComponentSerialiser::Serialise(TimerComponent const& component, nlohmann::ordered_json& jsonFile)

@@ -86,7 +86,8 @@
             "TextureComponent": {
                 "ModelReference": "RoomA",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": true
+                "EnablePostProcessing": true,
+                "EnableLighting": false
             }
         },
         {
@@ -176,6 +177,78 @@
                     192.0
                 ],
                 "Tag": 0
+            },
+            "AnimationComponent": {
+                "Animations": {
+                    "idle": {
+                        "frames": [
+                            "player_idle1",
+                            "player_idle2",
+                            "player_idle3",
+                            "player_idle4",
+                            "player_idle5",
+                            "player_idle6",
+                            "player_idle7",
+                            "player_idle8",
+                            "player_idle9",
+                            "player_idle10"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": true
+                    },
+                    "hurt": {
+                        "frames": [
+                            "player_hurt1",
+                            "player_hurt2"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": true
+                    },
+                    "walk": {
+                        "frames": [
+                            "player_walk1",
+                            "player_walk2",
+                            "player_walk3",
+                            "player_walk4",
+                            "player_walk5",
+                            "player_walk6",
+                            "player_walk7",
+                            "player_walk8",
+                            "player_walk9",
+                            "player_walk10",
+                            "player_walk11",
+                            "player_walk12"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": true
+                    },
+                    "death": {
+                        "frames": [
+                            "player_death1",
+                            "player_death2",
+                            "player_death3",
+                            "player_death4",
+                            "player_death5",
+                            "player_death6",
+                            "player_death7",
+                            "player_death8",
+                            "player_death9",
+                            "player_death10",
+                            "player_death11",
+                            "player_death12",
+                            "player_death13",
+                            "player_death14",
+                            "player_death15",
+                            "player_death16",
+                            "player_death17"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": true
+                    }
+                },
+                "defaultAnimation": "walk",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
@@ -247,7 +320,7 @@
                 "Rotation": 0.0,
                 "Scale": [
                     3025.0,
-                    133.0
+                    162.0
                 ],
                 "Tag": 2
             }
@@ -311,7 +384,7 @@
                 "Parent": 0,
                 "Position": [
                     945.46826171875,
-                    1474.2320556640625
+                    1484.8719482421875
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -334,12 +407,12 @@
                 "Parent": 0,
                 "Position": [
                     236.8083038330078,
-                    965.032958984375
+                    1009.8948974609375
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    668.0,
-                    98.0
+                    677.0,
+                    152.0
                 ],
                 "Tag": 2
             }
@@ -357,12 +430,12 @@
                 "Parent": 0,
                 "Position": [
                     1676.271728515625,
-                    965.032958984375
+                    1002.381103515625
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    668.0,
-                    98.0
+                    679.0,
+                    134.0
                 ],
                 "Tag": 2
             }
@@ -380,12 +453,12 @@
                 "Parent": 0,
                 "Position": [
                     1678.6634521484375,
-                    202.03988647460938
+                    239.3878173828125
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     668.0,
-                    98.0
+                    149.0
                 ],
                 "Tag": 2
             }
@@ -402,13 +475,13 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    233.999267578125,
-                    204.14901733398438
+                    233.99925231933594,
+                    231.06607055664063
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    664.0,
-                    100.0
+                    679.0,
+                    135.0
                 ],
                 "Tag": 2
             }
@@ -426,12 +499,12 @@
                 "Parent": 0,
                 "Position": [
                     -53.020145416259766,
-                    290.5375061035156
+                    315.21136474609375
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     99.0,
-                    98.0
+                    172.0
                 ],
                 "Tag": 2
             }
@@ -449,12 +522,12 @@
                 "Parent": 0,
                 "Position": [
                     -48.23649215698242,
-                    876.535400390625
+                    907.9386596679688
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     99.0,
-                    98.0
+                    134.0
                 ],
                 "Tag": 2
             }
@@ -472,12 +545,12 @@
                 "Parent": 0,
                 "Position": [
                     1970.4671630859375,
-                    290.5375061035156
+                    314.5469665527344
                 ],
                 "Rotation": 0.0,
                 "Scale": [
                     99.0,
-                    98.0
+                    144.0
                 ],
                 "Tag": 2
             }
@@ -494,8 +567,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1970.4671630859375,
-                    866.9679565429688
+                    1965.1318359375,
+                    893.6451416015625
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -529,7 +602,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Background",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "UIElement"
@@ -562,7 +636,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -595,7 +670,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -628,7 +704,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -661,7 +738,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_EnergyBar",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "UltimateUIElement"
@@ -694,7 +772,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_WeaponA",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "WeaponUIElement"
@@ -761,7 +840,8 @@
             "TextureComponent": {
                 "ModelReference": "Closedoor_right",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": true
+                "EnablePostProcessing": true,
+                "EnableLighting": false
             },
             "CollisionComponent": {
                 "CollisionType": 1,

@@ -35,6 +35,7 @@
 #include "../Systems/Timer/timer_component.hpp"
 #include "../Systems/AI/ai_component.hpp"
 #include "../Systems/Graphics/particle_component.hpp"
+#include "../Systems/Graphics/light_component.hpp"
 
 //===================//
 //  DECLARATION
@@ -68,6 +69,12 @@ namespace Engine
 
 		// Deserialiser for ParticleCompoment
 		static void Deserialise(ParticleComponent& component, nlohmann::ordered_json const& jsonFile);
+
+		// Serialiser for LightComponent
+		static void Serialise(LightComponent const& component, nlohmann::ordered_json& jsonFile);
+
+		// Deserialiser for ParticleCompoment
+		static void Deserialise(LightComponent& component, nlohmann::ordered_json const& jsonFile);
 
 		// Serialiser for CollisionComponent
 		static void Serialise(CollisionComponent const& component, nlohmann::ordered_json& jsonFile);

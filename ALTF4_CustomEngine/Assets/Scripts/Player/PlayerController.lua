@@ -42,41 +42,41 @@ function PlayerController:Movement(identifier)
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
             if targetTransform.tag == 2 then
-                local topSide = targetTransform.position - Vector2D(0, targetTransform.scale.y / 2)
-                local bottomSide = targetTransform.position + Vector2D(0, targetTransform.scale.y / 2)
-                local rightSide = targetTransform.position + Vector2D(targetTransform.scale.x / 2, 0)
-                local leftSide = targetTransform.position - Vector2D(targetTransform.scale.x / 2, 0)
+                local topSide = targetTransform.position.y - targetTransform.scale.y / 2
+                local bottomSide = targetTransform.position.y + targetTransform.scale.y / 2
+                local rightSide = targetTransform.position.x + targetTransform.scale.x / 2
+                local leftSide = targetTransform.position.x - targetTransform.scale.x / 2
 
-                local topVector = topSide - transform.position
-                local bottomVector = bottomSide - transform.position
-                local rightVector = rightSide - transform.position
-                local leftVector = leftSide - transform.position
+                local top = topSide - transform.position.y
+                local bottom = bottomSide - transform.position.y
+                local right = rightSide - transform.position.x
+                local left = leftSide - transform.position.x
                 
                 -- have to abs transform.scale.x since it may get flipped depending on character direction
                 local xScale = math.abs(transform.scale.x) * collision.scale.x
                 local yScale = transform.scale.y * collision.scale.y
 
                 -- Check horizontal collision
-                if DotVector(rightVector, moveDirection) and DotVector(leftVector, moveDirection) then
+                if right * moveDirection.x >= 0 and left * moveDirection.x >= 0 then
                     if moveDirection.x > 0 then
-                        if transform.position.x < targetTransform.position.x and transform.position.x + xScale > leftSide.x then
+                        if transform.position.x < targetTransform.position.x and transform.position.x + xScale > leftSide then
                             moveDirection.x = 0
                         end
                     elseif moveDirection.x < 0 then
-                        if transform.position.x > targetTransform.position.x and transform.position.x - xScale < rightSide.x then
+                        if transform.position.x > targetTransform.position.x and transform.position.x - xScale < rightSide then
                             moveDirection.x = 0
                         end
                     end
                 end
 
                 -- Check vertical collision
-                if DotVector(topVector, moveDirection) and DotVector(bottomVector, moveDirection) then
+                if top * moveDirection.y >= 0 and bottom * moveDirection.y >= 0 then
                     if moveDirection.y > 0 then
-                        if transform.position.y < targetTransform.position.y and transform.position.y + yScale > topSide.y then
+                        if transform.position.y < targetTransform.position.y and transform.position.y + yScale > topSide then
                             moveDirection.y = 0
                         end
                     elseif moveDirection.y < 0 then
-                        if transform.position.y > targetTransform.position.y and transform.position.y - yScale < bottomSide.y then
+                        if transform.position.y > targetTransform.position.y and transform.position.y - yScale < bottomSide then
                             moveDirection.y = 0
                         end
                     end
@@ -87,20 +87,22 @@ function PlayerController:Movement(identifier)
 
     local audio = GetAudio(identifier)
 
-    -- normalize direction and calculate velocity
-    if moveDirection.x ~= 0 or moveDirection.y ~= 0 then
-        -- ensure consistent speed in diagonal directions
-        moveDirection = NormaliseVector(moveDirection)
-        animation.current = "walk"
+    if animation.current == "idle" or animation.current == "walk" then
+        -- normalize direction and calculate velocity
+        if moveDirection.x ~= 0 or moveDirection.y ~= 0 then
+            -- ensure consistent speed in diagonal directions
+            moveDirection = NormaliseVector(moveDirection)
+            animation.current = "walk"
 
-        if audio.isPaused then
-            audio:Play()
-            audio:SetVolume(GetGlobalData("SFXVolume"))
+            if audio.isPaused then
+                audio:Play()
+                audio:SetVolume(GetGlobalData("SFXVolume"))
+            end
+        else
+            moveDirection = Vector2D(0, 0)
+            animation.current = "idle"
+            audio:Pause()
         end
-    else
-        moveDirection = Vector2D(0, 0)
-        animation.current = "idle"
-        audio:Pause()
     end
 
     transform.position = transform.position + moveDirection * playerData.moveSpeed * DeltaTime()
@@ -108,20 +110,31 @@ end
 
 function PlayerController:Collision(identifier)
     local collision = GetCollision(identifier)
+    local animation = GetAnimation(identifier)
+    local currentHealth = GetGlobalData("PlayerHealth")
 
-    if collision:IsColliding() then
+    -- invincibility frame
+    if animation.current == "hurt" then
+        if not animation.isActive then
+            animation.current = "idle"
+            animation:Play()
+        end
+        return
+    end 
+
+    if currentHealth > 0 and collision:IsColliding() then
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if targetTransform.tag == 3 or targetTransform == 1 then
-                SetGlobalData("PlayerHealth", GetGlobalData("PlayerHealth") - 1)
+            if targetTransform.tag == 3 then
+                SetGlobalData("PlayerHealth", currentHealth - 1)
+                animation.current = "hurt"
+                animation.setToStop = true
+                return
             end
         end
-    end
-    
-    if GetGlobalData("PlayerHealth") <= 0 then
-        SetGlobalData("GameState", "Dead")
-        local animation = GetAnimation(identifier)
+    elseif currentHealth <= 0 then
+        SetGlobalData("GameState", "Dead")   
         animation.current = "death"
         animation.setToStop = true
 

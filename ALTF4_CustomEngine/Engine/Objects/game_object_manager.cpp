@@ -609,7 +609,8 @@ void Engine::GameObjectData::LockAll()
 	lockPhysics = lockTransform = lockTexture =
 		lockColor = lockCollision = lockLogic =
 		lockCamera = lockAnimation = lockAudio =
-		lockText = lockData = lockAI = lockParticle = true;
+		lockText = lockData = lockAI = lockParticle = 
+		lockLight = true;
 }
 
 // resets the game object data
@@ -628,5 +629,6 @@ void Engine::GameObjectData::Reset()
 	lockPhysics = lockTransform = lockTexture =
 		lockColor = lockCollision = lockLogic =
 		lockCamera = lockAnimation = lockAudio =
-		lockText = lockData = lockAI = lockParticle = false;
+		lockText = lockData = lockAI = lockParticle = 
+		lockLight = false;
 }
