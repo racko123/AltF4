@@ -438,7 +438,8 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader, bool enablePostProcessing)
+	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, 
+		Shader& componentShader, bool enablePostProcessing, bool enableLighting)
 	{
 		// Get the Shader and use the shader program if it is not the same
 		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
@@ -453,6 +454,9 @@ namespace Engine
 			componentShader.UseShaderProgram();
 			currentShader = componentShader.GetProgramHandle();
 		}
+
+		// Set lighting
+		componentShader.SetShaderUniform("enableLighting", enableLighting);
 
 		// Set post processing
 		componentShader.SetShaderUniform("enablePostProcessing", enablePostProcessing);

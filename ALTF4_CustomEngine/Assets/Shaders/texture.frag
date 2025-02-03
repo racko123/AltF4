@@ -6,6 +6,7 @@ layout (location = 0) out vec4 fFragColor;
 
 uniform sampler2D uTex2d;
 uniform bool enablePostProcessing;
+uniform bool enableLighting;
 
 #define MAX_LIGHTS 20
 vec4 ambientLightColor = vec4(0.1, 0.1, 0.1, 1.0);
@@ -22,31 +23,11 @@ float bloomStrength = 0.005;
 
 void main()
 {
-    if (enablePostProcessing == false)
+    vec4 texColor = texture(uTex2d, vTexCoord);
+    vec4 color = texColor;
+
+    if (enablePostProcessing == true)
     {
-        fFragColor = texture(uTex2d, vTexCoord);
-    }
-    else
-    {
-        vec4 texColor = texture(uTex2d, vTexCoord);
-        float totalLight = 0.0;
-        vec4 totalLightColor = vec4(0.0, 0.0, 0.0, 0.0);
-        for (int i = 0; i < lightCount; i++) 
-        {
-            float dist = length(vPosition - lightSources[i].xy);
-
-            if (dist < lightSources[i].z) 
-            {
-                float intensity = 1.0 - (dist / lightSources[i].z);
-                intensity = intensity * intensity; // quadratic fall off
-                totalLight += intensity * lightSources[i].w;
-                totalLightColor += lightSourceColors[i] * intensity * lightSources[i].w;
-            }
-        }
-
-        totalLight = clamp(totalLight, 0.0, 1.0);
-        vec4 color = mix(texColor * ambientLightColor, texColor * totalLightColor, totalLight);
-
         // Initialise values
         float ambientOcclusion = 0.0;
         vec4 bloom = vec4(0.0);
@@ -80,6 +61,28 @@ void main()
         
         // Clamp and set
         color.rgb = clamp(color.rgb, 0.0, 1.0);
-        fFragColor = color;
     }
+    
+    if (enableLighting == true)
+    { 
+        float totalLight = 0.0;
+        vec4 totalLightColor = vec4(0.0, 0.0, 0.0, 0.0);
+        for (int i = 0; i < lightCount; i++) 
+        {
+            float dist = length(vPosition - lightSources[i].xy);
+
+            if (dist < lightSources[i].z) 
+            {
+                float intensity = 1.0 - (dist / lightSources[i].z);
+                intensity = intensity * intensity; // quadratic fall off
+                totalLight += intensity * lightSources[i].w;
+                totalLightColor += lightSourceColors[i] * intensity * lightSources[i].w;
+            }
+        }
+
+        totalLight = clamp(totalLight, 0.0, 1.0);
+        color = mix(texColor * ambientLightColor, texColor * totalLightColor, totalLight);
+    }
+
+    fFragColor = color;
 }

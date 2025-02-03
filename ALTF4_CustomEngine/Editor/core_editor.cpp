@@ -1716,6 +1716,9 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Enable Post Processing:");
 					ImGui::Checkbox("##PostProcessing", &texture.enablePostProcessing);
 
+					ImGui::Text("Enable Lighting:");
+					ImGui::Checkbox("##Lighting", &texture.enableLighting);
+
 					// Layer
 					//ImGui::Text("Render Layer:");
 					//ImGui::Combo("##TextureRenderLayer", &texture.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
@@ -2244,6 +2247,12 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Current Animation:");
 					ImGui::InputText("##AnimationName", &animation.currentAnimation,
 						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+
+					ImGui::Text("Enable Post Processing:");
+					ImGui::Checkbox("##PostProcessing", &animation.enablePostProcessing);
+
+					ImGui::Text("Enable Lighting:");
+					ImGui::Checkbox("##Lighting", &animation.enableLighting);
 
 					//ImGui::Text("Animation Data:");
 					//int x = 0;

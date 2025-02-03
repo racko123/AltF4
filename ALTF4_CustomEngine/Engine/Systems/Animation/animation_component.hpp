@@ -98,6 +98,8 @@ namespace Engine
 
         std::string currentAnimation;                                   // Current playing animation
         bool setNextAnimationToStop;                                    // Flag to stop at the next animation
+        bool enablePostProcessing = false;                              // Flag to post process image
+        bool enableLighting = false;                                    // Flag to add lighting effects to image
 
     private:
 

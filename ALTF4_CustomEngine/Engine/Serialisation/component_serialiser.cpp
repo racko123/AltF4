@@ -80,6 +80,7 @@ namespace Engine
 		jsonFile["ModelReference"] = component.GetModelRef();
 		jsonFile["ShaderReference"] = component.GetShaderRef();
 		jsonFile["EnablePostProcessing"] = component.enablePostProcessing;
+		jsonFile["EnableLighting"] = component.enableLighting;
 		//jsonFile["Layer"] = component.layer;
 	}
 
@@ -90,6 +91,7 @@ namespace Engine
 		component.modelRef_ = GetData<std::string>(jsonFile, "ModelReference", component.GetModelRef());
 		component.shaderRef_ = GetData<std::string>(jsonFile, "ShaderReference", component.GetShaderRef());
 		component.enablePostProcessing = GetData<bool>(jsonFile, "EnablePostProcessing", component.enablePostProcessing);
+		component.enableLighting = GetData<bool>(jsonFile, "EnableLighting", component.enableLighting);
 		//component.layer = GetData<int>(jsonFile, "Layer", component.layer);
 	}
 
@@ -259,6 +261,9 @@ namespace Engine
 		{
 			jsonFile["defaultAnimation"] = component.currentAnimation;
 		}
+
+		jsonFile["EnablePostProcessing"] = component.enablePostProcessing;
+		jsonFile["EnableLighting"] = component.enableLighting;
 	}
 
 	void ComponentSerialiser::Deserialise(AnimationComponent& component, nlohmann::ordered_json const& jsonFile)
@@ -303,6 +308,9 @@ namespace Engine
 		{
 			component.PlayAnimation(jsonFile["defaultAnimation"].get<std::string>());
 		}
+
+		component.enablePostProcessing = GetData<bool>(jsonFile, "EnablePostProcessing", component.enablePostProcessing);
+		component.enableLighting = GetData<bool>(jsonFile, "EnableLighting", component.enableLighting);
 	}
 
 	void ComponentSerialiser::Serialise(TimerComponent const& component, nlohmann::ordered_json& jsonFile)

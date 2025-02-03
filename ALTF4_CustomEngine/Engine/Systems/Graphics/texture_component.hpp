@@ -52,6 +52,7 @@ namespace Engine
 		std::string modelRef_;
 		std::string shaderRef_;
 		bool enablePostProcessing = false;
+		bool enableLighting = false;
 	};
 }
 

@@ -103,7 +103,8 @@
             "TextureComponent": {
                 "ModelReference": "RoomC",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": true
+                "EnablePostProcessing": true,
+                "EnableLighting": false
             }
         },
         {
@@ -490,7 +491,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Background",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "UIElement"
@@ -523,7 +525,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -556,7 +559,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -589,7 +593,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "HealthUIElement"
@@ -622,7 +627,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_EnergyBar",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "UltimateUIElement"
@@ -655,7 +661,8 @@
             "TextureComponent": {
                 "ModelReference": "HUD_WeaponA",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "WeaponUIElement"
@@ -978,7 +985,8 @@
             "TextureComponent": {
                 "ModelReference": "Closedoor_down",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": true
+                "EnablePostProcessing": true,
+                "EnableLighting": false
             },
             "CollisionComponent": {
                 "CollisionType": 1,

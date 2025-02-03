@@ -214,9 +214,18 @@ namespace Engine
 
 			// Post processing flag
 			bool cachedEnablePostProcessing = false;
+			// Lighting flag
+			bool cachedEnableLighting = false;
+
 			if (texturePool.IsObjectActive(objectIndices[0].second))
 			{
 				cachedEnablePostProcessing = texturePool.GetObjectReference(objectIndices[0].second).enablePostProcessing;
+				cachedEnableLighting = texturePool.GetObjectReference(objectIndices[0].second).enableLighting;
+			}
+			else if (animationPool.IsObjectActive(objectIndices[0].second))
+			{
+				cachedEnablePostProcessing = animationPool.GetObjectReference(objectIndices[0].second).enablePostProcessing;
+				cachedEnableLighting = animationPool.GetObjectReference(objectIndices[0].second).enableLighting;
 			}
 
 			// Render each active object in the current layer
@@ -227,17 +236,21 @@ namespace Engine
 				// Texture of the current object
 				std::string objectTexture;
 				bool enablePostProcessing = false;
+				bool enableLighting = false;
 
 				// If it is using texture component
 				if (texturePool.IsObjectActive(pair.second))
 				{
 					objectTexture = texturePool.GetObjectReference(pair.second).GetModelRef();
 					enablePostProcessing = texturePool.GetObjectReference(pair.second).enablePostProcessing;
+					enableLighting = texturePool.GetObjectReference(pair.second).enableLighting;
 				}
 				// Else if it is using animation component
 				else if (animationPool.IsObjectActive(pair.second))
 				{
 					objectTexture = animationPool.GetObjectReference(pair.second).GetCurrentTextureName();
+					enablePostProcessing = animationPool.GetObjectReference(pair.second).enablePostProcessing;
+					enableLighting = animationPool.GetObjectReference(pair.second).enableLighting;
 				}
 
 				// If texture has changed, batch / instance draw the previous object with that texture
@@ -248,10 +261,12 @@ namespace Engine
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
 						ASSET_MANAGER.GetShader("texture"),
-						cachedEnablePostProcessing
+						cachedEnablePostProcessing,
+						cachedEnableLighting
 					);
 
 					cachedEnablePostProcessing = enablePostProcessing;
+					cachedEnableLighting = enableLighting;
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
 				}
@@ -279,10 +294,12 @@ namespace Engine
 						GRAPHICS_MANAGER.instanceTransformMatrix,
 						currentTexture,
 						ASSET_MANAGER.GetShader("texture"),
-						cachedEnablePostProcessing
+						cachedEnablePostProcessing,
+						cachedEnableLighting
 					);
 
 					cachedEnablePostProcessing = enablePostProcessing;
+					cachedEnableLighting = enableLighting;
 					currentTexture = objectTexture;
 					GRAPHICS_MANAGER.ClearInstanceTransform();
 				}
