@@ -87,20 +87,22 @@ function PlayerController:Movement(identifier)
 
     local audio = GetAudio(identifier)
 
-    -- normalize direction and calculate velocity
-    if moveDirection.x ~= 0 or moveDirection.y ~= 0 then
-        -- ensure consistent speed in diagonal directions
-        moveDirection = NormaliseVector(moveDirection)
-        animation.current = "walk"
+    if animation.current == "idle" or animation.current == "walk" then
+        -- normalize direction and calculate velocity
+        if moveDirection.x ~= 0 or moveDirection.y ~= 0 then
+            -- ensure consistent speed in diagonal directions
+            moveDirection = NormaliseVector(moveDirection)
+            animation.current = "walk"
 
-        if audio.isPaused then
-            audio:Play()
-            audio:SetVolume(GetGlobalData("SFXVolume"))
+            if audio.isPaused then
+                audio:Play()
+                audio:SetVolume(GetGlobalData("SFXVolume"))
+            end
+        else
+            moveDirection = Vector2D(0, 0)
+            animation.current = "idle"
+            audio:Pause()
         end
-    else
-        moveDirection = Vector2D(0, 0)
-        animation.current = "idle"
-        audio:Pause()
     end
 
     transform.position = transform.position + moveDirection * playerData.moveSpeed * DeltaTime()
@@ -108,20 +110,31 @@ end
 
 function PlayerController:Collision(identifier)
     local collision = GetCollision(identifier)
+    local animation = GetAnimation(identifier)
+    local currentHealth = GetGlobalData("PlayerHealth")
 
-    if collision:IsColliding() then
+    -- invincibility frame
+    if animation.current == "hurt" then
+        if not animation.isActive then
+            animation.current = "idle"
+            animation:Play()
+        end
+        return
+    end 
+
+    if currentHealth > 0 and collision:IsColliding() then
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
             if targetTransform.tag == 3 then
-                SetGlobalData("PlayerHealth", GetGlobalData("PlayerHealth") - 1)
+                SetGlobalData("PlayerHealth", currentHealth - 1)
+                animation.current = "hurt"
+                animation.setToStop = true
+                return
             end
         end
-    end
-    
-    if GetGlobalData("PlayerHealth") <= 0 then
-        SetGlobalData("GameState", "Dead")
-        local animation = GetAnimation(identifier)
+    elseif currentHealth <= 0 then
+        SetGlobalData("GameState", "Dead")   
         animation.current = "death"
         animation.setToStop = true
 

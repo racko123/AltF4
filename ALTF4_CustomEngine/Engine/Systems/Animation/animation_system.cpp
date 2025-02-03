@@ -81,7 +81,7 @@ namespace Engine {
                 while (component.currentTimeFrame_ >= animation.frames[component.currentFrameIndex_].duration)
                 {
                     component.currentTimeFrame_ -= animation.frames[component.currentFrameIndex_].duration;
-                    component.currentFrameIndex_++;
+                    if (component.currentFrameIndex_ <= animation.frames.size() - 1) component.currentFrameIndex_++;
                     frameChanged = true;
 
                     if (component.currentFrameIndex_ >= animation.frames.size())
