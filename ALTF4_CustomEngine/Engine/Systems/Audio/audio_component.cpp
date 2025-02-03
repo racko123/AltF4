@@ -87,6 +87,7 @@ namespace Engine
 			// Resets the position to the beginning and resumes playback
 			channel_->setPosition(0, FMOD_TIMEUNIT_MS);
 			channel_->setPaused(false);
+			isPaused = false;
 		}
 		// else it is assumed channel is not set up properly, audio system will set up channel
 	}

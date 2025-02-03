@@ -22,7 +22,7 @@
         "Behaviour": "Doorchain"
     },
     "DataComponent": {
-        "Data": ""
+        "Data": "permanentLock = false"
     },
     "AnimationComponent": {
         "Animations": {

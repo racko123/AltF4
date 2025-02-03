@@ -93,6 +93,8 @@ end
 -----------
 
 function MeleeEnemy:Start(identifier)
+    CallExternWithParams("DropShadow", "Create", identifier, { scale = Vector2D(50, 20), offset = Vector2D(-5, 30) })
+
     -- Initialize
     EnemyTable[identifier] = {
         pursuitDistance = 50,

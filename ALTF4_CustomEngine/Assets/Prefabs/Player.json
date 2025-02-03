@@ -48,7 +48,7 @@
     },
     "AudioComponent": {
         "AudioFile": "Player_Footsteps",
-        "Volume": 1.0,
+        "Volume": 0.0,
         "IsLooping": true,
         "IsPlaying": true
     },

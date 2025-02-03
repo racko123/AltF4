@@ -10,6 +10,7 @@
 \log		14/09/24 - Created file
 			21/11/24 - Added new functions to lua to interface with C++ functions
 			17/01/25 - Added support for array data
+			30/01/25 - Added new functions to lua to interface with C++ functions
 */
 //========================================================================================//
 
@@ -433,7 +434,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"Pause", &AudioComponent::SetPause,
 		"Toggle", &AudioComponent::TogglePause,
 		"SetVolume", &AudioComponent::SetVolume,
-		"SetUp", &AudioComponent::SetUpAudio
+		"SetUp", &AudioComponent::SetUpAudio,
+		"isPaused", &AudioComponent::isPaused
 	);
 
 	// Set Master Volume
@@ -491,6 +493,11 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("GetGlobalData", [&services](std::string const& key)
 		{
 			return services.GetScriptingManager().GetData(key);
+		});
+
+	luaInterpretor.set_function("ClearGlobalData", [&services]()
+		{
+			services.GetScriptingManager().ClearAllData();
 		});
 
 	// Get the data from data component using \n and = as seperators

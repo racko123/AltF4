@@ -1,0 +1,31 @@
+{
+    "Name": "PostProcessingLayer",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            960.0,
+            540.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            2000.0,
+            1100.0
+        ],
+        "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "VignettePostProcessing",
+        "ShaderReference": "texture"
+    },
+    "LogicComponent": {
+        "Behaviour": "UIElement"
+    },
+    "DataComponent": {
+        "Data": "xPos = 960\nyPos = 540"
+    }
+}

@@ -92,6 +92,7 @@ void Editor::GameEditor::DrawEditorGUI()
 				if (ImGui::MenuItem("Stop"))
 				{
 					gameEngine_.GetSceneManager().SetGameState(Engine::GameState::Stopped);
+					gameEngine_.GetScriptingManager().ClearAllData();
 					ImGui::SetWindowFocus("Scene View");
 				}
 			}
@@ -1138,6 +1139,15 @@ void Editor::GameEditor::DrawInspector()
 					}
 				}
 
+				// Add Light Component 
+				if (gameObjectManager.IsComponentActive<Engine::LightComponent>(selectedIdentifier_) == false)
+				{
+					if (ImGui::MenuItem("Add Light"))
+					{
+						gameObjectManager.AddComponent<Engine::LightComponent>(selectedIdentifier_);
+					}
+				}
+
 				// Add Color Component
 				if (gameObjectManager.IsComponentActive<Engine::ColorComponent>(selectedIdentifier_) == false &&
 					gameObjectManager.IsComponentActive<Engine::TextureComponent>(selectedIdentifier_) == false)
@@ -1315,6 +1325,12 @@ void Editor::GameEditor::DrawInspector()
 					if (data.lockParticle && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ParticleComponent>(selectedIdentifier_))
 					{
 						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::ParticleComponent>
+							(index, selectedIdentifier_);
+					}
+
+					if (data.lockLight && gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LightComponent>(selectedIdentifier_))
+					{
+						gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LightComponent>
 							(index, selectedIdentifier_);
 					}
 
@@ -1697,6 +1713,12 @@ void Editor::GameEditor::DrawInspector()
 						texture.modelRef_ = textureList[currentTextureIndex];
 					}
 
+					ImGui::Text("Enable Post Processing:");
+					ImGui::Checkbox("##PostProcessing", &texture.enablePostProcessing);
+
+					ImGui::Text("Enable Lighting:");
+					ImGui::Checkbox("##Lighting", &texture.enableLighting);
+
 					// Layer
 					//ImGui::Text("Render Layer:");
 					//ImGui::Combo("##TextureRenderLayer", &texture.layer, gameEngine_.GetGraphicsManager().renderOrderNames.data(),
@@ -1766,6 +1788,56 @@ void Editor::GameEditor::DrawInspector()
 					if (ImGui::Button("Remove Particle"))
 					{
 						gameObjectManager.RemoveComponent<Engine::ParticleComponent>(selectedIdentifier_);
+					}
+
+					ImGui::EndDisabled();
+				}
+			}
+			else if (component == "LightComponent")
+			{
+				if (gameObjectManager.IsComponentActive<Engine::LightComponent>(selectedIdentifier_) == false)
+				{
+					continue;
+				}
+
+				if (objectData.isPrefabInstance == true)
+				{
+					if (ImGui::Button(objectData.lockLight ? "Locked##Light" : "Unlocked##Light"))
+					{
+						objectData.lockLight = !objectData.lockLight;
+						if (objectData.lockLight == true)
+						{
+							gameEngine_.GetComponentManager().CopySpecificComponentAtIndex<Engine::LightComponent>(
+								selectedIdentifier_,
+								gameEngine_.GetGameObjectManager().GetPrefabIdentifier(objectData.prefabName));
+						}
+					}
+					ImGui::SameLine();
+				}
+
+				if (ImGui::CollapsingHeader(component.c_str()))
+				{
+					Engine::LightComponent& light =
+						gameObjectManager.GetComponent<Engine::LightComponent>(selectedIdentifier_);
+
+					ImGui::BeginDisabled(objectData.lockLight);
+
+					// Light Settings
+					ImGui::Text("Light Settings:");
+					
+					ImGui::Text("Range");
+					ImGui::InputFloat("##Range", &light.range);
+
+					ImGui::Text("Brightness");
+					ImGui::InputFloat("##Brightness", &light.brightness);
+
+					ImGui::Text("Color:");
+					ImGui::InputFloat4("##Color", light.color);
+
+					// Remove Component
+					if (ImGui::Button("Remove Light"))
+					{
+						gameObjectManager.RemoveComponent<Engine::LightComponent>(selectedIdentifier_);
 					}
 
 					ImGui::EndDisabled();
@@ -2175,6 +2247,12 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Current Animation:");
 					ImGui::InputText("##AnimationName", &animation.currentAnimation,
 						ImGuiInputTextFlags_CallbackCharFilter, FileNameFilter);
+
+					ImGui::Text("Enable Post Processing:");
+					ImGui::Checkbox("##PostProcessing", &animation.enablePostProcessing);
+
+					ImGui::Text("Enable Lighting:");
+					ImGui::Checkbox("##Lighting", &animation.enableLighting);
 
 					//ImGui::Text("Animation Data:");
 					//int x = 0;
@@ -2613,6 +2691,16 @@ void Editor::GameEditor::DrawInspector()
 				if (ImGui::MenuItem("Add Particle"))
 				{
 					gameObjectManager.AddComponent<Engine::ParticleComponent>(selectedIdentifier_);
+					ImGui::CloseCurrentPopup();
+				}
+			}
+
+			// Add Light Component
+			if (gameObjectManager.IsComponentActive<Engine::LightComponent>(selectedIdentifier_) == false)
+			{
+				if (ImGui::MenuItem("Add Light"))
+				{
+					gameObjectManager.AddComponent<Engine::LightComponent>(selectedIdentifier_);
 					ImGui::CloseCurrentPopup();
 				}
 			}
@@ -3476,6 +3564,11 @@ void Editor::GameEditor::DrawDiagonostic()
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ParticleComponent>(identifier))
 			{
 				memory += sizeof(Engine::ParticleComponent);
+			}
+
+			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::LightComponent>(identifier))
+			{
+				memory += sizeof(Engine::LightComponent);
 			}
 
 			if (gameEngine_.GetGameObjectManager().IsComponentActive<Engine::ColorComponent>(identifier))
