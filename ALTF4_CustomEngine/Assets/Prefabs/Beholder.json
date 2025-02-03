@@ -36,24 +36,11 @@
         "IsStatic": true,
         "EnableReflection": false
     },
+    "LogicComponent": {
+        "Behaviour": "RangedEnemy"
+    },
     "AnimationComponent": {
         "Animations": {
-            "attack": {
-                "frames": [
-                    "beholder_attack1",
-                    "beholder_attack2",
-                    "beholder_attack3",
-                    "beholder_attack4",
-                    "beholder_attack5",
-                    "beholder_attack6",
-                    "beholder_attack7",
-                    "beholder_attack8",
-                    "beholder_attack9",
-                    "beholder_attack10"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
             "death": {
                 "frames": [
                     "beholder_death1",
@@ -66,6 +53,22 @@
                     "beholder_death8",
                     "beholder_death9",
                     "beholder_death10"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "attack": {
+                "frames": [
+                    "beholder_attack1",
+                    "beholder_attack2",
+                    "beholder_attack3",
+                    "beholder_attack4",
+                    "beholder_attack5",
+                    "beholder_attack6",
+                    "beholder_attack7",
+                    "beholder_attack8",
+                    "beholder_attack9",
+                    "beholder_attack10"
                 ],
                 "frameDuration": 0.10000000149011612,
                 "isLooping": true
@@ -95,6 +98,8 @@
                 "isLooping": true
             }
         },
-        "defaultAnimation": "idlewalk"
+        "defaultAnimation": "idlewalk",
+        "EnablePostProcessing": false,
+        "EnableLighting": false
     }
 }

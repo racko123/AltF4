@@ -253,6 +253,7 @@ xcopy /y /d "$(SolutionDir)Extern\freetype\lib\*.dll" "$(OutDir)"</Command>
     <None Include="Assets\Levels\Options.json" />
     <None Include="Assets\Prefabs\Beholder.json" />
     <None Include="Assets\Scripts\AI\MeleeEnemy.lua" />
+    <None Include="Assets\Scripts\AI\RangedEnemy.lua" />
     <None Include="Assets\Scripts\RangeEnemyScript.lua" />
     <None Include="Assets\Scripts\UI\FullscreenToggleScript.lua" />
     <None Include="Assets\Scripts\UI\SliderScript.lua" />

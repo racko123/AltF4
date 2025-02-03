@@ -3,16 +3,11 @@
 -- @brief       AI for Melee Enemy
 -- @date		16/01/2024
 local MeleeEnemy = {}
-local EnemyTable = {}
+local MeleeEnemyTable = {}
 
 ---------------
 -- FUNCTIONS --
 ---------------
-
--- Function for enemy attacking player logic
-function MeleeEnemy:AttackDamage()
-
-end
 
 -- Updated collision avoidance considering obstacle scale
 function MeleeEnemy:AvoidObstacle(identifier, position, obstacleTransform)
@@ -50,17 +45,17 @@ function MeleeEnemy:AvoidObstacle(identifier, position, obstacleTransform)
     }
 
     -- Use a fixed sliding speed
-    local slideSpeed = 100 * DeltaTime()
+    local slideSpeed = MeleeEnemyTable[identifier].movespeed * DeltaTime()
 
     -- Move the agent along the tangent
     position.x = position.x + tangent.x * slideSpeed
     position.y = position.y + tangent.y * slideSpeed
 
-    EnemyTable[identifier].collisionTimer = EnemyTable[identifier].collisionTimer + DeltaTime()
-    if EnemyTable[identifier].collisionTimer > 0.1 then
+    MeleeEnemyTable[identifier].collisionTimer = MeleeEnemyTable[identifier].collisionTimer + DeltaTime()
+    if MeleeEnemyTable[identifier].collisionTimer > 0.1 then
         position.x = position.x - normal.x * slideSpeed
         position.y = position.y - normal.y * slideSpeed
-        EnemyTable[identifier].collisionTimer = 0
+        MeleeEnemyTable[identifier].collisionTimer = 0
     end
 end
 
@@ -70,7 +65,6 @@ function MeleeEnemy:Pathfinding(identifier)
     local collision = GetCollision(identifier)
     local animation = GetAnimation(identifier)
     local target = FindObject("Player_Instance")
-
     if not transform or not target then
         Log("Missing transform or target!")
         return
@@ -93,27 +87,29 @@ function MeleeEnemy:Pathfinding(identifier)
         for _, collisionTarget in ipairs(collision:GetActiveTargets()) do
             local obstacleTransform = GetTransform(collisionTarget)
 
+            -- If Bullet Hits enemy
             if obstacleTransform.tag == 3 then
                 -- Logic for bullet hits
-                EnemyTable[identifier].health = EnemyTable[identifier].health - GetGlobalData("PlayerDamage")
+                MeleeEnemyTable[identifier].health = MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
             end
 
+            -- If Enemy collides with wall
             if obstacleTransform and obstacleTransform.tag == 2 then -- Check obstacle tag
                 -- Now handle the obstacle avoidance with scale
                 MeleeEnemy:AvoidObstacle(identifier, transform.position, obstacleTransform)
-                EnemyTable[identifier].collisionFlag = true
+                MeleeEnemyTable[identifier].collisionFlag = true
                 return -- Exit early to avoid pursuit logic during wall-following
             end
         end
     else
-        EnemyTable[identifier].collisionFlag = false
+        MeleeEnemyTable[identifier].collisionFlag = false
     end
 
     -- Pursue the target directly
-    if not EnemyTable[identifier].collisionFlag and length > EnemyTable[identifier].pursuitDistance then
-        local moveSpeed = 100 * DeltaTime()
+    if not MeleeEnemyTable[identifier].collisionFlag and length > MeleeEnemyTable[identifier].pursuitDistance then
+        local moveSpeed = MeleeEnemyTable[identifier].movespeed * DeltaTime()
         transform.position.x = transform.position.x + normalisedDirection.x * moveSpeed
         transform.position.y = transform.position.y + normalisedDirection.y * moveSpeed
     end
@@ -124,21 +120,26 @@ end
 -----------
 
 function MeleeEnemy:Start(identifier)
-    CallExternWithParams("DropShadow", "Create", identifier, { scale = Vector2D(50, 20), offset = Vector2D(-5, 30) })
+    CallExternWithParams("DropShadow", "Create", identifier, {
+        scale = Vector2D(50, 20),
+        offset = Vector2D(-5, 30)
+    })
 
     -- Initialize
-    EnemyTable[identifier] = {
+    MeleeEnemyTable[identifier] = {
         pursuitDistance = 50,
         collisionTimer = 0,
         collisionFlag = false,
         health = 3,
-        damage = 1
+        damage = 1,
+        movespeed = 100
     }
 end
 
 function MeleeEnemy:Update(identifier)
-    if EnemyTable[identifier].health <= 0 then
-        local animation = GetAnimation(identifier)
+    local animation = GetAnimation(identifier)
+    
+    if MeleeEnemyTable[identifier].health <= 0 then
         animation.current = "death"
         animation.setToStop = true
 
@@ -146,6 +147,11 @@ function MeleeEnemy:Update(identifier)
             DestroyObject(identifier)
         end
         return
+    end
+
+    if animation.current == "hurt" and not animation.isActive then
+        animation.current = "walk"
+        animation:Play()
     end
 
     if GetGlobalData("GameState") == "Running" then
