@@ -151,6 +151,10 @@ function MeleeEnemy:Start(identifier)
 end
 
 function MeleeEnemy:Update(identifier)
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
     local animation = GetAnimation(identifier)
 
     if MeleeEnemyTable[identifier].health <= 0 then      
@@ -175,9 +179,7 @@ function MeleeEnemy:Update(identifier)
         animation:Play()
     end
 
-    if GetGlobalData("GameState") == "Running" then
-        MeleeEnemy:Pathfinding(identifier)
-    end
+    MeleeEnemy:Pathfinding(identifier)
 end
 
 function MeleeEnemy:Exit(identifier)

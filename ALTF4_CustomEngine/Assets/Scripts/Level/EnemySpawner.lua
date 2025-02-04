@@ -90,6 +90,10 @@ end
 
 
 function EnemySpawner:Update(identifier)
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
     local spawnData = EnemyTable[identifier]
     local animation = GetAnimation(identifier)
 

@@ -99,11 +99,11 @@ void Engine::GameEngine::Initialise()
 	animationManager_.LoadAnimation();
 
 	// Register Systems
+	systemManager_.RegisterSystem<Engine::LogicSystem>("LogicSystem");
 	systemManager_.RegisterSystem<Engine::TransformSystem>("TransformSystem");
 	systemManager_.RegisterSystem<Engine::PhysicsSystem>("PhysicsSystem");
 	systemManager_.RegisterSystem<Engine::CollisionSystem>("CollisionSystem");
 	systemManager_.RegisterSystem<Engine::AudioSystem>("AudioSystem");
-	systemManager_.RegisterSystem<Engine::LogicSystem>("LogicSystem");
 	systemManager_.RegisterSystem<Engine::TimerSystem>("TimerSystem");
 	systemManager_.RegisterSystem<Engine::AnimationSystem>("AnimationSystem");
 	systemManager_.RegisterSystem<Engine::CameraSystem>("CameraSystem");

@@ -153,7 +153,11 @@ namespace Engine
 	void AudioSystem::ResumeAllAudio()
 	{
 		// resume should only be done if PauseAllAudio is first called
-		if (pauseFlag == false) THROW_ERROR("ResumeAllAudio was called unnecessarily. Nothing was paused beforehand");
+		if (pauseFlag == false)
+		{
+			Window::Console::Log("ResumeAllAudio was called unnecessarily. Nothing was paused beforehand");
+			return;
+		}
 
 		//retrieve object pool for audio components
 		ObjectPool<AudioComponent>& audioPool = COMPONENT_MANAGER.GetComponentPool<AudioComponent>();

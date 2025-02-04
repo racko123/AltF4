@@ -68,7 +68,7 @@ function AudioManager:Update(identifier)
 		if initialise == false and GlobalDataExist("CurrentBGMPosition") then			
 			audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
 			initialise = true
-		else
+		elseif audio.isPlaying == true then
 			SetGlobalData("CurrentBGMPosition", audio:GetCurrentPosition())
 		end
 	end

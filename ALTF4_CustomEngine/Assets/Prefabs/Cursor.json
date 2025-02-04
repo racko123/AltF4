@@ -8,8 +8,8 @@
         ],
         "Parent": 0,
         "Position": [
-            0.0,
-            0.0
+            -1000.0,
+            -1000.0
         ],
         "Rotation": 0.0,
         "Scale": [
@@ -20,7 +20,9 @@
     },
     "TextureComponent": {
         "ModelReference": "HUD_Cursor",
-        "ShaderReference": "texture"
+        "ShaderReference": "texture",
+        "EnablePostProcessing": false,
+        "EnableLighting": false
     },
     "LogicComponent": {
         "Behaviour": "Cursor"

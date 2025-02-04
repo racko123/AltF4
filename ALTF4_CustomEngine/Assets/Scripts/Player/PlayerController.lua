@@ -159,10 +159,19 @@ function PlayerController:Start(identifier)
 end
 
 
-function PlayerController:Update(identifier)  
+function PlayerController:Update(identifier)    
+    if GetGlobalData("GameState") == "Dead" then
+        local animation = GetAnimation(identifier)     
+        if not animation.isActive then
+            CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Menu" })
+        end
+        return
+    end
+    
     if GetGlobalData("GameState") ~= "Running" then
         return
     end
+
     -- Set player position if player has gone through portal
     if initialized == false and spawnID ~= 0 then
         initialized = true
@@ -172,14 +181,6 @@ function PlayerController:Update(identifier)
         transform.position = spawnPosition
     end
 
-    if GetGlobalData("GameState") == "Dead" then
-        local animation = GetAnimation(identifier)     
-        if not animation.isActive then
-            CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Menu" })
-        end
-        return
-    end
-    
     -- player movement
     PlayerController:Movement(identifier)
     -- player collision

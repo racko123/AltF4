@@ -25,6 +25,10 @@ function WeaponABullet:Start(identifier)
 end
 
 function WeaponABullet:Update(identifier)
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
     local animation = GetAnimation(identifier)     

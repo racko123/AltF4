@@ -29,7 +29,7 @@ function RangedEnemy:Shoot(identifier)
         local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + normalisedDirection * 120,
             "3:Foreground")
         CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, {
-            velocity = normalisedDirection * 200,
+            velocity = normalisedDirection * 1000,
             duration = 10
         })
         RangedEnemyTable[identifier].attacktimer = 0
@@ -171,6 +171,10 @@ function RangedEnemy:Start(identifier)
 end
 
 function RangedEnemy:Update(identifier)
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
     local animation = GetAnimation(identifier)
     RangedEnemy:Shoot(identifier)
 
@@ -196,9 +200,7 @@ function RangedEnemy:Update(identifier)
         animation:Play()
     end
 
-    if GetGlobalData("GameState") == "Running" then
-        RangedEnemy:Pathfinding(identifier)
-    end
+    RangedEnemy:Pathfinding(identifier)
 end
 
 function RangedEnemy:Exit(identifier)

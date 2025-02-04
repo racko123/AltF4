@@ -182,7 +182,7 @@ int main()
 
 					Window::GLFWApplication::UpdateTime();
 					gameEngine.Update();
-					gameEngine.DebugDraw();				
+					gameEngine.DebugDraw();
 				}
 				else
 				{
