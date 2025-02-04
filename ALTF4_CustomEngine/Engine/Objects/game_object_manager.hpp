@@ -70,6 +70,7 @@ namespace Engine
 		bool lockTimer{ false };
 		bool lockText{ false };
 		bool lockAI{ false };
+		bool lockLight{ false };
 
 		// set all the lock flags to true
 		void LockAll();

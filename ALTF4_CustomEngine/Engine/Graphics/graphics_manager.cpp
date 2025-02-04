@@ -438,7 +438,8 @@ namespace Engine
 	}
 
 
-	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, Shader& componentShader, bool enablePostProcessing)
+	void Engine::GraphicsManager::DrawTexture(std::vector<glm::mat3> const& transformMatrix, std::string model, 
+		Shader& componentShader, bool enablePostProcessing, bool enableLighting)
 	{
 		// Get the Shader and use the shader program if it is not the same
 		//auto& shaderProgramContainer = Engine::AssetManager::GetAllShaders();
@@ -454,8 +455,22 @@ namespace Engine
 			currentShader = componentShader.GetProgramHandle();
 		}
 
+		// Set lighting
+		componentShader.SetShaderUniform("enableLighting", enableLighting);
+
 		// Set post processing
 		componentShader.SetShaderUniform("enablePostProcessing", enablePostProcessing);
+
+		// Light sources
+		componentShader.SetShaderUniform("lightCount", static_cast<GLint>(lightSources.size()));
+		if (lightSources.size() > 0)
+		{
+			glUniform4fv(glGetUniformLocation(componentShader.GetProgramHandle(), "lightSources"),
+				static_cast<GLsizei>(lightSources.size()), glm::value_ptr(lightSources[0]));
+
+			glUniform4fv(glGetUniformLocation(componentShader.GetProgramHandle(), "lightSourceColors"),
+				static_cast<GLsizei>(lightSourceColors.size()), glm::value_ptr(lightSourceColors[0]));
+		}
 
 		// Get the model and bind the VAO
 		Model& componentModel = models_[model];
