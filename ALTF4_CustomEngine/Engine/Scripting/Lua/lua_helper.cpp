@@ -75,6 +75,8 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	);
 
 	luaInterpretor.set_function("DotVector", &ComputeDotProduct);
+	luaInterpretor.set_function("DistanceVector", &ComputeDistance);
+	luaInterpretor.set_function("LengthVector", &ComputeLength);
 
 	luaInterpretor.set_function("RotateVector", [](Vector2D const& v, float angle)
 		{

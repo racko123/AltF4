@@ -1,0 +1,48 @@
+--@file		DynamicCamera.lua
+--@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
+--@brief    Dynamic Camera that lerps to the midpoint a cursor position and player
+--@date		05/02/2024
+
+local DynamicCamera = {}
+local smoothFactor = 5
+
+function DynamicCamera:Lerp(a, b, t)
+    return a + (b - a) * t
+end
+
+function DynamicCamera:InterpolatePosition(playerPos, cursorPos, maxDistance)
+    local midpoint = Vector2D((playerPos.x + cursorPos.x) * 0.5, (playerPos.y + cursorPos.y) * 0.5)
+
+    local offset = Vector2D(midpoint.x - playerPos.x, midpoint.y - playerPos.y)
+    local distance = LengthVector(offset)
+
+    if distance > maxDistance then
+        local scale = maxDistance / distance
+        midpoint.x = playerPos.x + offset.x * scale
+        midpoint.y = playerPos.y + offset.y * scale
+    end
+
+    return midpoint
+end
+
+function DynamicCamera:Start(identifier)
+end
+
+function DynamicCamera:Update(identifier)
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
+    local player = FindObject("Player_Instance")
+    local playerTransform = GetTransform(player)
+    local targetPos = DynamicCamera:InterpolatePosition(playerTransform.position, Input:CheckMouseWorldPosition(), 100)
+    local transform = GetTransform(identifier)
+    transform.position = Vector2D(
+        DynamicCamera:Lerp(transform.position.x, targetPos.x, smoothFactor * DeltaTime()),
+        DynamicCamera:Lerp(transform.position.y, targetPos.y, smoothFactor * DeltaTime()))
+end
+
+function DynamicCamera:Exit(identifier)
+end
+
+return DynamicCamera
