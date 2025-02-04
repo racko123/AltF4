@@ -21,7 +21,7 @@ function WeaponABullet:Initialise(identifier, params)
 end
 
 function WeaponABullet:Start(identifier)
-    WeaponABulletTimer[identifier] = { timer = 0, maxTimer = 0.1 }
+    WeaponABulletTimer[identifier] = { timer = -2.0 * DeltaTime(), maxTimer = 0.1 }
 end
 
 function WeaponABullet:Update(identifier)
@@ -48,10 +48,18 @@ function WeaponABullet:Update(identifier)
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if targetTransform.tag == 2 and WeaponABulletTimer[identifier].timer > WeaponABulletTimer[identifier].maxTimer then
-                CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
-                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
-                WeaponABulletTimer[identifier].timer = 0
+            if targetTransform.tag == 2 then
+                if WeaponABulletTimer[identifier].timer > WeaponABulletTimer[identifier].maxTimer then
+                    CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
+                    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
+                    WeaponABulletTimer[identifier].timer = 0
+                -- spawn in a wall, remove it to prevent weird collisions
+                elseif WeaponABulletTimer[identifier].timer < 0 then
+                    CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
+                    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
+                    DestroyObject(identifier)
+                    return
+                end
             end
 
             if targetTransform.tag ~= 2 and targetTransform.tag ~= 3 then

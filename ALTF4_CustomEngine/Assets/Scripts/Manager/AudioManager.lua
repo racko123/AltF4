@@ -59,6 +59,10 @@ function AudioManager:Start(identifier)
 	audio = GetAudio(identifier)
 	audio:SetUp(data.bgmFile, GetGlobalData("BGMVolume"), true, true)
 	initialise = false
+
+	if not data.persist then
+		SetGlobalData("CurrentBGMPosition", 0)
+	end
 end
 
 function AudioManager:Update(identifier)

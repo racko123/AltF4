@@ -5,7 +5,7 @@
 
 local DynamicCamera = {}
 local smoothFactor = 3
-local maxDistance = 200
+local maxDistance = 100
 
 function DynamicCamera:Lerp(a, b, t)
     return a + (b - a) * t
