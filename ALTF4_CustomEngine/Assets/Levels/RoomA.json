@@ -85,7 +85,7 @@
             "TextureComponent": {
                 "ModelReference": "RoomA",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": true,
+                "EnablePostProcessing": false,
                 "EnableLighting": false
             }
         },

@@ -103,7 +103,7 @@
             "TextureComponent": {
                 "ModelReference": "RoomC",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": true,
+                "EnablePostProcessing": false,
                 "EnableLighting": false
             }
         },
