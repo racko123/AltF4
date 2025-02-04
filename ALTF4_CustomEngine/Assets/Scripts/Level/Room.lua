@@ -16,11 +16,6 @@ function Room:InitializeEnemyCount(identifier, table)
 end
 
 
-function Room:LoadLevel(identifier, params)
-    LoadScene(params.sceneName)
-end
-
-
 function Room:Start(identifier)
     enemyCount = 0
     initialized = false

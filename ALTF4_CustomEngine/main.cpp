@@ -159,8 +159,7 @@ int main()
 					gameEngine.GetSceneManager().LoadScene();
 					gameEngine.GetSceneManager().SetGameState(Engine::GameState::Playing);
 				}
-
-				if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Ready)
+				else if (gameEngine.GetSceneManager().GetCurrentGameState() == Engine::GameState::Ready)
 				{
 					// reset glfw time
 					Window::GLFWApplication::UpdateTime(1.0, true);

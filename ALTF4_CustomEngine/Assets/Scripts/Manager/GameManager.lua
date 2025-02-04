@@ -12,6 +12,7 @@ local GameManager = {}
 function GameManager:Start(identifier)
 	SetGlobalData("GameState", "Running")
     ProxyResume()
+
     if not GlobalDataExist("PlayerHealth") or GetGlobalData("PlayerHealth") == 0 then
         SetGlobalData("PlayerHealth", 3)
     end
@@ -54,7 +55,7 @@ function GameManager:Update(identifier)
 end
 
 function GameManager:Exit(identifier)
-    if GetGlobalData("PlayerHealth") == 0 then
+    if GlobalDataExist("PlayerHealth") and GetGlobalData("PlayerHealth") == 0 then
         spawnID = 0
     end
     ProxyResume()

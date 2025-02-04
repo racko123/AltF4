@@ -142,7 +142,7 @@ function PlayerController:Collision(identifier)
         SetGlobalData("GameState", "Dead")   
         animation.current = "death"
         animation.setToStop = true
-         CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Death" })
+        CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Death" })
 
         local audio = GetAudio(identifier)
         audio:Pause()
@@ -159,8 +159,10 @@ function PlayerController:Start(identifier)
 end
 
 
-function PlayerController:Update(identifier)
-
+function PlayerController:Update(identifier)  
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
     -- Set player position if player has gone through portal
     if initialized == false and spawnID ~= 0 then
         initialized = true
@@ -175,10 +177,6 @@ function PlayerController:Update(identifier)
         if not animation.isActive then
             CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Menu" })
         end
-        return
-    end
-
-    if GetGlobalData("GameState") ~= "Running" then
         return
     end
     

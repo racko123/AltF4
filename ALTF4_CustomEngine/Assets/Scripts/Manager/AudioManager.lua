@@ -62,23 +62,19 @@ function AudioManager:Start(identifier)
 end
 
 function AudioManager:Update(identifier)
-	if initialise == false then
-		local data = GetObjectData(identifier)
-		if data.persist then
-			if GlobalDataExist("CurrentBGMPosition") then
-				audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
-			end
+	local data = GetObjectData(identifier)
+	if data.persist then
+		local audio = GetAudio(identifier)
+		if initialise == false and GlobalDataExist("CurrentBGMPosition") then			
+			audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
+			initialise = true
+		else
+			SetGlobalData("CurrentBGMPosition", audio:GetCurrentPosition())
 		end
-		initialise = true
 	end
 end
 
 function AudioManager:Exit(identifier)
-	local data = GetObjectData(identifier)
-	if data.persist then
-		local audio = GetAudio(identifier)
-		SetGlobalData("CurrentBGMPosition", audio:GetCurrentPosition())
-	end
 end
 
 return AudioManager

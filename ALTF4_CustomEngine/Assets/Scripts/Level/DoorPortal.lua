@@ -96,6 +96,9 @@ function DoorPortal:Start(identifier)
 end
 
 function DoorPortal:Update(identifier)
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
 
     -- Ensure the identifier exists in DoorTable
     local doorData = DoorTable[identifier]
@@ -133,11 +136,9 @@ function DoorPortal:Update(identifier)
             -- Set the portal ID that was used
             spawnID = doorData.id
 
-            -- params table
-            local params = { sceneName = DoorTable[identifier].scene }
             -- Call Room to load the next level with the scene from data component
-            CallExternWithParams("Room", "LoadLevel", identifier, params)
-
+            CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = DoorTable[identifier].scene, duration = 0.2 })
+            SetGlobalData("GameState", "Loading")
         end
     end
 

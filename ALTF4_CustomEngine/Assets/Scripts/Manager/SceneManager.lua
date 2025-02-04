@@ -21,7 +21,11 @@ function SceneManager:LoadScene(identifier, table)
     Log("Loading Scene: " .. table.sceneName)
     SetGlobalData("GameState", "Loading")
     sceneName = table.sceneName
-    SceneManager:StartFade(true, 1)
+    if not table.duration then
+        table.duration = 1
+    end
+
+    SceneManager:StartFade(true, table.duration)
 end
 
 function SceneManager:StartFade(fadeIn, duration)
@@ -60,9 +64,9 @@ function SceneManager:Fading()
     faderTransform.position = GetCameraPosition()
 
     if fadeType then
-        faderColor.color.alpha = math.min(progress, 1)
+        faderColor.color.alpha = math.min(math.max(progress * 1.2 - 0.2, 0), 1)
     else
-        faderColor.color.alpha = math.max(1 - progress, 0)
+        faderColor.color.alpha = math.min(math.max(1 - progress * 1.2 + 0.2, 0), 1)
     end
 
     if fadeTimer >= fadeDuration then
