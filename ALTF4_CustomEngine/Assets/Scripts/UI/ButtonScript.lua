@@ -50,6 +50,8 @@ function Button:Update(identifier)
 
         --Button Triggered
         if Input:CheckMouseButtonTriggered(0) and Button.currentCooldownTime <= 0 then
+            CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
+
             --if the button cooldown is over, then can do things
             Button.isClicked = true
                 CallExternWithParams(buttonData.scriptName, buttonData.functionName, identifier, buttonData)
@@ -58,7 +60,7 @@ function Button:Update(identifier)
                     transform, 
                     buttonData.defaultX * buttonData.pressedScale, 
                     buttonData.defaultY * buttonData.pressedScale, 
-                    5.0
+                    buttonData.hoverSpeed
                 )
 
                 --reset scale back to normal after trigger animation

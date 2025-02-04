@@ -27,10 +27,6 @@ function AudioManager:SetSFXVolume(identifier, table)
 	SetGlobalData("SFXVolume", table.volume)
 
 	print("Audio Manager's Global SFX data: " .. table.volume)
-
-	-- update audio component
-	audio = GetAudio(audioManagerIdentifier)
-	audio:SetVolume(table.volume)
 end
 
 function AudioManager:PlaySound(identifier, table)
@@ -52,14 +48,12 @@ function AudioManager:Start(identifier)
 		SetGlobalData("MasterVolume", data.masterVolume)
 		SetGlobalData("BGMVolume", data.bgmVolume)
 		SetGlobalData("SFXVolume", data.sfxVolume)
+		SetMasterVolume(data.masterVolume)
 	end
-
-	-- set up master volume
-	SetMasterVolume(data.masterVolume)
 
 	-- set up audio component
 	audio = GetAudio(identifier)
-	audio:SetUp(data.bgmFile, data.bgmVolume, true, true)
+	audio:SetUp(data.bgmFile, GetGlobalData("BGMVolume"), true, true)
 end
 
 function AudioManager:Update(identifier)

@@ -3,51 +3,49 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                27
+                35
             ]
         },
         "2:Middleground": {
             "ID": [
-                28
+                36
             ]
         },
         "8:Cursor": {
             "ID": [
-                26
+                34
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 24,
+            "ID": 32,
             "Name": "AudioManager_Instance",
-            "Prefab": "AudioManager",
-            "DataComponent": {
-                "Data": "bgmFile = MainMenu\n\nmasterVolume = 1.0\nbgmVolume = 0.5\nsfxVolume = 0.5"
-            }
+            "Prefab": "AudioManager"
         },
         {
-            "ID": 25,
+            "ID": 33,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 26,
+            "ID": 34,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 27,
+            "ID": 35,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
                 "ModelReference": "HowToPlay_Background",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 28,
+            "ID": 36,
             "Name": "BackButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -70,7 +68,8 @@
             "TextureComponent": {
                 "ModelReference": "HowToPlay_BackButton",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "ButtonScript"

@@ -8,15 +8,8 @@ local Slider = {}
 function Slider:Start(identifier)
     local sliderData = GetObjectData(identifier)
     local transform = GetTransform(identifier)
-
-    --retrieving volume levels
-    if sliderData.audioType == "music" then
-        sliderData.bgmVolume = GetGlobalData("BGMVolume")
-        CallExternWithParams("AudioManager", "SetBGMVolume", identifier, { volume = sliderData.bgmVolume })
-    elseif sliderData.audioType == "sfx" then
-        sliderData.sfxVolume = GetGlobalData("SFXVolume")
-        CallExternWithParams("AudioManager", "SetSFXVolume", identifier, { volume = sliderData.sfxVolume })
-    end
+    local value = GetGlobalData(sliderData.dataName)
+    transform.position.x = Slider:Denormalise(value, sliderData.minimumXposition, sliderData.maximumXposition)
 end
 
 function Slider:AnimateSliderHandle(transform, targetSizeX, targetSizeY, speed)
@@ -35,7 +28,11 @@ end
 
 --this function will return a value from 0 to 1 depending on the slider
 function Slider:Normalise(inputValue, minimumValue, maximumValue)
-    return ((inputValue-minimumValue)/(maximumValue-minimumValue))
+    return (inputValue - minimumValue) / (maximumValue - minimumValue)
+end
+
+function Slider:Denormalise(normalizedValue, minimumValue, maximumValue)
+    return (normalizedValue * (maximumValue - minimumValue)) + minimumValue
 end
 
 function Slider:Update(identifier)
@@ -43,18 +40,16 @@ function Slider:Update(identifier)
     local mousePosition = Input:CheckMouseWorldPosition()
     local transform = GetTransform(identifier)
 
-    local musicSliderBar = FindObject("MusicSliderBar")
-    local musicSliderBarTransform = GetTransform(musicSliderBar)
-    local musicSliderBarData = GetObjectData(musicSliderBar)
-
-    local sfxSliderBar = FindObject("SFXSliderBar")
-    local sfxSliderBarTransform = GetTransform(sfxSliderBar)
-    local sfxSliderBarData = GetObjectData(sfxSliderBar)
+    local sliderBar = FindObject(sliderData.sliderBar)
+    local sliderBarTransform = GetTransform(sliderBar)
 
     -- if mouse is on the music slider bar
-    if IsPointInBox(mousePosition, musicSliderBarTransform.position, musicSliderBarTransform.scale) 
-    and musicSliderBarData.audioType == "music" and sliderData.audioType == "music" then
+    if IsPointInBox(mousePosition, sliderBarTransform.position, sliderBarTransform.scale) then
         --if mouse interacted with it then adjust volume accordingly
+        if Input:CheckMouseButtonTriggered(0) then
+           CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
+        end
+
         if Input:CheckMouseButtonTriggered(0) or Input:CheckMouseButtonHeld(0) then
             local clampedX = math.max(
                                         sliderData.minimumXposition, 
@@ -63,26 +58,7 @@ function Slider:Update(identifier)
             transform.position.x = clampedX
 
             local bgmVolume = Slider:Normalise(transform.position.x, sliderData.minimumXposition, sliderData.maximumXposition)
-            CallExternWithParams("AudioManager", "SetBGMVolume", identifier, { volume = bgmVolume })
-            print("BGM volume: " .. bgmVolume)
-            sliderData.bgmVolume = bgmVolume
-        end
-
-    -- if mouse is on the sfx slider bar
-    elseif IsPointInBox(mousePosition, sfxSliderBarTransform.position, sfxSliderBarTransform.scale) 
-    and sfxSliderBarData.audioType == "sfx" and sliderData.audioType == "sfx" then
-        --if mouse interacted with it then adjust volume accordingly
-        if Input:CheckMouseButtonTriggered(0) or Input:CheckMouseButtonHeld(0) then
-            local clampedX = math.max(
-                                        sliderData.minimumXposition, 
-                                        math.min(mousePosition.x, sliderData.maximumXposition)
-                                     )
-            transform.position.x = clampedX
-
-            local sfxVolume = Slider:Normalise(transform.position.x, sliderData.minimumXposition, sliderData.maximumXposition)
-            CallExternWithParams("AudioManager", "SetSFXVolume", identifier, { volume = sfxVolume })
-            print("SFX volume: " .. sfxVolume)
-            sliderData.sfxVolume = sfxVolume
+            CallExternWithParams(sliderData.scriptName, sliderData.functionName, identifier, { volume = bgmVolume })
         end
     end
 
