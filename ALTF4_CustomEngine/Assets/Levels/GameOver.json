@@ -1,0 +1,177 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                35,
+                36,
+                37,
+                38
+            ]
+        },
+        "1:Background": {
+            "ID": [
+                35
+            ]
+        },
+        "5:UserInterface": {
+            "ID": [
+                36,
+                37,
+                38
+            ]
+        },
+        "8:Cursor": {
+            "ID": [
+                34
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 32,
+            "Name": "AudioManager_Instance",
+            "Prefab": "AudioManager"
+        },
+        {
+            "ID": 33,
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
+        },
+        {
+            "ID": 34,
+            "Name": "Cursor_Instance",
+            "Prefab": "Cursor"
+        },
+        {
+            "ID": 35,
+            "Name": "GameOverBackground",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1920.0,
+                    1080.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "GameOver_Background",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            }
+        },
+        {
+            "ID": 36,
+            "Name": "QuitGame",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1341.199951171875,
+                    890.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    364.79998779296875,
+                    48.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "GameOver_QuitGameButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = QuitConfirmation\nfunctionName = OpenPrompt\n\ndefaultX = 364.8\ndefaultY = 48\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
+        },
+        {
+            "ID": 37,
+            "Name": "RestartButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    890.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    297.6000061035156,
+                    48.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "GameOver_RestartButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = RoomA\n\ndefaultX = 297.6\ndefaultY = 48\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
+        },
+        {
+            "ID": 38,
+            "Name": "MainMenuButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    574.2000122070313,
+                    890.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    374.3999938964844,
+                    48.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "GameOver_MainMenuButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 374.4\ndefaultY = 48\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
+        }
+    ]
+}
