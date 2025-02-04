@@ -22,8 +22,8 @@
         "emissionType": 2,
         "speed": 0.02500000037252903,
         "threshold": 0.0,
-        "particleCount": 100,
-        "directions": 100,
+        "particleCount": 20,
+        "directions": 20,
         "particleSize": 0.004999999888241291,
         "RGBAColor": [
             0.5,

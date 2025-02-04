@@ -90,42 +90,9 @@
             }
         },
         {
-            "ID": 33,
-            "Name": "AtmosphericFog",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1222.8770751953125,
-                    555.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    6000.0,
-                    3000.0
-                ],
-                "Tag": 0
-            },
-            "ParticleComponent": {
-                "emissionType": 2,
-                "speed": 0.02500000037252903,
-                "threshold": 0.0,
-                "particleCount": 100,
-                "directions": 100,
-                "particleSize": 0.004999999888241291,
-                "RGBAColor": [
-                    0.5,
-                    0.5,
-                    0.5,
-                    0.15000000596046448
-                ],
-                "ModelReference": "square",
-                "ShaderReference": "particle"
-            }
+            "ID": 66,
+            "Name": "AtmosphericFog_Instance",
+            "Prefab": "AtmosphericFog"
         },
         {
             "ID": 34,
@@ -252,52 +219,6 @@
         },
         {
             "ID": 40,
-            "Name": "Beholder_Instance",
-            "Prefab": "Beholder",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1066.3446044921875,
-                    334.9309997558594
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    192.0,
-                    192.0
-                ],
-                "Tag": 1
-            }
-        },
-        {
-            "ID": 41,
-            "Name": "Slime_Instance",
-            "Prefab": "Slime",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1240.989990234375,
-                    562.9578247070313
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    96.0,
-                    96.0
-                ],
-                "Tag": 1
-            }
-        },
-        {
-            "ID": 42,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
