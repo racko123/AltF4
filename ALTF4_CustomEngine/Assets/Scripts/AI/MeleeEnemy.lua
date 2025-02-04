@@ -65,6 +65,8 @@ function MeleeEnemy:Pathfinding(identifier)
     local collision = GetCollision(identifier)
     local animation = GetAnimation(identifier)
     local target = FindObject("Player_Instance")
+    MeleeEnemyTable[identifier].attacktimer = MeleeEnemyTable[identifier].attacktimer + DeltaTime()
+
     if not transform or not target then
         Log("Missing transform or target!")
         return
@@ -87,11 +89,18 @@ function MeleeEnemy:Pathfinding(identifier)
         for _, collisionTarget in ipairs(collision:GetActiveTargets()) do
             local obstacleTransform = GetTransform(collisionTarget)
 
+            -- Enemy hits player
+            if obstacleTransform.tag == 0 and MeleeEnemyTable[identifier].attacktimer > 1 then
+                animation.current = "attack"
+                animation.setToStop = true
+                animation:Play()
+                MeleeEnemyTable[identifier].attacktimer = 0
+            end
+
             -- If Bullet Hits enemy
             if obstacleTransform.tag == 3 then
                 -- Logic for bullet hits
-                MeleeEnemyTable[identifier].health = 
-                    MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
+                MeleeEnemyTable[identifier].health = MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
             end
@@ -134,6 +143,7 @@ function MeleeEnemy:Start(identifier)
         collisionTimer = 0,
         collisionFlag = false,
         health = 3,
+        attacktimer = 1,
         damage = 1,
         movespeed = 100
     }
@@ -141,13 +151,12 @@ end
 
 function MeleeEnemy:Update(identifier)
     local animation = GetAnimation(identifier)
-    
+
     if MeleeEnemyTable[identifier].health <= 0 then
         animation.current = "death"
         animation.setToStop = true
         RemoveObjectFromLayer(identifier, "MainCollision")
 
-        
         if not animation.isActive then
             -- Call the enemy killed function
             CallExtern("Room", "EnemyKilled", identifier)
@@ -156,7 +165,7 @@ function MeleeEnemy:Update(identifier)
         return
     end
 
-    if animation.current == "hurt" and not animation.isActive then
+    if animation.current ~= "walk" and not animation.isActive then
         animation.current = "walk"
         animation:Play()
     end
