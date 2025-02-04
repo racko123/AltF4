@@ -5,6 +5,7 @@
 
 local PlayerController = {}
 local initialized = false
+local iFrameTimer = 0
 
 -- move function
 function PlayerController:Movement(identifier)
@@ -13,6 +14,7 @@ function PlayerController:Movement(identifier)
     local transform = GetTransform(identifier)
     local animation = GetAnimation(identifier)
     local collision = GetCollision(identifier)
+    local audio = GetAudio(identifier)
 
     -- direction
     local moveDirection = Vector2D(0, 0)
@@ -112,6 +114,7 @@ function PlayerController:Collision(identifier)
     local collision = GetCollision(identifier)
     local animation = GetAnimation(identifier)
     local currentHealth = GetGlobalData("PlayerHealth")
+    iFrameTimer = iFrameTimer + DeltaTime()
 
     -- invincibility frame
     if animation.current == "hurt" then
@@ -126,10 +129,11 @@ function PlayerController:Collision(identifier)
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if targetTransform.tag == 3 then
+            if (targetTransform.tag == 3  or targetTransform.tag == 1) and iFrameTimer > 1 then
                 SetGlobalData("PlayerHealth", currentHealth - 1)
                 animation.current = "hurt"
                 animation.setToStop = true
+                iFrameTimer = 0;
                 return
             end
         end
