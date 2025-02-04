@@ -10,6 +10,7 @@ local AudioManager = {}
 ---------------
 
 local audioManagerIdentifier
+local initialise
 
 function AudioManager:SetBGMVolume(identifier, table)
 	-- set new values
@@ -57,18 +58,27 @@ function AudioManager:Start(identifier)
 	-- set up audio component
 	audio = GetAudio(identifier)
 	audio:SetUp(data.bgmFile, GetGlobalData("BGMVolume"), true, true)
-
-	if data.persist then
-		audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
-	end
+	initialise = false
 end
 
 function AudioManager:Update(identifier)
-	local audio = GetAudio(identifier)
-	SetGlobalData("CurrentBGMPosition", audio:GetCurrentPosition())
+	if initialise == false then
+		local data = GetObjectData(identifier)
+		if data.persist then
+			if GlobalDataExist("CurrentBGMPosition") then
+				audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
+			end
+		end
+		initialise = true
+	end
 end
 
 function AudioManager:Exit(identifier)
+	local data = GetObjectData(identifier)
+	if data.persist then
+		local audio = GetAudio(identifier)
+		SetGlobalData("CurrentBGMPosition", audio:GetCurrentPosition())
+	end
 end
 
 return AudioManager

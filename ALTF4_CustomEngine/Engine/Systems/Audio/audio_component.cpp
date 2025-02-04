@@ -103,15 +103,16 @@ namespace Engine
 		}
 	}
 
-	unsigned int AudioComponent::GetCurrentPosition()
+	float AudioComponent::GetCurrentPosition()
 	{
 		unsigned int currentPosition = 0;
 		channel_->getPosition(&currentPosition, FMOD_TIMEUNIT_MS);
-		return currentPosition;
+		return static_cast<float>(currentPosition);
 	}
 
-	void AudioComponent::SetCurrentPosition(unsigned int newPosition)
+	void AudioComponent::SetCurrentPosition(float newPosition)
 	{
-		channel_->setPosition(newPosition, FMOD_TIMEUNIT_MS);
+		if (newPosition < 0) newPosition = 0;
+		channel_->setPosition(static_cast<unsigned int>(newPosition), FMOD_TIMEUNIT_MS);
 	}
 }

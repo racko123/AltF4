@@ -75,8 +75,8 @@ namespace Engine
 			void SetStop();
 			
 			// Functions to set and get the current position
-			unsigned int GetCurrentPosition();
-			void SetCurrentPosition (unsigned int newPosition);
+			float GetCurrentPosition();
+			void SetCurrentPosition(float newPosition);
 
 		private:
 			// This function assigns a specific audio channel to the audio component
