@@ -26,7 +26,7 @@ function RangedEnemy:Shoot(identifier)
         animation:Play()
         
         -- create bullet
-        local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + normalisedDirection * 100,
+        local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + normalisedDirection * 120,
             "3:Foreground")
         CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, {
             velocity = normalisedDirection * 200,

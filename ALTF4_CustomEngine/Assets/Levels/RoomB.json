@@ -638,6 +638,9 @@
                     192.0
                 ],
                 "Tag": 0
+            },
+            "DataComponent": {
+                "Data": "enemies = { Slime, Beholder }\nenemyCount = 2"
             }
         },
         {
@@ -661,6 +664,9 @@
                     192.0
                 ],
                 "Tag": 0
+            },
+            "DataComponent": {
+                "Data": "enemies = { Slime, Beholder }\nenemyCount = 1"
             }
         },
         {
