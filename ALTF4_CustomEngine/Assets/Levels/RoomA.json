@@ -821,7 +821,64 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "enemies = { Slime }\nenemyCount = 1"
+                "Data": "enemies = { Slime }\nenemyCount = 3"
+            },
+            "AnimationComponent": {
+                "Animations": {
+                    "spawning": {
+                        "frames": [
+                            "enemy_spawning1",
+                            "enemy_spawning2",
+                            "enemy_spawning3",
+                            "enemy_spawning4",
+                            "enemy_spawning5",
+                            "enemy_spawning6",
+                            "enemy_spawning7",
+                            "enemy_spawning8",
+                            "enemy_spawning9",
+                            "enemy_spawning10",
+                            "enemy_spawning11",
+                            "enemy_spawning12"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": false
+                    },
+                    "idle": {
+                        "frames": [
+                            "chain_idle1",
+                            "chain_idle2",
+                            "chain_idle3",
+                            "chain_idle4",
+                            "chain_idle5",
+                            "chain_idle6",
+                            "chain_idle7",
+                            "chain_idle8",
+                            "chain_idle9",
+                            "chain_idle10"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": true
+                    },
+                    "open": {
+                        "frames": [
+                            "chain_open1",
+                            "chain_open2",
+                            "chain_open3",
+                            "chain_open4",
+                            "chain_open5",
+                            "chain_open6",
+                            "chain_open7",
+                            "chain_open8",
+                            "chain_open9",
+                            "chain_open10"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": false
+                    }
+                },
+                "defaultAnimation": "spawning",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {

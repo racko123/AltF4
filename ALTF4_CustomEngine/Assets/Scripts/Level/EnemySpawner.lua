@@ -18,6 +18,8 @@ function EnemySpawner:Start(identifier)
         currentActiveTextureTime = 0.3,
         active = false
     }
+    local animation = GetAnimation(identifier)
+    animation:Pause()
 
     -- Get data component of spawner
     local spawnerData = GetObjectData(identifier)
@@ -85,6 +87,8 @@ function EnemySpawner:SpawnEnemy(identifier)
     -- Update Spawn Data
     spawnData.spawnCount = spawnData.spawnCount - 1
     spawnData.currentSpawnTime = spawnData.coolDown
+
+
     -- Log("Pos " .. position.x .. " " .. position.y)
     -- Log("identifier " .. identifier)
     --PlayAudioOneShot("SlimeAttack", _G.sfxVolume)
@@ -93,18 +97,23 @@ end
 
 function EnemySpawner:Update(identifier)
     local spawnData = EnemyTable[identifier]
+    local animation = GetAnimation(identifier)
 
     -- Reduce cooldown timer
     if spawnData.currentSpawnTime > 0 then
         spawnData.currentSpawnTime = spawnData.currentSpawnTime - DeltaTime()
     end
 
-    -- Set Texture for active spawn circle
+    -- Play the animation for the spawning circle
     if spawnData.spawnCount > 0  and spawnData.currentSpawnTime < EnemyTable[identifier].coolDown / 2 then
-        SetTexture(identifier, ActiveSpawner)
+        animation:Play()
     end
 
+    -- Reset the animation
+    if spawnData.spawnCount > 0 and animation.isActive == false then
 
+        animation:Reset()
+    end
 
     -- Spawn the enemy 
     if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
@@ -112,16 +121,6 @@ function EnemySpawner:Update(identifier)
         EnemySpawner:SpawnEnemy(identifier)
         spawnData.active = true
 
-    end
-
-    if spawnData.active == true then
-        spawnData.currentActiveTextureTime = spawnData.currentActiveTextureTime - DeltaTime()
-        if spawnData.currentActiveTextureTime <= 0 then 
-            spawnData.currentActiveTextureTime = spawnData.activeTextureTime
-            spawnData.active = false
-            SetTexture(identifier, InactiveSpawner)
-            
-        end
     end
 end
 

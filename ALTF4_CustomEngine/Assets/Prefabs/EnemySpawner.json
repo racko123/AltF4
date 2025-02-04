@@ -18,16 +18,33 @@
         ],
         "Tag": 0
     },
-    "TextureComponent": {
-        "ModelReference": "Spawner_Inactive",
-        "ShaderReference": "texture",
-        "EnablePostProcessing": false,
-        "EnableLighting": false
-    },
     "LogicComponent": {
         "Behaviour": "EnemySpawner"
     },
     "DataComponent": {
         "Data": "enemies = { Slime, Beholder }\nenemyCount = 3"
+    },
+    "AnimationComponent": {
+        "Animations": {
+            "spawning": {
+                "frames": [
+                    "enemy_spawning1",
+                    "enemy_spawning2",
+                    "enemy_spawning3",
+                    "enemy_spawning4",
+                    "enemy_spawning5",
+                    "enemy_spawning6",
+                    "enemy_spawning7",
+                    "enemy_spawning8",
+                    "enemy_spawning9",
+                    "enemy_spawning10",
+                    "enemy_spawning11",
+                    "enemy_spawning12"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": false
+            }
+        },
+        "defaultAnimation": "spawning"
     }
 }
