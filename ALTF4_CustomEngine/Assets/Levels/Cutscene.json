@@ -1,0 +1,48 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "1:Background": {
+            "ID": [
+                33
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                34
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                32
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 32,
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
+        },
+        {
+            "ID": 33,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "IntroCutscene_1",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            }
+        },
+        {
+            "ID": 34,
+            "Name": "CutsceneManager",
+            "LogicComponent": {
+                "Behaviour": "CutsceneManager"
+            },
+            "DataComponent": {
+                "Data": "duration = 2\nsceneName = RoomA"
+            }
+        }
+    ]
+}
