@@ -79,7 +79,7 @@ Engine::GameObject Engine::GameObjectManager::CreatePrefabInstance(std::string c
 			data.prefabName = name;
 			data.LockAll();
 			componentManager_.CopyAllComponentsAtIndex(gameObject, prefabList_[x].second);
-			eventManager_.Trigger<EventType::AddObject>(x);
+			eventManager_.Trigger<EventType::AddObject>(gameObject);
 			return gameObject;
 		}
 	}
