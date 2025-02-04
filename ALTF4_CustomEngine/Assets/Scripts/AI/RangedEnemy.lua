@@ -1,7 +1,7 @@
 -- @file		RangedEnemy.lua
 -- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 -- @brief       AI for Ranged Enemy
--- @date		02/03/2024
+-- @date		02/02/2024
 local RangedEnemy = {}
 local RangedEnemyTable = {}
 
