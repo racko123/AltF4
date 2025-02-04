@@ -61,14 +61,15 @@ namespace Engine
             std::vector<CollisionPair> validatedPairs = ValidateCollisionPairs(potentialPairs);
 
             // Process each collision pair
+            // Reflections is processed here
             std::vector<CollisionPair> collidingPairs = ProcessCollisions(validatedPairs, collisionPool, physicsPool);
 
             // Check if each collision pair need to be reflected
-            std::vector<CollisionPair> filteredPairs = FilterReflectionPairs(
-                collidingPairs, collisionPool);
+            //std::vector<CollisionPair> filteredPairs = FilterReflectionPairs(
+            //    collidingPairs, collisionPool);
 
             // Process the reflection vector for remaining vectors
-            ProcessReflectionPairs(collisionPool, physicsPool, filteredPairs);
+            // ProcessReflectionPairs(collisionPool, physicsPool, filteredPairs);
         }
 
     }
@@ -384,14 +385,14 @@ namespace Engine
 
                             //bullet and wall
                             (!colliderA.isStatic && colliderA.enableReflection && colliderB.isStatic && colliderB.enableReflection) ||
-                            (!colliderB.isStatic && colliderB.enableReflection && colliderA.isStatic && colliderA.enableReflection) ||
+                            (!colliderB.isStatic && colliderB.enableReflection && colliderA.isStatic && colliderA.enableReflection))
 
                             //enemy and enemy
                             //(!colliderA.isStatic && !colliderA.enableReflection && !colliderB.isStatic && !colliderB.enableReflection) ||
 
                             //bullet and bullet
-                            (!colliderA.isStatic && colliderA.enableReflection && !colliderB.isStatic && colliderB.enableReflection) ||
-                            (!colliderB.isStatic && colliderB.enableReflection && !colliderA.isStatic && colliderA.enableReflection))
+                            //(!colliderA.isStatic && colliderA.enableReflection && !colliderB.isStatic && colliderB.enableReflection) ||
+                            //(!colliderB.isStatic && colliderB.enableReflection && !colliderA.isStatic && colliderA.enableReflection))
 
                             ResolvePenetration(colliderA, colliderB, physicsA, physicsB);
 
@@ -684,6 +685,12 @@ namespace Engine
     void CollisionSystem::ResolveReflection(CollisionComponent& collider1, CollisionComponent& collider2,
         PhysicsComponent& physics1, PhysicsComponent& physics2)
     {
+        if (collider1.isStatic == false && collider2.isStatic == false &&
+            collider1.enableReflection == true && collider2.enableReflection == true)
+        {
+            return;
+        }
+
         // calculate the normal vector of the collision
         Vector2D collisionNormal = collider2.position - collider1.position;
 
@@ -711,9 +718,17 @@ namespace Engine
 
         // Calculate impulse scalar
         const float maxImpulse = 100.0f;
-        float impulseMagnitude = -(1 + restitution) * velocityAlongNormal;
-        impulseMagnitude /= (collider1.isStatic ? 0 : 1 / physics1.mass) +
-            (collider2.isStatic ? 0 : 1 / physics2.mass);
+        const float maxVelocity = 100.0f;
+        const float minMass = 0.1f;
+
+        float invMass1 = (collider1.isStatic ? 0.0f : 1.0f) / (physics1.mass > 0.0f ? physics1.mass : minMass);
+        float invMass2 = (collider2.isStatic ? 0.0f : 1.0f) / (physics2.mass > 0.0f ? physics2.mass : minMass);
+
+        float effectiveMass = invMass1 + invMass2;
+        if (effectiveMass <= 0.0f) return;
+
+        float clampedVelocity = std::clamp(velocityAlongNormal, -maxVelocity, maxVelocity);
+        float impulseMagnitude = -(1 + restitution) * clampedVelocity / effectiveMass;
         impulseMagnitude = std::clamp(impulseMagnitude, -maxImpulse, maxImpulse);
 
         // Calculate impulse vector
