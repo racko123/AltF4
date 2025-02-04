@@ -178,7 +178,10 @@ function RangedEnemy:Update(identifier)
         animation.setToStop = true
         RemoveObjectFromLayer(identifier, "MainCollision")
 
+        
+
         if not animation.isActive then
+            CallExtern("Room", "EnemyKilled", identifier)
             DestroyObject(identifier)
         end
         return

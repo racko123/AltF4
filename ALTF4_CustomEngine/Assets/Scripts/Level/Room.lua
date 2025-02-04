@@ -42,24 +42,17 @@ end
 
 
 function Room:Update(identifier)
+    
+    -- Check room cleared condition
     if initialized == true and enemyCount <= 0 then
-        Log("Room cleared")
         RoomTable[identifier].loadLevel = true
     end
 
-    if RoomTable[identifier].loadLevel == true then
+    -- Room cleared
+    if RoomTable[identifier].loadLevel == true and enemyCount <= 0 then
         CallExtern("Doorchain", "ChainOpen", identifier)
     end
 
-
-    -- Test animation to be deleted
-    if time > 0 then 
-        time = time - DeltaTime()
-    elseif time <= 0 and RoomTable[identifier].loadLevel == false then
-        RoomTable[identifier].loadLevel = true
-        
-        CallExtern("Doorchain", "ChainOpen", identifier)
-    end
 
 
 end
