@@ -46,6 +46,10 @@ function Slider:Update(identifier)
     -- if mouse is on the music slider bar
     if IsPointInBox(mousePosition, sliderBarTransform.position, sliderBarTransform.scale) then
         --if mouse interacted with it then adjust volume accordingly
+        if Input:CheckMouseButtonTriggered(0) then
+           CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
+        end
+
         if Input:CheckMouseButtonTriggered(0) or Input:CheckMouseButtonHeld(0) then
             local clampedX = math.max(
                                         sliderData.minimumXposition, 
