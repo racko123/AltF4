@@ -1,22 +1,76 @@
 --@file     PauseScreen.lua
---@author   
---@brief    
---@date     
+--@author   Hermione See (h.see@digipen.edu)
+--@brief    Pause Screen
+--@date     30/01/2025
 
 local PauseScreen = {}
 
 local pauseBackground
 
+local resumeButton
+local restartButton
+local howToPlayButton
+local mainMenuButton
+local quitButton
+
+local howToPlayBg
+local howToPlayBackButton
+
 function PauseScreen:OpenPrompt(identifier)
+
+	-- get player's current position
 	local cameraPosition = GetCameraPosition()
-	pauseBackground = CreateInstanceWithParams("Background", cameraPosition, "6:FrontInterface")
-	local texture = GetTexture(pauseBackground)
-	texture.texture = "Pause_Background"
+
+	-- CreateInstanceWithParams(instanceName, position, layerName)
+	pauseBackground = CreateInstanceWithParams("Background", cameraPosition, "5:UserInterface")
+
+	-- background texture for pause screen
+	local bgTexture = GetTexture(pauseBackground)
+	bgTexture.texture = "Pause_Background"
+
+	-- for all buttons on pause screen
+	resumeButton = CreateInstanceWithParams("ResumeButton", cameraPosition + Vector2D(0, -120), "5:UserInterface")
+	restartButton = CreateInstanceWithParams("RestartButton", cameraPosition + Vector2D(0, -40), "5:UserInterface")
+	howToPlayButton = CreateInstanceWithParams("HowToPlayButton", cameraPosition + Vector2D(0, 40), "5:UserInterface")
+	mainMenuButton = CreateInstanceWithParams("MainMenuButton", cameraPosition + Vector2D(0, 120), "5:UserInterface")
+	quitButton = CreateInstanceWithParams("QuitGameButton", cameraPosition + Vector2D(0, 200), "5:UserInterface")
     
 end
 
 function PauseScreen:ClosePrompt(identifier)
 	DestroyObject(pauseBackground)
+
+	DestroyObject(resumeButton)
+	DestroyObject(restartButton)
+	DestroyObject(howToPlayButton)
+	DestroyObject(mainMenuButton)
+	DestroyObject(quitButton)
+
+	SetGlobalData("GameState", "Running")
+    ProxyResume()
+
+end
+
+function PauseScreen:HowToPlayOverlay(identifier)
+
+	-- get player's current position
+	local cameraPosition = GetCameraPosition()
+
+	howToPlayBg = CreateInstanceWithParams("Background", cameraPosition, "6:FrontInterface")
+
+	-- background texture for how to play screen
+	local bgTexture = GetTexture(howToPlayBg)
+	bgTexture.texture = "HowToPlay_Background"
+
+	howToPlayBackButton = CreateInstanceWithParams("HowToPlayBackButton", cameraPosition - Vector2D(500,-400), "7:Overlay")
+	
+end
+
+function PauseScreen:CloseHowToPlay(identifier)
+
+	DestroyObject(howToPlayBg)
+	DestroyObject(howToPlayBackButton)
+	
 end
 
 function PauseScreen:Start(identifier) 

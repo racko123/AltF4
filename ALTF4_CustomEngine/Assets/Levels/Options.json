@@ -361,7 +361,7 @@
         },
         {
             "ID": 34,
-            "Name": "Back",
+            "Name": "BackButton",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [

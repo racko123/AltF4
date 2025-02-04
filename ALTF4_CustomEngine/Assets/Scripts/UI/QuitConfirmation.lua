@@ -15,14 +15,14 @@ function QuitConfirmation:OpenPrompt(identifier)
 	local cameraPosition = GetCameraPosition()
 
 	-- CreateInstanceWithParams(instanceName, position, layerName)
-	quitConfirmationBg = CreateInstanceWithParams("Background", cameraPosition, "4:BackInterface")
+	quitConfirmationBg = CreateInstanceWithParams("Background", cameraPosition, "6:FrontInterface")
 	
 	-- background texture for comfirmation prompt
 	local bgTexture = GetTexture(quitConfirmationBg)
 	bgTexture.texture = "QuitConfirmation_Background"
 
-	noButton = CreateInstanceWithParams("NoButton", cameraPosition + Vector2D(200, 110), "5:UserInterface")
-	yesButton = CreateInstanceWithParams("YesButton", cameraPosition + Vector2D(-200, 110), "5:UserInterface")
+	noButton = CreateInstanceWithParams("NoButton", cameraPosition + Vector2D(200, 110), "6:FrontInterface")
+	yesButton = CreateInstanceWithParams("YesButton", cameraPosition + Vector2D(-200, 110), "6:FrontInterface")
 
 end
 
