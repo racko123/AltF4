@@ -29,11 +29,11 @@ function PauseScreen:OpenPrompt(identifier)
 	bgTexture.texture = "Pause_Background"
 
 	-- for all buttons on pause screen
-	resumeButton = CreateInstanceWithParams("ResumeButton", cameraPosition + Vector2D(0, -120), "5:UserInterface")
-	restartButton = CreateInstanceWithParams("RestartButton", cameraPosition + Vector2D(0, -40), "5:UserInterface")
-	howToPlayButton = CreateInstanceWithParams("HowToPlayButton", cameraPosition + Vector2D(0, 40), "5:UserInterface")
+	resumeButton = CreateInstanceWithParams("ResumeButton", cameraPosition + Vector2D(0, -150), "5:UserInterface")
+	restartButton = CreateInstanceWithParams("RestartButton", cameraPosition + Vector2D(0, -60), "5:UserInterface")
+	howToPlayButton = CreateInstanceWithParams("HowToPlayButton", cameraPosition + Vector2D(0, 30), "5:UserInterface")
 	mainMenuButton = CreateInstanceWithParams("MainMenuButton", cameraPosition + Vector2D(0, 120), "5:UserInterface")
-	quitButton = CreateInstanceWithParams("QuitGameButton", cameraPosition + Vector2D(0, 200), "5:UserInterface")
+	quitButton = CreateInstanceWithParams("QuitGameButton", cameraPosition + Vector2D(0, 210), "5:UserInterface")
     
 end
 
