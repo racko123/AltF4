@@ -8,9 +8,6 @@ local initialized = false
 local RoomTable = {}
 
 
--- to be deleted
-local time = 2
-
 function Room:InitializeEnemyCount(identifier, table)
     if initialized == false then
         initialized = true

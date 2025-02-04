@@ -181,6 +181,7 @@ function RangedEnemy:Update(identifier)
         
 
         if not animation.isActive then
+            -- Call the enemy killed function
             CallExtern("Room", "EnemyKilled", identifier)
             DestroyObject(identifier)
         end
