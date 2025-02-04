@@ -21,7 +21,7 @@
     "TextureComponent": {
         "ModelReference": "Closedoor_up",
         "ShaderReference": "texture",
-        "EnablePostProcessing": true,
+        "EnablePostProcessing": false,
         "EnableLighting": false
     },
     "CollisionComponent": {

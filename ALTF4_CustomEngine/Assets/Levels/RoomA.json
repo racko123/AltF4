@@ -1,9 +1,9 @@
 {
-    "MainCamera": 36,
+    "MainCamera": 37,
     "Layers": {
         "1:Background": {
             "ID": [
-                37,
+                38,
                 70,
                 69
             ]
@@ -11,17 +11,17 @@
         "2:Middleground": {
             "ID": [
                 68,
-                67,
                 66,
                 45,
                 71,
-                72
+                72,
+                67
             ]
         },
         "3:Foreground": {
             "ID": [
+                40,
                 39,
-                38,
                 73
             ]
         },
@@ -66,12 +66,12 @@
     },
     "GameObjects": [
         {
-            "ID": 36,
+            "ID": 37,
             "Name": "CameraTarget_Instance",
             "Prefab": "CameraTarget"
         },
         {
-            "ID": 37,
+            "ID": 38,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TransformComponent": {
@@ -100,7 +100,7 @@
             }
         },
         {
-            "ID": 38,
+            "ID": 39,
             "Name": "AtmosphericFog_Instance",
             "Prefab": "AtmosphericFog",
             "ParticleComponent": {
@@ -121,7 +121,7 @@
             }
         },
         {
-            "ID": 39,
+            "ID": 40,
             "Name": "PostProcessingLayer_Vignette",
             "Prefab": "PostProcessingLayer",
             "TransformComponent": {
@@ -144,12 +144,12 @@
             }
         },
         {
-            "ID": 40,
+            "ID": 41,
             "Name": "RoomManager_Instance",
             "Prefab": "RoomManager"
         },
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -712,47 +712,6 @@
             }
         },
         {
-            "ID": 67,
-            "Name": "Door_Instance_Right_2",
-            "Prefab": "Door",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    2260.0,
-                    650.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    90.0,
-                    192.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Closedoor_right",
-                "ShaderReference": "texture",
-                "EnablePostProcessing": true,
-                "EnableLighting": false
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": true,
-                "EnableReflection": false
-            },
-            "DataComponent": {
-                "Data": "id = 2\nscene = RoomB"
-            }
-        },
-        {
             "ID": 68,
             "Name": "DoorChain_Instance_Right",
             "Prefab": "DoorChain",
@@ -1024,6 +983,47 @@
                 ],
                 "ModelReference": "HUD_Cursor",
                 "ShaderReference": "particle"
+            }
+        },
+        {
+            "ID": 67,
+            "Name": "Door_Instance_Right_2",
+            "Prefab": "Door",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    2260.0,
+                    650.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    90.0,
+                    192.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Closedoor_right",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "CollisionComponent": {
+                "CollisionType": 1,
+                "Scale": [
+                    1.0,
+                    1.0
+                ],
+                "IsStatic": true,
+                "EnableReflection": false
+            },
+            "DataComponent": {
+                "Data": "id = 2\nscene = RoomB"
             }
         }
     ]
