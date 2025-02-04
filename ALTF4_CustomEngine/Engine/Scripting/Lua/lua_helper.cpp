@@ -438,6 +438,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		"SetVolume", &AudioComponent::SetVolume,
 		"SetUp", &AudioComponent::SetUpAudio,
 		"isPaused", &AudioComponent::isPaused,
+		"isPlaying", &AudioComponent::isPlaying,
 		"GetCurrentPosition", &AudioComponent::GetCurrentPosition,
 		"SetCurrentPosition", &AudioComponent::SetCurrentPosition
 	);
