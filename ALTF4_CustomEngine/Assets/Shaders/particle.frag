@@ -13,6 +13,9 @@ uniform float particleSize;
 uniform vec4 particleColor;
 uniform float threshold;
 uniform float speed;
+uniform vec2 textureSize;
+
+float pixelSize = 5;
 
 vec3 drawParticles(vec2 uv, vec2 startPosition, vec2 direction, float time, float duration, float speed, int particleCount, float fadeAmount)
 {
@@ -36,6 +39,10 @@ void main()
 {
     fFragColor = vec4(0.0);
 
+    // Snap fragment coordinates to pixel grid
+    float normalisedPixelSize = pixelSize / textureSize.x;
+    vec2 uv = floor(vCoord.xy / normalisedPixelSize) * normalisedPixelSize;
+
     if (emissionType == 0)
     {
         for (int x = 0; x < directions; ++x)
@@ -48,7 +55,7 @@ void main()
                 vec2 direction = vec2(cos(angle), sin(angle));
                 vec2 position = vec2(0.0);
                 float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
-                fFragColor += vec4(drawParticles(vCoord, position, direction, uTime, randomValue, speed, count, 5.0), 1.0);
+                fFragColor += vec4(drawParticles(uv, position, direction, uTime, randomValue, speed, count, 5.0), 1.0);
             }
         }
     }
@@ -64,7 +71,7 @@ void main()
                 vec2 direction = vec2(cos(angle), sin(angle));
                 vec2 position = vec2(0.0);
                 float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
-                fFragColor += vec4(drawParticles(vCoord, position, direction, -uTime, randomValue, speed, count, 5.0), 1.0);
+                fFragColor += vec4(drawParticles(uv, position, direction, -uTime, randomValue, speed, count, 5.0), 1.0);
             }
         }
     }
@@ -79,7 +86,7 @@ void main()
                 vec2 direction = vec2(1.0, 0.0);
                 vec2 position = vec2(-0.5, -0.5 + x * (1.0 / directions));
                 float randomValue = mix(2.0, 5.0, fract(sin(dot(vec2(x, x) ,vec2(12.9898,78.233))) * 43758.5453));
-                fFragColor += vec4(drawParticles(vCoord, position, direction, uTime, randomValue, speed, count, 1.0), 1.0);
+                fFragColor += vec4(drawParticles(uv, position, direction, uTime, randomValue, speed, count, 1.0), 1.0);
             }
         }
     }

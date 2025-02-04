@@ -173,6 +173,8 @@ function PlayerController:Update(identifier)
     end
     
     if GetGlobalData("GameState") ~= "Running" then
+        local audio = GetAudio(identifier)
+        audio:Pause()
         return
     end
 

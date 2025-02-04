@@ -5,36 +5,50 @@
 
 local PlayerWeaponB = {}
 
+-- default values
+local ultimateCooldown = 10.0
+local weaponDamage = 2.0
+local fireSpeed = 1.0
+
+-- calculated
+local timeBetweenBullet
+
 -- Shoot Function
-function PlayerWeaponB:Shoot()
+function PlayerWeaponB:Shoot(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
     
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 3) })
+
     -- set position
     local mousePos = Input:CheckMouseWorldPosition()
     local direction = NormaliseVector(mousePos - transform.position)
 
     -- create bullet
     local bulletInstance = CreateInstanceWithParams("WeaponBBullet", transform.position + direction * 100, "3:Foreground")
-    CallExternWithParams("WeaponBBullet", "Initialise", bulletInstance, { velocity = direction * 500, duration = 5, scale = 1 })
+    CallExternWithParams("WeaponBBullet", "Initialise", bulletInstance, { velocity = direction * 500, duration = 0.5, scale = 1 })
 end
 
-function PlayerWeaponB:Ultimate()
+function PlayerWeaponB:Ultimate(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
     
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Ultimate 1" })
+
     -- set position
     local mousePos = Input:CheckMouseWorldPosition()
     local direction = NormaliseVector(mousePos - transform.position)
 
     -- create bullet
-    local bulletInstance = CreateInstanceWithParams("WeaponBBullet", transform.position + direction * 150, "3:Foreground")
-    CallExternWithParams("WeaponBBullet", "Initialise", bulletInstance, { velocity = direction * 200, duration = 10, scale = 3 })
+    local bulletInstance = CreateInstanceWithParams("WeaponBBullet", transform.position + direction * 200, "3:Foreground")
+    CallExternWithParams("WeaponBBullet", "Initialise", bulletInstance, { velocity = direction * 300, duration = 1, scale = 5 })
 end
 
 function PlayerWeaponB:Start(identifier)
     SetGlobalData("PlayerEnergy", 1.0)
-    SetGlobalData("PlayerDamage",1.0)
+    SetGlobalData("PlayerDamage", weaponDamage)
+    SetGlobalData("PlayerFireSpeed", fireSpeed)
+    timeBetweenBullet = 0
 end
 
 function PlayerWeaponB:Update(identifier)
@@ -45,20 +59,25 @@ function PlayerWeaponB:Update(identifier)
     -- regenerate ultimate energy
     local currentEnergy = GetGlobalData("PlayerEnergy")
     if currentEnergy < 1.0 then
-        currentEnergy = currentEnergy + DeltaTime() / 10.0
+        currentEnergy = currentEnergy + DeltaTime() / ultimateCooldown
         if currentEnergy > 1.0 then
             currentEnergy = 1.0
         end
         SetGlobalData("PlayerEnergy", currentEnergy)
     end 
 
-    if Input:CheckMouseButtonTriggered(LEFT_MOUSE) then
-        PlayerWeaponB:Shoot()
+    if timeBetweenBullet > 0.0 then
+        timeBetweenBullet = timeBetweenBullet - DeltaTime()
+    end
+
+    if (Input:CheckMouseButtonTriggered(LEFT_MOUSE) or Input:CheckMouseButtonHeld(LEFT_MOUSE)) and timeBetweenBullet <= 0.0 then
+        PlayerWeaponB:Shoot(identifier)
+        timeBetweenBullet = 1.0 / GetGlobalData("PlayerFireSpeed")
     end
 
     if Input:CheckMouseButtonTriggered(RIGHT_MOUSE) and GetGlobalData("PlayerEnergy") >= 1.0 then
         SetGlobalData("PlayerEnergy", 0)
-        PlayerWeaponB:Ultimate()
+        PlayerWeaponB:Ultimate(identifier)
     end
 end
 

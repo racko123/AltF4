@@ -3,21 +3,22 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                32
+                34,
+                39
             ]
         },
         "3:Foreground": {
             "ID": [
-                33,
-                34,
+                37,
+                38,
                 35,
-                37
+                36
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 32,
+            "ID": 34,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -83,7 +84,7 @@
             }
         },
         {
-            "ID": 37,
+            "ID": 36,
             "Name": "ParticleSystem_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -121,7 +122,7 @@
             }
         },
         {
-            "ID": 33,
+            "ID": 37,
             "Name": "ParticleSystem_3",
             "TransformComponent": {
                 "FollowParent": false,
@@ -159,7 +160,7 @@
             }
         },
         {
-            "ID": 34,
+            "ID": 38,
             "Name": "ParticleSystem_4",
             "TransformComponent": {
                 "FollowParent": false,
@@ -195,6 +196,30 @@
                 "ModelReference": "HUD_Cursor",
                 "ShaderReference": "particle"
             }
+        },
+        {
+            "ID": 39,
+            "Name": "WeaponBBullet_Instance",
+            "Prefab": "WeaponBBullet",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    827.9989624023438,
+                    217.799560546875
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    60.0,
+                    60.0
+                ],
+                "Tag": 3
+            },
+            "TimerComponent": null
         }
     ]
 }

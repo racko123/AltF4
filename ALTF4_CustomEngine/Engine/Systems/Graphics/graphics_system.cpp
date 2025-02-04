@@ -329,6 +329,7 @@ namespace Engine
 						comp.particleColor,
 						comp.threshold,
 						comp.speed,
+						glm::vec2(transform.scale.x, transform.scale.y),
 						ASSET_MANAGER.GetShader("particle")
 					);
 				}

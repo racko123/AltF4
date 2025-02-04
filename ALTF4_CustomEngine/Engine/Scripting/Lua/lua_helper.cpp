@@ -761,6 +761,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return static_cast<float>(Window::GLFWApplication::fixedDeltaTime);
 		});
 
+	// Get glfw time
+	luaInterpretor.set_function("GLFWTime", []()
+		{
+			return static_cast<float>(glfwGetTime());
+		});
+
 	// deprecated, fixed delta time is the default
 	// Get the fixed delta time
 	//luaInterpretor.set_function("FixedDeltaTime", []()

@@ -548,7 +548,7 @@ namespace Engine
 	}
 
 	void GraphicsManager::DrawParticle(glm::mat3 const& transformMatrix, int emissionType, int particleCount, int directions, 
-		float particleSize, Color4D const& color, float threshold, float speed, Shader& componentShader)
+		float particleSize, Color4D const& color, float threshold, float speed, glm::vec2 textureSize, Shader& componentShader)
 	{
 		if (currentShader != componentShader.GetProgramHandle())
 		{
@@ -584,6 +584,7 @@ namespace Engine
 		componentShader.SetShaderUniform("directions", directions);
 		componentShader.SetShaderUniform("particleSize", particleSize);
 		componentShader.SetShaderUniform("particleColor", color);
+		componentShader.SetShaderUniform("textureSize", textureSize);
 
 		glDrawElements(componentModel.primitiveType_, componentModel.drawElementCount_, GL_UNSIGNED_SHORT, NULL);
 		++drawCallColorCount;

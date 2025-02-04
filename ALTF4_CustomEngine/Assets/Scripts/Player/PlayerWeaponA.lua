@@ -4,7 +4,14 @@
 -- @date		24/01/2024
 
 local PlayerWeaponA = {}
-local timeBetweenBullet = 0.5;
+
+-- default values
+local ultimateCooldown = 3.0
+local weaponDamage = 1.0
+local fireSpeed = 2.0
+
+-- calculated
+local timeBetweenBullet
 
 -- Shoot Function
 function PlayerWeaponA:Shoot(identifier)
@@ -26,9 +33,7 @@ function PlayerWeaponA:Ultimate(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
 
-    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot 1" })
-    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot 2" })
-    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot 3" })
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Ultimate 1" })
 
     -- direction towards mouse
     local mousePos = Input:CheckMouseWorldPosition()
@@ -51,7 +56,9 @@ end
 
 function PlayerWeaponA:Start(identifier)
     SetGlobalData("PlayerEnergy", 1.0)
-    SetGlobalData("PlayerDamage",1.0)
+    SetGlobalData("PlayerDamage", weaponDamage)
+    SetGlobalData("PlayerFireSpeed", fireSpeed)
+    timeBetweenBullet = 0
 end
 
 function PlayerWeaponA:Update(identifier)
@@ -62,7 +69,7 @@ function PlayerWeaponA:Update(identifier)
     -- regenerate ultimate energy
     local currentEnergy = GetGlobalData("PlayerEnergy")
     if currentEnergy < 1.0 then
-        currentEnergy = currentEnergy + DeltaTime() / 3.0
+        currentEnergy = currentEnergy + DeltaTime() / ultimateCooldown
         if currentEnergy > 1.0 then
             currentEnergy = 1.0
         end
@@ -75,7 +82,7 @@ function PlayerWeaponA:Update(identifier)
 
     if (Input:CheckMouseButtonTriggered(LEFT_MOUSE) or Input:CheckMouseButtonHeld(LEFT_MOUSE)) and timeBetweenBullet <= 0.0 then
         PlayerWeaponA:Shoot(identifier)
-        timeBetweenBullet = 0.5
+        timeBetweenBullet = 1.0 / GetGlobalData("PlayerFireSpeed")
     end
 
     if Input:CheckMouseButtonTriggered(RIGHT_MOUSE) and GetGlobalData("PlayerEnergy") >= 1.0 then

@@ -32,6 +32,9 @@ function Room:EnemyKilled(identifier)
     enemyCount = enemyCount - 1
 end
 
+function Room:SkipRoom(identifier)
+    enemyCount = 0
+end
 
 function Room:Update(identifier)
     
@@ -44,8 +47,6 @@ function Room:Update(identifier)
     if RoomTable[identifier].loadLevel == true and enemyCount <= 0 then
         CallExtern("Doorchain", "ChainOpen", identifier)
     end
-
-
 
 end
 

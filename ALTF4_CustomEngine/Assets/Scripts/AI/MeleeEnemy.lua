@@ -151,10 +151,6 @@ function MeleeEnemy:Start(identifier)
 end
 
 function MeleeEnemy:Update(identifier)
-    if GetGlobalData("GameState") ~= "Running" then
-        return
-    end
-
     local animation = GetAnimation(identifier)
 
     if MeleeEnemyTable[identifier].health <= 0 then      

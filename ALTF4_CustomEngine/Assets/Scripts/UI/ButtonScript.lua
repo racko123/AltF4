@@ -60,28 +60,36 @@ function Button:Update(identifier)
         if Input:CheckMouseButtonTriggered(0) and Button.currentCooldownTime <= 0 then
             CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
 
+            if buttonData.dataName and buttonData.dataValue then
+                SetGlobalData(buttonData.dataName, buttonData.dataValue)
+            end
+
+            if buttonData.scriptName and buttonData.functionName then
+                CallExternWithParams(buttonData.scriptName, buttonData.functionName, identifier, buttonData)
+            end
+
             --if the button cooldown is over, then can do things
             Button.isClicked = true
-                CallExternWithParams(buttonData.scriptName, buttonData.functionName, identifier, buttonData)
-                Button:AnimateButton
-                (
-                    transform, 
-                    buttonData.defaultX * buttonData.pressedScale, 
-                    buttonData.defaultY * buttonData.pressedScale, 
-                    buttonData.hoverSpeed
-                )
 
-                --reset scale back to normal after trigger animation
-                Button:AnimateButton
-                (
-                    transform, 
-                    buttonData.defaultX, 
-                    buttonData.defaultY, 
-                    buttonData.unhoverSpeed
-                )
+            Button:AnimateButton
+            (
+                transform, 
+                buttonData.defaultX * buttonData.pressedScale, 
+                buttonData.defaultY * buttonData.pressedScale, 
+                buttonData.hoverSpeed
+            )
 
-                --then set the button on cooldown
-                Button.currentCooldownTime = Button.cooldownDuration
+            --reset scale back to normal after trigger animation
+            Button:AnimateButton
+            (
+                transform, 
+                buttonData.defaultX, 
+                buttonData.defaultY, 
+                buttonData.unhoverSpeed
+            )
+
+            --then set the button on cooldown
+            Button.currentCooldownTime = Button.cooldownDuration
         end
 
     else--Mouse no longer hovering

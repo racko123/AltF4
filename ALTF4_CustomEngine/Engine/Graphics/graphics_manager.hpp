@@ -89,7 +89,7 @@ namespace Engine
 
 		// Render with particles
 		void DrawParticle(glm::mat3 const& transformMatrix, int emissionType, int particleCount, int directions, 
-			float particleSize, Color4D const& color, float threshold, float speed, Shader& componentShader);
+			float particleSize, Color4D const& color, float threshold, float speed, glm::vec2 textureSize, Shader& componentShader);
 
 		// Render with color
 		void DrawColor(glm::mat3 const& transformMatrix, std::string drawShape, Color4D const& color, Shader& componentShader);

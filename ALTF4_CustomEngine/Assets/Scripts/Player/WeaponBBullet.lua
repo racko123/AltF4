@@ -33,11 +33,15 @@ function WeaponBBullet:Update(identifier)
 
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
+    local transform = GetTransform(identifier)
 
     -- timer runs out
     if not timer:IsActive() then
-        DestroyObject(identifier)
-        return
+        if transform.scale.x <= 0 then
+            DestroyObject(identifier)
+        end
+
+        transform.scale = transform.scale - Vector2D(200, 200) * DeltaTime()
     end
 end
 

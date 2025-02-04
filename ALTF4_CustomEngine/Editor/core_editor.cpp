@@ -1777,12 +1777,12 @@ void Editor::GameEditor::DrawInspector()
 
 					ImGui::InputInt("Emission Type", &particle.emissionType);
 					ImGui::InputInt("Particle Count", &particle.particleCount);
-					ImGui::InputInt("Directions", &particle.directions);
+					ImGui::InputInt("Particle Directions", &particle.directions);
 					ImGui::InputFloat("Particle Size", &particle.particleSize);
-					ImGui::InputFloat("Threshold", &particle.threshold);
-					ImGui::InputFloat("Speed", &particle.speed);
-					ImGui::Text("Color:");
-					ImGui::InputFloat4("##Color", &particle.particleColor[0]);
+					ImGui::InputFloat("Particle Threshold", &particle.threshold);
+					ImGui::InputFloat("Particle Speed", &particle.speed);
+					ImGui::Text("Particle Color:");
+					ImGui::InputFloat4("##ParticleColor", &particle.particleColor[0]);
 
 					// Remove Component
 					if (ImGui::Button("Remove Particle"))
@@ -1826,13 +1826,13 @@ void Editor::GameEditor::DrawInspector()
 					ImGui::Text("Light Settings:");
 					
 					ImGui::Text("Range");
-					ImGui::InputFloat("##Range", &light.range);
+					ImGui::InputFloat("##LightRange", &light.range);
 
 					ImGui::Text("Brightness");
-					ImGui::InputFloat("##Brightness", &light.brightness);
+					ImGui::InputFloat("##LightBrightness", &light.brightness);
 
 					ImGui::Text("Color:");
-					ImGui::InputFloat4("##Color", light.color);
+					ImGui::InputFloat4("##LightColor", light.color);
 
 					// Remove Component
 					if (ImGui::Button("Remove Light"))

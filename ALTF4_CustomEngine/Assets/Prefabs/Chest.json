@@ -1,0 +1,77 @@
+{
+    "Name": "Chest",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            192.0,
+            192.0
+        ],
+        "Tag": 2
+    },
+    "CollisionComponent": {
+        "CollisionType": 1,
+        "Scale": [
+            0.5,
+            0.5
+        ],
+        "IsStatic": false,
+        "EnableReflection": false
+    },
+    "LogicComponent": {
+        "Behaviour": "Chest"
+    },
+    "DataComponent": {
+        "Data": "collectibleType = WeaponB\ncollectibleTexture = HUD_WeaponB"
+    },
+    "AnimationComponent": {
+        "Animations": {
+            "idle": {
+                "frames": [
+                    "chest_open1"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "chest_open": {
+                "frames": [
+                    "chest_open1",
+                    "chest_open2",
+                    "chest_open3",
+                    "chest_open4",
+                    "chest_open5",
+                    "chest_open6",
+                    "chest_open7",
+                    "chest_open8",
+                    "chest_open9",
+                    "chest_open10",
+                    "chest_open11",
+                    "chest_open12"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": false
+            }
+        },
+        "defaultAnimation": "idle",
+        "EnablePostProcessing": false,
+        "EnableLighting": false
+    }
+}
