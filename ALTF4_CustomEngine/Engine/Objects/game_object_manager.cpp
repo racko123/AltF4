@@ -93,7 +93,7 @@ Engine::GameObject Engine::GameObjectManager::CreateClone(GameObject source)
 	gameObjectPool_[gameObject] = gameObjectPool_[source];
 	gameObjectPool_[gameObject].name += "_Clone";
 	componentManager_.CopyAllComponentsAtIndex(gameObject, source);
-	eventManager_.Trigger<EventType::AddObject>(source);
+	eventManager_.Trigger<EventType::AddObject>(gameObject);
 	return gameObject;
 }
 
