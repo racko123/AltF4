@@ -750,7 +750,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "enemies = { Slime }\nenemyCount = 0"
+                "Data": "enemies = { Slime }\nenemyCount = 1"
             },
             "AnimationComponent": {
                 "Animations": {
@@ -833,7 +833,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "enemies = { Slime }\nenemyCount = 0"
+                "Data": "enemies = { Slime }\nenemyCount = 1"
             }
         }
     ]
