@@ -4,6 +4,7 @@
 -- @date		24/01/2024
 
 local PlayerWeaponA = {}
+local timeBetweenBullet = 0.5;
 
 -- Shoot Function
 function PlayerWeaponA:Shoot()
@@ -68,8 +69,13 @@ function PlayerWeaponA:Update(identifier)
         SetGlobalData("PlayerEnergy", currentEnergy)
     end 
 
-    if Input:CheckMouseButtonTriggered(LEFT_MOUSE) then
+    if timeBetweenBullet > 0.0 then
+        timeBetweenBullet = timeBetweenBullet - DeltaTime()
+    end
+
+    if (Input:CheckMouseButtonTriggered(LEFT_MOUSE) or Input:CheckMouseButtonHeld(LEFT_MOUSE)) and timeBetweenBullet <= 0.0 then
         PlayerWeaponA:Shoot()
+        timeBetweenBullet = 0.5
     end
 
     if Input:CheckMouseButtonTriggered(RIGHT_MOUSE) and GetGlobalData("PlayerEnergy") >= 1.0 then
