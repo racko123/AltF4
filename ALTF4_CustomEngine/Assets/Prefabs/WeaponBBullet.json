@@ -33,7 +33,7 @@
             0.4000000059604645,
             0.4000000059604645
         ],
-        "IsStatic": false,
+        "IsStatic": true,
         "EnableReflection": true
     },
     "ParticleComponent": {

@@ -120,7 +120,7 @@ function PlayerController:Collision(identifier)
             animation:Play()
         end
         return
-    end 
+    end
 
     if currentHealth > 0 and collision:IsColliding() then
         local collisionTargets = collision:GetActiveTargets()

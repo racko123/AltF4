@@ -254,42 +254,49 @@ namespace Engine
     std::vector<CollisionPair> CollisionSystem::CreatePotentialPairs(ObjectPool<CollisionComponent>& collisionPool,
         ObjectPool<TransformComponent>& transformPool)
     {
-
-        // iterating all ACTIVE collision components
-        for (size_t i = 0; i < collisionPool.GetAllActiveObjectIndexes().size(); ++i)
+        for (auto const& [layerName, layer] : GAME_OBJECT_MANAGER.GetLayers())
         {
-            size_t objectA = collisionPool.GetAllActiveObjectIndexes()[i];
+            // layer name must have the "Collision" to be processed
+            if (layerName.find("Collision") == std::string::npos) continue;
 
-            if (collisionPool.IsObjectActive(objectA) && transformPool.IsObjectActive(objectA))
+            std::vector<size_t> activeObjects = layer.GetAllGameObjects();
+
+            // iterating all ACTIVE collision components
+            for (size_t i = 0; i < activeObjects.size(); ++i)
             {
-                auto& colliderA = collisionPool.GetObjectReference(objectA);
-                auto& transformA = transformPool.GetObjectReference(objectA);
+                size_t objectA = activeObjects[i];//collisionPool.GetAllActiveObjectIndexes()[i];
 
-                // update position and size of AABB collider A
-                colliderA.position = transformA.position;
-                colliderA.size = Vector2D(fabs(transformA.scale.x), fabs(transformA.scale.y));
-
-                colliderA.UpdateAABB();
-
-
-                for (size_t j = i + 1; j < collisionPool.GetAllActiveObjectIndexes().size(); ++j)
+                if (collisionPool.IsObjectActive(objectA) && transformPool.IsObjectActive(objectA))
                 {
-                    size_t objectB = collisionPool.GetAllActiveObjectIndexes()[j];
+                    auto& colliderA = collisionPool.GetObjectReference(objectA);
+                    auto& transformA = transformPool.GetObjectReference(objectA);
 
-                    if (collisionPool.IsObjectActive(objectB) && transformPool.IsObjectActive(objectB))
+                    // update position and size of AABB collider A
+                    colliderA.position = transformA.position;
+                    colliderA.size = Vector2D(fabs(transformA.scale.x), fabs(transformA.scale.y));
+
+                    colliderA.UpdateAABB();
+
+
+                    for (size_t j = i + 1; j < activeObjects.size(); ++j)
                     {
-                        auto& colliderB = collisionPool.GetObjectReference(objectB);
-                        auto& transformB = transformPool.GetObjectReference(objectB);
+                        size_t objectB = activeObjects[j];
 
-                        // update position and size of AABB collider B
-                        colliderB.position = transformB.position;
-                        colliderB.size = Vector2D(fabs(transformB.scale.x), fabs(transformB.scale.y));
-
-                        colliderB.UpdateAABB();
-
-                        if (IsInRange(colliderA, colliderB, colliderA.collisionBuffer))
+                        if (collisionPool.IsObjectActive(objectB) && transformPool.IsObjectActive(objectB))
                         {
-                            potentialPairs.emplace_back(objectA, objectB);
+                            auto& colliderB = collisionPool.GetObjectReference(objectB);
+                            auto& transformB = transformPool.GetObjectReference(objectB);
+
+                            // update position and size of AABB collider B
+                            colliderB.position = transformB.position;
+                            colliderB.size = Vector2D(fabs(transformB.scale.x), fabs(transformB.scale.y));
+
+                            colliderB.UpdateAABB();
+
+                            if (IsInRange(colliderA, colliderB, colliderA.collisionBuffer))
+                            {
+                                potentialPairs.emplace_back(objectA, objectB);
+                            }
                         }
                     }
                 }

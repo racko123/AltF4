@@ -82,7 +82,7 @@ function MeleeEnemy:Pathfinding(identifier)
     local normalisedDirection = direction / length
 
     -- Check collision state
-    if collision:IsColliding() then
+    if animation.current ~= "hurt" and collision:IsColliding() then
         -- Handle obstacle avoidance
         for _, collisionTarget in ipairs(collision:GetActiveTargets()) do
             local obstacleTransform = GetTransform(collisionTarget)
@@ -90,7 +90,8 @@ function MeleeEnemy:Pathfinding(identifier)
             -- If Bullet Hits enemy
             if obstacleTransform.tag == 3 then
                 -- Logic for bullet hits
-                MeleeEnemyTable[identifier].health = MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
+                MeleeEnemyTable[identifier].health = 
+                    MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
             end
@@ -125,6 +126,8 @@ function MeleeEnemy:Start(identifier)
         offset = Vector2D(-5, 30)
     })
 
+    AddObjectToLayer(identifier, "MainCollision")
+
     -- Initialize
     MeleeEnemyTable[identifier] = {
         pursuitDistance = 50,
@@ -142,6 +145,7 @@ function MeleeEnemy:Update(identifier)
     if MeleeEnemyTable[identifier].health <= 0 then
         animation.current = "death"
         animation.setToStop = true
+        RemoveObjectFromLayer(identifier, "MainCollision")
 
         if not animation.isActive then
             DestroyObject(identifier)

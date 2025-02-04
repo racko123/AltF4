@@ -613,7 +613,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	// Remove a object from a layer
-	luaInterpretor.set_function("RemoveObjectToLayer", [&services](size_t identifier, std::string const& name)
+	luaInterpretor.set_function("RemoveObjectFromLayer", [&services](size_t identifier, std::string const& name)
 		{
 			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
 		});

@@ -111,7 +111,7 @@ function RangedEnemy:Pathfinding(identifier)
     local normalisedDirection = direction / length
 
     -- Check collision state
-    if collision:IsColliding() then
+    if animation.current ~= "hurt" and collision:IsColliding() then
         -- Handle obstacle avoidance
         for _, collisionTarget in ipairs(collision:GetActiveTargets()) do
             local obstacleTransform = GetTransform(collisionTarget)
@@ -119,8 +119,8 @@ function RangedEnemy:Pathfinding(identifier)
             -- If Bullet Hits enemy
             if obstacleTransform.tag == 3 then
                 -- Logic for bullet hits
-                RangedEnemyTable[identifier].health = RangedEnemyTable[identifier].health -
-                                                          GetGlobalData("PlayerDamage")
+                RangedEnemyTable[identifier].health = 
+                    RangedEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
             end
@@ -151,9 +151,11 @@ end
 
 function RangedEnemy:Start(identifier)
     CallExternWithParams("DropShadow", "Create", identifier, {
-        scale = Vector2D(50, 20),
-        offset = Vector2D(-5, 30)
+        scale = Vector2D(80, 20),
+        offset = Vector2D(-5, 60)
     })
+
+    AddObjectToLayer(identifier, "MainCollision")
 
     -- Initialize
     RangedEnemyTable[identifier] = {
@@ -174,6 +176,7 @@ function RangedEnemy:Update(identifier)
     if RangedEnemyTable[identifier].health <= 0 then
         animation.current = "death"
         animation.setToStop = true
+        RemoveObjectFromLayer(identifier, "MainCollision")
 
         if not animation.isActive then
             DestroyObject(identifier)
