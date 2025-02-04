@@ -4,7 +4,8 @@
 --@date		05/02/2024
 
 local DynamicCamera = {}
-local smoothFactor = 5
+local smoothFactor = 3
+local maxDistance = 200
 
 function DynamicCamera:Lerp(a, b, t)
     return a + (b - a) * t
@@ -39,7 +40,7 @@ function DynamicCamera:Update(identifier)
 
     local player = FindObject("Player_Instance")
     local playerTransform = GetTransform(player)
-    local targetPos = DynamicCamera:InterpolatePosition(playerTransform.position, Input:CheckMouseWorldPosition(), 100)
+    local targetPos = DynamicCamera:InterpolatePosition(playerTransform.position, Input:CheckMouseWorldPosition(), maxDistance)
     local transform = GetTransform(identifier)
     transform.position = Vector2D(
         DynamicCamera:Lerp(transform.position.x, targetPos.x, smoothFactor * DeltaTime()),
