@@ -105,9 +105,6 @@ function GameManager:Update(identifier)
 end
 
 function GameManager:Exit(identifier)
-    if GlobalDataExist("PlayerHealth") and GetGlobalData("PlayerHealth") == 0 then
-        spawnID = 0
-    end
     ProxyResume()
 end
 

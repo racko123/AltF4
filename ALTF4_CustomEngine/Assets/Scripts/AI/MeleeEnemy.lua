@@ -152,8 +152,12 @@ end
 
 function MeleeEnemy:Update(identifier)
     local animation = GetAnimation(identifier)
+    if (animation.current == "hurt" or animation.current == "attack")  and not animation.isActive then
+        animation.current = "walk"
+        animation:Play()
+    end
 
-    if MeleeEnemyTable[identifier].health <= 0 then      
+    if MeleeEnemyTable[identifier].health <= 0 then
         if not animation.isActive then
             -- Call the enemy killed function
             CallExtern("Room", "EnemyKilled", identifier)
@@ -168,11 +172,6 @@ function MeleeEnemy:Update(identifier)
             CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Death" }) 
         end
         return
-    end
-
-    if animation.current ~= "walk" and not animation.isActive then
-        animation.current = "walk"
-        animation:Play()
     end
 
     MeleeEnemy:Pathfinding(identifier)

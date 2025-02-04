@@ -62,7 +62,7 @@ function WeaponABullet:Update(identifier)
                 end
             end
 
-            if targetTransform.tag ~= 2 and targetTransform.tag ~= 3 then
+            if targetTransform.tag == 0 or targetTransform.tag == 1 then
                 local instance = CreateInstanceWithParams("WeaponABulletImpact", targetTransform.position, "3:Foreground")
                 local instanceTransform = GetTransform(instance)
                 instanceTransform.scale = instanceTransform.scale * 2

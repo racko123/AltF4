@@ -171,11 +171,16 @@ function RangedEnemy:Start(identifier)
 end
 
 function RangedEnemy:Update(identifier)
+    local animation = GetAnimation(identifier)
+    if (animation.current == "hurt" or animation.current == "attack") and not animation.isActive then
+        animation.current = "idlewalk"
+        animation:Play()
+    end
+
     if GetGlobalData("GameState") ~= "Running" then
         return
     end
 
-    local animation = GetAnimation(identifier)
     RangedEnemy:Shoot(identifier)
 
     if RangedEnemyTable[identifier].health <= 0 then
@@ -193,12 +198,7 @@ function RangedEnemy:Update(identifier)
             CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Beholder_Death" })
         end        
         return  
-    end
-
-    if animation.current == "hurt" and not animation.isActive then
-        animation.current = "idlewalk"
-        animation:Play()
-    end
+    end 
 
     RangedEnemy:Pathfinding(identifier)
 end

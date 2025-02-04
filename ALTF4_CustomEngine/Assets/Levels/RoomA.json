@@ -4,25 +4,25 @@
         "1:Background": {
             "ID": [
                 38,
-                70,
-                69
+                69,
+                68
             ]
         },
         "2:Middleground": {
             "ID": [
-                68,
+                67,
                 66,
                 45,
+                70,
                 71,
-                72,
-                67
+                73
             ]
         },
         "3:Foreground": {
             "ID": [
                 40,
                 39,
-                73
+                72
             ]
         },
         "4:BackInterface": {
@@ -59,8 +59,8 @@
                 57,
                 58,
                 45,
-                71,
-                73
+                70,
+                72
             ]
         }
     },
@@ -712,7 +712,7 @@
             }
         },
         {
-            "ID": 68,
+            "ID": 67,
             "Name": "DoorChain_Instance_Right",
             "Prefab": "DoorChain",
             "TransformComponent": {
@@ -735,7 +735,7 @@
             }
         },
         {
-            "ID": 69,
+            "ID": 68,
             "Name": "EnemySpawner_Instance",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -818,7 +818,7 @@
             }
         },
         {
-            "ID": 70,
+            "ID": 69,
             "Name": "EnemySpawner_Instance",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -844,7 +844,7 @@
             }
         },
         {
-            "ID": 71,
+            "ID": 70,
             "Name": "Chest_Instance",
             "Prefab": "Chest",
             "TransformComponent": {
@@ -864,6 +864,15 @@
                     192.0
                 ],
                 "Tag": 100
+            },
+            "CollisionComponent": {
+                "CollisionType": 1,
+                "Scale": [
+                    0.5,
+                    0.5
+                ],
+                "IsStatic": true,
+                "EnableReflection": true
             },
             "AnimationComponent": {
                 "Animations": {
@@ -915,7 +924,7 @@
             }
         },
         {
-            "ID": 72,
+            "ID": 71,
             "Name": "Collectible_Instance",
             "Prefab": "Collectible",
             "TransformComponent": {
@@ -934,7 +943,7 @@
                     100.0,
                     100.0
                 ],
-                "Tag": 0
+                "Tag": 100
             },
             "TextureComponent": {
                 "ModelReference": "HUD_Heart",
@@ -947,7 +956,7 @@
             }
         },
         {
-            "ID": 73,
+            "ID": 72,
             "Name": "PoisonCloud_Instance",
             "Prefab": "PoisonCloud",
             "TransformComponent": {
@@ -986,7 +995,7 @@
             }
         },
         {
-            "ID": 67,
+            "ID": 73,
             "Name": "Door_Instance_Right_2",
             "Prefab": "Door",
             "TransformComponent": {
