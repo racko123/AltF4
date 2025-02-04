@@ -413,5 +413,6 @@
     <None Include="Assets\Scripts\UI\SliderScript.lua" />
     <None Include="Assets\Levels\Options.json" />
     <None Include="Assets\Scripts\UI\FullscreenToggleScript.lua" />
+    <None Include="Assets\Scripts\AI\RangedEnemy.lua" />
   </ItemGroup>
 </Project>
