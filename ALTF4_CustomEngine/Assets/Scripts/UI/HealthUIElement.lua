@@ -6,7 +6,6 @@
 local HealthUIElement = {}
 
 function HealthUIElement:Start(identifier)
-    Log("Player Health:" .. GetGlobalData("PlayerHealth"))
 end
 
 function HealthUIElement:Update(identifier)
