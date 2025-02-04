@@ -1,9 +1,6 @@
 local EnemySpawner = {}
 EnemyTable = {}
 
-local ActiveSpawner = "Spawner_Active"
-local InactiveSpawner = "Spawner_Inactive"
-
 
 function EnemySpawner:Start(identifier)
     -- Initialize
@@ -14,9 +11,6 @@ function EnemySpawner:Start(identifier)
         currentSpawnTime = 2,
         enemyNames = {},
         enemySpawnIndex = 1,
-        activeTextureTime = 0.3,
-        currentActiveTextureTime = 0.3,
-        active = false
     }
     local animation = GetAnimation(identifier)
     animation:Pause()
@@ -111,16 +105,13 @@ function EnemySpawner:Update(identifier)
 
     -- Reset the animation
     if spawnData.spawnCount > 0 and animation.isActive == false then
-
         animation:Reset()
     end
 
     -- Spawn the enemy 
     if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
-        PlayAudioOneShot("Slime_Move 1", 0.5)
+        PlayAudioOneShot("EnemySpawn", 0.5)
         EnemySpawner:SpawnEnemy(identifier)
-        spawnData.active = true
-
     end
 end
 
