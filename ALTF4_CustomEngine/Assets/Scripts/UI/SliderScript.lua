@@ -28,7 +28,7 @@ end
 
 --this function will return a value from 0 to 1 depending on the slider
 function Slider:Normalise(inputValue, minimumValue, maximumValue)
-    return ((inputValue-minimumValue)/(maximumValue-minimumValue))
+    return (inputValue - minimumValue) / (maximumValue - minimumValue)
 end
 
 function Slider:Denormalise(normalizedValue, minimumValue, maximumValue)

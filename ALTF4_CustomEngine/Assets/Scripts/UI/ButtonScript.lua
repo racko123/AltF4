@@ -58,7 +58,7 @@ function Button:Update(identifier)
                     transform, 
                     buttonData.defaultX * buttonData.pressedScale, 
                     buttonData.defaultY * buttonData.pressedScale, 
-                    5.0
+                    buttonData.hoverSpeed
                 )
 
                 --reset scale back to normal after trigger animation
