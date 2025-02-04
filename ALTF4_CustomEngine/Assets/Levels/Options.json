@@ -3,52 +3,52 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                28,
-                24,
-                34,
-                31,
-                32,
-                29,
-                30,
-                33,
-                35,
                 36,
-                37
+                32,
+                45,
+                42,
+                43,
+                39,
+                40,
+                44,
+                37,
+                41,
+                38
             ]
         },
         "1:Background": {
             "ID": [
-                24
+                32
             ]
         },
         "4:BackInterface": {
             "ID": [
-                28,
-                24,
-                31,
-                29,
                 36,
-                37
+                32,
+                42,
+                39,
+                41,
+                38
             ]
         },
         "5:UserInterface": {
             "ID": [
-                34,
-                32,
-                30,
-                33,
-                35
+                45,
+                43,
+                40,
+                44,
+                37
             ]
         },
         "8:Cursor": {
             "ID": [
-                27
+                35
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 24,
+            "ID": 32,
             "Name": "OptionsBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -71,11 +71,12 @@
             "TextureComponent": {
                 "ModelReference": "Options_Background",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 25,
+            "ID": 33,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -83,17 +84,17 @@
             }
         },
         {
-            "ID": 26,
+            "ID": 34,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 27,
+            "ID": 35,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 28,
+            "ID": 36,
             "Name": "MusicLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -116,11 +117,12 @@
             "TextureComponent": {
                 "ModelReference": "Options_MusicButton",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 35,
+            "ID": 37,
             "Name": "MusicSliderHandle",
             "TransformComponent": {
                 "FollowParent": false,
@@ -143,17 +145,18 @@
             "TextureComponent": {
                 "ModelReference": "Options_SliderButton",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "SliderScript"
             },
             "DataComponent": {
-                "Data": "defaultXdimension = 72\ndefaultYdimension = 96\n\ndefaultXposition = 1105\nminimumXposition = 740\nmaximumXposition = 1460\nminimumYposition = 325\nminimumYposition = 370\n\naudioType = music\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
+                "Data": "scriptName = AudioManager\ndataName = BGMVolume\nfunctionName = SetBGMVolume\nsliderBar = MusicSliderBar\n\ndefaultXdimension = 72\ndefaultYdimension = 96\n\ndefaultXposition = 1105\nminimumXposition = 740\nmaximumXposition = 1460\nminimumYposition = 325\nminimumYposition = 370\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
             }
         },
         {
-            "ID": 37,
+            "ID": 38,
             "Name": "MusicSliderBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -176,14 +179,12 @@
             "TextureComponent": {
                 "ModelReference": "Options_SliderBackground",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
-            },
-            "DataComponent": {
-                "Data": "audioType = music"
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 29,
+            "ID": 39,
             "Name": "SFXLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -206,11 +207,12 @@
             "TextureComponent": {
                 "ModelReference": "Options_SFXButton",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 30,
+            "ID": 40,
             "Name": "SFXSliderHandle",
             "TransformComponent": {
                 "FollowParent": false,
@@ -233,17 +235,18 @@
             "TextureComponent": {
                 "ModelReference": "Options_SliderButton",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "SliderScript"
             },
             "DataComponent": {
-                "Data": "defaultXdimension = 72\ndefaultYdimension = 96\n\ndefaultXposition = 1105\nminimumXposition = 740\nmaximumXposition = 1460\n\naudioType = sfx\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
+                "Data": "scriptName = AudioManager\ndataName = SFXVolume\nfunctionName = SetSFXVolume\nsliderBar = SFXSliderBar\n\ndefaultXdimension = 72\ndefaultYdimension = 96\n\ndefaultXposition = 1105\nminimumXposition = 740\nmaximumXposition = 1460\n\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\nheldSpeed = 5.5"
             }
         },
         {
-            "ID": 36,
+            "ID": 41,
             "Name": "SFXSliderBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -266,14 +269,12 @@
             "TextureComponent": {
                 "ModelReference": "Options_SliderBackground",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
-            },
-            "DataComponent": {
-                "Data": "audioType = sfx"
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 31,
+            "ID": 42,
             "Name": "FullscreenLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -296,11 +297,12 @@
             "TextureComponent": {
                 "ModelReference": "Options_FullscreenButton",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 32,
+            "ID": 43,
             "Name": "Checkbox",
             "TransformComponent": {
                 "FollowParent": false,
@@ -323,7 +325,8 @@
             "TextureComponent": {
                 "ModelReference": "Options_Checkbox",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "FullscreenToggleScript"
@@ -333,7 +336,7 @@
             }
         },
         {
-            "ID": 33,
+            "ID": 44,
             "Name": "Checkmark",
             "TransformComponent": {
                 "FollowParent": false,
@@ -356,11 +359,12 @@
             "TextureComponent": {
                 "ModelReference": "Options_Checkmark",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 34,
+            "ID": 45,
             "Name": "BackButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -383,7 +387,8 @@
             "TextureComponent": {
                 "ModelReference": "Options_BackButton",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": false
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             },
             "LogicComponent": {
                 "Behaviour": "ButtonScript"
