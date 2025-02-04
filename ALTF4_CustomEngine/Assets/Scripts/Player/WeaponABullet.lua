@@ -25,10 +25,23 @@ end
 function WeaponABullet:Update(identifier)
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
+    local animation = GetAnimation(identifier)     
+    
+    -- destroy once impact animation ends
+    if animation.current == "impact" then
+        if not animation.isActive then  
+            DestroyObject(identifier) 
+        end
+        return
+    end
 
     -- timer runs out
     if not timer:IsActive() then
-        DestroyObject(identifier)
+        animation.current = "impact"
+        animation.setToStop = true
+        RemoveObjectFromLayer(identifier, "MainCollision")
+        local physics = GetPhysics(identifier)
+        physics.velocity = Vector2D(0, 0)
         return
     end
 
@@ -36,9 +49,13 @@ function WeaponABullet:Update(identifier)
     if collision:IsColliding() then 
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
-           local targetTransform = GetTransform(collisionTargets[i])
+            local targetTransform = GetTransform(collisionTargets[i])
             if targetTransform.tag ~= 2 and targetTransform.tag ~= 3 then
-                DestroyObject(identifier)
+                animation.current = "impact"
+                animation.setToStop = true
+                RemoveObjectFromLayer(identifier, "MainCollision")
+                local physics = GetPhysics(identifier)
+                physics.velocity = Vector2D(0, 0)
             end
         end
     end

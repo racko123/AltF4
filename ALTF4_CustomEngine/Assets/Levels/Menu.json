@@ -3,32 +3,32 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                25
+                32
             ]
         },
         "2:Middleground": {
             "ID": [
-                27,
-                28,
-                26,
-                29,
-                33
+                34,
+                35,
+                33,
+                36,
+                40
             ]
         },
         "8:Cursor": {
             "ID": [
-                32
+                39
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 25,
+            "ID": 32,
             "Name": "Background_Instance",
             "Prefab": "Background"
         },
         {
-            "ID": 26,
+            "ID": 33,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -62,7 +62,7 @@
             }
         },
         {
-            "ID": 27,
+            "ID": 34,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -96,7 +96,7 @@
             }
         },
         {
-            "ID": 28,
+            "ID": 35,
             "Name": "CreditsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -130,7 +130,7 @@
             }
         },
         {
-            "ID": 29,
+            "ID": 36,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -164,25 +164,22 @@
             }
         },
         {
-            "ID": 30,
+            "ID": 37,
             "Name": "AudioManager_Instance",
-            "Prefab": "AudioManager",
-            "DataComponent": {
-                "Data": "bgmFile = MainMenu\n\nmasterVolume = 1.0\nbgmVolume = 0.5\nsfxVolume = 0.5"
-            }
+            "Prefab": "AudioManager"
         },
         {
-            "ID": 31,
+            "ID": 38,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 32,
+            "ID": 39,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 33,
+            "ID": 40,
             "Name": "HowToPlayButton",
             "TransformComponent": {
                 "FollowParent": false,

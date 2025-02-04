@@ -43,6 +43,7 @@ function FullscreenToggle:Update(identifier)
 
 	if IsPointInBox(mousePosition, transform.position, transform.scale) then
 		if Input:CheckMouseButtonTriggered(0) then
+			CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
 			FullscreenToggle:SwitchFullscreenMode(checkboxData.shownXPosition, checkboxData.hiddenXPosition)
 		end
 	end

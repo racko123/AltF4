@@ -54,7 +54,8 @@
                 48,
                 50,
                 51,
-                52
+                52,
+                39
             ]
         }
     },
@@ -84,7 +85,7 @@
             "TextureComponent": {
                 "ModelReference": "RoomA",
                 "ShaderReference": "texture",
-                "EnablePostProcessing": true,
+                "EnablePostProcessing": false,
                 "EnableLighting": false
             }
         },
@@ -142,78 +143,6 @@
                     192.0
                 ],
                 "Tag": 0
-            },
-            "AnimationComponent": {
-                "Animations": {
-                    "idle": {
-                        "frames": [
-                            "player_idle1",
-                            "player_idle2",
-                            "player_idle3",
-                            "player_idle4",
-                            "player_idle5",
-                            "player_idle6",
-                            "player_idle7",
-                            "player_idle8",
-                            "player_idle9",
-                            "player_idle10"
-                        ],
-                        "frameDuration": 0.10000000149011612,
-                        "isLooping": true
-                    },
-                    "hurt": {
-                        "frames": [
-                            "player_hurt1",
-                            "player_hurt2"
-                        ],
-                        "frameDuration": 0.10000000149011612,
-                        "isLooping": true
-                    },
-                    "walk": {
-                        "frames": [
-                            "player_walk1",
-                            "player_walk2",
-                            "player_walk3",
-                            "player_walk4",
-                            "player_walk5",
-                            "player_walk6",
-                            "player_walk7",
-                            "player_walk8",
-                            "player_walk9",
-                            "player_walk10",
-                            "player_walk11",
-                            "player_walk12"
-                        ],
-                        "frameDuration": 0.10000000149011612,
-                        "isLooping": true
-                    },
-                    "death": {
-                        "frames": [
-                            "player_death1",
-                            "player_death2",
-                            "player_death3",
-                            "player_death4",
-                            "player_death5",
-                            "player_death6",
-                            "player_death7",
-                            "player_death8",
-                            "player_death9",
-                            "player_death10",
-                            "player_death11",
-                            "player_death12",
-                            "player_death13",
-                            "player_death14",
-                            "player_death15",
-                            "player_death16",
-                            "player_death17"
-                        ],
-                        "frameDuration": 0.10000000149011612,
-                        "isLooping": true
-                    }
-                },
-                "defaultAnimation": "walk",
-                "EnablePostProcessing": false,
-                "EnableLighting": false
             }
         },
         {
@@ -821,7 +750,64 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "enemies = { Slime }\nenemyCount = 1"
+                "Data": "enemies = { Slime }\nenemyCount = 3"
+            },
+            "AnimationComponent": {
+                "Animations": {
+                    "spawning": {
+                        "frames": [
+                            "enemy_spawning1",
+                            "enemy_spawning2",
+                            "enemy_spawning3",
+                            "enemy_spawning4",
+                            "enemy_spawning5",
+                            "enemy_spawning6",
+                            "enemy_spawning7",
+                            "enemy_spawning8",
+                            "enemy_spawning9",
+                            "enemy_spawning10",
+                            "enemy_spawning11",
+                            "enemy_spawning12"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": false
+                    },
+                    "idle": {
+                        "frames": [
+                            "chain_idle1",
+                            "chain_idle2",
+                            "chain_idle3",
+                            "chain_idle4",
+                            "chain_idle5",
+                            "chain_idle6",
+                            "chain_idle7",
+                            "chain_idle8",
+                            "chain_idle9",
+                            "chain_idle10"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": true
+                    },
+                    "open": {
+                        "frames": [
+                            "chain_open1",
+                            "chain_open2",
+                            "chain_open3",
+                            "chain_open4",
+                            "chain_open5",
+                            "chain_open6",
+                            "chain_open7",
+                            "chain_open8",
+                            "chain_open9",
+                            "chain_open10"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": false
+                    }
+                },
+                "defaultAnimation": "spawning",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {

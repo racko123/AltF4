@@ -78,10 +78,7 @@
         {
             "ID": 33,
             "Name": "AudioManager_Instance",
-            "Prefab": "AudioManager",
-            "DataComponent": {
-                "Data": "bgmFile = MainMenu\n\nmasterVolume = 1.0\nbgmVolume = 0.5\nsfxVolume = 0.5"
-            }
+            "Prefab": "AudioManager"
         },
         {
             "ID": 34,

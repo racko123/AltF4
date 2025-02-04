@@ -35,17 +35,6 @@ function WeaponBBullet:Update(identifier)
         DestroyObject(identifier)
         return
     end
-
-    -- bullet hits
-    --if collision:IsColliding() then 
-    --    local collisionTargets = collision:GetActiveTargets()
-    --    for i = 1, #collisionTargets do
-    --        local targetTransform = GetTransform(collisionTargets[i])
-    --        if targetTransform.tag == 2 then
-    --            DestroyObject(identifier)
-    --        end
-    --    end
-    --end
 end
 
 function WeaponBBullet:Exit(identifier)

@@ -147,7 +147,10 @@ function MeleeEnemy:Update(identifier)
         animation.setToStop = true
         RemoveObjectFromLayer(identifier, "MainCollision")
 
+        
         if not animation.isActive then
+            -- Call the enemy killed function
+            CallExtern("Room", "EnemyKilled", identifier)
             DestroyObject(identifier)
         end
         return

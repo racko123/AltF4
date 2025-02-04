@@ -3,22 +3,21 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                19
+                32
             ]
         },
         "3:Foreground": {
             "ID": [
-                21,
-                22,
-                23,
-                24,
-                20
+                33,
+                34,
+                35,
+                37
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 19,
+            "ID": 32,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -40,87 +39,13 @@
             },
             "TextureComponent": {
                 "ModelReference": "MainMenu_Background",
-                "ShaderReference": "texture"
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         },
         {
-            "ID": 21,
-            "Name": "ParticleSystem_3",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    957.8914794921875,
-                    820.322998046875
-                ],
-                "Rotation": 89.5999984741211,
-                "Scale": [
-                    500.0,
-                    500.0
-                ],
-                "Tag": 0
-            },
-            "ParticleComponent": {
-                "emissionType": 0,
-                "speed": 0.5,
-                "threshold": 0.8999999761581421,
-                "particleCount": 48,
-                "directions": 24,
-                "particleSize": 0.029999999329447746,
-                "RGBAColor": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "ModelReference": "HUD_Cursor",
-                "ShaderReference": "particle"
-            }
-        },
-        {
-            "ID": 22,
-            "Name": "ParticleSystem_4",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    701.2191772460938,
-                    357.210205078125
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    800.0,
-                    800.0
-                ],
-                "Tag": 0
-            },
-            "ParticleComponent": {
-                "emissionType": 1,
-                "speed": 1.0,
-                "threshold": 0.20000000298023224,
-                "particleCount": 300,
-                "directions": 100,
-                "particleSize": 4.999999873689376e-05,
-                "RGBAColor": [
-                    0.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "ModelReference": "HUD_Cursor",
-                "ShaderReference": "particle"
-            }
-        },
-        {
-            "ID": 23,
+            "ID": 35,
             "Name": "ParticleSystem_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -158,7 +83,7 @@
             }
         },
         {
-            "ID": 24,
+            "ID": 37,
             "Name": "ParticleSystem_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -168,46 +93,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1510.71533203125,
-                    363.4444885253906
-                ],
-                "Rotation": 89.5999984741211,
-                "Scale": [
-                    809.0,
-                    314.0
-                ],
-                "Tag": 0
-            },
-            "ParticleComponent": {
-                "emissionType": 2,
-                "speed": 0.30000001192092896,
-                "threshold": 0.30000001192092896,
-                "particleCount": 50,
-                "directions": 50,
-                "particleSize": 0.029999999329447746,
-                "RGBAColor": [
-                    0.20000000298023224,
-                    0.20000000298023224,
-                    0.20000000298023224,
-                    1.0
-                ],
-                "ModelReference": "HUD_Cursor",
-                "ShaderReference": "particle"
-            }
-        },
-        {
-            "ID": 20,
-            "Name": "ParticleSystem_5",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    1510.71533203125,
-                    646.5509033203125
+                    1619.0631103515625,
+                    899.9484252929688
                 ],
                 "Rotation": 89.5999984741211,
                 "Scale": [
@@ -227,6 +114,82 @@
                     1.0,
                     0.5,
                     0.0,
+                    1.0
+                ],
+                "ModelReference": "HUD_Cursor",
+                "ShaderReference": "particle"
+            }
+        },
+        {
+            "ID": 33,
+            "Name": "ParticleSystem_3",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1001.58056640625,
+                    832.5559692382813
+                ],
+                "Rotation": 89.5999984741211,
+                "Scale": [
+                    500.0,
+                    500.0
+                ],
+                "Tag": 0
+            },
+            "ParticleComponent": {
+                "emissionType": 0,
+                "speed": 0.5,
+                "threshold": 0.8999999761581421,
+                "particleCount": 48,
+                "directions": 24,
+                "particleSize": 0.029999999329447746,
+                "RGBAColor": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "ModelReference": "HUD_Cursor",
+                "ShaderReference": "particle"
+            }
+        },
+        {
+            "ID": 34,
+            "Name": "ParticleSystem_4",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1321.6068115234375,
+                    367.69561767578125
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    800.0,
+                    800.0
+                ],
+                "Tag": 0
+            },
+            "ParticleComponent": {
+                "emissionType": 1,
+                "speed": 1.0,
+                "threshold": 0.20000000298023224,
+                "particleCount": 300,
+                "directions": 100,
+                "particleSize": 4.999999873689376e-05,
+                "RGBAColor": [
+                    0.0,
+                    1.0,
+                    1.0,
                     1.0
                 ],
                 "ModelReference": "HUD_Cursor",
