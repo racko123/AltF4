@@ -22,11 +22,13 @@ function Follow:Update(identifier)
         return 
     end
 
-	local transform = GetTransform(identifier)
-    local targetTransform = GetTransform(Pairs[identifier].target)
+    if IsObjectActive(Pairs[identifier].target) then
+	    local transform = GetTransform(identifier)
+        local targetTransform = GetTransform(Pairs[identifier].target)
 
-    if transform and targetTransform then
-        transform.position = targetTransform.position + Pairs[identifier].offset
+        if transform and targetTransform then
+            transform.position = targetTransform.position + Pairs[identifier].offset
+        end
     else
         DestroyObject(identifier)
     end

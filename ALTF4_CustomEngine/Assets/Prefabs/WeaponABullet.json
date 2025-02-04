@@ -52,19 +52,6 @@
     "TimerComponent": null,
     "AnimationComponent": {
         "Animations": {
-            "motion": {
-                "frames": [
-                    "weaponA_projectile_motion1",
-                    "weaponA_projectile_motion2",
-                    "weaponA_projectile_motion3",
-                    "weaponA_projectile_motion4",
-                    "weaponA_projectile_motion5",
-                    "weaponA_projectile_motion6",
-                    "weaponA_projectile_motion7"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
             "impact": {
                 "frames": [
                     "weaponA_projectile_impact1",
@@ -77,8 +64,23 @@
                 ],
                 "frameDuration": 0.09000000357627869,
                 "isLooping": true
+            },
+            "motion": {
+                "frames": [
+                    "weaponA_projectile_motion1",
+                    "weaponA_projectile_motion2",
+                    "weaponA_projectile_motion3",
+                    "weaponA_projectile_motion4",
+                    "weaponA_projectile_motion5",
+                    "weaponA_projectile_motion6",
+                    "weaponA_projectile_motion7"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
             }
         },
-        "defaultAnimation": "motion"
+        "defaultAnimation": "motion",
+        "EnablePostProcessing": false,
+        "EnableLighting": false
     }
 }

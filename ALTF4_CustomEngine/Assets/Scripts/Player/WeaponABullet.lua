@@ -36,7 +36,7 @@ function WeaponABullet:Update(identifier)
     if collision:IsColliding() then 
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
-            local targetTransform = GetTransform(collisionTargets[i])
+           local targetTransform = GetTransform(collisionTargets[i])
             if targetTransform.tag ~= 2 and targetTransform.tag ~= 3 then
                 DestroyObject(identifier)
             end

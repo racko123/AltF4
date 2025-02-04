@@ -613,7 +613,7 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		});
 
 	// Remove a object from a layer
-	luaInterpretor.set_function("RemoveObjectToLayer", [&services](size_t identifier, std::string const& name)
+	luaInterpretor.set_function("RemoveObjectFromLayer", [&services](size_t identifier, std::string const& name)
 		{
 			return services.GetGameObjectManager().RemoveGameObjectFromLayer(identifier, name);
 		});
@@ -846,5 +846,11 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 	luaInterpretor.set_function("ChangeBehaviour", [&services](size_t identifier, std::string behaviour)
 		{
 			services.GetGameObjectManager().GetComponent<LogicComponent>(identifier).behaviour = behaviour;
+		});
+
+	// Check if object is active
+	luaInterpretor.set_function("IsObjectActive", [&services](size_t identifier)
+		{
+			return services.GetGameObjectManager().IsGameObjectActive(identifier);
 		});
 }

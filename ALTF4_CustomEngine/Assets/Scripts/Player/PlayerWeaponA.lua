@@ -50,6 +50,7 @@ end
 
 function PlayerWeaponA:Start(identifier)
     SetGlobalData("PlayerEnergy", 1.0)
+    SetGlobalData("PlayerDamage",1.0)
 end
 
 function PlayerWeaponA:Update(identifier)
