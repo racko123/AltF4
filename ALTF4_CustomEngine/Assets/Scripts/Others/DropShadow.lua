@@ -1,7 +1,7 @@
 --@file		DropShadow.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Object will follow the parent object
---@date		13/01/2024
+--@date		27/01/2024
 
 local DropShadow = {}
 

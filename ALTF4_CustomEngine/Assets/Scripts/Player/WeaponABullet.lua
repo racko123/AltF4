@@ -4,6 +4,7 @@
 -- @date		24/01/2024
 
 local WeaponABullet = {}
+local WeaponABulletTimer = {}
 
 function WeaponABullet:Initialise(identifier, params)
     -- set velocity
@@ -20,42 +21,33 @@ function WeaponABullet:Initialise(identifier, params)
 end
 
 function WeaponABullet:Start(identifier)
+    WeaponABulletTimer[identifier] = { timer = 0, maxTimer = 0.1 }
 end
 
 function WeaponABullet:Update(identifier)
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
     local animation = GetAnimation(identifier)     
-    
-    -- destroy once impact animation ends
-    if animation.current == "impact" then
-        if not animation.isActive then  
-            DestroyObject(identifier) 
-        end
-        return
-    end
-
-    -- timer runs out
-    if not timer:IsActive() then
-        animation.current = "impact"
-        animation.setToStop = true
-        RemoveObjectFromLayer(identifier, "MainCollision")
-        local physics = GetPhysics(identifier)
-        physics.velocity = Vector2D(0, 0)
-        return
-    end
+    local transform = GetTransform(identifier)
+    WeaponABulletTimer[identifier].timer = WeaponABulletTimer[identifier].timer + DeltaTime()
 
     -- bullet hits
     if collision:IsColliding() then 
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
+            if targetTransform.tag == 2 and WeaponABulletTimer[identifier].timer > WeaponABulletTimer[identifier].maxTimer then
+                CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
+                PlayAudioOneShot("LightningRod_Impact 1", GetGlobalData("SFXVolume") * 0.2)
+                WeaponABulletTimer[identifier].timer = 0
+            end
+
             if targetTransform.tag ~= 2 and targetTransform.tag ~= 3 then
-                animation.current = "impact"
-                animation.setToStop = true
-                RemoveObjectFromLayer(identifier, "MainCollision")
-                local physics = GetPhysics(identifier)
-                physics.velocity = Vector2D(0, 0)
+                local instance = CreateInstanceWithParams("WeaponABulletImpact", targetTransform.position, "3:Foreground")
+                local instanceTransform = GetTransform(instance)
+                instanceTransform.scale = instanceTransform.scale * 2
+                PlayAudioOneShot("LightningRod_Impact 2", GetGlobalData("SFXVolume"))
+                DestroyObject(identifier)
             end
         end
     end
