@@ -6,15 +6,28 @@
 local Cursor = {}
 
 function Cursor:Start(identifier)
+	SetCursorVisible(false)
 end
 
 function Cursor:Update(identifier)
-	local mousePosition = Input:CheckMouseWorldPosition()
 	local transform = GetTransform(identifier)
+	local animation = GetAnimation(identifier)
+
+	local mousePosition = Input:CheckMouseWorldPosition()
 	transform.position = mousePosition
+	
+	if Input:CheckMouseButtonTriggered(0) then
+		animation.current = "shoot"
+	end
+
+	if not animation.isActive then
+		animation.current = "idle"
+		animation:Play()
+	end
 end
 
 function Cursor:Exit(identifier)
+	SetCursorVisible(true)
 end
 
 return Cursor

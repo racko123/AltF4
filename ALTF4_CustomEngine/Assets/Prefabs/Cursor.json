@@ -13,16 +13,33 @@
         ],
         "Rotation": 0.0,
         "Scale": [
-            42.0,
-            42.0
+            120.0,
+            120.0
         ],
         "Tag": 0
     },
-    "TextureComponent": {
-        "ModelReference": "HUD_Cursor",
-        "ShaderReference": "texture",
-        "EnablePostProcessing": false,
-        "EnableLighting": false
+    "AnimationComponent": {
+        "Animations": {
+            "idle": {
+                "frames": [
+                    "cursor_idle1",
+                    "cursor_idle2",
+                    "cursor_idle3"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            },
+            "shoot": {
+                "frames": [
+                    "cursor_shoot1",
+                    "cursor_shoot2",
+                    "cursor_shoot3"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": false
+            }
+        },
+        "defaultAnimation": "idle"
     },
     "LogicComponent": {
         "Behaviour": "Cursor"

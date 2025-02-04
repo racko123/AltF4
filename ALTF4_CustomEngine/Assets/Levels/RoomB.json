@@ -1,10 +1,11 @@
 {
-    "MainCamera": 40,
+    "MainCamera": 63,
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
                 48,
-                55
+                55,
+                63
             ]
         },
         "1:Background": {
@@ -62,6 +63,11 @@
         }
     },
     "GameObjects": [
+        {
+            "ID": 63,
+            "Name": "CameraTarget_Instance",
+            "Prefab": "CameraTarget"
+        },
         {
             "ID": 33,
             "Name": "Background_Instance",
@@ -136,8 +142,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    991.2891845703125,
-                    690.4644775390625
+                    960.0,
+                    650.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [

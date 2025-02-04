@@ -26,6 +26,10 @@ function DynamicCamera:InterpolatePosition(playerPos, cursorPos, maxDistance)
 end
 
 function DynamicCamera:Start(identifier)
+    local player = FindObject("Player_Instance")
+    local playerTransform = GetTransform(player)
+    local transform = GetTransform(identifier)
+    transform.position = playerTransform.position
 end
 
 function DynamicCamera:Update(identifier)

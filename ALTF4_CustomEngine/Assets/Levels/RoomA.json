@@ -162,8 +162,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    991.2891845703125,
-                    690.4644775390625
+                    960.0,
+                    680.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -171,6 +171,10 @@
                     192.0
                 ],
                 "Tag": 0
+            },
+            "CameraComponent": {
+                "CameraHeight": 1080,
+                "Rotation": 0.0
             }
         },
         {
@@ -778,7 +782,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "enemies = { Slime }\nenemyCount = 0"
+                "Data": "enemies = { Slime }\nenemyCount = 1"
             },
             "AnimationComponent": {
                 "Animations": {
@@ -861,7 +865,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "enemies = { Slime }\nenemyCount = 0"
+                "Data": "enemies = { Slime }\nenemyCount = 1"
             }
         }
     ]
