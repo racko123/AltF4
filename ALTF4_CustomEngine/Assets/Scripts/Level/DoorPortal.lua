@@ -112,7 +112,7 @@ function DoorPortal:Update(identifier)
         if doorData.openTime <= 0 and doorData.hasOpen == false then
             doorData.hasOpen = true
             SetTexture(identifier, DoorTable[identifier].texture)
-            PlayAudioOneShot("Door_Unlock", 0.5)
+            CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Door_Unlock" })
         end
     end
 

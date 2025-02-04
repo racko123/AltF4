@@ -102,4 +102,16 @@ namespace Engine
 			isPlaying = false;	//mark as no longer playing
 		}
 	}
+
+	unsigned int AudioComponent::GetCurrentPosition()
+	{
+		unsigned int currentPosition = 0;
+		channel_->getPosition(&currentPosition, FMOD_TIMEUNIT_MS);
+		return currentPosition;
+	}
+
+	void AudioComponent::SetCurrentPosition(unsigned int newPosition)
+	{
+		channel_->setPosition(newPosition, FMOD_TIMEUNIT_MS);
+	}
 }

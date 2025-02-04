@@ -73,7 +73,11 @@ namespace Engine
 
 			// This function stops audio playback and resets the channel.
 			void SetStop();
-		
+			
+			// Functions to set and get the current position
+			unsigned int GetCurrentPosition();
+			void SetCurrentPosition (unsigned int newPosition);
+
 		private:
 			// This function assigns a specific audio channel to the audio component
 			void SetChannel(FMODChannelPtr channel);

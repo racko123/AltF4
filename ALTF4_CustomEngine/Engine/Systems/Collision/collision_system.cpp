@@ -370,7 +370,7 @@ namespace Engine
                     PhysicsComponent& physicsA = physicsPool.GetObjectReference(pair.objectAIndex);
                     PhysicsComponent& physicsB = physicsPool.GetObjectReference(pair.objectBIndex);
 
-                    Vector2D normalAtCollision = { 0,0 };
+                    //Vector2D normalAtCollision = { 0,0 };
 
                     if (CheckCollision(colliderA, colliderB, physicsA, physicsB))
                     {
@@ -671,13 +671,19 @@ namespace Engine
             if (!collider1.isStatic)
             {
                 collider1.position -= scaledResolution * 0.5f;
+                float speed = ComputeLength(physics1.velocity);
                 physics1.velocity -= penetrationResolution * (1.0f / FIXED_DELTA_TIME);
+                physics1.velocity = NormalizeVector(physics1.velocity);
+                physics1.velocity *= speed;
             }
 
             if (!collider2.isStatic)
             {
                 collider2.position += scaledResolution * 0.5f;
+                float speed = ComputeLength(physics2.velocity);
                 physics2.velocity += penetrationResolution * (1.0f / FIXED_DELTA_TIME);
+                physics2.velocity = NormalizeVector(physics2.velocity);
+                physics2.velocity *= speed;
             }
         }
     }

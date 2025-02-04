@@ -29,7 +29,15 @@ function WeaponABullet:Update(identifier)
     local timer = GetTimer(identifier)
     local animation = GetAnimation(identifier)     
     local transform = GetTransform(identifier)
+
     WeaponABulletTimer[identifier].timer = WeaponABulletTimer[identifier].timer + DeltaTime()
+    -- timer runs out
+    if not timer:IsActive() then
+        local instance = CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
+        CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
+        DestroyObject(identifier)
+        return
+    end
 
     -- bullet hits
     if collision:IsColliding() then 
@@ -38,7 +46,7 @@ function WeaponABullet:Update(identifier)
             local targetTransform = GetTransform(collisionTargets[i])
             if targetTransform.tag == 2 and WeaponABulletTimer[identifier].timer > WeaponABulletTimer[identifier].maxTimer then
                 CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
-                PlayAudioOneShot("LightningRod_Impact 1", GetGlobalData("SFXVolume") * 0.2)
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
                 WeaponABulletTimer[identifier].timer = 0
             end
 
@@ -46,7 +54,7 @@ function WeaponABullet:Update(identifier)
                 local instance = CreateInstanceWithParams("WeaponABulletImpact", targetTransform.position, "3:Foreground")
                 local instanceTransform = GetTransform(instance)
                 instanceTransform.scale = instanceTransform.scale * 2
-                PlayAudioOneShot("LightningRod_Impact 2", GetGlobalData("SFXVolume"))
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2) })
                 DestroyObject(identifier)
             end
         end

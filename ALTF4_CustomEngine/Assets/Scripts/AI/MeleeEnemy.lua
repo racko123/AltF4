@@ -103,6 +103,7 @@ function MeleeEnemy:Pathfinding(identifier)
                 MeleeEnemyTable[identifier].health = MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Move 3" })
             end
 
             -- If Enemy collides with wall
@@ -152,15 +153,19 @@ end
 function MeleeEnemy:Update(identifier)
     local animation = GetAnimation(identifier)
 
-    if MeleeEnemyTable[identifier].health <= 0 then
-        animation.current = "death"
-        animation.setToStop = true
-        RemoveObjectFromLayer(identifier, "MainCollision")
-
+    if MeleeEnemyTable[identifier].health <= 0 then      
         if not animation.isActive then
             -- Call the enemy killed function
             CallExtern("Room", "EnemyKilled", identifier)
             DestroyObject(identifier)
+            return
+        end
+
+        if animation.current ~= "death" then
+            animation.current = "death"
+            animation.setToStop = true
+            RemoveObjectFromLayer(identifier, "MainCollision")
+            CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Death" }) 
         end
         return
     end

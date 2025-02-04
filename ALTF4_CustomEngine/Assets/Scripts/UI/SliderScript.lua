@@ -4,11 +4,13 @@
 --@date     28/01/2025
 
 local Slider = {}
+local SliderData = {}
 
 function Slider:Start(identifier)
     local sliderData = GetObjectData(identifier)
     local transform = GetTransform(identifier)
     local value = GetGlobalData(sliderData.dataName)
+    SliderData[identifier] = { isHovering = false } 
     transform.position.x = Slider:Denormalise(value, sliderData.minimumXposition, sliderData.maximumXposition)
 end
 
@@ -64,6 +66,11 @@ function Slider:Update(identifier)
 
     -- Handle hover animation (enlarging when hovered)
     if IsPointInInteractableBox(mousePosition, identifier) then
+        if SliderData[identifier].isHovering == false then
+            CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Hover" })
+            SliderData[identifier].isHovering = true
+        end
+
         Slider:AnimateSliderHandle
         (
             transform, 
@@ -79,6 +86,7 @@ function Slider:Update(identifier)
             sliderData.defaultYdimension, 
             sliderData.unhoverSpeed
         )
+        SliderData[identifier].isHovering = false
     end
 end
 

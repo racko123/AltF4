@@ -123,6 +123,7 @@ function RangedEnemy:Pathfinding(identifier)
                     RangedEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Beholder_Hurt" })
             end
 
             -- If Enemy collides with wall
@@ -174,18 +175,20 @@ function RangedEnemy:Update(identifier)
     RangedEnemy:Shoot(identifier)
 
     if RangedEnemyTable[identifier].health <= 0 then
-        animation.current = "death"
-        animation.setToStop = true
-        RemoveObjectFromLayer(identifier, "MainCollision")
-
-        
-
         if not animation.isActive then
             -- Call the enemy killed function
             CallExtern("Room", "EnemyKilled", identifier)
             DestroyObject(identifier)
+            return
         end
-        return
+
+        if animation.current ~= "death" then 
+            animation.current = "death"
+            animation.setToStop = true
+            RemoveObjectFromLayer(identifier, "MainCollision")
+            CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Beholder_Death" })
+        end        
+        return  
     end
 
     if animation.current == "hurt" and not animation.isActive then

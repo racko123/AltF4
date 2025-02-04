@@ -18,7 +18,7 @@ function AudioManager:SetBGMVolume(identifier, table)
 	print("Audio Manager's Global BGM data: " .. table.volume)
 
 	-- update audio component
-	audio = GetAudio(audioManagerIdentifier)
+	local audio = GetAudio(audioManagerIdentifier)
 	audio:SetVolume(table.volume)
 end
 
@@ -30,7 +30,10 @@ function AudioManager:SetSFXVolume(identifier, table)
 end
 
 function AudioManager:PlaySound(identifier, table)
-	PlayAudioOneShot(table.soundFile, GetGlobalData("SFXVolume"))
+	if not table.multiplier then
+		table.multiplier = 1
+	end
+	PlayAudioOneShot(table.soundFile, GetGlobalData("SFXVolume") * table.multiplier)
 end
 
 -----------
@@ -54,9 +57,15 @@ function AudioManager:Start(identifier)
 	-- set up audio component
 	audio = GetAudio(identifier)
 	audio:SetUp(data.bgmFile, GetGlobalData("BGMVolume"), true, true)
+
+	if data.persist then
+		audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
+	end
 end
 
 function AudioManager:Update(identifier)
+	local audio = GetAudio(identifier)
+	SetGlobalData("CurrentBGMPosition", audio:GetCurrentPosition())
 end
 
 function AudioManager:Exit(identifier)

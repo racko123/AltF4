@@ -4,11 +4,14 @@
 --@date     17/01/2025
 
 local Button = {}
+local ButtonData = {}
+
 Button.currentCooldownTime = 0
 Button.cooldownDuration = 3
 Button.isClicked = false
 
 function Button:Start(identifier)
+    ButtonData[identifier] = { isHovering = false } 
 end
 
 function Button:AnimateButton(transform, targetSizeX, targetSizeY, speed)
@@ -48,6 +51,11 @@ function Button:Update(identifier)
             buttonData.hoverSpeed
         )
 
+        if ButtonData[identifier].isHovering == false then
+            CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Hover" })
+            ButtonData[identifier].isHovering = true
+        end
+
         --Button Triggered
         if Input:CheckMouseButtonTriggered(0) and Button.currentCooldownTime <= 0 then
             CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
@@ -84,6 +92,7 @@ function Button:Update(identifier)
             buttonData.defaultY, 
             buttonData.unhoverSpeed
         )
+        ButtonData[identifier].isHovering = false
     end
 
     if Button.isClicked then
@@ -92,6 +101,7 @@ function Button:Update(identifier)
 end
 
 function Button:Exit(identifier)
+    ButtonData[identifier] = nil
 end
 
 return Button

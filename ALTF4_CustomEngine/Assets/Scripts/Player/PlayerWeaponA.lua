@@ -7,11 +7,11 @@ local PlayerWeaponA = {}
 local timeBetweenBullet = 0.5;
 
 -- Shoot Function
-function PlayerWeaponA:Shoot()
+function PlayerWeaponA:Shoot(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
     
-    PlayAudioOneShot("LightningRod_Shoot 1", GetGlobalData("SFXVolume"))
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 3) })
 
     -- set position
     local mousePos = Input:CheckMouseWorldPosition()
@@ -19,16 +19,16 @@ function PlayerWeaponA:Shoot()
 
     -- create bullet
     local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + direction * 100, "3:Foreground")
-    CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, { velocity = direction * 1000, duration = 10 })
+    CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, { velocity = direction * 1000, duration = 5 })
 end
 
-function PlayerWeaponA:Ultimate()
+function PlayerWeaponA:Ultimate(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
 
-    PlayAudioOneShot("LightningRod_Shoot 1", GetGlobalData("SFXVolume"))
-    PlayAudioOneShot("LightningRod_Shoot 2", GetGlobalData("SFXVolume"))
-    PlayAudioOneShot("LightningRod_Shoot 3", GetGlobalData("SFXVolume"))
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot 1" })
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot 2" })
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot 3" })
 
     -- direction towards mouse
     local mousePos = Input:CheckMouseWorldPosition()
@@ -45,7 +45,7 @@ function PlayerWeaponA:Ultimate()
         local radianOffset = math.rad(angleOffset)
         local rotatedDirection = RotateVector(baseDirection, radianOffset)
         local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + rotatedDirection * 100, "3:Foreground")
-        CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, { velocity = rotatedDirection * 1000, duration = 10 })
+        CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, { velocity = rotatedDirection * 1000, duration = 5 })
     end
 end
 
@@ -74,13 +74,13 @@ function PlayerWeaponA:Update(identifier)
     end
 
     if (Input:CheckMouseButtonTriggered(LEFT_MOUSE) or Input:CheckMouseButtonHeld(LEFT_MOUSE)) and timeBetweenBullet <= 0.0 then
-        PlayerWeaponA:Shoot()
+        PlayerWeaponA:Shoot(identifier)
         timeBetweenBullet = 0.5
     end
 
     if Input:CheckMouseButtonTriggered(RIGHT_MOUSE) and GetGlobalData("PlayerEnergy") >= 1.0 then
         SetGlobalData("PlayerEnergy", 0)
-        PlayerWeaponA:Ultimate()
+        PlayerWeaponA:Ultimate(identifier)
     end
 end
 

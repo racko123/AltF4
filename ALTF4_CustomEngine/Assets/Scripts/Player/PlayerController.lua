@@ -131,6 +131,7 @@ function PlayerController:Collision(identifier)
             local targetTransform = GetTransform(collisionTargets[i])
             if (targetTransform.tag == 3  or targetTransform.tag == 1) and iFrameTimer > 1 then
                 SetGlobalData("PlayerHealth", currentHealth - 1)
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Hurt " .. RandomInt(1, 3) })
                 animation.current = "hurt"
                 animation.setToStop = true
                 iFrameTimer = 0;
@@ -141,6 +142,7 @@ function PlayerController:Collision(identifier)
         SetGlobalData("GameState", "Dead")   
         animation.current = "death"
         animation.setToStop = true
+         CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Death" })
 
         local audio = GetAudio(identifier)
         audio:Pause()

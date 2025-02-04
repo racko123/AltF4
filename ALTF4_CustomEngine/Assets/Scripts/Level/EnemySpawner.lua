@@ -110,7 +110,7 @@ function EnemySpawner:Update(identifier)
 
     -- Spawn the enemy 
     if spawnData.spawnCount > 0 and EnemySpawner:IsSpawnOnCoolDown(identifier) == true then
-        PlayAudioOneShot("EnemySpawn", 0.5)
+        CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Enemy_Spawn" })
         EnemySpawner:SpawnEnemy(identifier)
     end
 end
