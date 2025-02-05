@@ -1074,7 +1074,7 @@
                 "EnableReflection": false
             },
             "DataComponent": {
-                "Data": "id = 4\nscene = Menu"
+                "Data": "id = 4\nscene = Victory"
             }
         },
         {

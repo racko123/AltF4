@@ -1,0 +1,58 @@
+{
+    "MainCamera": 0,
+    "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                37
+            ]
+        },
+        "1:Background": {
+            "ID": [
+                39
+            ]
+        },
+        "DefaultLayer": {
+            "ID": [
+                40
+            ]
+        },
+        "Overlay": {
+            "ID": [
+                38
+            ]
+        }
+    },
+    "GameObjects": [
+        {
+            "ID": 37,
+            "Name": "AudioManager_Instance",
+            "Prefab": "AudioManager"
+        },
+        {
+            "ID": 38,
+            "Name": "SceneManager_Instance",
+            "Prefab": "SceneManager"
+        },
+        {
+            "ID": 39,
+            "Name": "Background_Instance",
+            "Prefab": "Background",
+            "TextureComponent": {
+                "ModelReference": "IntroCutscene_1",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            }
+        },
+        {
+            "ID": 40,
+            "Name": "CutsceneManager",
+            "LogicComponent": {
+                "Behaviour": "CutsceneManager"
+            },
+            "DataComponent": {
+                "Data": "duration = 2\nsceneName = Menu"
+            }
+        }
+    ]
+}

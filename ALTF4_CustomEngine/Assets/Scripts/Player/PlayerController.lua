@@ -167,7 +167,7 @@ function PlayerController:Update(identifier)
     if GetGlobalData("GameState") == "Dead" then
         local animation = GetAnimation(identifier)     
         if not animation.isActive then
-            CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "Menu" })
+            CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = "GameOver" })
         end
         return
     end
