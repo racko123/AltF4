@@ -16,10 +16,10 @@ layout (location = 1) out vec2 vVertexPosition;	// Vertex position to fragment s
 
 void main()
 {
-    // Transform the vertex position from model space to NDC space
-    vec3 worldPosition = instanceMatrix * vec3(aVertexPosition, 1.0);
-    gl_Position = vec4(worldPosition.xy, 0.0, 1.0);
+	// Transform the vertex position from model space to NDC space
+	vec3 worldPosition = instanceMatrix * vec3(aVertexPosition, 1.0);
+	gl_Position = vec4(worldPosition.xy, 0.0, 1.0);
 
-    vTexCoord = aTexCoord;
-    vVertexPosition = worldPosition.xy;
+	vTexCoord = aTexCoord;
+	vVertexPosition = worldPosition.xy;
 }

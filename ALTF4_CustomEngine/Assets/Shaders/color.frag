@@ -12,5 +12,5 @@ uniform vec4 uColor; // Uniform color value
 
 void main()
 {
-    fFragColor = uColor;
+	fFragColor = uColor;
 }
