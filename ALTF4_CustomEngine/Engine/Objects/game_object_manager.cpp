@@ -47,7 +47,12 @@ Engine::GameObject Engine::GameObjectManager::CreateGameObject()
 		}
 	}
 
-	THROW_ERROR("No available game objects left in the pool.");
+	// resize the pool dynamically
+	ResizePool(gameObjectPool_.size() * 2);
+
+	// Recursive call to ensure a game object can be returned
+	return CreateGameObject();
+	// THROW_ERROR("No available game objects left in the pool.");
 }
 
 void Engine::GameObjectManager::DestroyGameObject(GameObject gameObject)
