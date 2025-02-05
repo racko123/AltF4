@@ -1,4 +1,15 @@
-#version 450 core
+﻿#version 450 core
+
+/*========================================================================================//
+|  All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved. |
+//========================================================================================*/
+/*!
+\file		texture.frag
+@author  	Lim Jun Kiat (junkiat.lim@digipen.edu) | 50%
+@co-author  Kok Rui Huang (ruihuang.kok@digipen.edu) | 50%
+@brief    	This file contains the vertex shader for the textured objects
+*/
+//========================================================================================//
 
 layout (location = 0) in vec2 aVertexPosition;	// Vertex position
 layout (location = 1) in vec2 aTexCoord;	    // Texture coordinates
