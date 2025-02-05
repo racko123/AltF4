@@ -1,54 +1,39 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "0:DefaultLayer": {
-            "ID": [
-                36,
-                32,
-                45,
-                42,
-                43,
-                39,
-                40,
-                44,
-                37,
-                41,
-                38
-            ]
-        },
         "1:Background": {
             "ID": [
-                32
+                37
             ]
         },
         "4:BackInterface": {
             "ID": [
-                36,
-                32,
-                42,
-                39,
                 41,
-                38
+                37,
+                47,
+                44,
+                46,
+                43
             ]
         },
         "5:UserInterface": {
             "ID": [
+                50,
+                48,
                 45,
-                43,
-                40,
-                44,
-                37
+                49,
+                42
             ]
         },
         "8:Cursor": {
             "ID": [
-                35
+                40
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 32,
+            "ID": 37,
             "Name": "OptionsBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -76,22 +61,22 @@
             }
         },
         {
-            "ID": 33,
+            "ID": 38,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 34,
+            "ID": 39,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 35,
+            "ID": 40,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 36,
+            "ID": 41,
             "Name": "MusicLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -119,7 +104,7 @@
             }
         },
         {
-            "ID": 37,
+            "ID": 42,
             "Name": "MusicSliderHandle",
             "TransformComponent": {
                 "FollowParent": false,
@@ -153,7 +138,7 @@
             }
         },
         {
-            "ID": 38,
+            "ID": 43,
             "Name": "MusicSliderBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -181,7 +166,7 @@
             }
         },
         {
-            "ID": 39,
+            "ID": 44,
             "Name": "SFXLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -209,7 +194,7 @@
             }
         },
         {
-            "ID": 40,
+            "ID": 45,
             "Name": "SFXSliderHandle",
             "TransformComponent": {
                 "FollowParent": false,
@@ -243,7 +228,7 @@
             }
         },
         {
-            "ID": 41,
+            "ID": 46,
             "Name": "SFXSliderBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -271,7 +256,7 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 47,
             "Name": "FullscreenLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -299,7 +284,7 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 48,
             "Name": "Checkbox",
             "TransformComponent": {
                 "FollowParent": false,
@@ -333,7 +318,7 @@
             }
         },
         {
-            "ID": 44,
+            "ID": 49,
             "Name": "Checkmark",
             "TransformComponent": {
                 "FollowParent": false,
@@ -361,7 +346,7 @@
             }
         },
         {
-            "ID": 45,
+            "ID": 50,
             "Name": "BackButton",
             "TransformComponent": {
                 "FollowParent": false,

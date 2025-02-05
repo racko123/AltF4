@@ -1,24 +1,24 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "0:DefaultLayer": {
+        "1:Background": {
             "ID": [
-                34,
-                39
+                37,
+                42
             ]
         },
         "3:Foreground": {
             "ID": [
-                37,
+                40,
+                41,
                 38,
-                35,
-                36
+                39
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 34,
+            "ID": 37,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -46,7 +46,7 @@
             }
         },
         {
-            "ID": 35,
+            "ID": 38,
             "Name": "ParticleSystem_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -84,7 +84,7 @@
             }
         },
         {
-            "ID": 36,
+            "ID": 39,
             "Name": "ParticleSystem_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -122,7 +122,7 @@
             }
         },
         {
-            "ID": 37,
+            "ID": 40,
             "Name": "ParticleSystem_3",
             "TransformComponent": {
                 "FollowParent": false,
@@ -160,7 +160,7 @@
             }
         },
         {
-            "ID": 38,
+            "ID": 41,
             "Name": "ParticleSystem_4",
             "TransformComponent": {
                 "FollowParent": false,
@@ -198,7 +198,7 @@
             }
         },
         {
-            "ID": 39,
+            "ID": 42,
             "Name": "WeaponBBullet_Instance",
             "Prefab": "WeaponBBullet",
             "TransformComponent": {
@@ -209,13 +209,13 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    827.9989624023438,
-                    217.799560546875
+                    718.836669921875,
+                    184.94345092773438
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    60.0,
-                    60.0
+                    300.0,
+                    300.0
                 ],
                 "Tag": 3
             },

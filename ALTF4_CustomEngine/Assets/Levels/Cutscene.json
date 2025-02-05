@@ -1,40 +1,25 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "0:DefaultLayer": {
-            "ID": [
-                40
-            ]
-        },
         "1:Background": {
             "ID": [
-                38
-            ]
-        },
-        "DefaultLayer": {
-            "ID": [
                 39
-            ]
-        },
-        "Overlay": {
-            "ID": [
-                37
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 40,
+            "ID": 37,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 37,
+            "ID": 38,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 38,
+            "ID": 39,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TextureComponent": {
@@ -45,7 +30,7 @@
             }
         },
         {
-            "ID": 39,
+            "ID": 40,
             "Name": "CutsceneManager",
             "LogicComponent": {
                 "Behaviour": "CutsceneManager"

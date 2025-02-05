@@ -1,13 +1,6 @@
 {
     "MainCamera": 37,
     "Layers": {
-        "0:DefaultLayer": {
-            "ID": [
-                53,
-                60,
-                37
-            ]
-        },
         "1:Background": {
             "ID": [
                 38,

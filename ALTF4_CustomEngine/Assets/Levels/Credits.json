@@ -1,40 +1,35 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "0:DefaultLayer": {
-            "ID": [
-                35
-            ]
-        },
         "5:UserInterface": {
             "ID": [
-                35
+                40
             ]
         },
         "8:Cursor": {
             "ID": [
-                34
+                39
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 32,
+            "ID": 37,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 33,
+            "ID": 38,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 34,
+            "ID": 39,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 35,
+            "ID": 40,
             "Name": "Back",
             "TransformComponent": {
                 "FollowParent": false,
