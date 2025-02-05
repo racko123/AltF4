@@ -284,6 +284,8 @@ bool Engine::GameObjectManager::ResizePool(size_t newSize)
 		return false;
 	}
 
+	Window::Console::LogV("Pool has been resized to:", newSize);
+
 	gameObjectPool_.resize(newSize);
 	activeGameObjects_.reserve(newSize);
 	componentManager_.ResizePools(newSize);
