@@ -1,7 +1,7 @@
 ﻿#version 450 core
 
 //file		particle.vert
-//author	Kok Rui Huang (ruihuang.kok@digipen.edu)
+//author	Kok Rui Huang (ruihuang.kok/digipen.edu)
 //brief		This file contains the vertex shader for the particle system
 
 layout (location = 0) in vec2 aVertexPosition;

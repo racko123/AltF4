@@ -1,7 +1,7 @@
 ﻿#version 450 core
 
 //file		color.vert
-//author	Lim Jun Kiat (junkiat.lim@digipen.edu)
+//author	Lim Jun Kiat (junkiat.lim/digipen.edu)
 //brief		This file contains the vertex shader for colored objects
 
 layout (location = 0) in vec2 aVertexPosition;

@@ -1,7 +1,7 @@
 ﻿#version 450 core
 
 //file	    text.frag
-//author    Ang Jing Ting (a.jingting@digipen.edu)
+//author    Ang Jing Ting (a.jingting/digipen.edu)
 //brief     This file contains the fragment shader for the text objects
 
 in vec2 TexCoords;

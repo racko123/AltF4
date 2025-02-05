@@ -1,8 +1,8 @@
 ﻿#version 450 core
 
 //file			texture.frag
-//author		Lim Jun Kiat (junkiat.lim@digipen.edu) | 50%
-//co-author		Kok Rui Huang (ruihuang.kok@digipen.edu) | 50%
+//author		Lim Jun Kiat (junkiat.lim/digipen.edu)      50 percent
+//co-author		Kok Rui Huang (ruihuang.kok/digipen.edu)    50 percent
 //brief			This file contains the vertex shader for the textured objects
 
 layout (location = 0) in vec2 aVertexPosition;	// Vertex position
