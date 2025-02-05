@@ -25,7 +25,7 @@ function PlayerWeaponA:Shoot(identifier)
     local direction = NormaliseVector(mousePos - transform.position)
 
     -- create bullet
-    local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + direction * 100, "3:Foreground")
+    local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + direction * 60, "3:Foreground")
     CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, { velocity = direction * 1000, duration = 5 })
 end
 
@@ -49,7 +49,7 @@ function PlayerWeaponA:Ultimate(identifier)
         local angleOffset = startAngle + (i / (bulletCount - 1)) * spreadAngle
         local radianOffset = math.rad(angleOffset)
         local rotatedDirection = RotateVector(baseDirection, radianOffset)
-        local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + rotatedDirection * 100, "3:Foreground")
+        local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + rotatedDirection * 60, "3:Foreground")
         CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, { velocity = rotatedDirection * 1000, duration = 5 })
     end
 end
