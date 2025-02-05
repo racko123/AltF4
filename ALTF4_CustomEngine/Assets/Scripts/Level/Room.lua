@@ -1,3 +1,8 @@
+-- @file		Room.lua
+-- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
+-- @brief       Room script that handles clear condition and enemy count
+-- @date		05/02/2024
+
 local Room = {}
 
 _G.spawnID = 0

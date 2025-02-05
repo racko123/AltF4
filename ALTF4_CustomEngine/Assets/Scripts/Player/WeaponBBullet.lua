@@ -1,6 +1,6 @@
 -- @file		WeaponBBullet.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
--- @brief       
+-- @brief       Handles bullet logic for weapon B
 -- @date		24/01/2024
 
 local WeaponBBullet = {}

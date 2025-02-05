@@ -1,6 +1,6 @@
 --@file     QuitConfirmation.lua
 --@author   Hermione See (h.see@digipen.edu)
---@brief    Quit Confirmation
+--@brief    Quit Confirmation before exiting the game
 --@date     24/01/2025
 
 local QuitConfirmation = {}

@@ -1,3 +1,8 @@
+-- @file		DoorPortal.lua
+-- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
+-- @brief       Handles the door and portal to the next room
+-- @date		05/02/2024
+
 local DoorPortal = {}
 local DoorTable = {}
 

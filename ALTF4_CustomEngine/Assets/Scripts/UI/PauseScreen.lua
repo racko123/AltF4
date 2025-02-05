@@ -1,6 +1,6 @@
 --@file     PauseScreen.lua
 --@author   Hermione See (h.see@digipen.edu)
---@brief    Pause Screen
+--@brief    Pause Screen to pause the game with buttons to return or exit from the game
 --@date     30/01/2025
 
 local PauseScreen = {}

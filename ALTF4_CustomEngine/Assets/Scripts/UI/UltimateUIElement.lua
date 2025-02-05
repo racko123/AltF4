@@ -1,6 +1,6 @@
 --@file		UltimateUIElement.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
---@brief    Object will follow the screen
+--@brief    Object will follow the screen and handle the energy bar
 --@date		29/01/2024
 
 local UltimateUIElement = {}

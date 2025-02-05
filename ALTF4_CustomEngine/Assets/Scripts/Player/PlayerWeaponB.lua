@@ -1,6 +1,6 @@
 -- @file		PlayerWeaponB.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
--- @brief       
+-- @brief       Handles weapon B's firing and ultimate
 -- @date		24/01/2024
 
 local PlayerWeaponB = {}

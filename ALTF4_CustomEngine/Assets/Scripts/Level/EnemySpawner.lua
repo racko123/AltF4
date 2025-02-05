@@ -1,3 +1,8 @@
+-- @file		EnemySpawner.lua
+-- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
+-- @brief       Handles spawning of enemies
+-- @date		05/02/2024
+
 local EnemySpawner = {}
 EnemyTable = {}
 
