@@ -1,4 +1,4 @@
-﻿#version 450 core
+#version 450 core
 
 //file	    particle.frag
 //author    Kok Rui Huang (ruihuang.kok/digipen.edu)

@@ -1,4 +1,4 @@
-﻿#version 450 core
+#version 450 core
 
 //file			texture.frag
 //author		Lim Jun Kiat (junkiat.lim/digipen.edu)      50 percent

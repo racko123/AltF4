@@ -1,4 +1,4 @@
-﻿#version 450 core
+#version 450 core
 
 //file		color.vert
 //author	Lim Jun Kiat (junkiat.lim/digipen.edu)

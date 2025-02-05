@@ -1,4 +1,4 @@
-﻿#version 450 core
+#version 450 core
 
 //file		text.vert
 //author	Ang Jing Ting (a.jingting/digipen.edu)
