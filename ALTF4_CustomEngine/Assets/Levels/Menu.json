@@ -3,32 +3,32 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                40
+                41
             ]
         },
         "2:Middleground": {
             "ID": [
-                42,
                 43,
-                41,
                 44,
+                42,
+                45,
                 48
             ]
         },
         "8:Cursor": {
             "ID": [
-                47
+                49
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 40,
+            "ID": 41,
             "Name": "Background_Instance",
             "Prefab": "Background"
         },
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -62,7 +62,7 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 43,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -96,7 +96,7 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 44,
             "Name": "CreditsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -130,7 +130,7 @@
             }
         },
         {
-            "ID": 44,
+            "ID": 45,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -164,12 +164,12 @@
             }
         },
         {
-            "ID": 45,
+            "ID": 46,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 46,
+            "ID": 47,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
@@ -208,7 +208,7 @@
             }
         },
         {
-            "ID": 47,
+            "ID": 49,
             "Name": "MenuCursor_Instance",
             "Prefab": "MenuCursor"
         }

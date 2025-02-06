@@ -25,6 +25,6 @@
         "EnableLighting": false
     },
     "LogicComponent": {
-        "Behaviour": "Cursor"
+        "Behaviour": "MenuCursor"
     }
 }
