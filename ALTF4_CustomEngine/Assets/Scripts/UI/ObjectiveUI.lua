@@ -13,8 +13,13 @@ function ObjectiveUI:Update(identifier)
 	local enemyCount = GetGlobalData("CurrentEnemyCount")
 
 	if enemyCount > 0 then
-		local str = string.format("Objective: Defeat %d Enemies!", enemyCount)
-		text.content = str
+		if enemyCount > 1 then
+			local str = string.format("Objective: Defeat %d enemies!", enemyCount)
+			text.content = str
+		else
+			local str = string.format("Objective: Defeat the last enemy!")
+			text.content = str
+		end
 	else
 		local str = string.format("Objective: Move to next room!")
 		text.content = str

@@ -25,21 +25,18 @@ function RangeEnemyBullet:Start(identifier)
 end
 
 function RangeEnemyBullet:Update(identifier)
-    if GetGlobalData("GameState") ~= "Running" then
-        return
-    end
+    local physics = GetPhysics(identifier)
+    local angle = math.atan2(physics.velocity.y, -physics.velocity.x)
+    local transform = GetTransform(identifier)
+    transform.rotation = angle * (180 / math.pi) -- Convert radians to degrees
 
-    if GetGlobalData("PlayerHealth") <= 0 then
-        local transform = GetTransform(identifier)
-        CreateInstanceWithParams("BeholderBulletImpact", transform.position, "3:Foreground")
-        DestroyObject(identifier)
+    if GetGlobalData("GameState") ~= "Running" then
         return
     end
 
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
-    local animation = GetAnimation(identifier)     
-    local transform = GetTransform(identifier)
+    local animation = GetAnimation(identifier)       
 
     RangeEnemyBulletTimer[identifier].timer = RangeEnemyBulletTimer[identifier].timer + DeltaTime()
     -- timer runs out
@@ -79,11 +76,7 @@ function RangeEnemyBullet:Update(identifier)
                 return
             end
         end
-    end
-    local physics = GetPhysics(identifier)
-    local angle = math.atan2(physics.velocity.y, -physics.velocity.x)
-    transform.rotation = angle * (180 / math.pi) -- Convert radians to degrees
-    
+    end 
 end
 
 function RangeEnemyBullet:Exit(identifier)

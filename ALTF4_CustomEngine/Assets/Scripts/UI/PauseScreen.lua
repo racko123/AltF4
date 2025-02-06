@@ -5,6 +5,7 @@
 
 local PauseScreen = {}
 
+local pauseScreenCursor
 local pauseBackground
 
 local resumeButton
@@ -20,6 +21,9 @@ function PauseScreen:OpenPrompt(identifier)
 
 	-- get player's current position
 	local cameraPosition = GetCameraPosition()
+
+	-- Create Cursor
+	pauseScreenCursor = CreateInstanceWithParams("MenuCursor", cameraPosition, "8:Cursor")
 
 	-- CreateInstanceWithParams(instanceName, position, layerName)
 	pauseBackground = CreateInstanceWithParams("Background", cameraPosition, "5:UserInterface")
@@ -38,6 +42,7 @@ function PauseScreen:OpenPrompt(identifier)
 end
 
 function PauseScreen:ClosePrompt(identifier)
+	DestroyObject(pauseScreenCursor)
 	DestroyObject(pauseBackground)
 
 	DestroyObject(resumeButton)
@@ -45,6 +50,11 @@ function PauseScreen:ClosePrompt(identifier)
 	DestroyObject(howToPlayButton)
 	DestroyObject(mainMenuButton)
 	DestroyObject(quitButton)
+
+	if howToPlayBg then
+		DestroyObject(howToPlayBg)
+		DestroyObject(howToPlayBackButton)
+	end
 
 	SetGlobalData("GameState", "Running")
     ProxyResume()
@@ -70,7 +80,6 @@ function PauseScreen:CloseHowToPlay(identifier)
 
 	DestroyObject(howToPlayBg)
 	DestroyObject(howToPlayBackButton)
-	
 end
 
 function PauseScreen:Start(identifier) 

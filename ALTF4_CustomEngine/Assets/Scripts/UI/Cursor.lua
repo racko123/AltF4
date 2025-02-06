@@ -13,6 +13,12 @@ function Cursor:Update(identifier)
 	local transform = GetTransform(identifier)
 	local animation = GetAnimation(identifier)
 
+	if GetGlobalData("GameState") ~= "Running" then
+		-- not the most elegant solution but works for now
+		transform.position = Vector2D(-10000, -10000)
+        return
+    end
+
 	local mousePosition = Input:CheckMouseWorldPosition()
 	transform.position = mousePosition
 	
