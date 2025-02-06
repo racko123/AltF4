@@ -1,0 +1,36 @@
+{
+    "Name": "ObjectiveUI",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            1700.0,
+            120.49495697021484
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            200.0,
+            200.0
+        ],
+        "Tag": 0
+    },
+    "LogicComponent": {
+        "Behaviour": "ObjectiveUI"
+    },
+    "TextComponent": {
+        "FontName": "Handwriting",
+        "FontSize": 48.0,
+        "TextContent": "Objectives:",
+        "TextAlignment": 2,
+        "RGBAColor": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+        ]
+    }
+}

@@ -327,6 +327,26 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			return texture.GetModelRef();
 		});
 
+
+	//===================//
+	//  TEXT CMP
+	//===================//
+
+	luaInterpretor.new_usertype<TextComponent>(
+		// TextComponent is not allowed to be constructed
+		"TextComponent", sol::no_constructor,
+		// Variables for TextureComponent
+		"content", &TextComponent::textContent,
+		"color", &TextComponent::textColor
+	);
+
+	// Get Text Component function
+	luaInterpretor.set_function("GetText", [&services](size_t identifier)
+		{
+			return &services.GetGameObjectManager().GetComponent<TextComponent>(identifier);
+		});
+
+
 	//===================//
 	//  INPUTS
 	//===================//

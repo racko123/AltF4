@@ -50,7 +50,10 @@ function Room:Update(identifier)
 
     -- Room cleared
     if RoomTable[identifier].loadLevel == true and enemyCount <= 0 then
+        CallExtern("ObjectiveText", "MoveToNextRoom", identifier)
+        CallExtern("ObjectiveUI", "MoveToNextRoom", identifier)
         CallExtern("Doorchain", "ChainOpen", identifier)
+        
     end
 
 end
