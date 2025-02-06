@@ -1,7 +1,7 @@
 --@file		WeaponUIElement.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Object will follow the screen and change texture depending on the current weapon equipped
---@date		29/01/2024
+--@date		29/01/2025
 
 local WeaponUIElement = {}
 

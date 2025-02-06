@@ -1,7 +1,7 @@
 -- @file		VFX.lua
 -- @author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 -- @brief       Visual effect that last for its duration
--- @date		04/02/2024
+-- @date		04/02/2025
 
 local VFX = {}
 

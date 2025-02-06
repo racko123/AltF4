@@ -1,7 +1,7 @@
 --@file		AudioManager.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Handles audio and playing of sounds
---@date		13/01/2024
+--@date		13/01/2025
 
 local AudioManager = {}
 

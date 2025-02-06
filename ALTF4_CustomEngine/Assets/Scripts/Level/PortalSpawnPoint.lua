@@ -1,7 +1,7 @@
 -- @file		PortalSpawnPoint.lua
 -- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 -- @brief       Handles spawning of player after entering of portal
--- @date		05/02/2024
+-- @date		05/02/2025
 
 local PortalSpawnPoint = {}
 

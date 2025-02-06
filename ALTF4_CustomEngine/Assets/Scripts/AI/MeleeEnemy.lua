@@ -1,7 +1,7 @@
 -- @file		MeleeEnemy.lua
 -- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 -- @brief       AI for Melee Enemy
--- @date		16/01/2024
+-- @date		16/01/2025
 local MeleeEnemy = {}
 local MeleeEnemyTable = {}
 
