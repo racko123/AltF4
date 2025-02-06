@@ -3,35 +3,36 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                43
+                44
             ]
         },
         "5:UserInterface": {
             "ID": [
-                44,
                 45,
-                46
+                46,
+                47
             ]
         },
         "8:Cursor": {
             "ID": [
-                42
+                48,
+                49
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 40,
+            "ID": 42,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 41,
+            "ID": 43,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 43,
+            "ID": 44,
             "Name": "GameOverBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -59,7 +60,7 @@
             }
         },
         {
-            "ID": 44,
+            "ID": 45,
             "Name": "QuitGame",
             "TransformComponent": {
                 "FollowParent": false,
@@ -93,7 +94,7 @@
             }
         },
         {
-            "ID": 45,
+            "ID": 46,
             "Name": "RestartButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -127,7 +128,7 @@
             }
         },
         {
-            "ID": 46,
+            "ID": 47,
             "Name": "MainMenuButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -161,9 +162,14 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 48,
             "Name": "MenuCursor_Instance",
             "Prefab": "MenuCursor"
+        },
+        {
+            "ID": 49,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

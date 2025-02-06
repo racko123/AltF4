@@ -11,6 +11,7 @@ local AudioManager = {}
 
 local audioManagerIdentifier
 local initialise
+local currentBGM = ""
 
 function AudioManager:SetBGMVolume(identifier, table)
 	-- set new values
@@ -70,7 +71,7 @@ function AudioManager:Update(identifier)
 	if data.persist then
 		local audio = GetAudio(identifier)
 		if audio.isPlaying == true then
-			if initialise == false and GlobalDataExist("CurrentBGMPosition") then
+			if initialise == false and currentBGM == data.bgmFile and GlobalDataExist("CurrentBGMPosition") then
 				audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
 				initialise = true
 			else
@@ -81,6 +82,8 @@ function AudioManager:Update(identifier)
 end
 
 function AudioManager:Exit(identifier)
+	local data = GetObjectData(identifier)
+	currentBGM = data.bgmFile
 end
 
 return AudioManager

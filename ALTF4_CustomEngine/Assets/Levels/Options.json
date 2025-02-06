@@ -3,7 +3,7 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                40
+                41
             ]
         },
         "4:BackInterface": {
@@ -11,7 +11,7 @@
                 44,
                 51,
                 47,
-                50,
+                49,
                 46
             ]
         },
@@ -26,13 +26,14 @@
         },
         "8:Cursor": {
             "ID": [
-                43
+                55,
+                56
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 40,
+            "ID": 41,
             "Name": "OptionsBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -60,12 +61,12 @@
             }
         },
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 42,
+            "ID": 43,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
@@ -222,7 +223,7 @@
             }
         },
         {
-            "ID": 50,
+            "ID": 49,
             "Name": "SFXSliderBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -374,9 +375,14 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 55,
             "Name": "MenuCursor_Instance",
             "Prefab": "MenuCursor"
+        },
+        {
+            "ID": 56,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

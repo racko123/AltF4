@@ -3,7 +3,7 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                40
+                41
             ]
         },
         "5:UserInterface": {
@@ -15,13 +15,14 @@
         },
         "8:Cursor": {
             "ID": [
-                43
+                47,
+                48
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 40,
+            "ID": 41,
             "Name": "Credits_Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -52,12 +53,12 @@
             }
         },
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 42,
+            "ID": 43,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
@@ -164,9 +165,14 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 47,
             "Name": "MenuCursor_Instance",
             "Prefab": "MenuCursor"
+        },
+        {
+            "ID": 48,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

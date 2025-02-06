@@ -4,16 +4,16 @@
         "1:Background": {
             "ID": [
                 42,
-                80,
-                81
+                81,
+                82
             ]
         },
         "2:Middleground": {
             "ID": [
-                82,
-                85,
+                83,
                 86,
-                87
+                87,
+                88
             ]
         },
         "3:Foreground": {
@@ -25,39 +25,39 @@
         },
         "4:BackInterface": {
             "ID": [
-                63,
                 64,
                 65,
-                66
+                66,
+                67
             ]
         },
         "5:UserInterface": {
             "ID": [
+                69,
                 68,
-                67,
-                88
+                89
             ]
         },
         "8:Cursor": {
             "ID": [
-                50
+                51,
+                90
             ]
         },
         "MainCollision": {
             "ID": [
-                53,
-                55,
-                52,
-                51,
                 54,
-                57,
+                56,
+                53,
+                52,
+                55,
                 58,
                 59,
                 60,
                 61,
                 62,
-                56,
-                70,
+                63,
+                57,
                 71,
                 72,
                 73,
@@ -67,6 +67,7 @@
                 77,
                 78,
                 79,
+                80,
                 49
             ]
         }
@@ -163,12 +164,12 @@
             }
         },
         {
-            "ID": 50,
+            "ID": 51,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 51,
+            "ID": 52,
             "Name": "WallCollider_Instance_1",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -191,7 +192,7 @@
             }
         },
         {
-            "ID": 52,
+            "ID": 53,
             "Name": "WallCollider_Instance_2",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -214,7 +215,7 @@
             }
         },
         {
-            "ID": 53,
+            "ID": 54,
             "Name": "WallCollider_Instance_3",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -237,7 +238,7 @@
             }
         },
         {
-            "ID": 54,
+            "ID": 55,
             "Name": "WallCollider_Instance_4",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -260,7 +261,7 @@
             }
         },
         {
-            "ID": 55,
+            "ID": 56,
             "Name": "WallCollider_Instance_5",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -283,7 +284,7 @@
             }
         },
         {
-            "ID": 56,
+            "ID": 57,
             "Name": "WallCollider_Instance_6",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -306,7 +307,7 @@
             }
         },
         {
-            "ID": 57,
+            "ID": 58,
             "Name": "WallCollider_Instance_7",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -329,7 +330,7 @@
             }
         },
         {
-            "ID": 58,
+            "ID": 59,
             "Name": "WallCollider_Instance_8",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -352,7 +353,7 @@
             }
         },
         {
-            "ID": 59,
+            "ID": 60,
             "Name": "WallCollider_Instance_9",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -375,7 +376,7 @@
             }
         },
         {
-            "ID": 60,
+            "ID": 61,
             "Name": "WallCollider_Instance_10",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -398,7 +399,7 @@
             }
         },
         {
-            "ID": 61,
+            "ID": 62,
             "Name": "WallCollider_Instance_11",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -421,7 +422,7 @@
             }
         },
         {
-            "ID": 62,
+            "ID": 63,
             "Name": "WallCollider_Instance_12",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -444,7 +445,7 @@
             }
         },
         {
-            "ID": 63,
+            "ID": 64,
             "Name": "HUD_Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -478,7 +479,7 @@
             }
         },
         {
-            "ID": 64,
+            "ID": 65,
             "Name": "HUD_Heart_1",
             "TransformComponent": {
                 "FollowParent": false,
@@ -512,7 +513,7 @@
             }
         },
         {
-            "ID": 65,
+            "ID": 66,
             "Name": "HUD_Heart_2",
             "TransformComponent": {
                 "FollowParent": false,
@@ -546,7 +547,7 @@
             }
         },
         {
-            "ID": 66,
+            "ID": 67,
             "Name": "HUD_Heart_3",
             "TransformComponent": {
                 "FollowParent": false,
@@ -580,7 +581,7 @@
             }
         },
         {
-            "ID": 67,
+            "ID": 68,
             "Name": "HUD_UltimateBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -614,7 +615,7 @@
             }
         },
         {
-            "ID": 68,
+            "ID": 69,
             "Name": "HUD_Weapon",
             "TransformComponent": {
                 "FollowParent": false,
@@ -648,14 +649,14 @@
             }
         },
         {
-            "ID": 69,
+            "ID": 70,
             "Name": "WeaponLogic",
             "LogicComponent": {
                 "Behaviour": "PlayerWeaponA"
             }
         },
         {
-            "ID": 70,
+            "ID": 71,
             "Name": "WallCollider_Instance_14",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -678,7 +679,7 @@
             }
         },
         {
-            "ID": 71,
+            "ID": 72,
             "Name": "WallCollider_Instance_13",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -701,7 +702,7 @@
             }
         },
         {
-            "ID": 72,
+            "ID": 73,
             "Name": "WallCollider_Instance_15",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -724,7 +725,7 @@
             }
         },
         {
-            "ID": 73,
+            "ID": 74,
             "Name": "WallCollider_Instance_16",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -747,7 +748,7 @@
             }
         },
         {
-            "ID": 74,
+            "ID": 75,
             "Name": "WallCollider_Instance_17",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -770,7 +771,7 @@
             }
         },
         {
-            "ID": 75,
+            "ID": 76,
             "Name": "WallCollider_Instance_18",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -793,7 +794,7 @@
             }
         },
         {
-            "ID": 76,
+            "ID": 77,
             "Name": "WallCollider_Instance_19",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -816,7 +817,7 @@
             }
         },
         {
-            "ID": 77,
+            "ID": 78,
             "Name": "WallCollider_Instance_20",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -839,7 +840,7 @@
             }
         },
         {
-            "ID": 78,
+            "ID": 79,
             "Name": "WallCollider_Instance_21",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -862,7 +863,7 @@
             }
         },
         {
-            "ID": 79,
+            "ID": 80,
             "Name": "WallCollider_Instance_22",
             "Prefab": "WallCollider",
             "TransformComponent": {
@@ -885,7 +886,7 @@
             }
         },
         {
-            "ID": 80,
+            "ID": 81,
             "Name": "EnemySpawner_Instance",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -911,7 +912,7 @@
             }
         },
         {
-            "ID": 81,
+            "ID": 82,
             "Name": "EnemySpawner_Instance",
             "Prefab": "EnemySpawner",
             "TransformComponent": {
@@ -937,7 +938,7 @@
             }
         },
         {
-            "ID": 82,
+            "ID": 83,
             "Name": "Door_Instance_Bottom_3",
             "Prefab": "Door",
             "TransformComponent": {
@@ -978,7 +979,7 @@
             }
         },
         {
-            "ID": 83,
+            "ID": 84,
             "Name": "PortalSpawnPoint_Instance_3",
             "Prefab": "PortalSpawnPoint",
             "TransformComponent": {
@@ -1004,7 +1005,7 @@
             }
         },
         {
-            "ID": 84,
+            "ID": 85,
             "Name": "PortalSpawnPoint_Instance_4",
             "Prefab": "PortalSpawnPoint",
             "TransformComponent": {
@@ -1030,7 +1031,7 @@
             }
         },
         {
-            "ID": 85,
+            "ID": 86,
             "Name": "Door_Instance_Top_4",
             "Prefab": "Door",
             "TransformComponent": {
@@ -1071,7 +1072,7 @@
             }
         },
         {
-            "ID": 86,
+            "ID": 87,
             "Name": "DoorChain_Instance_Top",
             "Prefab": "DoorChain",
             "TransformComponent": {
@@ -1094,7 +1095,7 @@
             }
         },
         {
-            "ID": 87,
+            "ID": 88,
             "Name": "DoorChain_Instance_Bottom",
             "Prefab": "DoorChain",
             "TransformComponent": {
@@ -1117,9 +1118,14 @@
             }
         },
         {
-            "ID": 88,
+            "ID": 89,
             "Name": "ObjectiveUI_Instance",
             "Prefab": "ObjectiveUI"
+        },
+        {
+            "ID": 90,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

@@ -3,34 +3,42 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                42
+                43
             ]
         },
         "2:Middleground": {
             "ID": [
-                44
+                45
             ]
         },
         "5:UserInterface": {
             "ID": [
-                43,
-                45
+                44,
+                46
+            ]
+        },
+        "8:Cursor": {
+            "ID": [
+                48
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 40,
+            "ID": 41,
             "Name": "AudioManager_Instance",
-            "Prefab": "AudioManager"
+            "Prefab": "AudioManager",
+            "DataComponent": {
+                "Data": "bgmFile = Boss\n\nmasterVolume = 1.0\nbgmVolume = 0.5\nsfxVolume = 0.5"
+            }
         },
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 42,
+            "ID": 43,
             "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
@@ -58,7 +66,7 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 44,
             "Name": "Cutscene_TempSkip",
             "TransformComponent": {
                 "FollowParent": false,
@@ -86,12 +94,12 @@
             }
         },
         {
-            "ID": 44,
+            "ID": 45,
             "Name": "Fader",
             "Prefab": "Fader"
         },
         {
-            "ID": 45,
+            "ID": 46,
             "Name": "StoryText",
             "TransformComponent": {
                 "FollowParent": false,
@@ -125,7 +133,7 @@
             }
         },
         {
-            "ID": 46,
+            "ID": 47,
             "Name": "CutsceneManager",
             "LogicComponent": {
                 "Behaviour": "CutsceneManager"
@@ -133,6 +141,11 @@
             "DataComponent": {
                 "Data": "duration = 3.0\nsceneName = RoomA"
             }
+        },
+        {
+            "ID": 48,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

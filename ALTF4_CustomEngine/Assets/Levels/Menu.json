@@ -17,7 +17,9 @@
         },
         "8:Cursor": {
             "ID": [
-                49
+                49,
+                51,
+                52
             ]
         }
     },
@@ -211,6 +213,45 @@
             "ID": 49,
             "Name": "MenuCursor_Instance",
             "Prefab": "MenuCursor"
+        },
+        {
+            "ID": 51,
+            "Name": "Version_Tag",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1890.0,
+                    1030.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            },
+            "TextComponent": {
+                "FontName": "Handwriting",
+                "FontSize": 48.0,
+                "TextContent": "ALTF4 Alpha Build",
+                "TextAlignment": 4,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "ID": 52,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

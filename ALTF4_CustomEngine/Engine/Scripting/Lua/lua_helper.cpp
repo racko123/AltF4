@@ -884,4 +884,10 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 		{
 			return services.GetGameObjectManager().IsGameObjectActive(identifier);
 		});
+
+	// Returns the current fps of the application
+	luaInterpretor.set_function("FPS", []()
+		{
+			return Window::GLFWApplication::fps;
+		});
 }

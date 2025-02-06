@@ -1,0 +1,36 @@
+{
+    "Name": "FPS_Counter",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            1900.0,
+            150.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            0.0,
+            0.0
+        ],
+        "Tag": 0
+    },
+    "LogicComponent": {
+        "Behaviour": "FPSCounter"
+    },
+    "TextComponent": {
+        "FontName": "Handwriting",
+        "FontSize": 36.0,
+        "TextContent": "FPS: XXX",
+        "TextAlignment": 1,
+        "RGBAColor": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+        ]
+    }
+}

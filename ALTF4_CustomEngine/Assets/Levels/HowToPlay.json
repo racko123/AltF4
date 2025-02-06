@@ -13,18 +13,19 @@
         },
         "8:Cursor": {
             "ID": [
-                42
+                45,
+                46
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 40,
+            "ID": 41,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
@@ -74,9 +75,14 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 45,
             "Name": "MenuCursor_Instance",
             "Prefab": "MenuCursor"
+        },
+        {
+            "ID": 46,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }
