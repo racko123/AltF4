@@ -81,6 +81,7 @@ function CutsceneManager:UpdateCutscene(identifier)
         backgroundTexture.texture = "Cutscene_4"
     else
         transitioning = true
+        storyText.content = ""
         local data = GetObjectData(identifier)
         CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = data.sceneName })
     end
