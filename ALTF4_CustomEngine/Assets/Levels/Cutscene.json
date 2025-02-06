@@ -13,7 +13,8 @@
         },
         "5:UserInterface": {
             "ID": [
-                42
+                42,
+                43
             ]
         }
     },
@@ -64,7 +65,7 @@
                 "Behaviour": "CutsceneManager"
             },
             "DataComponent": {
-                "Data": "duration = 2\nsceneName = RoomA"
+                "Data": "duration = 4.5\nsceneName = RoomA"
             }
         },
         {
@@ -111,6 +112,43 @@
                 ],
                 "IsStatic": false,
                 "EnableReflection": true
+            }
+        },
+        {
+            "ID": 43,
+            "Name": "StoryText",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1000.0,
+                    1030.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    200.0,
+                    200.0
+                ],
+                "Tag": 0
+            },
+            "LogicComponent": {
+                "Behaviour": "StoryText"
+            },
+            "TextComponent": {
+                "FontName": "Handwriting",
+                "FontSize": 48.0,
+                "TextContent": "In the Alternate Dungeon, there are tales of a legendary sword.",
+                "TextAlignment": 2,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
             }
         }
     ]
