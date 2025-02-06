@@ -1,4 +1,7 @@
-
+--@file		StoryText.lua
+--@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
+--@brief    The script for the story text in the cutscene
+--@date		06/02/2025
 
 local StoryText = {}
 

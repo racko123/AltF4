@@ -1,4 +1,7 @@
-
+--@file		ObjectiveUI.lua
+--@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
+--@brief    The UI that shows the current object to the player
+--@date		06/02/2025
 
 local ObjectiveUI = {}
 
