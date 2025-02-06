@@ -3,33 +3,33 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                39
+                42
             ]
         },
         "2:Middleground": {
             "ID": [
-                40
+                43
             ]
         },
         "3:Foreground": {
             "ID": [
-                42
+                45
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 40,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 38,
+            "ID": 41,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 39,
+            "ID": 42,
             "Name": "Background_Instance_Plain",
             "Prefab": "Background",
             "TextureComponent": {
@@ -40,7 +40,7 @@
             }
         },
         {
-            "ID": 40,
+            "ID": 43,
             "Name": "Background_Instance_Victory",
             "Prefab": "Background",
             "TextureComponent": {
@@ -51,17 +51,7 @@
             }
         },
         {
-            "ID": 41,
-            "Name": "CutsceneManager",
-            "LogicComponent": {
-                "Behaviour": "CutsceneManager"
-            },
-            "DataComponent": {
-                "Data": "duration = 2\nsceneName = Menu"
-            }
-        },
-        {
-            "ID": 42,
+            "ID": 45,
             "Name": "Text",
             "TransformComponent": {
                 "FollowParent": false,

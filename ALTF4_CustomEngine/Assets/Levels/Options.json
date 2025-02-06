@@ -3,37 +3,36 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                37
+                40
             ]
         },
         "4:BackInterface": {
             "ID": [
-                41,
-                37,
-                47,
                 44,
-                46,
-                43
+                51,
+                47,
+                50,
+                46
             ]
         },
         "5:UserInterface": {
             "ID": [
-                50,
+                54,
+                52,
                 48,
-                45,
-                49,
-                42
+                53,
+                45
             ]
         },
         "8:Cursor": {
             "ID": [
-                40
+                43
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 40,
             "Name": "OptionsBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -61,22 +60,17 @@
             }
         },
         {
-            "ID": 38,
+            "ID": 41,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 39,
+            "ID": 42,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 40,
-            "Name": "Cursor_Instance",
-            "Prefab": "Cursor"
-        },
-        {
-            "ID": 41,
+            "ID": 44,
             "Name": "MusicLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -104,7 +98,7 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 45,
             "Name": "MusicSliderHandle",
             "TransformComponent": {
                 "FollowParent": false,
@@ -138,7 +132,7 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 46,
             "Name": "MusicSliderBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -166,7 +160,7 @@
             }
         },
         {
-            "ID": 44,
+            "ID": 47,
             "Name": "SFXLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -194,7 +188,7 @@
             }
         },
         {
-            "ID": 45,
+            "ID": 48,
             "Name": "SFXSliderHandle",
             "TransformComponent": {
                 "FollowParent": false,
@@ -228,7 +222,7 @@
             }
         },
         {
-            "ID": 46,
+            "ID": 50,
             "Name": "SFXSliderBar",
             "TransformComponent": {
                 "FollowParent": false,
@@ -256,7 +250,7 @@
             }
         },
         {
-            "ID": 47,
+            "ID": 51,
             "Name": "FullscreenLabel",
             "TransformComponent": {
                 "FollowParent": false,
@@ -284,7 +278,7 @@
             }
         },
         {
-            "ID": 48,
+            "ID": 52,
             "Name": "Checkbox",
             "TransformComponent": {
                 "FollowParent": false,
@@ -318,7 +312,7 @@
             }
         },
         {
-            "ID": 49,
+            "ID": 53,
             "Name": "Checkmark",
             "TransformComponent": {
                 "FollowParent": false,
@@ -346,7 +340,7 @@
             }
         },
         {
-            "ID": 50,
+            "ID": 54,
             "Name": "BackButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -378,6 +372,11 @@
             "DataComponent": {
                 "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 246\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
+        },
+        {
+            "ID": 43,
+            "Name": "MenuCursor_Instance",
+            "Prefab": "MenuCursor"
         }
     ]
 }

@@ -1,0 +1,30 @@
+{
+    "Name": "MenuCursor",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            120.0,
+            120.0
+        ],
+        "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "MainMenu_Cursor",
+        "ShaderReference": "texture",
+        "EnablePostProcessing": false,
+        "EnableLighting": false
+    },
+    "LogicComponent": {
+        "Behaviour": "Cursor"
+    }
+}

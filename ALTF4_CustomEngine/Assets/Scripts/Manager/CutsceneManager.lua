@@ -90,6 +90,7 @@ function CutsceneManager:Start(identifier)
     timer = 0
     currentCutscene = 0
     transitioning = false
+    SetCursorVisible(false)
 
     -- Start function gets called when this object is instanced
     -- These objects below may not be instanced yet
@@ -130,6 +131,7 @@ function CutsceneManager:Update(identifier)
 end
 
 function CutsceneManager:Exit(identifier)
+    SetCursorVisible(true)
 end
 
 return CutsceneManager
