@@ -155,7 +155,7 @@ end
 
 function PlayerController:Start(identifier)
     initialized = false
-    CallExternWithParams("DropShadow", "Create", identifier, { scale = Vector2D(70, 30), offset = Vector2D(0, 65) })
+    CallExternWithParams("DropShadow", "Create", identifier, { scale = Vector2D(70, 30), offset = Vector2D(0, 65), follow = true })
     
     local audio = GetAudio(identifier)
     audio:Pause()

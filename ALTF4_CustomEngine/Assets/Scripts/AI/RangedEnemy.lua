@@ -153,7 +153,8 @@ end
 function RangedEnemy:Start(identifier)
     CallExternWithParams("DropShadow", "Create", identifier, {
         scale = Vector2D(80, 20),
-        offset = Vector2D(-5, 60)
+        offset = Vector2D(-5, 60),
+        follow = true
     })
 
     AddObjectToLayer(identifier, "MainCollision")
