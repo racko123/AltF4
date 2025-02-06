@@ -66,7 +66,7 @@ function WeaponABullet:Update(identifier)
                 local instance = CreateInstanceWithParams("WeaponABulletImpact", targetTransform.position, "3:Foreground")
                 local instanceTransform = GetTransform(instance)
                 instanceTransform.scale = instanceTransform.scale * 2
-                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2) })
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_ImpactEnemy" })
                 DestroyObject(identifier)
             end
         end

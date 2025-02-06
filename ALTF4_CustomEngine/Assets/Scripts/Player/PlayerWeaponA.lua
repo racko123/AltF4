@@ -18,7 +18,7 @@ function PlayerWeaponA:Shoot(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
     
-    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 3) })
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 6) })
 
     -- set position
     local mousePos = Input:CheckMouseWorldPosition()

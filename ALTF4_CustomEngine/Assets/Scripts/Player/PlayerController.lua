@@ -133,7 +133,7 @@ function PlayerController:Collision(identifier)
                 currentHealth = currentHealth - 1
                 SetGlobalData("PlayerHealth", currentHealth)
                 if currentHealth > 0 then
-                    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Hurt " .. RandomInt(1, 3) })
+                    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Hurt " .. RandomInt(1, 4) })
                 else
                     CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Death" })
                 end

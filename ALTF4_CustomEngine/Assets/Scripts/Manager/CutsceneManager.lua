@@ -115,6 +115,7 @@ function CutsceneManager:Update(identifier)
     if Input:CheckKeyTriggered(KEY_S) and transitioning == false then
         currentCutscene = 999 -- set to max
         CutsceneManager:UpdateCutscene(identifier)
+        CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
     elseif transitioning then
         return
     end

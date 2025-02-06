@@ -7,7 +7,7 @@ local PlayerWeaponB = {}
 
 -- default values
 local ultimateCooldown = 10.0
-local weaponDamage = 2.0
+local weaponDamage = 1.0
 local fireSpeed = 1.0
 
 -- calculated
@@ -18,7 +18,7 @@ function PlayerWeaponB:Shoot(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
     
-    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 3) })
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 6) })
 
     -- set position
     local mousePos = Input:CheckMouseWorldPosition()

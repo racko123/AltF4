@@ -103,7 +103,7 @@ function MeleeEnemy:Pathfinding(identifier)
                 MeleeEnemyTable[identifier].health = MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
-                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Move 3" })
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Move " .. RandomInt(1, 3) })
             end
 
             -- If Enemy collides with wall

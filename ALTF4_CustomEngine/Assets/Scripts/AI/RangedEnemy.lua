@@ -33,6 +33,7 @@ function RangedEnemy:Shoot(identifier)
             duration = 5
         })
         RangedEnemyTable[identifier].attacktimer = 0
+        CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Beholder_Shoot " .. RandomInt(1, 2) })
     end
 
     RangedEnemyTable[identifier].attacktimer = RangedEnemyTable[identifier].attacktimer + DeltaTime()
