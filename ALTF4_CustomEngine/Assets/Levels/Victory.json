@@ -1,35 +1,40 @@
 {
     "MainCamera": 0,
     "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                46
+            ]
+        },
         "1:Background": {
             "ID": [
-                39
+                43
             ]
         },
         "2:Middleground": {
             "ID": [
-                40
+                44
             ]
         },
         "3:Foreground": {
             "ID": [
-                42
+                45
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 41,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 38,
+            "ID": 42,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 39,
+            "ID": 43,
             "Name": "Background_Instance_Plain",
             "Prefab": "Background",
             "TextureComponent": {
@@ -40,7 +45,7 @@
             }
         },
         {
-            "ID": 40,
+            "ID": 44,
             "Name": "Background_Instance_Victory",
             "Prefab": "Background",
             "TextureComponent": {
@@ -51,17 +56,7 @@
             }
         },
         {
-            "ID": 41,
-            "Name": "CutsceneManager",
-            "LogicComponent": {
-                "Behaviour": "CutsceneManager"
-            },
-            "DataComponent": {
-                "Data": "duration = 2\nsceneName = Menu"
-            }
-        },
-        {
-            "ID": 42,
+            "ID": 45,
             "Name": "Text",
             "TransformComponent": {
                 "FollowParent": false,
@@ -92,6 +87,16 @@
                     1.0,
                     1.0
                 ]
+            }
+        },
+        {
+            "ID": 46,
+            "Name": "VictoryManager",
+            "LogicComponent": {
+                "Behaviour": "VictoryManager"
+            },
+            "DataComponent": {
+                "Data": "duration = 2.0\nsceneName = Menu"
             }
         }
     ]

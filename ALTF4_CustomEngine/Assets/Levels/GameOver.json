@@ -3,40 +3,35 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                40
+                43
             ]
         },
         "5:UserInterface": {
             "ID": [
-                41,
-                42,
-                43
+                44,
+                45,
+                46
             ]
         },
         "8:Cursor": {
             "ID": [
-                39
+                42
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 40,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 38,
+            "ID": 41,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 39,
-            "Name": "Cursor_Instance",
-            "Prefab": "Cursor"
-        },
-        {
-            "ID": 40,
+            "ID": 43,
             "Name": "GameOverBackground",
             "TransformComponent": {
                 "FollowParent": false,
@@ -64,7 +59,7 @@
             }
         },
         {
-            "ID": 41,
+            "ID": 44,
             "Name": "QuitGame",
             "TransformComponent": {
                 "FollowParent": false,
@@ -98,7 +93,7 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 45,
             "Name": "RestartButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -132,7 +127,7 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 46,
             "Name": "MainMenuButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -164,6 +159,11 @@
             "DataComponent": {
                 "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 374.4\ndefaultY = 48\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
+        },
+        {
+            "ID": 42,
+            "Name": "MenuCursor_Instance",
+            "Prefab": "MenuCursor"
         }
     ]
 }
