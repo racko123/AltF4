@@ -37,8 +37,7 @@
             "ID": [
                 66,
                 65,
-                77,
-                76
+                77
             ]
         },
         "8:Cursor": {
@@ -1039,11 +1038,6 @@
         },
         {
             "ID": 77,
-            "Name": "ObjectiveTextUI_Instance",
-            "Prefab": "ObjectiveTextUI"
-        },
-        {
-            "ID": 76,
             "Name": "ObjectiveUI_Instance",
             "Prefab": "ObjectiveUI"
         }

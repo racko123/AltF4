@@ -8,7 +8,7 @@
         ],
         "Parent": 0,
         "Position": [
-            1700.0,
+            1400.0,
             120.49495697021484
         ],
         "Rotation": 0.0,
@@ -24,8 +24,8 @@
     "TextComponent": {
         "FontName": "Handwriting",
         "FontSize": 48.0,
-        "TextContent": "Objectives:",
-        "TextAlignment": 2,
+        "TextContent": "Objectives: Clear all Enemies!",
+        "TextAlignment": 5,
         "RGBAColor": [
             1.0,
             0.0,
