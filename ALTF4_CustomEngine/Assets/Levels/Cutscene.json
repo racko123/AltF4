@@ -3,35 +3,53 @@
     "Layers": {
         "0:DefaultLayer": {
             "ID": [
-                41
+                42
             ]
         },
         "1:Background": {
             "ID": [
-                39
+                40
             ]
         },
         "5:UserInterface": {
             "ID": [
-                41
+                42
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 38,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 38,
+            "ID": 39,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 39,
+            "ID": 40,
             "Name": "Background_Instance",
             "Prefab": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    970.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1928.0,
+                    1084.5
+                ],
+                "Tag": 0
+            },
             "TextureComponent": {
                 "ModelReference": "IntroCutscene_1",
                 "ShaderReference": "texture",
@@ -40,17 +58,17 @@
             }
         },
         {
-            "ID": 40,
+            "ID": 41,
             "Name": "CutsceneManager",
             "LogicComponent": {
                 "Behaviour": "CutsceneManager"
             },
             "DataComponent": {
-                "Data": "duration = 10\nsceneName = RoomA"
+                "Data": "duration = 2\nsceneName = RoomA"
             }
         },
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "Cutscene_TempSkip",
             "PhysicsComponent": {
                 "FrictionFactor": 0.949999988079071,
