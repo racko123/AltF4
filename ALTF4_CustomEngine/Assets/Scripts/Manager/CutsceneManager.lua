@@ -22,17 +22,8 @@ end
 function CutsceneManager:Update(identifier)
     
     -- skip cutscene
-    if Input:CheckKeyTriggered(KEY_S) then
-        transitioning = true
-        local params = {
-            sceneName = sceneName
-        }
-        CallExternWithParams("SceneManager", "LoadScene", identifier, params)
-        return
-    end    
-
     timer = timer + DeltaTime()
-    if timer > duration and transitioning == false then
+    if (Input:CheckKeyTriggered(KEY_S) or timer > duration) and transitioning == false then
         transitioning = true
         local params = {
             sceneName = sceneName

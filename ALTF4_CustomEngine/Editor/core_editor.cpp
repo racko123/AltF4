@@ -1952,7 +1952,7 @@ void Editor::GameEditor::DrawInspector()
 					Engine::LogicComponent& logic =
 						gameObjectManager.GetComponent<Engine::LogicComponent>(selectedIdentifier_);
 
-					ImGui::BeginDisabled(objectData.lockData);
+					ImGui::BeginDisabled(objectData.lockLogic);
 
 					// Logic
 					ImGui::Text("Logic:");
