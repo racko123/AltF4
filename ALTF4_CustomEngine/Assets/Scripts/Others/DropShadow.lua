@@ -6,7 +6,7 @@
 local DropShadow = {}
 
 function DropShadow:Create(identifier, table)
-	local object = CreateInstanceWithParams("DropShadow", Vector2D(0, 0), "2:Middleground")
+	local object = CreateInstanceWithParams("DropShadow", Vector2D(0, 0), "1:Background")
 	local transform = GetTransform(object)
 	transform.scale = table.scale
 	CallExternWithParams("Follow", "SetTarget", object, { target = identifier, offset = table.offset })
