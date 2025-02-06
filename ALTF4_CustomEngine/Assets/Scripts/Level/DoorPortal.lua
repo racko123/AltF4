@@ -7,7 +7,7 @@ local DoorPortal = {}
 local DoorTable = {}
 
 local open = false
-
+local openSoundPlayed = false
 
 local CloseDoorTop = "Closedoor_up"             -- scale (192, 290)
 local CloseDoorBottom = "Closedoor_down"        -- scale (192, 90)
@@ -22,6 +22,7 @@ local OpenDoorLeft = "Opendoor_left"
 
 function DoorPortal:OpenDoor(identifier)
     open = true
+    openSoundPlayed = false
 end
 
 
@@ -120,7 +121,10 @@ function DoorPortal:Update(identifier)
         if doorData.openTime <= 0 and doorData.hasOpen == false then
             doorData.hasOpen = true
             SetTexture(identifier, DoorTable[identifier].texture)
-            CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Door_Unlock" })
+            if openSoundPlayed == false then
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Door_Unlock" })
+                openSoundPlayed = true
+            end
         end
     end
 

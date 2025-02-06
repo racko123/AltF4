@@ -7,6 +7,9 @@ local MenuCursor = {}
 
 function MenuCursor:Start(identifier)
 	SetCursorVisible(false)
+	local transform = GetTransform(identifier)
+	local mousePosition = Input:CheckMouseWorldPosition()
+	transform.position = mousePosition
 end
 
 function MenuCursor:Update(identifier)
