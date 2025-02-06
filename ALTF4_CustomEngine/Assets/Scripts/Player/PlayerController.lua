@@ -1,7 +1,7 @@
 -- @file		PlayerController.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Player Logic, includes movement and collision
--- @date		24/01/2024
+-- @date		24/01/2025
 
 local PlayerController = {}
 local initialized = false
@@ -129,7 +129,7 @@ function PlayerController:Collision(identifier)
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if (targetTransform.tag == 3  or targetTransform.tag == 1) and iFrameTimer > 1 then
+            if (targetTransform.tag == 3  or targetTransform.tag == 1 or  targetTransform.tag == 4) and iFrameTimer > 1 then
                 currentHealth = currentHealth - 1
                 SetGlobalData("PlayerHealth", currentHealth)
                 if currentHealth > 0 then

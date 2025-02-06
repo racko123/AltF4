@@ -1,7 +1,7 @@
 -- @file		Room.lua
 -- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 -- @brief       Room script that handles clear condition and enemy count
--- @date		05/02/2024
+-- @date		05/02/2025
 
 local Room = {}
 
@@ -40,7 +40,6 @@ function Room:EnemyKilled(identifier)
 end
 
 function Room:SkipRoom(identifier)
-    RoomTable[identifier].loadLevel = true
     CallExtern("Doorchain", "ChainOpen", identifier)
 end
 

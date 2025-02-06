@@ -1,7 +1,7 @@
 -- @file		RangedEnemy.lua
 -- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 -- @brief       AI for Ranged Enemy
--- @date		02/02/2024
+-- @date		02/02/2025
 local RangedEnemy = {}
 local RangedEnemyTable = {}
 
@@ -26,11 +26,11 @@ function RangedEnemy:Shoot(identifier)
         animation:Play()
         
         -- create bullet
-        local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + normalisedDirection * 120,
+        local bulletInstance = CreateInstanceWithParams("RangeEnemyBullet", transform.position,
             "3:Foreground")
-        CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, {
-            velocity = normalisedDirection * 1000,
-            duration = 10
+        CallExternWithParams("RangeEnemyBullet", "Initialise", bulletInstance, {
+            velocity = normalisedDirection * 900,
+            duration = 5
         })
         RangedEnemyTable[identifier].attacktimer = 0
     end
