@@ -1,7 +1,7 @@
 --@file		Collectible.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Collectible by player
---@date		05/02/2024
+--@date		05/02/2025
 
 local Collectible = {}
 local CollectibleData = {}

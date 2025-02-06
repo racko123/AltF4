@@ -1,7 +1,7 @@
 --@file		UIElement.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Object will follow the screen
---@date		29/01/2024
+--@date		29/01/2025
 
 local UIElement = {}
 

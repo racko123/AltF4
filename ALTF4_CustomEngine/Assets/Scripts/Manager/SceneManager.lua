@@ -1,7 +1,7 @@
 --@file		SceneManager.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Handles loading of scenes
---@date		13/01/2024
+--@date		13/01/2025
 
 local SceneManager = {}
 

@@ -1,7 +1,7 @@
 --@file		Cursor.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Object will follow the mouse position, acting like a cursor
---@date		13/01/2024
+--@date		13/01/2025
 
 local Cursor = {}
 
