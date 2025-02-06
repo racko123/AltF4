@@ -24,7 +24,7 @@
     "TextComponent": {
         "FontName": "Handwriting",
         "FontSize": 36.0,
-        "TextContent": "FPS: XXX",
+        "TextContent": "",
         "TextAlignment": 1,
         "RGBAColor": [
             1.0,
