@@ -171,17 +171,11 @@ function RangedEnemy:Start(identifier)
 end
 
 function RangedEnemy:Update(identifier)
-    if GetGlobalData("GameState") ~= "Running" then
-        return
-    end
-
     local animation = GetAnimation(identifier)
     if (animation.current == "hurt" or animation.current == "attack") and not animation.isActive then
         animation.current = "idlewalk"
         animation:Play()
     end
-
-    RangedEnemy:Shoot(identifier)
 
     if RangedEnemyTable[identifier].health <= 0 then
         if not animation.isActive then
@@ -200,6 +194,11 @@ function RangedEnemy:Update(identifier)
         return  
     end 
 
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
+    RangedEnemy:Shoot(identifier)
     RangedEnemy:Pathfinding(identifier)
 end
 
