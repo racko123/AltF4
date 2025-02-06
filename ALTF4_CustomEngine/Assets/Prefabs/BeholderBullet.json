@@ -1,5 +1,5 @@
 {
-    "Name": "RangeEnemyBullet",
+    "Name": "BeholderBullet",
     "PhysicsComponent": {
         "FrictionFactor": 0.949999988079071,
         "IsUsingExternalForces": false,
@@ -52,30 +52,30 @@
     "TimerComponent": null,
     "AnimationComponent": {
         "Animations": {
-            "motion": {
-                "frames": [
-                    "weaponA_projectile_motion1",
-                    "weaponA_projectile_motion2",
-                    "weaponA_projectile_motion3",
-                    "weaponA_projectile_motion4",
-                    "weaponA_projectile_motion5",
-                    "weaponA_projectile_motion6",
-                    "weaponA_projectile_motion7"
-                ],
-                "frameDuration": 0.10000000149011612,
-                "isLooping": true
-            },
             "impact": {
                 "frames": [
-                    "weaponA_projectile_impact1",
-                    "weaponA_projectile_impact2",
-                    "weaponA_projectile_impact3",
-                    "weaponA_projectile_impact4",
-                    "weaponA_projectile_impact5",
-                    "weaponA_projectile_impact6",
-                    "weaponA_projectile_impact7"
+                    "beholder_projectile_impact1",
+                    "beholder_projectile_impact2",
+                    "beholder_projectile_impact3",
+                    "beholder_projectile_impact4",
+                    "beholder_projectile_impact5",
+                    "beholder_projectile_impact6",
+                    "beholder_projectile_impact7"
                 ],
                 "frameDuration": 0.09000000357627869,
+                "isLooping": true
+            },
+            "motion": {
+                "frames": [
+                    "beholder_projectile1",
+                    "beholder_projectile2",
+                    "beholder_projectile3",
+                    "beholder_projectile4",
+                    "beholder_projectile5",
+                    "beholder_projectile6",
+                    "beholder_projectile7"
+                ],
+                "frameDuration": 0.10000000149011612,
                 "isLooping": true
             }
         },

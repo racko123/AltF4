@@ -1,7 +1,7 @@
 -- @file		RangeEnemyBullet.lua
 -- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 -- @brief       Handles bullet logic for ranged enemy
--- @date		05/02/2025
+-- @date		06/02/2025
 
 local RangeEnemyBullet = {}
 local RangeEnemyBulletTimer = {}
@@ -37,7 +37,7 @@ function RangeEnemyBullet:Update(identifier)
     RangeEnemyBulletTimer[identifier].timer = RangeEnemyBulletTimer[identifier].timer + DeltaTime()
     -- timer runs out
     if not timer:IsActive() then
-        local instance = CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
+        local instance = CreateInstanceWithParams("BeholderBulletImpact", transform.position, "3:Foreground")
         CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
         DestroyObject(identifier)
         return
@@ -50,28 +50,33 @@ function RangeEnemyBullet:Update(identifier)
             local targetTransform = GetTransform(collisionTargets[i])
             if targetTransform.tag == 2 then
                 if RangeEnemyBulletTimer[identifier].timer > RangeEnemyBulletTimer[identifier].maxTimer then
-                    CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
+                    CreateInstanceWithParams("BeholderBulletImpact", transform.position, "3:Foreground")
                     CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
                     RangeEnemyBulletTimer[identifier].timer = 0
-                -- spawn in a wall, remove it to prevent weird collisions
+                -- spawn in a wall, negate velocity
                 elseif RangeEnemyBulletTimer[identifier].timer < 0 then
                     local physics = GetPhysics(identifier)
                     physics.velocity = physics.velocity * -1
-                    CreateInstanceWithParams("WeaponABulletImpact", transform.position, "3:Foreground")
+                    CreateInstanceWithParams("BeholderBulletImpact", transform.position, "3:Foreground")
                     CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2), multiplier = 0.2 })
                     return
                 end
             end
 
             if targetTransform.tag == 0 then
-                local instance = CreateInstanceWithParams("WeaponABulletImpact", targetTransform.position, "3:Foreground")
+                local instance = CreateInstanceWithParams("BeholderBulletImpact", targetTransform.position, "3:Foreground")
                 local instanceTransform = GetTransform(instance)
                 instanceTransform.scale = instanceTransform.scale * 2
                 CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2) })
                 DestroyObject(identifier)
+                return
             end
         end
     end
+    local physics = GetPhysics(identifier)
+    local angle = math.atan2(physics.velocity.y, -physics.velocity.x)
+    transform.rotation = angle * (180 / math.pi) -- Convert radians to degrees
+    
 end
 
 function RangeEnemyBullet:Exit(identifier)
