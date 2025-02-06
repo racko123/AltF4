@@ -31,7 +31,7 @@ function WeaponABullet:Update(identifier)
 
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
-    local animation = GetAnimation(identifier)     
+    local animation = GetAnimation(identifier)
     local transform = GetTransform(identifier)
 
     WeaponABulletTimer[identifier].timer = WeaponABulletTimer[identifier].timer + DeltaTime()

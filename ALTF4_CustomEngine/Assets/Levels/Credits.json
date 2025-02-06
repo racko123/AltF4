@@ -1,35 +1,73 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "5:UserInterface": {
+        "1:Background": {
             "ID": [
                 40
             ]
         },
+        "5:UserInterface": {
+            "ID": [
+                44,
+                45,
+                46
+            ]
+        },
         "8:Cursor": {
             "ID": [
-                39
+                43
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 40,
+            "Name": "Credits_Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    960.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1920.0,
+                    1080.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Credits_0",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "CreditsManager"
+            }
+        },
+        {
+            "ID": 41,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 38,
+            "ID": 42,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 39,
+            "ID": 43,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
         },
         {
-            "ID": 40,
+            "ID": 44,
             "Name": "Back",
             "TransformComponent": {
                 "FollowParent": false,
@@ -39,8 +77,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    200.0,
-                    960.0
+                    285.0,
+                    920.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -60,6 +98,74 @@
             },
             "DataComponent": {
                 "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Menu\n\ndefaultX = 246\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
+        },
+        {
+            "ID": 45,
+            "Name": "Right_Button",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1700.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    60.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Credits_Button",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = CreditsManager\nfunctionName = Right\n\ndefaultX = 60\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
+        },
+        {
+            "ID": 46,
+            "Name": "Left_Button",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    220.0,
+                    540.0
+                ],
+                "Rotation": 180.0,
+                "Scale": [
+                    60.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Credits_Button",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = CreditsManager\nfunctionName = Left\n\ndefaultX = 60\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
             }
         }
     ]

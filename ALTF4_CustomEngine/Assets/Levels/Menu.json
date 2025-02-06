@@ -3,31 +3,32 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                37
+                40
             ]
         },
         "2:Middleground": {
             "ID": [
-                39,
-                38,
+                42,
+                43,
                 41,
-                45
+                44,
+                48
             ]
         },
         "8:Cursor": {
             "ID": [
-                44
+                47
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 40,
             "Name": "Background_Instance",
             "Prefab": "Background"
         },
         {
-            "ID": 38,
+            "ID": 41,
             "Name": "StartGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -38,7 +39,7 @@
                 "Parent": 0,
                 "Position": [
                     315.0,
-                    720.0
+                    640.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -61,41 +62,7 @@
             }
         },
         {
-            "ID": 45,
-            "Name": "HowToPlayButton",
-            "TransformComponent": {
-                "FollowParent": false,
-                "LocalPosition": [
-                    0.0,
-                    0.0
-                ],
-                "Parent": 0,
-                "Position": [
-                    355.0,
-                    800.0
-                ],
-                "Rotation": 0.0,
-                "Scale": [
-                    550.0,
-                    60.0
-                ],
-                "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "MainMenu_HowToPlayButton",
-                "ShaderReference": "texture",
-                "EnablePostProcessing": false,
-                "EnableLighting": false
-            },
-            "LogicComponent": {
-                "Behaviour": "ButtonScript"
-            },
-            "DataComponent": {
-                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = HowToPlay\n\ndefaultX = 550\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
-            }
-        },
-        {
-            "ID": 39,
+            "ID": 42,
             "Name": "OptionsButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -106,7 +73,7 @@
                 "Parent": 0,
                 "Position": [
                     265.0,
-                    880.0
+                    800.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -129,7 +96,41 @@
             }
         },
         {
-            "ID": 41,
+            "ID": 43,
+            "Name": "CreditsButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    255.0,
+                    880.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    360.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "MainMenu_CreditsButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = Credits\n\ndefaultX = 360\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
+        },
+        {
+            "ID": 44,
             "Name": "QuitGameButton",
             "TransformComponent": {
                 "FollowParent": false,
@@ -163,19 +164,53 @@
             }
         },
         {
-            "ID": 42,
+            "ID": 45,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 43,
+            "ID": 46,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 44,
+            "ID": 47,
             "Name": "Cursor_Instance",
             "Prefab": "Cursor"
+        },
+        {
+            "ID": 48,
+            "Name": "HowToPlayButton",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    355.0,
+                    720.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    550.0,
+                    60.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "MainMenu_HowToPlayButton",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            },
+            "LogicComponent": {
+                "Behaviour": "ButtonScript"
+            },
+            "DataComponent": {
+                "Data": "scriptName = SceneManager\nfunctionName = LoadScene\nsceneName = HowToPlay\n\ndefaultX = 550\ndefaultY = 60\nhoverScale = 1.2\npressedScale = 0.9\nhoverSpeed = 4.0\nunhoverSpeed = 4.5\npressedSpeed = 5.5"
+            }
         }
     ]
 }

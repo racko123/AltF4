@@ -1,38 +1,37 @@
 {
     "MainCamera": 0,
     "Layers": {
-        "0:DefaultLayer": {
+        "1:Background": {
             "ID": [
                 42
             ]
         },
-        "1:Background": {
+        "2:Middleground": {
             "ID": [
-                40
+                44
             ]
         },
         "5:UserInterface": {
             "ID": [
-                42,
-                43
+                43,
+                45
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 38,
+            "ID": 40,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 39,
+            "ID": 41,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 40,
-            "Name": "Background_Instance",
-            "Prefab": "Background",
+            "ID": 42,
+            "Name": "Background",
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -52,34 +51,15 @@
                 "Tag": 0
             },
             "TextureComponent": {
-                "ModelReference": "IntroCutscene_1",
+                "ModelReference": "Cutscene_0",
                 "ShaderReference": "texture",
                 "EnablePostProcessing": false,
                 "EnableLighting": false
             }
         },
         {
-            "ID": 41,
-            "Name": "CutsceneManager",
-            "LogicComponent": {
-                "Behaviour": "CutsceneManager"
-            },
-            "DataComponent": {
-                "Data": "duration = 4.5\nsceneName = RoomA"
-            }
-        },
-        {
-            "ID": 42,
+            "ID": 43,
             "Name": "Cutscene_TempSkip",
-            "PhysicsComponent": {
-                "FrictionFactor": 0.949999988079071,
-                "IsUsingExternalForces": false,
-                "Mass": 1.0,
-                "Velocity": [
-                    0.0,
-                    0.0
-                ]
-            },
             "TransformComponent": {
                 "FollowParent": false,
                 "LocalPosition": [
@@ -88,8 +68,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    1649.0908203125,
-                    50.90936279296875
+                    1648.0,
+                    48.0
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -103,19 +83,15 @@
                 "ShaderReference": "texture",
                 "EnablePostProcessing": false,
                 "EnableLighting": false
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": false,
-                "EnableReflection": true
             }
         },
         {
-            "ID": 43,
+            "ID": 44,
+            "Name": "Fader",
+            "Prefab": "Fader"
+        },
+        {
+            "ID": 45,
             "Name": "StoryText",
             "TransformComponent": {
                 "FollowParent": false,
@@ -130,13 +106,10 @@
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    200.0,
-                    200.0
+                    0.0,
+                    0.0
                 ],
                 "Tag": 0
-            },
-            "LogicComponent": {
-                "Behaviour": "StoryText"
             },
             "TextComponent": {
                 "FontName": "Handwriting",
@@ -149,6 +122,16 @@
                     1.0,
                     1.0
                 ]
+            }
+        },
+        {
+            "ID": 46,
+            "Name": "CutsceneManager",
+            "LogicComponent": {
+                "Behaviour": "CutsceneManager"
+            },
+            "DataComponent": {
+                "Data": "duration = 3.0\nsceneName = RoomA"
             }
         }
     ]
