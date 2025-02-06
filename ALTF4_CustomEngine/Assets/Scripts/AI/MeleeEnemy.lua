@@ -151,10 +151,6 @@ function MeleeEnemy:Start(identifier)
 end
 
 function MeleeEnemy:Update(identifier)
-    if GetGlobalData("GameState") ~= "Running" then
-        return
-    end
-
     local animation = GetAnimation(identifier)
     if (animation.current == "hurt" or animation.current == "attack")  and not animation.isActive then
         animation.current = "walk"
@@ -175,6 +171,10 @@ function MeleeEnemy:Update(identifier)
             RemoveObjectFromLayer(identifier, "MainCollision")
             CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Death" }) 
         end
+        return
+    end
+
+    if GetGlobalData("GameState") ~= "Running" then
         return
     end
 
