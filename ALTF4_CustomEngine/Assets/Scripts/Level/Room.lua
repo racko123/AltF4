@@ -18,6 +18,7 @@ function Room:InitializeEnemyCount(identifier, table)
         initialized = true
     end
     enemyCount = enemyCount + table.enemyCount
+    SetGlobalData("CurrentEnemyCount", enemyCount)
 end
 
 
@@ -35,10 +36,12 @@ end
 
 function Room:EnemyKilled(identifier)
     enemyCount = enemyCount - 1
+    SetGlobalData("CurrentEnemyCount", enemyCount)
 end
 
 function Room:SkipRoom(identifier)
-    enemyCount = 0
+    RoomTable[identifier].loadLevel = true
+    CallExtern("Doorchain", "ChainOpen", identifier)
 end
 
 function Room:Update(identifier)
@@ -46,7 +49,6 @@ function Room:Update(identifier)
     -- Check room cleared condition
     if initialized == true and enemyCount <= 0 and RoomTable[identifier].loadLevel == false then
         RoomTable[identifier].loadLevel = true
-        CallExtern("ObjectiveUI", "MoveToNextRoom", identifier)
         CallExtern("Doorchain", "ChainOpen", identifier)
     end
 

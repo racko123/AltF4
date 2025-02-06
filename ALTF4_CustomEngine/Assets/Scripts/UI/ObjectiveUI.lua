@@ -2,28 +2,19 @@
 
 local ObjectiveUI = {}
 
-local roomCleared = false
-local roomClearedText = "Objectives: Move to next room!"
-
-function ObjectiveUI:MoveToNextRoom(identifier)
-	roomCleared = true
-end
-
 function ObjectiveUI:Start(identifier)
-	roomCleared = false
-	local text = GetText(identifier)
-	text.color.red = 1
-	text.color.green = 0
 end
 
 function ObjectiveUI:Update(identifier)
+	local text = GetText(identifier)
+	local enemyCount = GetGlobalData("CurrentEnemyCount")
 
-	if roomCleared == true then
-		roomCleared = false
-		local text = GetText(identifier)
-		text.color.red = 0
-		text.color.green = 1
-		text.content = roomClearedText
+	if enemyCount > 0 then
+		local str = string.format("Objective: Defeat %d Enemies!", enemyCount)
+		text.content = str
+	else
+		local str = string.format("Objective: Move to next room!")
+		text.content = str
 	end
 end
 
