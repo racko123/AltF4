@@ -29,6 +29,13 @@ function RangeEnemyBullet:Update(identifier)
         return
     end
 
+    if GetGlobalData("PlayerHealth") <= 0 then
+        local transform = GetTransform(identifier)
+        CreateInstanceWithParams("BeholderBulletImpact", transform.position, "3:Foreground")
+        DestroyObject(identifier)
+        return
+    end
+
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
     local animation = GetAnimation(identifier)     
