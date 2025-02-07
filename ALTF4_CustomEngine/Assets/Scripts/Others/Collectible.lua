@@ -20,10 +20,10 @@ function Collectible:Set(identifier, table)
 end
 
 function Collectible:Start(identifier)
-    CallExternWithParams("DropShadow", "Create", identifier, {
-        scale = Vector2D(80, 20),
-        offset = Vector2D(0, 60)
-    })
+    --CallExternWithParams("DropShadow", "Create", identifier, {
+    --    scale = Vector2D(80, 20),
+    --    offset = Vector2D(0, 60)
+    --})
 
     local data = GetObjectData(identifier)
     local transform = GetTransform(identifier)
