@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		Collectible.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Collectible by player
---@date		05/02/2024
+--@date		05/02/2025
 
 local Collectible = {}
 local CollectibleData = {}
@@ -19,6 +20,11 @@ function Collectible:Set(identifier, table)
 end
 
 function Collectible:Start(identifier)
+    --CallExternWithParams("DropShadow", "Create", identifier, {
+    --    scale = Vector2D(80, 20),
+    --    offset = Vector2D(0, 60)
+    --})
+
     local data = GetObjectData(identifier)
     local transform = GetTransform(identifier)
 

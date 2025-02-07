@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		PlayerController.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Player Logic, includes movement and collision
--- @date		24/01/2024
+-- @date		24/01/2025
 
 local PlayerController = {}
 local initialized = false
@@ -129,11 +130,11 @@ function PlayerController:Collision(identifier)
         local collisionTargets = collision:GetActiveTargets()
         for i = 1, #collisionTargets do
             local targetTransform = GetTransform(collisionTargets[i])
-            if (targetTransform.tag == 3  or targetTransform.tag == 1) and iFrameTimer > 1 then
+            if (targetTransform.tag == 3  or targetTransform.tag == 1 or  targetTransform.tag == 4) and iFrameTimer > 1 then
                 currentHealth = currentHealth - 1
                 SetGlobalData("PlayerHealth", currentHealth)
                 if currentHealth > 0 then
-                    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Hurt " .. RandomInt(1, 3) })
+                    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Hurt " .. RandomInt(1, 4) })
                 else
                     CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Player_Death" })
                 end
@@ -155,7 +156,7 @@ end
 
 function PlayerController:Start(identifier)
     initialized = false
-    CallExternWithParams("DropShadow", "Create", identifier, { scale = Vector2D(70, 30), offset = Vector2D(0, 65) })
+    CallExternWithParams("DropShadow", "Create", identifier, { scale = Vector2D(70, 30), offset = Vector2D(0, 65), follow = true })
     
     local audio = GetAudio(identifier)
     audio:Pause()

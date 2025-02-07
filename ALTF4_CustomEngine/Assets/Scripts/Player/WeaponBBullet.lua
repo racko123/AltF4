@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		WeaponBBullet.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Handles bullet logic for weapon B
--- @date		24/01/2024
+-- @date		24/01/2025
 
 local WeaponBBullet = {}
 

@@ -3,41 +3,149 @@
     "Layers": {
         "1:Background": {
             "ID": [
-                39
+                43
+            ]
+        },
+        "2:Middleground": {
+            "ID": [
+                45
+            ]
+        },
+        "5:UserInterface": {
+            "ID": [
+                44,
+                46
+            ]
+        },
+        "8:Cursor": {
+            "ID": [
+                48
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 41,
             "Name": "AudioManager_Instance",
-            "Prefab": "AudioManager"
+            "Prefab": "AudioManager",
+            "DataComponent": {
+                "Data": "bgmFile = Boss\n\nmasterVolume = 1.0\nbgmVolume = 0.5\nsfxVolume = 0.5"
+            }
         },
         {
-            "ID": 38,
+            "ID": 42,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 39,
-            "Name": "Background_Instance",
-            "Prefab": "Background",
+            "ID": 43,
+            "Name": "Background",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    970.0,
+                    540.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    1928.0,
+                    1084.5
+                ],
+                "Tag": 0
+            },
             "TextureComponent": {
-                "ModelReference": "IntroCutscene_1",
+                "ModelReference": "Cutscene_0",
                 "ShaderReference": "texture",
                 "EnablePostProcessing": false,
                 "EnableLighting": false
             }
         },
         {
-            "ID": 40,
+            "ID": 44,
+            "Name": "Cutscene_TempSkip",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1648.0,
+                    48.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    480.0,
+                    36.0
+                ],
+                "Tag": 0
+            },
+            "TextureComponent": {
+                "ModelReference": "Cutscene_TempSkip",
+                "ShaderReference": "texture",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
+            }
+        },
+        {
+            "ID": 45,
+            "Name": "Fader",
+            "Prefab": "Fader"
+        },
+        {
+            "ID": 46,
+            "Name": "StoryText",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    1000.0,
+                    1030.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    0.0,
+                    0.0
+                ],
+                "Tag": 0
+            },
+            "TextComponent": {
+                "FontName": "Handwriting",
+                "FontSize": 48.0,
+                "TextContent": "In the Alternate Dungeon, there are tales of a legendary sword.",
+                "TextAlignment": 2,
+                "RGBAColor": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "ID": 47,
             "Name": "CutsceneManager",
             "LogicComponent": {
                 "Behaviour": "CutsceneManager"
             },
             "DataComponent": {
-                "Data": "duration = 2\nsceneName = RoomA"
+                "Data": "duration = 3.0\nsceneName = RoomA"
             }
+        },
+        {
+            "ID": 48,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

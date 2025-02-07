@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		Chest.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Chest that spawns a collectible
---@date		05/02/2024
+--@date		05/02/2025
 
 local Chest = {}
 local ChestData = {}

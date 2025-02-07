@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		MeleeEnemy.lua
 -- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 -- @brief       AI for Melee Enemy
--- @date		16/01/2024
+-- @date		16/01/2025
 local MeleeEnemy = {}
 local MeleeEnemyTable = {}
 
@@ -103,7 +104,7 @@ function MeleeEnemy:Pathfinding(identifier)
                 MeleeEnemyTable[identifier].health = MeleeEnemyTable[identifier].health - GetGlobalData("PlayerDamage")
                 animation.current = "hurt"
                 animation.setToStop = true
-                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Move 3" })
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Move " .. RandomInt(1, 3) })
             end
 
             -- If Enemy collides with wall
@@ -133,7 +134,8 @@ end
 function MeleeEnemy:Start(identifier)
     CallExternWithParams("DropShadow", "Create", identifier, {
         scale = Vector2D(50, 20),
-        offset = Vector2D(-5, 30)
+        offset = Vector2D(-5, 30),
+        follow = true
     })
 
     AddObjectToLayer(identifier, "MainCollision")
@@ -171,6 +173,10 @@ function MeleeEnemy:Update(identifier)
             RemoveObjectFromLayer(identifier, "MainCollision")
             CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Slime_Death" }) 
         end
+        return
+    end
+
+    if GetGlobalData("GameState") ~= "Running" then
         return
     end
 

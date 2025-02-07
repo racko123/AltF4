@@ -1,5 +1,6 @@
 #version 450 core
 
+// All content @ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 //file		particle.vert
 //author	Kok Rui Huang (ruihuang.kok/digipen.edu)
 //brief		This file contains the vertex shader for the particle system

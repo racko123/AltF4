@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		WeaponABullet.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Handles bullet logic for weapon A
--- @date		24/01/2024
+-- @date		24/01/2025
 
 local WeaponABullet = {}
 local WeaponABulletTimer = {}
@@ -31,7 +32,7 @@ function WeaponABullet:Update(identifier)
 
     local collision = GetCollision(identifier)
     local timer = GetTimer(identifier)
-    local animation = GetAnimation(identifier)     
+    local animation = GetAnimation(identifier)
     local transform = GetTransform(identifier)
 
     WeaponABulletTimer[identifier].timer = WeaponABulletTimer[identifier].timer + DeltaTime()
@@ -66,7 +67,7 @@ function WeaponABullet:Update(identifier)
                 local instance = CreateInstanceWithParams("WeaponABulletImpact", targetTransform.position, "3:Foreground")
                 local instanceTransform = GetTransform(instance)
                 instanceTransform.scale = instanceTransform.scale * 2
-                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Impact " .. RandomInt(1, 2) })
+                CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_ImpactEnemy" })
                 DestroyObject(identifier)
             end
         end

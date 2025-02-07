@@ -1,0 +1,86 @@
+{
+    "Name": "BeholderBullet",
+    "PhysicsComponent": {
+        "FrictionFactor": 0.949999988079071,
+        "IsUsingExternalForces": false,
+        "Mass": 1.0,
+        "Velocity": [
+            0.0,
+            0.0
+        ]
+    },
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            96.0,
+            96.0
+        ],
+        "Tag": 4
+    },
+    "CollisionComponent": {
+        "CollisionType": 2,
+        "Scale": [
+            0.4000000059604645,
+            0.4000000059604645
+        ],
+        "IsStatic": false,
+        "EnableReflection": true
+    },
+    "LightComponent": {
+        "range": 0.30000001192092896,
+        "brightness": 1.0,
+        "RGBAColor": [
+            0.8659999966621399,
+            0.6869999766349792,
+            0.4000000059604645,
+            1.0
+        ]
+    },
+    "LogicComponent": {
+        "Behaviour": "RangeEnemyBullet"
+    },
+    "TimerComponent": null,
+    "AnimationComponent": {
+        "Animations": {
+            "impact": {
+                "frames": [
+                    "beholder_projectile_impact1",
+                    "beholder_projectile_impact2",
+                    "beholder_projectile_impact3",
+                    "beholder_projectile_impact4",
+                    "beholder_projectile_impact5",
+                    "beholder_projectile_impact6",
+                    "beholder_projectile_impact7"
+                ],
+                "frameDuration": 0.09000000357627869,
+                "isLooping": true
+            },
+            "motion": {
+                "frames": [
+                    "beholder_projectile1",
+                    "beholder_projectile2",
+                    "beholder_projectile3",
+                    "beholder_projectile4",
+                    "beholder_projectile5",
+                    "beholder_projectile6",
+                    "beholder_projectile7"
+                ],
+                "frameDuration": 0.10000000149011612,
+                "isLooping": true
+            }
+        },
+        "defaultAnimation": "motion",
+        "EnablePostProcessing": false,
+        "EnableLighting": false
+    }
+}

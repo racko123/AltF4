@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		GameManager.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Manages the game state and properties
---@date		13/01/2024
+--@date		13/01/2025
 
 local GameManager = {}
 

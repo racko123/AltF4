@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		DynamicCamera.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Dynamic Camera that lerps to the midpoint a cursor position and player
---@date		05/02/2024
+--@date		05/02/2025
 
 local DynamicCamera = {}
 local smoothFactor = 3

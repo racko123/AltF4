@@ -1,5 +1,6 @@
 #version 450 core
 
+// All content @ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 //file			texture.frag
 //author		Lim Jun Kiat (junkiat.lim/digipen.edu)      50 percent
 //co-author		Kok Rui Huang (ruihuang.kok/digipen.edu)    50 percent

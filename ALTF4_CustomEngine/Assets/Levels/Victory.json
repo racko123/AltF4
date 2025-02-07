@@ -1,35 +1,45 @@
 {
     "MainCamera": 0,
     "Layers": {
+        "0:DefaultLayer": {
+            "ID": [
+                47
+            ]
+        },
         "1:Background": {
             "ID": [
-                39
+                44
             ]
         },
         "2:Middleground": {
             "ID": [
-                40
+                45
             ]
         },
         "3:Foreground": {
             "ID": [
-                42
+                46
+            ]
+        },
+        "8:Cursor": {
+            "ID": [
+                48
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 37,
+            "ID": 42,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager"
         },
         {
-            "ID": 38,
+            "ID": 43,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 39,
+            "ID": 44,
             "Name": "Background_Instance_Plain",
             "Prefab": "Background",
             "TextureComponent": {
@@ -40,7 +50,7 @@
             }
         },
         {
-            "ID": 40,
+            "ID": 45,
             "Name": "Background_Instance_Victory",
             "Prefab": "Background",
             "TextureComponent": {
@@ -51,17 +61,7 @@
             }
         },
         {
-            "ID": 41,
-            "Name": "CutsceneManager",
-            "LogicComponent": {
-                "Behaviour": "CutsceneManager"
-            },
-            "DataComponent": {
-                "Data": "duration = 2\nsceneName = Menu"
-            }
-        },
-        {
-            "ID": 42,
+            "ID": 46,
             "Name": "Text",
             "TransformComponent": {
                 "FollowParent": false,
@@ -93,6 +93,21 @@
                     1.0
                 ]
             }
+        },
+        {
+            "ID": 47,
+            "Name": "VictoryManager",
+            "LogicComponent": {
+                "Behaviour": "VictoryManager"
+            },
+            "DataComponent": {
+                "Data": "duration = 2.0\nsceneName = Menu"
+            }
+        },
+        {
+            "ID": 48,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
         }
     ]
 }

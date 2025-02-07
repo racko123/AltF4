@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		RangedEnemy.lua
 -- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 -- @brief       AI for Ranged Enemy
--- @date		02/02/2024
+-- @date		02/02/2025
 local RangedEnemy = {}
 local RangedEnemyTable = {}
 
@@ -26,13 +27,14 @@ function RangedEnemy:Shoot(identifier)
         animation:Play()
         
         -- create bullet
-        local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + normalisedDirection * 120,
+        local bulletInstance = CreateInstanceWithParams("BeholderBullet", transform.position,
             "3:Foreground")
-        CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, {
-            velocity = normalisedDirection * 1000,
-            duration = 10
+        CallExternWithParams("RangeEnemyBullet", "Initialise", bulletInstance, {
+            velocity = normalisedDirection * 900,
+            duration = 5
         })
         RangedEnemyTable[identifier].attacktimer = 0
+        CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Beholder_Shoot " .. RandomInt(1, 2) })
     end
 
     RangedEnemyTable[identifier].attacktimer = RangedEnemyTable[identifier].attacktimer + DeltaTime()
@@ -153,7 +155,8 @@ end
 function RangedEnemy:Start(identifier)
     CallExternWithParams("DropShadow", "Create", identifier, {
         scale = Vector2D(80, 20),
-        offset = Vector2D(-5, 60)
+        offset = Vector2D(-5, 60),
+        follow = true
     })
 
     AddObjectToLayer(identifier, "MainCollision")
@@ -177,12 +180,6 @@ function RangedEnemy:Update(identifier)
         animation:Play()
     end
 
-    if GetGlobalData("GameState") ~= "Running" then
-        return
-    end
-
-    RangedEnemy:Shoot(identifier)
-
     if RangedEnemyTable[identifier].health <= 0 then
         if not animation.isActive then
             -- Call the enemy killed function
@@ -200,6 +197,11 @@ function RangedEnemy:Update(identifier)
         return  
     end 
 
+    if GetGlobalData("GameState") ~= "Running" then
+        return
+    end
+
+    RangedEnemy:Shoot(identifier)
     RangedEnemy:Pathfinding(identifier)
 end
 

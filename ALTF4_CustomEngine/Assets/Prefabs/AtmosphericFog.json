@@ -24,12 +24,12 @@
         "threshold": 0.0,
         "particleCount": 20,
         "directions": 20,
-        "particleSize": 0.004999999888241291,
+        "particleSize": 0.009999999776482582,
         "RGBAColor": [
             0.5,
             0.5,
             0.5,
-            0.15000000596046448
+            0.20000000298023224
         ],
         "ModelReference": "square",
         "ShaderReference": "particle"

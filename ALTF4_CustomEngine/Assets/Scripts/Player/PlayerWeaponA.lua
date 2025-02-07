@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		PlayerWeaponA.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Handles weapon A's firing and ultimate
--- @date		24/01/2024
+-- @date		24/01/2025
 
 local PlayerWeaponA = {}
 
@@ -18,7 +19,7 @@ function PlayerWeaponA:Shoot(identifier)
     local player = FindObject("Player_Instance")
     local transform = GetTransform(player)
     
-    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 3) })
+    CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "LightningRod_Shoot " .. RandomInt(1, 6) })
 
     -- set position
     local mousePos = Input:CheckMouseWorldPosition()

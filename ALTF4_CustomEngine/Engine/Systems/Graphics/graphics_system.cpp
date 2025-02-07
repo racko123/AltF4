@@ -131,14 +131,14 @@ namespace Engine
 			}
 
 			// Sort the object based on the object mesh name 
-			for (auto& layer : GRAPHICS_MANAGER.renderLayer)
-			{
-				std::sort(layer.second.begin(), layer.second.end(),
-					[](std::pair<std::string, size_t> const& a, std::pair<std::string, size_t> const& b)
-					{
-						return a.first < b.first;
-					});
-			}
+			//for (auto& layer : GRAPHICS_MANAGER.renderLayer)
+			//{
+			//	std::sort(layer.second.begin(), layer.second.end(),
+			//		[](std::pair<std::string, size_t> const& a, std::pair<std::string, size_t> const& b)
+			//		{
+			//			return a.first < b.first;
+			//		});
+			//}
 
 			// Accumulate all light sources
 			GRAPHICS_MANAGER.lightSources.clear();

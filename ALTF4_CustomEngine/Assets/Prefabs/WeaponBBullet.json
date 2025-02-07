@@ -34,7 +34,7 @@
             0.4000000059604645
         ],
         "IsStatic": true,
-        "EnableReflection": true
+        "EnableReflection": false
     },
     "ParticleComponent": {
         "emissionType": 0,

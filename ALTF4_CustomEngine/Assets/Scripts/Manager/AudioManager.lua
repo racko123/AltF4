@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		AudioManager.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Handles audio and playing of sounds
---@date		13/01/2024
+--@date		13/01/2025
 
 local AudioManager = {}
 
@@ -11,6 +12,7 @@ local AudioManager = {}
 
 local audioManagerIdentifier
 local initialise
+local currentBGM = ""
 
 function AudioManager:SetBGMVolume(identifier, table)
 	-- set new values
@@ -70,7 +72,7 @@ function AudioManager:Update(identifier)
 	if data.persist then
 		local audio = GetAudio(identifier)
 		if audio.isPlaying == true then
-			if initialise == false and GlobalDataExist("CurrentBGMPosition") then
+			if initialise == false and currentBGM == data.bgmFile and GlobalDataExist("CurrentBGMPosition") then
 				audio:SetCurrentPosition(GetGlobalData("CurrentBGMPosition"))
 				initialise = true
 			else
@@ -81,6 +83,8 @@ function AudioManager:Update(identifier)
 end
 
 function AudioManager:Exit(identifier)
+	local data = GetObjectData(identifier)
+	currentBGM = data.bgmFile
 end
 
 return AudioManager

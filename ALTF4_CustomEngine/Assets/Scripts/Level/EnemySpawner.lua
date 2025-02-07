@@ -1,7 +1,8 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		EnemySpawner.lua
 -- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 -- @brief       Handles spawning of enemies
--- @date		05/02/2024
+-- @date		05/02/2025
 
 local EnemySpawner = {}
 EnemyTable = {}
