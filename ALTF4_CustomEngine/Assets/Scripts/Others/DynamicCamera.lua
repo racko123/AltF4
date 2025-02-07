@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		DynamicCamera.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Dynamic Camera that lerps to the midpoint a cursor position and player

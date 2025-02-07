@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		Cursor.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Object will follow the mouse position, acting like a cursor

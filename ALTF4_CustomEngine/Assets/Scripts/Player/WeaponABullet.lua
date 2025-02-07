@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		WeaponABullet.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Handles bullet logic for weapon A

@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file     CutsceneManager.lua
 --@author   Hermione See (h.see@digipen.edu)
 --@brief    Handles cutscenes

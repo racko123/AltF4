@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		RangedEnemy.lua
 -- @author  	Briant Toh Yuan Cheng (briantyuancheng.toh@digipen.edu)
 -- @brief       AI for Ranged Enemy

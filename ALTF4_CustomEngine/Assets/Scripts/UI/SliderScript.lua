@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file     SliderScript.lua
 --@author   Ang Zi Hui (a.zihui@digipen.edu)
 --@brief    This script handles the functionality of sliders for adjusting audio volume (BGM and SFX).

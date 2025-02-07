@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		FPSCounter.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Updates the text the current application framerate

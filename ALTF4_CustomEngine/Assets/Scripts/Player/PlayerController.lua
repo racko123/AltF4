@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		PlayerController.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Player Logic, includes movement and collision

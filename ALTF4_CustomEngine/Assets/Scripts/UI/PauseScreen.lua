@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file     PauseScreen.lua
 --@author   Hermione See (h.see@digipen.edu)
 --@brief    Pause Screen to pause the game with buttons to return or exit from the game

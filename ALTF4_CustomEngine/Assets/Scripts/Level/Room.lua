@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		Room.lua
 -- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 -- @brief       Room script that handles clear condition and enemy count

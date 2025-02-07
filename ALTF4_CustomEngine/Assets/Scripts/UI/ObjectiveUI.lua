@@ -1,3 +1,4 @@
+-- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		ObjectiveUI.lua
 --@author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 --@brief    The UI that shows the current object to the player
