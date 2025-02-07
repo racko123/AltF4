@@ -26,7 +26,7 @@ function PlayerWeaponA:Shoot(identifier)
     local direction = NormaliseVector(mousePos - transform.position)
 
     -- create bullet
-    local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + direction * 60, "3:Foreground")
+    local bulletInstance = CreateInstanceWithParams("WeaponABullet", transform.position + direction * 70, "3:Foreground")
     CallExternWithParams("WeaponABullet", "Initialise", bulletInstance, { velocity = direction * 1000, duration = 5 })
 end
 
