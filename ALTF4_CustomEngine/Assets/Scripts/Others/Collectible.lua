@@ -1,4 +1,4 @@
--- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
+-- All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		Collectible.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Collectible by player
@@ -59,8 +59,8 @@ function Collectible:Update(identifier)
         for i = 1, #collisionTargets do
             if collisionTargets[i] == player then
                 
-                if CollectibleData[identifier].collectibleType == "WeaponB" then
-                    SetGlobalData("PlayerWeapon", 2)
+                if CollectibleData[identifier].collectibleType == "PlayerWeaponB" then
+                    SetGlobalData("StartingWeapon", "PlayerWeaponB")
                     CallExtern("GameManager", "UpdateWeaponBehaviour", identifier)
                 end
 
