@@ -879,6 +879,12 @@ void Engine::LuaScriptBinder::Setup(sol::state& luaInterpretor, SystemServices& 
 			services.GetGameObjectManager().GetComponent<LogicComponent>(identifier).behaviour = behaviour;
 		});
 
+	// Get behaviour name of object
+	luaInterpretor.set_function("GetBehaviourName", [&services](size_t identifier)
+		{
+			return services.GetGameObjectManager().GetComponent<LogicComponent>(identifier).behaviour;
+		});
+
 	// Check if object is active
 	luaInterpretor.set_function("IsObjectActive", [&services](size_t identifier)
 		{

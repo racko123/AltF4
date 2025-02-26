@@ -1,4 +1,4 @@
--- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
+-- All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 --@file		GameManager.lua
 --@author  	Kok Rui Huang (ruihuang.kok@digipen.edu)
 --@brief    Manages the game state and properties
@@ -12,12 +12,13 @@ local GameManager = {}
 
 function GameManager:UpdateWeaponBehaviour()
     local weapon = FindObject("WeaponLogic")
-    local currentWeapon = GetGlobalData("PlayerWeapon")
-    if currentWeapon == 1 then
-        ChangeBehaviour(weapon, "PlayerWeaponA")
-    elseif currentWeapon == 2 then
-        ChangeBehaviour(weapon, "PlayerWeaponB")
+    local currentWeapon
+    if GlobalDataExist("StartingWeapon") == false then
+        currentWeapon = "PlayerWeaponA"
+    else
+        currentWeapon = GetGlobalData("StartingWeapon")
     end
+    ChangeBehaviour(weapon, currentWeapon)
 end
 
 function GameManager:Start(identifier)
@@ -54,13 +55,13 @@ end
 function GameManager:Update(identifier)
     -- CHEAT CODES
     if Input:CheckKeyTriggered(KEY_1) then
-        SetGlobalData("PlayerWeapon", 1)
+        SetGlobalData("StartingWeapon", "PlayerWeaponA")
         GameManager:UpdateWeaponBehaviour()
         CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
     end
 
     if Input:CheckKeyTriggered(KEY_2) then
-        SetGlobalData("PlayerWeapon", 2)
+        SetGlobalData("StartingWeapon", "PlayerWeaponB")
         GameManager:UpdateWeaponBehaviour()
         CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Interact" })
     end  

@@ -1,0 +1,30 @@
+{
+    "Name": "WeaponIcon",
+    "TransformComponent": {
+        "FollowParent": false,
+        "LocalPosition": [
+            0.0,
+            0.0
+        ],
+        "Parent": 0,
+        "Position": [
+            0.0,
+            0.0
+        ],
+        "Rotation": 0.0,
+        "Scale": [
+            96.0,
+            96.0
+        ],
+        "Tag": 0
+    },
+    "TextureComponent": {
+        "ModelReference": "HUD_WeaponA",
+        "ShaderReference": "texture",
+        "EnablePostProcessing": false,
+        "EnableLighting": false
+    },
+    "LogicComponent": {
+        "Behaviour": "DoorRewardIcon"
+    }
+}

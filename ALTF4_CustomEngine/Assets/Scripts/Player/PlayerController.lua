@@ -1,4 +1,4 @@
--- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
+-- All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		PlayerController.lua
 -- @author  	Ang Jing Ting (a.jingting@digipen.edu)
 -- @brief       Player Logic, includes movement and collision
@@ -161,6 +161,15 @@ function PlayerController:Start(identifier)
     local audio = GetAudio(identifier)
     audio:Pause()
     audio:SetVolume(GetGlobalData("SFXVolume"))
+
+    -- Set global data for starting weapon
+    if GlobalDataExist("StartingWeapon") == false then
+        SetGlobalData("StartingWeapon", "PlayerWeaponA")
+    end
+
+    local weapon = FindObject("WeaponLogic")
+    local currentWeapon = GetGlobalData("StartingWeapon")
+    ChangeBehaviour(weapon, currentWeapon)
 end
 
 
@@ -182,8 +191,6 @@ function PlayerController:Update(identifier)
     -- Set player position if player has gone through portal
     if initialized == false and spawnID ~= 0 then
         initialized = true
-        Log("SpawnID: " .. spawnID)
-        Log("SpawnPos: " .. spawnPosition.x .. " " .. spawnPosition.y )
         local transform = GetTransform(identifier)
         transform.position = spawnPosition
     end

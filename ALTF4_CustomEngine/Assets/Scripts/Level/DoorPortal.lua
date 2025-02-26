@@ -1,4 +1,4 @@
--- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
+-- All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		DoorPortal.lua
 -- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 -- @brief       Handles the door and portal to the next room
@@ -19,6 +19,22 @@ local OpenDoorTop = "Opendoor_up"
 local OpenDoorBottom = "Opendoor_down"
 local OpenDoorRight = "Opendoor_right"
 local OpenDoorLeft = "Opendoor_left"
+
+local weapon = 
+{
+    "HUD_WeaponA",
+    "HUD_WeaponB"
+}
+
+
+function table.find(tbl, value)
+    for i, v in ipairs(tbl) do
+        if v == value then
+            return i -- Return the index if found
+        end
+    end
+    return nil -- Return nil if not found
+end
 
 
 function DoorPortal:OpenDoor(identifier)
@@ -87,6 +103,14 @@ function DoorPortal:Start(identifier)
         x = position.x + (scale.x * collisionScale.x / 2), 
         y = position.y + (scale.y * collisionScale.y / 2) 
     }
+    local weaponReward = "weaponReward"
+    DoorTable[weaponReward] = {}
+
+    local weaponIndex
+    repeat
+        weaponIndex = RandomInt(1, #weapon) -- Generate a random weapon index
+    until not table.find(DoorTable[weaponReward], weaponIndex)
+
     
     DoorTable[identifier] = 
     {
@@ -97,8 +121,12 @@ function DoorPortal:Start(identifier)
         texture = openDoorTexture,
         id = data.id,
         openTime = 0.3,
-        hasOpen = false
+        hasOpen = false,
+        weapon = weaponIndex
     }
+
+    table.insert(DoorTable[weaponReward], weaponIndex)
+
 
 end
 
@@ -110,7 +138,7 @@ function DoorPortal:Update(identifier)
     -- Ensure the identifier exists in DoorTable
     local doorData = DoorTable[identifier]
     if not doorData then
-        Log("Door data not found for identifier: " .. identifier)
+        Log("Door Data not found for " .. identifier)
         return
     end
 
@@ -121,11 +149,28 @@ function DoorPortal:Update(identifier)
 
         if doorData.openTime <= 0 and doorData.hasOpen == false then
             doorData.hasOpen = true
+
+            -- Set door texture to open
             SetTexture(identifier, DoorTable[identifier].texture)
+            -- Play door opening sound
             if openSoundPlayed == false then
                 CallExternWithParams("AudioManager", "PlaySound", identifier, { soundFile = "Door_Unlock" })
                 openSoundPlayed = true
             end
+
+            -- Show the reward if not last room
+            if (doorData.scene ~= "Victory") then
+                local transform = GetTransform(identifier)
+                local position = transform.position
+                local weaponIconID = CreateInstanceWithParams("WeaponIcon", position, "2:Middleground")
+                local params = 
+                {
+                    iconIdentifier = weaponIconID,
+                    weapon = weapon[doorData.weapon]
+                }
+                CallExternWithParams("DoorRewardIcon", "Initialize", identifier, params)
+            end
+
         end
     end
 

@@ -13,8 +13,8 @@
                 71,
                 74,
                 75,
-                81,
-                82
+                79,
+                80
             ]
         },
         "3:Foreground": {
@@ -37,13 +37,13 @@
             "ID": [
                 69,
                 68,
-                78
+                77
             ]
         },
         "8:Cursor": {
             "ID": [
                 51,
-                80
+                78
             ]
         },
         "MainCollision": {
@@ -974,17 +974,17 @@
             }
         },
         {
-            "ID": 78,
+            "ID": 77,
             "Name": "ObjectiveUI_Instance",
             "Prefab": "ObjectiveUI"
         },
         {
-            "ID": 80,
+            "ID": 78,
             "Name": "FPS_Counter_Instance",
             "Prefab": "FPS_Counter"
         },
         {
-            "ID": 81,
+            "ID": 79,
             "Name": "Door_Instance_Top",
             "Prefab": "Door",
             "TransformComponent": {
@@ -1010,7 +1010,7 @@
             }
         },
         {
-            "ID": 82,
+            "ID": 80,
             "Name": "DoorChain_Instance_Top",
             "Prefab": "DoorChain",
             "TransformComponent": {
@@ -1030,6 +1030,45 @@
                     192.0
                 ],
                 "Tag": 0
+            },
+            "AnimationComponent": {
+                "Animations": {
+                    "idle": {
+                        "frames": [
+                            "chain_idle1",
+                            "chain_idle2",
+                            "chain_idle3",
+                            "chain_idle4",
+                            "chain_idle5",
+                            "chain_idle6",
+                            "chain_idle7",
+                            "chain_idle8",
+                            "chain_idle9",
+                            "chain_idle10"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": true
+                    },
+                    "open": {
+                        "frames": [
+                            "chain_open1",
+                            "chain_open2",
+                            "chain_open3",
+                            "chain_open4",
+                            "chain_open5",
+                            "chain_open6",
+                            "chain_open7",
+                            "chain_open8",
+                            "chain_open9",
+                            "chain_open10"
+                        ],
+                        "frameDuration": 0.10000000149011612,
+                        "isLooping": false
+                    }
+                },
+                "defaultAnimation": "idle",
+                "EnablePostProcessing": false,
+                "EnableLighting": false
             }
         }
     ]
