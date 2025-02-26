@@ -1,9 +1,9 @@
 {
-    "MainCamera": 41,
+    "MainCamera": 42,
     "Layers": {
         "1:Background": {
             "ID": [
-                42,
+                43,
                 73,
                 72
             ]
@@ -13,16 +13,16 @@
                 71,
                 74,
                 75,
-                77,
-                79
+                81,
+                82
             ]
         },
         "3:Foreground": {
             "ID": [
-                49,
+                50,
                 76,
-                44,
-                43
+                45,
+                44
             ]
         },
         "4:BackInterface": {
@@ -62,18 +62,18 @@
                 63,
                 74,
                 76,
-                49
+                50
             ]
         }
     },
     "GameObjects": [
         {
-            "ID": 41,
+            "ID": 42,
             "Name": "CameraTarget_Instance",
             "Prefab": "CameraTarget"
         },
         {
-            "ID": 42,
+            "ID": 43,
             "Name": "Background_Instance",
             "Prefab": "Background",
             "TransformComponent": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "ID": 43,
+            "ID": 44,
             "Name": "AtmosphericFog_Instance",
             "Prefab": "AtmosphericFog",
             "ParticleComponent": {
@@ -123,7 +123,7 @@
             }
         },
         {
-            "ID": 44,
+            "ID": 45,
             "Name": "PostProcessingLayer_Vignette",
             "Prefab": "PostProcessingLayer",
             "TransformComponent": {
@@ -146,12 +146,12 @@
             }
         },
         {
-            "ID": 45,
+            "ID": 46,
             "Name": "RoomManager_Instance",
             "Prefab": "RoomManager"
         },
         {
-            "ID": 46,
+            "ID": 47,
             "Name": "AudioManager_Instance",
             "Prefab": "AudioManager",
             "DataComponent": {
@@ -159,17 +159,17 @@
             }
         },
         {
-            "ID": 47,
+            "ID": 48,
             "Name": "GameManager_Instance",
             "Prefab": "GameManager"
         },
         {
-            "ID": 48,
+            "ID": 49,
             "Name": "SceneManager_Instance",
             "Prefab": "SceneManager"
         },
         {
-            "ID": 49,
+            "ID": 50,
             "Name": "Player_Instance",
             "Prefab": "Player",
             "TransformComponent": {
@@ -689,7 +689,7 @@
         },
         {
             "ID": 71,
-            "Name": "PortalSpawnPoint_Instance_2",
+            "Name": "PortalSpawnPoint_Instance_1",
             "Prefab": "PortalSpawnPoint",
             "TransformComponent": {
                 "FollowParent": false,
@@ -699,8 +699,8 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    2110.0,
-                    650.0
+                    961.9758911132813,
+                    85.2254638671875
                 ],
                 "Rotation": 0.0,
                 "Scale": [
@@ -974,8 +974,18 @@
             }
         },
         {
-            "ID": 77,
-            "Name": "Door_Instance_Right_2",
+            "ID": 78,
+            "Name": "ObjectiveUI_Instance",
+            "Prefab": "ObjectiveUI"
+        },
+        {
+            "ID": 80,
+            "Name": "FPS_Counter_Instance",
+            "Prefab": "FPS_Counter"
+        },
+        {
+            "ID": 81,
+            "Name": "Door_Instance_Top",
             "Prefab": "Door",
             "TransformComponent": {
                 "FollowParent": false,
@@ -985,43 +995,23 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    2260.0,
-                    650.0
+                    960.0,
+                    -210.49600219726563
                 ],
                 "Rotation": 0.0,
                 "Scale": [
-                    90.0,
-                    192.0
+                    192.0,
+                    288.0
                 ],
                 "Tag": 0
-            },
-            "TextureComponent": {
-                "ModelReference": "Closedoor_right",
-                "ShaderReference": "texture",
-                "EnablePostProcessing": false,
-                "EnableLighting": false
-            },
-            "CollisionComponent": {
-                "CollisionType": 1,
-                "Scale": [
-                    1.0,
-                    1.0
-                ],
-                "IsStatic": true,
-                "EnableReflection": false
             },
             "DataComponent": {
                 "Data": "id = 2\nscene = RoomB"
             }
         },
         {
-            "ID": 78,
-            "Name": "ObjectiveUI_Instance",
-            "Prefab": "ObjectiveUI"
-        },
-        {
-            "ID": 79,
-            "Name": "DoorChain_Instance_Right",
+            "ID": 82,
+            "Name": "DoorChain_Instance_Top",
             "Prefab": "DoorChain",
             "TransformComponent": {
                 "FollowParent": false,
@@ -1031,21 +1021,16 @@
                 ],
                 "Parent": 0,
                 "Position": [
-                    2250.0,
-                    650.0
+                    960.0,
+                    -171.09666442871094
                 ],
-                "Rotation": 90.0,
+                "Rotation": 0.0,
                 "Scale": [
-                    170.0,
-                    130.0
+                    174.0,
+                    192.0
                 ],
                 "Tag": 0
             }
-        },
-        {
-            "ID": 80,
-            "Name": "FPS_Counter_Instance",
-            "Prefab": "FPS_Counter"
         }
     ]
 }
