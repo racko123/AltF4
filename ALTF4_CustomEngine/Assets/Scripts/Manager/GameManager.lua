@@ -38,18 +38,14 @@ function GameManager:Start(identifier)
         SetGlobalData("InitialiseLevel", 1)
         SetGlobalData("PlayerHealth", 3)
         SetGlobalData("PlayerWeapon", 1)
-        spawnID = 0
+        SetGlobalData("SpawnID", 0)
+        SetGlobalData("SpawnX", 0)
+        SetGlobalData("SpawnY", 0)
     end 
 
     -- update weapon behaviour based on global data PlayerWeapon
     GameManager:UpdateWeaponBehaviour()
 
-    -- Set player position if player has gone through portal
-    if spawnID ~= 0 then
-        local player = FindObject("Player_Instance")
-        local transform = GetTransform(player)
-        transform.position = spawnPosition
-    end
 end
 
 function GameManager:Update(identifier)

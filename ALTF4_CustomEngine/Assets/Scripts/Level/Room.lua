@@ -6,8 +6,6 @@
 
 local Room = {}
 
-_G.spawnID = 0
-_G.spawnPosition = Vector2D(0, 0)
 
 local enemyCount = 0
 local initialized = false
@@ -32,7 +30,7 @@ function Room:Start(identifier)
         sceneName = "",
         loadLevel = false
     }
-    Log("SceneName: ".. GetCurrentScene() )
+    
     local currentRoom = GetCurrentScene()
     if (currentRoom == "RoomA") then
         SetGlobalData("StartingWeapon", "PlayerWeaponA")

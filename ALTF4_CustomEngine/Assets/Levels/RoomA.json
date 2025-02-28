@@ -710,7 +710,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "id = 2"
+                "Data": "id = 1"
             }
         },
         {
@@ -1009,7 +1009,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "id = 2\nscene = RoomB"
+                "Data": "id = 1\nscene = RoomB"
             }
         },
         {

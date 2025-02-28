@@ -111,7 +111,8 @@ function DoorPortal:Start(identifier)
         weaponIndex = RandomInt(1, #weapon) -- Generate a random weapon index
     until not table.find(DoorTable[weaponReward], weaponIndex)
 
-    
+    table.insert(DoorTable[weaponReward], weaponIndex)
+
     DoorTable[identifier] = 
     {
         playerIdentifier = player,
@@ -125,7 +126,6 @@ function DoorPortal:Start(identifier)
         weapon = weaponIndex
     }
 
-    table.insert(DoorTable[weaponReward], weaponIndex)
 
 
 end
@@ -189,7 +189,7 @@ function DoorPortal:Update(identifier)
         playerPos.x < maxSize.x and playerPos.y < maxSize.y then
 
             -- Set the portal ID that was used
-            spawnID = doorData.id
+            SetGlobalData("SpawnID", doorData.id)
 
             -- Call Room to load the next level with the scene from data component
             CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = DoorTable[identifier].scene, duration = 0.2 })
@@ -205,6 +205,7 @@ end
 function DoorPortal:Exit(identifier)
     DoorTable[identifier] = {}
     open = false
+    DoorTable["weaponReward"] = {}
 end
 
 return DoorPortal

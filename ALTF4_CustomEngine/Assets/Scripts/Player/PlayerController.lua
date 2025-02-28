@@ -189,10 +189,10 @@ function PlayerController:Update(identifier)
     end
 
     -- Set player position if player has gone through portal
-    if initialized == false and spawnID ~= 0 then
+    if initialized == false and GetGlobalData("SpawnID") ~= 0 then
         initialized = true
         local transform = GetTransform(identifier)
-        transform.position = spawnPosition
+        transform.position =  Vector2D(GetGlobalData("SpawnX"), GetGlobalData("SpawnY"))
     end
 
     -- player movement

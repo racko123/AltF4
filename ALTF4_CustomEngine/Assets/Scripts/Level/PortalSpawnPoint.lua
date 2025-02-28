@@ -1,4 +1,4 @@
--- All content © 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
+-- All content ï¿½ 2024/2025 DigiPen Institute of Technology Singapore. All rights reserved.
 -- @file		PortalSpawnPoint.lua
 -- @author  	Lim Jun Kiat (junkiat.lim@digipen.edu)
 -- @brief       Handles spawning of player after entering of portal
@@ -15,9 +15,10 @@ function PortalSpawnPoint:Start(identifier)
     end
 
     -- Set the next spawn position 
-    if spawnID == data.id then
+    if GetGlobalData("SpawnID") == data.id then
         local position = GetTransform(identifier).position
-        spawnPosition = position
+        SetGlobalData("SpawnX", position.x)
+        SetGlobalData("SpawnY", position.y)
     end
 end
 
