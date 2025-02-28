@@ -37,6 +37,6 @@
         "Behaviour": "DoorPortal"
     },
     "DataComponent": {
-        "Data": "id = -1\nscene = RoomA"
+        "Data": "id = -1\nscene = RoomA\nnumber = Z"
     }
 }

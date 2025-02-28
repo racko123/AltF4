@@ -14,7 +14,9 @@
                 75,
                 76,
                 80,
-                81
+                81,
+                82,
+                83
             ]
         },
         "3:Foreground": {
@@ -1009,7 +1011,7 @@
                 "Tag": 0
             },
             "DataComponent": {
-                "Data": "id = 1\nscene = RoomB"
+                "Data": "id = 1\nscene = RoomB\ndoorNum = B"
             }
         },
         {
@@ -1072,6 +1074,55 @@
                 "defaultAnimation": "idle",
                 "EnablePostProcessing": false,
                 "EnableLighting": false
+            }
+        },
+        {
+            "ID": 82,
+            "Name": "Door_Instance_Top_Left",
+            "Prefab": "Door",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    660.0,
+                    -210.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    192.0,
+                    288.0
+                ],
+                "Tag": 0
+            },
+            "DataComponent": {
+                "Data": "id = 1\nscene = RoomB\ndoorNum = A"
+            }
+        },
+        {
+            "ID": 83,
+            "Name": "DoorChain_Instance_Top_Left",
+            "Prefab": "DoorChain",
+            "TransformComponent": {
+                "FollowParent": false,
+                "LocalPosition": [
+                    0.0,
+                    0.0
+                ],
+                "Parent": 0,
+                "Position": [
+                    660.0,
+                    -172.0
+                ],
+                "Rotation": 0.0,
+                "Scale": [
+                    174.0,
+                    192.0
+                ],
+                "Tag": 0
             }
         }
     ]

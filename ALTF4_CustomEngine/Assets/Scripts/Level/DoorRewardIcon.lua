@@ -10,7 +10,6 @@ function DoorRewardIcon:Initialize(identifier, params)
     SetTexture(params.iconIdentifier, params.weapon)
     local extracted = params.weapon:gsub("HUD_", "") -- Remove "HUD_"
     local weapon = "Player" .. extracted
-    SetGlobalData("StartingWeapon", weapon)
 end
 
 

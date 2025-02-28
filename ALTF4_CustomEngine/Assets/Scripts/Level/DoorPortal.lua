@@ -6,6 +6,7 @@
 
 local DoorPortal = {}
 local DoorTable = {}
+local DoorReward = {}
 
 local open = false
 local openSoundPlayed = false
@@ -103,15 +104,13 @@ function DoorPortal:Start(identifier)
         x = position.x + (scale.x * collisionScale.x / 2), 
         y = position.y + (scale.y * collisionScale.y / 2) 
     }
-    local weaponReward = "weaponReward"
-    DoorTable[weaponReward] = {}
 
     local weaponIndex
     repeat
         weaponIndex = RandomInt(1, #weapon) -- Generate a random weapon index
-    until not table.find(DoorTable[weaponReward], weaponIndex)
+    until not table.find(DoorReward, weaponIndex)
 
-    table.insert(DoorTable[weaponReward], weaponIndex)
+    table.insert(DoorReward, weaponIndex)
 
     DoorTable[identifier] = 
     {
@@ -125,6 +124,8 @@ function DoorPortal:Start(identifier)
         hasOpen = false,
         weapon = weaponIndex
     }
+
+
 
 
 
@@ -191,6 +192,12 @@ function DoorPortal:Update(identifier)
             -- Set the portal ID that was used
             SetGlobalData("SpawnID", doorData.id)
 
+            -- Set the portal ID that was used
+            local weaponIndex = weapon[doorData.weapon]
+            local extracted = weaponIndex:gsub("HUD_", "") -- Remove "HUD_"
+            local weaponName = "Player" .. extracted
+            SetGlobalData("StartingWeapon", weaponName)
+
             -- Call Room to load the next level with the scene from data component
             CallExternWithParams("SceneManager", "LoadScene", identifier, { sceneName = DoorTable[identifier].scene, duration = 0.2 })
             SetGlobalData("GameState", "Loading")
@@ -205,7 +212,7 @@ end
 function DoorPortal:Exit(identifier)
     DoorTable[identifier] = {}
     open = false
-    DoorTable["weaponReward"] = {}
+    DoorReward = {}
 end
 
 return DoorPortal
